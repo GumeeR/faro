@@ -26,7 +26,8 @@ use crate::interface::{self, Arg};
 use crate::profile::{Profile, default_dir};
 use crate::rehearsal::{Rehearsal, Step};
 use crate::tab::{
-    Command, Line, Nap, Question, Reply, Report, Reporter, Shared, Sheet, Start, State, View, may_follow, spawn,
+    Command, Floating, Line, Nap, Question, Reply, Report, Reporter, Shared, Sheet, Start, State, View, may_follow,
+    spawn,
 };
 use crate::text::{FIELD, address, clip};
 use crate::{Arguments, pages};
@@ -71,7 +72,7 @@ struct Side {
     line: Line,
     frame: Option<Sheet>,
     /// Los vídeos que se ven por los huecos de la página.
-    films: Vec<Film>,
+    films: Vec<Floating>,
     caret: Option<Caret>,
     /// Qué parte de la página se ve, si no cabe entera.
     part: Option<(f32, f32)>,
@@ -721,6 +722,7 @@ impl Browser {
                 side.films = films;
                 self.has_new_films |= is_active;
             }
+            Report::Film => self.has_new_films |= is_active,
             Report::Frame(sheet, changed, caret, part, films) => {
                 self.has_new_films |= is_active && side.films != films;
                 let Some(side) = self.side_mut(id) else { return };

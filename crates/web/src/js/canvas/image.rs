@@ -33,7 +33,7 @@ pub(super) fn picture(ctx: &mut Context, value: &Value, method: &str) -> JsResul
         }
         if is(&names::VIDEO) {
             let core = world.core.borrow();
-            let shown = core.players.get(&node).and_then(|media| media.player.shown.clone());
+            let shown = core.players.get(&node).and_then(|media| media.player.picture());
             return Ok(shown.and_then(|shown| {
                 let image = shown.bitmap()?;
                 let (width, height) = (image.width() as f32, image.height() as f32);

@@ -15,9 +15,10 @@ use std::ops::Range;
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::time::Instant;
 
+pub use self::shown::Screen;
 use self::shown::Shown;
-pub use self::shown::film_frame;
 use faro_media::{Header, Kind, SECOND, Store, Time, Track, intersect};
+use faro_paint::Film as _;
 
 pub(crate) use feed::{Feed, Placing, Refusal};
 pub(crate) use load::Download;
@@ -99,6 +100,8 @@ pub(crate) struct State {
     pub is_held: bool,
     /// Nadie ve la imagen: no hace falta prepararla.
     pub is_hidden: bool,
+    /// La página pinta encima algo que se mueve con la imagen, como los controles, y tiene que enterarse de todas.
+    pub is_followed: bool,
     pub seek: Option<Time>,
     /// Imágenes que se han enseñado y que se han saltado.
     pub shown_frames: u32,
@@ -114,11 +117,15 @@ pub(crate) struct State {
     /// Desde cuándo corre la posición, si está corriendo.
     since: Option<Instant>,
     frame: Option<Arc<Shown>>,
+    /// A quién se avisa de cada imagen, si la enseña sin pasar por la página.
+    watcher: Option<Watcher>,
     news: VecDeque<News>,
     /// Cuántas cosas se han cambiado. El motor lo mira antes de dormirse, por si algo ha llegado mientras trabajaba.
     changes: u64,
     is_closed: bool,
 }
+
+type Watcher = Arc<dyn Fn() + Send + Sync>;
 
 pub(crate) struct Shared {
     state: Mutex<State>,
@@ -252,8 +259,8 @@ impl Shared {
 /// Un reproductor, visto desde la página. Al soltarlo se para.
 pub(crate) struct Player {
     shared: Arc<Shared>,
-    /// La imagen que enseña la página.
-    pub shown: Option<Arc<Shown>>,
+    /// Lo que mide la imagen, según lo último que ha sabido la página.
+    pub size: Option<(u32, u32)>,
     pub download: Option<Download>,
     /// Los `SourceBuffer`, si es la página quien trae los datos.
     pub feeds: Vec<Feed>,
@@ -269,21 +276,27 @@ impl Player {
         if started.is_err() {
             shared.tell(News::Failed(3, "no se ha podido crear el hilo".to_owned()));
         }
-        Player { shared, shown: None, download: None, feeds: Vec::new() }
+        Player { shared, size: None, download: None, feeds: Vec::new() }
     }
 
     pub fn shared(&self) -> &Arc<Shared> {
         &self.shared
     }
 
-    /// Lo siguiente que haya pasado. Si es una imagen nueva, ya está puesta.
+    /// Lo siguiente que haya pasado. Si es una imagen nueva, ya se sabe lo que mide.
     pub fn next(&mut self) -> Option<News> {
         let mut state = self.shared.lock();
         let news = state.news.pop_front()?;
         if news == News::Frame {
-            self.shown.clone_from(&state.frame);
+            self.size = state.frame.as_ref().map(|shown| shown.size());
         }
         Some(news)
+    }
+
+    /// La última imagen, aunque a la página no se le haya contado. Antes de la primera noticia no hay ninguna.
+    pub fn picture(&self) -> Option<Arc<Shown>> {
+        self.size?;
+        self.shared.lock().frame.clone()
     }
 
     pub fn has_news(&self) -> bool {

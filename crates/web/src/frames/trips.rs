@@ -9,7 +9,7 @@ use faro_url::{Origin, Url};
 use super::policy::{may_embed, own_sandbox};
 use super::{Frame, Fresh, How, Sandbox, Step, Tree, Visit, may_open};
 use crate::js::{Navigation, World};
-use crate::network::{Answer, Order, Outcome, Purpose, Reply};
+use crate::network::{Answer, Arrival, Order, Outcome, Purpose, Reply};
 use crate::page::message;
 
 /// A qué distancia de lo que se ve se empieza a cargar un marco con `loading=lazy`, que es la de Chromium con buena conexión.
@@ -256,7 +256,9 @@ impl Tree {
 
     /// Recoge los documentos que han llegado.
     pub(super) fn receive(self: &Rc<Tree>) {
-        while let Ok((id, outcome)) = self.receiver.try_recv() {
+        while let Ok((id, arrival)) = self.receiver.try_recv() {
+            // Un documento se pide entero.
+            let Arrival::Whole(outcome) = arrival else { continue };
             let Some(trip) = self.trips.borrow_mut().remove(&id) else { continue };
             let Some(frame) = self.frame(trip.frame) else { continue };
             // Se ha ido a otro sitio mientras tanto.

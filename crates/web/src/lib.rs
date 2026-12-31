@@ -39,5 +39,5 @@ pub use network::{
 pub use online::Online;
 pub use page::{Options, Page, STACK_SIZE};
 pub use pickers::{Calendar, Suggestion};
-pub use player::film_frame;
+pub use player::Screen;
 pub use rest::{Awake, Rest};

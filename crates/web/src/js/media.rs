@@ -4,7 +4,7 @@ use faro_base::Point;
 use faro_dom::{Document, NodeId, names};
 use faro_js::{Args, Context, JsResult, NativeFn, Value};
 use faro_media::{Codec, SECOND, Time};
-use faro_paint::{Film as _, MediaPart};
+use faro_paint::MediaPart;
 use faro_url::Url;
 
 use super::as_node;
@@ -341,8 +341,7 @@ pub(super) const MEDIA: &[(&str, NativeFn)] = &[
         ask(ctx, args, |player| {
             let state = player.shared().lock();
             let has = |index: usize| state.lanes[index].is_some();
-            let shown = player.shown.as_ref().map(|shown| shown.size());
-            let size = shown.or(state.size()).unwrap_or_default();
+            let size = player.size.or(state.size()).unwrap_or_default();
             found = Some((size, state.duration, has(VIDEO), has(AUDIO)));
             Value::Null
         })?;

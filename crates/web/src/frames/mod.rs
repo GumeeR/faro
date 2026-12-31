@@ -33,7 +33,7 @@ use crate::database::Vault;
 use crate::input::Popup;
 use crate::js::{self, ConsoleLine, Navigation, World};
 use crate::mailbox::Mailbox;
-use crate::network::{Network, Outcome};
+use crate::network::{Arrival, Network};
 use crate::page::Options;
 use crate::workers::{Handle, Inside, Mail};
 pub(crate) use open::{Fresh, How, open};
@@ -162,8 +162,8 @@ pub(crate) struct Tree {
     agents: RefCell<Vec<Weak<Agent>>>,
     last_frame: Cell<u32>,
     pub now: Cell<Duration>,
-    sender: Sender<(u64, Outcome)>,
-    receiver: Receiver<(u64, Outcome)>,
+    sender: Sender<(u64, Arrival)>,
+    receiver: Receiver<(u64, Arrival)>,
     /// Los documentos que se han pedido, por el número con el que llegarán.
     trips: RefCell<HashMap<u64, trips::Trip>>,
     last_trip: Cell<u64>,
@@ -519,8 +519,8 @@ impl Tree {
                 core.images.now = now;
                 core.receive()
             };
-            for (id, outcome) in answers {
-                world.answer(ctx, id, outcome);
+            for (id, arrival) in answers {
+                world.arrive(ctx, id, arrival);
             }
             js::tell_news(ctx, world);
             js::tell_media(ctx, world);

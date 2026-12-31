@@ -4,7 +4,7 @@ Lo que falta, ordenado por lo que más se notaría al usarlo. No hay fechas.
 
 | # | Qué | Para qué | Dificultad |
 |---|---|---|---|
-| 1 | Directos de Twitch | No arrancaban la última vez que se probaron | Media |
+| 1 | Que un directo no dependa de la página | Ya se ven seguidos, pero sus datos pasan por ella: si se ocupa tres segundos, el vídeo puede pararse un instante | Media |
 | 2 | Un proceso por web, encerrado por el sistema | Que una web maliciosa no pueda tocar las demás | Muy alta |
 | 3 | Menos memoria por web despierta | YouTube ocupa un 40 % más que en un Chromium | Alta |
 | 4 | Un segundo nivel de compilación de JavaScript | Las webs con muchos guiones | Muy alta |
@@ -17,7 +17,7 @@ Lo que falta, ordenado por lo que más se notaría al usarlo. No hay fechas.
 ## Hecho
 
 - **Abrir webs reales:** red, HTML, CSS, JavaScript, fuentes, imágenes, dibujo y ventana.
-- **Vídeo y sonido** con el chip, también por trozos.
+- **Vídeo y sonido** con el chip, también por trozos y en directo, como los de Twitch.
 - **Pestañas dormidas.**
 - **JavaScript a código máquina** de ARM64.
 - **Hacer menos trabajo:** estilos compartidos, recolocación por partes y dibujo solo de lo visible.

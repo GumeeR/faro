@@ -22,6 +22,8 @@ versión 0.1.0; después, con las mismas webs grabadas, ha bajado entre un 0 y u
 | Artículo de Wikipedia, quieto | **25 mW** | 34 mW |
 | Vídeo de 1080p a 60 fotogramas, % de un núcleo | **13 %** | 22 % |
 | Vídeo de 4K a 60 fotogramas, % de un núcleo | **12 %** | 26 % |
+| Directo de Twitch a 1080p, % de un núcleo | **47-50 %** | 69-78 % |
+| Directo de Twitch a 1080p, memoria | 1.870-1.900 MB | **1.060-1.080 MB** |
 | Doce webs abiertas, once sin mirar | **431 MB** (dormidas) | 981 MB |
 | Doce webs abiertas y despiertas | 2.068 MB | **981 MB** |
 
@@ -52,7 +54,9 @@ sus programas, que se desplazan solas.
 ### Lo que hay que saber antes de citar estos números
 
 - **Brave se midió sin ventana**, salvo al usar la ventana, y eso le ahorra trabajo. A cambio, aísla cada web en su proceso, y eso le cuesta memoria; Faro no lo hace.
-- **La comparación de Twitch no es justa.** Cuando se probó, el directo no arrancaba en Faro, así que hace menos trabajo.
+- **La comparación de la portada de Twitch no es justa.** Cuando se midió, el directo que lleva arriba no arrancaba en Faro, así que hacía menos trabajo.
+- **El directo de Twitch** es el mismo en los dos, uno detrás de otro, en silencio y con la ventana a la vista: dos medidas de un minuto en cada uno. No cuenta lo
+  que gasta el sistema en juntar las ventanas, que es parecido.
 - Una diferencia pequeña, como la de Wikipedia, cabe en el ruido de una sola medida.
 - **Las páginas que cambian están hechas para que se note el problema.** Una web normal mejora menos. Y el desplazamiento no se ha medido con un trackpad, sino con
   un guion.

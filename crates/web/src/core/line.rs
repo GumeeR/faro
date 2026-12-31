@@ -11,14 +11,14 @@ pub(crate) struct Line {
     pub top: Option<Url>,
     /// Su origen no es el de su dirección, sino uno que no comparte con nadie.
     pub is_opaque: bool,
-    pub(super) sender: Sender<(u64, Outcome)>,
-    pub(super) receiver: Receiver<(u64, Outcome)>,
+    pub(super) sender: Sender<(u64, Arrival)>,
+    pub(super) receiver: Receiver<(u64, Arrival)>,
     wake: Arc<dyn Fn() + Send + Sync>,
     pub(super) last_id: u64,
     /// Peticiones sin contestar.
     pub(super) waiting: usize,
-    /// Las que ha pedido un guion y no retrasan el suceso `load`.
-    background: HashSet<u64>,
+    /// Las que ha pedido un guion, y con qué se cortan. Reciben cada trozo en cuanto llega, y no retrasan el suceso `load`.
+    background: HashMap<u64, Canceller>,
 }
 
 impl Line {
@@ -34,7 +34,7 @@ impl Line {
             wake,
             last_id: 0,
             waiting: 0,
-            background: HashSet::default(),
+            background: HashMap::default(),
         }
     }
 
@@ -51,14 +51,27 @@ impl Line {
 
     pub(super) fn send(&mut self, order: Order, is_background: bool) -> u64 {
         self.last_id += 1;
+        let mut reply = Reply::new(self.last_id, self.sender.clone(), self.wake.clone());
         if is_background {
-            self.background.insert(self.last_id);
+            self.background.insert(self.last_id, reply.canceller().clone());
+            reply = reply.eager();
         } else {
             self.waiting += 1;
         }
-        let reply = Reply::new(self.last_id, self.sender.clone(), self.wake.clone());
         self.network.start(order, reply);
         self.last_id
+    }
+
+    /// Deja a medias una de las que ha pedido un guion.
+    pub(super) fn abort(&self, id: u64) {
+        if let Some(canceller) = self.background.get(&id) {
+            canceller.cancel();
+        }
+    }
+
+    /// El documento se va. Nadie quiere ya lo que esté llegando para sus guiones: se corta en cuanto llegue algo más.
+    pub(super) fn hang_up(&mut self) {
+        (self.sender, self.receiver) = channel();
     }
 
     /// La dirección con la que se pide: cambia con la del documento, salvo en los que no tienen una propia.
@@ -66,11 +79,11 @@ impl Line {
         if url.scheme() == "about" { &self.page } else { url }
     }
 
-    pub(super) fn receive(&mut self) -> Option<(u64, Outcome)> {
-        let answer = self.receiver.try_recv().ok()?;
-        if !self.background.remove(&answer.0) {
+    pub(super) fn receive(&mut self) -> Option<(u64, Arrival)> {
+        let (id, arrival) = self.receiver.try_recv().ok()?;
+        if arrival.is_last() && self.background.remove(&id).is_none() {
             self.waiting -= 1;
         }
-        Some(answer)
+        Some((id, arrival))
     }
 }

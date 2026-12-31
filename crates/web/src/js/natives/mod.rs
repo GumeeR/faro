@@ -41,7 +41,7 @@ use crate::embedder::{Dialog, DialogReply, Embedder, StorageArea};
 use crate::fields;
 use crate::frames::Request;
 use crate::input::{Popup, byte_at, units_at};
-use crate::network::{Answer, Order, Policy, Purpose};
+use crate::network::{Answer, Arrival, Order, Policy, Purpose};
 use codec::CODEC;
 use crypto::CRYPTO;
 pub(crate) use crypto::finished as sum_arrived;
@@ -145,7 +145,7 @@ fn path_arg(ctx: &mut Context, value: &Value) -> JsResult<Vec<RuleId>> {
 }
 
 /// Lo que recibe quien pidió algo: dirección, estado, tipo, codificación, cabeceras y contenido.
-pub(super) fn answer_object(ctx: &mut Context, answer: &Answer) -> JsResult {
+fn answer_object(ctx: &mut Context, answer: &Answer) -> JsResult {
     let mut headers = Vec::with_capacity(answer.headers.len());
     for (name, value) in &answer.headers {
         let pair = vec![name.as_str().into(), value.as_str().into()];
@@ -160,8 +160,22 @@ pub(super) fn answer_object(ctx: &mut Context, answer: &Answer) -> JsResult {
     object.set(ctx, "mime", text_or_null(answer.mime.as_ref()))?;
     object.set(ctx, "charset", text_or_null(answer.charset.as_ref()))?;
     object.set(ctx, "headers", headers)?;
-    object.set(ctx, "body", JsString::from_latin1(&answer.body))?;
+    object.set(ctx, "length", answer.length.map_or(Value::Null, |length| (length as f64).into()))?;
     Ok(object.into())
+}
+
+/// Lo que ha llegado, como lo recibe quien lo ha pedido: el principio de la respuesta o `null`, más contenido, si ya no hay más y, si se ha cortado,
+/// el motivo.
+pub(super) fn arrival_args(ctx: &mut Context, arrival: Arrival) -> JsResult<[Value; 4]> {
+    let is_last = arrival.is_last();
+    let (head, body, why) = match arrival {
+        Arrival::Whole(Ok(answer)) | Arrival::Begun(answer) => (answer_object(ctx, &answer)?, answer.body, None),
+        Arrival::More(body) => (Value::Null, body, None),
+        Arrival::Over(Ok(())) => (Value::Null, Vec::new(), None),
+        Arrival::Whole(Err(why)) | Arrival::Over(Err(why)) => (Value::Null, Vec::new(), Some(why)),
+    };
+    let why = why.map_or(Value::Undefined, Value::from);
+    Ok([head, JsString::from_latin1(&body).into(), is_last.into(), why])
 }
 
 /// El constructor de `HTMLElement`: solo sirve para las clases que registra la página.

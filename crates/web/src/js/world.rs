@@ -24,7 +24,7 @@ use crate::embedder::Embedder;
 use crate::frames::{Place, Pulse};
 use crate::input::Popup;
 use crate::live::Live;
-use crate::network::{Order, Outcome, Purpose};
+use crate::network::{Arrival, Order, Purpose};
 use crate::workers::WorkerNews;
 
 /// Lo que puede estar un guion sin devolver el control antes de que se le corte.
@@ -77,7 +77,8 @@ pub(super) struct Timer {
 
 /// Lo que espera una respuesta de la red.
 pub(super) enum Waiting {
-    /// Una función de JavaScript, que recibe un objeto con la respuesta o `null` y un texto.
+    /// Una función de JavaScript, a la que se llama cada vez que llega algo: con el principio de la respuesta o `null`, más contenido, si ya no hay
+    /// más y, si se ha cortado, el motivo.
     Call(Object),
     /// El de un `Worker` que se está creando.
     Worker(u32),
@@ -603,8 +604,25 @@ impl World {
         self.request(order, waiting)
     }
 
-    /// Entrega una respuesta a quien la espera.
-    pub fn answer(&self, ctx: &mut Context, id: u64, outcome: Outcome) {
+    /// Entrega lo que ha llegado a quien lo espera.
+    pub fn arrive(&self, ctx: &mut Context, id: u64, arrival: Arrival) {
+        let caller = match self.waiting.borrow().get(&id) {
+            Some(Waiting::Call(function)) => Some(function.clone()),
+            _ => None,
+        };
+        if let Some(function) = caller {
+            if arrival.is_last() {
+                let finished = self.waiting.borrow_mut().remove(&id);
+                drop(finished);
+            }
+            self.run(ctx, |ctx| {
+                let args = super::natives::arrival_args(ctx, arrival)?;
+                function.call(ctx, &Value::Undefined, &args).map(drop)
+            });
+            return;
+        }
+        // Lo demás se pide entero.
+        let Arrival::Whole(outcome) = arrival else { return };
         let Some(waiting) = self.waiting.borrow_mut().remove(&id) else { return };
         match waiting {
             Waiting::Script(node) => super::script::arrived(ctx, node, outcome),
@@ -619,15 +637,7 @@ impl World {
                 });
             }
             Waiting::Worker(worker) => super::workers::script_arrived(ctx, self, worker, outcome),
-            Waiting::Call(function) => {
-                self.run(ctx, |ctx| {
-                    let args = match outcome {
-                        Ok(answer) => [super::natives::answer_object(ctx, &answer)?, Value::Undefined],
-                        Err(message) => [Value::Null, Value::from(message)],
-                    };
-                    function.call(ctx, &Value::Undefined, &args).map(drop)
-                });
-            }
+            Waiting::Call(_) => {}
         }
     }
 

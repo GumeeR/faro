@@ -108,6 +108,8 @@ pub struct Answer {
     pub charset: Option<String>,
     /// Las cabeceras de la respuesta, en minúsculas.
     pub headers: Vec<(String, String)>,
+    /// Cuánto ocupa el contenido, si se sabe antes de tenerlo.
+    pub length: Option<u64>,
     /// El contenido.
     pub body: Vec<u8>,
 }
@@ -116,8 +118,8 @@ impl Answer {
     /// Un contenido que no viene de un servidor.
     pub fn local(url: Url, mime: Option<&str>, body: Vec<u8>) -> Answer {
         let mime = mime.map(str::to_owned);
-        let (status_text, kind) = ("OK".to_owned(), "basic");
-        Answer { url, status: 200, status_text, kind, mime, charset: None, headers: Vec::new(), body }
+        let (status_text, kind, length) = ("OK".to_owned(), "basic", Some(body.len() as u64));
+        Answer { url, status: 200, status_text, kind, mime, charset: None, headers: Vec::new(), length, body }
     }
 
     /// El servidor ha dado lo que se le pedía.
@@ -128,6 +130,43 @@ impl Answer {
 
 /// El resultado de una petición. El error es un texto para una persona.
 pub type Outcome = Result<Answer, String>;
+
+/// Lo que llega de una respuesta: ella entera o, a quien quiere cada trozo en cuanto lo hay, por partes.
+#[derive(PartialEq, Debug)]
+pub(crate) enum Arrival {
+    /// Entera, o por qué no ha podido ser.
+    Whole(Outcome),
+    /// El principio, con lo que ya haya de su contenido.
+    Begun(Answer),
+    /// Más contenido.
+    More(Vec<u8>),
+    /// No hay más. Lleva el motivo si es que se ha cortado.
+    Over(Result<(), String>),
+}
+
+impl Arrival {
+    /// Detrás no viene nada.
+    pub fn is_last(&self) -> bool {
+        matches!(self, Arrival::Whole(_) | Arrival::Over(_))
+    }
+
+    /// Añade lo que ha llegado a continuación, para contarlo de una vez. Lo devuelve si hay que contarlo aparte.
+    pub fn join(&mut self, next: Arrival) -> Option<Arrival> {
+        match (&mut *self, next) {
+            (Arrival::Begun(Answer { body, .. }) | Arrival::More(body), Arrival::More(bytes)) => {
+                body.extend_from_slice(&bytes);
+                None
+            }
+            (Arrival::Begun(_), Arrival::Over(Ok(()))) => {
+                if let Arrival::Begun(answer) = std::mem::replace(self, Arrival::Over(Ok(()))) {
+                    *self = Arrival::Whole(Ok(answer));
+                }
+                None
+            }
+            (_, next) => Some(next),
+        }
+    }
+}
 
 /// Quien sabe conseguir cosas. Puede contestar antes de volver o mucho después y desde otro hilo.
 pub trait Network {
@@ -186,17 +225,37 @@ pub type SocketSink = Box<dyn FnMut(SocketEvent) + Send>;
 /// A quién se da una respuesta según llega.
 pub type StreamSink = Box<dyn FnMut(Event) + Send>;
 
-/// Por dónde se contesta a una petición.
+/// Por dónde se contesta a una petición: de una vez, con [`send`](Self::send), o según llega, con [`begin`](Self::begin), [`more`](Self::more) y
+/// [`finish`](Self::finish). A quien la quiere entera no se le da nada hasta el final.
 pub struct Reply {
     id: u64,
-    sender: Option<Sender<(u64, Outcome)>>,
+    sender: Option<Sender<(u64, Arrival)>>,
     wake: Arc<dyn Fn() + Send + Sync>,
     watch: Option<Box<dyn FnOnce(&Outcome) + Send>>,
+    canceller: Canceller,
+    /// Quien espera quiere cada trozo en cuanto llega.
+    is_eager: bool,
+    /// Ya tiene el principio.
+    is_begun: bool,
+    /// Lo que ha llegado. Si nadie lo quiere entero, sin el contenido.
+    so_far: Option<Answer>,
 }
 
 impl Reply {
-    pub(crate) fn new(id: u64, sender: Sender<(u64, Outcome)>, wake: Arc<dyn Fn() + Send + Sync>) -> Reply {
-        Reply { id, sender: Some(sender), wake, watch: None }
+    pub(crate) fn new(id: u64, sender: Sender<(u64, Arrival)>, wake: Arc<dyn Fn() + Send + Sync>) -> Reply {
+        let (sender, canceller) = (Some(sender), Canceller::default());
+        Reply { id, sender, wake, watch: None, canceller, is_eager: false, is_begun: false, so_far: None }
+    }
+
+    /// La misma, para quien quiere cada trozo en cuanto llega.
+    pub(crate) fn eager(mut self) -> Reply {
+        self.is_eager = true;
+        self
+    }
+
+    /// Se cancela si la página ya no quiere la respuesta. Quien contesta puede dejar de traerla.
+    pub fn canceller(&self) -> &Canceller {
+        &self.canceller
     }
 
     /// La misma, enseñando antes el resultado a otro. Sirve para grabar lo que recibe una página.
@@ -207,24 +266,59 @@ impl Reply {
 
     /// Entrega el resultado y avisa a la página.
     pub fn send(mut self, outcome: Outcome) {
-        self.deliver(outcome);
+        self.end(outcome);
     }
 
-    fn deliver(&mut self, outcome: Outcome) {
+    /// Entrega el principio de una respuesta, con lo que ya haya de su contenido.
+    pub fn begin(&mut self, answer: Answer) {
+        if self.is_eager {
+            self.is_begun = true;
+            self.post(Arrival::Begun(answer.clone()));
+        }
+        self.so_far = Some(answer);
+    }
+
+    /// Entrega otro trozo del contenido. Falso si ya no queda nadie que lo quiera.
+    pub fn more(&mut self, bytes: Vec<u8>) -> bool {
+        let is_kept = !self.is_eager || self.watch.is_some();
+        if let Some(answer) = self.so_far.as_mut().filter(|_| is_kept) {
+            answer.body.extend_from_slice(&bytes);
+        }
+        !self.is_eager || self.post(Arrival::More(bytes))
+    }
+
+    /// Dice que ya no hay más, porque se ha acabado o por ese motivo.
+    pub fn finish(mut self, result: Result<(), String>) {
+        let answer = self.so_far.take().ok_or_else(|| ABANDONED.to_owned());
+        self.end(result.and(answer));
+    }
+
+    fn end(&mut self, outcome: Outcome) {
         if let Some(watch) = self.watch.take() {
             watch(&outcome);
         }
-        if let Some(sender) = self.sender.take()
-            && sender.send((self.id, outcome)).is_ok()
-        {
+        self.post(if self.is_begun { Arrival::Over(outcome.map(drop)) } else { Arrival::Whole(outcome) });
+        self.sender = None;
+    }
+
+    /// Falso si no hay nadie esperando.
+    fn post(&self, arrival: Arrival) -> bool {
+        let is_heard = self.sender.as_ref().is_some_and(|sender| sender.send((self.id, arrival)).is_ok());
+        if is_heard {
             (self.wake)();
         }
+        is_heard
     }
 }
 
+/// Por qué falla una respuesta que nadie ha llegado a dar.
+const ABANDONED: &str = "la petición se ha abandonado";
+
 impl Drop for Reply {
     fn drop(&mut self) {
-        self.deliver(Err("la petición se ha abandonado".to_owned()));
+        if self.sender.is_some() {
+            self.end(Err(ABANDONED.to_owned()));
+        }
     }
 }
 
@@ -317,12 +411,61 @@ mod tests {
         assert_eq!(data("data:sin-coma"), None);
     }
 
+    /// Lo que recibe quien espera una respuesta que se contesta así.
+    fn received(is_eager: bool, answer: impl FnOnce(Reply)) -> Vec<Arrival> {
+        let (sender, receiver) = std::sync::mpsc::channel();
+        let reply = Reply::new(7, sender, Arc::new(|| {}));
+        answer(if is_eager { reply.eager() } else { reply });
+        receiver.into_iter().map(|(id, arrival)| (assert_eq!(id, 7), arrival).1).collect()
+    }
+
+    fn some(body: &str) -> Answer {
+        let url = Url::parse("https://a.test/").expect("es una dirección");
+        Answer { length: None, ..Answer::local(url, None, body.as_bytes().to_vec()) }
+    }
+
     #[test]
     fn una_respuesta_perdida_es_un_fallo() {
-        let (sender, receiver) = std::sync::mpsc::channel();
-        drop(Reply::new(7, sender, Arc::new(|| {})));
-        let (id, outcome) = receiver.recv().expect("ha contestado");
-        assert_eq!(id, 7);
-        assert!(outcome.is_err());
+        for is_eager in [false, true] {
+            assert!(matches!(&received(is_eager, drop)[..], [Arrival::Whole(Err(_))]));
+        }
+        let lost = |mut reply: Reply| reply.begin(some("a"));
+        assert!(matches!(&received(false, lost)[..], [Arrival::Whole(Err(_))]));
+        assert!(matches!(&received(true, lost)[..], [Arrival::Begun(_), Arrival::Over(Err(_))]));
+    }
+
+    #[test]
+    fn a_trozos_o_entera() {
+        let tell = |mut reply: Reply| {
+            reply.begin(some("a"));
+            assert!(reply.more(b"b".to_vec()) && reply.more(b"c".to_vec()));
+            reply.finish(Ok(()));
+        };
+        assert_eq!(received(false, tell), [Arrival::Whole(Ok(some("abc")))]);
+        let more = |text: &str| Arrival::More(text.as_bytes().to_vec());
+        assert_eq!(received(true, tell), [Arrival::Begun(some("a")), more("b"), more("c"), Arrival::Over(Ok(()))]);
+        // Quien mira la quiere entera, aunque el otro la reciba a trozos.
+        for is_eager in [false, true] {
+            let (sender, seen) = std::sync::mpsc::channel();
+            let watch = move |outcome: &Outcome| sender.send(outcome.clone()).expect("alguien mira");
+            received(is_eager, |reply| tell(reply.watched(watch)));
+            assert_eq!(seen.recv().expect("lo ha visto"), Ok(some("abc")));
+        }
+    }
+
+    #[test]
+    fn lo_seguido_se_cuenta_de_una_vez() {
+        let more = |text: &str| Arrival::More(text.as_bytes().to_vec());
+        let mut first = Arrival::Begun(some("a"));
+        assert_eq!(first.join(more("b")), None);
+        assert_eq!(first, Arrival::Begun(some("ab")));
+        // Si se corta, hay que contar antes lo que sí llegó.
+        assert_eq!(first.join(Arrival::Over(Err("x".to_owned()))), Some(Arrival::Over(Err("x".to_owned()))));
+        assert_eq!(first.join(Arrival::Over(Ok(()))), None);
+        assert_eq!(first, Arrival::Whole(Ok(some("ab"))));
+        let mut second = more("a");
+        assert_eq!(second.join(more("b")), None);
+        assert_eq!(second.join(Arrival::Over(Ok(()))), Some(Arrival::Over(Ok(()))));
+        assert_eq!(second, more("ab"));
     }
 }

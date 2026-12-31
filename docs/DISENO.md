@@ -78,6 +78,10 @@ cientos de funciones nativas sería un fallo imposible de reproducir.
 se dibuja con un hueco y `Window::present` pone la imagen en una capa del sistema por debajo. Un fotograma nuevo no obliga a dibujar nada, salvo lo que
 haya encima con `backdrop-filter`. Los que se mezclan, se giran o se tapan entre ellos se dibujan como una imagen más. Dibujarlos todos costaba entre 15 y 25 veces más.
 
+**Y tampoco por la página.** Al dibujar, la pestaña se apunta en el `Screen` de cada vídeo que ha dejado fuera, y desde entonces su hilo avisa derecho a la ventana,
+que coge de ahí la última imagen. Un guion que tiene la página ocupada tres segundos ya no congela el vídeo. La página solo se entera de las imágenes que le hacen
+falta: si cambian de medidas, si lleva los controles encima o si tiene que pintarlas ella.
+
 **El código que nadie usa no ocupa sitio.** Una web trae megas de JavaScript y llama a una pequeña parte. Cada función se analiza al leer el programa y se
 compila la primera vez que se llama; si en dos segundos nadie la ha llamado, se suelta su árbol y se guarda solo dónde está escrita. Si hace falta más
 tarde, se vuelve a leer de ahí. Las pruebas ejecutan todos los programas también así, con cada función leída dos veces.
@@ -94,6 +98,11 @@ los literales, puestos de las variables, traducciones) lleva el número del mund
 **Un hilo para la página, varios para lo demás.** DOM, estilos, maquetación y JavaScript viven en un hilo. La red va en hilos
 aparte y contesta por canales. El rasterizado se reparte por baldosas con hilos de `std::thread::scope`, así que la lista de
 dibujo solo contiene datos `Send + Sync` (imágenes y fuentes en `Arc`).
+
+**A un guion, la respuesta le llega según llega.** Quien contesta a una petición lo hace por un `Reply`: el principio, los trozos y el final. Las hojas de estilo, las
+imágenes y los guiones lo reciben junto cuando está entero; `fetch` y `XMLHttpRequest`, cada parte en cuanto la hay. En JavaScript el contenido se reparte en ramas, una
+por copia (`clone`), y cuando ninguna quiere más se corta la descarga. Si la página está ocupada, lo que se acumula se le da de una vez. Lo que ve una página en cada
+paso está copiado de Chromium. Está en `crates/web/src/network.rs` y en `prelude/network.js`.
 
 **Un montón de JavaScript por origen, un mundo por documento.** Cada `<iframe>` tiene su documento y su ámbito global (`Realm`).
 Los del mismo origen comparten `Context`, de modo que `contentDocument` es el documento de verdad; los de orígenes distintos están

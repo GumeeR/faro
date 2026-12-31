@@ -52,7 +52,7 @@ impl Online {
             request.body = Some(Arc::from(body));
         }
         let Response { head, body, .. } = client.load_unless(canceller, request).map_err(|error| error.to_string())?;
-        Ok(answer(&head, body, false))
+        Ok(Answer { body, ..answer(&head, false) })
     }
 }
 
@@ -65,22 +65,35 @@ impl Drop for Online {
 impl Network for Online {
     fn start(&self, order: Order, reply: Reply) {
         let is_script = order.purpose == Purpose::Fetch;
-        let (mut head, mut body, mut reply) = (None, Vec::new(), Some(reply));
         let is_done = Arc::new(AtomicBool::new(false));
-        let done = is_done.clone();
-        let canceller = self.client.start(request(order), move |event| {
+        let canceller = reply.canceller().clone();
+        let (done, theirs) = (is_done.clone(), canceller.clone());
+        let (mut reply, mut is_hidden) = (Some(reply), false);
+        self.client.start_unless(&canceller, request(order), move |event| {
             done.store(matches!(event, Event::End | Event::Failed(_)), Ordering::Relaxed);
             match event {
-                Event::Response(new) => head = Some(new),
-                Event::Data(data) => body.extend_from_slice(&data),
+                Event::Response(head) => {
+                    is_hidden = is_script && matches!(head.visibility, Visibility::Opaque | Visibility::OpaqueRedirect);
+                    if let Some(reply) = &mut reply {
+                        reply.begin(answer(&head, is_script));
+                    }
+                }
+                Event::Data(data) => {
+                    // Lo que un guion no puede leer no se le da.
+                    let data = if is_hidden { Vec::new() } else { data };
+                    // El documento que lo ha pedido puede haberse ido ya.
+                    if reply.as_mut().is_some_and(|reply| !reply.more(data)) {
+                        theirs.cancel();
+                    }
+                }
                 Event::End => {
-                    if let (Some(reply), Some(head)) = (reply.take(), head.take()) {
-                        reply.send(Ok(answer(&head, std::mem::take(&mut body), is_script)));
+                    if let Some(reply) = reply.take() {
+                        reply.finish(Ok(()));
                     }
                 }
                 Event::Failed(error) => {
                     if let Some(reply) = reply.take() {
-                        reply.send(Err(error.to_string()));
+                        reply.finish(Err(error.to_string()));
                     }
                 }
             }
@@ -188,14 +201,16 @@ fn request(order: Order) -> Request {
     request
 }
 
-/// Lo que ha llegado, como lo quiere la página. Un guion solo ve lo que le deje el servidor.
-fn answer(head: &ResponseHead, body: Vec<u8>, is_script: bool) -> Answer {
-    let (kind, is_hidden) = match head.visibility {
-        Visibility::Basic => ("basic", false),
-        Visibility::Cors => ("cors", false),
-        Visibility::Opaque => ("opaque", true),
-        Visibility::OpaqueRedirect => ("opaqueredirect", true),
+/// El principio de lo que ha llegado, como lo quiere la página. Un guion solo ve lo que le deje el servidor.
+fn answer(head: &ResponseHead, is_script: bool) -> Answer {
+    let kind = match head.visibility {
+        Visibility::Basic => "basic",
+        Visibility::Cors => "cors",
+        Visibility::Opaque => "opaque",
+        Visibility::OpaqueRedirect => "opaqueredirect",
     };
+    // La longitud que se declara es la de lo que viaja, que si va comprimido no es la del contenido.
+    let is_packed = head.headers.get("content-encoding").is_some();
     let seen = if is_script { head.visible_to_script() } else { head.clone() };
     let mime = seen.content_type();
     Answer {
@@ -206,6 +221,7 @@ fn answer(head: &ResponseHead, body: Vec<u8>, is_script: bool) -> Answer {
         mime: mime.as_ref().map(|m| m.essence().to_owned()),
         charset: mime.as_ref().and_then(|m| m.parameter("charset")).map(str::to_owned),
         headers: seen.headers.iter().map(|(name, value)| (name.to_ascii_lowercase(), value.to_owned())).collect(),
-        body: if is_script && is_hidden { Vec::new() } else { body },
+        length: head.content_length().filter(|_| !is_packed),
+        body: Vec::new(),
     }
 }

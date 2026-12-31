@@ -15,6 +15,12 @@
   borde o un texto puede quedar un píxel más arriba o más abajo que antes.
 
 ### Correcciones
+- **El vídeo se congelaba mientras la página estaba ocupada**: en los directos de Twitch, hasta tres segundos cada medio minuto. Su imagen va ahora directa a la
+  ventana.
+- **`fetch` no contestaba hasta tener la respuesta entera**, y `XMLHttpRequest` solo avisaba al final. Ahora entregan cada trozo en cuanto llega. Los
+  directos ya no se cortan porque una descarga vaya lenta, y las webs que escriben poco a poco se ven escribir.
+- Dejar una petición a medias, o quitar el marco que la había hecho, no cortaba la descarga, que seguía gastando red.
+- `XMLHttpRequest` no se podía volver a usar sin esperar a que acabara la petición anterior.
 - El fondo de una fila de tabla desaparecía al salir ella de la ventana, aunque una de sus celdas siguiera a la vista.
 - Lo que `overflow` tenía que cortar se salía dentro de un elemento con `clip-path`.
 - Los desenfoques, las sombras y los cristales se cortaban si había algo recortado dentro.

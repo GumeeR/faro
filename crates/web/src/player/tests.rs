@@ -1,11 +1,12 @@
 use faro_paint::Film as _;
 use std::path::Path;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use faro_media::{SECOND, Time};
 
-use super::{Download, Feed, News, Placing, Player};
+use super::{Download, Feed, News, Placing, Player, Screen};
 
 fn clip(name: &str) -> Vec<u8> {
     std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("../media/tests/datos").join(name))
@@ -56,7 +57,7 @@ impl Bench {
 
     /// Lo que se ve: el color medio de cada cuarto de la imagen.
     fn picture(&self) -> Vec<u32> {
-        let picture = self.player.shown.as_ref().and_then(|shown| shown.bitmap()).expect("hay imagen");
+        let picture = self.player.picture().and_then(|shown| shown.bitmap()).expect("hay imagen");
         assert_eq!((picture.width(), picture.height()), (160, 90));
         picture
             .pixels()
@@ -193,7 +194,7 @@ fn se_cambia_de_calidad_sin_parar() {
     while !bench.news.contains(&News::Ended) && start.elapsed() < Duration::from_secs(5) {
         while let Some(news) = bench.player.next() {
             if news == News::Frame {
-                widths.push(bench.player.shown.as_ref().map_or(0, |shown| shown.size().0));
+                widths.push(bench.player.size.map_or(0, |size| size.0));
             }
             bench.news.push(news);
         }
@@ -207,4 +208,37 @@ fn se_cambia_de_calidad_sin_parar() {
     let state = shared.lock();
     let (seen, skipped) = (state.shown_frames, state.dropped_frames);
     assert_eq!(seen + skipped, 50, "{seen} vistas y {skipped} saltadas");
+}
+
+#[test]
+fn quien_pone_la_imagen_no_pasa_por_la_pagina() {
+    let mut bench = Bench::new("h264-final.mp4");
+    bench.wait("la primera imagen", |news| *news == News::Frame);
+    let picture: Arc<dyn faro_paint::Film> = bench.player.picture().expect("hay imagen");
+    let screen = Screen::of(&picture).expect("es de un vídeo");
+    let first = screen.latest().expect("hay imagen");
+    let seen = Arc::new(AtomicUsize::new(0));
+    let count = seen.clone();
+    screen.watch(move || {
+        count.fetch_add(1, Ordering::Relaxed);
+    });
+
+    bench.play(true);
+    bench.wait("el final", |news| *news == News::Ended);
+    let shown = bench.player.shared().lock().shown_frames as usize;
+    assert!(shown > 10, "solo {shown}");
+    // La primera ya estaba, y a la página no se le ha contado ninguna más.
+    assert_eq!((seen.load(Ordering::Relaxed), bench.frames), (shown - 1, 1));
+    let last = screen.latest().expect("hay imagen");
+    assert!(!Arc::ptr_eq(&first, &last), "no ha cambiado");
+
+    // Si encima hay controles, la página se entera también; y al dejar de mirar, vuelve a encargarse ella, empezando por la que hay.
+    bench.player.shared().lock().is_followed = true;
+    bench.player.seek(0);
+    bench.wait("el salto", |news| *news == News::Seeked);
+    assert_eq!((seen.load(Ordering::Relaxed), bench.frames), (shown, 2));
+    screen.unwatch();
+    bench.wait("la que hay", |news| *news == News::Frame);
+    screen.unwatch();
+    assert!(!bench.player.has_news(), "solo lo cuenta una vez");
 }

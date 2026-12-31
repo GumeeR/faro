@@ -102,7 +102,7 @@ pub(super) const NETWORK: &[(&str, NativeFn)] = &[
         Ok(moved.map_or(Value::Null, |frame| frame.id.into()))
     }),
     ("fetch", |ctx, _, args| {
-        // (dirección, método, cabeceras, cuerpo o null, función)
+        // (dirección, método, cabeceras, cuerpo o null, función, condiciones): un número para cortarla
         let (href, method) = (text(ctx, args, 0)?, text(ctx, args, 1)?);
         let mut headers = Vec::new();
         for pair in ctx.list_from_iterable(args.arg(2))? {
@@ -122,9 +122,10 @@ pub(super) const NETWORK: &[(&str, NativeFn)] = &[
         Ok((world.request(order, Waiting::Call(callback)) as f64).into())
     }),
     ("abort", |ctx, _, args| {
-        let id = number(ctx, args, 0)? as u64;
-        let removed = world(ctx).waiting.borrow_mut().remove(&id);
+        let (id, world) = (number(ctx, args, 0)? as u64, world(ctx));
+        let removed = world.waiting.borrow_mut().remove(&id);
         drop(removed);
+        world.core.borrow().abort(id);
         Ok(Value::Undefined)
     }),
     ("cookies", |ctx, _, _| Ok(world(ctx).core.borrow().cookies().into())),

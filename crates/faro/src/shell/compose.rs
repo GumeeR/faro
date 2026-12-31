@@ -67,17 +67,10 @@ impl Browser {
         }
     }
 
-    /// Los vídeos de la página, colocados en la ventana.
+    /// Los vídeos de la página colocados en la ventana, cada uno con su última imagen.
     pub(super) fn films(&self) -> Vec<Film> {
         let top = self.top_row() as f64;
-        let down = |film: &Film| Film {
-            frame: film.frame.clone(),
-            rect: {
-                let [x, y, w, h] = film.rect;
-                [x, y + top, w, h]
-            },
-        };
-        self.tab().map(|tab| tab.films.iter().map(down).collect()).unwrap_or_default()
+        self.tab().map(|tab| tab.films.iter().filter_map(|film| film.now(top)).collect()).unwrap_or_default()
     }
 }
 

@@ -94,16 +94,17 @@ fn hear_worker(tree: &Rc<Tree>, frame: u32, id: u32, news: WorkerNews) {
             }
             Ok(())
         }),
-        WorkerNews::Order(order, reply) => {
+        WorkerNews::Order(both) => {
+            let (order, reply) = *both;
             if order.url.scheme() != "blob" {
-                tree.network.start(*order, reply);
+                tree.network.start(order, reply);
                 return;
             }
             queue(tree, frame, move |ctx, world| {
                 match super::frames::blob(ctx, world, order.url.clone()) {
                     Some(answer) => reply.send(Ok(answer)),
                     // Puede ser de quien creó a su vez a este `Worker`.
-                    None if world.place.tree.inside.is_some() => world.place.tree.network.start(*order, reply),
+                    None if world.place.tree.inside.is_some() => world.place.tree.network.start(order, reply),
                     None => reply.send(Err("no existe".to_owned())),
                 }
                 Ok(())

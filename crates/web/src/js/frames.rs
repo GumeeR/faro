@@ -302,6 +302,7 @@ pub(crate) fn unload(ctx: &mut Context, world: &Rc<World>) {
     let frames = world.frame_callbacks.take();
     let waiting = world.waiting.take();
     world.live.forget_all();
+    world.core.borrow_mut().hang_up();
     world.place.tree.stop_workers(world.place.frame.id);
     drop((tasks, timers, frames, waiting));
 }

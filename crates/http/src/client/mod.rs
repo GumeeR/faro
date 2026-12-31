@@ -103,11 +103,16 @@ impl Client {
     /// Es la forma más cómoda de llevar muchas peticiones a un solo canal: `move |event| drop(channel.send((id, event)))`. Después de
     /// cancelar, el último suceso es un [`Failed`](Event::Failed) de clase [`Cancelled`](crate::ErrorKind::Cancelled).
     pub fn start(&self, request: Request, sink: impl FnMut(Event) + Send + 'static) -> Canceller {
-        let (inner, canceller, priority) = (self.0.clone(), Canceller::new(), request.priority);
-        let theirs = canceller.clone();
+        let canceller = Canceller::new();
+        self.start_unless(&canceller, request, sink);
+        canceller
+    }
+
+    /// Como [`start`](Self::start), con algo que ya se tiene para cancelarla: puede hacer falta antes de haber empezado.
+    pub fn start_unless(&self, canceller: &Canceller, request: Request, sink: impl FnMut(Event) + Send + 'static) {
+        let (inner, theirs, priority) = (self.0.clone(), canceller.clone(), request.priority);
         let mut sink = Guarded { sink, is_finished: false };
         self.0.workers.run(priority, move || load::run(&inner, request, &theirs, &mut |event| sink.send(event)));
-        canceller
     }
 
     /// Hace una petición y espera a tener la respuesta entera.

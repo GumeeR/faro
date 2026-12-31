@@ -89,7 +89,8 @@ impl Browser {
         let Some(tab) = self.tab() else { return };
         let Some(mut page) = tab.frame.as_ref().map(|sheet| sheet.surface.clone()) else { return };
         let width = page.width() as usize;
-        tab.films.iter().for_each(|film| film.lay_under(page.pixels_mut().as_flattened_mut(), width));
+        let films = tab.films.iter().filter_map(|film| film.now(0.0));
+        films.for_each(|film| film.lay_under(page.pixels_mut().as_flattened_mut(), width));
         let image = page.to_image();
         let Some(path) = pick_save_path("captura.png") else { return };
         let done = std::fs::write(&path, faro_image::png::encode(&image));

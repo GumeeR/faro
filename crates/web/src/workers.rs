@@ -19,7 +19,7 @@ use crate::database::Vault;
 use crate::frames::{Tree, WorkerSetup};
 use crate::js::{ConsoleLine, Hub, Parcel};
 use crate::mailbox::Mailbox;
-use crate::network::{Network, Order, Outcome, Reply, Socket, SocketSink, StreamSink};
+use crate::network::{Arrival, Network, Order, Outcome, Reply, Socket, SocketSink, StreamSink};
 use crate::page::Options;
 
 /// Cuántos puede haber a la vez en todo el programa, y cuántos en una pestaña. Cada uno es un hilo.
@@ -69,7 +69,7 @@ pub(crate) enum WorkerNews {
     },
     Console(Vec<ConsoleLine>),
     /// Algo que tiene que pedir la página en su nombre.
-    Order(Box<Order>, Reply),
+    Order(Box<(Order, Reply)>),
     Ended,
 }
 
@@ -298,7 +298,7 @@ impl Network for Relay {
         match &self.direct {
             // Las de `blob:` solo las conoce quien las ha hecho.
             Some(network) if order.url.scheme() != "blob" => network.start(order, reply),
-            _ => self.line.parent.post(self.line.mail(WorkerNews::Order(Box::new(order), reply))),
+            _ => self.line.parent.post(self.line.mail(WorkerNews::Order(Box::new((order, reply))))),
         }
     }
 
@@ -323,7 +323,8 @@ pub(crate) fn wait_for(tree: &Tree, order: Order) -> Outcome {
     let is_over = || tree.inside.as_ref().is_none_or(Inside::is_over);
     loop {
         match receiver.recv_timeout(Duration::from_millis(50)) {
-            Ok((_, outcome)) => return outcome,
+            Ok((_, Arrival::Whole(outcome))) => return outcome,
+            Ok(_) => {}
             Err(std::sync::mpsc::RecvTimeoutError::Timeout) if !is_over() => {}
             Err(_) => return Err(faro_http::Error::new(ErrorKind::Cancelled, "ya no hace falta").to_string()),
         }

@@ -4,7 +4,7 @@
 
 Un navegador con ventana, pestañas, historial y marcadores, **sin una sola dependencia externa**. Todo lo que hay entre una dirección y los
 píxeles está en este repositorio: TLS, HTTP/2, HTML, CSS, un motor de JavaScript, fuentes, imágenes, maquetación y dibujo. Son 27 crates y
-unas 311.000 líneas de Rust, contando pruebas y tablas de datos.
+unas 312.000 líneas de Rust, contando pruebas y tablas de datos.
 
 ![Una de las páginas de ejemplo, dibujada por Faro](docs/panel.png)
 
@@ -87,7 +87,7 @@ JavaScript, y `openssl`, `zlib` y las herramientas de macOS para el resto. Las r
 esos programas ni conexión.
 
 ```sh
-cargo test --workspace             # 1.600 pruebas y 197 ejemplos de la documentación
+cargo test --workspace             # 1.618 pruebas y 197 ejemplos de la documentación
 herramientas/comprobar.sh          # además, formato, clippy y documentación
 herramientas/comprobar.sh css      # solo una crate
 ```
@@ -101,8 +101,8 @@ están en archivos `diferencias.txt`, cada una con su motivo, y la prueba falla 
 **No tiene:**
 
 - Vídeo con sistema anticopia: Netflix, Disney+ y muchos canales de pago lo exigen y Faro no lo tiene. Lo demás se reproduce: MP4 y WebM con H.264,
-  HEVC, VP9 o AV1, también por trozos, como lo mandan Vimeo o los reproductores de DASH y HLS. No hay Ogg, MP3 suelto, pantalla completa ni ventana
-  flotante, y los subtítulos salen siempre abajo y sin estilos.
+  HEVC, VP9 o AV1, también por trozos, como lo mandan Vimeo, los directos de Twitch o los reproductores de DASH y HLS. No hay Ogg, MP3 suelto,
+  pantalla completa ni ventana flotante, y los subtítulos salen siempre abajo y sin estilos.
 - YouTube: se puede recorrer, pero a veces pide iniciar sesión para comprobar que no eres un robot, y entonces no manda el vídeo.
 - WebGL, WebAssembly, *service workers*, extensiones ni PDF.
 - HTTP/3, ni comprobación de certificados revocados.
@@ -114,8 +114,9 @@ están en archivos `diferencias.txt`, cada una con su motivo, y la prueba falla 
   motor grande: en los programas de `herramientas/velocidad` tarda de media unas cinco veces más que Node, que lleva el motor de Chrome. En un Mac con
   procesador de Intel se queda en el intérprete.
 - **Memoria.** Cada pestaña es un hilo y no un proceso: un fallo del código no se contagia a las demás, pero no hay aislamiento del sistema.
-  Las webs más pesadas pasan de 500 MB, y las que no se miran se duermen: sueltan la página y al volver se abre como estaba. Doce webs
-  reales ocupan unos 2.070 MB despiertas y 430 con once dormidas. Despiertas gastan el doble que en un Chromium.
+  Las webs más pesadas pasan de 500 MB, y un directo de Twitch llega a 1.900. Las que no se miran se duermen: sueltan la página y al volver
+  se abre como estaba. Doce webs reales ocupan unos 2.070 MB despiertas y 430 con once dormidas. Despiertas gastan el doble que en un
+  Chromium.
 - **Descargas.** No enseñan cuánto falta ni se pueden cancelar, y tienen un tope de 256 MB.
 - **Maquetación al cambiar algo.** Se recoloca solo lo que cambia, y lo demás se traslada. No vale donde hay flotantes, columnas o textos con un límite
   de líneas: ahí se vuelve a hacer más, y a veces la página entera.

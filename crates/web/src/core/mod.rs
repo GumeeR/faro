@@ -6,7 +6,7 @@ mod line;
 mod media;
 mod motion;
 
-use faro_base::hash::{HashMap, HashSet};
+use faro_base::hash::HashMap;
 use std::cell::{OnceCell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -21,6 +21,7 @@ use faro_css::{
 };
 use faro_dom::{Document, Mutation, NodeId, QuirksMode, Recording, names};
 use faro_font::FontContext;
+use faro_http::Canceller;
 use faro_layout::{
     BoxId, BoxKind, Changes, ContentSource, LayoutBox, LayoutTree, NaturalSize, ReplacedKind, ScrollOffsets,
     StackingTree, TextMemory, layout_again, layout_changes, unit_metrics,
@@ -35,7 +36,7 @@ use crate::fields::Fields;
 use crate::images::Images;
 use crate::input::Selected;
 use crate::js::Media;
-use crate::network::{Network, Order, Outcome, Purpose, Reply};
+use crate::network::{Arrival, Network, Order, Purpose, Reply};
 use crate::sheets::{Sheets, context, resolver};
 use crate::srcset::{self, Choice};
 use crate::vector::Vector;
@@ -344,10 +345,19 @@ impl Core {
     }
 
     /// Reparte lo que haya llegado. Devuelve lo que no era para ninguna de las partes de aquí.
-    pub fn receive(&mut self) -> Vec<(u64, Outcome)> {
+    pub fn receive(&mut self) -> Vec<(u64, Arrival)> {
         let quirks = self.is_quirky();
-        let mut unclaimed = Vec::new();
-        while let Some((id, outcome)) = self.line.receive() {
+        let mut unclaimed: Vec<(u64, Arrival)> = Vec::new();
+        while let Some((id, arrival)) = self.line.receive() {
+            let Arrival::Whole(outcome) = arrival else {
+                // Lo que pide un guion llega a trozos. Si se han juntado varios, se le dan de una vez.
+                let rest = match unclaimed.last_mut() {
+                    Some((last, before)) if *last == id => before.join(arrival),
+                    _ => Some(arrival),
+                };
+                unclaimed.extend(rest.map(|rest| (id, rest)));
+                continue;
+            };
             let answer = outcome.as_ref().ok();
             let line = &mut self.line;
             let mut start = |url, purpose| line.start(url, purpose);
@@ -365,7 +375,7 @@ impl Core {
                 self.forget_drawings();
                 continue;
             }
-            unclaimed.push((id, outcome));
+            unclaimed.push((id, Arrival::Whole(outcome)));
         }
         unclaimed
     }
@@ -547,6 +557,16 @@ impl Core {
     /// Pide algo por encargo de un guion. Devuelve el número con el que llegará la respuesta.
     pub fn request(&mut self, order: Order, is_background: bool) -> u64 {
         self.line.send(order, is_background)
+    }
+
+    /// Deja a medias una petición de un guion.
+    pub fn abort(&self, id: u64) {
+        self.line.abort(id);
+    }
+
+    /// El documento se va: deja a medias lo que estuviera llegando para sus guiones.
+    pub fn hang_up(&mut self) {
+        self.line.hang_up();
     }
 
     // ------------------------------------------------------------------ preguntas de los guiones

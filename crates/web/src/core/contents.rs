@@ -117,12 +117,12 @@ impl PaintSource for Contents<'_> {
         }
         if let Some(media) = self.core.players.get(&node)
             && self.document.is_html(node, &names::VIDEO)
-            && let Some(shown) = &media.player.shown
+            && let Some(shown) = media.player.picture()
         {
             // Mientras no se haya puesto en marcha se ve el póster, si lo tiene y ha llegado.
             let is_fresh = !media.player.shared().lock().has_played;
             let poster = self.choice(node).filter(|_| is_fresh).and_then(|poster| self.images.picture(&poster.url));
-            return Some(poster.unwrap_or_else(|| Picture::Film(shown.clone())));
+            return Some(poster.unwrap_or_else(|| Picture::Film(shown)));
         }
         self.images.picture(&self.choice(node)?.url)
     }

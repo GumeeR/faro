@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 
 use faro_codec::{AudioDecoder, Error, Frame, Speaker, VideoDecoder};
 use faro_media::{SECOND, Sample, Time, Track};
+use faro_paint::Film as _;
 
 use super::{AUDIO, News, Shared, Shown, State, VIDEO};
 
@@ -391,12 +392,19 @@ impl Engine<'_> {
         }
         if let Some(frame) = found {
             if !turn.is_hidden || !self.has_picture {
-                let picture = Some(Arc::new(Shown::new(frame)));
+                let picture = Arc::new(Shown::new(frame, self.shared));
                 let mut state = self.shared.lock();
-                (state.frame, state.shown_frames) = (picture, state.shown_frames + 1);
+                let is_same_size = state.frame.as_ref().is_some_and(|old| old.size() == picture.size());
+                (state.frame, state.shown_frames) = (Some(picture), state.shown_frames + 1);
                 state.dropped_frames += passed.max(1) - 1;
+                let (watcher, is_followed) = (state.watcher.clone(), state.is_followed);
                 drop(state);
-                self.shared.tell(News::Frame);
+                if watcher.is_none() || is_followed || !is_same_size {
+                    self.shared.tell(News::Frame);
+                }
+                if let Some(watcher) = watcher {
+                    watcher();
+                }
             }
             self.has_picture = true;
             return Duration::ZERO;

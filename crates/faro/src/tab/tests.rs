@@ -510,3 +510,83 @@ fn si_al_despertar_no_hay_red_se_puede_volver_a_intentar() {
     bench.wait("que vuelva", |state, _| (state.title == "n1").then_some(()));
     assert!(bench.state.can_go_back, "conserva por dónde pasó");
 }
+
+/// Una pestaña con esa página, que tiene un vídeo en `/v.mp4`.
+fn with_film(page: &'static str) -> Bench {
+    let clip = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../media/tests/datos/h264-final.mp4");
+    let clip = std::fs::read(clip).expect("está el archivo");
+    Bench::open("https://a.es/", move |request| match request.url.path().as_str() {
+        "/v.mp4" => Served::ok("video/mp4", clip.clone()),
+        _ => html(page),
+    })
+}
+
+#[test]
+fn un_video_sigue_aunque_la_pagina_este_ocupada() {
+    const PAGE: &str = "<title>quieta</title><video src=/v.mp4 autoplay muted loop width=160></video><script>
+        const v = document.querySelector('video'), wait = (ms) => new Promise((done) => setTimeout(done, ms));
+        v.onplaying = async () => {
+            v.onplaying = null;
+            document.title = 'suelta';
+            await wait(700);
+            document.title = 'ocupada';
+            await wait(100);
+            for (const start = performance.now(); performance.now() - start < 800;);
+            document.title = 'libre';
+            await wait(100);
+            v.style.opacity = 0.5;
+            await wait(100);
+            document.title = 'mezclada';
+            await wait(700);
+            document.title = 'fin';
+        };
+    </script>";
+    let mut bench = with_film(PAGE);
+    // Cuántas imágenes recoge la ventana por su cuenta, y cuántas veces se pinta la página, hasta que cambia el título.
+    let mut until = |title: &str| {
+        let (mut films, mut paints) = (0, 0);
+        while bench.state.title != title {
+            let (is_film, is_paint, is_frame) = bench.wait(title, |_, report| {
+                let is_frame = matches!(report, Report::Frame(..));
+                Some((matches!(report, Report::Film), is_frame || matches!(report, Report::Films(..)), is_frame))
+            });
+            films += usize::from(is_film);
+            paints += usize::from(is_paint);
+            if is_frame {
+                // La ventana devuelve el lienzo: sin él no se vuelve a pintar.
+                bench.tell(Command::Presented(Sheet::blank()));
+            }
+        }
+        (films, paints)
+    };
+    until("suelta");
+    // Son 25 por segundo. Con el equipo cargado se salta alguna.
+    let (films, paints) = until("ocupada");
+    assert!(films >= 9 && paints <= 3, "suelta: {films} imágenes y {paints} veces pintada");
+    let (films, paints) = until("libre");
+    assert!(films >= 12 && paints <= 2, "ocupada: {films} imágenes y {paints} veces pintada");
+    // Lo que se mezcla con la página lo tiene que pintar ella.
+    until("mezclada");
+    let (films, paints) = until("fin");
+    assert!(films == 0 && paints >= 9, "mezclada: {films} imágenes y {paints} veces pintada");
+}
+
+#[test]
+fn el_video_vuelve_con_su_pestana() {
+    let mut bench = with_film("<video src=/v.mp4 autoplay muted loop width=160></video>");
+    let is_film = |report: &Report| matches!(report, Report::Film);
+    // Hasta que no se ha enseñado la página, las imágenes no van por su cuenta.
+    bench.tell(Command::Presented(Sheet::blank()));
+    bench.wait("que empiece", |_, report| is_film(report).then_some(()));
+    bench.tell(Command::Show(false));
+    bench.listen(SOON);
+    // Nadie lo ve: como mucho prepara la primera de cada vuelta.
+    let films = count(&bench.listen(SOON), is_film);
+    assert!(films <= 2, "escondida: {films} imágenes");
+    bench.tell(Command::Show(true));
+    bench.tell(Command::Presented(Sheet::blank()));
+    let seen = bench
+        .wait("que vuelva", |_, report| if let Report::Frame(.., films) = report { Some(films.len()) } else { None });
+    assert_eq!(seen, 1, "la ventana lo había olvidado");
+    bench.wait("que siga", |_, report| is_film(report).then_some(()));
+}

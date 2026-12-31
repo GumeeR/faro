@@ -1,5 +1,6 @@
 //! Una pestaña: un hilo con su página, su historial y su lienzo. La interfaz del navegador es otra, con una página propia.
 
+mod films;
 mod host;
 mod naps;
 mod permits;
@@ -21,8 +22,8 @@ use faro_url::Url;
 use faro_web::{
     Answer, Caret, Edit, Modifiers, Mouse, Navigation, Online, Options, Outcome, Page, Popup, STACK_SIZE, Vault,
 };
-use faro_window::Film;
 
+pub(crate) use self::films::Floating;
 use self::host::Host;
 pub(crate) use self::host::{Question, Reply};
 pub(crate) use self::naps::{Nap, Start};
@@ -139,9 +140,11 @@ pub(crate) enum Report {
     State(State),
     /// Lo dibujado, qué píxeles cambian respecto a lo anterior, el cursor de texto y qué parte de la página se ve: por dónde va y cuánto es, de cero
     /// a uno.
-    Frame(Sheet, Option<Rect<i32>>, Option<Caret>, Option<(f32, f32)>, Vec<Film>),
-    /// La página está igual, pero los vídeos que se ven por sus huecos no. El sitio de cada uno cuenta desde la esquina de la página.
-    Films(Vec<Film>),
+    Frame(Sheet, Option<Rect<i32>>, Option<Caret>, Option<(f32, f32)>, Vec<Floating>),
+    /// La página está igual, pero ya no tiene los mismos vídeos en los mismos sitios.
+    Films(Vec<Floating>),
+    /// Alguno de los vídeos que se ven tiene otra imagen. Lo cuenta su hilo, y no el de la página, que puede estar ocupada.
+    Film,
     Cursor(String),
     /// El enlace y la imagen que hay bajo el ratón.
     Hovered(Option<String>, Option<String>),
@@ -256,7 +259,7 @@ struct Tab {
     /// Lo que está enseñando la ventana, con el cursor y la parte de la página que se ve.
     shown: Option<(Arc<Drawing>, Option<Caret>, Option<(f32, f32)>)>,
     /// Los vídeos que tiene puestos la ventana.
-    films: Vec<Film>,
+    films: Vec<Floating>,
     /// Hay que dibujar aunque la página no haya cambiado.
     is_stale: bool,
     state: State,
@@ -756,7 +759,8 @@ impl Tab {
         if !self.is_interface {
             list.float();
         }
-        let films: Vec<Film> = list.floating().filter_map(|(film, rect)| place(film, rect, scale)).collect();
+        let films: Vec<Floating> = list.floating().filter_map(|(film, at)| Floating::new(film, at, scale)).collect();
+        self.show_films(&films);
         let drawing = Arc::new(Drawing { list, scale, size });
         self.caret = self.page.caret().map(|caret| Caret { rect: scaled(caret.rect, self.zoom), ..caret });
         self.is_stale = false;
@@ -778,12 +782,18 @@ impl Tab {
         self.films.clone_from(&films);
         (self.report)(Report::Frame(sheet, changed, self.caret, part, films));
     }
-}
 
-/// Un vídeo, con su sitio en píxeles.
-fn place(film: &Arc<dyn faro_paint::Film>, rect: Rect, scale: f32) -> Option<Film> {
-    let rect = [rect.x, rect.y, rect.width, rect.height].map(|v| f64::from(v) * f64::from(scale));
-    Some(Film { frame: faro_web::film_frame(film)?, rect })
+    /// De las imágenes de estos vídeos se entera la ventana sin pasar por la página. De los que ya no van por su cuenta, vuelve a encargarse ella.
+    fn show_films(&self, films: &[Floating]) {
+        let has = |films: &[Floating], film: &Floating| films.iter().any(|other| other.screen == film.screen);
+        for old in self.films.iter().filter(|old| !has(films, old)) {
+            old.screen.unwatch();
+        }
+        for new in films.iter().filter(|new| !has(&self.films, new)) {
+            let report = self.report.clone();
+            new.screen.watch(move || report(Report::Film));
+        }
+    }
 }
 
 fn scaled(r: Rect, by: f32) -> Rect {

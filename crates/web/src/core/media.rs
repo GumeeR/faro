@@ -4,7 +4,7 @@ use faro_base::{Point, Rect, Size};
 use faro_dom::{NodeId, names};
 use faro_layout::{BoxKind, ReplacedKind};
 use faro_media::SECOND;
-use faro_paint::{Film as _, MediaBar, MediaPart, media_along, media_part_at};
+use faro_paint::{MediaBar, MediaPart, media_along, media_part_at};
 use faro_url::Url;
 
 use super::Core;
@@ -14,6 +14,7 @@ use crate::player::{News, Player};
 impl Core {
     /// Pone un reproductor a un elemento. El que tuviera se para.
     pub fn open_player(&mut self, node: NodeId, player: Player, url: Url) {
+        player.shared().lock().is_followed = self.media_bars.contains_key(&node);
         self.players.insert(node, Media { player, url });
         self.media_changed(node);
     }
@@ -49,7 +50,7 @@ impl Core {
     /// Lo siguiente que haya pasado en alguno. Las imágenes nuevas quedan listas para pintarse.
     pub fn next_media_news(&mut self) -> Option<(NodeId, News)> {
         let (node, news, old) = self.players.iter_mut().find_map(|(node, media)| {
-            let old = media.player.shown.as_ref().map(|shown| shown.size());
+            let old = media.player.size;
             Some((*node, media.player.next()?, old))
         })?;
         match news {
@@ -71,9 +72,8 @@ impl Core {
         if !self.document.is_html(node, &names::VIDEO) {
             return None;
         }
-        let media = self.players.get(&node)?;
-        let shown = media.player.shown.as_ref().map(|shown| shown.size());
-        shown.or_else(|| media.player.shared().lock().size()).filter(|(width, height)| *width > 0 && *height > 0)
+        let player = &self.players.get(&node)?.player;
+        player.size.or_else(|| player.shared().lock().size()).filter(|(width, height)| *width > 0 && *height > 0)
     }
 
     /// Solo cambia lo que se ve dentro.
@@ -95,6 +95,9 @@ impl Core {
             self.media_bars.insert(node, (is_paused, is_muted, volume));
         } else {
             self.media_bars.remove(&node);
+        }
+        if let Some(media) = self.players.get(&node) {
+            media.player.shared().lock().is_followed = is_shown;
         }
         if is_shown || was_shown {
             self.media_moved(node);
