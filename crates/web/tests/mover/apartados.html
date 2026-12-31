@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Apartados que se abren</title>
+<style>
+  body { margin: 0; font: 14px/1.4 sans-serif; }
+  .a { overflow: hidden; height: 0; background: #ffe; } h3 { margin: 0; padding: 6px; background: #dde; border-bottom: 1px solid #99b; } p { margin: 6px; }
+  .barra { height: 3px; background: linear-gradient(90deg, red, green); }
+  ul { columns: 3; margin: 0; }
+</style>
+<main></main>
+<script>
+  for (let i = 0; i < 14; i++) document.querySelector('main').insertAdjacentHTML('beforeend',
+    `<h3>Apartado ${i}</h3><div class="a"><p>Lo de dentro del ${i}</p><div class="barra"></div><p>Y un poco más</p></div><p>Lo de fuera, ${i} veces</p><ul><li>uno<li>dos<li>tres<li>cuatro</ul>`);
+  const parts = document.querySelectorAll('.a');
+  function paso(n) {
+    parts[(n / 6 | 0) % 3].style.height = `${(n % 6) * 11}px`;
+    if (n % 8 === 7) scrollBy(0, n % 16 === 7 ? 25 : -25);
+  }
+</script>

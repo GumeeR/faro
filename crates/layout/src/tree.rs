@@ -10,15 +10,17 @@ use faro_css::values::{
     combined_matrix,
 };
 use faro_css::{ComputedStyle, PseudoElement};
-use faro_dom::{NodeId, NodeMap};
+use faro_dom::{Document, NodeId, NodeMap};
 use faro_font::{Font, Glyph};
 
-use crate::engine::{Edge, Memo};
+use crate::block::Letter;
+use crate::engine::{Edge, Memo, StaticPosition};
 use crate::grid::TrackList;
 use crate::input::{NaturalSize, StyleSource};
 use crate::offsets::TextOffsets;
 use crate::places::Places;
 use crate::scroll::ScrollOffsets;
+use crate::{overflow, stacking};
 
 /// Identifica una caja dentro de su [`LayoutTree`]. Solo significa algo en el árbol del que salió.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
@@ -60,6 +62,38 @@ pub struct LayoutTree {
     pub(crate) is_numbered: bool,
     /// Algún elemento sin caja ha cambiado uno.
     pub(crate) has_loose_counts: bool,
+    /// Hay o ha habido algún elemento con `display: contents`: las cajas de lo que lleva dentro están donde estaría la suya.
+    pub(crate) has_contents: bool,
+    /// Las cajas fuera del flujo, en orden, cada una con su bloque contenedor.
+    pub(crate) adrift: Vec<(BoxId, BoxId)>,
+    /// Las cajas `sticky`, en orden.
+    pub(crate) pegged: Vec<BoxId>,
+    /// Alguna caja puede ser contenedor de consultas.
+    pub(crate) has_query_boxes: bool,
+    /// Las cajas que se han vuelto a colocar, de las que falta saber hasta dónde llega lo que llevan dentro.
+    pub(crate) stale: Vec<BoxId>,
+    /// Lo que el contenedor de cada caja sabe de ella desde la última vez que la colocó entre otros bloques. Ver [`Letter`].
+    pub(crate) letters: Vec<Option<Letter>>,
+}
+
+/// Las cajas a las que se les ha cambiado el estilo sin moverlas. Ver [`LayoutTree::refresh_styles`].
+#[derive(Clone, Default, Debug)]
+pub struct Restyled {
+    /// Cuáles son.
+    pub boxes: Vec<BoxId>,
+    /// Alguna puede haber cambiado de capa: hay que volver a hacer el [`StackingTree`](crate::StackingTree).
+    pub is_reordered: bool,
+}
+
+/// Lo que se sabe de una caja y de lo que lleva dentro con solo mirar los estilos.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub(crate) struct Traits {
+    /// Ver [`Engine::follows_height`](crate::engine::Engine::follows_height).
+    pub follows_height: bool,
+    /// Su ancho depende del alto de su contenedor por un porcentaje: una imagen con `height: 100%`, o quien la contenga con otro.
+    pub passes_height: bool,
+    /// Le puede cambiar algo el alto de su bloque contenedor.
+    pub minds_height: bool,
 }
 
 /// Pseudoelementos que tienen algo que ver con las cajas.
@@ -407,6 +441,11 @@ pub struct LayoutBox {
     pub(crate) pushed: Lu,
     /// Si es `position: sticky`.
     pub sticky: Option<Box<Sticky>>,
+    pub(crate) traits: Traits,
+    /// Dónde habría quedado, si está fuera del flujo.
+    pub(crate) resting: Option<Box<StaticPosition>>,
+    /// Lo que se ve de ella y de lo que lleva dentro, para saber hasta dónde se puede desplazar quien la contiene.
+    pub(crate) seen: Rect<Lu>,
 }
 
 /// Una línea de texto.
@@ -428,6 +467,14 @@ pub struct Line {
 }
 
 impl Line {
+    /// Los estilos de lo que no se pinta con el de su caja.
+    pub(crate) fn styles_mut(&mut self) -> impl Iterator<Item = &mut Arc<ComputedStyle>> {
+        self.items.iter_mut().chain(&mut self.concealed).filter_map(|item| match item {
+            LineItem::Text(text) => text.style.as_mut(),
+            _ => None,
+        })
+    }
+
     /// Mueve la línea con todo lo que contiene, menos las cajas atómicas, que tienen su propia posición.
     pub(crate) fn translate(&mut self, by: Point<Lu>) {
         self.rect = self.rect.translate(by);
@@ -568,6 +615,9 @@ impl LayoutBox {
             columns: None,
             pushed: Lu::ZERO,
             sticky: None,
+            traits: Traits::default(),
+            resting: None,
+            seen: Rect::default(),
         }
     }
 
@@ -724,6 +774,12 @@ impl LayoutTree {
             memos: Vec::new(),
             is_numbered: false,
             has_loose_counts: false,
+            has_contents: false,
+            adrift: Vec::new(),
+            pegged: Vec::new(),
+            has_query_boxes: false,
+            stale: Vec::new(),
+            letters: Vec::new(),
         }
     }
 
@@ -736,6 +792,12 @@ impl LayoutTree {
             memos: Vec::new(),
             is_numbered: false,
             has_loose_counts: false,
+            has_contents: false,
+            adrift: Vec::new(),
+            pegged: Vec::new(),
+            has_query_boxes: false,
+            stale: Vec::new(),
+            letters: Vec::new(),
         }
     }
 
@@ -747,6 +809,11 @@ impl LayoutTree {
     /// La caja de la ventana, de la que cuelgan todas.
     pub fn root(&self) -> BoxId {
         BoxId(0)
+    }
+
+    /// Alguna caja puede ser contenedor de consultas.
+    pub fn has_query_boxes(&self) -> bool {
+        self.has_query_boxes
     }
 
     /// Cuántas cajas hay.
@@ -764,26 +831,93 @@ impl LayoutTree {
         (0..self.boxes.len() as u32).map(BoxId)
     }
 
-    /// Cambia los estilos de las cajas por los de ahora, sin mover nada. Solo vale si lo que ha cambiado no influye en las medidas: un color, un
-    /// `z-index`.
-    pub fn refresh_styles(&mut self, styles: &dyn StyleSource) {
-        let before: Vec<Arc<ComputedStyle>> = self.boxes.iter().map(|b| b.style.clone()).collect();
-        // Los padres van siempre delante de sus hijos, así que al llegar a una caja la que la contiene ya está al día.
-        for i in 0..self.boxes.len() {
-            let own = match self.boxes[i].source {
-                Source::Element(node) => styles.style(node),
-                Source::Pseudo(node, which) => styles.pseudo(node, which),
-                _ => None,
-            };
-            let new = match (own, self.boxes[i].parent.map(BoxId::index)) {
-                (Some(own), _) => own.clone(),
-                (None, None) => continue,
-                // El texto comparte el estilo de lo que lo contiene; lo anónimo lo hereda.
-                (None, Some(parent)) if Arc::ptr_eq(&before[i], &before[parent]) => self.boxes[parent].style.clone(),
-                (None, Some(parent)) if Arc::ptr_eq(&before[parent], &self.boxes[parent].style) => continue,
-                (None, Some(parent)) => Arc::new(ComputedStyle::inheriting(&self.boxes[parent].style)),
-            };
-            self.boxes[i].style = new;
+    /// Cambia los estilos de las cajas de `changed` por los de ahora, sin mover nada. Solo vale si lo que ha cambiado no influye en las medidas: un
+    /// color, un `z-index`. Tienen que estar todos los elementos a los que les ha cambiado, ellos o alguno de sus pseudoelementos.
+    pub fn refresh_styles(&mut self, document: &Document, styles: &dyn StyleSource, changed: &[NodeId]) -> Restyled {
+        let mut done = Restyled::default();
+        if changed.is_empty() {
+            return done;
+        }
+        // Las cajas de sus pseudoelementos y las de su texto están dentro de la suya, menos en estos casos.
+        let is_backdrop = |id: &BoxId| matches!(self[*id].source, Source::Pseudo(_, Pseudo::Backdrop));
+        let has_backdrops = self[self.root()].children.iter().any(is_backdrop);
+        let is_apart = |node: NodeId| {
+            has_backdrops && styles.pseudo(node, Pseudo::Backdrop).is_some()
+                || self.has_contents && self.boxes_of(node).is_empty()
+        };
+        if changed.len() > self.boxes.len() / 8 || changed.iter().any(|node| is_apart(*node)) {
+            for id in self.ids() {
+                let own = self.own_style(id, document, styles).filter(|own| !Arc::ptr_eq(own, &self[id].style));
+                if let Some(own) = own {
+                    self.restyle(id, own, document, styles, &mut done);
+                }
+            }
+        } else {
+            let root = document.document_element(document.root());
+            for node in changed {
+                // La ventana hereda del elemento raíz.
+                let viewport = (root == Some(*node)).then_some(self.root());
+                let own: Vec<BoxId> = viewport.into_iter().chain(self.boxes_of(*node).iter().copied()).collect();
+                for id in own {
+                    if let Some(own) = self.own_style(id, document, styles) {
+                        self.restyle(id, own, document, styles, &mut done);
+                    }
+                }
+            }
+        }
+        if !self.stale.is_empty() {
+            overflow::finish_stale(self);
+        }
+        done
+    }
+
+    /// El estilo que le toca a una caja, si no lo saca de la que la contiene.
+    fn own_style(&self, id: BoxId, document: &Document, styles: &dyn StyleSource) -> Option<Arc<ComputedStyle>> {
+        match self[id].source {
+            Source::Element(node) => styles.style(node).cloned(),
+            Source::Pseudo(node, which) => styles.pseudo(node, which).cloned(),
+            Source::Text(node) => document.flat_parent(node).and_then(|parent| styles.style(parent)).cloned(),
+            Source::Viewport(node) => {
+                let root = document.document_element(node).and_then(|root| styles.style(root));
+                root.map(|style| Arc::new(ComputedStyle::inheriting(style)))
+            }
+            Source::Generated(_) | Source::Anonymous => None,
+        }
+    }
+
+    /// Cambia el estilo de una caja y el de las de dentro que no son de otro elemento.
+    fn restyle(
+        &mut self,
+        id: BoxId,
+        new: Arc<ComputedStyle>,
+        document: &Document,
+        styles: &dyn StyleSource,
+        done: &mut Restyled,
+    ) {
+        let (place, matrix) = (stacking::rank(self, id), self.transform(id));
+        let before = std::mem::replace(&mut self[id].style, new);
+        done.boxes.push(id);
+        done.is_reordered |= stacking::rank(self, id) != place;
+        if self.transform(id) != matrix {
+            // No mueve a las demás, pero puede cambiar hasta dónde se desplaza lo que la contiene.
+            self.stale.extend(overflow::target(self, id));
+        }
+        let b = &mut self[id];
+        for line in &mut b.lines {
+            // Los puntos suspensivos se pintan con el de la caja en la que están las líneas.
+            line.styles_mut().for_each(|style| *style = b.style.clone());
+        }
+        for i in 0..self[id].children.len() {
+            let child = self[id].children[i];
+            if matches!(self[child].source, Source::Element(_)) {
+                continue;
+            }
+            let new = self.own_style(child, document, styles).unwrap_or_else(|| {
+                // Lo generado sin reglas propias comparte el de la caja que lo contiene; lo anónimo lo hereda.
+                let is_shared = Arc::ptr_eq(&self[child].style, &before);
+                if is_shared { self[id].style.clone() } else { Arc::new(ComputedStyle::inheriting(&self[id].style)) }
+            });
+            self.restyle(child, new, document, styles, done);
         }
     }
 
@@ -803,6 +937,14 @@ impl LayoutTree {
         self[parent].children.push(id);
         self[parent].has_inline |= self[id].inline_level;
         id
+    }
+
+    /// Los elementos que se ven como una sola pieza, como una imagen, o que la tienen dentro.
+    pub fn replaced_elements(&self) -> impl Iterator<Item = NodeId> {
+        self.boxes.iter().filter_map(|b| match (&b.kind, b.source) {
+            (BoxKind::Replaced(_), Source::Element(node)) => Some(node),
+            _ => None,
+        })
     }
 
     /// Las cajas de un nodo, en orden. Casi siempre hay una; varias si un bloque parte una caja en línea, y ninguna con `display: none`
@@ -854,10 +996,20 @@ impl LayoutTree {
 
     /// Todos los trozos en los que han partido una caja en línea los bloques que tiene dentro. El primero la representa.
     pub(crate) fn pieces_of(&self, inline: BoxId) -> &[BoxId] {
-        match self[inline].continues {
-            (false, false) => &[],
-            _ => self.boxes_of(self.node_of(inline)),
+        if self[inline].continues == (false, false) {
+            return &[];
         }
+        let all = self.boxes_of(self.node_of(inline));
+        let container = self.whole_container(inline);
+        let is_beside = |piece: &BoxId| self.whole_container(*piece) == container;
+        if all.first().is_none_or(is_beside) && all.last().is_none_or(is_beside) {
+            return all;
+        }
+        // Se está rehaciendo una parte y la caja se ha mudado: hasta que se rehaga el sitio que ha dejado, también está allí.
+        let at = all.partition_point(|piece| *piece < inline);
+        let from = all[..at].iter().rposition(|piece| !is_beside(piece)).map_or(0, |last| last + 1);
+        let to = all[at..].iter().position(|piece| !is_beside(piece)).map_or(all.len(), |first| at + first);
+        &all[from..to]
     }
 
     /// La caja que contiene todas las líneas de una caja en línea, aunque un bloque la haya partido.

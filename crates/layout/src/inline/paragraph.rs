@@ -200,8 +200,8 @@ impl Mark {
     }
 }
 
-/// Veces seguidas que se puede recolocar solo una parte.
-const MAX_PARTS: u32 = 256;
+/// Párrafos nuevos que se pueden juntar recolocando solo partes, además de otros tantos como hay en la página.
+const MAX_FRESH: usize = 1024;
 
 /// Los párrafos de la última vez que se maquetó un documento, para no volver a componer los que siguen igual.
 #[derive(Default)]
@@ -210,8 +210,9 @@ pub struct TextMemory {
     fonts: u64,
     before: Known,
     now: Known,
-    /// Las veces seguidas que se ha recolocado solo una parte.
-    parts: u32,
+    /// Los que se han compuesto o recuperado desde que se maquetó todo, y los que hicieron falta la vez anterior.
+    fresh: usize,
+    whole: usize,
     /// Distinta en cada una: así una página no puede preparar textos que caigan todos en el mismo sitio.
     seed: RandomState,
 }
@@ -225,16 +226,18 @@ impl TextMemory {
         TextMemory::default()
     }
 
-    /// Se va a recolocar solo una parte, y los párrafos de las demás hacen falta. `false` si las fuentes son otras, o si son ya tantas veces que
-    /// conviene hacerlo entero y olvidar lo que sobre.
+    /// Se va a recolocar solo una parte, y los párrafos de las demás hacen falta. `false` si las fuentes son otras, o si hay ya tantos nuevos que
+    /// conviene hacerlo entero y olvidar los que sobren.
     pub(crate) fn goes_on(&mut self, fonts: &FontContext) -> bool {
-        self.parts += 1;
-        self.parts <= MAX_PARTS && self.fonts == fonts.version()
+        if self.whole == 0 {
+            (self.whole, self.fresh) = (self.fresh.max(1), 0);
+        }
+        self.fresh <= self.whole + MAX_FRESH && self.fonts == fonts.version()
     }
 
     /// Se va a maquetar otra vez. Lo que no hizo falta la última se olvida.
     pub(crate) fn start(&mut self, fonts: &FontContext) {
-        self.parts = 0;
+        (self.whole, self.fresh) = (0, 0);
         self.before = std::mem::take(&mut self.now);
         self.now.reserve(self.before.len());
         let version = fonts.version();
@@ -253,6 +256,7 @@ impl TextMemory {
         let before = self.before.get(&key).and_then(|all| all.iter().find(|known| known.is_from(&raw)));
         let composed = before.cloned().unwrap_or_else(|| Rc::new(Composed::new(fonts, raw)));
         now.push(composed.clone());
+        self.fresh += 1;
         composed
     }
 }

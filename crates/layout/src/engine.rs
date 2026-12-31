@@ -32,7 +32,7 @@ use std::ops::{Index, IndexMut, Range};
 use std::rc::Rc;
 
 use faro_base::{Lu, Point, Rect, Sides, Size};
-use faro_css::values::{AutoOr, Clear, PositionScheme};
+use faro_css::values::{AutoOr, BoxSize, Clear, PositionScheme, SizeKeyword};
 use faro_dom::Document;
 use faro_font::FontContext;
 
@@ -40,7 +40,7 @@ use crate::block::FillAnswer;
 use crate::inline::{Paragraph, TextMemory};
 use crate::sizing::{self, Edges};
 use crate::table::Table;
-use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, Source};
+use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, Source, Traits};
 use crate::{absolute, block, columns, fieldset, flex, grid, inline, replaced, table};
 
 /// El sitio que un contenedor ofrece a una caja.
@@ -255,43 +255,67 @@ pub(crate) struct Memo {
     last: Option<Space>,
     /// Con ese sitio quedó colocado de verdad todo lo que contiene, y no solo medido.
     is_settled: bool,
+    /// Además no era una prueba: lo que está fuera del flujo también está en su sitio.
+    is_final: bool,
+    /// Cuánto se ha bajado el contenido después de colocarlo.
+    shift: Lu,
     intrinsic: Vec<(Option<Lu>, MinMax)>,
     /// Las veces que la ha llenado su contenedor, si es un bloque corriente con líneas. La última es la definitiva.
     fills: Vec<(Frame, FillAnswer)>,
-    /// Ver [`Engine::follows_height`]: el de la caja y el de lo que lleva dentro.
-    follows: (bool, bool),
     /// Se le ha preguntado algo que no está aquí.
     is_partial: bool,
 }
 
-/// Una casilla por caja. Al rehacer una rama solo hay las suyas.
-struct PerBox<T> {
-    from: usize,
-    items: Vec<T>,
-    /// Lo que se ve de las demás. No debería hacer falta.
-    other: T,
+impl Memo {
+    /// Está todo lo que se le ha preguntado a esta caja, y se le puede volver a preguntar.
+    pub fn is_whole(&self, b: &LayoutBox) -> bool {
+        let is_answered = if b.establishes_context() { self.last.is_some() } else { !self.fills.is_empty() };
+        !self.is_partial && is_answered
+    }
+}
+
+/// Lo que se apunta de cada caja mientras se maqueta.
+enum PerBox<T> {
+    /// De todas las de un tramo del árbol, desde la primera.
+    Dense { from: usize, items: Vec<T>, other: T },
+    /// Solo de las que tienen algo.
+    Sparse { items: HashMap<BoxId, T>, other: T },
 }
 
 impl<T: Clone> PerBox<T> {
-    fn new(range: &Range<usize>, value: T) -> PerBox<T> {
-        PerBox { from: range.start, items: vec![value.clone(); range.len()], other: value }
+    fn dense(range: &Range<usize>, value: T) -> PerBox<T> {
+        PerBox::Dense { from: range.start, items: vec![value.clone(); range.len()], other: value }
+    }
+
+    fn sparse(value: T) -> PerBox<T> {
+        PerBox::Sparse { items: HashMap::default(), other: value }
     }
 }
 
 impl<T> Index<BoxId> for PerBox<T> {
     type Output = T;
     fn index(&self, id: BoxId) -> &T {
-        let found = id.index().checked_sub(self.from).and_then(|i| self.items.get(i));
-        debug_assert!(found.is_some(), "la caja {id:?} no es de la rama");
-        found.unwrap_or(&self.other)
+        match self {
+            PerBox::Dense { from, items, other } => {
+                let found = id.index().checked_sub(*from).and_then(|i| items.get(i));
+                debug_assert!(found.is_some(), "la caja {id:?} no es de la rama");
+                found.unwrap_or(other)
+            }
+            PerBox::Sparse { items, other } => items.get(&id).unwrap_or(other),
+        }
     }
 }
 
-impl<T> IndexMut<BoxId> for PerBox<T> {
+impl<T: Clone> IndexMut<BoxId> for PerBox<T> {
     fn index_mut(&mut self, id: BoxId) -> &mut T {
-        let found = id.index().checked_sub(self.from).and_then(|i| self.items.get_mut(i));
-        debug_assert!(found.is_some(), "la caja {id:?} no es de la rama");
-        found.unwrap_or(&mut self.other)
+        match self {
+            PerBox::Dense { from, items, other } => {
+                let found = id.index().checked_sub(*from).and_then(|i| items.get_mut(i));
+                debug_assert!(found.is_some(), "la caja {id:?} no es de la rama");
+                found.unwrap_or(other)
+            }
+            PerBox::Sparse { items, other } => items.entry(id).or_insert_with(|| other.clone()),
+        }
     }
 }
 
@@ -307,15 +331,11 @@ pub(crate) struct Engine<'a> {
     out_of_flow: PerBox<Vec<BoxId>>,
     /// Cajas con alguna fuera del flujo cuyo bloque contenedor está dentro de ellas.
     holds_out_of_flow: PerBox<bool>,
-    statics: PerBox<StaticPosition>,
-    memo: PerBox<Memo>,
-    /// Ver [`follows_height`](Engine::follows_height).
-    follows_height: PerBox<bool>,
     tables: HashMap<BoxId, Rc<Table>>,
     paragraphs: HashMap<BoxId, Paragraph>,
     memory: &'a mut TextMemory,
-    /// Cuánto se ha bajado el contenido de cada caja después de colocarlo.
-    shifts: PerBox<Lu>,
+    /// Solo se vuelve a colocar lo que ha cambiado: hay que apuntar por dónde se pasa.
+    is_along: bool,
     /// Se está probando: lo que está fuera del flujo no cambia ninguna medida y se deja para la definitiva.
     measuring: bool,
     /// Cuántas cosas se han dado por buenas al medir sin dejarlas en su sitio.
@@ -326,14 +346,44 @@ pub(crate) struct Engine<'a> {
 
 impl<'a> Engine<'a> {
     pub fn new(
-        tree: LayoutTree,
+        mut tree: LayoutTree,
         document: &'a Document,
         fonts: &'a FontContext,
         memory: &'a mut TextMemory,
     ) -> Engine<'a> {
         memory.start(fonts);
         let all = 0..tree.len();
-        Engine::with(tree, all, document, fonts, memory)
+        (tree.memos, tree.letters) = (vec![None; tree.len()], vec![None; tree.len()]);
+        tree.take_stock(all.clone());
+        let tables = table::prepare(&mut tree, document, all.clone());
+        Engine::with(tree, all, tables, document, fonts, memory)
+    }
+
+    /// Uno que vuelve a colocar una página ya maquetada en la que ha cambiado algo. Lo que se sepa de una caja está en el árbol; de las que han
+    /// cambiado, y de las que las contienen, no se sabe nada.
+    pub fn along(
+        tree: LayoutTree,
+        document: &'a Document,
+        fonts: &'a FontContext,
+        memory: &'a mut TextMemory,
+    ) -> Engine<'a> {
+        let (out_of_flow, holds_out_of_flow) = (PerBox::sparse(Vec::new()), PerBox::sparse(false));
+        let mut engine = Engine {
+            document,
+            fonts,
+            out_of_flow,
+            holds_out_of_flow,
+            tables: HashMap::default(),
+            paragraphs: HashMap::default(),
+            memory,
+            is_along: true,
+            measuring: false,
+            unsettled: 0,
+            has_escapes: false,
+            tree,
+        };
+        engine.note_out_of_flow(0..engine.tree.len());
+        engine
     }
 
     /// Un motor que solo va a maquetar lo que contiene una caja.
@@ -345,55 +395,62 @@ impl<'a> Engine<'a> {
         memory: &'a mut TextMemory,
     ) -> Engine<'a> {
         let branch = tree.branch(id);
-        Engine::with(tree, branch, document, fonts, memory)
+        Engine::with(tree, branch, HashMap::default(), document, fonts, memory)
     }
 
     fn with(
-        mut tree: LayoutTree,
+        tree: LayoutTree,
         range: Range<usize>,
+        tables: HashMap<BoxId, Rc<Table>>,
         document: &'a Document,
         fonts: &'a FontContext,
         memory: &'a mut TextMemory,
     ) -> Engine<'a> {
-        let tables = table::prepare(&mut tree, document, range.clone());
-        let mut out_of_flow = PerBox::new(&range, Vec::new());
-        let mut holds_out_of_flow = PerBox::new(&range, false);
-        let mut has_escapes = false;
+        let mut engine = Engine {
+            document,
+            fonts,
+            out_of_flow: PerBox::dense(&range, Vec::new()),
+            holds_out_of_flow: PerBox::dense(&range, false),
+            tables,
+            paragraphs: HashMap::default(),
+            memory,
+            is_along: false,
+            measuring: false,
+            unsettled: 0,
+            has_escapes: false,
+            tree,
+        };
+        engine.note_out_of_flow(range);
+        engine
+    }
+
+    /// Reparte las cajas fuera del flujo de un tramo del árbol entre las que son su bloque contenedor.
+    fn note_out_of_flow(&mut self, range: Range<usize>) {
         // La de arriba de una rama la coloca quien la contiene.
-        let is_branch = range.start > 0;
-        for id in range.clone().skip(usize::from(is_branch)).map(|i| tree.id_at(i)) {
-            if !tree[id].is_out_of_flow() {
-                continue;
-            }
-            let Some(container) = tree.containing_block(id) else { continue };
+        let inside = range.start + usize::from(range.start > 0)..range.end;
+        let from = self.tree.adrift.partition_point(|(id, _)| id.index() < inside.start);
+        let to = self.tree.adrift.partition_point(|(id, _)| id.index() < inside.end);
+        for i in from..to {
+            let (id, container) = self.tree.adrift[i];
             if !range.contains(&container.index()) {
-                has_escapes = true;
+                self.has_escapes = true;
                 continue;
             }
-            out_of_flow[container].push(id);
-            for a in std::iter::once(container).chain(tree.ancestors(container)) {
-                if !range.contains(&a.index()) || std::mem::replace(&mut holds_out_of_flow[a], true) {
+            self.out_of_flow[container].push(id);
+            for a in std::iter::once(container).chain(self.tree.ancestors(container)) {
+                if !range.contains(&a.index()) || std::mem::replace(&mut self.holds_out_of_flow[a], true) {
                     break;
                 }
             }
         }
-        Engine {
-            document,
-            fonts,
-            out_of_flow,
-            holds_out_of_flow,
-            statics: PerBox::new(&range, StaticPosition::default()),
-            memo: PerBox::new(&range, Memo::default()),
-            follows_height: heights_that_matter(&tree, &range),
-            tables,
-            paragraphs: HashMap::default(),
-            memory,
-            shifts: PerBox::new(&range, Lu::ZERO),
-            measuring: false,
-            unsettled: 0,
-            has_escapes,
-            tree,
-        }
+    }
+
+    fn known(&self, id: BoxId) -> Option<&Memo> {
+        self.tree.memos[id.index()].as_deref()
+    }
+
+    fn notes(&mut self, id: BoxId) -> &mut Memo {
+        self.tree.memos[id.index()].get_or_insert_default()
     }
 
     /// Coloca todo el documento y devuelve el árbol.
@@ -404,42 +461,26 @@ impl<'a> Engine<'a> {
             .with_width(size.width)
             .with_height(size.height, true);
         self.layout(root, space);
-        crate::overflow::finish(&mut self.tree);
-        self.tree.memos = vec![None; self.tree.len()];
-        self.keep_memos();
-        self.tree
-    }
-
-    /// Deja en el árbol lo que se ha preguntado de cada caja que se pueda rehacer sola.
-    fn keep_memos(&mut self) {
-        let from = self.memo.from;
-        let memos = std::mem::take(&mut self.memo.items);
-        for (i, mut memo) in memos.into_iter().enumerate() {
-            let id = self.tree.id_at(from + i);
-            let is_answered =
-                if self.tree[id].establishes_context() { memo.last.is_some() } else { !memo.fills.is_empty() };
-            if !memo.is_partial && is_answered && self.tree[id].can_stand_alone() {
-                memo.follows = (self.follows_height[id], self.follows_height(id));
-                self.tree.memos[from + i] = Some(Box::new(memo));
-            }
+        if !self.is_along {
+            crate::overflow::finish(&mut self.tree);
         }
+        self.tree
     }
 
     /// Vuelve a preguntar a una caja lo mismo que la otra vez. Devuelve el árbol, y si contesta lo mismo.
     pub fn ask_again(mut self, id: BoxId, before: &Memo) -> (LayoutTree, bool) {
-        let old = self.tree[id].clone();
+        let b = &self.tree[id];
+        let (old, letter) = ((b.rect, b.margin, b.border, b.padding), self.tree.letters[id.index()]);
         let is_same = !self.has_escapes && self.answers_the_same(id, before);
         if is_same {
-            self.tree[id].placed_like(&old);
-            self.keep_memos();
+            let b = &mut self.tree[id];
+            (b.rect, b.margin, b.border, b.padding) = old;
+            self.tree.letters[id.index()] = letter;
         }
         (self.tree, is_same)
     }
 
     fn answers_the_same(&mut self, id: BoxId, before: &Memo) -> bool {
-        if (self.follows_height[id], self.follows_height(id)) != before.follows {
-            return false;
-        }
         if before.intrinsic.iter().any(|(height, widths)| self.intrinsic(id, *height) != *widths) {
             return false;
         }
@@ -465,14 +506,14 @@ impl<'a> Engine<'a> {
         if block::fill_again(self, frame) != Some(*answer) {
             return false;
         }
-        self.memo[id].fills = fills;
+        self.notes(id).fills = fills;
         self.place_out_of_flow(id);
         true
     }
 
     /// Apunta que el contenedor de un bloque corriente lo ha llenado, y con qué resultado. `None` si no se puede repetir sin él.
     pub fn note_fill(&mut self, frame: &Frame, answer: Option<FillAnswer>) {
-        let memo = &mut self.memo[frame.id];
+        let memo = self.notes(frame.id);
         let Some(answer) = answer else {
             memo.is_partial = true;
             memo.fills = Vec::new();
@@ -490,30 +531,40 @@ impl<'a> Engine<'a> {
 
     /// Maqueta una caja con todo lo que contiene. La posición se la da después quien la contiene, con [`place`](Self::place).
     pub fn layout(&mut self, id: BoxId, space: Space) -> Outcome {
+        let known = self.known(id).and_then(|memo| {
+            let (_, outcome) = memo.outcomes.iter().find(|(s, _)| *s == space)?;
+            Some((*outcome, memo.last == Some(space) && memo.is_settled, memo.is_final))
+        });
         if self.measuring {
-            let memo = &self.memo[id];
-            let is_known = memo.outcomes.iter().any(|(s, _)| *s == space);
-            if is_known && !(memo.last == Some(space) && memo.is_settled) {
+            if let Some((_, false, _)) = known {
                 // Se sabe lo que mide, pero lo de dentro está como lo dejó otra prueba.
                 self.note_unsettled();
             }
             return self.measure(id, space);
         }
-        let memo = &self.memo[id];
-        if memo.last == Some(space)
-            && memo.is_settled
-            && !self.holds_out_of_flow[id]
-            && let Some((_, outcome)) = memo.outcomes.iter().find(|(s, _)| *s == space)
-        {
-            // La última prueba fue justo con este sitio: lo de dentro ya está colocado.
-            return *outcome;
+        match known {
+            // La última vez fue justo con este sitio: lo de dentro ya está colocado.
+            Some((outcome, true, is_final)) if is_final || !self.holds_out_of_flow[id] => {
+                self.set_outside(id, &space, outcome.size);
+                outcome
+            }
+            _ => self.run_box(id, space),
         }
-        self.run_box(id, space)
     }
 
     /// Lo que se está midiendo tendrá que volver a colocarse aunque mida lo mismo.
     pub fn note_unsettled(&mut self) {
         self.unsettled += 1;
+    }
+
+    /// Cuántas veces se ha avisado de eso.
+    pub fn unsettled(&self) -> u64 {
+        self.unsettled
+    }
+
+    /// Contiene alguna caja fuera del flujo que se coloca al terminar otra que está dentro de ella, o ella misma.
+    pub fn holds_out_of_flow(&self, id: BoxId) -> bool {
+        self.holds_out_of_flow[id]
     }
 
     /// Hace algo que puede tener que repetirse: lo que se coloque solo se mide. Sin esto, con flotantes unos dentro de otros cada nivel multiplicaría
@@ -525,16 +576,41 @@ impl<'a> Engine<'a> {
         out
     }
 
+    /// Hace algo cuando después se va a mirar dónde ha quedado lo de dentro. Si se está midiendo y hay algo que sigue como lo dejó otra prueba, se
+    /// repite colocándolo de verdad.
+    pub fn settled<R>(&mut self, work: impl Fn(&mut Self) -> R) -> R {
+        let before = self.unsettled;
+        let out = work(self);
+        if !self.measuring || self.unsettled == before {
+            return out;
+        }
+        self.measuring = false;
+        let out = work(self);
+        (self.measuring, self.unsettled) = (true, before);
+        out
+    }
+
     /// Lo que mediría una caja en un sitio. Lo de dentro queda colocado de cualquier manera: después hace falta [`layout`](Self::layout).
     pub fn measure(&mut self, id: BoxId, space: Space) -> Outcome {
-        if let Some((_, outcome)) = self.memo[id].outcomes.iter().find(|(s, _)| *s == space) {
-            return *outcome;
+        if let Some((_, outcome)) = self.known(id).and_then(|m| m.outcomes.iter().find(|(s, _)| *s == space)) {
+            let outcome = *outcome;
+            self.set_outside(id, &space, outcome.size);
+            return outcome;
         }
         self.trying(|engine| engine.run_box(id, space))
     }
 
+    /// Los márgenes y el tamaño de una caja de la que ya se sabe lo que mide: los que tiene apuntados pueden ser de otra prueba, con otro ancho.
+    fn set_outside(&mut self, id: BoxId, space: &Space, size: Size<Lu>) {
+        let b = &mut self.tree[id];
+        b.margin = sizing::edges(b, space.percent.width).margin;
+        (b.rect.width, b.rect.height) = (size.width, size.height);
+    }
+
     fn run_box(&mut self, id: BoxId, space: Space) -> Outcome {
-        self.shifts[id] = Lu::ZERO;
+        if let Some(memo) = &mut self.tree.memos[id.index()] {
+            memo.shift = Lu::ZERO;
+        }
         let before = self.unsettled;
         let outcome = match self.tree[id].kind {
             // Los dos deciden su tamaño a su manera.
@@ -557,9 +633,9 @@ impl<'a> Engine<'a> {
                 self.finish(id, &frame.edges, size, filled.baselines)
             }
         };
-        let is_settled = self.unsettled == before;
-        let memo = &mut self.memo[id];
-        (memo.last, memo.is_settled) = (Some(space), is_settled);
+        let (is_settled, is_final) = (self.unsettled == before, !self.measuring);
+        let memo = self.notes(id);
+        (memo.last, memo.is_settled, memo.is_final) = (Some(space), is_settled, is_final);
         if !memo.outcomes.iter().any(|(s, _)| *s == space) {
             if memo.outcomes.len() == MEMO_LIMIT {
                 memo.is_partial = true;
@@ -598,6 +674,9 @@ impl<'a> Engine<'a> {
         let b = &mut self.tree[id];
         (b.margin, b.border, b.padding) = (edges.margin, edges.border, edges.padding);
         (b.rect.width, b.rect.height) = (size.width, size.height);
+        if self.is_along {
+            self.tree.stale.push(id);
+        }
     }
 
     /// Coloca las cajas fuera del flujo que tienen a esta por bloque contenedor. Su tamaño tiene que ser ya el definitivo, y también la
@@ -606,15 +685,10 @@ impl<'a> Engine<'a> {
         if self.measuring {
             return;
         }
-        for i in 0..self.out_of_flow[id].len() {
-            let child = self.out_of_flow[id][i];
-            absolute::layout(self, child, id);
-        }
-        if self.tree[id].is_fragmented() || !self.holds_out_of_flow[id] {
-            return;
-        }
-        // Las cajas en línea que ha partido un bloque esperan a que estén en su sitio todos sus trozos.
-        for i in 0..self.tree[id].children().len() {
+        // Las cajas en línea que ha partido un bloque esperan a que estén en su sitio todos sus trozos. Lo que cuelga de ellas va antes que lo de esta:
+        // puede llevar dentro algo que se coloca desde aquí.
+        let has_split = !self.tree[id].is_fragmented() && self.holds_out_of_flow[id];
+        for i in 0..if has_split { self.tree[id].children().len() } else { 0 } {
             let mut at = self.tree[id].children()[i];
             while let Some(&inner) = self.tree[at].children().last().filter(|c| self.tree[**c].continues.1) {
                 if !self.tree[inner].continues.0 {
@@ -622,6 +696,10 @@ impl<'a> Engine<'a> {
                 }
                 at = inner;
             }
+        }
+        for i in 0..self.out_of_flow[id].len() {
+            let child = self.out_of_flow[id][i];
+            absolute::layout(self, child, id);
         }
     }
 
@@ -641,6 +719,9 @@ impl<'a> Engine<'a> {
         if by == Point::default() {
             return;
         }
+        if self.is_along {
+            self.tree.stale.push(id);
+        }
         for line in &mut self.tree[id].lines {
             line.translate(by);
         }
@@ -651,22 +732,26 @@ impl<'a> Engine<'a> {
                 pending.extend_from_slice(self.tree[child].children());
                 continue;
             }
-            let rect = &mut self.tree[child].rect;
-            (rect.x, rect.y) = (rect.x + by.x, rect.y + by.y);
-            let area = &mut self.statics[child].area;
-            (area.x, area.y) = (area.x + by.x, area.y + by.y);
+            let b = &mut self.tree[child];
+            (b.rect.x, b.rect.y) = (b.rect.x + by.x, b.rect.y + by.y);
+            if let Some(StaticPosition { area, .. }) = b.resting.as_deref_mut() {
+                (area.x, area.y) = (area.x + by.x, area.y + by.y);
+            }
         }
     }
 
     /// Baja el contenido de una caja ya maquetada hasta que quede `by` por debajo de donde lo dejó su algoritmo. Se puede repetir: si la
     /// caja no se ha vuelto a maquetar desde la última vez, no se mueve dos veces.
     pub fn set_content_shift(&mut self, id: BoxId, by: Lu) {
-        let before = std::mem::replace(&mut self.shifts[id], by);
+        let before = std::mem::replace(&mut self.notes(id).shift, by);
         self.shift_content(id, Point::new(Lu::ZERO, by - before));
     }
 
     /// Lo que se averiguó de una tabla al empezar.
-    pub fn table(&self, id: BoxId) -> Rc<Table> {
+    pub fn table(&mut self, id: BoxId) -> Rc<Table> {
+        if !self.tables.contains_key(&id) {
+            self.tables.extend(table::prepare(&mut self.tree, self.document, id.index()..id.index() + 1));
+        }
         self.tables[&id].clone()
     }
 
@@ -678,12 +763,12 @@ impl<'a> Engine<'a> {
 
     /// Dice dónde habría quedado una caja fuera del flujo.
     pub fn set_static_position(&mut self, id: BoxId, position: StaticPosition) {
-        self.statics[id] = position;
+        self.tree[id].resting = Some(Box::new(position));
     }
 
     /// Dónde habría quedado una caja fuera del flujo.
     pub fn static_position(&self, id: BoxId) -> StaticPosition {
-        self.statics[id]
+        self.tree[id].resting.as_deref().copied().unwrap_or_default()
     }
 
     /// Anchos de la caja de **borde** según su contenido, sin mirar su `width` ni sus límites.
@@ -691,7 +776,7 @@ impl<'a> Engine<'a> {
     /// `height` es el alto de su caja de contenido si se conoce de antemano: con `aspect-ratio`, o en una fila de imágenes de alto fijo,
     /// el ancho depende de él.
     pub fn intrinsic(&mut self, id: BoxId, height: Option<Lu>) -> MinMax {
-        if let Some((_, known)) = self.memo[id].intrinsic.iter().find(|(h, _)| *h == height) {
+        if let Some((_, known)) = self.known(id).and_then(|m| m.intrinsic.iter().find(|(h, _)| *h == height)) {
             return *known;
         }
         let b = &self.tree[id];
@@ -711,8 +796,9 @@ impl<'a> Engine<'a> {
                 fieldset::with_legend(self, id, content) + insets
             }
         };
-        let memo = &mut self.memo[id];
         // Para saberlo puede haberse medido lo de dentro con otros sitios.
+        self.tree.letters[id.index()] = None;
+        let memo = self.notes(id);
         memo.is_settled = false;
         if memo.intrinsic.len() == MEMO_LIMIT {
             memo.is_partial = true;
@@ -745,8 +831,7 @@ impl<'a> Engine<'a> {
     /// Lo que mide a lo ancho una caja cambia si se sabe el alto de su contenedor, porque tiene proporción, o la tiene algo de lo que lleva dentro,
     /// y su alto es un porcentaje o puede estirarse. Solo hay que volver a preguntar por estas.
     pub fn follows_height(&self, id: BoxId) -> bool {
-        let b = &self.tree[id];
-        sizing::has_ratio(b) || b.children().iter().any(|c| self.follows_height[*c])
+        self.tree[id].traits.follows_height
     }
 
     /// Se está probando una medida: lo que se coloque ahora no es definitivo.
@@ -755,20 +840,75 @@ impl<'a> Engine<'a> {
     }
 }
 
-/// Cajas cuyo ancho depende del alto de su contenedor por un porcentaje: una imagen con `height: 100%`, o quien la contenga con otro.
-fn heights_that_matter(tree: &LayoutTree, range: &Range<usize>) -> PerBox<bool> {
-    let mut out = PerBox::new(range, false);
-    // Los hijos van siempre detrás de su madre.
-    for id in range.clone().rev().map(|i| tree.id_at(i)) {
-        let b = &tree[id];
-        let s = &*b.style;
-        // Las cajas anónimas dejan pasar los porcentajes.
-        let is_open = b.source == Source::Anonymous || b.is_fragmented();
-        let is_relative = [s.height(), s.min_height(), s.max_height()].iter().any(|size| size.has_percentage());
-        let inside = |out: &PerBox<bool>| b.children().iter().any(|c| out[*c]);
-        out[id] = (is_relative && sizing::has_ratio(b)) || ((is_relative || is_open) && inside(&out));
+/// Lo que se sabe de una caja con solo mirar los estilos, si de las que lleva dentro se sabe `inside`.
+fn traits(b: &LayoutBox, inside: Traits) -> Traits {
+    let s = &*b.style;
+    // Las cajas anónimas dejan pasar los porcentajes.
+    let is_open = b.source == Source::Anonymous || b.is_fragmented();
+    let heights = [s.height(), s.min_height(), s.max_height()];
+    let is_relative = heights.iter().any(|size| size.has_percentage());
+    let stretches =
+        heights.iter().any(|size| matches!(size, BoxSize::Keyword(SizeKeyword::Stretch) | BoxSize::CalcSize(_)));
+    let has_ratio = sizing::has_ratio(b);
+    Traits {
+        follows_height: has_ratio || inside.passes_height,
+        passes_height: (is_relative && has_ratio) || ((is_relative || is_open) && inside.passes_height),
+        minds_height: has_ratio
+            || is_relative
+            || stretches
+            || matches!(b.kind, BoxKind::Table(_))
+            || is_open && inside.minds_height,
     }
-    out
+}
+
+impl LayoutTree {
+    pub(crate) fn traits_of(&self, id: BoxId) -> Traits {
+        let inside = self[id].children().iter().fold(Traits::default(), |all, c| {
+            let own = self[*c].traits;
+            Traits {
+                follows_height: all.follows_height | own.follows_height,
+                passes_height: all.passes_height | own.passes_height,
+                minds_height: all.minds_height | own.minds_height,
+            }
+        });
+        traits(&self[id], inside)
+    }
+
+    /// Averigua lo que se puede saber de las cajas de un tramo antes de colocarlas.
+    pub(crate) fn take_stock(&mut self, range: Range<usize>) {
+        use faro_css::values::ContainerType;
+        // Los hijos van siempre detrás de su madre.
+        for i in range.clone().rev() {
+            self.boxes[i].traits = self.traits_of(self.id_at(i));
+        }
+        let from = self.adrift.partition_point(|(id, _)| id.index() < range.start);
+        let (mut adrift, mut pegged) = (Vec::new(), Vec::new());
+        for i in range.clone() {
+            let (id, b) = (self.id_at(i), &self.boxes[i]);
+            self.has_query_boxes |= *b.style.container_type() != ContainerType::default();
+            if b.is_out_of_flow() {
+                adrift.extend(self.containing_block(id).map(|container| (id, container)));
+            } else if b.position() == PositionScheme::Sticky && b.has_insets() {
+                pegged.push(id);
+            }
+        }
+        self.adrift.splice(from..from, adrift);
+        let from = self.pegged.partition_point(|id| id.index() < range.start);
+        self.pegged.splice(from..from, pegged);
+    }
+
+    /// Lo mismo de las que contienen a una que ha cambiado.
+    pub(crate) fn take_stock_above(&mut self, id: BoxId) {
+        let mut above = self[id].parent;
+        while let Some(id) = above {
+            let traits = self.traits_of(id);
+            if self[id].traits == traits {
+                break;
+            }
+            self[id].traits = traits;
+            above = self[id].parent;
+        }
+    }
 }
 
 impl LayoutTree {
@@ -781,7 +921,7 @@ impl LayoutTree {
 
 impl LayoutBox {
     /// Se puede rehacer con lo que lleva dentro sin que quien la contiene tenga que volver a repartir sus hijos.
-    fn can_stand_alone(&self) -> bool {
+    pub(crate) fn can_stand_alone(&self) -> bool {
         matches!(self.kind, BoxKind::Block | BoxKind::Flex | BoxKind::Grid)
             && matches!(self.source, Source::Element(_))
             && !(self.is_topmost() || self.is_fieldset || self.is_apart() || self.splits_inline)

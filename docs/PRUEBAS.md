@@ -126,15 +126,21 @@ El resultado se compara bloque a bloque, así que muchos bloques pequeños dicen
 
 ## Dibujar a trozos
 
-`crates/web/tests/a_trozos.rs` no tiene archivos propios. Coge las páginas del pintado, les cambia cosas al azar (siempre las mismas) y comprueba que
-redibujar solo lo que ha cambiado deja los mismos píxeles que dibujarlo todo.
+`crates/web/tests/a_trozos.rs` coge las páginas del pintado, les cambia cosas al azar (siempre las mismas) y comprueba que redibujar solo lo que ha
+cambiado deja los mismos píxeles que dibujarlo todo. Hace lo mismo copiando lo que solo se ha movido, y para eso tiene además las páginas de
+`crates/web/tests/mover`, que cambian y se desplazan solas, y otras que compone al azar. Con otra semilla salen otras:
+
+```bash
+SEMILLA=500 PAGINAS=40 cargo test -p faro-web --test a_trozos -- al_azar --nocapture
+```
 
 ## Hacer menos y que salga lo mismo
 
 Cada atajo tiene una prueba que lo compara con el camino largo, sobre páginas al azar que van cambiando:
 
 - `crates/style/tests/parecidos.rs`: compartir estilos entre elementos que se parecen.
-- `crates/layout/tests/memoria.rs`: recolocar una parte de la página. `SEMILLA=n` cambia las páginas y `CADA=1` las prueba todas.
+- `crates/layout/tests/memoria.rs`: recolocar una parte de la página y dejar lo demás como estaba. `SEMILLA=n` cambia lo que se hace en cada página y
+  `CADA=1` las prueba todas, que tarda bastante más.
 - `crates/paint/tests/paginas.rs`: no escribir lo que no se ve. Las páginas de `tests/asoman` tienen cosas que se dibujan lejos de su sitio.
 
 Además, con las comprobaciones de `debug_assert` puestas, cualquier prueba de `web` compara cada estilo compartido y cada recolocación parcial con

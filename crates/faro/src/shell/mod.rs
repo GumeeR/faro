@@ -121,10 +121,6 @@ struct Browser {
     last_id: u64,
     inbox: Receiver<(u64, Report)>,
     outbox: Sender<(u64, Report)>,
-    /// Lo que se ve, en píxeles.
-    pixels: Vec<u8>,
-    /// Lo que miden.
-    composed: (usize, usize),
     has_new_films: bool,
     /// Hay que volver a juntar toda la ventana.
     is_dirty: bool,
@@ -186,8 +182,6 @@ pub(crate) fn run(args: Arguments) -> Result<(), String> {
         last_id: INTERFACE,
         inbox,
         outbox,
-        pixels: Vec::new(),
-        composed: (0, 0),
         has_new_films: false,
         is_dirty: true,
         changed: 0..0,
@@ -439,7 +433,7 @@ impl Browser {
                     self.refresh(window);
                     // Lo que enseña el sistema, y no lo que se le ha dado: así también se ve si se ha perdido algo por el camino.
                     let Some((pixels, width, height)) = window.picture() else { continue };
-                    let mut expected = self.pixels.clone();
+                    let mut expected = self.composed(window);
                     self.films().iter().for_each(|film| film.lay_under(&mut expected, width));
                     if pixels != expected {
                         eprintln!("faro: la ventana no enseña lo que se ha dibujado");

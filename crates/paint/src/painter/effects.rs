@@ -76,10 +76,14 @@ impl Painter<'_> {
         if is_plain && !isolates {
             return groups;
         }
-        self.out.begin(space, Group { layer, clip, backdrop, ..Group::default() });
+        self.out.begin(space, place.clip, Group { layer, clip, backdrop, ..Group::default() });
         groups.open = 1;
         if has_stencil && !filters.is_empty() {
-            self.out.begin(space, Group { layer: Layer { filters, ..Layer::default() }, ..Group::default() });
+            self.out.begin(
+                space,
+                place.clip,
+                Group { layer: Layer { filters, ..Layer::default() }, ..Group::default() },
+            );
             groups.open = 2;
         }
         groups
@@ -105,14 +109,14 @@ impl Painter<'_> {
         if let Some((effects, space)) = &groups.borrowed
             && let Some(area) = effects.cover()
         {
-            self.out.begin(*space, stencil());
+            self.out.begin(*space, ClipId::default(), stencil());
             self.out.add(*space, ClipId::default(), Stencil::draw(effects, Part::Clip, area));
             self.out.end();
         }
         if groups.is_masked
             && let Some(place) = places.first()
         {
-            self.out.begin(place.space, stencil());
+            self.out.begin(place.space, place.clip, stencil());
             for place in places {
                 self.mask_layers(root, place, groups.borrowed.as_ref());
             }

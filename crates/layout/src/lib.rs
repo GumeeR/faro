@@ -8,6 +8,7 @@
 //! - `build` decide qué cajas hay: anónimas, viñetas, contenido generado, controles de formulario.
 //! - `engine` reparte el trabajo y recuerda las medidas de prueba. `sizing` pasa las propiedades de tamaño a píxeles.
 //! - Un módulo por algoritmo: `block` (y `floats`), `inline`, `flex`, `grid`, `table`, `columns`, `absolute` y `replaced`.
+//! - `again` vuelve a colocar solo lo que ha cambiado, y `graft` cambia unas cajas por otras sin tocar las demás.
 //! - `overflow` mide lo que se sale cuando todo está colocado, y `query` contesta a JavaScript y al ratón.
 //!
 //! # Lo que no hace
@@ -56,11 +57,13 @@ pub use input::{ContentSource, DatePart, NaturalSize, StyleSource};
 pub use offsets::TextOffsets;
 pub use query::{Hit, TextPosition};
 pub use scroll::ScrollOffsets;
-pub use stacking::{Broods, Layer, LayerId, Phases, StackingTree, creates_stacking_context, paint_order_children};
+pub use stacking::{
+    Broods, Layer, LayerId, Phases, Span, StackingTree, creates_stacking_context, paint_order_children,
+};
 pub use tree::{
     BorderStrip, BoxId, BoxKind, CellSpan, ColumnSlice, Columns, DatePiece, GlyphRun, InlineFragment, LayoutBox,
-    LayoutTree, Line, LineItem, MarkerShape, Pseudo, Replaced, ReplacedKind, Source, Sticky, TableData, TextData,
-    TextFragment, TextRole,
+    LayoutTree, Line, LineItem, MarkerShape, Pseudo, Replaced, ReplacedKind, Restyled, Source, Sticky, TableData,
+    TextData, TextFragment, TextRole,
 };
 
 /// Maqueta un documento en una ventana de `viewport` píxeles de CSS.

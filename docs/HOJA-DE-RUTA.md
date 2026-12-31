@@ -9,9 +9,8 @@ Lo que falta, ordenado por lo que más se notaría al usarlo. No hay fechas.
 | 3 | Menos memoria por web despierta | YouTube ocupa un 40 % más que en un Chromium | Alta |
 | 4 | Un segundo nivel de compilación de JavaScript | Las webs con muchos guiones | Muy alta |
 | 5 | Dibujar con la tarjeta gráfica | Fluidez y batería con animaciones | Alta |
-| 6 | Conservar lo que no cambia al recolocar un bloque | Chats y listas que crecen | Media |
-| 7 | Pantalla completa en vídeos; ver y cancelar descargas | Comodidad | Baja |
-| 8 | WebAssembly y WebGL | Juegos, mapas en 3D y editores | Muy alta |
+| 6 | Pantalla completa en vídeos; ver y cancelar descargas | Comodidad | Baja |
+| 7 | WebAssembly y WebGL | Juegos, mapas en 3D y editores | Muy alta |
 
 **Fuera de los planes:** vídeo con sistema anticopia, que exige una licencia, y saltarse las comprobaciones de los sitios que piden demostrar que no se es un robot.
 
@@ -22,5 +21,6 @@ Lo que falta, ordenado por lo que más se notaría al usarlo. No hay fechas.
 - **Pestañas dormidas.**
 - **JavaScript a código máquina** de ARM64.
 - **Hacer menos trabajo:** estilos compartidos, recolocación por partes y dibujo solo de lo visible.
+- **Trasladar en vez de recalcular:** al desplazar una página, y en chats y listas que crecen.
 
 El detalle está en el [registro de cambios](../CHANGELOG.md).

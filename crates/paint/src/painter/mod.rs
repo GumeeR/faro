@@ -25,8 +25,11 @@ use faro_dom::{Document, names};
 use faro_font::FontContext;
 use faro_gfx::{BlendMode, Layer};
 use faro_layout::{
-    BoxId, BoxKind, Broods, LayerId, LayoutTree, Phases, ScrollOffsets, StackingTree, paint_order_children,
+    BoxId, BoxKind, Broods, LayerId, LayoutTree, Phases, ScrollOffsets, Span, StackingTree, paint_order_children,
 };
+
+pub use sight::Overview;
+use sight::Sight;
 
 use crate::list::{Builder, ClipId, DisplayList, Draw, FAR, Group, Paint, Radii, Shape, SpaceId};
 use crate::source::PaintSource;
@@ -52,10 +55,18 @@ pub struct Scene<'a> {
     pub is_transparent: bool,
     /// La parte de la página que se va a enseñar. Lo que quede fuera puede faltar en la lista. `None` si hace falta entera.
     pub visible: Option<Rect>,
+    /// Lo que se sabe de las cajas desde la última vez que se maquetó. Si no se da, se averigua.
+    pub overview: Option<&'a Overview>,
 }
 
 /// Escribe la lista de dibujo de una página, en píxeles de CSS y con el origen en la esquina de la ventana.
 pub fn paint(scene: &Scene<'_>) -> DisplayList {
+    let own = if scene.visible.is_some() && scene.overview.is_none() {
+        Overview::new(scene.tree)
+    } else {
+        Overview::default()
+    };
+    let overview = scene.overview.unwrap_or(&own);
     let mut painter = Painter {
         scene: *scene,
         tree: scene.tree,
@@ -67,14 +78,18 @@ pub fn paint(scene: &Scene<'_>) -> DisplayList {
         is_page_grouped: false,
         only_text: false,
         strips: HashMap::default(),
-        sight: scene.visible.map(|area| sight::Sight::new(area, scene.tree)),
+        sight: scene.visible.map(|area| Sight { area, overview, filtered: 0 }),
     };
     painter.page_background();
     painter.layer(scene.stacking.root());
     if painter.is_page_grouped {
         painter.out.end();
     }
-    painter.out.finish()
+    let mut list = painter.out.finish();
+    if let Some(visible) = scene.visible {
+        list.keep_only(visible);
+    }
+    list
 }
 
 /// Dónde se pinta una caja.
@@ -130,7 +145,7 @@ struct Painter<'a> {
     /// Las cajas en línea partidas en varias líneas de las que ya se sabe cuánto ocupan sus trozos.
     strips: HashMap<BoxId, lines::Strip>,
     /// Qué se va a ver.
-    sight: Option<sight::Sight>,
+    sight: Option<Sight<'a>>,
 }
 
 impl<'a> Painter<'a> {
@@ -404,7 +419,7 @@ impl<'a> Painter<'a> {
         // Lo que se mezcla con la página ve su fondo, pero no el blanco que hay detrás.
         self.is_page_grouped = self.scene.stacking.layer_at(root).is_some_and(|layer| self.blends.contains(&layer));
         if self.is_page_grouped {
-            self.out.begin(page.space, Group::default());
+            self.out.begin(page.space, page.clip, Group::default());
         }
         let has_background = |id: BoxId| {
             let style = self.style(id);
@@ -463,6 +478,7 @@ impl<'a> Painter<'a> {
         for part in &layer.parts {
             parts.extend(self.places(*part).iter().map(|place| (*part, *place)));
         }
+        parts.retain(|(part, place)| !self.is_branch_out_of_sight(*part, place));
         self.contents(root, &parts);
         if is_box {
             for place in places.iter() {
@@ -482,15 +498,22 @@ impl<'a> Painter<'a> {
     fn contents(&mut self, root: BoxId, parts: &[(BoxId, Place)]) {
         let (stacking, tree) = (self.scene.stacking, self.tree);
         let mut phases: Vec<Phases<Place>> = Vec::with_capacity(parts.len());
-        let mut broods = Broods::default();
+        let mut broods = Broods::new(self.asks());
         let scroll = self.scene.scroll;
-        // Lo que se ve de una caja en la columna en la que está.
-        let span = |id: BoxId, at: &Place| {
-            let column = at.column.as_ref().filter(|_| !tree[id].is_fragmented() && tree[id].columns.is_none())?;
-            let from = at.at.y - tree.scroll_offset(id, scroll).y;
-            Some((column.top - from, column.cut - from))
-        };
         for (part, place) in parts {
+            let heights = self.heights_in_sight(place.space);
+            // Lo que se ve de una caja en la columna en la que está o, si no hay columnas, en la ventana.
+            let span = |id: BoxId, at: &Place| {
+                if tree[id].is_fragmented() || tree[id].columns.is_some() {
+                    return None;
+                }
+                let ((top, bottom), asks) = match &at.column {
+                    Some(column) => ((column.top, column.cut), false),
+                    None => (heights?, true),
+                };
+                let from = at.at.y - tree.scroll_offset(id, scroll).y;
+                Some(Span { top: top - from, bottom: bottom - from, asks })
+            };
             let child = |parent: BoxId, at: &Place, child: BoxId| self.child_places(parent, at, child);
             phases.push(stacking.phases(tree, *part, *place, &mut broods, span, child));
         }
@@ -520,6 +543,9 @@ impl<'a> Painter<'a> {
 
     /// Una caja con todo lo suyo, como si creara un contexto: un flotante, un `inline-block`, un elemento de una rejilla.
     fn whole(&mut self, id: BoxId, place: &Place) {
+        if self.is_branch_out_of_sight(id, place) {
+            return;
+        }
         self.decorations(id, place);
         self.contents(id, &[(id, *place)]);
         self.outline(id, place);
@@ -601,10 +627,10 @@ impl<'a> Painter<'a> {
 
     /// Pinta un fondo que solo se ve a través de unas letras (`background-clip: text`).
     fn clipped_to_text(&mut self, place: &Place, fill: impl FnOnce(&mut Self), letters: impl FnOnce(&mut Self)) {
-        self.out.begin(place.space, Group::default());
+        self.out.begin(place.space, place.clip, Group::default());
         fill(self);
         let layer = Layer { blend: BlendMode::DestinationIn, ..Layer::default() };
-        self.out.begin(place.space, Group { layer, is_mask: true, ..Group::default() });
+        self.out.begin(place.space, place.clip, Group { layer, is_mask: true, ..Group::default() });
         let before = std::mem::replace(&mut self.only_text, true);
         letters(self);
         self.only_text = before;

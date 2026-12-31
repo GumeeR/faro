@@ -211,7 +211,7 @@ impl Core {
     /// El sitio del texto más cercano a un punto de la ventana: el nodo y la posición, en unidades UTF-16.
     pub fn text_at(&mut self, point: Point) -> Option<(NodeId, usize)> {
         self.with_view(|core, view| {
-            let hit = view.tree.hit_test(&view.stacking, &core.scroll, point)?;
+            let hit = view.tree.hit_test(view.stacking(), &core.scroll, point)?;
             let found = view.tree.text_position_near(hit.id, hit.local)?;
             let text = core.document.text(found.node)?;
             Some((found.node, units_at(text, found.offset as usize)))
@@ -221,7 +221,7 @@ impl Core {
     /// En ese punto hay letras.
     pub fn is_over_text(&mut self, point: Point) -> bool {
         let is_text = self.with_view(|core, view| {
-            let hit = view.tree.hit_test(&view.stacking, &core.scroll, point);
+            let hit = view.tree.hit_test(view.stacking(), &core.scroll, point);
             hit.is_some_and(|hit| matches!(view.tree[hit.id].kind, BoxKind::Text(_)))
         });
         is_text.unwrap_or(false)

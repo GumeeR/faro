@@ -526,6 +526,13 @@ impl World {
         }
     }
 
+    /// Empieza un fotograma. El siguiente cuenta desde cuando tocaba este, no desde que ha llegado: si no, cada pequeño retraso del reloj se sumaría al
+    /// anterior y nunca se llegaría a los sesenta por segundo. Si el retraso es de uno entero, se vuelve a empezar.
+    pub fn start_frame(&self) {
+        let (now, due) = (self.now.get(), self.last_frame.get() + FRAME);
+        self.last_frame.set(if now < due + FRAME { due } else { now });
+    }
+
     /// Cuándo toca el siguiente fotograma, si alguien lo quiere.
     pub fn next_frame(&self) -> Option<Duration> {
         if self.is_hidden.get() {

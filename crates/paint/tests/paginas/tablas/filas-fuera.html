@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Una celda que ocupa varias filas lleva el fondo de la suya, aunque la fila no se vea</title>
+<style>
+  body { margin: 0; }
+  table { border-spacing: 4px; width: 180px; position: absolute; }
+  td { padding: 0; height: 40px; background: rgb(0 0 0 / .1); }
+  .arriba { top: -60px; left: 10px; }
+  .corte { position: absolute; left: 210px; top: 20px; width: 180px; height: 60px; overflow: hidden; border: 2px solid #345; }
+  .corte table { top: -56px; left: 0; }
+  .grupo { left: 10px; top: 130px; }
+</style>
+<table class="arriba">
+  <tr style="background: #e88"><td rowspan="3"></td><td></td></tr>
+  <tr style="background: #8e8"><td></td></tr>
+  <tr style="background: #88e"><td></td></tr>
+</table>
+<div class="corte">
+  <table>
+    <tbody style="background: #fc6"><tr style="background: linear-gradient(90deg, #e88, #58c)"><td></td><td rowspan="3"></td></tr>
+    <tr><td></td></tr>
+    <tr style="background: #8e8"><td></td></tr></tbody>
+  </table>
+</div>
+<table class="grupo">
+  <tr style="background: #e88"><td rowspan="2"></td><td></td></tr>
+  <tr style="background: #8e8"><td></td></tr>
+</table>

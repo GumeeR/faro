@@ -7,8 +7,8 @@ mod text;
 use faro_base::{FillRule, Lu, Path, Point, Rect, Sides};
 use faro_css::ComputedStyle;
 use faro_css::values::{
-    AutoOr, BackfaceVisibility, ClipPath, Color, ColumnSpan, Contain, Corners, GeometryBox, LengthOrPercentage,
-    Matrix4, NoneOr, OutlineStyle, Overflow, PositionScheme, TransformStyle,
+    AutoOr, BackfaceVisibility, ClipPath, ColumnSpan, Contain, Corners, GeometryBox, LengthOrPercentage, Matrix4,
+    Overflow, PositionScheme, TransformStyle,
 };
 use faro_dom::NodeId;
 
@@ -100,10 +100,7 @@ impl LayoutTree {
             && has_no_margin(s)
             && b.border == Sides::default()
             && [s.padding_top(), s.padding_right(), s.padding_bottom(), s.padding_left()].iter().all(|p| p.is_zero())
-            && *s.background_color() == Color::TRANSPARENT
-            && s.background_image().iter().all(|i| matches!(i, NoneOr::None))
-            && s.box_shadow().is_empty()
-            && *s.outline_style() == OutlineStyle::None
+            && !s.has_decorations()
             && !b.is_positioned()
             && !creates_stacking_context(self, id)
             && b.continues == (false, false)

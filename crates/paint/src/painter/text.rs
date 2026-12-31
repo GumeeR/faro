@@ -112,7 +112,7 @@ impl Painter<'_> {
             let filter =
                 Filter::Shadow(faro_gfx::Shadow { offset, sigma: shadow.blur.0 / 2.0, spread: 0.0, color, only: true });
             let layer = Layer { filters: vec![filter], ..Layer::default() };
-            self.out.begin(place.space, Group { layer, ..Group::default() });
+            self.out.begin(place.space, place.clip, Group { layer, ..Group::default() });
             self.decoration_lines(&decorations, false, &runs, start.x, width, Some(Color::BLACK), place);
             self.glyphs(&runs, Color::BLACK, is_smooth, place);
             self.decoration_lines(&decorations, true, &runs, start.x, width, Some(Color::BLACK), place);

@@ -84,7 +84,7 @@ impl Core {
     /// Puede medir otra cosa.
     fn media_changed(&mut self, node: NodeId) {
         if self.document.is_connected(node) {
-            self.relayout_everything();
+            self.relayout_element(node);
         }
     }
 

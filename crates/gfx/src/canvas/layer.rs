@@ -105,13 +105,16 @@ impl OpenLayer {
     pub fn target(&mut self) -> Target<'_> {
         let sheet = self.sheet.as_mut().expect("solo se dibuja en capas con superficie");
         let rect = sheet.pixels.rect();
-        Target { pixels: sheet.pixels.pixels_mut(), rect, dirty: Some(&mut sheet.dirty) }
+        let stride = rect.width as usize;
+        Target { pixels: sheet.pixels.pixels_mut(), stride, rect, dirty: Some(&mut sheet.dirty) }
     }
 
-    /// Lo que se ve de la capa hasta ahora, sin filtros: su sitio y sus píxeles. Ha de tener superficie propia.
-    pub fn drawn(&self) -> (Rect<i32>, &[Pixel]) {
+    /// Lo que se ve de la capa hasta ahora, sin filtros: su sitio, cuántos píxeles hay de una fila a la siguiente y todos ellos. Ha de tener superficie
+    /// propia.
+    pub fn drawn(&self) -> (Rect<i32>, usize, &[Pixel]) {
         let sheet = self.sheet.as_ref().expect("solo se dibuja en capas con superficie");
-        (sheet.pixels.rect(), sheet.pixels.pixels())
+        let rect = sheet.pixels.rect();
+        (rect, rect.width as usize, sheet.pixels.pixels())
     }
 
     /// Estados guardados antes de abrirla, que no se pueden recuperar mientras siga abierta.

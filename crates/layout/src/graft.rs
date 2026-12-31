@@ -3,10 +3,13 @@
 use std::ops::Range;
 
 use faro_base::hash::HashSet;
+use faro_css::ComputedStyle;
+use faro_css::properties::Change;
 use faro_dom::NodeId;
 
 use crate::engine::Memo;
-use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, LineItem, Source};
+use crate::overflow;
+use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, Line, LineItem, Source};
 
 impl LayoutTree {
     pub(crate) fn id_at(&self, index: usize) -> BoxId {
@@ -22,18 +25,70 @@ impl LayoutTree {
         id.index()..last.index() + 1
     }
 
-    pub(crate) fn has_memo(&self, id: BoxId) -> bool {
-        self.memos.get(id.index()).is_some_and(Option::is_some)
-    }
-
     pub(crate) fn take_memo(&mut self, id: BoxId) -> Option<Box<Memo>> {
         self.memos.get_mut(id.index())?.take()
     }
 
-    /// Pone `fresh` en el sitio de la rama de una caja. Las que van detrás cambian de número si no son las mismas.
-    pub(crate) fn graft(&mut self, id: BoxId, mut fresh: LayoutTree) {
-        let old = self.branch(id);
-        let (parent, from, to) = (self[id].parent, old.start as u32, old.end as u32);
+    /// Las cajas fuera del flujo que hay dentro de una, sin contarla a ella, con sus bloques contenedores.
+    pub(crate) fn adrift_in(&self, id: BoxId) -> &[(BoxId, BoxId)] {
+        let branch = self.branch(id);
+        let from = self.adrift.partition_point(|(x, _)| *x <= id);
+        let to = self.adrift.partition_point(|(x, _)| x.index() < branch.end);
+        &self.adrift[from..to.max(from)]
+    }
+
+    /// Olvida lo que se sabía de una caja y de todas las que la contienen: ha cambiado algo dentro.
+    pub(crate) fn forget(&mut self, id: BoxId) {
+        let mut at = Some(id);
+        while let Some(id) = at {
+            self.memos[id.index()] = None;
+            self.letters[id.index()] = None;
+            at = self[id].parent;
+        }
+    }
+
+    /// Pone `fresh` en el sitio de la rama de una caja.
+    pub(crate) fn graft(&mut self, id: BoxId, fresh: LayoutTree) {
+        let old = &self[id];
+        let (before, parent, letter) = (old.traits, old.parent, self.letters[id.index()]);
+        let (seen, extent) = (old.seen, old.extent);
+        self.has_contents |= fresh.has_contents;
+        self.splice(self.branch(id), parent, fresh.boxes);
+        self.letters[id.index()] = letter;
+        // Lo que asomaba se queda hasta que se vuelva a medir: si no, al quedarse vacía no se notaría que ha cambiado.
+        (self[id].seen, self[id].extent) = (seen, extent);
+        if self[id].traits != before {
+            self.take_stock_above(id);
+        }
+    }
+
+    /// Mete una rama nueva entre las hijas de una caja, en el puesto `place`.
+    pub(crate) fn insert(&mut self, container: BoxId, place: usize, fresh: LayoutTree) -> BoxId {
+        self.has_contents |= fresh.has_contents;
+        let at = self[container].children.get(place).map_or_else(|| self.branch(container).end, |next| next.index());
+        self.splice(at..at, Some(container), fresh.boxes);
+        let id = self.id_at(at);
+        self[container].children.insert(place, id);
+        self.take_stock_above(id);
+        id
+    }
+
+    /// Quita una caja con todo lo que contiene.
+    pub(crate) fn remove(&mut self, id: BoxId) {
+        let (branch, parent) = (self.branch(id), self[id].parent);
+        let Some(container) = parent else { return };
+        self[container].children.retain(|c| *c != id);
+        self.splice(branch, parent, Vec::new());
+        let traits = self.traits_of(container);
+        if self[container].traits != traits {
+            self[container].traits = traits;
+            self.take_stock_above(container);
+        }
+    }
+
+    /// Cambia las cajas de un tramo por otras, que forman una rama y cuelgan de `parent`. Las que van detrás cambian de número si no son las mismas.
+    fn splice(&mut self, old: Range<usize>, parent: Option<BoxId>, mut fresh: Vec<LayoutBox>) {
+        let (from, to) = (old.start as u32, old.end as u32);
         for i in old.clone() {
             if let Some(node) = own_node(&self.boxes[i])
                 && let Some(list) = self.of_node.get_mut(node)
@@ -45,13 +100,28 @@ impl LayoutTree {
             }
         }
 
-        let grown = from + fresh.boxes.len() as u32;
+        let grown = from + fresh.len() as u32;
+        // Las que se colocaban respecto a otra de más arriba dejan de contar allí.
+        for i in 0..self.adrift.len() {
+            let (id, container) = self.adrift[i];
+            if old.contains(&id.index()) && container.index() < old.start {
+                self.stale.extend(overflow::target(self, id));
+            }
+        }
+        self.adrift.retain(|(id, _)| !old.contains(&id.index()));
+        self.pegged.retain(|id| !old.contains(&id.index()));
+        self.stale.retain(|id| !old.contains(&id.index()));
         if grown != to {
             let renumber = |id: &mut BoxId| {
                 if id.0 >= to {
                     id.0 = id.0 - to + grown;
                 }
             };
+            self.adrift.iter_mut().for_each(|(id, container)| {
+                renumber(id);
+                renumber(container);
+            });
+            self.pegged.iter_mut().chain(&mut self.stale).for_each(renumber);
             // Las de un nodo con varias cajas se cambian de una vez, al llegar a la primera.
             let mut seen = HashSet::default();
             for i in old.end..self.boxes.len() {
@@ -72,11 +142,13 @@ impl LayoutTree {
             }
         }
 
-        for b in &mut fresh.boxes {
+        for b in &mut fresh {
             b.renumber(|id| id.0 += from);
         }
-        fresh.boxes[0].parent = parent;
-        for (i, b) in fresh.boxes.iter().enumerate() {
+        if let Some(top) = fresh.first_mut() {
+            top.parent = parent;
+        }
+        for (i, b) in fresh.iter().enumerate() {
             let Some(node) = own_node(b) else { continue };
             let id = BoxId(from + i as u32);
             match self.of_node.get_mut(node) {
@@ -84,8 +156,10 @@ impl LayoutTree {
                 None => drop(self.of_node.insert(node, vec![id])),
             }
         }
-        self.memos.splice(old.clone(), fresh.boxes.iter().map(|_| None));
-        self.boxes.splice(old, fresh.boxes);
+        self.memos.splice(old.clone(), fresh.iter().map(|_| None));
+        self.letters.splice(old.clone(), fresh.iter().map(|_| None));
+        self.boxes.splice(old, fresh);
+        self.take_stock(from as usize..grown as usize);
     }
 
     /// Los dos árboles dicen lo mismo de todas las cajas. Para comprobar que recolocar una parte da lo mismo que hacerlo todo.
@@ -95,10 +169,15 @@ impl LayoutTree {
             out.push(format!("{} cajas en vez de {}", self.boxes.len(), other.boxes.len()));
         }
         for (i, (a, b)) in self.boxes.iter().zip(&other.boxes).enumerate() {
-            let (a, b) = (a.describe(), b.describe());
-            if a != b {
-                out.push(format!("caja {i}:\n  {a}\n  {b}"));
+            let (first, second) = (a.describe(), b.describe());
+            if first != second {
+                out.push(format!("caja {i}:\n  {first}\n  {second}"));
+            } else if a.style.change_to(&b.style) > Change::None {
+                out.push(format!("caja {i}: {:?} tiene un estilo de antes", a.source));
             }
+        }
+        if (&self.adrift, &self.pegged) != (&other.adrift, &other.pegged) {
+            out.push(format!("sueltas: {:?} {:?}\n  {:?} {:?}", self.adrift, self.pegged, other.adrift, other.pegged));
         }
         for (i, b) in other.boxes.iter().enumerate() {
             if let Some(node) = own_node(b)
@@ -166,13 +245,10 @@ impl LayoutBox {
         self.pushed = old.pushed;
         self.offset = old.offset;
         self.carried = old.carried;
-        self.placed_like(old);
-        self
-    }
-
-    /// Las medidas y los márgenes de otra. Quien la contiene los puede haber retocado después de preguntarle.
-    pub(crate) fn placed_like(&mut self, old: &LayoutBox) {
+        self.resting = old.resting.clone();
+        // Las medidas y los márgenes los puede haber retocado después de preguntarle.
         (self.rect, self.margin, self.border, self.padding) = (old.rect, old.margin, old.border, old.padding);
+        self
     }
 
     fn describe(&self) -> String {
@@ -181,6 +257,14 @@ impl LayoutBox {
         let inside = (b.extent, b.scrollable, b.flow_end, b.grid_area, &b.grid_tracks, &b.columns, &b.sticky);
         let links = (b.parent, &b.children, b.enclosing, b.continues, b.splits_inline, b.has_inline, b.counts);
         let look = (b.inline_level, b.float, b.overflow, b.shrinks, b.auto_size, b.content_edge, b.collapsed_border);
-        format!("{:?} {:?} {place:?} {inside:?} {links:?} {look:?} {:?}", b.source, b.kind, b.lines)
+        let look = (look, b.traits, b.seen, b.is_uneven, b.resting.as_ref().filter(|_| b.is_out_of_flow()));
+        // De los estilos basta con saber si son el de la propia caja: al escribirlos, sus variables pueden salir en otro orden.
+        let mut lines = b.lines.clone();
+        let mut styles = Vec::new();
+        for style in lines.iter_mut().flat_map(Line::styles_mut) {
+            styles.push(b.style.change_to(style) == Change::None);
+            *style = ComputedStyle::initial().clone().into();
+        }
+        format!("{:?} {:?} {place:?} {inside:?} {links:?} {look:?} {lines:?} {styles:?}", b.source, b.kind)
     }
 }

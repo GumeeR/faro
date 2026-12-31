@@ -41,6 +41,16 @@ use crate::tree::{
 };
 use counters::Counters;
 
+/// Las filas y las columnas que pide una celda, sin recortar.
+pub(crate) fn cell_span(document: &Document, source: Source) -> CellSpan {
+    match source {
+        Source::Element(node) if matches!(document.html_name(node), Some(&names::TD | &names::TH)) => {
+            table::spans(document, node)
+        }
+        _ => CellSpan { row: 0, column: 0, rows: 1, columns: 1 },
+    }
+}
+
 /// Niveles que se dibujan. El analizador de HTML no pasa de 512, pero un guion puede crear los que quiera y todo lo que viene después es
 /// recursivo.
 const MAX_DEPTH: usize = 4096;
@@ -57,6 +67,8 @@ pub(crate) struct Builder<'a> {
     depth: usize,
     /// Un elemento sin caja propia ha cambiado algún contador.
     has_loose_counts: bool,
+    /// Hay algún elemento sin caja propia que deja las de lo que lleva dentro.
+    has_contents: bool,
     /// Al rehacer una sola caja, su elemento.
     top: Option<NodeId>,
     /// La viñeta que ya tenía, que puede llevar un número que solo se sabe contando desde el principio.
@@ -148,14 +160,16 @@ pub(crate) fn build(
     }
     tree.is_numbered = builder.counters.was_read.get();
     tree.has_loose_counts = builder.has_loose_counts;
+    tree.has_contents = builder.has_contents;
     tree
 }
 
 /// Vuelve a hacer la caja de un elemento con lo que lleva dentro, para ponerla en el sitio de la que tiene en `tree`. `None` si no puede ser una por
-/// otra, o si cambia lo que se ha contado para el resto de la página.
+/// otra, o si cambia lo que se ha contado para el resto de la página. `is_itself`, si ha cambiado algo suyo y no solo lo que lleva dentro.
 pub(crate) fn rebuild(
     tree: &LayoutTree,
     id: BoxId,
+    is_itself: bool,
     document: &Document,
     styles: &dyn StyleSource,
     content: &dyn ContentSource,
@@ -164,28 +178,90 @@ pub(crate) fn rebuild(
     let old = &tree[id];
     let Source::Element(node) = old.source else { return None };
     let mut builder = Builder::new(document, styles, content, fonts);
-    builder.top = Some(node);
-    builder.marker = old.children().first().filter(|c| tree[**c].is_marker).map(|c| Proto::again(tree, *c));
+    if !is_itself {
+        builder.top = Some(node);
+        let marker = old.children().first().filter(|c| tree[**c].is_marker);
+        builder.marker = marker.map(|c| Proto::again(tree, *c));
+    }
     let mut out = Vec::new();
     builder.element(node, &mut out);
     let changes_counts = || {
         builder.counters.changes > 0
             || tree.has_loose_counts
-            || tree.branch(id).skip(1).any(|i| tree[tree.id_at(i)].counts)
+            || tree.branch(id).skip(usize::from(!is_itself)).any(|i| tree[tree.id_at(i)].counts)
     };
     if builder.counters.was_read.get() || builder.has_loose_counts || tree.is_numbered && changes_counts() {
         return None;
     }
-    let proto = out.pop().filter(|_| out.is_empty())?;
+    let mut proto = out.pop().filter(|_| out.is_empty())?;
     if std::mem::discriminant(&proto.b.kind) != std::mem::discriminant(&old.kind) || proto.b.is_fieldset {
         return None;
     }
-    let mut fresh = LayoutTree::of(proto.b.in_place_of(old));
+    if is_itself {
+        in_container(&mut proto.b, tree, old.parent()?);
+        let way = |b: &LayoutBox| (b.inline_level, b.was_inline, b.float, b.is_out_of_flow());
+        if way(&proto.b) != way(old) {
+            return None;
+        }
+    }
+    let mut b = proto.b.in_place_of(old);
+    if is_itself {
+        // Quien la contiene lo tiene que decidir otra vez.
+        (b.is_collapsed, b.pushed) = (false, Lu::ZERO);
+    }
+    let mut fresh = LayoutTree::of(b);
     let top = fresh.root();
     for child in proto.children {
         emit(&mut fresh, top, child);
     }
+    fresh.has_contents = builder.has_contents;
     Some(fresh)
+}
+
+/// Ajusta una caja a las reglas de quien la contiene.
+fn in_container(b: &mut LayoutBox, tree: &LayoutTree, container: BoxId) {
+    if matches!(tree[container].kind, BoxKind::Flex | BoxKind::Grid) {
+        // En estos contenedores no se flota ni se está en línea (CSS Flexbox 1 §3).
+        b.float = None;
+        b.inline_level = false;
+    }
+}
+
+/// La caja de un elemento que va suelta entre las demás de `container`, para meterla ahí. `None` si hay que mirar a sus hermanos, o si cambia lo que se
+/// ha contado para el resto de la página; `Some(None)`, si no tiene.
+pub(crate) fn raise(
+    tree: &LayoutTree,
+    container: BoxId,
+    node: NodeId,
+    document: &Document,
+    styles: &dyn StyleSource,
+    content: &dyn ContentSource,
+    fonts: &FontContext,
+) -> Option<Option<LayoutTree>> {
+    let mut builder = Builder::new(document, styles, content, fonts);
+    let mut out = Vec::new();
+    builder.element(node, &mut out);
+    let changes_counts = builder.counters.changes > 0 || tree.has_loose_counts;
+    if builder.counters.was_read.get() || builder.has_loose_counts || tree.is_numbered && changes_counts {
+        return None;
+    }
+    let Some(mut proto) = out.pop() else { return Some(None) };
+    in_container(&mut proto.b, tree, container);
+    let is_box = matches!(
+        proto.b.kind,
+        BoxKind::Block | BoxKind::Flex | BoxKind::Grid | BoxKind::Table(_) | BoxKind::Replaced(_)
+    );
+    let is_alone = out.is_empty() && proto.b.source == Source::Element(node);
+    if !is_alone || !is_box || proto.b.inline_level || proto.b.is_fieldset {
+        return None;
+    }
+    let mut fresh = LayoutTree::of(proto.b);
+    let top = fresh.root();
+    for child in proto.children {
+        emit(&mut fresh, top, child);
+    }
+    fresh.has_contents = builder.has_contents;
+    Some(Some(fresh))
 }
 
 /// Copia un árbol provisional a la arena, los padres delante.
@@ -249,6 +325,7 @@ impl<'a> Builder<'a> {
             quotes: 0,
             depth: 0,
             has_loose_counts: false,
+            has_contents: false,
             top: None,
             marker: None,
         }
@@ -284,6 +361,7 @@ impl Builder<'_> {
         }
         if *style.display() == Display::Contents {
             self.has_loose_counts |= counts;
+            self.has_contents = true;
             self.contents(node, &style, out);
         } else {
             let mut proto = self.element_box(node, &style);

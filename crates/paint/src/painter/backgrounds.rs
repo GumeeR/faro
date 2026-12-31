@@ -70,7 +70,7 @@ impl Painter<'_> {
         };
         let blends = has_images && style.background_blend_mode().iter().any(|b| b.as_str() != "normal");
         if blends {
-            self.out.begin(place.space, Group::default());
+            self.out.begin(place.space, place.clip, Group::default());
         }
         let last = images.len().saturating_sub(1);
         let (rect, radii) = area_of(*style.background_clip().cycled(last));
@@ -95,7 +95,11 @@ impl Painter<'_> {
             };
             let blend = BlendMode::from_name(style.background_blend_mode().cycled(i).as_str()).unwrap_or_default();
             if blend != BlendMode::SourceOver {
-                self.out.begin(place.space, Group { layer: Layer { blend, ..Layer::default() }, ..Group::default() });
+                self.out.begin(
+                    place.space,
+                    place.clip,
+                    Group { layer: Layer { blend, ..Layer::default() }, ..Group::default() },
+                );
             }
             self.image_layer(style, &layer, place);
             if blend != BlendMode::SourceOver {
@@ -157,7 +161,7 @@ impl Painter<'_> {
             let filters = if is_luminance(style, i, is_own_luminance) { vec![Filter::Luminance] } else { Vec::new() };
             let layer_group = Layer { blend, filters, ..Layer::default() };
             let is_mask = matches!(blend, BlendMode::SourceOut | BlendMode::SourceIn);
-            self.out.begin(place.space, Group { layer: layer_group, is_mask, ..Group::default() });
+            self.out.begin(place.space, place.clip, Group { layer: layer_group, is_mask, ..Group::default() });
             match element {
                 Some(element) => self.mask_element(element, i),
                 None => self.image_layer(style, &layer, place),

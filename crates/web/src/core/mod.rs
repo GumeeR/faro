@@ -7,7 +7,7 @@ mod media;
 mod motion;
 
 use faro_base::hash::{HashMap, HashSet};
-use std::cell::RefCell;
+use std::cell::{OnceCell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
@@ -22,10 +22,10 @@ use faro_css::{
 use faro_dom::{Document, Mutation, NodeId, QuirksMode, Recording, names};
 use faro_font::FontContext;
 use faro_layout::{
-    BoxKind, Changes, ContentSource, LayoutTree, NaturalSize, ScrollOffsets, StackingTree, TextMemory, layout_again,
-    layout_changes, unit_metrics,
+    BoxId, BoxKind, Changes, ContentSource, LayoutBox, LayoutTree, NaturalSize, ReplacedKind, ScrollOffsets,
+    StackingTree, TextMemory, layout_again, layout_changes, unit_metrics,
 };
-use faro_paint::{Control, DisplayList, PaintSource, Picture, Scene, paint};
+use faro_paint::{Control, DisplayList, Overview, PaintSource, Picture, Scene, paint};
 use faro_style::{ElementRef, Host, StyleTree, document_state};
 use faro_url::Url;
 
@@ -50,7 +50,77 @@ const MAX_CONTAINER_PASSES: usize = 4;
 /// Lo que ha resultado de la última maquetación.
 pub(crate) struct View {
     pub tree: LayoutTree,
-    pub stacking: StackingTree,
+    /// Qué va encima de qué. Solo hace falta para dibujar y para saber qué hay en un punto.
+    stacking: OnceCell<StackingTree>,
+    /// Lo que hace falta para no mirar lo que no se ve.
+    overview: OnceCell<Overview>,
+    /// Las cajas de los `<svg>`.
+    vectors: OnceCell<Vec<BoxId>>,
+    /// Las que usan algún filtro, recorte o máscara de un `<svg>`.
+    borrowers: OnceCell<Vec<BoxId>>,
+}
+
+impl View {
+    fn new(tree: LayoutTree) -> View {
+        let (stacking, overview) = (OnceCell::new(), OnceCell::new());
+        View { tree, stacking, overview, vectors: OnceCell::new(), borrowers: OnceCell::new() }
+    }
+
+    /// Cambia los estilos de algunos elementos, que no mueven nada, y olvida solo lo que dependía de ellos.
+    fn restyle(&mut self, document: &Document, styles: &StyleTree, changed: &[NodeId]) {
+        let restyled = self.tree.refresh_styles(document, styles, changed);
+        if restyled.is_reordered {
+            self.stacking.take();
+        }
+        if let Some(overview) = self.overview.get_mut() {
+            overview.note(&self.tree, &restyled);
+        }
+        let borrows = |id: &BoxId| {
+            let did = self.borrowers.get().is_some_and(|known| known.binary_search(id).is_ok());
+            did || is_borrower(&self.tree[*id])
+        };
+        if restyled.boxes.iter().any(borrows) {
+            self.borrowers.take();
+        }
+    }
+
+    /// En las pruebas, lo que se recuerda tiene que ser lo mismo que saldría ahora.
+    #[cfg(debug_assertions)]
+    fn check(&self) {
+        let tree = &self.tree;
+        assert!(*self.stacking() == StackingTree::new(tree), "el orden de las capas es de antes");
+        assert!(self.overview().is_careful_as(&Overview::new(tree)), "se saltaría algo que se ve");
+        assert_eq!(self.vectors(), find_boxes(tree, is_vector), "los dibujos son de antes");
+        assert_eq!(self.borrowers(), find_boxes(tree, is_borrower), "los que usan filtros son de antes");
+    }
+
+    fn overview(&self) -> &Overview {
+        self.overview.get_or_init(|| Overview::new(&self.tree))
+    }
+
+    fn vectors(&self) -> &[BoxId] {
+        self.vectors.get_or_init(|| find_boxes(&self.tree, is_vector))
+    }
+
+    fn borrowers(&self) -> &[BoxId] {
+        self.borrowers.get_or_init(|| find_boxes(&self.tree, is_borrower))
+    }
+
+    pub fn stacking(&self) -> &StackingTree {
+        self.stacking.get_or_init(|| StackingTree::new(&self.tree))
+    }
+}
+
+fn find_boxes(tree: &LayoutTree, is_wanted: fn(&LayoutBox) -> bool) -> Vec<BoxId> {
+    tree.ids().filter(|id| is_wanted(&tree[*id])).collect()
+}
+
+fn is_vector(b: &LayoutBox) -> bool {
+    matches!(&b.kind, BoxKind::Replaced(replaced) if replaced.kind == ReplacedKind::Svg)
+}
+
+fn is_borrower(b: &LayoutBox) -> bool {
+    faro_svg::Effects::are_needed(&b.style)
 }
 
 pub(crate) struct Core {
@@ -103,8 +173,8 @@ pub(crate) struct Core {
     /// Lo que se mueve.
     pub animations: Animations,
     glides: Vec<Glide>,
-    /// Las cajas tienen estilos de antes del último cambio, que no mueve nada pero puede cambiar qué va encima de qué.
-    is_repaint_due: bool,
+    /// Elementos cuyas cajas tienen estilos de antes del último cambio, que no mueve nada pero puede cambiar qué va encima de qué.
+    repaint: Vec<NodeId>,
     /// Lo seleccionado en el documento, y dónde está el cursor si no hay nada, en bytes de un nodo de texto.
     pub selected: Selected,
     pub caret_at: Option<(NodeId, u32)>,
@@ -217,7 +287,7 @@ impl Core {
             embeds: HashMap::default(),
             animations: Animations::default(),
             glides: Vec::new(),
-            is_repaint_due: false,
+            repaint: Vec::new(),
             selected: Selected::default(),
             caret_at: None,
             composing: None,
@@ -232,6 +302,9 @@ impl Core {
 
     /// La dirección con la que se completan las demás: la de la página, o la que diga el primer `<base href>`.
     pub fn base(&self) -> Url {
+        if !self.document.may_have_base() {
+            return self.fallback_base.as_ref().unwrap_or(&self.url).clone();
+        }
         let find = || {
             let href = |n| self.document.attr(n, &names::HREF).filter(|_| self.document.is_html(n, &names::BASE));
             self.document.descendants(self.document.root()).find_map(href).map(|href| href.trim().to_owned())
@@ -287,14 +360,29 @@ impl Core {
                 }
                 continue;
             }
-            if self.images.receive(id, answer, &self.fonts).is_some() {
-                self.relayout_everything();
+            if let Some(url) = self.images.receive(id, answer, &self.fonts) {
+                self.image_arrived(&url);
                 self.forget_drawings();
                 continue;
             }
             unclaimed.push((id, outcome));
         }
         unclaimed
+    }
+
+    /// Ha llegado una imagen, o no ha podido ser. Solo pueden medir otra cosa los elementos que la enseñan: las de fondo no ocupan sitio.
+    fn image_arrived(&mut self, url: &str) {
+        self.stale = self.stale.max(Change::Paint);
+        if self.images.is_in_styles(url) {
+            return self.relayout_everything();
+        }
+        let Some(view) = &self.view else { return };
+        let contents = self.contents();
+        let is_shown = |node: &NodeId| contents.choice(*node).is_some_and(|choice| choice.url == url);
+        let shown: Vec<NodeId> = view.tree.replaced_elements().filter(is_shown).collect();
+        for node in shown {
+            self.relayout_element(node);
+        }
     }
 
     /// Hay fuentes nuevas o que ya no están: cambian las medidas de las letras, y con ellas las unidades como `ex`.
@@ -355,6 +443,12 @@ impl Core {
     pub fn relayout_contents(&mut self, node: NodeId) {
         self.stale = Change::Rebuild;
         self.changes.note_contents(node);
+    }
+
+    /// Lo mismo cuando un elemento puede medir otra cosa.
+    pub fn relayout_element(&mut self, node: NodeId) {
+        self.stale = Change::Rebuild;
+        self.changes.note_element(node);
     }
 
     /// Pone al día los estilos y la posición de todo.
@@ -509,7 +603,7 @@ impl Core {
             let id = if is_root { Some(view.tree.root()) } else { view.tree.scroll_box(&core.document, node) };
             match id {
                 Some(id) if id == view.tree.root() => core.scroll_position(),
-                Some(_) => core.scroll.get(node).to_f32(),
+                Some(id) => view.tree.scroll_offset(id, &core.scroll).to_f32(),
                 None => Point::default(),
             }
         })
@@ -771,8 +865,8 @@ impl Core {
         let contents = self.contents();
         let tree = layout_again(&self.document, &self.styles, &contents, &self.fonts, viewport, &mut memory);
         self.text_memory = memory;
-        let stacking = StackingTree::new(&tree);
-        self.view = Some(View { tree, stacking });
+        self.view = Some(View::new(tree));
+        self.repaint.clear();
         self.effects = None;
         self.stale = Change::Paint;
         self.request_images();
@@ -790,13 +884,10 @@ impl Core {
             return false;
         }
         // En el resto de la página solo puede haber cambiado algún color.
-        if std::mem::take(&mut self.is_repaint_due) {
-            view.tree.refresh_styles(&self.styles);
-        }
+        view.tree.refresh_styles(&self.document, &self.styles, &std::mem::take(&mut self.repaint));
         #[cfg(debug_assertions)]
         self.check_layout(&view.tree);
-        view.stacking = StackingTree::new(&view.tree);
-        self.view = Some(view);
+        self.view = Some(View::new(view.tree));
         true
     }
 
@@ -814,15 +905,17 @@ impl Core {
     /// Lo que va encima de qué depende de propiedades que no mueven nada, como `z-index`: las cajas valen, pero con el estilo nuevo.
     fn refresh_stacking(&mut self) {
         let Some(view) = &mut self.view else { return };
-        if std::mem::take(&mut self.is_repaint_due) {
-            view.tree.refresh_styles(&self.styles);
-            view.stacking = StackingTree::new(&view.tree);
+        if !self.repaint.is_empty() {
+            view.restyle(&self.document, &self.styles, &std::mem::take(&mut self.repaint));
         }
     }
 
     /// Mira si algún contenedor de consultas mide otra cosa. Si es así hay que repetir los estilos de lo que lleva dentro.
     fn note_containers(&mut self) -> bool {
         let Some(view) = &self.view else { return false };
+        if !view.tree.has_query_boxes() && self.containers.is_empty() {
+            return false;
+        }
         let mut sizes = HashMap::default();
         for id in view.tree.ids() {
             let b = &view.tree[id];
@@ -888,17 +981,21 @@ impl Core {
         self.images.begin_frame();
         let contents = self.contents();
         let Some(view) = &self.view else { return DisplayList::empty() };
+        #[cfg(debug_assertions)]
+        view.check();
         let viewport = self.styles.device().viewport;
+        let scroll = self.scroll.on_pixels(self.scale);
         let list = paint(&Scene {
             document: &self.document,
             tree: &view.tree,
-            stacking: &view.stacking,
-            scroll: &self.scroll,
+            stacking: view.stacking(),
+            scroll: &scroll,
             source: &contents,
             fonts: &self.fonts,
             scale: self.scale,
             is_transparent: self.is_transparent,
             visible: Some(Rect::new(0.0, 0.0, viewport.width, viewport.height)),
+            overview: Some(view.overview()),
         });
         self.request_images();
         self.stale = Change::None;

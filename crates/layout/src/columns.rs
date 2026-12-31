@@ -151,7 +151,8 @@ impl Row {
         let Grid { count, width, .. } = self.grid;
         let mut inner = Frame { width, height: None, min_height: Lu::ZERO, max_height: Lu::MAX, ..*frame };
         inner.edges.padding.top += self.flow - origin.y;
-        let filled = block::layout_run(engine, &inner, run.clone());
+        // Los cortes dependen de dónde está todo lo de dentro, y no solo de lo que mide.
+        let filled = engine.settled(|engine| block::layout_run(engine, &inner, run.clone()));
         let (start, end) = (self.flow, self.flow + filled.height);
 
         let breaks = Breaks::collect(&engine.tree, frame.id, run, start);

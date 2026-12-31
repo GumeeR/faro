@@ -21,6 +21,8 @@ pub(crate) struct Source {
     depth: u32,
     /// Dónde empieza cada línea, en bytes. Se calcula si alguien pide una posición.
     lines: OnceCell<Vec<u32>>,
+    /// Cuántas unidades UTF-16 hay antes de cada bloque del texto.
+    marks: OnceCell<Vec<u32>>,
     /// Es un módulo, que tiene sus propias reglas al analizarlo.
     pub(crate) is_module: Cell<bool>,
     _memory: Reservation,
@@ -51,8 +53,8 @@ impl Source {
     fn new(name: Rc<str>, text: String, first_line: u32, origin: Option<Origin>, depth: u32) -> Rc<Source> {
         let _memory = Reservation::new(text.len());
         let tree = RefCell::new(Some(Reservation::new(text.len() * TREE_BYTES)));
-        let (lines, is_module) = (OnceCell::new(), Cell::new(false));
-        Rc::new(Source { name, text, first_line, origin, depth, lines, is_module, _memory, tree })
+        let (lines, marks, is_module) = (OnceCell::new(), OnceCell::new(), Cell::new(false));
+        Rc::new(Source { name, text, first_line, origin, depth, lines, marks, is_module, _memory, tree })
     }
 
     /// Texto que se ejecuta con `eval`. Conserva el nombre del programa que lo contiene, porque un `import()` dentro de él
@@ -91,11 +93,29 @@ impl Source {
     pub(crate) fn locate(&self, offset: u32) -> (usize, usize) {
         let lines = self.lines.get_or_init(|| line_starts(&self.text));
         let line = lines.partition_point(|&start| start <= offset);
-        let start = lines[line - 1] as usize;
-        let before = self.text.get(start..offset as usize).unwrap_or("");
-        // Cada letra es una unidad, y las que ocupan cuatro octetos, dos. Un programa comprimido puede tener un mega en una línea.
-        let units = |octet: &u8| usize::from(*octet as i8 >= -64) + usize::from(*octet >= 0xF0);
-        (line + self.first_line as usize - 1, before.as_bytes().iter().map(units).sum::<usize>() + 1)
+        let (start, offset) = (lines[line - 1] as usize, offset as usize);
+        let is_inside = self.text.is_char_boundary(offset);
+        let before = if is_inside { self.units_before(offset) - self.units_before(start) } else { 0 };
+        (line + self.first_line as usize - 1, before + 1)
+    }
+
+    /// Unidades UTF-16 que hay antes de un octeto. Un programa comprimido puede tener un mega en una línea, y cada error que crea pregunta por varios
+    /// sitios: se cuenta una vez por bloques, y luego solo lo que falta.
+    fn units_before(&self, at: usize) -> usize {
+        const BLOCK: usize = 4096;
+        // Cada letra es una unidad, y las que ocupan cuatro octetos, dos.
+        let unit = |octet: &u8| usize::from(*octet as i8 >= -64) + usize::from(*octet >= 0xF0);
+        let count = |block: &[u8]| block.iter().map(unit).sum::<usize>();
+        let bytes = self.text.as_bytes();
+        let marks = self.marks.get_or_init(|| {
+            let mut marks = vec![0];
+            for block in bytes.chunks(BLOCK) {
+                marks.push(marks[marks.len() - 1] + count(block) as u32);
+            }
+            marks
+        });
+        let block = at / BLOCK;
+        marks[block] as usize + count(&bytes[block * BLOCK..at])
     }
 
     pub(crate) fn slice(&self, span: Span) -> &str {
@@ -139,6 +159,19 @@ mod tests {
         assert_eq!(source.locate(3), (2, 1));
         assert_eq!(source.locate(5), (2, 2));
         assert_eq!(source.locate(13), (3, 3));
+    }
+
+    #[test]
+    fn en_una_linea_muy_larga_la_columna_es_la_misma() {
+        let pieces = ["a", "ñ", "—", "😀", "bc"];
+        let text: String = (0..9000).map(|i| pieces[(i * i + i / 7) % pieces.len()]).collect();
+        let source = Source::at_line("x", text.clone(), 1);
+        let mut column = 1;
+        for (at, c) in text.char_indices() {
+            assert_eq!(source.locate(at as u32), (1, column), "en {at}");
+            column += c.len_utf16();
+        }
+        assert_eq!(source.locate(text.len() as u32), (1, column));
     }
 
     #[test]

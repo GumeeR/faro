@@ -138,6 +138,7 @@ impl Loaded {
             scale: self.scale,
             is_transparent: false,
             visible,
+            overview: None,
         })
     }
 

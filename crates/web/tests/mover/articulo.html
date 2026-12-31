@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Un artículo largo con de todo</title>
+<style>
+  body { margin: 0; font: 15px/1.5 sans-serif; background: #fdfdf8; }
+  header { position: fixed; inset: 0 0 auto; height: 40px; background: rgb(255 255 255 / .7); backdrop-filter: blur(6px); border-bottom: 1px solid #ccc; padding: 8px; box-sizing: border-box; z-index: 5; }
+  aside { position: fixed; right: 6px; bottom: 6px; width: 60px; height: 30px; border-radius: 15px; background: linear-gradient(#36c, #69f); box-shadow: 0 2px 8px rgb(0 0 0 / .4); }
+  h2 { position: sticky; top: 40px; background: #eee; margin: 0; padding: 4px 8px; font-size: 16px; }
+  p { margin: 10px 8px; }
+  .tarjeta { margin: 10px; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 1px 6px rgb(0 0 0 / .3); }
+  .foto { height: 70px; background: linear-gradient(120deg, #f60, #06f 60%, #0c6); }
+  .muro { height: 50px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M0 0h7v9H0z' fill='%23b43'/></svg>") 3px 2px; }
+  .fijo { height: 60px; background: linear-gradient(red, blue) fixed; }
+  .gris { opacity: .6; } .nada { opacity: 0; } .mezcla { mix-blend-mode: multiply; background: #fc9; }
+  .borroso { filter: blur(2px); } .torcido { transform: rotate(4deg); margin: 20px; background: #cfc; }
+  .mascara { height: 30px; background: #83c; mask-image: linear-gradient(90deg, #000, transparent); }
+  .caja { height: 60px; overflow: auto; border: 1px solid #999; margin: 8px; }
+  .cristal { height: 24px; margin: -12px 30px 0; backdrop-filter: blur(3px) hue-rotate(90deg); position: relative; }
+</style>
+<header>Un artículo <b>con cabecera</b></header>
+<aside></aside>
+<main style="padding-top: 44px"></main>
+<script>
+  const sorts = [
+    '<p>Un párrafo corriente con <b>algo</b> de texto, un <a href="#">enlace</a> y letras de sobra para que ocupe unas cuantas líneas.</p>',
+    '<div class="tarjeta"><div class="foto"></div><p>Una tarjeta con su foto</p></div>', '<div class="muro"></div>', '<p class="gris">Texto que se ve a medias</p>',
+    '<div class="fijo"></div>', '<p class="mezcla">Esto se mezcla con lo de debajo</p>', '<div class="nada"><p>Esto no se ve</p></div>', '<p class="borroso">Letras borrosas</p>',
+    '<div class="torcido">Una caja torcida</div>', '<div class="mascara"></div>', '<div class="caja"><p>Uno</p><p>Dos</p><p>Tres</p><p>Cuatro</p></div>', '<div class="foto"></div><div class="cristal"></div>',
+  ];
+  let html = '';
+  for (let i = 0; i < 90; i++) html += (i % 9 ? '' : `<h2>Apartado ${i / 9 + 1}</h2>`) + sorts[(i * 7) % sorts.length].replace('texto', `texto ${i}`);
+  document.querySelector('main').innerHTML = html;
+  const boxes = document.querySelectorAll('.caja'), all = document.querySelectorAll('main > *');
+  function paso(n) {
+    if (n % 5 !== 4) scrollBy(0, [14, 60.3, -23.45, 7.2, 150, -90.7, 3.6][n % 7]);
+    if (n % 5 === 2) boxes[n % boxes.length].scrollTop += 9;
+    if (n % 7 === 3) all[(n * 13) % all.length].style.background = n % 2 ? '#ffd' : '';
+    if (n % 11 === 5) all[(n * 5) % all.length].style.height = `${n + 20}px`;
+  }
+</script>

@@ -17,7 +17,7 @@ use faro_svg::smoothing::{smoothed, tone};
 const SMALL: i32 = 256 * 256;
 
 /// Filas de cada franja. Los hilos se reparten las franjas según van acabando.
-const BAND: u32 = 64;
+pub(crate) const BAND: u32 = 64;
 
 /// Alto a partir del cual una letra se dibuja como una figura cualquiera, sin guardar su máscara.
 const LARGE_GLYPH: f32 = 256.0;
@@ -57,35 +57,33 @@ impl Rasterizer {
     /// Vuelve a dibujar una zona, en píxeles, de una superficie que ya tenía otra lista. Lo que hubiera en ella desaparece, así que queda como si se
     /// hubiera dibujado todo en una superficie vacía, siempre que fuera de la zona no haya cambiado nada: ver [`DisplayList::changes_since`].
     pub fn draw_part(&self, list: &DisplayList, surface: &mut Surface, scale: f32, area: Rect<i32>) {
-        let Some(area) = area.intersect(&surface.rect()) else { return };
+        self.draw_parts(list, surface, scale, &[area]);
+    }
+
+    /// Lo mismo con varias zonas, que no se tienen que solapar.
+    pub fn draw_parts(&self, list: &DisplayList, surface: &mut Surface, scale: f32, areas: &[Rect<i32>]) {
         let whole = Size::new(surface.width() as i32, surface.height() as i32);
         let mut glasses = Glasses::default();
         let empty = Surface::new(1, 1);
         for (index, filters, shape) in visible(list, whole, scale) {
             let place = Affine::scale(scale, scale).apply_rect(&list.items[index].bounds);
-            if place.intersect(&area.to_f32()).is_some() {
+            if areas.iter().any(|area| place.intersect(&area.to_f32()).is_some()) {
                 let glass = self.glass(list, (&empty, whole), scale, &glasses, (index, filters, shape));
                 glasses.insert(index, glass);
             }
         }
-        let is_small = area.width.saturating_mul(area.height) < SMALL;
-        let bands = surface.bands(BAND).filter(|band| band.rect().intersect(&area).is_some()).collect();
-        in_parallel(bands, is_small, |band| {
-            let Some(part) = band.rect().intersect(&area) else { return };
-            let Some(mut fresh) = Surface::try_new(part.width as u32, part.height as u32) else { return };
-            self.play(
-                list,
-                &mut Canvas::on(fresh.as_tile_of(Point::new(part.x, part.y), whole)),
-                part,
-                scale,
-                &glasses,
-                None,
-            );
-            let mut canvas = Canvas::on(band);
-            canvas.set_blend(BlendMode::Copy);
-            // Copiar también borra lo que queda fuera de lo copiado.
-            canvas.clip_rect(part.to_f32());
-            canvas.draw_surface(&fresh, Point::new(part.x as f32, part.y as f32));
+        let is_small =
+            areas.iter().map(|area| area.width.saturating_mul(area.height).max(0)).fold(0, i32::saturating_add) < SMALL;
+        let is_touched = |band: &Tile<'_>| areas.iter().any(|area| band.rect().intersect(area).is_some());
+        in_parallel(surface.bands(BAND).filter(is_touched).collect(), is_small, |mut band| {
+            for area in areas {
+                let Some(mut part) = band.part(*area) else { continue };
+                let rect = part.rect();
+                if list.cover(rect.to_f32(), scale, None).is_none() {
+                    part.clear();
+                }
+                self.play(list, &mut Canvas::on(part), rect, scale, &glasses, None);
+            }
         });
     }
 
@@ -103,7 +101,7 @@ impl Rasterizer {
         let bounds = bounds.intersect(&Rect::new(0, 0, whole.width, whole.height))?;
         let mut under = Surface::try_new(bounds.width as u32, bounds.height as u32)?;
         let is_small = bounds.width.saturating_mul(bounds.height) < SMALL;
-        in_parallel(under.bands(BAND).collect(), is_small, |band| {
+        in_parallel(under.bands(BAND).collect(), is_small, |mut band| {
             let own = band.rect();
             let area = Rect::new(bounds.x + own.x, bounds.y + own.y, own.width, own.height);
             let Some(mut behind) = Surface::try_new(area.width as u32, area.height as u32) else { return };
@@ -111,9 +109,7 @@ impl Rasterizer {
             let mut canvas = Canvas::on(behind.as_tile_of(Point::new(area.x, area.y), whole));
             self.play(list, &mut canvas, area, scale, glasses, Some(index));
             if let Some(seen) = canvas.snapshot(area) {
-                let mut canvas = Canvas::on(band);
-                canvas.set_blend(BlendMode::Copy);
-                canvas.draw_surface(&seen, Point::new(own.x as f32, own.y as f32));
+                band.copy_from(&seen);
             }
         });
         Glass::new(under, Point::new(bounds.x, bounds.y), filters, to_device.mean_scale())
@@ -140,7 +136,8 @@ impl Rasterizer {
             path: Vec::new(),
             leaves_holes: stop.is_none(),
         };
-        let mut at = 0;
+        // Lo que está debajo de algo opaco que ocupa toda la zona no se va a ver.
+        let mut at = list.cover(area, scale, stop).unwrap_or(0);
         while let Some(item) = list.items.get(at).filter(|_| stop.is_none_or(|stop| at < stop)) {
             at += 1;
             let is_near = zoom.apply_rect(&item.bounds).outset(Sides::all(1.0)).intersect(&area).is_some();
@@ -185,7 +182,7 @@ fn in_parallel(bands: Vec<Tile<'_>>, is_small: bool, work: impl Fn(Tile<'_>) + S
 
 /// Los recortes que hay puestos dentro de un grupo.
 struct Frame {
-    /// El del propio grupo, que ya recorta a todo lo que lleva dentro.
+    /// El que recorta al grupo, que así ya recorta a todo lo que lleva dentro.
     base: ClipId,
     /// Los que se han añadido, de fuera adentro.
     clips: Vec<ClipId>,
@@ -236,7 +233,7 @@ impl Player<'_> {
             glass.draw(canvas);
             canvas.restore();
         }
-        self.frames.push(Frame { base: clip, clips: Vec::new() });
+        self.frames.push(Frame { base: self.list.around(clip, group), clips: Vec::new() });
     }
 
     fn end(&mut self, canvas: &mut Canvas<'_>) {
@@ -320,8 +317,11 @@ impl Player<'_> {
             return;
         }
         let tone = text.is_smooth.then(|| tone(text.color));
-        let masks: Vec<_> =
-            glyphs.iter().map(|(glyph, at)| self.glyphs.get(&text.font, *glyph, *at, to_device, tone)).collect();
+        // De una línea larga puede hacer falta solo un trozo.
+        let reach = 2.0 * size.max(text.font.size() * stretch);
+        let seen = canvas.clip_bounds().to_f32().outset(Sides::all(reach));
+        let near = glyphs.iter().filter(|(_, at)| seen.contains(to_device.apply(*at)));
+        let masks: Vec<_> = near.map(|(glyph, at)| self.glyphs.get(&text.font, *glyph, *at, to_device, tone)).collect();
         canvas.draw_masks(masks.iter().map(|(mask, at)| (&**mask, *at) as (&Mask, _)), text.color);
     }
 

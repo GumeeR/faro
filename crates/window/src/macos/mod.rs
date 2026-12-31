@@ -345,15 +345,17 @@ impl Window {
         ((width * scale).round() as usize, (height * scale).round() as usize)
     }
 
-    /// Muestra una imagen RGBA premultiplicada, por filas de arriba abajo. `rows` son las que han cambiado desde la última vez; si la imagen mide otra
-    /// cosa, cuentan todas. Los vídeos se ven por donde la imagen sea transparente, y son siempre todos los que hay.
-    ///
-    /// # Panics
-    ///
-    /// Si la longitud no es `width · height · 4`.
-    pub fn present(&self, pixels: &[u8], width: usize, height: usize, rows: Range<usize>, films: &[Film]) {
-        assert_eq!(pixels.len(), width * height * 4, "la imagen no mide lo que dice");
-        if pixels.is_empty() {
+    /// Muestra una imagen de esas medidas, RGBA y premultiplicada. `rows` son las filas que han cambiado desde la última vez; si la imagen mide otra
+    /// cosa, cuentan todas. `paint` las da, contadas desde arriba: se le pide cada una entera, y también alguna de las de alrededor. Los vídeos se ven por
+    /// donde la imagen sea transparente, y son siempre todos los que hay.
+    pub fn present(
+        &self,
+        (width, height): (usize, usize),
+        rows: Range<usize>,
+        films: &[Film],
+        paint: &mut crate::Painter<'_, '_>,
+    ) {
+        if width == 0 || height == 0 {
             return;
         }
         let shape = (width, height, self.scale());
@@ -370,10 +372,11 @@ impl Window {
             if is_new {
                 self.lay_strips(&mut strips, shape);
             }
-            for (i, (strip, part)) in strips.iter_mut().zip(pixels.chunks(STRIP * width * 4)).enumerate() {
-                if is_new || (i * STRIP < rows.end && rows.start < (i + 1) * STRIP) {
+            for (i, strip) in strips.iter_mut().enumerate() {
+                let top = i * STRIP;
+                if is_new || (top < rows.end && rows.start < top + STRIP) {
                     // Si no hay memoria se queda lo de antes, y ya se cambiará.
-                    strip.show(part, width);
+                    strip.show((width, STRIP.min(height - top)), &mut |y, row| paint(top + y, row));
                 }
             }
             self.lay_films(films, height, self.scale());

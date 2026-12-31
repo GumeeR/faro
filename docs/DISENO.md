@@ -63,7 +63,7 @@ ahí ya están puestas: no se añaden otras sin necesidad, y **nunca** externas.
 
 **Maquetación en coma fija.** Los valores de CSS son `f32`; las cajas se calculan en `Lu` (1/64 de píxel, como Blink) y se
 vuelve a `f32` al pintar. Así las filas que ocupan justo el ancho no saltan de línea por un redondeo y dos maquetaciones del mismo
-documento dan bits idénticos.
+documento dan bits idénticos, se haga entera o por partes.
 
 **Identificadores en vez de punteros.** El DOM y el árbol de cajas son arenas: `Vec` de nodos e índices con tipo propio. No hay
 ciclos de `Rc`, y pasar un nodo de una crate a otra es copiar un número.
@@ -120,14 +120,33 @@ con `attr()` o de un contenedor se queda fuera. En las compilaciones de prueba c
 
 **Recolocar es repetir un interrogatorio.** Lo de fuera de un bloque solo sabe de lo de dentro por lo que pregunta: cuánto mides con este ancho,
 dónde está tu línea base. El motor apunta las preguntas y las respuestas. Si cambia algo dentro, se rehace solo ese bloque y se le vuelve a
-preguntar lo mismo: si contesta igual, el resto de la página saldría igual y no se toca. Si no, se prueba con uno de más arriba, y al final con
-la página entera. Está en `crates/layout/src/again.rs`, con la lista de lo que mira dentro sin preguntar y por eso se queda fuera. En las
-compilaciones de prueba cada recolocación se compara con hacerla entera.
+preguntar lo mismo: si contesta igual, el resto de la página saldría igual y no se toca. Si no, se repiten las cuentas de los que lo contienen, y en
+ellas sus hermanos valen lo que valían. Está en `crates/layout/src/again.rs`, con la lista de lo que mira dentro sin preguntar y por eso se queda
+fuera. En las compilaciones de prueba cada recolocación se compara con hacerla entera.
+
+**Colocar bloques es sumar letras.** Dos márgenes que se tocan no se suman: se queda el mayor. Por eso parece que la posición de cada bloque depende de
+todos los anteriores. Pero de uno ya colocado solo hacen falta tres medidas: el margen con el que empieza, su alto y el margen con el que acaba. Eso es su
+`Letter` (`crates/layout/src/block.rs`), y poner una detrás de otra es una operación:
+
+```text
+(a, alto₁, b) · (c, alto₂, d) = (a, alto₁ + mayor(b, c) + alto₂, d)
+```
+
+Da igual en qué orden se junten, y como son números enteros no hay redondeos: un bloque lleno de bloques es otra letra. Los márgenes negativos y los
+bloques vacíos siguen la misma regla con algún caso más. Al llegar un mensaje a una lista de mil se coloca ese mensaje y se suman las mil letras, sin mirar
+dentro de ninguno. No vale donde hay flotantes, que se meten entre los bloques sin preguntar.
 
 **Solo se escribe lo que se va a ver.** La lista de dibujo se rehace en cada fotograma, así que lo que cae lejos de la ventana se salta
-(`crates/paint/src/painter/sight.rs`), con margen para sombras, contornos y letras que se salen de su línea. Dentro de un filtro se escribe
-todo, porque un filtro puede traer a la vista algo de fuera. La ventana se entrega a macOS en superficies compartidas (`IOSurface`): el
-compositor las lee tal cual, sin convertir los colores de la tira entera cada vez que late un punto.
+(`crates/paint/src/painter/sight.rs`), con margen para sombras, contornos y letras que se salen de su línea. De cada caja se sabe hasta dónde llega lo que
+lleva dentro, y con eso se salta una rama entera sin recorrerla. Dentro de un filtro se escribe todo, porque un filtro puede traer a la vista algo de
+fuera. La ventana se entrega a macOS en superficies compartidas (`IOSurface`): el compositor las lee tal cual, sin convertir los colores de la tira entera
+cada vez que late un punto.
+
+**Lo que solo se ha movido se copia.** Al desplazar una página, al llegar un mensaje o al abrirse un apartado, casi todo lo que hay que dibujar está ya en el
+lienzo, unas filas más arriba o más abajo. Se emparejan los elementos de la lista de dibujo de antes y los de la nueva, y cada pareja vota cuánto se ha
+movido, con más peso cuanto más ocupa. La zona que gana se copia a su sitio nuevo (`Surface::slide`) y se dibuja solo lo que asoma y lo que no se ha movido
+con lo demás, como una cabecera fija. Da igual quién lo haya movido: no hay que saber si ha sido la rueda o un guion. Está en `crates/paint/src/motion.rs`.
+Solo se mueven filas enteras, así que el desplazamiento se dibuja en píxeles enteros de la pantalla (`ScrollOffsets::on_pixels`), aunque se guarde el exacto.
 
 **El tiempo y la red entran por parámetro.** Los protocolos son máquinas de estados sin sockets, y las animaciones reciben el
 instante. Todo se puede probar sin esperar y sin conexión.
@@ -314,9 +333,10 @@ JavaScript (`src/interface`): todo lo que le llega de una web pasa por ahí como
   abiertas, para que la página de inicio ofrezca recuperarlas tras un cierre brusco. Las apunta solo la primera ventana, que es la que tiene cogido `en-uso`.
 
 **Solo se repinta lo que cambia.** Una página que parece quieta casi nunca lo está: hay un punto que late o un cursor que parpadea. La pestaña compara la
-lista de dibujo nueva con la que ya tiene su lienzo (`DisplayList::changes_since`), redibuja ese rectángulo (`Rasterizer::draw_part`) y dice a la ventana
-qué filas son. La ventana está partida en franjas, y solo entrega a macOS las que tocan. `crates/web/tests/a_trozos.rs` comprueba que el resultado es el
-mismo que dibujándolo todo.
+lista de dibujo nueva con la que ya tiene su lienzo (`DisplayList::update_since`), copia lo que se ha movido, redibuja el resto de lo que cambia
+(`Rasterizer::draw_parts`) y dice a la ventana qué filas son. La ventana está partida en franjas, y solo entrega a macOS las que tocan: cada fila se junta en
+ese momento, con la interfaz encima de la página, y no hay otra copia de la ventana. `crates/web/tests/a_trozos.rs` comprueba que el resultado es el mismo que
+dibujándolo todo.
 
 **Las pestañas que nadie mira se duermen** (`src/shell/naps.rs`, `src/tab/naps.rs`). A los cinco minutos sueltan la página y su hilo termina; si hay más de
 tres despiertas sin mirar, las que sobran esperan 30 segundos, y si al equipo le falta memoria, cinco. Queda un `Nap`: el historial, por dónde iba la página, lo que

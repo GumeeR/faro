@@ -6,7 +6,7 @@
 use faro_base::hash::HashMap;
 
 use faro_base::Lu;
-use faro_css::values::{AutoOr, BlendMode, ClipPath, Contain, Isolation, NoneOr, PositionScheme, TransformStyle};
+use faro_css::values::{AutoOr, Contain, PositionScheme, TransformStyle};
 
 use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree};
 
@@ -33,7 +33,7 @@ impl LayerId {
 ///
 /// En los pasos 3 a 5 se salta cualquier caja que sea parte de otra capa ([`StackingTree::layer_at`]): le toca en la suya. Los trozos de una
 /// caja en línea están en las líneas de su contenedor.
-#[derive(Clone, Debug)]
+#[derive(Clone, PartialEq, Debug)]
 pub struct Layer {
     /// La caja que la crea. De una caja en línea partida, el primer trozo.
     pub root: BoxId,
@@ -50,7 +50,7 @@ pub struct Layer {
 }
 
 /// Todas las capas de un documento.
-#[derive(Clone, Debug)]
+#[derive(Clone, PartialEq, Debug)]
 pub struct StackingTree {
     layers: Vec<Layer>,
     /// Capa de la que es parte cada caja.
@@ -142,15 +142,15 @@ impl StackingTree {
     /// de su madre y del de su madre. Si no devuelve ninguno se salta la hija con todo lo que contiene, y si devuelve varios la hija sale varias
     /// veces: la que está repartida en columnas se pinta una vez en cada una.
     ///
-    /// `span` dice entre qué alturas de una caja, en sus coordenadas, se puede ver algo de lo que contiene, si se sabe: con miles de columnas y
-    /// miles de hijas no se pueden mirar todas en cada una. `broods` se guarda entre una llamada y otra del mismo dibujo.
+    /// `span` dice en qué parte de una caja se puede ver algo de lo que contiene, si se sabe: con miles de hijas no se pueden mirar todas en cada
+    /// dibujo, ni en cada columna. `broods` se guarda entre una llamada y otra del mismo dibujo.
     pub fn phases<T, I: IntoIterator<Item = T>>(
         &self,
         tree: &LayoutTree,
         root: BoxId,
         at: T,
-        broods: &mut Broods,
-        span: impl Fn(BoxId, &T) -> Option<(Lu, Lu)>,
+        broods: &mut Broods<'_>,
+        span: impl Fn(BoxId, &T) -> Option<Span>,
         mut child: impl FnMut(BoxId, &T, BoxId) -> I,
     ) -> Phases<T> {
         let mut out = Phases { blocks: Vec::new(), floats: Vec::new() };
@@ -170,9 +170,10 @@ impl StackingTree {
             // Los elementos de flex y de rejilla se pintan enteros, como las cajas de una línea.
             if !matches!(b.kind, BoxKind::Flex | BoxKind::Grid) {
                 let from = pending.len();
-                let brood = broods.0.entry(id).or_insert_with(|| Brood::new(self, tree, id));
+                let asks = broods.asks;
+                let brood = broods.known.entry(id).or_insert_with(|| Brood::new(self, tree, id, asks));
                 for c in brood.within(span(id, &at)) {
-                    pending.extend(child(id, &at, *c).into_iter().map(|at| (*c, at)));
+                    pending.extend(child(id, &at, c).into_iter().map(|at| (c, at)));
                 }
                 pending[from..].reverse();
             }
@@ -184,9 +185,30 @@ impl StackingTree {
     }
 }
 
+/// Entre qué alturas de una caja, en sus coordenadas, se puede ver algo de lo que contiene.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Span {
+    /// La primera.
+    pub top: Lu,
+    /// La última.
+    pub bottom: Lu,
+    /// Hay que pasar también por las hijas que no se ven pero piden algo.
+    pub asks: bool,
+}
+
 /// Las hijas de las cajas por las que ya ha pasado [`StackingTree::phases`].
 #[derive(Debug, Default)]
-pub struct Broods(HashMap<BoxId, Brood>);
+pub struct Broods<'a> {
+    known: HashMap<BoxId, Brood>,
+    asks: &'a [bool],
+}
+
+impl<'a> Broods<'a> {
+    /// `asks` dice, de cada caja del árbol, si hay que pasar por ella aunque no se vea.
+    pub fn new(asks: &'a [bool]) -> Broods<'a> {
+        Broods { known: HashMap::default(), asks }
+    }
+}
 
 /// Las hijas de una caja que van en su misma capa, menos los textos y los `<br>`, que no dan nada.
 #[derive(Debug)]
@@ -194,10 +216,12 @@ struct Brood {
     children: Vec<BoxId>,
     /// De cada una, hasta dónde llega la que más de las que hay hasta ella, y desde dónde la que antes empieza de las que hay desde ella.
     reach: Vec<(Lu, Lu)>,
+    /// Las que piden algo aunque no se vean: su puesto entre las demás.
+    asking: Vec<usize>,
 }
 
 impl Brood {
-    fn new(stacking: &StackingTree, tree: &LayoutTree, id: BoxId) -> Brood {
+    fn new(stacking: &StackingTree, tree: &LayoutTree, id: BoxId, asks: &[bool]) -> Brood {
         let is_letters = |c: &BoxId| tree[*c].is_fragmented() && tree[*c].children().is_empty();
         let all = tree[id].children().iter().copied();
         let children: Vec<BoxId> = all.filter(|c| stacking.layer_at(*c).is_none() && !is_letters(c)).collect();
@@ -215,15 +239,22 @@ impl Brood {
             start = start.min(*top);
             *top = start;
         }
-        Brood { children, reach }
+        let is_asking = |i: &usize| asks.get(children[*i].index()).is_some_and(|asks| *asks);
+        let asking = (0..children.len()).filter(is_asking).collect();
+        Brood { children, reach, asking }
     }
 
-    /// Las que pueden tener algo entre esas alturas, y alguna más.
-    fn within(&self, span: Option<(Lu, Lu)>) -> &[BoxId] {
-        let Some((top, bottom)) = span else { return &self.children };
-        let from = self.reach.partition_point(|(end, _)| *end < top);
-        let to = self.reach.partition_point(|(_, start)| *start <= bottom);
-        self.children.get(from..to).unwrap_or_default()
+    /// Las que pueden tener algo en esa parte, y alguna más.
+    fn within(&self, span: Option<Span>) -> impl Iterator<Item = BoxId> {
+        let (mut from, mut to, mut asking) = (0, self.children.len(), &[][..]);
+        if let Some(span) = span {
+            from = self.reach.partition_point(|(end, _)| *end < span.top);
+            to = self.reach.partition_point(|(_, start)| *start <= span.bottom).max(from);
+            asking = if span.asks { &self.asking } else { &[] };
+        }
+        let before = &asking[..asking.partition_point(|i| *i < from)];
+        let after = &asking[asking.partition_point(|i| *i < to)..];
+        before.iter().copied().chain(from..to).chain(after.iter().copied()).map(|i| self.children[i])
     }
 }
 
@@ -251,6 +282,11 @@ pub fn paint_order_children(tree: &LayoutTree, id: BoxId) -> Vec<BoxId> {
 /// Es un elemento de un contenedor flexible o de una rejilla: su `z-index` vale aunque no esté posicionado.
 fn is_flex_or_grid_item(tree: &LayoutTree, id: BoxId) -> bool {
     tree[id].parent().is_some_and(|p| matches!(tree[p].kind, BoxKind::Flex | BoxKind::Grid))
+}
+
+/// Lo que decide si una caja es una capa y cuál va encima. Mientras no cambie en ninguna, el orden de la página es el mismo.
+pub(crate) fn rank(tree: &LayoutTree, id: BoxId) -> (Option<i32>, bool) {
+    (stack_level(tree, id), creates_stacking_context(tree, id))
 }
 
 /// Altura a la que compite una caja, o `None` si no es una capa.
@@ -281,31 +317,7 @@ pub fn creates_stacking_context(tree: &LayoutTree, id: BoxId) -> bool {
 
 /// Efectos que se aplican al resultado de pintar toda la rama. Valen también para las cajas en línea.
 fn has_group_effect(b: &LayoutBox) -> bool {
-    let s = &*b.style;
-    if matches!(b.kind, BoxKind::Text(_) | BoxKind::LineBreak | BoxKind::WordBreak) {
-        return false;
-    }
-    *s.opacity() < 1.0
-        || *s.mix_blend_mode() != BlendMode::Normal
-        || *s.isolation() == Isolation::Isolate
-        || !s.filter().is_empty()
-        || !s.backdrop_filter().is_empty()
-        || !matches!(s.clip_path(), ClipPath::None)
-        || s.mask_image().iter().any(|m| !matches!(m, NoneOr::None))
-        || [
-            "opacity",
-            "filter",
-            "backdrop-filter",
-            "clip-path",
-            "mask",
-            "mask-image",
-            "mix-blend-mode",
-            "isolation",
-            "position",
-            "z-index",
-        ]
-        .iter()
-        .any(|p| s.will_change().contains(p))
+    !matches!(b.kind, BoxKind::Text(_) | BoxKind::LineBreak | BoxKind::WordBreak) && b.style.makes_group()
 }
 
 /// Transformaciones y contención, que solo afectan a las cajas con rectángulo propio.

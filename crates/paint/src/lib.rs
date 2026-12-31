@@ -2,8 +2,9 @@
 //!
 //! [`paint`] recorre las cajas en el orden de apilamiento de CSS y escribe una [`DisplayList`]: rectángulos, letras, imágenes y sombras, con lo que
 //! recorta y transforma a cada cosa. [`Rasterizer`] la dibuja por franjas en varios hilos. La lista no guarda nada de la página: se puede dibujar
-//! las veces que haga falta, y en otro hilo, mientras la página sigue cambiando. Con [`DisplayList::changes_since`] y [`Rasterizer::draw_part`] se
-//! repite solo el trozo que ha cambiado. Con [`DisplayList::float`] los vídeos no se dibujan: se dejan huecos para que los ponga el sistema.
+//! las veces que haga falta, y en otro hilo, mientras la página sigue cambiando. [`DisplayList::update_since`] dice cómo pasar de un dibujo al siguiente:
+//! qué se puede copiar porque solo se ha movido, y qué hay que repetir con [`Rasterizer::draw_parts`]. Con [`DisplayList::float`] los vídeos no se
+//! dibujan: se dejan huecos para que los ponga el sistema.
 //!
 //! # Lo que no hace
 //!
@@ -16,6 +17,7 @@ mod changes;
 mod glass;
 mod glyphs;
 mod list;
+mod motion;
 mod painter;
 mod raster;
 mod source;
@@ -23,9 +25,10 @@ mod source;
 pub use list::{
     Builder, ClipId, DisplayList, Draw, Drawing, Film, Group, Item, Paint, Picture, Radii, Shape, SpaceId, Text, Tiles,
 };
+pub use motion::Update;
 pub use painter::controls::slider_axis;
 pub use painter::effects::{filters, resolve_effects};
 pub use painter::media::{MediaPart, media_along, media_part_at};
-pub use painter::{Scene, paint};
+pub use painter::{Overview, Scene, paint};
 pub use raster::Rasterizer;
 pub use source::{Control, Level, MediaBar, PaintSource};

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Hasta dónde se desplaza lo que lleva dentro algo transformado</title><script src="../registro.js"></script>
+<style>
+body { margin: 0 }
+#c, #f { width: 100px; height: 100px; overflow: auto; position: relative }
+#d { height: 50px }
+#f > div { height: 30px }
+#g { position: absolute; width: 20px; height: 20px }
+</style>
+<div id=c><p style="margin: 0"><div id=d></div></div>
+<div id=f><div><div id=g></div></div><div style="overflow: hidden"><div id=h style="height: 30px"></div></div></div>
+<script>
+const mide = (...todos) => log(...todos.flatMap((e) => [e.scrollWidth, e.scrollHeight]), document.documentElement.scrollHeight);
+prueba('transform', () => {
+  mide(c);
+  for (const t of ['translateY(200px)', 'scale(3)', 'rotate(90deg)', 'translate(30px, 1000px)', 'none']) { d.style.transform = t; mide(c); }
+});
+prueba('las demás', () => {
+  d.style.translate = '10px 90px'; mide(c);
+  d.style.scale = '2'; mide(c);
+  d.style.transformOrigin = '0 0'; mide(c);
+  d.style.rotate = '45deg'; mide(c);
+  d.style.cssText = ''; mide(c);
+});
+prueba('suelta', () => {
+  mide(f);
+  g.style.transform = 'translate(200px, 150px)'; mide(f);
+  h.style.transform = 'translateY(400px)'; mide(f, h.parentNode);
+  g.style.transform = ''; mide(f, h.parentNode);
+});
+prueba('la página', () => { c.style.transform = 'translateY(3000px)'; mide(c); c.style.transform = ''; mide(c); });
+prueba('desplazada', () => {
+  d.style.transform = 'translateY(200px)'; c.scrollTop = 1000; log(c.scrollTop);
+  d.style.transform = ''; log(c.scrollTop, c.scrollHeight);
+});
+</script>

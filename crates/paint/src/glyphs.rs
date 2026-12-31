@@ -43,7 +43,7 @@ pub(crate) struct GlyphCache {
 }
 
 /// Dónde cae una letra: el píxel y la fracción.
-fn place(at: Point, matrix: &Affine) -> (Point<i32>, (u8, u8)) {
+pub(crate) fn place(at: Point, matrix: &Affine) -> (Point<i32>, (u8, u8)) {
     // Un punto justo entre dos cuartos va al siguiente, como en Skia.
     let split = |v: f32| {
         let v = v + 0.5 / STEPS;

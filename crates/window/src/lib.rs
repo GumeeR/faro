@@ -16,7 +16,8 @@
 //!     }
 //!     fn idle(&mut self, window: &Window) -> Option<Instant> {
 //!         let (w, h) = window.pixel_size();
-//!         window.present(&vec![200; w * h * 4], w, h, 0..h, &[]);
+//!         let row = vec![[200, 200, 200, 255]; w];
+//!         window.present((w, h), 0..h, &[], &mut |_, _| Some(&row));
 //!         None // hasta el próximo suceso no hay nada que hacer
 //!     }
 //! }
@@ -36,6 +37,9 @@ mod platform;
 #[cfg(not(target_os = "macos"))]
 #[path = "other.rs"]
 mod platform;
+
+/// Da una fila de una imagen, que se cuenta desde arriba. La escribe en el sitio que se le deja o, si ya está hecha en otro, dice dónde.
+pub type Painter<'f, 'a> = dyn FnMut(usize, &mut [[u8; 4]]) -> Option<&'a [[u8; 4]]> + 'f;
 
 pub use event::{App, Cursor, Error, Event, Key, KeyEvent, Menu, MenuItem, Modifiers, MouseButton, WindowOptions};
 pub use film::Film;

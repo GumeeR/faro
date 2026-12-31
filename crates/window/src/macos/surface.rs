@@ -8,6 +8,7 @@ use std::ffi::{c_int, c_void};
 
 use super::objc::{Id, Owned, class, msg, ns_string};
 use super::{CfRef, kCGColorSpaceSRGB};
+use crate::Painter;
 
 #[link(name = "IOSurface", kind = "framework")]
 unsafe extern "C" {
@@ -96,15 +97,18 @@ impl Surface {
         }
     }
 
-    fn write(&self, pixels: &[u8]) -> bool {
-        let copy = |rows: &mut dyn Iterator<Item = &mut [[u8; 4]]>| {
-            for (to, from) in rows.zip(pixels.chunks_exact(self.width * 4)) {
-                for (to, [r, g, b, a]) in to.iter_mut().zip(from.as_chunks::<4>().0) {
+    /// Pide a `paint` cada fila, en RGBA, y la deja en su sitio.
+    fn write(&self, paint: &mut Painter<'_, '_>) -> bool {
+        let mut row = vec![[0; 4]; self.width];
+        let write = |rows: &mut dyn Iterator<Item = &mut [[u8; 4]]>| {
+            for (y, to) in rows.enumerate() {
+                let ready = paint(y, &mut row).filter(|ready| ready.len() == row.len());
+                for (to, [r, g, b, a]) in to.iter_mut().zip(ready.unwrap_or(&row)) {
                     *to = [*b, *g, *r, *a];
                 }
             }
         };
-        self.with_rows(0, copy).is_some()
+        self.with_rows(0, write).is_some()
     }
 }
 
@@ -121,11 +125,10 @@ impl Strip {
         Strip { layer, surfaces: Vec::new() }
     }
 
-    /// Enseña unas filas RGBA premultiplicadas de `width` puntos. Falso si el sistema no da memoria.
-    pub fn show(&mut self, pixels: &[u8], width: usize) -> bool {
+    /// Enseña `height` filas de `width` puntos. `paint` escribe cada una, en RGBA premultiplicado. Falso si el sistema no da memoria.
+    pub fn show(&mut self, (width, height): (usize, usize), paint: &mut Painter<'_, '_>) -> bool {
         /// La que se ve, la que se va a ver y la que se escribe.
         const MOST: usize = 3;
-        let height = pixels.len() / (width * 4);
         self.surfaces.retain(|surface| (surface.width, surface.height) == (width, height));
         let hidden = self.surfaces.len().saturating_sub(1);
         let free = self.surfaces[..hidden].iter().position(|surface| !surface.is_in_use());
@@ -138,7 +141,7 @@ impl Strip {
                 None => return false,
             },
         };
-        if !next.write(pixels) {
+        if !next.write(paint) {
             return false;
         }
         // SAFETY: `contents` admite una `IOSurface`, y la capa se queda con su propia referencia.

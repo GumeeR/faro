@@ -9,6 +9,12 @@
 //! Aquí se mira la cadena por adelantado ([`Flow::leading_margin`]), sin colocar nada. Es posible porque lo que separa dos márgenes se sabe
 //! solo con los estilos y con si hay texto. Al empezar un bloque, por tanto, su posición ya es la definitiva.
 //!
+//! # Letras
+//!
+//! De un bloque ya colocado, su contenedor solo necesita saber con qué márgenes empieza, cuánto mide y con cuáles acaba. Eso es su [`Letter`], y
+//! poner una detrás de otra es una operación asociativa: da igual en qué orden se junten. Si un hermano cambia, los demás se vuelven a colocar con
+//! su letra, sin mirar qué llevan dentro. Solo se tienen donde no hay flotantes, que se meten entre los bloques sin preguntar.
+//!
 //! # Coordenadas
 //!
 //! Dentro de un contexto de formato todo se mide desde la caja de borde de la caja que lo establece, para poder comparar con los
@@ -70,6 +76,28 @@ impl Margin {
     pub fn total(self) -> Lu {
         self.positive.max(self.quirky).max(self.quirky_start) - self.negative
     }
+}
+
+/// Lo que un contenedor sabe de un hijo que ya ha colocado: con esto lo pone en otro sitio sin mirar dentro.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub(crate) struct Letter {
+    /// El ancho y el alto del contenedor cuando se colocó.
+    width: Lu,
+    percent_height: Option<Lu>,
+    /// Dónde empieza, desde donde empieza el contenido de su contenedor.
+    left: Lu,
+    /// Los márgenes con los que empieza. Faltan si no ha hecho falta mirarlos: el del primer hijo ya cuenta en la posición del contenedor.
+    lead: Option<Margin>,
+    height: Lu,
+    /// Los márgenes con los que acaba o, si no hay nada en él, todos los que tiene.
+    trail: Margin,
+    is_hollow: bool,
+    /// Desde su borde de arriba.
+    baselines: Baselines,
+    /// Lo de dentro está en su sitio, y no solo medido.
+    is_settled: bool,
+    /// También lo que está fuera del flujo.
+    is_final: bool,
 }
 
 /// Un contexto de formato de bloque en marcha: lo que comparten todos los bloques que hay dentro.
@@ -264,7 +292,10 @@ impl Flow {
                 self.place_float(engine, child, side, y, within, percent, at);
             } else {
                 let index = has_blocks.then_some(i);
-                let mut own = self.place_child(engine, child, index, frame, percent, at, within, &mut cursor);
+                let mut own = match self.recall(engine, child, frame, percent, at, &mut cursor) {
+                    Some(own) => own,
+                    None => self.place_child(engine, child, index, frame, percent, at, within, &mut cursor),
+                };
                 if matches!(engine.tree[child].kind, BoxKind::Flex | BoxKind::Grid) {
                     // De un contenedor flexible o de una rejilla solo cuenta la primera.
                     own.last = own.first;
@@ -298,6 +329,49 @@ impl Flow {
         inside
     }
 
+    /// Pone en su sitio un hijo del que ya se sabe todo lo que hace falta, y avanza. `None` si hay que mirar dentro.
+    fn recall(
+        &mut self,
+        engine: &mut Engine<'_>,
+        child: BoxId,
+        frame: &Frame,
+        percent: Size<Option<Lu>>,
+        at: Point<Lu>,
+        cursor: &mut Cursor,
+    ) -> Option<Baselines> {
+        let letter = engine.tree.letters[child.index()].filter(|_| self.is_free())?;
+        let is_same_height = letter.percent_height == percent.height || !engine.tree[child].traits.minds_height;
+        if letter.width != frame.width || !is_same_height {
+            return None;
+        }
+        if !letter.is_settled || !letter.is_final && engine.holds_out_of_flow(child) {
+            if !engine.is_measuring() {
+                return None;
+            }
+            if !letter.is_settled {
+                engine.note_unsettled();
+            }
+        }
+        let top = if cursor.at_top {
+            cursor.y
+        } else {
+            let lead = letter.lead.unwrap_or_else(|| {
+                let ahead = &mut Ahead::new(cursor.y);
+                let lead = self.leading_margin(engine, child, percent, Margin::default(), ahead).above;
+                engine.tree.letters[child.index()] = Some(Letter { lead: Some(lead), ..letter });
+                lead
+            });
+            cursor.y + cursor.pending.with(lead).total()
+        };
+        engine.place(child, Point::new(frame.content_origin().x + letter.left, top - at.y), percent);
+        if letter.is_hollow {
+            cursor.pending = cursor.pending.with(letter.trail);
+        } else {
+            *cursor = Cursor { y: top + letter.height, pending: letter.trail, at_top: false, cleared: false };
+        }
+        Some(letter.baselines.shifted(top))
+    }
+
     /// Coloca un hijo que está en el flujo y avanza. `index` es su número si es de un contenedor en el que hay bloques de verdad y no solo los que
     /// parten una caja en línea. Devuelve sus líneas base.
     #[expect(clippy::too_many_arguments, reason = "es un paso del bucle de `fill` y todo son variables suyas")]
@@ -312,13 +386,31 @@ impl Flow {
         within: Band,
         cursor: &mut Cursor,
     ) -> Baselines {
+        // Donde no hay nada raro, los márgenes de un hijo son los mismos se junten antes o después con lo que tiene encima.
+        let has_letter = self.is_free()
+            && !engine.is_quirky()
+            && !engine.tree[child].splits_inline
+            && !is_piece(&engine.tree, child);
+        let mut lead = None;
+        let before = engine.unsettled();
         // Si aún no hay nada que los separe, el margen del hijo ya se contó al colocar el contenedor.
         let top = if cursor.at_top {
             cursor.y
         } else {
             self.adjoining = (false, false);
             let mut ahead = Ahead::new(cursor.y);
-            let chain = self.leading_margin(engine, child, percent, cursor.pending, &mut ahead);
+            let own = has_letter.then(|| self.leading_margin(engine, child, percent, Margin::default(), &mut ahead));
+            let chain = match own.filter(|_| ahead.floats.is_empty()) {
+                Some(own) => {
+                    lead = Some(own.above);
+                    let whole = own.whole.map(|whole| cursor.pending.with(whole));
+                    Chain { above: cursor.pending.with(own.above), whole }
+                }
+                None => {
+                    ahead = Ahead::new(cursor.y);
+                    self.leading_margin(engine, child, percent, cursor.pending, &mut ahead)
+                }
+            };
             let above = match (chain.whole, index) {
                 (Some(whole), Some(index)) if goes_on(&engine.tree, child) => {
                     self.join_siblings(engine, frame.id, index, percent, whole, &mut ahead)
@@ -340,13 +432,29 @@ impl Flow {
         };
         let b = &mut engine.tree[child];
         b.pushed = b.rect.y - b.offset.y - b.carried.y + at.y - wanted;
+        let letter = Letter {
+            width: frame.width,
+            percent_height: percent.height,
+            left: b.rect.x - b.offset.x - b.carried.x - frame.content_origin().x,
+            lead,
+            height: placed.bottom - top,
+            trail: placed.trailing,
+            is_hollow: placed.collapsed_through,
+            baselines: placed.baselines.shifted(-top),
+            is_settled: engine.unsettled() == before,
+            is_final: !engine.is_measuring(),
+        };
+        // Los flotantes que llevara dentro ya no lo dejan solo.
+        let has_letter = has_letter && self.is_free();
         if !placed.collapsed_through {
+            engine.tree.letters[child.index()] = has_letter.then_some(letter);
             *cursor = Cursor { y: placed.bottom, pending: placed.trailing, at_top: false, cleared: false };
             return placed.baselines;
         }
         let margin = engine.tree[child].margin;
         let above = engine.margin_above(child, margin.top).with(placed.trailing);
         let own = above.with(engine.margin_below(child, margin.bottom));
+        engine.tree.letters[child.index()] = has_letter.then_some(Letter { trail: own, ..letter });
         if edge.is_some() {
             // Al despejar, sus márgenes dejan de tocar lo que había encima: se cuentan desde donde tendrían que haber empezado para que él esté
             // donde está (CSS 2 §9.5.2).

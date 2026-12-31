@@ -10,6 +10,7 @@ controles/triangulos 0.28
 controles/verticales 0.30
 efectos/cristal 0.01
 efectos/filtros 0.10
+efectos/filtros-dentro 0.02
 efectos/mezclas 0.14
 efectos/recortes 0.38
 efectos/referencias-svg 1.82

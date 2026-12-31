@@ -8,14 +8,14 @@ use std::path::Path;
 use faro_base::json::Json;
 use faro_base::{Lu, Rng, Size};
 use faro_css::{Device, ParseContext, SheetSource, Stylesheet};
-use faro_dom::{Document, NodeId, QuirksMode, Recording, names};
+use faro_dom::{Document, Name, NodeId, QuirksMode, Recording, names};
 use faro_font::FaceRule;
 use faro_layout::{Changes, LayoutTree, TextMemory, layout, layout_again, layout_changes};
 use faro_style::StyleTree;
 use fuentes::Fonts;
 
 const TEXTS: [&str; 6] = ["", " ", "uno dos", "tres-cuatro\ncinco", "שלום a ", "largo largo largo largo largo"];
-const STYLES: [&str; 8] = [
+const STYLES: [&str; 30] = [
     "",
     "font-size:23px",
     "display:inline-block",
@@ -24,6 +24,28 @@ const STYLES: [&str; 8] = [
     "direction:rtl",
     "position:absolute",
     "letter-spacing:2px;overflow-wrap:anywhere",
+    "color:red",
+    "color:blue;position:relative;z-index:2",
+    "display:none",
+    "display:contents",
+    "display:flex",
+    "display:grid",
+    "display:list-item;color:green",
+    "display:block;margin:7px 0 9px",
+    "display:block;margin:-6px 3%",
+    "display:block;height:50%",
+    "display:block;min-height:30px;padding-top:10%",
+    "display:block;overflow:hidden",
+    "display:block;clear:both",
+    "display:block;columns:2",
+    "display:inline",
+    "display:table",
+    "display:flow-root;margin:4px",
+    "position:sticky;top:3px",
+    "position:relative;top:4px;left:-3px",
+    "position:fixed;bottom:2px",
+    "transform:rotate(20deg)",
+    "float:right;width:40%",
 ];
 
 /// Todo lo que se decide al maquetar, en texto.
@@ -50,7 +72,16 @@ fn change(document: &mut Document, rng: &mut Rng) {
     let mut any = || *rng.pick(&visible);
     let (node, other) = (any(), any());
     let is_element = document.element(node).is_some();
-    match rng.below(5) {
+    match rng.below(9) {
+        // Uno nuevo igual que otro, como al llegar un mensaje.
+        5 | 6 => {
+            if let Ok(copy) = document.clone_node(other, true) {
+                let parent = document.parent(node).expect("está en <body>");
+                let next = if rng.below(2) == 0 { Some(node) } else { document.next_sibling(node) };
+                let _ = document.insert_before(parent, copy, next);
+            }
+        }
+        7 | 8 if is_element => document.set_attr(node, "style", *rng.pick(&STYLES)),
         0 => {
             let text = document.create_text(*rng.pick(&TEXTS));
             let _ = document.insert_before(document.parent(node).expect("está en <body>"), text, Some(node));
@@ -159,6 +190,12 @@ impl Changing {
         Changing { document, styles, tree, memory, parts: 0 }
     }
 
+    /// El primer elemento con esa etiqueta.
+    fn first(&self, tag: &Name) -> NodeId {
+        let document = &self.document;
+        document.inclusive_descendants(document.root()).find(|node| document.is_html(*node, tag)).expect("está")
+    }
+
     /// Recoloca lo que haya cambiado y lo compara con hacerlo todo.
     fn check(&mut self, fonts: &Fonts, what: &dyn Fn() -> String) {
         let Changing { document, styles, tree, memory, parts } = self;
@@ -166,15 +203,18 @@ impl Changing {
         let mut changes = Changes::default();
         changes.note(document, &mutations);
         styles.note(document, &mutations);
-        changes.note_styles(&styles.update(document, fonts));
+        let damage = styles.update(document, fonts);
+        changes.note_styles(&damage);
         let is_part = layout_changes(tree, &changes, document, styles, &(), &fonts.0, memory);
         if is_part {
-            tree.refresh_styles(styles);
+            let restyled: Vec<NodeId> = damage.nodes.iter().map(|(node, _)| *node).collect();
+            tree.refresh_styles(document, styles, &restyled);
             *parts += 1;
         } else {
             *tree = layout_again(document, styles, &(), &fonts.0, VIEWPORT, memory);
         }
-        let differences = tree.differences(&layout(document, styles, &(), &fonts.0, VIEWPORT));
+        let whole = layout(document, styles, &(), &fonts.0, VIEWPORT);
+        let differences = tree.differences(&whole);
         assert!(
             differences.is_empty(),
             "{} con {changes:?}: {}",
@@ -205,7 +245,9 @@ fn recolocar_una_parte_da_lo_mismo_que_hacerlo_todo() {
             let boxed = format!("<div style='width:300px;height:200px;overflow:auto'>{own}</div><p>detrás</p>");
             let mut page = Changing::open(&format!("{prefix}{}", if i % 8 == 0 { &boxed } else { own }), &fonts);
             for step in 0..10 {
-                change(&mut page.document, &mut rng);
+                for _ in 0..[1, 1, 1, 2, 5][rng.below(5) as usize] {
+                    change(&mut page.document, &mut rng);
+                }
                 page.check(&fonts, &|| format!("{}, caso {i}, paso {step}: {own}", path.display()));
                 all += 1;
             }
@@ -214,4 +256,42 @@ fn recolocar_una_parte_da_lo_mismo_que_hacerlo_todo() {
     }
     eprintln!("{parts} de {all} recolocaciones han sido de una parte");
     assert!(parts * 8 > all, "solo {parts} de {all}");
+}
+
+#[test]
+fn al_vaciarse_un_bloque_lo_nota_quien_lo_contiene() {
+    let fonts = Fonts::for_tests();
+    let html = "<!DOCTYPE html><div style='float:left;position:relative'><p style='position:absolute'></p>\
+                <canvas width=100 height=10 style='position:absolute'></canvas></div>";
+    let mut page = Changing::open(html, &fonts);
+    page.document.detach(page.first(&names::CANVAS));
+    page.check(&fonts, &|| "sin el lienzo".to_owned());
+    assert_eq!(page.parts, 1, "se ha hecho la página entera");
+}
+
+#[test]
+fn las_columnas_se_cortan_por_donde_esta_ahora_lo_de_dentro() {
+    let fonts = Fonts::for_tests();
+    // Sin la de al lado se vuelve a medir con los anchos de antes. Se sabe lo que mide, pero lo de dentro está como lo dejó el último.
+    let html = "<!DOCTYPE html><style>body{margin:0;font:10px/1 Cuadros}</style><div style='display:inline-flex;height:0'>\
+                <p style='margin:0;min-width:20px'></p><div style='display:flex;flex-flow:column wrap'>\
+                <div style='columns:2'><div style='display:grid'>bb ab-cd ggg. ab-cd p</div></div></div></div>";
+    let mut page = Changing::open(html, &fonts);
+    page.document.detach(page.first(&names::P));
+    page.check(&fonts, &|| "sin la de al lado".to_owned());
+    assert_eq!(page.parts, 1, "se ha hecho la página entera");
+}
+
+#[test]
+fn lo_que_cuelga_de_una_caja_partida_se_muda_con_ella() {
+    let fonts = Fonts::for_tests();
+    let html = "<!DOCTYPE html><div><span style='position:relative'><p></p><i style='position:absolute'></i></span></div>\
+                <div><b></b><section></section></div>";
+    let mut page = Changing::open(html, &fonts);
+    // Al quitar esto se rehace el sitio nuevo antes que el viejo, y por un momento está en los dos.
+    page.document.detach(page.first(&names::B));
+    let (new, moved) = (page.first(&names::SECTION), page.first(&names::SPAN));
+    page.document.append_child(new, moved).expect("cabe");
+    page.check(&fonts, &|| "en el sitio nuevo".to_owned());
+    assert_eq!(page.parts, 1, "se ha hecho la página entera");
 }

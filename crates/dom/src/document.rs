@@ -3,6 +3,7 @@
 use faro_base::hash::HashMap;
 use std::num::NonZeroU32;
 use std::ops::Index;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::error::DomError;
 use crate::ids::IdIndex;
@@ -40,9 +41,14 @@ pub struct Document {
     pub(crate) recording: Recording,
     pub(crate) log: Vec<Mutation>,
     pub(crate) version: u64,
+    /// Se ha creado alguna vez un `<base>`.
+    has_base: bool,
 }
 
 const FIRST: NonZeroU32 = NonZeroU32::MIN;
+
+/// Por dónde empieza a contar el próximo documento.
+static NEXT_VERSION: AtomicU64 = AtomicU64::new(0);
 
 impl Default for Document {
     fn default() -> Document {
@@ -68,7 +74,8 @@ impl Document {
             parsed_forms: HashMap::default(),
             recording: Recording::default(),
             log: Vec::new(),
-            version: 0,
+            version: NEXT_VERSION.fetch_add(1 << 32, Ordering::Relaxed),
+            has_base: false,
         };
         let created = doc.create_document(kind);
         debug_assert_eq!(created, root);
@@ -95,7 +102,8 @@ impl Document {
         self.nodes.len()
     }
 
-    /// Cambia con cada modificación del árbol, de un atributo o de un texto. Sirve para saber si algo calculado antes sigue valiendo.
+    /// Cambia con cada modificación del árbol, de un atributo o de un texto, y no se repite en otro documento. Sirve para saber si algo calculado antes
+    /// sigue valiendo.
     pub fn version(&self) -> u64 {
         self.version
     }
@@ -190,7 +198,13 @@ impl Document {
         })
     }
 
+    /// Puede haber algún `<base>`. Casi ninguna página lo usa, y así no hay que buscarlo cada vez que se completa una dirección.
+    pub fn may_have_base(&self) -> bool {
+        self.has_base
+    }
+
     pub(crate) fn create(&mut self, owner: NodeId, kind: NodeKind) -> NodeId {
+        self.has_base |= matches!(&kind, NodeKind::Element(e) if e.name().local == names::BASE);
         let node = Node {
             generation: FIRST,
             flags: Flags::default(),

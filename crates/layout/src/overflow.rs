@@ -1,5 +1,8 @@
 //! Lo que se hace cuando todo está ya colocado: hasta dónde llega el contenido de cada caja y por dónde se mueven las pegajosas.
 
+use std::collections::BinaryHeap;
+
+use faro_base::hash::HashMap;
 use faro_base::{Lu, Point, Rect, Sides};
 use faro_css::values::{
     AutoOr, BorderCollapse, Contain, Direction, LengthOrPercentage, Matrix4, Overflow, PositionScheme,
@@ -8,18 +11,77 @@ use faro_css::values::{
 use crate::sizing;
 use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, LineItem, Source, Sticky};
 
-/// Calcula [`scrollable`](LayoutBox::scrollable) y [`sticky`](LayoutBox::sticky) de todas las cajas.
+/// Calcula [`scrollable`](LayoutBox::scrollable) y [`sticky`](LayoutBox::sticky) de todas las cajas (CSS Overflow 3 §3.2). Un padre va siempre antes
+/// que sus hijos en el árbol: del último al primero, cada caja ya sabe hasta dónde llega todo lo que contiene.
 pub(crate) fn finish(tree: &mut LayoutTree) {
-    measure_overflow(tree);
-    for id in tree.ids() {
-        if tree[id].position() == PositionScheme::Sticky && tree[id].has_insets() {
-            tree[id].sticky = sticky(tree, id).map(Box::new);
+    let mut reach = vec![Reach::default(); tree.len()];
+    for id in tree.ids().rev() {
+        if tree[id].is_fragmented() {
+            continue;
         }
+        let mut own = reach[id.index()];
+        add_lines(tree, id, &mut own);
+        close(tree, id, own);
+        if let Some(target) = target(tree, id) {
+            add_child(tree, id, target, &mut reach[target.index()]);
+        }
+    }
+    peg(tree);
+}
+
+/// Lo mismo, solo de las cajas que se han vuelto a colocar y de las que las contienen, mientras cambie algo.
+pub(crate) fn finish_stale(tree: &mut LayoutTree) {
+    // Lo que está fuera del flujo no cuenta para su madre, sino para su bloque contenedor.
+    let mut adrift: HashMap<BoxId, Vec<BoxId>> = HashMap::default();
+    for i in 0..tree.adrift.len() {
+        let (id, container) = tree.adrift[i];
+        if let Some(target) = target_in(tree, id, container) {
+            adrift.entry(target).or_default().push(id);
+        }
+    }
+    // Las de más adentro van siempre detrás en el árbol: de la última a la primera, cada una se mide una sola vez.
+    let mut pending = BinaryHeap::from(std::mem::take(&mut tree.stale));
+    let mut last = None;
+    while let Some(id) = pending.pop() {
+        if last.replace(id) == Some(id) || tree[id].is_fragmented() {
+            continue;
+        }
+        let mut reach = Reach::default();
+        add_lines(tree, id, &mut reach);
+        let mut open = vec![id];
+        while let Some(owner) = open.pop() {
+            for child in tree[owner].children() {
+                let b = &tree[*child];
+                if b.is_fragmented() {
+                    if !b.children().is_empty() {
+                        open.push(*child);
+                    }
+                } else if !b.is_out_of_flow() {
+                    add_child(tree, *child, id, &mut reach);
+                }
+            }
+        }
+        for child in adrift.get(&id).into_iter().flatten() {
+            add_child(tree, *child, id, &mut reach);
+        }
+        let before = (tree[id].seen, tree[id].extent);
+        close(tree, id, reach);
+        if (tree[id].seen, tree[id].extent) != before {
+            pending.extend(target(tree, id));
+        }
+    }
+    peg(tree);
+}
+
+fn peg(tree: &mut LayoutTree) {
+    for i in 0..tree.pegged.len() {
+        let id = tree.pegged[i];
+        tree[id].sticky = sticky(tree, id).map(Box::new);
     }
 }
 
 /// Lo que llena una caja por dentro, en las coordenadas de su caja de borde.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Default)]
 struct Reach {
     /// Todo lo que se ve de lo que contiene, incluido lo que se sale. Lo que no tiene área no cuenta.
     all: Option<Rect<Lu>>,
@@ -30,114 +92,111 @@ struct Reach {
     extent: Option<Rect<Lu>>,
 }
 
-/// Desbordamiento desplazable (CSS Overflow 3 §3.2). Un padre va siempre antes que sus hijos en el árbol: del último al primero, cada caja
-/// ya sabe hasta dónde llega todo lo que contiene.
-fn measure_overflow(tree: &mut LayoutTree) {
-    let mut reach = vec![Reach { all: None, in_flow: None, extent: None }; tree.len()];
-    for id in tree.ids().rev() {
-        if tree[id].is_fragmented() {
-            continue;
+/// Añade lo que ocupan las líneas y las columnas de una caja, y sus pistas si es una rejilla.
+fn add_lines(tree: &LayoutTree, id: BoxId, r: &mut Reach) {
+    let b = &tree[id];
+    if let Some(columns) = &b.columns {
+        // Las líneas y los bloques que contiene están en la columna continua: lo que ocupan de verdad son las columnas.
+        for slice in &columns.slices {
+            let shown = slice.flow.translate(slice.shift);
+            r.add(b, shown);
+            r.add_in_flow(shown);
         }
-        if let Some(columns) = &tree[id].columns {
-            // Las líneas y los bloques que contiene están en la columna continua: lo que ocupan de verdad son las columnas.
-            let r = &mut reach[id.index()];
-            for slice in &columns.slices {
-                let shown = slice.flow.translate(slice.shift);
-                r.add(&tree[id], shown);
-                r.add_in_flow(shown);
-            }
+    }
+    for line in &b.lines {
+        let in_columns = b.columns.is_some();
+        if !in_columns {
+            r.add(b, line.rect);
+            r.add_in_flow(line.rect);
+            let filled = Rect::new(line.filled.0, line.rect.y, line.filled.1, line.rect.height);
+            r.add(b, filled);
+            r.add_in_flow(filled);
         }
-        for line in &tree[id].lines {
-            let r = &mut reach[id.index()];
-            let in_columns = tree[id].columns.is_some();
-            if !in_columns {
-                r.add(&tree[id], line.rect);
-                r.add_in_flow(line.rect);
-                let filled = Rect::new(line.filled.0, line.rect.y, line.filled.1, line.rect.height);
-                r.add(&tree[id], filled);
-                r.add_in_flow(filled);
-            }
-            for item in line.items.iter().chain(&line.concealed) {
-                let rect = match item {
-                    LineItem::Text(text) => text.rect,
-                    LineItem::Inline(fragment) => fragment.rect,
-                    LineItem::Atomic(_) => continue,
-                };
+        for item in line.items.iter().chain(&line.concealed) {
+            let rect = match item {
+                LineItem::Text(text) => text.rect,
+                LineItem::Inline(fragment) => fragment.rect,
+                LineItem::Atomic(_) => continue,
+            };
 
-                if in_columns {
-                    tree.slice(id, rect).into_iter().for_each(|rect| r.show(rect));
-                    continue;
-                }
-                r.show(rect);
-                // Los espacios que cuelgan no alargan lo que se desplaza.
-                let end = (line.filled.0 + line.filled.1).max(rect.x);
-                let width = if line.hangs { rect.width.min(end - rect.x) } else { rect.width };
-                r.add(&tree[id], Rect::new(rect.x, rect.y, width, rect.height));
+            if in_columns {
+                tree.slice(id, rect).into_iter().for_each(|rect| r.show(rect));
+                continue;
             }
+            r.show(rect);
+            // Los espacios que cuelgan no alargan lo que se desplaza.
+            let end = (line.filled.0 + line.filled.1).max(rect.x);
+            let width = if line.hangs { rect.width.min(end - rect.x) } else { rect.width };
+            r.add(b, Rect::new(rect.x, rect.y, width, rect.height));
         }
-        if let Some(end) = tree[id].flow_end.filter(|_| tree[id].columns.is_none()) {
-            let content = tree[id].content_box();
-            reach[id.index()].add_in_flow(Rect::new(
-                content.x,
-                content.y.min(end),
-                Lu::ZERO,
-                (end - content.y).non_negative(),
-            ));
-        }
-        if let Some(area) = tree[id].grid_area {
-            reach[id.index()].add_in_flow(area);
-        }
-        let scrollable = scrollable(&tree[id], &reach[id.index()]);
-        tree[id].scrollable = scrollable;
-        reach[id.index()].show(tree[id].border_box());
-        tree[id].extent = clip(&tree[id], reach[id.index()].extent.unwrap_or(tree[id].border_box()));
+    }
+    if let Some(end) = b.flow_end.filter(|_| b.columns.is_none()) {
+        let content = b.content_box();
+        r.add_in_flow(Rect::new(content.x, content.y.min(end), Lu::ZERO, (end - content.y).non_negative()));
+    }
+    if let Some(area) = b.grid_area {
+        r.add_in_flow(area);
+    }
+}
 
-        let Some(target) = tree.containing_block(id) else { continue };
-        let b = &tree[id];
-        if b.position() == PositionScheme::Fixed && target == tree.root() {
-            // Lo que no se mueve al desplazar la página tampoco la alarga.
-            continue;
-        }
-        // Lo que está dentro de una caja en línea cuenta para quien contiene sus líneas.
-        let target =
-            if tree[target].is_fragmented() { tree.whole_container(target).unwrap_or(tree.root()) } else { target };
-        let own = b.border_box();
-        let mut seen = clip(b, reach[id.index()].all.map_or(own, |all| cover(all, own)));
-        let mut extent = b.extent;
-        if let Some(matrix) = tree.transform(id) {
-            (seen, extent) = (bounds(&matrix, seen), bounds(&matrix, extent));
-        }
-        let at = tree.position_in(id, target);
-        let b = &tree[id];
-        let (rect, in_flow) = (seen.translate(at), !b.is_out_of_flow());
-        // Moverla con `position: relative` no mueve el sitio que ocupa.
-        let c = &tree[target];
-        let content = c.content_box();
-        let moved = b.offset + b.carried;
-        let margin_box =
-            margin_area(b, *c.style.direction() == Direction::Rtl, c.flow_end.is_some()).translate(at - moved);
-        let in_columns = tree.flows_in_columns(id, target);
-        let r = &mut reach[target.index()];
-        if in_columns {
-            tree.slice(target, rect).into_iter().for_each(|rect| r.add(c, rect));
-            tree.slice(target, extent.translate(at)).into_iter().for_each(|rect| r.show(rect));
-            continue;
-        }
-        r.add(c, rect);
-        r.show(extent.translate(at));
-        // Los flotantes que hay entre el texto van con la línea, y no cuentan como contenido del bloque.
-        // De los elementos de una rejilla solo cuentan sus pistas.
-        let has_margins = !matches!(c.kind, BoxKind::Grid) && (b.float.is_none() || !tree.has_inline_content(target));
-        if in_flow && b.splits_inline {
-            // Está en una línea, y lo que mide es lo que mide la línea.
-            r.add_in_flow(Rect::new(content.x, margin_box.y, content.width, margin_box.height));
-        } else if in_flow && has_margins {
-            r.add_in_flow(margin_box);
-        }
-        if b.splits_inline {
-            // La caja en línea que ha partido llega a los dos lados.
-            r.show(Rect::new(content.x, b.rect.y - moved.y, content.width, b.rect.height));
-        }
+/// Apunta lo que se sabe de una caja cuando ya está todo lo que contiene.
+fn close(tree: &mut LayoutTree, id: BoxId, mut reach: Reach) {
+    let b = &mut tree[id];
+    let own = b.border_box();
+    b.scrollable = scrollable(b, &reach);
+    reach.show(own);
+    b.extent = clip(b, reach.extent.unwrap_or(own));
+    b.seen = clip(b, reach.all.map_or(own, |all| cover(all, own)));
+}
+
+/// La caja en la que cuenta otra: su bloque contenedor o, si es una caja en línea, la que contiene sus líneas.
+pub(crate) fn target(tree: &LayoutTree, id: BoxId) -> Option<BoxId> {
+    target_in(tree, id, tree.containing_block(id)?)
+}
+
+/// Lo mismo, si ya se sabe cuál es su bloque contenedor.
+fn target_in(tree: &LayoutTree, id: BoxId, container: BoxId) -> Option<BoxId> {
+    if tree[id].position() == PositionScheme::Fixed && container == tree.root() {
+        // Lo que no se mueve al desplazar la página tampoco la alarga.
+        return None;
+    }
+    let is_split = tree[container].is_fragmented();
+    Some(if is_split { tree.whole_container(container).unwrap_or(tree.root()) } else { container })
+}
+
+/// Añade una caja ya medida a lo que llena `target`.
+fn add_child(tree: &LayoutTree, id: BoxId, target: BoxId, r: &mut Reach) {
+    let b = &tree[id];
+    let (mut seen, mut extent) = (b.seen, b.extent);
+    if let Some(matrix) = tree.transform(id) {
+        (seen, extent) = (bounds(&matrix, seen), bounds(&matrix, extent));
+    }
+    let at = tree.position_in(id, target);
+    let (rect, in_flow) = (seen.translate(at), !b.is_out_of_flow());
+    // Moverla con `position: relative` no mueve el sitio que ocupa.
+    let c = &tree[target];
+    let content = c.content_box();
+    let moved = b.offset + b.carried;
+    let margin_box = margin_area(b, *c.style.direction() == Direction::Rtl, c.flow_end.is_some()).translate(at - moved);
+    if tree.flows_in_columns(id, target) {
+        tree.slice(target, rect).into_iter().for_each(|rect| r.add(c, rect));
+        tree.slice(target, extent.translate(at)).into_iter().for_each(|rect| r.show(rect));
+        return;
+    }
+    r.add(c, rect);
+    r.show(extent.translate(at));
+    // Los flotantes que hay entre el texto van con la línea, y no cuentan como contenido del bloque.
+    // De los elementos de una rejilla solo cuentan sus pistas.
+    let has_margins = !matches!(c.kind, BoxKind::Grid) && (b.float.is_none() || !tree.has_inline_content(target));
+    if in_flow && b.splits_inline {
+        // Está en una línea, y lo que mide es lo que mide la línea.
+        r.add_in_flow(Rect::new(content.x, margin_box.y, content.width, margin_box.height));
+    } else if in_flow && has_margins {
+        r.add_in_flow(margin_box);
+    }
+    if b.splits_inline {
+        // La caja en línea que ha partido llega a los dos lados.
+        r.show(Rect::new(content.x, b.rect.y - moved.y, content.width, b.rect.height));
     }
 }
 

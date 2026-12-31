@@ -78,6 +78,7 @@ pub struct ImageOptions {
 /// Los píxeles en los que cae lo que se dibuja: los del lienzo o los de la capa abierta.
 struct Target<'t> {
     pixels: &'t mut [Pixel],
+    stride: usize,
     rect: Rect<i32>,
     /// En una capa, la zona que ya no está vacía.
     dirty: Option<&'t mut Rect<i32>>,
@@ -86,7 +87,7 @@ struct Target<'t> {
 impl Target<'_> {
     /// Los píxeles de una fila entre dos columnas.
     fn span(&mut self, y: i32, start: i32, end: i32) -> &mut [Pixel] {
-        let line = (y - self.rect.y) as usize * self.rect.width as usize;
+        let line = (y - self.rect.y) as usize * self.stride;
         &mut self.pixels[line + (start - self.rect.x) as usize..line + (end - self.rect.x) as usize]
     }
 
@@ -392,17 +393,17 @@ impl<'a> Canvas<'a> {
     pub fn snapshot(&self, area: Rect<i32>) -> Option<Surface> {
         let (width, height) = (area.width.max(0) as u32, area.height.max(0) as u32);
         let mut out = Surface::try_new(width, height)?;
-        let (rect, drawn) = match self.scope.sheet {
+        let (rect, stride, drawn) = match self.scope.sheet {
             Some(layer) => self.layers[layer].drawn(),
-            None => (self.base.rect, &*self.base.pixels),
+            None => (self.base.rect, self.base.stride, &*self.base.pixels),
         };
-        let place = |r: &Rect<i32>, x: i32, y: i32| (y - r.y) as usize * r.width as usize + (x - r.x) as usize;
+        let place = |r: &Rect<i32>, stride: usize, x: i32, y: i32| (y - r.y) as usize * stride + (x - r.x) as usize;
         // Un rectángulo en los confines de `i32` queda vacío al moverlo, aunque sea a donde estaba.
         if let Some(common) = shift(area, [0, 0]).intersect(&rect) {
             let pixels = out.pixels_mut();
             for y in common.y..common.bottom() {
-                let from = &drawn[place(&rect, common.x, y)..][..common.width as usize];
-                pixels[place(&area, common.x, y)..][..from.len()].copy_from_slice(from);
+                let from = &drawn[place(&rect, stride, common.x, y)..][..common.width as usize];
+                pixels[place(&area, width as usize, common.x, y)..][..from.len()].copy_from_slice(from);
             }
         }
         Some(out)
@@ -451,7 +452,7 @@ impl<'a> Canvas<'a> {
 fn target<'t>(base: &'t mut Tile<'_>, layers: &'t mut [OpenLayer], scope: &Scope) -> Target<'t> {
     match scope.sheet {
         Some(layer) => layers[layer].target(),
-        None => Target { pixels: base.pixels, rect: base.rect, dirty: None },
+        None => Target { pixels: base.pixels, stride: base.stride, rect: base.rect, dirty: None },
     }
 }
 

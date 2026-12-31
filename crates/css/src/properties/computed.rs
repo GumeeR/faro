@@ -351,6 +351,8 @@ impl ComputedStyle {
         }
         let change = self.change_of_properties(to);
         let folds = |style: &ComputedStyle| *style.visibility() == Visibility::Collapse;
+        let shows = |style: &ComputedStyle| style.has_decorations() || style.makes_group();
+        let is_inline = *self.display() == Display::INLINE;
         let moves_something = || {
             // Dónde queda lo que se sale del flujo, y cuánto mide y cómo se dibuja un control.
             self.original_display != to.original_display
@@ -361,8 +363,42 @@ impl ComputedStyle {
                 // ventana. Y una fila plegada no solo se esconde.
                 || self.contains_fixed() != to.contains_fixed()
                 || folds(self) != folds(to)
+                // Una caja en línea que pinta algo suyo cuenta de otra manera para la altura de su línea.
+                || is_inline && shows(self) != shows(to)
         };
         if change < Change::Layout && moves_something() { Change::Layout } else { change }
+    }
+
+    /// Pinta algo suyo además de lo que lleva dentro y de su borde: un fondo, una sombra o un contorno.
+    pub fn has_decorations(&self) -> bool {
+        *self.background_color() != Color::TRANSPARENT
+            || self.background_image().iter().any(|image| !matches!(image, NoneOr::None))
+            || !self.box_shadow().is_empty()
+            || *self.outline_style() != OutlineStyle::None
+    }
+
+    /// Se pinta de una vez con todo lo que lleva dentro, y el efecto se le aplica al resultado. Vale también para las cajas en línea.
+    pub fn makes_group(&self) -> bool {
+        const ANNOUNCED: [&str; 10] = [
+            "opacity",
+            "filter",
+            "backdrop-filter",
+            "clip-path",
+            "mask",
+            "mask-image",
+            "mix-blend-mode",
+            "isolation",
+            "position",
+            "z-index",
+        ];
+        *self.opacity() < 1.0
+            || *self.mix_blend_mode() != BlendMode::Normal
+            || *self.isolation() == Isolation::Isolate
+            || !self.filter().is_empty()
+            || !self.backdrop_filter().is_empty()
+            || !matches!(self.clip_path(), ClipPath::None)
+            || self.mask_image().iter().any(|image| !matches!(image, NoneOr::None))
+            || ANNOUNCED.iter().any(|property| self.will_change().contains(property))
     }
 
     /// Verdadero si pide ser el bloque contenedor de todos sus descendientes posicionados, también de los fijos (CSS Transforms 1 §3,

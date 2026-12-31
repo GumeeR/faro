@@ -11,7 +11,7 @@ use std::sync::{Arc, OnceLock};
 
 use faro_base::{Affine, Color, FillRule, Path, Point, Rect, Sides, Size};
 use faro_font::{Font, GlyphId};
-use faro_gfx::{BoxShadow, Canvas, Filter, Gradient, Layer, Sampling, Stroke, Surface};
+use faro_gfx::{BlendMode, BoxShadow, Canvas, Filter, Gradient, Layer, Sampling, Stroke, Surface};
 use faro_layout::NaturalSize;
 
 /// Radios de las esquinas de un rectángulo: arriba a la izquierda y sigue como las agujas del reloj, cada uno `(horizontal, vertical)`.
@@ -345,6 +345,11 @@ impl DisplayList {
         &self.clips[id.0 as usize]
     }
 
+    /// Lo que recorta a un grupo sin contar su propia figura. Esa se le aplica al resultado: lo que lleva dentro no cuelga de ella, sino de este.
+    pub(crate) fn around(&self, clip: ClipId, group: &Group) -> ClipId {
+        if group.clip.is_some() { self.clip(clip).parent } else { clip }
+    }
+
     /// Deja huecos en vez de dibujar los vídeos que se pueden poner por debajo de todo lo demás. Los pone quien enseñe el dibujo: ver
     /// [`floating`](Self::floating).
     ///
@@ -381,6 +386,76 @@ impl DisplayList {
             }
             _ => None,
         })
+    }
+
+    /// Quita lo que no se va a ver si solo se enseña una parte de la página. Los vídeos se quedan: quien los pone tiene que saber dónde están.
+    pub(crate) fn keep_only(&mut self, visible: Rect) {
+        // Lo que asoma del borde al suavizarlo.
+        let visible = visible.outset(Sides::all(1.0));
+        let (mut kept, mut at) = (0, 0);
+        while let Some(item) = self.items.get(at) {
+            let end = if let Draw::Begin(group) = &item.draw { group.end + 1 } else { at + 1 };
+            if matches!(item.draw, Draw::Film { .. }) || item.bounds.intersect(&visible).is_some() {
+                for from in at..end {
+                    if let Draw::Begin(group) = &mut self.items[from].draw {
+                        group.end -= at - kept;
+                    }
+                    self.items.swap(kept + from - at, from);
+                }
+                kept += end - at;
+            }
+            at = end;
+        }
+        self.items.truncate(kept);
+    }
+
+    /// Lo último que tapa entera una zona, en píxeles, y no deja ver nada de lo que hay debajo. Con `stop`, de lo que va antes de ese elemento.
+    pub(crate) fn cover(&self, area: Rect, scale: f32, stop: Option<usize>) -> Option<usize> {
+        let (mut found, mut at) = (None, 0);
+        while let Some(item) = self.items.get(at).filter(|_| stop.is_none_or(|stop| at < stop)) {
+            match &item.draw {
+                Draw::Begin(group) if stop.is_some_and(|stop| stop <= group.end) => break,
+                Draw::Begin(group) => at = group.end,
+                Draw::Fill(Shape::Rect(_), Paint::Color(color)) => {
+                    // Con todo recto, los límites son justo lo que se rellena.
+                    let bounds = Affine::scale(scale, scale).apply_rect(&item.bounds);
+                    let is_whole = bounds.x <= area.x
+                        && bounds.y <= area.y
+                        && bounds.right() >= area.right()
+                        && bounds.bottom() >= area.bottom();
+                    if is_whole
+                        && color.to_premultiplied8()[3] == 255
+                        && self.is_straight(item.space)
+                        && self.is_clip_straight(item.clip)
+                    {
+                        found = Some(at);
+                    }
+                }
+                _ => {}
+            }
+            at += 1;
+        }
+        found
+    }
+
+    /// Verdadero si en esas coordenadas un rectángulo sigue siéndolo en la página.
+    fn is_straight(&self, space: SpaceId) -> bool {
+        let space = self.space(space);
+        space.b == 0.0 && space.c == 0.0
+    }
+
+    /// Verdadero si un recorte, con todos los de fuera, es un rectángulo.
+    fn is_clip_straight(&self, mut clip: ClipId) -> bool {
+        loop {
+            let node = self.clip(clip);
+            if node.depth == 0 {
+                return true;
+            }
+            if !matches!(node.shape, Shape::Rect(_)) || !self.is_straight(node.space) {
+                return false;
+            }
+            clip = node.parent;
+        }
     }
 
     /// Los recortes que hay entre `outer` y `inner`, de fuera adentro, sin contar el primero.
@@ -421,7 +496,7 @@ pub struct Builder {
     /// Los recortes que ya hay, para no repetirlos: cada paso del pintado vuelve a pedir los mismos.
     known: HashMap<(ClipId, SpaceId, [u32; 12]), ClipId>,
     /// Los grupos abiertos.
-    open: Vec<usize>,
+    open: Vec<(usize, ClipId)>,
 }
 
 impl Default for Builder {
@@ -502,16 +577,16 @@ impl Builder {
         self.list.items.push(Item { space, clip, bounds, draw });
     }
 
-    /// Abre un grupo. Todo lo que se añada hasta [`end`](Self::end) se pinta de una vez.
-    pub fn begin(&mut self, space: SpaceId, group: Group) {
-        self.open.push(self.list.items.len());
+    /// Abre un grupo. Todo lo que se añada hasta [`end`](Self::end) se pinta de una vez. `outer` es lo que recorta al elemento que lo pide.
+    pub fn begin(&mut self, space: SpaceId, outer: ClipId, group: Group) {
+        self.open.push((self.list.items.len(), outer));
         let draw = Draw::Begin(Box::new(group));
         self.list.items.push(Item { space, clip: ClipId(0), bounds: Rect::default(), draw });
     }
 
     /// Cierra el último grupo. Si no tiene nada dentro, desaparece.
     pub fn end(&mut self) {
-        let Some(start) = self.open.pop() else { return };
+        let Some((start, outer)) = self.open.pop() else { return };
         let end = self.list.items.len();
         let Draw::Begin(group) = &self.list.items[start].draw else { return };
         // Un `<filter>` puede pintar aunque no haya nada dentro.
@@ -520,16 +595,20 @@ impl Builder {
             _ => None,
         });
         let drawn = drawn.reduce(|a, b| a.union(&b));
-        if end == start + 1 && !group.is_mask && group.backdrop.is_none() && drawn.is_none() {
-            self.list.items.pop();
+        let is_empty = end == start + 1 && group.backdrop.is_none() && drawn.is_none();
+        // Lo que es transparente del todo no deja rastro: muchas páginas tienen así lo que solo se ve al pasar el ratón.
+        let is_clear = group.layer.opacity * 255.0 < 0.5 && group.layer.blend == BlendMode::SourceOver;
+        if (is_empty || is_clear) && !group.is_mask {
+            self.list.items.truncate(start);
             return;
         }
-        // Al grupo entero lo recorta lo que tienen en común sus elementos. Lo demás recorta a cada uno por su lado.
-        let mut common: Option<ClipId> = None;
+        // Al grupo entero lo recorta lo mismo que al elemento que lo pide, salvo lo que no recorte a algo de lo que lleva. Los recortes de dentro van
+        // antes, cada uno por su lado: un desenfoque o una sombra se salen de ellos.
+        let mut common = outer;
         let mut at = start + 1;
         while at < end {
             let item = &self.list.items[at];
-            common = Some(common.map_or(item.clip, |c| self.shared(c, item.clip)));
+            common = self.shared(common, item.clip);
             at = if let Draw::Begin(inner) = &item.draw { inner.end + 1 } else { at + 1 };
         }
         let space = self.list.items[start].space;
@@ -537,17 +616,20 @@ impl Builder {
         let backdrop = group.backdrop.as_ref().and_then(|(_, shape)| shape.bounds());
         let page = self.list.space(space);
         // Los filtros de los grupos de dentro hacen que se salgan de lo que ocupan.
-        let inside = self.list.items[start + 1..end].iter().map(|item| match &item.draw {
-            Draw::Begin(group) => {
-                item.bounds.outset(Sides::all(reach(&group.layer.filters, &self.list.space(item.space))))
-            }
-            _ => item.bounds,
+        let inside = self.list.items[start + 1..end].iter().map(|item| {
+            let own = match &item.draw {
+                Draw::Begin(group) => {
+                    item.bounds.outset(Sides::all(reach(&group.layer.filters, &self.list.space(item.space))))
+                }
+                _ => item.bounds,
+            };
+            self.within(item.clip, common, own)
         });
         let bounds = inside
             .chain(backdrop.into_iter().chain(drawn).map(|r| page.apply_rect(&r)))
             .reduce(|a, b| a.union(&b))
             .unwrap_or_default();
-        let mut clip = common.unwrap_or_default();
+        let mut clip = common;
         if let Some(shape) = own_clip {
             clip = self.clip(clip, space, shape);
         }
@@ -558,6 +640,16 @@ impl Builder {
             group.end = end;
         }
         self.list.items.push(Item { space, clip, bounds, draw: Draw::End });
+    }
+
+    /// Lo que dejan ver de un rectángulo de la página los recortes que hay de uno, incluido, hasta otro que lo contiene.
+    fn within(&self, mut clip: ClipId, outer: ClipId, mut rect: Rect) -> Rect {
+        while clip != outer && self.list.clip(clip).depth > 0 {
+            let ClipNode { parent, space, shape, .. } = self.list.clip(clip);
+            let seen = shape.bounds().and_then(|own| self.list.space(*space).apply_rect(&own).intersect(&rect));
+            (clip, rect) = (*parent, seen.unwrap_or_default());
+        }
+        rect
     }
 
     /// El recorte más interior de los que tienen en común dos.
@@ -634,28 +726,34 @@ mod tests {
     #[test]
     fn un_grupo_vacio_no_deja_nada() {
         let mut b = Builder::new();
-        b.begin(SpaceId::default(), Group::default());
-        b.begin(SpaceId::default(), Group::default());
+        b.begin(SpaceId::default(), ClipId::default(), Group::default());
+        b.begin(SpaceId::default(), ClipId::default(), Group::default());
         b.end();
         b.end();
         assert!(b.finish().items().is_empty());
     }
 
     #[test]
-    fn al_grupo_lo_recorta_lo_que_tienen_en_comun_sus_elementos() {
+    fn a_un_grupo_lo_recorta_lo_mismo_que_a_quien_lo_pide_si_no_se_sale_nada() {
         let mut b = Builder::new();
         let space = SpaceId::default();
         let page = b.clip(ClipId::default(), space, Shape::Rect(Rect::new(0.0, 0.0, 100.0, 100.0)));
         let left = b.clip(page, space, Shape::Rect(Rect::new(0.0, 0.0, 50.0, 100.0)));
         let right = b.clip(page, space, Shape::Rect(Rect::new(50.0, 0.0, 50.0, 100.0)));
-        b.begin(space, Group::default());
+        // Uno de los dos no está dentro de lo que recorta al grupo.
+        b.begin(space, left, Group::default());
         b.add(space, left, square(40.0, 0.0, 20.0));
         b.add(space, right, square(40.0, 0.0, 20.0));
+        b.end();
+        // Los recortes de dentro son cosa de lo que recortan, pero dicen lo que ocupa.
+        b.begin(space, page, Group::default());
+        b.add(space, left, square(40.0, 0.0, 20.0));
         b.end();
         let list = b.finish();
         assert_eq!(list.items()[0].clip, page);
         assert_eq!(list.items()[1].bounds, Rect::new(40.0, 0.0, 10.0, 20.0));
         assert_eq!(list.items()[2].bounds, Rect::new(50.0, 0.0, 10.0, 20.0));
+        assert_eq!((list.items()[4].clip, list.items()[4].bounds), (page, Rect::new(40.0, 0.0, 10.0, 20.0)));
     }
 
     #[test]
@@ -663,8 +761,8 @@ mod tests {
         let mut b = Builder::new();
         let space = SpaceId::default();
         let layer = Layer { filters: vec![Filter::Blur { x: 3.0, y: 3.0 }], ..Layer::default() };
-        b.begin(space, Group::default());
-        b.begin(space, Group { layer, ..Group::default() });
+        b.begin(space, ClipId::default(), Group::default());
+        b.begin(space, ClipId::default(), Group { layer, ..Group::default() });
         b.add(space, ClipId::default(), square(50.0, 50.0, 10.0));
         b.end();
         b.end();
@@ -674,12 +772,81 @@ mod tests {
     }
 
     #[test]
+    fn lo_transparente_del_todo_no_se_pinta() {
+        let with = |opacity: f32, is_mask: bool| {
+            let mut b = Builder::new();
+            b.begin(
+                SpaceId::default(),
+                ClipId::default(),
+                Group { layer: Layer::with_opacity(opacity), is_mask, ..Group::default() },
+            );
+            b.add(SpaceId::default(), ClipId::default(), square(0.0, 0.0, 10.0));
+            b.end();
+            b.finish().items().len()
+        };
+        assert_eq!([with(0.0, false), with(0.001, false), with(0.002, false), with(1.0, false)], [0, 0, 3, 3]);
+        assert_eq!(with(0.0, true), 3, "una máscara transparente lo borra todo");
+    }
+
+    #[test]
+    fn solo_queda_lo_que_se_puede_ver() {
+        let mut b = Builder::new();
+        let (space, clip) = (SpaceId::default(), ClipId::default());
+        b.add(space, clip, square(0.0, -50.0, 10.0));
+        b.begin(space, ClipId::default(), Group::default());
+        b.add(space, clip, square(0.0, -30.0, 10.0));
+        b.end();
+        b.begin(space, ClipId::default(), Group::default());
+        b.begin(space, ClipId::default(), Group::default());
+        b.add(space, clip, square(0.0, 30.0, 10.0));
+        b.end();
+        b.add(space, clip, square(0.0, -80.0, 10.0));
+        b.end();
+        b.add(space, clip, square(0.0, 200.0, 10.0));
+        b.add(space, clip, square(5.0, 5.0, 10.0));
+        let mut list = b.finish();
+        list.keep_only(Rect::new(0.0, 0.0, 100.0, 100.0));
+        let ends: Vec<Option<usize>> = list
+            .items()
+            .iter()
+            .map(|item| if let Draw::Begin(group) = &item.draw { Some(group.end) } else { None })
+            .collect();
+        assert_eq!(ends, [Some(5), Some(3), None, None, None, None, None]);
+        assert!(matches!(list.items()[5].draw, Draw::End) && matches!(list.items()[6].draw, Draw::Fill(..)));
+    }
+
+    #[test]
+    fn lo_opaco_tapa_lo_de_debajo() {
+        let mut b = Builder::new();
+        let space = SpaceId::default();
+        let page = b.clip(ClipId::default(), space, Shape::Rect(Rect::new(0.0, 0.0, 50.0, 100.0)));
+        let turned = b.space(Affine::rotate(0.3));
+        let clear = |side: f32| {
+            let paint = Paint::Color(Color::rgba(0.0, 0.0, 0.0, 0.5));
+            Draw::Fill(Shape::Rect(Rect::new(0.0, 0.0, side, side)), paint)
+        };
+        b.add(space, ClipId::default(), square(0.0, 0.0, 100.0));
+        b.add(space, page, square(0.0, 0.0, 100.0));
+        b.add(space, ClipId::default(), clear(100.0));
+        b.add(turned, ClipId::default(), square(-500.0, -500.0, 1000.0));
+        b.begin(space, ClipId::default(), Group::default());
+        b.add(space, ClipId::default(), square(0.0, 0.0, 100.0));
+        b.end();
+        let list = b.finish();
+        let cover = |x: f32, y: f32, side: f32| list.cover(Rect::new(x, y, side, side), 2.0, None);
+        assert_eq!(cover(0.0, 0.0, 100.0), Some(1), "la segunda, que el recorte deja a la mitad");
+        assert_eq!(cover(0.0, 0.0, 101.0), Some(0));
+        assert_eq!(cover(0.0, 101.0, 100.0), None, "se sale por abajo");
+        assert_eq!(list.cover(Rect::new(0.0, 0.0, 10.0, 10.0), 2.0, Some(1)), Some(0));
+    }
+
+    #[test]
     fn lo_que_queda_fuera_cuenta_si_se_desenfoca() {
         let mut b = Builder::new();
         let space = SpaceId::default();
         let view = b.clip(ClipId::default(), space, Shape::Rect(Rect::new(0.0, 0.0, 100.0, 100.0)));
         let layer = Layer { filters: vec![Filter::Blur { x: 5.0, y: 5.0 }], ..Layer::default() };
-        b.begin(space, Group { layer, ..Group::default() });
+        b.begin(space, ClipId::default(), Group { layer, ..Group::default() });
         b.add(space, view, square(-20.0, 10.0, 15.0));
         b.end();
         let list = b.finish();

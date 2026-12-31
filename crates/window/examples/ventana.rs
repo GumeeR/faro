@@ -34,9 +34,11 @@ impl App for Demo {
     fn idle(&mut self, window: &Window) -> Option<Instant> {
         if std::mem::take(&mut self.dirty) {
             let (w, h) = window.pixel_size();
-            let pixels: Vec<u8> =
-                (0..w * h).flat_map(|i| [(i % w * 255 / w) as u8, (i / w * 255 / h) as u8, 160, 255]).collect();
-            window.present(&pixels, w, h, 0..h, &[]);
+            window.present((w, h), 0..h, &[], &mut |y, row| {
+                let pixel = |x: usize| [(x * 255 / w) as u8, (y * 255 / h) as u8, 160, 255];
+                row.iter_mut().enumerate().for_each(|(x, p)| *p = pixel(x));
+                None
+            });
             self.frames += 1;
         }
         if !self.test {

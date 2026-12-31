@@ -140,7 +140,7 @@ impl Structure {
         let bodies = (0..groups.len()).filter(|i| Some(*i) != head && Some(*i) != foot);
         let order: Vec<usize> = head.into_iter().chain(bodies).chain(foot).collect();
         for i in order {
-            out.add_group(tree, groups[i], Some(i) != head && Some(i) != foot);
+            out.add_group(tree, document, groups[i], Some(i) != head && Some(i) != foot);
         }
         out.count_columns(is_fixed);
         out
@@ -172,7 +172,7 @@ impl Structure {
         }
     }
 
-    fn add_group(&mut self, tree: &LayoutTree, id: BoxId, is_body: bool) {
+    fn add_group(&mut self, tree: &LayoutTree, document: &Document, id: BoxId, is_body: bool) {
         let first = self.rows.len();
         let in_flow = |id: BoxId| tree[id].children().iter().copied().filter(|c| !tree[*c].is_out_of_flow());
         let rows: Vec<BoxId> = in_flow(id).filter(|r| matches!(tree[*r].kind, BoxKind::TableRow)).collect();
@@ -184,7 +184,11 @@ impl Structure {
             self.rows.push(Row { id: row, is_collapsed });
             let mut column = 0;
             for cell in in_flow(row) {
-                let BoxKind::TableCell(span) = tree[cell].kind else { continue };
+                if !matches!(tree[cell].kind, BoxKind::TableCell(_)) {
+                    continue;
+                }
+                // Lo que lleva apuntado la caja ya está recortado si no es la primera vez que se mira la tabla.
+                let span = crate::build::cell_span(document, tree[cell].source);
                 while free_at.get(column).is_some_and(|free| *free > r) {
                     column += 1;
                 }

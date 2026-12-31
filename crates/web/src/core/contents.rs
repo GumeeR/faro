@@ -57,7 +57,7 @@ impl ContentSource for Contents<'_> {
 
     fn image_size(&self, image: &CssImage) -> NaturalSize {
         match image.select(self.device.device_pixel_ratio, is_supported_image) {
-            Some((CssImage::Url(url), density)) => self.images.natural(url.as_str(), density),
+            Some((CssImage::Url(url), density)) => self.images.natural_in_styles(url.as_str(), density),
             _ => NaturalSize::default(),
         }
     }

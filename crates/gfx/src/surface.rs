@@ -209,10 +209,42 @@ impl Surface {
         }
     }
 
+    /// Baja `rows` filas lo que hay en una zona, o lo sube si es negativo. `area` es donde queda. Lo que haya entre medias no cambia.
+    ///
+    /// ```
+    /// use faro_base::{Color, Rect};
+    /// use faro_gfx::Surface;
+    /// let mut surface = Surface::new(1, 5);
+    /// surface.pixels_mut().iter_mut().zip(1..).for_each(|(p, y)| *p = [y; 4]);
+    /// surface.slide(Rect::new(0, 2, 1, 2), 1);
+    /// assert_eq!([0, 1, 2, 3, 4].map(|y| surface.row(y)[0][0]), [1, 2, 2, 3, 5]);
+    /// ```
+    ///
+    /// # Panics
+    ///
+    /// Si la zona, o el sitio del que sale, no están dentro.
+    pub fn slide(&mut self, area: Rect<i32>, rows: i32) {
+        let source = area.translate(Point::new(0, -rows));
+        assert!(self.rect().contains_rect(&area) && self.rect().contains_rect(&source), "se sale de la superficie");
+        let (width, count, x) = (self.width as usize, area.width as usize, area.x as usize);
+        let place = |y: i32| y as usize * width + x;
+        let pixels = self.pixels_mut();
+        if count == width {
+            return pixels.copy_within(place(source.y)..place(source.bottom()), place(area.y));
+        }
+        let mut copy = |y: i32| pixels.copy_within(place(y - rows)..place(y - rows) + count, place(y));
+        // Empezando por donde no se pisa lo que falta por copiar.
+        if rows > 0 {
+            (area.y..area.bottom()).rev().for_each(&mut copy)
+        } else {
+            (area.y..area.bottom()).for_each(&mut copy)
+        }
+    }
+
     /// La superficie entera como una sola [`Tile`].
     pub fn as_tile(&mut self) -> Tile<'_> {
-        let rect = self.rect();
-        Tile { pixels: self.pixels_mut(), rect, whole: rect }
+        let (rect, stride) = (self.rect(), self.width as usize);
+        Tile { pixels: self.pixels_mut(), stride, rect, whole: rect }
     }
 
     /// La superficie como una baldosa de otra mayor: `at` es el sitio de su esquina y `whole` las medidas de la mayor. Lo
@@ -230,7 +262,8 @@ impl Surface {
     pub fn as_tile_of(&mut self, at: Point<i32>, whole: Size<i32>) -> Tile<'_> {
         let rect = Rect::new(at.x.clamp(-FAR, FAR), at.y.clamp(-FAR, FAR), self.width as i32, self.height as i32);
         let whole = Rect::new(0, 0, whole.width.clamp(0, FAR - 1), whole.height.clamp(0, FAR - 1));
-        Tile { pixels: self.pixels_mut(), rect, whole }
+        let stride = self.width as usize;
+        Tile { pixels: self.pixels_mut(), stride, rect, whole }
     }
 
     /// La superficie partida en franjas de `rows` filas, que se pueden dibujar a la vez en hilos distintos.
@@ -251,7 +284,7 @@ impl Surface {
         let width = self.width as usize;
         self.pixels_mut().chunks_mut((width * rows).max(1)).enumerate().map(move |(i, pixels)| {
             let rect = Rect::new(0, (i * rows) as i32, whole.width, (pixels.len() / width) as i32);
-            Tile { pixels, rect, whole }
+            Tile { pixels, stride: width, rect, whole }
         })
     }
 }
@@ -306,7 +339,10 @@ impl fmt::Debug for Surface {
 /// exactamente los mismos píxeles que hecho de una vez.
 #[derive(Debug)]
 pub struct Tile<'a> {
+    /// Desde el de su esquina.
     pub(crate) pixels: &'a mut [Pixel],
+    /// Cuántos píxeles hay de una fila a la siguiente.
+    pub(crate) stride: usize,
     /// La zona que ocupa.
     pub(crate) rect: Rect<i32>,
     /// La superficie de la que forma parte.
@@ -317,6 +353,44 @@ impl Tile<'_> {
     /// La zona de la superficie que ocupa.
     pub fn rect(&self) -> Rect<i32> {
         self.rect
+    }
+
+    /// Lo que cae en otra zona, como una baldosa más pequeña. `None` si no cae nada.
+    ///
+    /// ```
+    /// use faro_base::{Color, Rect};
+    /// use faro_gfx::{Canvas, Surface};
+    /// let mut surface = Surface::new(30, 30);
+    /// surface.fill(Color::WHITE);
+    /// let mut whole = surface.as_tile();
+    /// let mut part = whole.part(Rect::new(10, 10, 5, 90)).unwrap();
+    /// part.clear();
+    /// Canvas::on(part).fill_rect(Rect::new(0.0, 0.0, 30.0, 20.0), Color::BLACK);
+    /// let [white, black] = [Some([255; 4]), Some([0, 0, 0, 255])];
+    /// assert_eq!([surface.pixel(9, 10), surface.pixel(10, 10), surface.pixel(14, 25)], [white, black, Some([0; 4])]);
+    /// ```
+    pub fn part(&mut self, area: Rect<i32>) -> Option<Tile<'_>> {
+        let rect = visible(area, self.rect)?;
+        let from = (rect.y - self.rect.y) as usize * self.stride + (rect.x - self.rect.x) as usize;
+        Some(Tile { pixels: &mut self.pixels[from..], stride: self.stride, rect, whole: self.whole })
+    }
+
+    /// La deja transparente.
+    pub fn clear(&mut self) {
+        self.rows().for_each(|row| row.fill(CLEAR));
+    }
+
+    /// Copia en ella otra superficie, esquina con esquina, sin mezclar.
+    pub fn copy_from(&mut self, other: &Surface) {
+        let width = self.rect.width.min(other.width as i32) as usize;
+        for (y, row) in self.rows().enumerate().take(other.height as usize) {
+            row[..width].copy_from_slice(&other.row(y as u32)[..width]);
+        }
+    }
+
+    fn rows(&mut self) -> impl Iterator<Item = &mut [Pixel]> {
+        let (width, height) = (self.rect.width as usize, self.rect.height as usize);
+        self.pixels.chunks_mut(self.stride.max(1)).take(height).map(move |row| &mut row[..width])
     }
 }
 

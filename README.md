@@ -4,7 +4,7 @@
 
 Un navegador con ventana, pestañas, historial y marcadores, **sin una sola dependencia externa**. Todo lo que hay entre una dirección y los
 píxeles está en este repositorio: TLS, HTTP/2, HTML, CSS, un motor de JavaScript, fuentes, imágenes, maquetación y dibujo. Son 27 crates y
-unas 308.000 líneas de Rust, contando pruebas y tablas de datos.
+unas 311.000 líneas de Rust, contando pruebas y tablas de datos.
 
 ![Una de las páginas de ejemplo, dibujada por Faro](docs/panel.png)
 
@@ -87,7 +87,7 @@ JavaScript, y `openssl`, `zlib` y las herramientas de macOS para el resto. Las r
 esos programas ni conexión.
 
 ```sh
-cargo test --workspace             # 1.591 pruebas y 195 ejemplos de la documentación
+cargo test --workspace             # 1.600 pruebas y 197 ejemplos de la documentación
 herramientas/comprobar.sh          # además, formato, clippy y documentación
 herramientas/comprobar.sh css      # solo una crate
 ```
@@ -117,9 +117,8 @@ están en archivos `diferencias.txt`, cada una con su motivo, y la prueba falla 
   Las webs más pesadas pasan de 500 MB, y las que no se miran se duermen: sueltan la página y al volver se abre como estaba. Doce webs
   reales ocupan unos 2.070 MB despiertas y 430 con once dormidas. Despiertas gastan el doble que en un Chromium.
 - **Descargas.** No enseñan cuánto falta ni se pueden cancelar, y tienen un tope de 256 MB.
-- **Maquetación al cambiar algo.** Si el cambio cabe en un bloque que sigue midiendo lo mismo (escribir en un campo, un mensaje en un chat), solo se
-  recoloca ese bloque. Si mueve lo que tiene alrededor, se recalcula la página entera. Una página que añade mil elementos y mide después de cada uno
-  tarda alrededor de segundo y medio; Chromium, una décima.
+- **Maquetación al cambiar algo.** Se recoloca solo lo que cambia, y lo demás se traslada. No vale donde hay flotantes, columnas o textos con un límite
+  de líneas: ahí se vuelve a hacer más, y a veces la página entera.
 - **Detalles.** Los campos de fecha y hora se escriben siempre en español. La política de seguridad de contenidos (CSP) solo se aplica a los
   marcos.
 
@@ -136,8 +135,9 @@ De menos a más:
 2. Haz que una pestaña recuerde su ampliación por sitio.
 3. Escribe el decodificador de otro formato de imagen y somételo a entradas truncadas y al azar.
 4. Implementa `Temporal`, o los campos de fecha en otro idioma.
-5. Al recolocar un bloque se rehacen todos sus hijos. Haz que se conserven los que no han cambiado y solo se muevan. Es lo que más se notaría en
-   una lista larga que crece, y lo más difícil.
+5. Al desplazar una página de lado se vuelve a dibujar todo, porque `paint/src/motion.rs` solo mueve filas. Haz que mueva también columnas.
+6. Meter un mensaje en una lista de mil obliga a sumar otra vez sus mil letras (`layout/src/block.rs`). Como da igual en qué orden se junten, se pueden
+   guardar ya sumadas por grupos: haz que solo se vuelva a sumar el grupo que cambia. Es lo más difícil, y con listas cortas puede no compensar.
 
 ## 8. Más documentación
 

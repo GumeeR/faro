@@ -1,6 +1,7 @@
 //! Cuánto se ha desplazado cada caja con barra.
 
 use faro_base::hash::HashMap;
+use std::borrow::Cow;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use faro_base::{Lu, Point};
@@ -31,6 +32,20 @@ impl ScrollOffsets {
         } else {
             self.offsets.insert(node, offset);
         }
+    }
+
+    /// Los mismos, cada uno en el píxel entero más cercano de una pantalla con `scale` por cada píxel de la página: así se dibujan. Lo que se mueve se ve
+    /// igual de nítido en todas partes, y lo que ya estaba dibujado se puede aprovechar. La posición exacta la sigue guardando este, que un trackpad
+    /// avanza menos de un píxel por vez.
+    pub fn on_pixels(&self, scale: f32) -> Cow<'_, ScrollOffsets> {
+        let snap = |v: Lu| Lu::from_f32_round((v.to_f32() * scale).round() / scale);
+        let place = |at: &Point<Lu>| Point::new(snap(at.x), snap(at.y));
+        if self.offsets.iter().all(|(_, at)| place(at) == *at) {
+            return Cow::Borrowed(self);
+        }
+        let mut out = ScrollOffsets::default();
+        self.offsets.iter().for_each(|(node, at)| out.set(node, place(at)));
+        Cow::Owned(out)
     }
 
     /// Lo que ya se sabe de las cajas `sticky` de un árbol con estos desplazamientos.

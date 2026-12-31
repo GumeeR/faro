@@ -159,7 +159,7 @@ impl Painter<'_> {
     }
 }
 
-fn has_outline(style: &ComputedStyle) -> bool {
+pub(super) fn has_outline(style: &ComputedStyle) -> bool {
     *style.outline_style() != OutlineStyle::None && style.outline_width().0 > 0.0
 }
 

@@ -1,6 +1,6 @@
 //! Las imágenes de una página: se piden la primera vez que alguien las quiere dibujar, y se guardan ya decodificadas.
 
-use faro_base::hash::HashMap;
+use faro_base::hash::{HashMap, HashSet};
 use std::cell::RefCell;
 use std::sync::Arc;
 use std::time::Duration;
@@ -119,6 +119,8 @@ enum State {
 #[derive(Default)]
 pub(crate) struct Images {
     states: RefCell<HashMap<String, State>>,
+    /// Las que ha pedido la maquetación por estar en los estilos, como en `content` o en `list-style-image`.
+    in_styles: RefCell<HashSet<String>>,
     requests: HashMap<u64, String>,
     /// La hora de la página, desde que se abrió.
     pub now: Duration,
@@ -164,6 +166,19 @@ impl Images {
     /// Lo que se ve de una imagen dentro de un SVG.
     pub fn still(&self, url: &str) -> Option<faro_svg::Picture> {
         self.with(url, |image, _| image.still())?
+    }
+
+    /// Como [`natural`](Self::natural), para una imagen que está en los estilos. La maquetación no puede decir después qué cajas la usan.
+    pub fn natural_in_styles(&self, url: &str, density: f32) -> NaturalSize {
+        if !self.in_styles.borrow().contains(url) {
+            self.in_styles.borrow_mut().insert(url.to_owned());
+        }
+        self.natural(url, density)
+    }
+
+    /// La maquetación ha preguntado por ella por culpa de algún estilo.
+    pub fn is_in_styles(&self, url: &str) -> bool {
+        self.in_styles.borrow().contains(url)
     }
 
     /// Ya ha llegado y se entiende.

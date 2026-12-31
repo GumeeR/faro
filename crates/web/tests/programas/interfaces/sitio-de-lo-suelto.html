@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Lo que se coloca dentro de algo que también está suelto</title><script src="../registro.js"></script>
+<style>
+body { margin: 0; font: 13px/16px Arial }
+section { filter: blur(0); margin-bottom: 4px }
+span { position: relative; bottom: -5px }
+section section { margin: 0 }
+.suelta { position: absolute; top: 40px; left: 7px }
+.fija { position: fixed; bottom: 40px; height: 30px; width: 20px }
+</style>
+<section><span>uno<div style="height: 60px">dos</div><div class=suelta><div class=fija></div></div></span></section>
+<section><span><i>uno <div style="height: 60px">dos</div> tres <b class=suelta><b class=fija></b><b class=suelta><b class=fija></b></b></b></i></span></section>
+<section><span>uno<div class=suelta><div class=fija></div></div> dos</span></section>
+<script>
+const donde = () => { for (const e of document.querySelectorAll('.suelta, .fija')) log(e.className, e.getBoundingClientRect()); };
+prueba('al abrir', donde);
+prueba('al crecer algo de antes', () => { document.querySelectorAll('section div')[0].style.height = '75px'; donde(); });
+prueba('al meter otra cosa', () => { document.querySelector('.suelta').append('hola'); donde(); });
+</script>

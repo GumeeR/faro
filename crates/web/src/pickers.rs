@@ -95,7 +95,7 @@ impl Core {
     /// La parte de un campo de fecha que hay en un punto de la ventana.
     pub fn date_piece_at(&mut self, field: NodeId, point: Point) -> Option<DatePiece> {
         self.with_view(|core, view| {
-            let hits = view.tree.hit_test_all(&view.stacking, &core.scroll, point);
+            let hits = view.tree.hit_test_all(view.stacking(), &core.scroll, point);
             hits.into_iter().find_map(|hit| match view.tree[hit.id].source {
                 Source::Pseudo(node, Pseudo::Date(piece)) if node == field => Some(piece),
                 _ => None,

@@ -1,6 +1,6 @@
 //! Los estilos de todo un documento, y qué hay que recalcular cuando algo cambia.
 
-use faro_base::hash::HashMap;
+use faro_base::hash::{HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -59,6 +59,8 @@ struct Dirty {
     nodes: NodeMap<Level>,
     /// Elementos con alguno pendiente entre sus descendientes.
     above: NodeMap<()>,
+    /// Los de `nodes` y los de `above`, para no tener que buscarlos entre todos los demás. Puede haber repetidos.
+    list: Vec<NodeId>,
     /// Lo que hay que rehacer aunque no cambie ningún estilo: ha entrado o ha salido un nodo.
     floor: Change,
     /// Elementos que ya se han mirado, con todos los que los siguen, porque ha cambiado algo delante de ellos.
@@ -431,13 +433,15 @@ impl StyleTree {
         if self.dirty.everything || document.element(node).is_none() {
             return;
         }
-        let level = self.dirty.nodes.get(node).map_or(level, |old| level.max(*old));
-        self.dirty.nodes.insert(node, level);
+        let old = self.dirty.nodes.get(node).copied();
+        self.dirty.nodes.insert(node, old.map_or(level, |old| level.max(old)));
+        self.dirty.list.extend(old.is_none().then_some(node));
         let mut up = document.flat_parent(node);
         while let Some(parent) = up {
             if self.dirty.above.insert(parent, ()).is_some() {
                 break;
             }
+            self.dirty.list.push(parent);
             up = document.flat_parent(parent);
         }
     }
@@ -455,6 +459,12 @@ impl StyleTree {
         self.follow_quirks(document);
         self.ask_again(document, host);
         let mut dirty = std::mem::take(&mut self.dirty);
+        let mut below: HashMap<NodeId, Vec<NodeId>> = HashMap::default();
+        for node in std::mem::take(&mut dirty.list) {
+            if let Some(parent) = document.flat_parent(node) {
+                below.entry(parent).or_default().push(node);
+            }
+        }
         let mut damage = Damage { level: dirty.floor, nodes: Vec::new() };
         let Some(root) = document.document_element(document.root()) else {
             self.styles.clear();
@@ -473,8 +483,8 @@ impl StyleTree {
         while let Some(visit) = stack.pop() {
             let node = visit.node;
             let level = dirty.nodes.get(node).copied();
-            let old = self.styles.get(node).cloned();
-            let depends = |on| old.as_ref().is_some_and(|e| e.look.own.dependencies().intersects(on));
+            let old = self.styles.get(node);
+            let depends = |on| old.is_some_and(|e| e.look.own.dependencies().intersects(on));
             let stale = dirty.everything
                 || visit.force
                 || old.is_none()
@@ -483,6 +493,7 @@ impl StyleTree {
             if !stale && dirty.above.get(node).is_none() {
                 continue;
             }
+            let old = old.cloned();
 
             let is_deep = visit.is_deep || level == Some(Level::Subtree);
             // El paso del tiempo no empieza ninguna transición; lo demás, sí.
@@ -529,7 +540,20 @@ impl StyleTree {
                 self.forget_descendants(document, node);
                 continue;
             }
-            let children = flat_elements(document, node);
+            let children = if force || is_deep || changed || dirty.everything {
+                flat_elements(document, node)
+            } else {
+                // A los demás no les pasa nada.
+                pending_children(document, node, below.remove(&node).unwrap_or_default())
+            };
+            #[cfg(debug_assertions)]
+            for child in flat_elements(document, node) {
+                let is_known = self.styles.get(child).is_some() && dirty.nodes.get(child).is_none();
+                assert!(
+                    children.contains(&child) || is_known && dirty.above.get(child).is_none(),
+                    "se olvida {child:?}"
+                );
+            }
             if children.is_empty() {
                 continue;
             }
@@ -639,6 +663,15 @@ fn names_of(document: &Document, node: NodeId) -> Option<Names<'_>> {
     let element = document.element(node)?;
     let (id, class) = (element.attr(&names::ID), element.attr(&names::CLASS));
     Some(Names { tag: element.local_name().as_str(), id, class })
+}
+
+/// Los hijos de un elemento que están en `pending`, en su orden.
+fn pending_children(document: &Document, node: NodeId, pending: Vec<NodeId>) -> Vec<NodeId> {
+    if pending.len() < 2 {
+        return pending;
+    }
+    let pending: HashSet<NodeId> = pending.into_iter().collect();
+    flat_elements(document, node).into_iter().filter(|child| pending.contains(child)).collect()
 }
 
 /// Los elementos hijos en el árbol plano.

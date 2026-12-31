@@ -534,7 +534,7 @@ impl Tree {
             ctx.release_unused_code();
             let is_frame = world.next_frame().is_some_and(|at| now >= at);
             if is_frame {
-                world.last_frame.set(now);
+                world.start_frame();
                 world.run_frame(ctx);
             }
             world.run_tasks(ctx);

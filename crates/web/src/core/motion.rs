@@ -57,7 +57,7 @@ impl Core {
         });
         if damage.level > Change::None {
             self.effects = None;
-            self.is_repaint_due = true;
+            self.repaint.extend(damage.nodes.iter().map(|(node, _)| *node));
             self.forget_vectors(&damage);
         }
         damage

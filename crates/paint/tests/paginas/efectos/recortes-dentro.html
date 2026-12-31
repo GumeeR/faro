@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- ventana 320x200 -->
+<style>
+body { margin: 0 }
+div { position: absolute }
+.a { left: 10px; top: 10px; width: 140px; height: 80px; background: #dde; clip-path: inset(10px 0 0 10px) }
+.b { left: 0; top: 0; width: 60px; height: 40px; overflow: hidden; background: #fda }
+.c { left: 5px; top: 20px; width: 200px; height: 12px; background: red }
+.d { opacity: .5 }
+.e { left: 20px; top: 10px; width: 80px; height: 60px; clip-path: inset(0 20px 0 0); background: #8c8 }
+</style>
+<div class=a><div class=b><div class=c></div></div></div>
+<div class=a style="left: 170px"><div class=b><div class="c d"></div></div></div>
+<div class=a style="top: 100px; overflow: hidden"><div class=e><div class=b style="top: 15px"><div class=c></div></div></div></div>
+<div class="a d" style="left: 170px; top: 100px"><div class=b style="left: 30px"><div class=e><div class=c></div></div></div></div>

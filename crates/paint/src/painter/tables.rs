@@ -26,7 +26,7 @@ impl Painter<'_> {
         if has_images || !style.background_color().to_srgb(*style.color()).is_transparent() {
             for cell in self.cells_of(id) {
                 let area = cell.translate(place.at);
-                if self.is_in_column(area, place) {
+                if self.is_in_column(area, place) && !self.is_box_out_of_sight(style, area, place) {
                     let area = self.snap(self.stretched(area, place));
                     self.background(style, &frame, place, &Backdrop { origin: frame, area: Some(area) });
                 }

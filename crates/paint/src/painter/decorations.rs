@@ -23,16 +23,17 @@ impl Painter<'_> {
             return;
         }
         let style = &*b.style;
-        if self.is_box_out_of_sight(style, b.decorated_box().translate(place.at), place)
-            && !style.background_clip().contains(&BackgroundClip::Text)
-        {
-            return;
-        }
         if matches!(
             b.kind,
             BoxKind::TableRow | BoxKind::TableRowGroup | BoxKind::TableColumn | BoxKind::TableColumnGroup
         ) {
+            // Su fondo se pinta en las celdas, que pueden salirse de ella y verse cuando ella no se ve.
             self.table_part(id, place);
+            return;
+        }
+        if self.is_box_out_of_sight(style, b.decorated_box().translate(place.at), place)
+            && !style.background_clip().contains(&BackgroundClip::Text)
+        {
             return;
         }
         if matches!(b.kind, BoxKind::TableCell(_))

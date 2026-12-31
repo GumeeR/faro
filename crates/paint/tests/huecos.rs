@@ -89,7 +89,7 @@ fn el_hueco_tiene_la_forma_del_recorte() {
 #[test]
 fn los_que_se_mezclan_se_giran_o_se_tapan_se_dibujan() {
     let faded = page(|b| {
-        b.begin(SpaceId::default(), group(|g| g.layer = Layer { opacity: 0.5, ..Layer::default() }));
+        b.begin(SpaceId::default(), ClipId::default(), group(|g| g.layer = Layer { opacity: 0.5, ..Layer::default() }));
         b.add(SpaceId::default(), ClipId::default(), film(WHERE));
         b.end();
     });
@@ -118,7 +118,7 @@ fn otro_fotograma_solo_cambia_lo_que_deja_ver_a_traves() {
             b.add(SpaceId::default(), ClipId::default(), film(WHERE));
             if has_glass {
                 let backdrop = Some((Arc::from([Filter::Blur { x: 1.0, y: 1.0 }]), Shape::Rect(glass)));
-                b.begin(SpaceId::default(), group(|g| g.backdrop = backdrop));
+                b.begin(SpaceId::default(), ClipId::default(), group(|g| g.backdrop = backdrop));
                 b.end();
             }
         })

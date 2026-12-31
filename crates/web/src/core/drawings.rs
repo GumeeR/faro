@@ -5,7 +5,7 @@ use std::sync::Arc;
 use faro_base::{Affine, Point, Rect};
 use faro_css::values::Overflow;
 use faro_dom::{Namespace, NodeId};
-use faro_layout::{BoxId, BoxKind, NaturalSize, ReplacedKind};
+use faro_layout::{BoxId, NaturalSize};
 use faro_svg::Figure;
 
 use super::{Core, StyleHost};
@@ -67,7 +67,7 @@ impl Core {
                 out.push(element);
             }
         };
-        for hit in view.tree.hit_test_drawings(&view.stacking, &self.scroll, point) {
+        for hit in view.tree.hit_test_drawings(view.stacking(), &self.scroll, point) {
             let node = view.tree.node_of(hit.id);
             if let Some((size, vector)) = self.vectors.get(&node) {
                 let corner = view.tree[hit.id].content_box().to_f32().origin();
@@ -129,21 +129,16 @@ impl Core {
     pub(super) fn compile_vectors(&mut self) {
         let Some(view) = &self.view else { return };
         let mut wanted = Vec::new();
-        for id in view.tree.ids() {
-            let b = &view.tree[id];
-            if let BoxKind::Replaced(replaced) = &b.kind
-                && replaced.kind == ReplacedKind::Svg
-                && let faro_layout::Source::Element(node) = b.source
-            {
+        for id in view.vectors() {
+            let b = &view.tree[*id];
+            if let faro_layout::Source::Element(node) = b.source {
                 let size = b.content_box().size().to_f32();
                 if self.vectors.get(&node).is_none_or(|(known, _)| *known != size) {
                     wanted.push((node, size));
                 }
             }
         }
-        let borrows = |id: &faro_layout::BoxId| faro_svg::Effects::are_needed(&view.tree[*id].style);
-        let borrowers: Vec<_> =
-            if self.effects.is_none() { view.tree.ids().filter(borrows).collect() } else { Vec::new() };
+        let borrowers = if self.effects.is_none() { view.borrowers() } else { &[] };
         let mut effects = self.effects.take().unwrap_or_default();
         if wanted.is_empty() && borrowers.is_empty() {
             self.effects = Some(effects);
@@ -172,7 +167,7 @@ impl Core {
             }
         }
         for id in borrowers {
-            let resolved = faro_paint::resolve_effects(&self.document, &view.tree, id, viewport, &mut source);
+            let resolved = faro_paint::resolve_effects(&self.document, &view.tree, *id, viewport, &mut source);
             effects.extend(resolved.map(|(node, found)| (node, Arc::new(found))));
         }
         self.effects = Some(effects);

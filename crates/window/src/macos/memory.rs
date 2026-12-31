@@ -190,17 +190,22 @@ fn reserve_region() -> usize {
     if at == usize::MAX { 1 } else { at.next_multiple_of(LARGEST) }
 }
 
-/// Dónde empieza la hoja de una dirección, si es de aquí.
+/// La hoja de un trozo y el propio trozo, si es de aquí.
+///
+/// De `at` solo se usa la dirección: los dos punteros salen de la región. Con el que se entregó al reservar no se puede tocar nada de fuera del trozo, y el
+/// compilador cuenta con ello: si junta este código con el de quien suelta el trozo, puede cambiar de orden lo que se apunta en la ficha.
 #[inline]
-fn sheet_of(at: *mut u8) -> Option<*mut Sheet> {
+fn find(at: *mut u8) -> Option<(*mut Sheet, *mut Block)> {
     let region = REGION.load(Ordering::Relaxed);
-    let offset = (at as usize).wrapping_sub(region);
+    let offset = at.addr().wrapping_sub(region);
     if region <= 1 || offset >= REGION_SIZE {
         return None;
     }
     let tier =
         (offset >= TIERS[1].start) as usize + (offset >= TIERS[2].start) as usize + (offset >= TIERS[3].start) as usize;
-    Some(at.map_addr(|at| at & !(TIERS[tier].size - 1)).cast())
+    let region = std::ptr::with_exposed_provenance_mut::<u8>(region);
+    let sheet = region.wrapping_add(offset & !(TIERS[tier].size - 1));
+    Some((sheet.cast(), region.wrapping_add(offset).cast()))
 }
 
 const REUSABLE: c_int = 7;
@@ -350,7 +355,7 @@ impl Heap {
             // SAFETY: quien lo soltó ya no lo usa, y el enlace lo escribió antes de dejarlo aquí.
             unsafe {
                 let next = (*block).next;
-                if let Some(sheet) = sheet_of(block.cast()) {
+                if let Some((sheet, block)) = find(block.cast()) {
                     self.put(sheet, block);
                 }
                 block = next;
@@ -512,8 +517,8 @@ unsafe impl GlobalAlloc for Memory {
         // SAFETY: salió de `alloc` y nadie lo usa ya. Mientras un trozo está en uso su hoja no cambia de dueño, así que se puede mirar desde cualquier hilo;
         // y los montones no se destruyen nunca.
         unsafe {
-            let Some(sheet) = sheet_of(at) else { return free(at.cast()) };
-            let (owner, block) = ((*sheet).owner, at.cast::<Block>());
+            let Some((sheet, block)) = find(at) else { return free(at.cast()) };
+            let owner = (*sheet).owner;
             if std::ptr::eq(owner, HEAP.get()) {
                 return (*owner).put(sheet, block);
             }
@@ -532,7 +537,7 @@ unsafe impl GlobalAlloc for Memory {
     unsafe fn realloc(&self, at: *mut u8, layout: Layout, size: usize) -> *mut u8 {
         // SAFETY: `at` salió de `alloc` con ese `layout`, y se copia lo que cabe en los dos.
         unsafe {
-            let is_ours = sheet_of(at).is_some();
+            let is_ours = find(at).is_some();
             if !is_ours && layout.align() <= ALIGN {
                 return realloc(at.cast(), size).cast();
             }
@@ -726,7 +731,7 @@ mod tests {
             (other.join().expect("no falla"), Piece::new(100, 8, 1))
         });
         // Otras pruebas usan sus hojas a la vez, así que solo se mira dónde han quedado estas.
-        let mine: std::collections::BTreeSet<_> = kept.iter().filter_map(|piece| sheet_of(piece.0)).collect();
+        let mine: std::collections::BTreeSet<_> = kept.iter().filter_map(|piece| Some(find(piece.0)?.0)).collect();
         assert!(!mine.is_empty() && mine.len() <= kept.len());
         let before = sheets();
         drop((kept, left));

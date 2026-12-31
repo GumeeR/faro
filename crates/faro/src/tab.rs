@@ -260,6 +260,8 @@ struct Tab {
     /// Hay que dibujar aunque la página no haya cambiado.
     is_stale: bool,
     state: State,
+    /// El título y el icono de la página, con la versión del documento y la dirección de cuando se buscaron.
+    card: Option<((u64, String), String, String)>,
     cursor: String,
     hovered: (Option<String>, Option<String>),
     caret: Option<Caret>,
@@ -390,6 +392,7 @@ impl Tab {
             films: Vec::new(),
             is_stale: true,
             state: State::default(),
+            card: None,
             cursor: String::new(),
             hovered: (None, None),
             caret: None,
@@ -658,9 +661,15 @@ impl Tab {
         }
         let (behind, ahead) = self.page.depth();
         let url = self.page.url();
+        // Buscarlos es recorrer el documento, y por aquí se pasa en cada fotograma.
+        let now = (self.page.read(|document| document.version()), url.href());
+        if self.card.as_ref().is_none_or(|card| card.0 != now) {
+            self.card = Some((now, plain(&self.page.title(), MAX_TITLE), self.icon(&url)));
+        }
+        let (title, icon) = self.card.as_ref().map(|card| (card.1.clone(), card.2.clone())).unwrap_or_default();
         let state = State {
-            title: plain(&self.page.title(), MAX_TITLE),
-            icon: self.icon(&url),
+            title,
+            icon,
             url: shown_address(&url),
             is_failed: self.is_failed,
             is_loading: self.is_traveling || self.page.is_loading(),

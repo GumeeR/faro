@@ -547,7 +547,14 @@ fn row_heights(engine: &Engine<'_>, table: &Table, measured: &[Measured]) -> Vec
 }
 
 /// Alto que tiene que tener la cuadrícula con su borde, si la tabla o quien la contiene lo dice. No cuentan los títulos.
-fn wanted_height(engine: &Engine<'_>, id: BoxId, space: &Space, edges: &Edges, width: Lu, captions: Lu) -> Option<Lu> {
+fn wanted_height(
+    engine: &mut Engine<'_>,
+    id: BoxId,
+    space: &Space,
+    edges: &Edges,
+    width: Lu,
+    captions: Lu,
+) -> Option<Lu> {
     if let Some(height) = space.forced.height {
         return Some((height - captions).non_negative());
     }

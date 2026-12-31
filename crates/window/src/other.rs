@@ -30,11 +30,10 @@ impl Window {
     }
     pub fn present(
         &self,
-        _pixels: &[u8],
-        _width: usize,
-        _height: usize,
+        _size: (usize, usize),
         _rows: std::ops::Range<usize>,
         _films: &[crate::Film],
+        _paint: &mut crate::Painter<'_, '_>,
     ) {
     }
     pub fn picture(&self) -> Option<(Vec<u8>, usize, usize)> {

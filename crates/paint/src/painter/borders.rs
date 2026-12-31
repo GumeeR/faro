@@ -214,7 +214,7 @@ impl Painter<'_> {
         let mut sides = *sides;
         if is_faded {
             sides.iter_mut().for_each(|side| side.color.a = 1.0);
-            self.out.begin(place.space, Group { layer: Layer::with_opacity(alpha), ..Group::default() });
+            self.out.begin(place.space, place.clip, Group { layer: Layer::with_opacity(alpha), ..Group::default() });
         }
         // El orden de Blink: primero los que van a trazos, después los de relieve y al final los lisos.
         let rank = |i: usize| match sides[i].style {

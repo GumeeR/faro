@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Una caja en línea que empieza a pintar algo suyo</title><script src="../registro.js"></script>
+<style>
+body { margin: 0; font: 13px/16px Arial }
+div { width: 300px }
+b { vertical-align: top; font-weight: normal; font-size: 24px; line-height: 20px }
+</style>
+<div><b>uno <i>dos</i></b> tres</div>
+<div><b>uno <i>dos</i></b> tres</div>
+<div><b>uno <i>dos</i></b> tres</div>
+<div><b>uno <i>dos</i></b> tres</div>
+<div><b>uno <i style="padding: 0 1px">dos</i></b> tres</div>
+<div><b>uno <i>dos</i></b> tres</div>
+<script>
+const mide = () => { for (const d of document.querySelectorAll('div')) { const r = document.createRange(); r.selectNode(d.lastChild); log(d.offsetHeight, r.getBoundingClientRect().y - d.getBoundingClientRect().y); } };
+prueba('al abrir', mide);
+prueba('al pintar algo', () => {
+  const [a, b, c, d, e] = document.querySelectorAll('i');
+  a.style.background = '#fda'; b.style.outline = '1px solid'; c.style.boxShadow = '0 0 1px red'; d.style.color = 'red'; e.style.background = '#fda';
+  mide();
+});
+</script>

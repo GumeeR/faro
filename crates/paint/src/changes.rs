@@ -165,7 +165,7 @@ fn same_group(a: &Group, b: &Group) -> bool {
     a.is_mask == b.is_mask && is_same_clip && is_same_backdrop && a.layer == b.layer
 }
 
-fn same_paint(a: &Paint, b: &Paint) -> bool {
+pub(crate) fn same_paint(a: &Paint, b: &Paint) -> bool {
     match (a, b) {
         (Paint::Color(a), Paint::Color(b)) => a == b,
         (Paint::Gradient(a), Paint::Gradient(b)) => Arc::ptr_eq(a, b) || a == b,
@@ -181,7 +181,7 @@ fn same_paint(a: &Paint, b: &Paint) -> bool {
     }
 }
 
-fn same_picture(a: &Picture, b: &Picture) -> bool {
+pub(crate) fn same_picture(a: &Picture, b: &Picture) -> bool {
     match (a, b) {
         (Picture::Bitmap(a), Picture::Bitmap(b)) => Arc::ptr_eq(a, b),
         (Picture::Gradient(a), Picture::Gradient(b)) => Arc::ptr_eq(a, b) || a == b,
@@ -192,7 +192,7 @@ fn same_picture(a: &Picture, b: &Picture) -> bool {
     }
 }
 
-fn same_drawing(a: &Arc<dyn Drawing>, b: &Arc<dyn Drawing>) -> bool {
+pub(crate) fn same_drawing(a: &Arc<dyn Drawing>, b: &Arc<dyn Drawing>) -> bool {
     // La clave es la dirección de algo que las dos listas tienen cogido, así que no la puede haber heredado otro.
     Arc::ptr_eq(a, b) || a.key().is_some_and(|key| b.key() == Some(key))
 }
@@ -268,7 +268,11 @@ mod tests {
             b.add(space, clip, square(0.0, 0.0, color));
             let filters: Arc<[Filter]> = vec![Filter::Blur { x: 1.0, y: 1.0 }].into();
             let shape = Shape::Rect(Rect::new(5.0, 0.0, 100.0, 20.0));
-            b.begin(space, Group { layer: Layer::default(), backdrop: Some((filters, shape)), ..Group::default() });
+            b.begin(
+                space,
+                clip,
+                Group { layer: Layer::default(), backdrop: Some((filters, shape)), ..Group::default() },
+            );
             b.end();
             b.finish()
         };
