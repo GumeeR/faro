@@ -1,0 +1,5 @@
+undefined true no true true true false false true true false false
+[object HTMLAllCollection] false otro true false false 0
+[object HTMLAllCollection] true true HTML uno dos true dos HEAD uno undefined null
+HTML,HEAD,META true true object [object HTMLAllCollection]
+1 no {"a":1} true undefined

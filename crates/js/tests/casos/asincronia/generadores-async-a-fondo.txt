@@ -1,0 +1,57 @@
+  antes de 0
+  recibe b
+  antes de 1
+1 {"value":0,"done":false}
+  recibe c
+2 {"value":1,"done":false}
+  finally
+  finally después de esperar
+3 {"value":"fin","done":true}
+4 {"done":true}
+--- return en la cola
+  antes de 0
+next {"value":0,"done":false}
+  finally
+  finally después de esperar
+return {"value":"valor","done":true}
+next {"done":true}
+throw falla tarde
+--- throw en la cola
+  antes de 0
+  captura mío
+next {"value":0,"done":false}
+  finally
+throw {"value":"rescatado","done":false}
+  finally después de esperar
+next {"done":true}
+next {"done":true}
+--- sin empezar
+return {"value":1,"done":true}
+next {"done":true}
+throw falla pronto
+next {"done":true}
+return de una promesa rechazada falla rechazada
+--- yield de promesas
+1 {"value":"p","done":false}
+  dentro en yield
+2 {"value":"devuelta","done":true}
+3 {"done":true}
+--- yield*
+next x {"value":1,"done":false}
+  inner recibe y
+next y {"value":2,"done":false}
+  inner finally
+  devuelve inner
+next z {"value":"s1","done":false}
+next w {"value":"s2","done":false}
+  sync undefined
+next v {"done":true}
+next u {"done":true}
+  inner finally
+return {"value":"R","done":true}
+next {"done":true}
+--- receptor equivocado
+next falla Method [AsyncGenerator].prototype.next called on incompatible receiver #<Object>
+next falla Method [AsyncGenerator].prototype.next called on incompatible receiver #<Object>
+return falla Method [AsyncGenerator].prototype.return called on incompatible receiver 5
+[object AsyncGenerator] true undefined

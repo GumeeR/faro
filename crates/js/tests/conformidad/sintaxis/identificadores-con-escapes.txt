@@ -1,0 +1,31 @@
+— un escape vale en cualquier lugar del nombre
+1 2 3
+1 2
+— no convierte en válido lo que no lo es
+var \u0031a SyntaxError
+var a\u0020b SyntaxError
+var \u002d SyntaxError
+var \x61 SyntaxError
+var \u{110000} SyntaxError
+var \u00 SyntaxError
+var a\ SyntaxError
+var \u200d SyntaxError
+— una palabra clave no puede llevar escapes
+v\u0061r a SyntaxError
+typ\u0065of 1 SyntaxError
+n\u0065w Date SyntaxError
+if (1) {} els\u0065 {} SyntaxError
+tr\u0075e SyntaxError
+n\u0075ll SyntaxError
+th\u0069s SyntaxError
+var v\u0061r SyntaxError
+— pero sí un nombre de propiedad
+1 2 ["class", "if"]
+— las contextuales con escapes dejan de ser especiales
+l\u0065t
+a = 1 ReferenceError
+({ g\u0065t x() {} }) SyntaxError
+({ g\u0065t: 1 }).get no lanza: 1
+(\u0061sync () => 1) SyntaxError
+var \u0061sync = 2; async no lanza: 2
+for (var a o\u0066 [1]); SyntaxError

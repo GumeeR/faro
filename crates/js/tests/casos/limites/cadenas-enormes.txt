@@ -1,0 +1,23 @@
+repeat ! RangeError Invalid string length
+repeat -1 ! RangeError Invalid count value: -1
+repeat Infinity ! RangeError Invalid count value: Infinity
+repeat 2 ** 53 ! RangeError Invalid string length
+repeat de vacío 0
+padStart ! RangeError Invalid string length
+padEnd ! RangeError Invalid string length
+padEnd con nada 1
+true true RangeError Invalid string length
+concat ! RangeError Invalid string length
+plantilla ! RangeError Invalid string length
+asignación ! RangeError Invalid string length
++ ! RangeError Invalid string length
+join ! RangeError Invalid string length
+join de cuerdas ! RangeError Invalid string length
+String.raw ! RangeError Invalid string length
+cortar 21
+split y join 199999
+fromCharCode 100000
+encodeURIComponent 600000
+escape 600000
+mayúsculas 200000
+buscar 29

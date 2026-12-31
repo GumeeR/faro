@@ -1,0 +1,1 @@
+sin capturar: SyntaxError: Private fields can not be deleted

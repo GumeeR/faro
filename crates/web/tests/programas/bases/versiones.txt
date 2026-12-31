@@ -1,0 +1,43 @@
+— cambiar
+· 1 upgradeneeded IDBVersionChangeEvent false false IDBOpenDBRequest IDBOpenDBRequest 0 2 2
+2 [{name: "faro-versiones", version: 2}]
+· 2 upgradeneeded IDBVersionChangeEvent false false IDBOpenDBRequest IDBOpenDBRequest 2 5 2
+5 versionchange DSL["a","b"] DSL["a","b"]
+v
+DSL["a","c"]
+5 DSL["a","c"]
+5
+— deshacer
+5 DSL["a","c"] a
+5 DSL["a","c"] a DSL[] nuevo DSL[] true
+· r error Event true true IDBOpenDBRequest IDBOpenDBRequest undefined undefined 2
+["put", "abort", "abort d", "r"] AbortError: Version change transaction was aborted in upgradeneeded event handler. null done
+res => undefined
+usar !! InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.
+5 DSL["a","c"]
+0 DSL[]
+error
+[]
+— lanzar
+window Uncaught Error: ay
+abort AbortError: Uncaught exception in event handler.
+error AbortError: Version change transaction was aborted in upgradeneeded event handler.
+— cerrar dentro
+tras cerrar => undefined
+complete
+error AbortError: The connection was closed.
+30 DSL["a","c","d","e"]
+— versionchange y blocked
+· a versionchange IDBVersionChangeEvent false false IDBDatabase IDBDatabase 30 31 2
+· b versionchange IDBVersionChangeEvent false false IDBDatabase IDBDatabase 30 31 2
+· r blocked IDBVersionChangeEvent false false IDBOpenDBRequest IDBOpenDBRequest 30 31 2
+pending
+["blocked", "cierra b", "upgrade", "ok", "q 31"]
+— borrar
+· a versionchange IDBVersionChangeEvent false false IDBDatabase IDBDatabase 31 null 2
+· r blocked IDBVersionChangeEvent false false IDBOpenDBRequest IDBOpenDBRequest 31 null 2
+· borrada success IDBVersionChangeEvent false false IDBOpenDBRequest IDBOpenDBRequest 31 null 2
+undefined null null done
+["blocked"]
+· no estaba success IDBVersionChangeEvent false false IDBOpenDBRequest IDBOpenDBRequest 0 null 2
+[]

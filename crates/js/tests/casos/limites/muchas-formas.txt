@@ -1,0 +1,4 @@
+distintos: 0
+true
+601 602 1 3 undefined 599
+{ value: 1, done: false, extra: 1 } { value: 2, done: false, extra: 2 }

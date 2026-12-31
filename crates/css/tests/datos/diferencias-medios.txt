@@ -1,0 +1,2 @@
+# Consultas de medios en las que Faro no contesta lo mismo que Chromium, y por qué.
+# consulta<TAB>motivo

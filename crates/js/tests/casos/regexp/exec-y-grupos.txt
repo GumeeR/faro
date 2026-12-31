@@ -1,0 +1,69 @@
+[ 'b', undefined, 'b', index: 0, input: 'b', groups: undefined ] [
+  '2025-03',
+  '2025',
+  '03',
+  index: 7,
+  input: 'hoy es 2025-03-14',
+  groups: [Object: null prototype] { 'año': '2025', mes: '03' }
+]
+[
+  [ 7, 12 ],
+  [ 7, 11 ],
+  undefined,
+  groups: [Object: null prototype] { 'año': [ 7, 11 ], mes: undefined }
+]
+[
+  '0',       '1',
+  '2',       '3',
+  'length',  'index',
+  'input',   'groups',
+  'indices'
+] {
+  value: [Object: null prototype] { z: 'x', a: 'y', ['__proto__']: undefined },
+  writable: true,
+  enumerable: true,
+  configurable: true
+} null [ 'z', 'a', '__proto__' ]
+{ value: 'x', writable: true, enumerable: true, configurable: true } {
+  value: [Object: null prototype] {
+    z: [ 0, 1 ],
+    a: [ 1, 2 ],
+    ['__proto__']: undefined
+  },
+  writable: true,
+  enumerable: true,
+  configurable: true
+} [ 0, 1 ] true
+undefined true false
+2025 03 [ 'a', 'm' ] 03.2025|2025|03||
+2025 03 [ 'a', 'm' ] 03.2025|||03|2025
+[b] true false
+[
+  'zaacbbbcac',
+  'z',
+  'ac',
+  'a',
+  undefined,
+  'c',
+  index: 0,
+  input: 'zaacbbbcac',
+  groups: undefined
+]
+[ 'aba', 'a', index: 3, input: 'baaabac', groups: undefined ] [ '', '1', '053', index: 4, input: '1053', groups: undefined ] 2
+[
+  'baaabaac',
+  'ba',
+  undefined,
+  'abaac',
+  index: 0,
+  input: 'baaabaac',
+  groups: undefined
+] [ 'a', 'a', index: 0, input: 'aa', groups: undefined ] [ '', index: 0, input: '', groups: undefined ]
+true false true false
+D true abc true true false
+[ 'undefined', index: 0, input: 'undefined', groups: undefined ] true true true 1,2 true
+TypeError: Cannot convert a Symbol value to a string
+false 1 0 undefined
+0 true 2
+0 true 2
+0 true 2

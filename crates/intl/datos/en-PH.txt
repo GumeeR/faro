@@ -1,0 +1,4 @@
+[place]
+clock	h
+plural	en
+region	PH

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- ventana 400x360@2 -->
+<style>
+body { margin: 0; height: 360px; background: repeating-linear-gradient(60deg, #d33 0 30px, #fff 30px 50px, #26c 50px 90px, #fc3 90px 100px) }
+div { position: absolute }
+.a { left: 0; top: 0; width: 400px; height: 40px; backdrop-filter: blur(48px); background: rgba(255, 255, 255, .3) }
+.b { left: 20px; top: 60px; width: 160px; height: 120px; border-radius: 24px; backdrop-filter: blur(10px) saturate(1.8) }
+.c { left: 220px; top: 60px; width: 160px; height: 120px; backdrop-filter: blur(2px) }
+.d { left: 120px; top: 140px; width: 160px; height: 120px; backdrop-filter: blur(20px); background: rgba(0, 0, 0, .2) }
+.e { left: 20px; top: 280px; width: 160px; height: 60px; backdrop-filter: grayscale(1) }
+.f { left: 220px; top: 280px; width: 160px; height: 60px; opacity: .6 }
+.f div { inset: 10px; background: #0a0; } .f div + div { left: 60px; backdrop-filter: blur(6px); background: none }
+</style>
+<div class=a></div><div class=b></div><div class=c></div><div class=d></div><div class=e></div><div class=f><div></div><div></div></div>

@@ -1,0 +1,69 @@
+groupBy [Object: null prototype] {
+  '3': [ 'uno', 'dos' ],
+  '4': [ 'tres', 'seis' ],
+  '5': [ 'cinco' ],
+  '6': [ 'cuatro' ]
+}
+groupBy con índices [Object: null prototype] {
+  par: [ 'uno', 'tres', 'cinco' ],
+  impar: [ 'dos', 'cuatro', 'seis' ]
+}
+groupBy sin prototipo null
+groupBy con claves raras [Object: null prototype] {
+  null: [ 1 ],
+  undefined: [ 2 ],
+  ['__proto__']: [ 3 ]
+}
+groupBy con símbolos 2
+Map.groupBy Map(4) {
+  0 => [ 0, -0 ],
+  NaN => [ NaN, NaN ],
+  1 => [ 1 ],
+  '1' => [ '1' ]
+}
+Map.groupBy de un Set [ 'cuatro', 'cinco' ]
+sin función ! TypeError: undefined is not a function
+sin iterable ! TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+  cerrado
+la función falla y cierra ! Error: no
+assign [
+  { '0': 9, '1': 'y', b: [Setter], a: 1, late: 5, Symbol(s): 3 },
+  'lee a; pone b=2; lee late'
+]
+assign a un primitivo [ 'object', 1 ]
+assign a null ! TypeError: Cannot convert undefined or null to object
+assign a uno congelado ! TypeError: Cannot assign to read only property 'a' of object '#<Object>'
+assign sobre un índice de texto ! TypeError: Cannot assign to read only property '0' of object '[object String]'
+assign que se para a mitad { a: 1 }
+assign que borra a mitad { a: 1, c: 3 }
+propagar [
+  { '0': 7, '1': 'i', a: 1, b: 2, late: 5, z: 1, Symbol(s): 3 },
+  'lee a; lee late'
+]
+propagar no llama a setters { value: 1, writable: true, enumerable: true, configurable: true }
+propagar un proxy [ { a: 1, b: 2 }, 'ownKeys desc a get a desc b get b' ]
+fromEntries {
+  '1': 'uno',
+  a: 3,
+  b: 2,
+  null: 'nulo',
+  como: 'un par',
+  Symbol(s): 's'
+}
+fromEntries de un Map { x: Map(0) {} }
+fromEntries define { ['__proto__']: 5 }
+fromEntries mal ! TypeError: Iterator value 1 is not an entry object
+fromEntries de textos ! TypeError: Iterator value ab is not an entry object
+fromEntries de textos en objeto { a: 'b' }
+entries y values [
+  [ [ '0', 'a' ], [ '1', 'b' ] ],
+  [ 'a', 'b' ],
+  [ [ '1', 'x' ] ],
+  [],
+  [ 2 ]
+]
+entries que cambia [ [ [ 'a', 1 ] ], [ 'a', 'c' ] ]
+getOwnPropertyDescriptors 5
+hasOwn [ true, true, false, true ]
+hasOwn de null ! TypeError: Cannot convert undefined or null to object
+is [ true, false, true, false, true ]

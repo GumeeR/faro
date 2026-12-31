@@ -1,0 +1,31 @@
+— sin nada, deja pasar
+{done: false, value: "a"} undefined
+{done: true, value: undefined} undefined undefined
+— start, transform y flush
+["antes", 2, 3, 4, 6, "fin"] start - t1 t2 w1 flush w2 wc
+— la presión pasa de un lado a otro
+1
+false 0
+{done: false, value: 1}
+true 1
+— orden de las microtareas
+t 1 leído 2 3 4 escrito 5 6 7
+— transform que falla
+r no
+w no
+wc no
+rc no
+— flush que falla, y start
+r no
+w no
+start
+start
+— terminate y error
+true 0
+{done: true, value: undefined}
+TypeError The transform stream has been terminated
+mal
+mal
+— cancelar y abortar
+c
+a

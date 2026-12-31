@@ -1,0 +1,26 @@
+Error: b
+Error: b
+X: a
+creado
+se lee name
+G: m G: m
+InConstructor: InConstructor: z | InConstructor
+InField: InField: z | InField
+InPrototype: InPrototype: z | InPrototype
+Plain: Error: z | Error
+Message: TypeError: z | TypeError: del getter
+Throws: lanza no | lanza no
+ObjectName: H!: z | H!
+OwnToString: Error: z | Error
+SymbolName: lanza Cannot convert a Symbol value to a string | lanza Cannot convert a Symbol value to a string
+NoName: Error: z | Error
+EmptyName: z | 
+Error: mm [ 'message' ] [ 'message', 'stack' ]
+P: mm
+Cambiado: zz TypeError: tt
+Error: objeto Error: línea 1 Error
+lanza no
+Arreglado: 1
+puesta Error: x
+undefined
+Error: heredado undefined

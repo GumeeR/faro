@@ -1,0 +1,4 @@
+# Cambios de una hoja en los que Faro no hace lo mismo que Chromium, y por qué.
+# hoja ⟶ camino ⟶ regla<TAB>motivo
+p{left:0;q{right:0}} ⟶ 0 ⟶ @layer z;	la norma deja SyntaxError para lo que no se entiende, y esto se entiende pero no cabe
+p{left:0;q{right:0}} ⟶ 0 ⟶ @layer z{color:red}	Chromium admite leer una capa dentro de una regla de estilo, pero no meterla

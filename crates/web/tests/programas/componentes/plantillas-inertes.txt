@@ -1,0 +1,15 @@
+innerHTML de una plantilla: 
+false false null
+cambios dentro: 
+cloneNode: 
+importNode: nace
+al documento: entra 
+la copia al documento: nace | entra 
+en otro documento: 
+createContextualFragment: nace | a  2
+y al documento: entra 2
+innerHTML suelto: nace | a  3
+suelto al documento: entra 3
+una plantilla dentro de otra: 
+document.write: 
+la que trae la página: 

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="claves.js"></script>
+<script>
+// Derivar claves.
+prueba('PBKDF2 y HKDF', async () => {
+const gk = await s.importKey('raw', U(16, 1), 'AES-GCM', true, ['encrypt']);
+const hk = await s.importKey('raw', U(16, 1), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']); await e('sign hmac', async () => h(await s.sign('HMAC', hk, U(3)))); await e('verify hmac', async () => [await s.verify('HMAC', hk, await s.sign('HMAC', hk, U(3)), U(3)), await s.verify('HMAC', hk, U(5), U(3))]);
+const pk = await s.importKey('raw', U(3, 1), 'PBKDF2', false, ['deriveBits', 'deriveKey']), xk = await s.importKey('raw', U(3, 1), 'HKDF', false, ['deriveBits', 'deriveKey']), P = { name: 'PBKDF2', salt: U(4), iterations: 2, hash: 'SHA-1' }, X = { name: 'HKDF', salt: U(4), info: U(1), hash: 'SHA-1' };
+for (const n of [160, 8, 7, 0, null, undefined, 40000]) { await e('pbkdf2 bits ' + n, async () => h(await s.deriveBits(P, pk, n)).slice(0, 40)); await e('hkdf bits ' + n, async () => h(await s.deriveBits(X, xk, n)).slice(0, 40)); await e('hkdf bits ' + 41000, async () => (await s.deriveBits(X, xk, 41000)).byteLength); }
+await e('pbkdf2 0it', () => s.deriveBits({ ...P, iterations: 0 }, pk, 8)); await e('pbkdf2 noit', () => s.deriveBits({ ...P, iterations: undefined }, pk, 8)); await e('pbkdf2 nosalt', () => s.deriveBits({ ...P, salt: undefined }, pk, 8)); await e('hkdf noinfo', () => s.deriveBits({ ...X, info: undefined }, xk, 8));
+});
+prueba('ECDH y X25519', async () => {
+  const Q = { name: 'ECDH', namedCurve: 'P-256' }, R = { name: 'ECDH', namedCurve: 'P-384' }, D = ['deriveBits', 'deriveKey'], a = await s.importKey('jwk', P256, Q, false, D), pa = await s.importKey('jwk', publica(P256), Q, true, []), c = await s.importKey('jwk', P384, R, false, D), pc = await s.importKey('jwk', publica(P384), R, true, []), x = await s.importKey('jwk', X, 'X25519', false, D), px = await s.importKey('jwk', publica(X), 'X25519', true, []), g = await s.importKey('raw', U(16), 'AES-GCM', true, ['encrypt']);
+  for (const n of [256, 100, 9, 8, 0, null, undefined, 257, 264]) await e('P-256 ' + n, async () => h(await s.deriveBits({ name: 'ECDH', public: pa }, a, n)));
+  await e('P-384', async () => h(await s.deriveBits({ name: 'ECDH', public: pc }, c, 384))); await e('P-384 null', async () => h(await s.deriveBits({ name: 'ECDH', public: pc }, c, null)));
+  for (const n of [256, 33, null, 300]) await e('X25519 ' + n, async () => h(await s.deriveBits({ name: 'X25519', public: px }, x, n)));
+  await e('cruzadas', () => s.deriveBits({ name: 'ECDH', public: pc }, a, 256)); await e('privada', () => s.deriveBits({ name: 'ECDH', public: a }, a, 256)); await e('de base la pública', () => s.deriveBits({ name: 'ECDH', public: pa }, pa, 256)); await e('nada', () => s.deriveBits({ name: 'ECDH' }, a, 256)); await e('{}', () => s.deriveBits({ name: 'ECDH', public: {} }, a, 256)); await e('de otra cosa', () => s.deriveBits({ name: 'ECDH', public: g }, a, 256)); await e('X con ECDH', () => s.deriveBits({ name: 'X25519', public: pa }, x, 256)); await e('todo ceros', async () => s.deriveBits({ name: 'X25519', public: await s.importKey('raw', U(32), 'X25519', true, []) }, x, 256));
+  await e('una de AES', async () => { const k = await s.deriveKey({ name: 'ECDH', public: pa }, a, { name: 'AES-GCM', length: 256 }, true, ['encrypt']); return K(k) + h(await s.exportKey('raw', k)); }); await e('una de HMAC', () => s.deriveKey({ name: 'ECDH', public: pa }, a, { name: 'HMAC', hash: 'SHA-256' }, true, ['sign']));
+});
+</script>

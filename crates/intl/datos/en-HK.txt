@@ -1,0 +1,17 @@
+[calendar]
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d MMMM y|d MMMM y|d MMM y|d/M/y|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[interval]
+MEd	||E, d/M~ – |=
+MMMEd	||E, d MMM~ – |=
+Md	||d/M~ – |=
+yMEd	|E, d/M/y~ – |=|=
+yMd	|d/M/y~ – |=|=
+[metazone]
+Hong_Kong	Hong Kong __Time|Standard |Summer |HKT|HKT|HKST
+[available]
+MMMMEd	E, d MMMM
+yMd	d/M/y
+[place]
+clock	h
+plural	en
+region	HK

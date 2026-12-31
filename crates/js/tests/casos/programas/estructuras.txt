@@ -1,0 +1,8 @@
+true
+true true
+10
+cama,camino,casa,casar,caso pera,perro 0 9
+200
+c3,a1,d4 undefined
+true true 300
+0,39,61,20,42,33,57,64,44,45,47,48,58,49,39,40,50,43,45,34 15074 true

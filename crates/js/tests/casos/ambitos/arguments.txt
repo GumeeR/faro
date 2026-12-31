@@ -1,0 +1,24 @@
+[ 'x', 'y', 'x', undefined, 'z', 1, 2 ] [
+  'x', 'y', 'x', 'y',
+  'z', 2,   2
+] [
+  'x', 'y', 'x', 'y',
+  'z', 3,   2
+]
+[ 'y', 'x' ]
+[ 1, 1 ] [ 1, [ 2 ] ] 1
+[Arguments] { '0': 1, '1': 'dos', '2': null } 3 object false [ 1, 'dos', null ] [ '0', '1', '2' ] [object Arguments] [ 'dos', null ]
+{ value: 3, writable: true, enumerable: false, configurable: true } [ '0', '1', '2', 'length', 'callee' ] function true
+TypeError 'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them
+[ undefined, false, 2 ]
+[ 9, 10 ]
+1
+[ 'g', 1 ]
+[ 1 ]
+de fuera 3
+10 9
+[ 2, 1, 2 ]
+cambiado
+otro
+p let function
+[ 2, 1 ] {"0":"a","1":{"b":1}}

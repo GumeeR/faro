@@ -1,0 +1,33 @@
+  empieza
+primer next {"value":"uno","done":false}
+  recibe A
+segundo {"value":"dos","done":false}
+  captura Error: mío
+throw {"value":"desde catch","done":false}
+  finally
+después {"value":"desde finally","done":false}
+termina {"value":"fin","done":true}
+ya terminado {"done":true}
+return terminado {"value":7,"done":true}
+throw terminado ! Error: tarde
+return antes de empezar {"value":5,"done":true}
+y next {"done":true}
+throw antes de empezar ! Error: pronto
+y next {"done":true}
+  empieza
+  recibe undefined
+  finally
+return con finally {"value":"desde finally","done":false}
+sigue el finally {"value":"pedido","done":true}
+acabado {"done":true}
+finally que devuelve {"value":"el finally manda","done":true}
+finally que devuelve, con throw {"value":"el finally manda","done":true}
+finally que continúa {"value":1,"done":false}
+reentrar {"value":"TypeError: Generator is already running","done":false}
+[ 'a', 'b', 'c', 'd', 'e', 'f', [ 1, 2, { x: 3 }, '4', 6 ] ]
+[ 1, 2, [ 3, 4 ], 'yo', 4 ] [ 5, 1 ]
+los parámetros se evalúan al llamar ! Error: ya
+[object Generator] true function true
+true true true
+true
+no se construye ! TypeError: keeps is not a constructor

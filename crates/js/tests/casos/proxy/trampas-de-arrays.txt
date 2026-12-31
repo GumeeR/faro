@@ -1,0 +1,80 @@
+isArray => true 
+    
+length => 3 
+    get:length
+push => 4 
+    get:push get:length set:3 getOwnPropertyDescriptor:3 defineProperty:3 set:length getOwnPropertyDescriptor:length defineProperty:length
+pop => 4 
+    get:pop get:length get:3 deleteProperty:3 set:length getOwnPropertyDescriptor:length defineProperty:length
+shift => 3 
+    get:shift get:length get:0 has:1 get:1 set:0 getOwnPropertyDescriptor:0 defineProperty:0 has:2 get:2 set:1 getOwnPropertyDescriptor:1 defineProperty:1 deleteProperty:2 set:length getOwnPropertyDescriptor:length defineProperty:length
+unshift => 3 
+    get:unshift get:length has:1 get:1 set:2 getOwnPropertyDescriptor:2 defineProperty:2 has:0 get:0 set:1 getOwnPropertyDescriptor:1 defineProperty:1 set:0 getOwnPropertyDescriptor:0 defineProperty:0 set:length getOwnPropertyDescriptor:length defineProperty:length
+splice => [1] 
+    get:splice get:length get:constructor has:1 get:1 has:2 get:2 set:3 getOwnPropertyDescriptor:3 defineProperty:3 set:1 getOwnPropertyDescriptor:1 defineProperty:1 set:2 getOwnPropertyDescriptor:2 defineProperty:2 set:length getOwnPropertyDescriptor:length defineProperty:length
+sort => [2,9,"x","y"] 
+    get:sort get:length has:0 get:0 has:1 get:1 has:2 get:2 has:3 get:3 set:0 getOwnPropertyDescriptor:0 defineProperty:0 set:1 getOwnPropertyDescriptor:1 defineProperty:1 set:2 getOwnPropertyDescriptor:2 defineProperty:2 set:3 getOwnPropertyDescriptor:3 defineProperty:3 get:toJSON get:length get:0 get:1 get:2 get:3
+reverse => ["y","x",9,2] 
+    get:reverse get:length has:0 get:0 has:3 get:3 set:0 getOwnPropertyDescriptor:0 defineProperty:0 set:3 getOwnPropertyDescriptor:3 defineProperty:3 has:1 get:1 has:2 get:2 set:1 getOwnPropertyDescriptor:1 defineProperty:1 set:2 getOwnPropertyDescriptor:2 defineProperty:2 get:toJSON get:length get:0 get:1 get:2 get:3
+fill => ["y",0,9,2] 
+    get:fill get:length set:1 getOwnPropertyDescriptor:1 defineProperty:1 get:toJSON get:length get:0 get:1 get:2 get:3
+copyWithin => [0,9,2,2] 
+    get:copyWithin get:length has:1 get:1 set:0 getOwnPropertyDescriptor:0 defineProperty:0 has:2 get:2 set:1 getOwnPropertyDescriptor:1 defineProperty:1 has:3 get:3 set:2 getOwnPropertyDescriptor:2 defineProperty:2 get:toJSON get:length get:0 get:1 get:2 get:3
+map => [2,4,null,8] 
+    get:map get:length get:constructor has:0 get:0 has:1 get:1 has:2 has:3 get:3
+filter => [2,4] 
+    get:filter get:length get:constructor has:0 get:0 has:1 get:1 has:2 has:3 get:3
+forEach => 7 
+    get:forEach get:length has:0 get:0 has:1 get:1 has:2 has:3 get:3
+indexOf => 3 
+    get:indexOf get:length has:0 get:0 has:1 get:1 has:2 has:3 get:3
+includes => true 
+    get:includes get:length get:0 get:1 get:2
+find => undefined 
+    get:find get:length get:0 get:1 get:2
+join => "1-2--4" 
+    get:join get:length get:0 get:1 get:2 get:3
+concat => [1,2,null,4,5] 
+    get:concat get:constructor get:Symbol.isConcatSpreadable get:length has:0 get:0 has:1 get:1 has:2 has:3 get:3
+concat de proxy => [0,1,2,null,4] 
+    get:Symbol.isConcatSpreadable get:length has:0 get:0 has:1 get:1 has:2 has:3 get:3
+slice => [2,null,4] 
+    get:slice get:length get:constructor has:1 get:1 has:2 has:3 get:3
+flat => [1,2,4] 
+    get:length has:0 get:0 has:1 get:1 has:2 has:3 get:3
+spread => [1,2,null,4] 
+    get:Symbol.iterator get:length get:0 get:length get:1 get:length get:2 get:length get:3 get:length
+Array.from => [1,2,null,4] 
+    get:Symbol.iterator get:length get:0 get:length get:1 get:length get:2 get:length get:3 get:length
+entries => 4 
+    get:entries get:length get:0 get:length get:1 get:length get:2 get:length get:3 get:length
+for of => 7 
+    get:Symbol.iterator get:length get:0 get:length get:1 get:length get:2 get:length get:3 get:length
+desestructurar => [1,[null,4]] 
+    get:Symbol.iterator get:length get:0 get:length get:1 get:length get:2 get:length get:3 get:length
+JSON.stringify => "[1,2,null,4]" 
+    get:toJSON get:length get:0 get:1 get:2 get:3
+with => [7,2,null,4] 
+    get:with get:length get:1 get:2 get:3
+toSorted => [1,2,4,null] 
+    get:toSorted get:length get:0 get:1 get:2 get:3
+toSpliced => [2,null,4] 
+    get:toSpliced get:length get:1 get:2 get:3
+at => 4 
+    get:at get:length get:3
+reduce => 7 
+    get:reduce get:length has:0 get:0 has:1 get:1 has:2 has:3 get:3
+length = 1 => [1] 
+    set:length getOwnPropertyDescriptor:length defineProperty:length
+species => true 
+    get:map get:length get:constructor has:0 get:0 has:1 get:1 has:2 get:2
+apply => 6 
+    get:length get:0 get:1
+Promise.all => 1 
+    get:Symbol.iterator get:length get:0 get:length
+new Map => 1 
+    get:Symbol.iterator get:length get:0 get:length
+Object.keys => ["0","1"] 
+    ownKeys:undefined getOwnPropertyDescriptor:0 getOwnPropertyDescriptor:1 getOwnPropertyDescriptor:length
+toString => "1,2,3" 
+    get:Symbol.toPrimitive get:toString get:join get:length get:0 get:1

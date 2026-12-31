@@ -1,0 +1,56 @@
+— orden
+["1", "1m", "1m2", "2", "2b", "2bm", "2c", "get 1", "4", "fin", "cuenta 3", "fin z", "fin y"]
+— sube por la transacción y la base
+· base captura success Event false false IDBRequest IDBDatabase undefined undefined 1
+· transacción captura success Event false false IDBRequest IDBTransaction undefined undefined 1
+· p1 success Event false false IDBRequest IDBRequest undefined undefined 2
+· base captura error Event true true IDBRequest IDBDatabase undefined undefined 1
+· transacción captura error Event true true IDBRequest IDBTransaction undefined undefined 1
+· p2 error Event true true IDBRequest IDBRequest undefined undefined 2
+· transacción error Event true true IDBRequest IDBTransaction undefined undefined 3
+· base error Event true true IDBRequest IDBDatabase undefined undefined 3
+· base captura error Event true true IDBRequest IDBDatabase undefined undefined 1
+· transacción captura error Event true true IDBRequest IDBTransaction undefined undefined 1
+· p3 error Event true true IDBRequest IDBRequest undefined undefined 2
+· transacción error Event true true IDBRequest IDBTransaction undefined undefined 3
+· base error Event true true IDBRequest IDBDatabase undefined undefined 3
+· base captura abort Event true false IDBTransaction IDBDatabase undefined undefined 1
+· transacción captura abort Event true false IDBTransaction IDBTransaction undefined undefined 2
+· transacción abort Event true false IDBTransaction IDBTransaction undefined undefined 2
+abort ConstraintError: Unable to add key to index 'u': at least one key does not satisfy the uniqueness requirements. ConstraintError: Unable to add key to index 'u': at least one key does not satisfy the uniqueness requirements. AbortError: The transaction was aborted, so the request cannot be fulfilled. true
+res => undefined
+true done
+— se evita
+· base abort Event true false IDBTransaction IDBDatabase undefined undefined 3
+complete null
+[{u: 1}, {u: 5}]
+— lanzar en una escucha
+window Uncaught Error: uno
+abort AbortError: Uncaught exception in event handler.
+window Uncaught Error: dos
+abort AbortError: Uncaught exception in event handler.
+2
+— abort
+tras abort !! TransactionInactiveError: Failed to execute 'put' on 'IDBObjectStore': The transaction has finished.
+otra vez !! InvalidStateError: Failed to execute 'abort' on 'IDBTransaction': The transaction has finished.
+["ok", "sigue", "error The transaction was aborted, so the request cannot be fulfilled.", "error en x", "abort null"]
+2
+— cuándo está activa
+tras un await => true
+temporizador vacía !! TransactionInactiveError: Failed to execute 'put' on 'IDBObjectStore': The transaction has finished.
+commit !! InvalidStateError: Failed to execute 'commit' on 'IDBTransaction': The transaction has finished.
+abort !! InvalidStateError: Failed to execute 'abort' on 'IDBTransaction': The transaction has finished.
+complete
+tras varios await => true
+dentro de la copia !! TransactionInactiveError: Failed to execute 'get' on 'IDBObjectStore': The transaction is not active.
+copia => true
+complete
+— commit
+dentro !! TransactionInactiveError: Failed to execute 'put' on 'IDBObjectStore': The transaction has finished.
+abort ConstraintError: Unable to add key to index 'u': at least one key does not satisfy the uniqueness requirements. ["pedido", "ok", "mal"]
+complete
+— varias a la vez
+A.C1 true
+C.E1 true
+D.E1 true
+E.F1 true

@@ -1,0 +1,22 @@
+Error: b
+X: a
+creado
+get name true
+G: m
+B: z
+C: z
+Dproto: z
+Error: z
+TypeError: z []
+lanza no
+H!: z
+Error: z
+Error: mm
+P: mm
+jj: mj
+Error: q
+Cambiado: zz TypeError: tt
+lanza Cannot convert a Symbol value to a string
+Error: z Error: z
+z | 
+Error: objeto Error: línea 1 Error

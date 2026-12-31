@@ -1,0 +1,2777 @@
+# Fragmentos escritos a mano para comparar el veredicto del analizador con el de V8.
+#
+# Cada línea es OBJETIVOS|FRAGMENTO, con un objetivo por letra: s, guion; e, guion estricto; m, módulo. En el fragmento, ⏎ es
+# un salto de línea y ⟦X⟧ el carácter de código X en hexadecimal. `herramientas/js-syntax-veredictos.mjs` les pone el
+# veredicto y los guarda en `veredictos.txt`, con otros que genera combinando palabras y sitios y al azar.
+
+## Lo corriente
+sem|
+sem|;
+sem|;;;
+sem|a
+sem|var a = 1, b, c = a + b * 2;
+sem|let a = 1; const b = 2; { let a; const b = 3 }
+sem|if (a) b; else c
+sem|if (a) { b } else if (c) { d } else { e }
+sem|for (var i = 0; i < 10; i++) f(i)
+sem|for (;;) { break }
+sem|for (let i = 0, n = 5; i < n; ++i) { continue }
+sem|for (const k in o) ;
+sem|for (const v of o) ;
+sem|while (a) b()
+sem|do { a } while (b)
+sem|switch (a) { case 1: b; break; case 2: default: c }
+sem|switch (a) {}
+sem|try { a } catch (e) { b } finally { c }
+sem|try { a } catch { b }
+sem|try { a } finally { b }
+sem|throw new Error("a")
+sem|function f(a, b = 1, ...c) { return a + b }
+sem|(function () { return })()
+sem|a: for (;;) { b: for (;;) { continue a; break b } }
+sem|debugger
+sem|debugger;
+sem|x = { a, b: 1, "c": 2, 3: 4, [d]: 5, e() {}, get f() { return 1 }, set f(v) {}, async g() {}, *h() {}, async *i() {}, ...j }
+sem|x = [1, , 2, ...a, ,]
+sem|class A extends B { constructor() { super() } static a = 1; #b = 2; get c() { return this.#b } static { this.a } static async *d() {} }
+sem|a?.b?.[c]?.(d).e
+sem|a ?? b
+sem|a ||= b; a &&= b; a ??= b
+sem|a = b ? c : d ? e : f
+sem|`a${b}c${`d${e}`}f`
+sem|tag`a${b}\u`
+sem|/a+/gi.test(b)
+sem|new A; new A(); new A.B.C(1, ...a); new (a())(); new a[b]
+sem|new new A()()
+sem|new a.b`c`
+sem|typeof a; void 0; delete a.b; -a; +a; !a; ~a
+sem|a++; --b; a.b++; a[b]--
+sem|a, b, c
+sem|async function f() { await a; for await (const x of y) ; await (async () => { await b })() }
+sem|function* g() { yield; yield a; yield* b; const c = yield; (yield) + 1 }
+sem|async function* g() { yield await a; yield* b; for await (var x of y) yield x }
+sem|(a) => a; a => a; () => {}; (a, b) => ({}); async a => await a; async (a, b) => {}
+sem|import("a"); import("a", { with: { type: "json" } }); import("a",); import("a", b,)
+sem|x = function () {}, y = function f() {}, z = class {}, w = class A {}
+sem|a = b⏎c = d
+sem|0x10n + 1n - 0b1n * 0o7n
+
+## Identificadores y palabras contextuales
+sem|var ñandú, π, 中文, $, _, $1, a1, ⟦1d4b3⟧
+sem|var \u0061b, a\u{62}c, \u{1d4b3}
+sem|\u0061 = ab
+sem|var a\u2e2fb
+sem|var \u0031a
+sem|var a\u0031
+sem|var a\u{110000}
+sem|var a\u{}
+sem|var a\u{6
+sem|var a\u00
+sem|var a\x61
+sem|var \
+sem|var a⟦200c⟧b, a⟦200d⟧
+sem|var ⟦200c⟧a
+sem|var a⟦2e2f⟧
+sem|var ⟦1f600⟧
+sem|a⟦b7⟧b
+sem|℮ + ⟦2118⟧
+sem|v\u0061r a
+sem|var v\u0061r
+sem|({ v\u0061r: 1 }).v\u0061r
+sem|({ v\u0061r })
+sem|i\u0066 (a) b
+sem|cl\u0061ss A {}
+sem|cl\u{61}ss A {}
+sem|th\u0069s
+sem|n\u0075ll
+sem|n\u0065w a
+sem|typ\u0065of a
+sem|a \u0069n b
+sem|a inst\u0061nceof b
+sem|({ g\u0065t a() {} })
+sem|({ g\u0065t: 1, s\u0065t() {}, st\u0061tic: 2 })
+sem|({ asyn\u0063 a() {} })
+sem|({ asyn\u0063() {} })
+sem|class A { st\u0061tic a() {} }
+sem|class A { st\u0061tic() {} }
+sem|class A { st\u0061tic }
+sem|class A { st\u0061tic {} }
+sem|class A { g\u0065t a() {} }
+sem|class A { s\u0065t a(b) {} }
+sem|asyn\u0063 function f() {}
+sem|asyn\u0063 () => {}
+sem|asyn\u0063 a => a
+sem|(asyn\u0063 function () {})
+sem|async function f() { \u0061wait a }
+sem|async function f() { var \u0061wait }
+sem|function* g() { yi\u0065ld a }
+sem|function* g() { yi\u0065ld }
+sem|function f() { new.t\u0061rget }
+sem|function f() { new.target; n\u0065w.target }
+sem|for (a o\u0066 b) ;
+sem|for (var a o\u0066 b) ;
+s|var l\u0065t; l\u0065t⏎a
+sem|l\u0065t a
+sem|l\u0065t⏎a
+s|l\u0065t = 1
+e|l\u0065t = 1
+s|l\u0065t: 1
+e|l\u0065t: 1
+s|st\u0061tic = 1; interf\u0061ce = 2; p\u0061ckage = 3
+e|st\u0061tic = 1
+e|interf\u0061ce = 1
+e|var interf\u0061ce
+s|var yi\u0065ld
+e|var yi\u0065ld
+sm|var \u0061wait
+sm|\u0061wait: 1
+s|var let; let = 1; let.a; let(); (let)[a]; let; typeof let; [let]; ({ let })
+s|let⏎let
+s|let⏎let = 1
+s|let⏎[a] = b
+s|let⏎{a} = b
+s|let⏎a
+s|let⏎async
+s|let⏎static
+s|let⏎interface
+s|let⏎if (a) b
+s|let⏎1
+s|let⏎yield
+s|let⏎await
+s|let instanceof a
+s|let in a
+s|let: 1
+s|if (a) let⏎{}
+s|if (a) let⏎b
+s|if (a) let b
+s|if (a) let⏎[b] = c
+s|if (a) let⏎(b)
+s|if (a) let {}
+s|while (a) let
+s|do let⏎while (a)
+s|do let; while (a)
+s|a: let b
+s|a: let⏎b
+s|a: let⏎[b]
+s|a: let⏎{b}
+s|for (let in a) ;
+s|for (let = 1; ; ) ;
+s|for (let; ; ) ;
+s|for (let of a) ;
+s|for (let of, a; ; ) ;
+s|for (let of = 1; ; ) ;
+s|for (let of of a) ;
+s|for (let of in a) ;
+s|for (let.a in b) ;
+s|for (let.a of b) ;
+s|for (let().a of b) ;
+s|for (let[a] of b) ;
+s|for (let[a].b of c) ;
+s|for ((let) of a) ;
+s|for ((let).a of b) ;
+s|for ((let) in a) ;
+s|for (let let of a) ;
+s|for (var let of a) ;
+s|for (let [let] of a) ;
+s|for (const let of a) ;
+s|let let
+s|let [let] = a
+s|let {let} = a
+s|let {a: let} = b
+s|const let = 1
+s|class let {}
+s|(class let {})
+s|function let() {}
+s|(function let(let) {})
+s|try {} catch (let) {}
+s|try {} catch ([let]) {}
+s|let => 1
+s|(let) => 1
+s|(let, [let2]) => 1
+s|async let => 1
+s|(let = 1) => 1
+s|({let} = a)
+s|[let] = a
+e|let
+e|let = 1
+e|let⏎a
+e|let⏎let
+e|let a; let⏎(b)
+e|let => 1
+e|function let() {}
+e|(let) => 1
+s|var async; async = 1; async(); async⏎(); async.a; async`a`; async [a]
+s|async: 1
+s|async⏎function f() {}
+s|async⏎a => a
+s|async⏎(a) => a
+s|async (a)⏎=> a
+s|async a⏎=> a
+s|(async⏎a => a)
+s|async => 1
+s|async async => async
+s|async (async) => async
+s|async()()
+s|async().a = 1
+s|async(a).b++
+s|async (a, ...b)
+s|async (a = 1)
+s|async ({a = 1})
+s|async ({a = 1}) => 1
+s|async ({a}, [b]) => 1
+s|async (a, ) => 1
+s|async (a, )
+s|async (, ) => 1
+s|async () => {} ()
+s|async () => {}⏎()
+s|async () + 1
+s|(async function () {})()
+s|async function () {}
+s|(async function* () {})
+s|for (async of []) ;
+s|for (async of => 1; ; ) ;
+s|for (async of of a) ;
+s|for (async in a) ;
+s|for (async.a of b) ;
+s|for (async() of b) ;
+s|for ((async) of b) ;
+s|for (async => 1; ; ) ;
+s|for (async (a) => 1; ; ) ;
+s|for (\u0061sync of []) ;
+sem|async function f() { for await (async of a) ; }
+sem|async function f() { for await (let of a) ; }
+sem|async function f() { for await (var of of a) ; }
+s|async function f() { for await (let.a of b) ; }
+sem|async function f() { for await (a in b) ; }
+sem|async function f() { for await (var a in b) ; }
+sem|async function f() { for await (var a = 1 of b) ; }
+sem|async function f() { for await (var a; ; ) ; }
+sem|async function f() { for await (; ; ) ; }
+sem|async function f() { for await (a; ; ) ; }
+sem|async function f() { for await (let a, b of c) ; }
+sem|async function f() { for await ([a, b.c] of d) ; }
+sem|async function f() { for await ({a = 1} of d) ; }
+sem|async function f() { for await (f() of d) ; }
+sem|function f() { for await (a of b) ; }
+s|for await (a of b) ;
+m|for await (a of b) ;
+m|for await (const a of b) await a
+sem|get = 1; set = 2; of = 3; from = 4; as = 5; target = 6; meta = 7; accessor = 8
+sem|var get, set, of, from, as, target, meta, accessor, constructor, prototype, undefined, NaN
+sem|get: set: of: 1
+s|enum = 1
+sem|var enum
+sem|({ enum: 1 }).enum
+sem|enum⏎a {}
+sem|a.if.class.function.let.await.enum
+sem|a?.if
+sem|a.⏎b
+sem|a⏎.b
+sem|a . /* */ b
+sem|a.1
+sem|a."b"
+sem|1.a
+sem|1..a
+sem|1 .a
+sem|1.0.a
+sem|0x1.a
+sem|({ if: 1, class: 2, function: 3, new: 4 })
+sem|({ if })
+sem|({ this })
+sem|({ true })
+sem|({ null: 1 }).null
+sem|({ 1 })
+sem|({ "a" })
+sem|({ 1n })
+sem|({ [a] })
+sem|({ a b })
+sem|({ a: })
+sem|({ a: 1 b: 2 })
+sem|({ , })
+sem|({ a, , b })
+sem|({ ...a, })
+sem|({ ... })
+sem|({ ...a b })
+
+## Números
+sem|0; 00; 01; 07; 010
+s|08; 09; 018; 0777; 0888
+e|08
+e|09.5
+e|010
+e|00
+e|0
+e|-010
+sem|1_0; 1_000_000; 0x1_f; 0b1_0; 0o1_7; 1_0.0_1; 1e1_0; .0_1
+sem|1__0
+sem|1_
+sem|1_.0
+sem|1._0
+sem|1.0_
+sem|1e_1
+sem|1e1_
+sem|0_1
+sem|0_
+sem|0x_1
+sem|0x1_
+sem|_1
+sem|0x
+sem|0xg
+sem|0b
+sem|0b2
+sem|0b12
+sem|0o
+sem|0o8
+sem|0o18
+sem|0X1F; 0B11; 0O17
+sem|1.; 1.5; .5; 1e5; 1E5; 1e+5; 1e-5; 1.e5; .5e5
+sem|1e
+sem|1e+
+sem|1ea
+sem|.e1
+sem|1.5.5
+sem|1..5
+sem|3in a
+sem|3 in a
+sem|3a
+sem|3\u0061
+sem|3ñ
+sem|0x1g
+sem|1n; 0n; 0x1fn; 0b1n; 0o7n; 1_0n
+sem|01n
+sem|08n
+sem|1.5n
+sem|1e3n
+sem|.5n
+sem|1_n
+sem|1n1
+sem|1nn
+s|08.5; 09.5e1
+s|07.5
+s|010.5
+s|08_1
+s|01_1
+s|0_8
+s|010e1
+s|08e1
+s|01.a
+s|01.toString()
+s|08.a
+s|08..a
+s|010.a
+sem|1.toString()
+sem|1.0.toString()
+sem|123456789012345678901234567890; 0xffffffffffffffffffffffffff; 1e400; 1e-400
+sem|({ 0x10: 1, .5: 2, 1e3: 3, 1n: 4, 0b1: 5 })
+s|({ 010: 1, 08: 2 })
+e|({ 010: 1 })
+sem|class A { 0x10 = 1; .5() {} }
+sem|class A { 010 = 1 }
+
+## Cadenas
+sem|"a\nb\t\r\b\f\v\0\x41\u0041\u{41}\u{1F600}\q\'\""
+sem|'a"b'; "a'b"
+sem|"a\⏎b"
+sem|"a\⟦d⟧⟦a⟧b"
+sem|"a\⟦d⟧b"
+sem|"a\⟦2028⟧b"
+sem|"a⟦2028⟧b"
+sem|"a⟦2029⟧b"
+sem|"a⏎b"
+sem|"a⟦d⟧b"
+sem|"a
+sem|"a\
+sem|"a\"
+sem|'
+sem|"\x"
+sem|"\x4"
+sem|"\x4g"
+sem|"\xg4"
+sem|"\u"
+sem|"\u1"
+sem|"\u12"
+sem|"\u123"
+sem|"\u123g"
+sem|"\u{"
+sem|"\u{}"
+sem|"\u{g}"
+sem|"\u{1"
+sem|"\u{110000}"
+sem|"\u{10ffff}"
+sem|"\u{00000000000000041}"
+sem|"\u{d800}\ud800\udc00\udfff"
+s|"\1\7\00\01\012\377\400\8\9\08"
+e|"\1"
+e|"\00"
+e|"\0"
+e|"\08"
+e|"\09"
+e|"\0a"
+e|"\8"
+e|"\9"
+e|'\377'
+e|x = "a" + "\01"
+e|({ "\01": 1 })
+e|class A { "\01"() {} }
+s|function f() { "\01"; "use strict" }
+s|function f() { "use strict"; "\01" }
+s|function f() { "\8"; "use strict" }
+s|function f() { "a"; "\01"; "b"; "use strict"; }
+s|function f() { "\01"; a; "use strict" }
+s|function f() { "a" + "\01"; "use strict" }
+s|"\01"; "use strict"
+s|"use strict"; "\01"
+s|"use strict"⏎"\01"
+s|"use strict"; 010
+s|010; "use strict"
+s|"a"; 010; "use strict"
+s|function f() { "use strict"; 010 }
+s|function f() { "use strict" } 010
+s|function f("\01") {}
+sem|"⟦0⟧"
+sem|"⟦1f600⟧"
+sem|"a" "b"
+sem|"a"⏎"b"
+
+## Plantillas
+sem|``; `a`; `${a}`; `${a}${b}`; `a${b}c${d}e`
+sem|`a⏎b⟦d⟧⟦a⟧c⟦d⟧d⟦2028⟧e`
+sem|`\n\t\x41\u0041\u{41}\0\⏎\`\$\{`
+sem|`$`; `$a`; `$$`; `$${a}`; `{}`; `}`; `$}`; `\${a}`
+sem|`${`${`${a}`}`}`
+sem|`${{}}`; `${{a: 1}}`; `${{a: {b: `}`}}}`
+sem|`${function () { return `${1}` }}`
+sem|`${a, b}`
+sem|`${}`
+sem|`${a b}`
+sem|`${a`
+sem|`${a}`b`${c}`
+sem|`${
+sem|`${a
+sem|`${a}
+sem|`a
+sem|`
+sem|`a\`
+sem|`\
+sem|`\1`
+sem|`\8`
+sem|`\9`
+sem|`\01`
+sem|`\08`
+sem|`\0`
+sem|`\x`
+sem|`\xg`
+sem|`\u`
+sem|`\u{`
+sem|`\u{110000}`
+sem|`\u12`
+sem|`a${b}\x`
+sem|`\x${a}`
+sem|`\1${`\2`}`
+sem|a`\1\8\x\xg\u\u{\u{110000}\u12`
+sem|a`\u${b}\x${c}\1`
+sem|a`b`.c`d`[e]`f`()`g`
+sem|a``⏎``
+sem|a?.b`c`
+sem|a?.`b`
+sem|a?.b⏎`c`
+sem|a?.b.c`d`
+sem|(a?.b)`c`
+sem|new a`b`
+sem|new a`b`()
+sem|new a()`b`
+sem|a++`b`
+sem|"use strict"; `\01`
+sem|`a` = 1
+sem|a`b` = 1
+sem|a`b`++
+sem|a`b` += 1
+sem|super`a`
+sem|() => {}`a`
+sem|(() => {})`a`
+sem|{}`a`
+sem|if (a) `b`
+sem|yield`a`
+s|async`a`
+s|let`a`
+
+## Expresiones regulares o divisiones
+sem|a / b / c
+sem|a /= b / c
+sem|a = /b/ / /c/
+sem|/a/⏎/b/
+sem|a⏎/b/g
+sem|a⏎/b/⏎g
+sem|a = b⏎/c/d.e()
+sem|a++ / b
+sem|a++⏎/b/
+sem|(a) / b
+sem|(a) /b/ c
+sem|[a] / b
+sem|{} /a/
+sem|{} /a/ b
+sem|({} / a)
+sem|({}) / a / b
+sem|x = {} / a / b
+sem|if (a) /b/
+sem|if (a) /b/.c
+sem|while (a) /b/
+sem|for (;;) /b/
+sem|with (a) /b/
+sem|do /a/; while (b) /c/
+sem|do ; while (a) /b/.c
+sem|else /a/
+sem|return /a/
+sem|function f() { return /a/ }
+sem|function f() { return⏎/a/ }
+sem|function f() {} /a/
+sem|function f() {}⏎/a/
+sem|(function () {} / a)
+sem|(function () {}) / a / b
+sem|class A {} /a/
+sem|(class {} / a)
+sem|throw /a/
+sem|typeof /a/
+sem|void /a/
+sem|delete /a/.b
+sem|a in /b/
+sem|a instanceof /b/
+sem|new /a/
+sem|this / a
+sem|null / a / b
+sem|true /a/ b
+sem|a.if / b / c
+sem|a.return / b / c
+sem|a?.if / b / c
+sem|"a" / b / c
+sem|1 / b / c
+sem|`a` / b / c
+sem|`a${b}` / c / d
+sem|`${/}/}`
+sem|`${a}/b/`
+sem|a = b ? /c/ : /d/
+sem|[/a/, /b/]
+sem|f(/a/, /b/)
+sem|!/a/
+sem|~/a/.b
+sem|- /a/
+sem|a + /b/
+sem|a => /b/
+sem|a => {} / b
+sem|(a => {}) / b / c
+sem|a => {}⏎/b/
+sem|() => {}⏎/b/c
+s|yield / a / b
+s|await / a / b
+s|let / a / b
+s|async / a / b
+s|of / a / b
+sem|function* g() { yield /a/ }
+sem|function* g() { yield⏎/a/ }
+sem|async function f() { await /a/ }
+sem|async function f() { await⏎/a/ }
+sem|/[/]/; /[\]/]/; /\//; /[^/]/; /\[/; /a[/]b/
+sem|/a
+sem|/a⏎/
+sem|/a\⏎/
+sem|/a⟦2028⟧/
+sem|/[/
+sem|/[a/]
+sem|/a\/
+sem|/=/; /=a/g; /= /
+sem|a /=/ b/
+sem|a = /=/
+sem|//
+sem|/**/
+sem|/*/
+sem|/* a
+sem|/**
+sem|/***/
+sem|/a/dgimsuy; /a/v
+sem|/a/gg
+sem|/a/a
+sem|/a/G
+sem|/a/uv
+sem|/a/vu
+sem|/a/\u0067
+sem|/a/g\u0069
+sem|/a/ñ
+sem|/a/1
+sem|/a/$
+sem|/a/_
+sem|/a/ g
+sem|/a/in b
+sem|/a/g in b
+sem|/a/instanceof b
+sem|</a>
+sem|a = <b></b>
+
+## Comentarios y espacios
+sem|a // b
+sem|a /* b */ c
+sem|a /* ⏎ */ b
+sem|a /* ⟦2028⟧ */ b
+sem|a /* ⟦d⟧ */ b
+sem|a //⟦2028⟧b
+sem|a //⟦2029⟧b
+sem|a //⟦d⟧b
+sem|a⟦9⟧=⟦b⟧b⟦c⟧+⟦a0⟧c⟦feff⟧+⟦2003⟧d⟦3000⟧+⟦202f⟧e⟦205f⟧+⟦1680⟧f
+sem|a⟦180e⟧b
+sem|a⟦200b⟧b
+sem|a⟦85⟧b
+sem|⟦feff⟧a
+sem|⟦0⟧
+sem|a⟦0⟧
+sem|a ⟦1⟧
+sm|#!a b c
+sm|#!⏎a
+sm|#!a⟦2028⟧b c
+sem| #!a
+sem|⏎#!a
+sem|/**/#!a
+sem|#a
+sem|#
+sem|# a
+sem|@
+sem|@a class B {}
+sem|\
+sem|?
+s|<!-- a b
+s|a <!-- b c
+s|a<!--b
+s|a < !--b
+s|--> a b
+s|⏎--> a b
+s|a --> b
+s|a⏎--> b c
+s|a⏎  /* */ --> b c
+s|a /*⏎*/ --> b c
+s|a /* */ --> b
+s|/* */ --> a b
+s|/* */ /* */ --> a b
+s|;--> a
+s|a⏎--> b⏎--> c d
+s|a = b⏎--> 0
+s|function f() {⏎--> }⏎}
+s|x⏎<!-- ⏎--> ⏎y
+m|<!-- a
+m|a <!-- b
+m|a⏎--> b
+m|a --> b
+m|a<!--b
+m|--> a
+m|"<!--"; `-->`; /<!--/
+
+## Punto y coma automático
+sem|a b
+sem|a⏎b
+sem|a {}
+sem|a⏎{}
+sem|{ a b }
+sem|{ a }
+sem|{ a } b
+sem|{ a⏎b }
+sem|a⏎++b
+sem|a⏎++⏎b
+sem|a ++⏎b
+sem|a⏎--⏎b
+sem|a⏎++
+sem|a++⏎++
+sem|a++ b
+sem|a++⏎b
+sem|++a++
+sem|++a⏎++b
+sem|a⏎(b)
+sem|a⏎[b]
+sem|a⏎+b
+sem|a⏎*b
+sem|a⏎.b
+sem|a⏎? b : c
+sem|a⏎= b
+sem|a =⏎b
+sem|a⏎=> b
+sem|a =>⏎b
+sem|a⏎instanceof b
+sem|a⏎in b
+sem|var a⏎b
+sem|var a b
+sem|var a⏎= 1
+sem|var⏎a
+sem|var
+sem|var⏎
+sem|var a,
+sem|var a = 1,⏎b = 2
+sem|var a = 1⏎, b = 2
+sem|var a = 1⏎b = 2
+sem|let a⏎let b
+sem|let a let b
+sem|const a = 1⏎const b = 2
+sem|function f() { return⏎a }
+sem|function f() { return a⏎b }
+sem|function f() { return a b }
+sem|function f() { return }
+sem|function f() { return; }
+sem|function f() { return /*⏎*/ a }
+sem|throw⏎a
+sem|throw
+sem|throw;
+sem|throw a⏎b
+sem|for (;;) { break⏎a }
+sem|a: for (;;) { break⏎a }
+sem|a: for (;;) { continue⏎a }
+sem|a: for (;;) { break a }
+sem|for (;;) { break b }
+sem|do ; while (a) b
+sem|do ; while (a)⏎b
+sem|do ; while (a); b
+sem|do a; while (b)
+sem|do a while (b)
+sem|do a⏎while (b)
+sem|do {} while (a) while (b) ;
+sem|do ; while (a) do ; while (b)
+sem|if (a) b else c
+sem|if (a) b; else c
+sem|if (a) b⏎else c
+sem|if (a)⏎else c
+sem|if (a); else c
+sem|if (a)
+sem|if (a) {} else
+sem|for (a; b⏎) ;
+sem|for (a⏎b; c) ;
+sem|for (a⏎;b⏎;c⏎) ;
+sem|for (;) ;
+sem|for () ;
+sem|for (;;;) ;
+sem|for (;;)
+sem|while (a)
+sem|while () a
+sem|debugger a
+sem|debugger⏎a
+sem|import("a")⏎b
+sem|class A { a⏎b }
+sem|class A { a b }
+sem|class A { a = 1⏎b = 2 }
+sem|class A { a = 1 b = 2 }
+sem|class A { a; b }
+sem|class A { a; b; }
+sem|class A { a⏎[b] }
+sem|class A { a = 1⏎[b] = 2 }
+sem|class A { a⏎*b() {} }
+sem|class A { a = 1⏎*b() {} }
+sem|class A { a⏎(b) {} }
+sem|class A { get⏎a() {} }
+sem|class A { get⏎a }
+sem|class A { get⏎*a() {} }
+sem|class A { get *a() {} }
+sem|class A { get; a() {} }
+sem|class A { get = 1; set = 2; static = 3; async = 4 }
+sem|class A { get() {} set() {} static() {} async() {} }
+sem|class A { get; set; static; async }
+sem|class A { static get; static set; static static; static async }
+sem|class A { static get() {} static set() {} static static() {} static async() {} }
+sem|class A { static⏎a }
+sem|class A { static⏎a() {} }
+sem|class A { static⏎{ } }
+sem|class A { static }
+sem|class A { static; }
+sem|class A { static = 1 }
+sem|class A { static static static }
+sem|class A { static static static() {} }
+sem|class A { static static = 1 }
+sem|class A { async⏎a() {} }
+sem|class A { async a() {} }
+sem|class A { async⏎*a() {} }
+sem|class A { async *a() {} }
+sem|class A { async *⏎a() {} }
+sem|class A { static async⏎a() {} }
+sem|class A { async a }
+sem|class A { async a = 1 }
+sem|class A { async get a() {} }
+sem|class A { async static a() {} }
+sem|class A { get a }
+sem|class A { get a = 1 }
+sem|class A { set a }
+sem|class A { *a }
+sem|class A { *a = 1 }
+sem|class A { *get a() {} }
+sem|class A { *get() {} }
+sem|class A { *async() {} }
+sem|class A { static *a() {} }
+sem|class A { static async *a() {} }
+sem|class A { static async static() {} }
+sem|class A { , }
+sem|class A { a, b }
+sem|class A { a: 1 }
+sem|class A { static a: 1 }
+sem|class A { a = 1, b = 2 }
+sem|class A { a = b, c }
+sem|class A { a() {}, b() {} }
+sem|class A { a() {}; b() {} }
+sem|class A { ;;; }
+sem|class A { a() {} b }
+sem|class A { a = () => {}⏎b }
+sem|class A { a = () => {} b }
+sem|class A { a = b⏎(c) }
+sem|class A { a⏎= 1 }
+sem|class A { "a" = 1; 1 = 2; [b] = 3; 1n = 4 }
+sem|class A { "a"; 1; [b]; 1n }
+sem|class A { in⏎a }
+sem|class A { a⏎in⏎b }
+sem|class A { a = b⏎in⏎c }
+sem|class A { if() {} class() {} new = 1 }
+
+## Flechas
+sem|() => 1
+sem|()
+sem|() + 1
+sem|()⏎=> 1
+sem|() =>
+sem|() => {
+sem|() => {}
+sem|() => ({})
+sem|() => {}.a
+sem|() => {} || a
+sem|() => {} ? a : b
+sem|() => a ? b : c
+sem|() => a, b
+sem|() => {}, b
+sem|() => {} b
+sem|() => {}⏎b
+sem|() => {}()
+sem|() => {}⏎()
+sem|(() => {})()
+sem|a || () => {}
+sem|a ? () => {} : () => {}
+sem|a ? (b) : c => d
+sem|a ? (b) => c : d
+sem|a ? (b) => (c) : d => e
+sem|a ? b : (c) => d
+sem|a ? b => (c) : d
+sem|!() => {}
+sem|typeof () => {}
+sem|await () => {}
+sem|new () => {}
+sem|a = () => {}
+sem|a = b = c => d
+sem|a = b => c = d
+sem|a => b => c => d
+sem|(a => b) => c
+sem|(a, b) => c
+sem|(a, b, ) => c
+sem|(a, , b) => c
+sem|(, ) => c
+sem|(a, )
+sem|((a)) => 1
+sem|((a), b) => 1
+sem|((a, b)) => 1
+sem|(a, (b, c)) => 1
+sem|((a) = 1) => 1
+sem|((a = 1)) => 1
+sem|(a = (b)) => 1
+sem|(a = 1, b = a) => 1
+sem|(a += 1) => 1
+sem|(a.b) => 1
+sem|(a.b = 1) => 1
+sem|(a[b]) => 1
+sem|([a.b]) => 1
+sem|({a: b.c}) => 1
+sem|(a()) => 1
+sem|(1) => 1
+sem|("a") => 1
+sem|(this) => 1
+sem|(null) => 1
+sem|(a + b) => 1
+sem|(-a) => 1
+sem|(a++) => 1
+sem|(a ? b : c) => 1
+sem|(...a) => 1
+sem|(a, ...b) => 1
+sem|(...a, b) => 1
+sem|(...a, ) => 1
+sem|(...a = 1) => 1
+sem|(...[a, b]) => 1
+sem|(...{a}) => 1
+sem|(...(a)) => 1
+sem|(...a.b) => 1
+sem|(...a)
+sem|(a, ...b)
+sem|(a, ...b) + 1
+sem|(...a)⏎=> 1
+sem|(...a, ...b) => 1
+sem|(a, ...b)()
+sem|([a]) => 1
+sem|([a, b = 1, , ...c]) => 1
+sem|([a, ...b, ]) => 1
+sem|([a, ...b, c]) => 1
+sem|([...a = 1]) => 1
+sem|([...[a]]) => 1
+sem|([...a.b]) => 1
+sem|({a, b: c, d = 1, e: f = 2, ...g}) => 1
+sem|({a, ...b, }) => 1
+sem|({a, ...b, c}) => 1
+sem|({...{a}}) => 1
+sem|({...[a]}) => 1
+sem|({...a = 1}) => 1
+sem|({...(a)}) => 1
+sem|({a: (b)}) => 1
+sem|({a: ([b])}) => 1
+sem|({(a)}) => 1
+sem|([(a)]) => 1
+sem|([[(a)]]) => 1
+sem|([a = (b)]) => 1
+sem|([(a) = 1]) => 1
+sem|({a: (b) = 1}) => 1
+sem|({a() {}}) => 1
+sem|({get a() {}}) => 1
+sem|({a: 1}) => 1
+sem|({1: a, "b": c, [d]: e}) => 1
+sem|({1}) => 1
+sem|({"a"}) => 1
+sem|({if}) => 1
+sem|({if: a}) => 1
+sem|({a: {b: [c]}}) => 1
+sem|({a = 1})
+sem|({a = 1}, b)
+sem|({a = 1}).b
+sem|({a = 1}) + 1
+sem|[{a = 1}]
+sem|[{a = 1}] = b
+sem|[{a = 1}].b
+sem|({a: {b = 1}})
+sem|({a: {b = 1}} = c)
+sem|({a: {b = 1}}) => 1
+sem|f({a = 1})
+sem|f({a = 1} = {})
+sem|f({a = 1}) => 1
+sem|({a = 1}) = 1
+sem|({a = 1} += 1)
+sem|({a = 1} = {}) = 1
+sem|({a = 1} ? b : c)
+sem|({a = 1} || b)
+sem|a = {b = 1}
+sem|a = {b = 1} = c
+sem|({ __proto__: a, __proto__: b })
+sem|({ __proto__: a, "__proto__": b })
+sem|({ __proto__: a, ["__proto__"]: b })
+sem|({ __proto__: a, __proto__ })
+sem|({ __proto__: a, __proto__() {} })
+sem|({ __proto__: a, get __proto__() {} })
+sem|({ __proto__: a, __proto__: b } = c)
+sem|({ __proto__: a, __proto__: b }) => 1
+sem|({ __proto__: a, __prot\u006f__: b })
+sem|({ __proto__: a, "__prot\x6f__": b })
+sem|({ a: { __proto__: b, __proto__: c } })
+sem|[{ __proto__: b, __proto__: c }] = d
+sem|(a, a) => 1
+sem|(a, [a]) => 1
+sem|({a, b: a}) => 1
+sem|(a = 1, a) => 1
+sem|(a, ...a) => 1
+sem|async (a, a) => 1
+sem|(a) => { let a }
+sem|(a) => { var a }
+sem|(a) => { { let a } }
+sem|({a}) => { let a }
+sem|a => { let a }
+sem|a => { "use strict" }
+sem|(a) => { "use strict" }
+sem|(a = 1) => { "use strict" }
+sem|({a}) => { "use strict" }
+sem|(...a) => { "use strict" }
+sem|() => { "use strict" }
+s|(eval) => 1
+s|eval => 1
+s|(arguments) => arguments
+s|(eval) => { "use strict" }
+s|eval => { "use strict" }
+s|({arguments}) => { "a" }
+s|(a, eval = 1) => { }
+e|(eval) => 1
+e|eval => 1
+e|arguments => 1
+e|([eval]) => 1
+e|({eval}) => 1
+e|({a: eval}) => 1
+e|({arguments = 1}) => 1
+e|(...eval) => 1
+e|async eval => 1
+e|async (arguments) => 1
+e|(eval = 1) => 1
+e|(yield) => 1
+e|(interface) => 1
+s|(yield) => 1
+s|yield => 1
+s|(await) => 1
+s|await => 1
+s|(a = await) => 1
+s|(a = yield) => 1
+s|async (await) => 1
+s|async await => 1
+s|async (a = await) => 1
+s|async (a = await b) => 1
+s|async (a = function () { await }) => 1
+s|async ([await]) => 1
+s|async ({await}) => 1
+s|async ({await: a}) => 1
+s|async ({a: await}) => 1
+s|async (...await) => 1
+s|async (await)
+s|async (a, await)
+s|async () => await
+s|async () => await a
+s|async () => { var await }
+s|async () => { (await) => 1 }
+s|async () => { function f(await) {} }
+s|async () => { function await() {} }
+s|async () => { (function await() {}) }
+s|async () => { (async function await() {}) }
+s|async () => (a = await b) => 1
+s|async () => async (a = await b) => 1
+s|async () => (a = await b)
+s|async function f() { (a = await b) => 1 }
+s|async function f() { async (a = await b) => 1 }
+s|async function f() { (a, b = await c) }
+s|async function f() { (await a, b) => 1 }
+s|async function f(a = await b) {}
+s|async function f(a = () => await b) {}
+s|async function f(a = async () => await b) {}
+s|async function f(a = function () { await }) {}
+s|async function f(await) {}
+s|async function f([await]) {}
+s|async function await() {}
+s|(async function await() {})
+s|(async function* await() {})
+s|(function await() {})
+s|function await() {}
+s|function* g() { (a = yield) => 1 }
+s|function* g() { (a = yield b) => 1 }
+s|function* g() { (a = yield) }
+s|function* g() { ([a = yield]) => 1 }
+s|function* g() { yield => 1 }
+s|function* g() { async (a = yield) => 1 }
+s|function* g() { async (yield) }
+s|function* g() { () => yield }
+s|function* g() { () => yield a }
+s|function* g() { () => { yield } }
+s|function* g() { () => { var yield } }
+s|function* g() { function f(yield) {} }
+s|function* g() { function yield() {} }
+s|function* g() { (function yield() {}) }
+s|function* g() { (function* yield() {}) }
+s|function* g(a = yield) {}
+s|function* g(yield) {}
+s|function* g([yield]) {}
+s|function* g(a = () => yield) {}
+s|function* g(a = function* () { yield }) {}
+s|function* yield() {}
+s|(function* yield() {})
+s|(function yield() {})
+s|function yield() {}
+
+se|async (a = () => await) => 1
+se|async (a = () => { await }) => 1
+se|async (a = function () { await }) => 1
+se|async (a = (await) => 1) => 1
+se|async (a = await => 1) => 1
+se|async (a = async (b = await) => 1) => 1
+se|async (a = async (b) => await b) => 1
+se|async (a = class { [await] = 1 }) => 1
+se|async (a = class { b = await }) => 1
+se|async (a = class { b() { await } }) => 1
+se|async (a = class extends await {}) => 1
+se|async (a = {await: 1}) => 1
+se|async (a = {await() {}}) => 1
+se|async ({await: a}) => 1
+s|async function f() { async (a = await 1) }
+s|async function f() { async (a = await 1) => 1 }
+s|async function f() { (a = (await 1)) => 1 }
+s|async function f() { (a = function () { await }) => 1 }
+s|async function f() { (a = async () => await 1) => 1 }
+s|function* f() { (a = function* () { yield }) => 1 }
+s|function* f() { async (a = yield) => 1 }
+s|function* f() { async (a = yield) }
+s|function* f() { ({a: b = yield}) => 1 }
+s|function* f() { ({a: b = yield}) }
+
+## Asignaciones y desestructuración
+sem|a = 1; a.b = 1; a[b] = 1; (a) = 1; (a.b) = 1; ((a)) = 1
+sem|1 = 1
+sem|"a" = 1
+sem|a + b = 1
+sem|-a = 1
+sem|this = 1
+sem|null = 1
+sem|(a, b) = 1
+sem|(a = 1) = 1
+sem|a = 1 = 2
+sem|() => 1 = 2
+sem|(() => 1) = 2
+sem|a ? b : c = 1
+sem|(a ? b : c) = 1
+sem|a || b = 1
+sem|new a = 1
+sem|new a() = 1
+sem|new a.b = 1
+sem|new a().b = 1
+sem|function f() { new.target = 1 }
+sem|function f() { new.target++ }
+sem|function f() { [new.target] = 1 }
+sem|import("a") = 1
+sem|import.meta = 1
+sem|a?.b = 1
+sem|a?.b.c = 1
+sem|(a?.b) = 1
+sem|(a?.b).c = 1
+sem|a?.b++
+sem|++a?.b
+sem|a?.b += 1
+sem|[a?.b] = 1
+sem|({a: b?.c} = 1)
+sem|for (a?.b of c) ;
+sem|for (a?.b in c) ;
+sem|delete a?.b
+sem|a() = 1
+sem|(a()) = 1
+sem|a() += 1
+sem|a()++
+sem|++a()
+sem|a() ||= 1
+sem|a() &&= 1
+sem|a() ??= 1
+sem|a().b = 1
+sem|[a()] = 1
+sem|({a: b()} = 1)
+sem|for (a() of b) ;
+sem|for (a() in b) ;
+sem|for ((a()) of b) ;
+sem|++1
+sem|1++
+sem|++a++
+sem|++(a)
+sem|++((a))
+sem|(a)++
+sem|++-a
+sem|- ++a
+sem|- --a
+sem|--a--
+sem|a++ ++
+sem|a++.b
+sem|[a]++
+sem|++{}
+sem|++[a]
+sem|({a}) ++
+sem|this++
+sem|"a"++
+sem|/a/++
+sem|a+++b
+sem|a+++++b
+sem|a - -b; a + +b; a - --b
+sem|typeof a++
+sem|typeof a = 1
+sem|a = typeof b = 1
+sem|a &&= b = 1
+sem|(a &&= b) = 1
+sem|a || (b = 1)
+s|eval = 1; arguments = 1; eval++; --arguments; eval += 1
+e|eval = 1
+e|arguments = 1
+e|eval++
+e|--arguments
+e|eval += 1
+e|eval ||= 1
+e|(eval) = 1
+e|[eval] = 1
+e|[(eval)] = 1
+e|({eval} = 1)
+e|({eval = 1} = 1)
+e|({a: eval} = 1)
+e|({...eval} = 1)
+e|[...arguments] = 1
+e|for (eval of a) ;
+e|for (arguments in a) ;
+e|eval.a = 1; arguments[0] = 1; eval(); f(arguments)
+sem|[] = a
+sem|{} = a
+sem|({} = a)
+sem|[,] = a
+sem|[, , ] = a
+sem|[a, b] = [b, a]
+sem|[a, , b] = c
+sem|[a, ...b] = c
+sem|[...a, ] = c
+sem|[...a, b] = c
+sem|[...a, ...b] = c
+sem|[...a = 1] = c
+sem|[...[a, b]] = c
+sem|[...{a}] = c
+sem|[...a.b] = c
+sem|[...(a)] = c
+sem|[...([a])] = c
+sem|[...a, , ] = c
+sem|[a = 1, b = 2] = c
+sem|[a.b, c[d], e().f] = g
+sem|[a.b = 1] = c
+sem|[(a)] = b
+sem|[(a.b)] = c
+sem|[((a))] = b
+sem|[(a) = 1] = b
+sem|[(a = 1)] = b
+sem|[([a])] = b
+sem|[({a})] = b
+sem|[(a, b)] = c
+sem|[1] = a
+sem|["a"] = a
+sem|[a + b] = c
+sem|[a()] = c
+sem|[a() = 1] = c
+sem|[a() = 1]
+sem|[(a()) = 1] = c
+sem|[(a() = 1)] = c
+sem|[...a() = 1] = c
+sem|[[a() = 1] = b] = c
+sem|[a = b() = 1] = c
+sem|[a()++] = c
+sem|[a() += 1] = c
+sem|[a().b = 1] = c
+sem|({a: b() = 1} = c)
+sem|({a: b() = 1})
+sem|({...a() = 1} = c)
+sem|for ([a() = 1] of b) ;
+sem|for ({a: b() = 1} in c) ;
+sem|([a() = 1]) => 1
+sem|({a: b() = 1}) => 1
+sem|(a() = 1) => 1
+sem|(a() = 1)
+sem|async (a() = 1) => 1
+sem|async (a() = 1)
+sem|[a += 1] = c
+sem|[a ||= 1] = c
+sem|[this] = c
+sem|[[a] = 1, {b} = 2] = c
+sem|[a = 1] += c
+sem|[a] += c
+sem|[a] ||= c
+sem|({a} += c)
+sem|([a]) = 1
+sem|({a}) = 1
+sem|(([a])) = 1
+sem|([a] = b) = c
+sem|[a] = b = c
+sem|a = [b] = c
+sem|({a, b: c, "d": e, 1: f, [g]: h} = i)
+sem|({a: b.c, d: e[f]} = g)
+sem|({a: b.c = 1} = g)
+sem|({a: (b)} = c)
+sem|({a: (b.c)} = c)
+sem|({a: (b) = 1} = c)
+sem|({a: (b = 1)} = c)
+sem|({a: ({b})} = c)
+sem|({a: ([b])} = c)
+sem|({a: {b}} = c)
+sem|({a: [b]} = c)
+sem|({(a)} = b)
+sem|({(a) = 1} = b)
+sem|({a: 1} = b)
+sem|({a: "b"} = c)
+sem|({a: b + c} = d)
+sem|({a: b()} = d)
+sem|({a: this} = d)
+sem|({a() {}} = d)
+sem|({get a() {}} = d)
+sem|({async a() {}} = d)
+sem|({...a} = b)
+sem|({...a.b} = c)
+sem|({...(a)} = c)
+sem|({...(a.b)} = c)
+sem|({...{a}} = c)
+sem|({...[a]} = c)
+sem|({...a = 1} = c)
+sem|({...a, } = c)
+sem|({...a, b} = c)
+sem|({...a, ...b} = c)
+sem|({...a()} = c)
+sem|({...a?.b} = c)
+sem|({a = 1, b = 2} = c)
+sem|({a = 1, b: 2} = c)
+sem|({a, a} = c)
+sem|({if} = c)
+sem|({if: a} = c)
+sem|({if = 1} = c)
+sem|({"a"} = c)
+sem|({"a" = 1} = c)
+sem|({1} = c)
+sem|({[a]} = c)
+sem|({[a] = 1} = c)
+sem|({a: b = 1, c: [d = 2] = 3} = e)
+sem|({a: b => c} = e)
+sem|({a: (b) => c} = e)
+sem|[a => b] = c
+sem|[function () {}] = c
+sem|[class {}] = c
+sem|[`a`] = c
+sem|[/a/] = c
+sem|[new a] = c
+sem|[new a().b] = c
+sem|[a.b.c.d] = e
+s|({yield} = a); ({await} = b); ({let} = c); ({static} = d)
+e|({yield} = a)
+e|({let} = a)
+e|({static} = a)
+e|({interface} = a)
+e|({interface: b} = a)
+s|function* g() { ({yield} = a) }
+s|function* g() { ({yield: b} = a) }
+s|function* g() { ({a: yield} = b) }
+s|function* g() { ({a = yield} = b) }
+s|function* g() { [yield] = a }
+s|function* g() { [a = yield b] = c }
+s|async function f() { ({await} = a) }
+s|async function f() { [await a] = b }
+s|async function f() { [a = await b] = c }
+s|async function f() { [(await a).b] = c }
+
+## Declaraciones
+sem|var [a, b = 1, , ...c] = d, {e, f: g, h = 1, ...i} = j
+sem|let [a] = b, {c} = d; const [e] = f, {g} = h
+sem|var [a]
+sem|var {a}
+sem|let [a]
+sem|let {a}
+sem|const [a]
+sem|const a
+sem|const a, b = 1
+sem|const a = 1, b
+sem|let a, b
+sem|var a = 1, [b]
+sem|for (var [a]; ; ) ;
+sem|for (const a; ; ) ;
+sem|for (const a = 1; ; ) ;
+sem|for (let {a}; ; ) ;
+sem|var [a.b] = c
+sem|var {a: b.c} = c
+sem|var [(a)] = c
+sem|var {a: (b)} = c
+sem|var (a) = 1
+sem|var ([a]) = 1
+sem|var [a, ...b, c] = d
+sem|var [...a, ] = d
+sem|var [...a = 1] = d
+sem|var [...[a]] = d
+sem|var {...{a}} = d
+sem|var {...[a]} = d
+sem|var {...a, } = d
+sem|var {...a, b} = d
+sem|var {...a = 1} = d
+sem|var {...a.b} = d
+sem|var {a, , b} = d
+sem|var {, } = d
+sem|var {a: } = d
+sem|var {a: 1} = d
+sem|var {1: a, "b": c, [d]: e, 1n: f} = g
+sem|var {1} = d
+sem|var {"a"} = d
+sem|var {[a]} = d
+sem|var {if} = d
+sem|var {if: a} = d
+sem|var {a() {}} = d
+sem|var {get a() {}} = d
+sem|var {get a} = d
+sem|var {get, set, of, async, static: a} = d
+sem|var {a = 1, b: {c = 2} = {}, d: [e] = []} = f
+sem|var [1] = d
+sem|var ["a"] = d
+sem|var [a()] = d
+sem|var [a + b] = d
+sem|var [this] = d
+sem|var [a, b] = d, a = 1
+sem|var a.b = 1
+sem|var a[b] = 1
+sem|var a() {}
+sem|var a += 1
+sem|var 1a
+sem|var 1
+sem|var "a"
+sem|var if
+sem|var this
+sem|var null
+sem|let if
+sem|let a = 1 let b
+sem|let a; let a
+sem|let a; const a = 1
+sem|const a = 1; let a
+sem|let a; class a {}
+sem|class a {} class a {}
+sem|let a; function a() {}
+sem|function a() {} let a
+sem|class a {} function a() {}
+sem|let a; var a
+sem|var a; let a
+sem|var a; const a = 1
+sem|var a; class a {}
+sem|var a; var a
+sem|var a; function a() {}
+sem|function a() {} var a
+sem|function a() {} function a() {}
+sem|async function a() {} function a() {}
+sem|function* a() {} function a() {}
+sem|let a, a
+sem|let [a, a] = b
+sem|let {a, b: a} = c
+sem|let a, [a] = b
+sem|const [a, ...a] = b
+sem|var [a, a] = b
+sem|let a = a
+sem|let [a, b = a] = c
+sem|{ let a; let a }
+sem|{ let a; var a }
+sem|{ var a; let a }
+sem|{ let a; { var a } }
+sem|{ { var a } let a }
+sem|{ let a } var a
+sem|let a; { let a }
+sem|let a; { var a }
+sem|{ var a } let a
+sem|let a; { { { var a } } }
+sem|{ { { var a } } } let a
+sem|let a; for (var a; ; ) ;
+sem|for (var a; ; ) ; let a
+sem|let a; for (var a of b) ;
+sem|let a; if (1) var a
+sem|let a; while (1) { var a }
+sem|let a; try { var a } catch {}
+sem|let a; switch (1) { case 1: var a }
+sem|let a; b: var a
+sem|let a; function f() { var a }
+sem|let a; () => { var a }
+sem|let a; (a) => a
+sem|{ function a() {} let a }
+sem|{ let a; function a() {} }
+sem|{ function a() {} var a }
+sem|{ var a; function a() {} }
+sem|{ function a() {} function a() {} }
+sem|{ function a() {} function* a() {} }
+sem|{ function* a() {} function* a() {} }
+sem|{ async function a() {} async function a() {} }
+sem|{ function a() {} async function a() {} }
+sem|{ class a {} function a() {} }
+sem|{ function a() {} { var a } }
+sem|{ function a() {} } let a
+sem|let a; { function a() {} }
+sem|{ function a() {} } var a
+sem|function f() { function a() {} let a }
+sem|function f() { let a; function a() {} }
+sem|function f() { var a; function a() {} }
+sem|function f(a) { let a }
+sem|function f(a) { const a = 1 }
+sem|function f(a) { class a {} }
+sem|function f(a) { var a }
+sem|function f(a) { function a() {} }
+sem|function f(a) { { let a } }
+sem|function f([a]) { let a }
+sem|function f({b: a}) { let a }
+sem|function f(...a) { let a }
+sem|function f(a = 1) { var a }
+sem|function f() { let f }
+sem|(function f() { let f })
+sem|function f() { let arguments }
+sem|switch (a) { case 1: let b; case 2: let b }
+sem|switch (a) { case 1: let b; default: var b }
+sem|switch (a) { case 1: var b; default: let b }
+sem|switch (a) { case 1: function b() {} default: function b() {} }
+sem|switch (a) { case 1: function b() {} default: let b }
+sem|switch (a) { case 1: { let b } default: { let b } }
+sem|let b; switch (a) { case b: let b }
+sem|for (let a; ; ) { let a }
+sem|for (let a; ; ) { var a }
+sem|for (let a; ; ) var a
+sem|for (let a of b) { let a }
+sem|for (let a of b) { var a }
+sem|for (let a in b) var a
+sem|for (const a of b) { function a() {} }
+sem|for (var a of b) { let a }
+sem|for (var a of b) { var a }
+sem|for (let a, a; ; ) ;
+sem|for (let [a, a] of b) ;
+sem|for (let {a, b: a} of c) ;
+sem|for (var [a, a] of b) ;
+sem|for (let a of a) ;
+sem|try {} catch (a) { let a }
+sem|try {} catch (a) { var a }
+sem|try {} catch (a) { { var a } }
+sem|try {} catch (a) { { let a } }
+sem|try {} catch (a) { function a() {} }
+sem|try {} catch (a) { for (var a; ; ) ; }
+sem|try {} catch (a) { for (var a in b) ; }
+sem|try {} catch (a) { for (var a of b) ; }
+sem|try {} catch ([a]) { var a }
+sem|try {} catch ({a}) { var a }
+sem|try {} catch ([a]) { let a }
+sem|try {} catch ([a, a]) {}
+sem|try {} catch ({a, b: a}) {}
+sem|try {} catch (a) { try {} catch (a) { var a } }
+sem|try {} catch (a) { try {} catch ([a]) { var a } }
+sem|try {} catch ([a]) { try {} catch (a) { var a } }
+sem|try {} catch (a = 1) {}
+sem|try {} catch (a, b) {}
+sem|try {} catch () {}
+sem|try {} catch (a.b) {}
+sem|try {} catch (...a) {}
+sem|try {} catch {} catch {}
+sem|try {} finally {} catch {}
+sem|try {}
+sem|try {} a
+sem|try a; catch {}
+sem|try {} catch a {}
+sem|try {} catch
+sem|try {} finally
+sem|try {} catch (a) b
+sem|catch (a) {}
+sem|finally {}
+s|try {} catch (eval) {}
+e|try {} catch (eval) {}
+e|try {} catch ([arguments]) {}
+s|var eval, arguments; let [b] = c
+e|var eval
+e|let arguments
+e|var [eval] = a
+e|var {eval} = a
+e|var {a: eval} = b
+e|var {eval = 1} = b
+e|let {...arguments} = b
+e|function eval() {}
+e|(function arguments() {})
+e|class eval {}
+s|class eval {}
+s|(class arguments {})
+s|class interface {}
+s|class yield {}
+s|class await {}
+m|class await {}
+s|class static {}
+
+## `if`, bucles y etiquetas con declaraciones dentro
+sem|if (a) function f() {}
+sem|if (a) function f() {} else function g() {}
+sem|if (a) ; else function g() {}
+sem|if (a) function* f() {}
+sem|if (a) async function f() {}
+sem|if (a) class A {}
+sem|if (a) let b
+sem|if (a) let [b] = c
+sem|if (a) const b = 1
+sem|if (a) var b
+sem|if (a) b: function f() {}
+sem|if (a) b: c: function f() {}
+sem|let f; if (a) function f() {}
+sem|if (a) function f() {} let f
+sem|while (a) function f() {}
+sem|do function f() {} while (a)
+sem|for (;;) function f() {}
+sem|for (a of b) function f() {}
+sem|for (a in b) function f() {}
+sem|while (a) class A {}
+sem|while (a) const b = 1
+sem|while (a) b: function f() {}
+sem|for (a of b) c: function f() {}
+s|with (a) function f() {}
+s|with (a) b: function f() {}
+s|with (a) b
+s|with (a) let b
+s|with (a) { let b }
+e|with (a) b
+s|function f() { "use strict"; with (a) b }
+sem|a: function f() {}
+sem|a: b: function f() {}
+sem|a: function* f() {}
+sem|a: async function f() {}
+sem|a: class A {}
+sem|a: const b = 1
+sem|a: var b
+sem|a: { a: b }
+sem|a: a: b
+sem|a: b: a: c
+sem|a: { } a: { }
+sem|a: () => { a: b }
+sem|a: function f() { a: b }
+sem|a: { break a }
+sem|a: { b: { break a } }
+sem|a: { function f() { break a } }
+sem|a: { () => { break a } }
+sem|a: while (1) { function f() { continue a } }
+sem|a: break a
+sem|a: if (b) break a
+sem|a: { continue a }
+sem|a: switch (b) { case 1: continue a }
+sem|a: b: while (1) continue a
+sem|a: b: c: while (1) { continue a; continue b; continue c }
+sem|a: { while (1) continue a }
+sem|a: while (1) { b: { continue a } }
+sem|a: if (1) while (1) continue a
+sem|break
+sem|break a
+sem|continue
+sem|continue a
+sem|if (a) break
+sem|{ break }
+sem|while (1) { break; continue }
+sem|while (1) { () => { break } }
+sem|while (1) { function f() { continue } }
+sem|while (1) { class A { static { break } } }
+sem|while (1) { class A { static { continue } } }
+sem|a: while (1) { class A { static { break a } } }
+sem|class A { static { a: { break a } } }
+sem|class A { static { while (1) break } }
+sem|switch (a) { case 1: break }
+sem|switch (a) { case 1: continue }
+sem|while (1) switch (a) { case 1: continue }
+sem|switch (a) { b }
+sem|switch (a) { case 1 }
+sem|switch (a) { case: }
+sem|switch (a) { default: default: }
+sem|switch (a) { default: case 1: }
+sem|switch (a) case 1:
+sem|switch a {}
+sem|case 1:
+sem|default:
+sem|else a
+s|yield: 1
+e|yield: 1
+s|await: 1
+m|await: 1
+s|function* g() { yield: 1 }
+s|async function f() { await: 1 }
+sem|eval: 1; arguments: 2
+sem|if: 1
+sem|(a): 1
+sem|a, b: 1
+sem|"a": 1
+sem|1: 1
+
+## `for`
+sem|for (a in b, c) ;
+sem|for (a of b, c) ;
+sem|for (a of b = c) ;
+sem|for (a of (b, c)) ;
+sem|for (var a of b, c) ;
+sem|for (var a in b, c) ;
+sem|for (a.b of c) ;
+sem|for (a[b] in c) ;
+sem|for ([a, b] of c) ;
+sem|for ([a, b.c] in c) ;
+sem|for ({a, b: c} of d) ;
+sem|for ({a = 1} of d) ;
+sem|for ({a = 1} in d) ;
+sem|for ({a = 1}; ; ) ;
+sem|for ([a, b]; ; ) ;
+sem|for ([a = 1] of b) ;
+sem|for (([a]) of b) ;
+sem|for (({a}) in b) ;
+sem|for ((a) of b) ;
+sem|for ((a.b) in c) ;
+sem|for (1 of a) ;
+sem|for (1 in a) ;
+sem|for (this of a) ;
+sem|for (a, b of c) ;
+sem|for (a, b in c) ;
+sem|for (a = 1 of b) ;
+sem|for (a = 1 in b) ;
+sem|for ((a = 1) of b) ;
+sem|for (a + b of c) ;
+sem|for (a = b in c; ; ) ;
+sem|for (a = (b in c); ; ) ;
+sem|for (var a = b in c; ; ) ;
+sem|for (var a = (b in c); ; ) ;
+sem|for (var a = [b in c]; ; ) ;
+sem|for (var a = {b: c in d}; ; ) ;
+sem|for (var a = f(b in c); ; ) ;
+sem|for (var a = b[c in d]; ; ) ;
+sem|for (var a = `${b in c}`; ; ) ;
+sem|for (var a = b ? c in d : e; ; ) ;
+sem|for (var a = b ? c : d in e; ; ) ;
+sem|for (var a = () => { b in c }; ; ) ;
+sem|for (var a = () => b in c; ; ) ;
+sem|for (var a = (b = c in d) => 1; ; ) ;
+sem|for (var a = function () { b in c }; ; ) ;
+sem|for (var a = class { [b in c] = d in e }; ; ) ;
+sem|for (var a = b, c = d in e; ; ) ;
+sem|for (let a = b in c; ; ) ;
+sem|for (a in b; ; ) ;
+sem|for (a in b in c) ;
+sem|for (a; b in c; d in e) ;
+s|for (var a = 1 in b) ;
+e|for (var a = 1 in b) ;
+sem|for (let a = 1 in b) ;
+sem|for (const a = 1 in b) ;
+sem|for (var a = 1 of b) ;
+sem|for (let a = 1 of b) ;
+sem|for (var [a] = 1 in b) ;
+sem|for (var {a} = 1 of b) ;
+sem|for (var a, b in c) ;
+sem|for (var a, b of c) ;
+sem|for (let a, b of c) ;
+sem|for (var a = 1, b of c) ;
+sem|for (var in a) ;
+sem|for (var of of a) ;
+sem|for (var of a) ;
+sem|for (of of of) ;
+sem|for (of in of) ;
+sem|for (of; ; ) ;
+sem|for (var a b of c) ;
+sem|for (var a of) ;
+sem|for (var a in) ;
+sem|for (a of b; ; ) ;
+sem|for (const a in b) ;
+sem|for (new a of b) ;
+sem|for (new a().b of c) ;
+sem|for (import("a") of b) ;
+sem|for (() => {}; ; ) ;
+sem|for (() => {} of a) ;
+sem|for (() => {} in a) ;
+sem|for (a => b in c; ; ) ;
+sem|for (function () {} of a) ;
+sem|for (class {} of a) ;
+sem|for (`a` of b) ;
+sem|for a of b ;
+sem|for (a of b
+sem|for (a
+sem|for (
+sem|for
+sem|for each (a in b) ;
+
+## Funciones
+sem|function f(a, b, ) {}
+sem|function f(, ) {}
+sem|function f(a, , b) {}
+sem|function f(a b) {}
+sem|function f(1) {}
+sem|function f(a.b) {}
+sem|function f((a)) {}
+sem|function f(this) {}
+sem|function f(...a, b) {}
+sem|function f(...a, ) {}
+sem|function f(...a = 1) {}
+sem|function f(...) {}
+sem|function f(a = 1, {b, c = 2}, [d, ...e] = [], ...{length}) {}
+sem|function f(a = b, b = a) {}
+sem|function f
+sem|function f(
+sem|function f()
+sem|function f() {
+sem|function f() a
+sem|function () {}
+sem|function* () {}
+sem|function 1() {}
+sem|function if() {}
+sem|function f() {}()
+sem|function f() {}(a)
+sem|function f() {} f()
+sem|(function () {}())
+sem|function f(a) {} (b)
+sem|!function () {}()
+sem|function f(a, a) {}
+sem|function* f(a, a) {}
+sem|async function f(a, a) {}
+sem|(function (a, a) {})
+sem|function f(a, [a]) {}
+sem|function f(a, a = 1) {}
+sem|function f(a, ...a) {}
+sem|function f({a, a}) {}
+sem|function f(a, a) { "use strict" }
+sem|({ m(a, a) {} })
+sem|({ set a([b, b]) {} })
+sem|class A { m(a, a) {} }
+s|function f(eval) {}
+s|function f(eval) { "use strict" }
+s|function f(a, arguments) { "use strict" }
+s|function f([eval]) {}
+s|function eval() { "use strict" }
+s|(function arguments() { "use strict" })
+s|function f(interface) { "use strict" }
+s|function f(yield) { "use strict" }
+s|function static() { "use strict" }
+s|function f(let) { "a"; "use strict" }
+s|function f() { "use strict"; var interface }
+s|function f() { 'use strict'; eval = 1 }
+s|function f() { "use\x20strict"; eval = 1 }
+s|function f() { ("use strict"); eval = 1 }
+s|function f() { "use strict" + 1; eval = 1 }
+s|function f() { "use strict".a; eval = 1 }
+s|function f() { "use strict", 1; eval = 1 }
+s|function f() { "use strict"⏎eval = 1 }
+s|function f() { "use strict"⏎+ 1; eval = 1 }
+s|function f() { "a"⏎"use strict"⏎eval = 1 }
+s|function f() { a; "use strict"; eval = 1 }
+s|function f() { { "use strict" } eval = 1 }
+s|if (a) { "use strict"; eval = 1 }
+s|"use strict"; function f() { eval = 1 }
+s|function f() { "use strict" } eval = 1
+s|function f() { "use strict"; function g() { eval = 1 } }
+s|function f(a = 1) { "use strict" }
+s|function f({a}) { "use strict" }
+s|function f([a]) { "use strict" }
+s|function f(...a) { "use strict" }
+s|({ m(a = 1) { "use strict" } })
+s|class A { constructor(a = 1) { "use strict" } }
+e|function f(a = 1) { "use strict" }
+s|function f(a = function () { "use strict" }) {}
+sem|return
+sem|return 1
+sem|{ return }
+sem|() => { return }
+sem|if (a) return
+sem|function f() { if (a) return; else return 1 }
+sem|class A { static { return } }
+sem|class A { a = return }
+s|await
+s|await a
+s|await(a)
+s|await [a]
+s|await⏎a
+s|await: await
+s|var await = 1; await + 1; await.a
+s|function f() { await a }
+s|() => await a
+s|function f() { await(a) }
+m|await a
+m|await⏎a
+m|await
+m|await: 1
+m|var await
+m|function f() { await a }
+m|() => await a
+m|function f(await) {}
+m|({ await: 1 }).await
+m|({ await })
+m|class A { await() {} static await = 1 }
+m|await a; await b; if (a) await c; for (const d of await e) ;
+m|(await a) ** b
+m|await a ** b
+m|-await a
+m|await -a
+m|await await a
+m|(await a).b = 1
+m|await a = 1
+m|await a++
+m|(a = await b) => 1
+m|async (a = await b) => 1
+m|(a = await b)
+m|class A { [await a] = 1 }
+m|class A { a = await b }
+m|class A { static { await a } }
+m|class A extends (await a) {}
+sem|async function f() { await }
+sem|async function f() { await; }
+sem|async function f() { await a ** b }
+sem|async function f() { (await a) ** b }
+sem|async function f() { await a.b }
+sem|async function f() { await a⏎(b) }
+sem|async function f() { await a => 1 }
+sem|async function f() { await (a) => 1 }
+sem|async function f() { new await a }
+sem|async function f() { new (await a) }
+sem|async function f() { await a = 1 }
+sem|async function f() { (await a) = 1 }
+sem|async function f() { ++await a }
+sem|async function f() { function g() { await a } }
+s|async function f() { function g() { await } }
+s|async function f() { function g() { var await } }
+sem|async function f() { () => await a }
+sem|async function f() { return await a }
+sem|async function f() { await (await a) }
+sem|({ async a() { await b } })
+sem|({ async *a() { yield await b } })
+sem|({ a() { await b } })
+s|yield
+s|yield a
+s|yield⏎a
+s|yield(a)
+s|yield = 1
+s|yield * a
+s|yield ? a : b
+e|yield
+e|yield = 1
+e|yield a
+e|var yield
+e|({ yield })
+e|({ yield: 1 }).yield
+s|function f() { yield }
+s|function f() { yield a }
+sem|function* g() { yield }
+sem|function* g() { yield; }
+sem|function* g() { yield a, b }
+sem|function* g() { yield⏎a }
+sem|function* g() { yield⏎* a }
+sem|function* g() { yield *⏎a }
+sem|function* g() { yield* }
+sem|function* g() { yield* yield a }
+sem|function* g() { yield yield a }
+sem|function* g() { yield ? a : b }
+sem|function* g() { (yield) ? a : b }
+sem|function* g() { yield a ? b : c }
+sem|function* g() { a ? yield : yield }
+sem|function* g() { a ? yield b : yield c }
+sem|function* g() { yield + 1 }
+sem|function* g() { 1 + yield }
+sem|function* g() { 1 + (yield) }
+sem|function* g() { yield in a }
+sem|function* g() { yield = 1 }
+sem|function* g() { yield.a }
+sem|function* g() { (yield).a = 1 }
+sem|function* g() { [yield, yield a] }
+sem|function* g() { ({a: yield, b: yield 1}) }
+sem|function* g() { f(yield, yield a, ...yield) }
+sem|function* g() { `${yield}` }
+sem|function* g() { yield /a/g }
+sem|function* g() { yield => 1 }
+sem|function* g() { var yield }
+sem|function* g() { typeof yield }
+sem|function* g() { typeof (yield) }
+sem|function* g() { new yield }
+sem|function* g() { yield new a }
+sem|function* g() { a = yield b }
+sem|function* g() { a += yield }
+sem|function* g() { function h() { yield } }
+s|function* g() { function h() { yield } }
+sem|function* g() { class A { [yield]() {} } }
+sem|function* g() { class A { a = yield } }
+sem|function* g() { class A extends (yield) {} }
+sem|function* g() { class A extends yield {} }
+sem|({ *a() { yield b } })
+sem|({ a() { yield b } })
+sem|({ get a() { yield b } })
+sem|function f() { new.target; () => new.target; { new.target } }
+sem|new.target
+sem|() => new.target
+sem|{ new.target }
+sem|class A { a = new.target; static b = new.target; static { new.target } m() { new.target } }
+sem|class A { [new.target] }
+sem|class A extends new.target {}
+sem|({ m() { new.target }, get a() { return new.target } })
+sem|function f(a = new.target) {}
+sem|(a = new.target) => 1
+sem|function f() { new.a }
+sem|function f() { new. target }
+sem|function f() { new⏎.target }
+sem|function f() { new.target() ; new new.target; new.target.a; new.target`a` }
+sem|function f() { new.target => 1 }
+
+## Clases
+sem|class A
+sem|class {}
+sem|class A {
+sem|class A extends {}
+sem|class A extends B
+sem|class A extends B, C {}
+sem|class A extends a.b.c {}
+sem|class A extends a() {}
+sem|class A extends a?.b {}
+sem|class A extends (a, b) {}
+sem|class A extends a, b {}
+sem|class A extends a + b {}
+sem|class A extends -a {}
+sem|class A extends a => b {}
+sem|class A extends (a => b) {}
+sem|class A extends () => {} {}
+sem|class A extends async () => {} {}
+sem|class A extends a = b {}
+sem|class A extends class {} {}
+sem|class A extends function () {} {}
+sem|class A extends new B {}
+sem|class A extends new B() {}
+sem|class A extends null {}
+sem|class A extends {} {}
+sem|class A extends [] {}
+sem|class A extends `a` {}
+sem|class A extends a`b` {}
+sem|class A extends a ? b : c {}
+sem|class A extends typeof a {}
+sem|class A extends super.a {}
+sem|class A extends this {}
+sem|(class extends B {})
+sem|(class A extends A {})
+sem|class A { constructor() {} constructor() {} }
+sem|class A { constructor() {} "constructor"() {} }
+sem|class A { constructor() {} static constructor() {} }
+sem|class A { constructor() {} ["constructor"]() {} }
+sem|class A { 'constructor'() {} }
+sem|class A { get constructor() {} }
+sem|class A { set constructor(a) {} }
+sem|class A { *constructor() {} }
+sem|class A { async constructor() {} }
+sem|class A { async *constructor() {} }
+sem|class A { static get constructor() {} static *constructor2() {} }
+sem|class A { static async constructor() {} }
+sem|class A { constructor }
+sem|class A { constructor = 1 }
+sem|class A { "constructor" = 1 }
+sem|class A { static constructor }
+sem|class A { static "constructor" = 1 }
+sem|class A { [constructor] = 1; ["constructor"] = 2 }
+sem|class A { static prototype }
+sem|class A { static prototype = 1 }
+sem|class A { static "prototype" = 1 }
+sem|class A { static prototype() {} }
+sem|class A { static get prototype() {} }
+sem|class A { static *prototype() {} }
+sem|class A { static ["prototype"] = 1 }
+sem|class A { prototype = 1; prototype() {} }
+sem|class A { con\u0073tructor() {} constructor() {} }
+sem|class A { static protot\u0079pe() {} }
+sem|class A { get a() {} set a(b) {} get a() {} }
+sem|class A { get a(b) {} }
+sem|class A { set a() {} }
+sem|class A { set a(b, c) {} }
+sem|class A { set a(b, ) {} }
+sem|class A { set a(...b) {} }
+sem|class A { set a(b, ...c) {} }
+sem|class A { set a({b}) {} set c(d = 1) {} }
+sem|class A { get a(...b) {} }
+sem|({ get a(b) {} })
+sem|({ set a() {} })
+sem|({ set a(b, c) {} })
+sem|({ set a(...b) {} })
+sem|({ get a })
+sem|({ get a: 1 })
+sem|({ get: 1, set, async, get() {}, set() {}, async() {} })
+sem|({ get *a() {} })
+sem|({ async get a() {} })
+sem|({ async⏎a() {} })
+sem|({ async *a() {} })
+sem|({ async a: 1 })
+sem|({ async a })
+sem|({ *a: 1 })
+sem|({ *a })
+sem|({ * })
+sem|({ *get a() {} })
+sem|({ static a() {} })
+sem|({ #a: 1 })
+sem|({ #a() {} })
+sem|({ a() {} b() {} })
+sem|({ a() => {} })
+sem|({ function a() {} })
+sem|({ async 1() {}, *"a"() {}, get [b]() {}, set 1(c) {} })
+sem|class A { #a }
+sem|class A { #a; #a }
+sem|class A { #a; #a() {} }
+sem|class A { #a() {} #a() {} }
+sem|class A { get #a() {} set #a(b) {} }
+sem|class A { set #a(b) {} get #a() {} }
+sem|class A { get #a() {} get #a() {} }
+sem|class A { get #a() {} set #a(b) {} #a }
+sem|class A { get #a() {} set #a(b) {} set #a(b) {} }
+sem|class A { static get #a() {} set #a(b) {} }
+sem|class A { static #a; #a }
+sem|class A { static get #a() {} static set #a(b) {} }
+sem|class A { #constructor }
+sem|class A { #constructor() {} }
+sem|class A { get #constructor() {} }
+sem|class A { static #constructor = 1 }
+sem|class A { #prototype; static #b }
+sem|class A { static #prototype }
+sem|class A { # a }
+sem|class A { #1 }
+sem|class A { #\u0061; m() { this.#a } }
+sem|class A { #if; #let; #await; m() { this.#if } }
+sem|class A { #a; m() { this.#b } }
+sem|class A { m() { this.#a } #a }
+sem|class A { #a; m() { delete this.#a } }
+sem|class A { #a; m() { delete this.#a.b } }
+sem|class A { #a; m() { delete this.b.#a } }
+sem|class A { #a; m() { delete ((this.#a)) } }
+sem|class A { #a; m() { delete this?.#a } }
+sem|class A { #a; m() { delete (a, this.#a) } }
+sem|class A { #a; m() { delete this.#a() } }
+sem|class A { #a; m() { this?.#a; this?.b.#a; this.b?.#a.c } }
+sem|class A { #a; m() { super.#a } }
+sem|class A { #a; m() { #a } }
+sem|class A { #a; m() { #a in this } }
+sem|class A { #a; m() { #a in #a in this } }
+sem|class A { #a; m() { (#a) in this } }
+sem|class A { #a; m() { #a + 1 } }
+sem|class A { #a; m() { 1 + #a in this } }
+sem|class A { #a; m() { a = #a in this } }
+sem|class A { #a; m() { !#a in this } }
+sem|class A { #a; m() { #a in this && 1 } }
+sem|class A { #a; m() { 1 && #a in this } }
+sem|class A { #a; m() { 1 < #a in this } }
+sem|class A { #a; m() { 1 == #a in this } }
+sem|class A { #a; m() { #a in this in this } }
+sem|class A { #a; m() { #a in this == 1 } }
+sem|class A { #a; m() { #a in a => 1 } }
+sem|class A { #a; m() { #a in () => 1 } }
+sem|class A { #a; m() { for (#a in this; ; ) ; } }
+sem|class A { #a; m() { for (#a in this) ; } }
+sem|class A { #a; m() { for (#a of this) ; } }
+sem|class A { #a; m() { #a = 1 } }
+sem|class A { #a; m() { ({ #a: 1 }) } }
+sem|class A { #a; m() { ({ #a }) } }
+sem|class A { #a; m() { ({ #a: b } = this) } }
+sem|class A { #a; m() { var { #a: b } = this } }
+sem|class A { #a; m() { ({ a: this.#a } = 1); [this.#a] = 1; this.#a++; this.#a ||= 1 } }
+sem|class A { #a; m() { class B { m() { this.#a } } } }
+sem|class A { m() { class B { #a } this.#a } }
+sem|class A { #a; m() { class B extends A.#a {} } }
+sem|class A { #a; m() { class B { [this.#a] } } }
+sem|class A { [this.#a]; #a }
+sem|class A extends B.#a { #a }
+sem|class A { #a = this.#b; #b }
+sem|class A { static { this.#a } static #a }
+sem|class A { #a; m() { function f() { this.#a } () => this.#a } }
+sem|this.#a
+sem|#a in b
+sem|function f() { this.#a }
+sem|({ m() { this.#a } })
+sem|class A { a = arguments }
+sem|class A { a = () => arguments }
+sem|class A { a = function () { arguments } }
+sem|class A { a = { m() { arguments } } }
+sem|class A { a = class { [arguments] } }
+sem|class A { a = class { b = arguments } }
+sem|class A { static a = arguments }
+sem|class A { [arguments] = 1 }
+sem|class A { static { arguments } }
+sem|class A { static { () => arguments } }
+sem|class A { static { function f() { arguments } } }
+sem|class A { static { var arguments } }
+sem|class A { static { ({ arguments: 1 }).arguments } }
+sem|class A { static { ({ arguments }) } }
+sem|class A { static { arguments: 1 } }
+sem|class A { static { arguments: while (1) break arguments } }
+sem|class A { static { a: while (1) break arguments } }
+sem|class A { static { let arguments } }
+sem|class A { static { function arguments() {} } }
+sem|class A { static { (function arguments() {}) } }
+sem|class A { static { class arguments {} } }
+sem|class A { static { arguments => 1 } }
+sem|class A { static { (arguments) => 1 } }
+sem|class A { static { ({arguments}) => 1 } }
+sem|class A { static { function f(arguments) {} } }
+sem|class A { static { [arguments] = 1 } }
+sem|class A { static { try {} catch (arguments) {} } }
+sem|class A { static { a.arguments } }
+sem|class A { a = arguments => 1 }
+sem|class A { a = function arguments() {} }
+sem|class A { a = function (arguments) {} }
+s|function f() { "use strict"; arguments: 1 }
+s|arguments: while (1) { while (1) { continue arguments } }
+s|function f() { arguments: while (1) break arguments; () => { arguments: 1 } }
+sem|class A { a = eval; static b = "arguments".arguments }
+sem|class A { a = await }
+s|class A { a = await }
+m|class A { a = await }
+s|class A { static { await } }
+s|class A { static { var await } }
+s|class A { static { await: 1 } }
+s|class A { static { let await } }
+s|class A { static { function await() {} } }
+s|class A { static { function f() { await } } }
+s|class A { static { () => await } }
+s|class A { static { await => 1 } }
+s|class A { static { (await) => 1 } }
+s|class A { static { async () => await a } }
+s|class A { static { ({ await }) } }
+s|class A { static { ({ await: 1 }).await } }
+s|class A { static { class await {} } }
+s|class A { static { (function await() {}) } }
+s|class A { static { class B { [await] } } }
+s|class A { static { class B { a = await } } }
+s|class A { static a = await }
+s|class A { a = await }
+s|class A { b; static a = await }
+s|async function f() { class A { a = await } }
+s|async function f() { class A { a = await b } }
+s|async function f() { class A { [await a] = 1 } }
+s|async function f() { class A { static { await a } } }
+s|async function f() { class A { static { await } } }
+s|async function f() { class A extends (await a) {} }
+s|function* g() { class A { a = yield } }
+sem|class A { static { let a; let a } }
+sem|class A { static { let a; var a } }
+sem|class A { static { function a() {} function a() {} } }
+sem|class A { static { function a() {} let a } }
+sem|class A { static { let a } static { let a } }
+sem|class A { static { super() } }
+sem|class A extends B { static { super() } }
+sem|class A { static { super.a } }
+sem|class A { static { this } static {} static {} }
+sem|class A { a = super.b; static c = super.d }
+sem|class A { a = super() }
+sem|class A extends B { a = super() }
+sem|class A extends B { a = () => super() }
+sem|class A { static async { } }
+sem|class A { static {} () {} }
+sem|class A { static { a b } }
+sem|class A { static {
+s|class A { a = 010 }
+s|class A { m() { with (a) b } }
+s|class A { m() { eval = 1 } }
+s|class A extends (function () { with (a) b }) {}
+s|(class { [010] })
+
+sem|class A { static { async () => await 1 } }
+sem|class A { static { async function f() { await 1 } } }
+sem|class A { static { class await {} } }
+sem|class A { static { ({await}) } }
+sem|class A { static { ({await: 1}) } }
+sem|class A { static { for await (a of b) ; } }
+sem|class A { #a; m() { class B { #b; m() { this.#a; this.#b } } } }
+sem|class A { #a; m() { class B { #b; m() { this.#a; this.#b; this.#c } } } }
+sem|class A { m() { this.#z; class B { m() { this.#y; class C { #y; m() { this.#x; this.#y } } } } } }
+sem|class A { m() { class B { m() { this.#y } } class C { m() { this.#x; this.#y } } this.#x } }
+sem|class A { #x; m() { class B { m() { this.#x } } class C { m() { this.#x } #x } } }
+
+## `super`
+sem|super()
+sem|super.a
+sem|super
+sem|super[a]
+sem|function f() { super.a }
+sem|function f() { super() }
+sem|() => super.a
+sem|({ m() { super.a; super[a]; super.a(); super.a = 1; super.a++; delete super.a } })
+sem|({ m() { super() } })
+sem|({ m() { () => super.a } })
+sem|({ m() { () => { () => super.a } } })
+sem|({ m() { function f() { super.a } } })
+sem|({ m: function () { super.a } })
+sem|({ m: () => super.a })
+sem|({ get a() { return super.a }, set a(b) { super.a = b } })
+sem|({ m(a = super.b) {} })
+sem|({ m() { super } })
+sem|({ m() { super?.a } })
+sem|({ m() { super?.() } })
+sem|({ m() { super.a?.b } })
+sem|({ m() { new super.a } })
+sem|({ m() { new super.a() } })
+sem|({ m() { new super } })
+sem|({ m() { new super() } })
+sem|({ m() { super.a`b` } })
+sem|({ m() { [super.a] = 1; ({ b: super.a } = 1); for (super.a of b) ; } })
+sem|({ m() { super.if } })
+sem|({ m() { super.⏎a } })
+sem|({ m() { super = 1 } })
+sem|({ m() { (super).a } })
+sem|({ [super.a]: 1 })
+sem|({ m() { ({ [super.a]: 1 }) } })
+sem|class A { constructor() { super() } }
+sem|class A { constructor() { super.a } }
+sem|class A extends B { constructor() { super() } }
+sem|class A extends B { constructor() { () => super() } }
+sem|class A extends B { constructor() { function f() { super() } } }
+sem|class A extends B { constructor() { ({ m() { super() } }) } }
+sem|class A extends B { constructor(a = super()) {} }
+sem|class A extends B { m() { super() } }
+sem|class A extends B { static constructor() { super() } }
+sem|class A extends B { get a() { super() } }
+sem|class A extends B { constructor() { super().a; super()(); super() + 1 } }
+sem|class A extends B { constructor() { new super() } }
+sem|class A extends B { constructor() { new (super()) } }
+sem|class A extends B { constructor() { new (super())(a) } }
+sem|class A extends B { constructor() { new ((super()).a) } }
+sem|class A extends B { constructor() { super()++ } }
+sem|class A extends B { constructor() { super() = 1 } }
+sem|class A extends B { constructor() { super(...a, b) } }
+sem|class A extends B { constructor() { super(a b) } }
+sem|class A extends B { constructor() { super?.() } }
+sem|class A extends B { constructor() { class C { [super()] } } }
+sem|class A extends B { constructor() { class C { a = super() } } }
+sem|class A extends B { constructor() { class C extends super() {} } }
+sem|class A { [super.a] }
+sem|class A extends B { static m() { super.a } }
+
+## Operadores
+sem|a ** b ** c
+sem|-a ** b
+sem|(-a) ** b
+sem|-(a ** b)
+sem|a ** -b
+sem|+a ** b
+sem|!a ** b
+sem|~a ** b
+sem|typeof a ** b
+sem|void a ** b
+sem|delete a.b ** c
+sem|++a ** b
+sem|a++ ** b
+sem|a ** b++
+sem|a **= b
+sem|a * -b ** c
+sem|a * (-b) ** c
+sem|a ?? b ?? c
+sem|a ?? b || c
+sem|a || b ?? c
+sem|a && b ?? c
+sem|a ?? b && c
+sem|(a ?? b) || c
+sem|a ?? (b || c)
+sem|a ?? b | c
+sem|a | b ?? c
+sem|a ?? b ? c : d
+sem|a || b && c || d
+sem|a ? b
+sem|a ? b :
+sem|a ? : b
+sem|a ? b, c : d
+sem|a ? b : c, d
+sem|a ?.5 : 1
+sem|a?.5:1
+sem|a?.b
+sem|a ?. b
+sem|a ? .b : c
+sem|a?.[b]
+sem|a?.(b)
+sem|a?.b.c?.d[e]?.[f]?.(g)
+sem|a?.
+sem|a?.1
+sem|a?.b?.
+sem|a?.new
+sem|new a?.b
+sem|new a?.b()
+sem|new (a?.b)
+sem|new a()?.b
+sem|a?.b => 1
+sem|a?.#b
+sem|a < b > c
+sem|a < b <= c >= d
+sem|a == b === c != d !== e
+sem|a << b >> c >>> d
+sem|a <<= b >>= c >>>= d
+sem|a & b | c ^ d
+sem|a instanceof b instanceof c
+sem|a in b in c
+sem|a in
+sem|in a
+sem|a +
+sem|+
+sem|a *
+sem|* a
+sem|a % b %
+sem|a ! b
+sem|a !
+sem|!!!a
+sem|- - a
+sem|+-+-a
+sem|typeof typeof a
+sem|typeof
+sem|void
+sem|delete
+s|delete a
+e|delete a
+e|delete (a)
+e|delete ((a))
+e|delete a.b
+e|delete a[b]
+e|delete a()
+e|delete (a, b)
+e|delete (a.b)
+e|delete this
+e|delete 1
+e|delete eval
+e|delete a?.b
+e|delete (() => {})
+e|typeof delete a
+sem|a => 1 + 1
+sem|(a, b
+sem|(a
+sem|(
+sem|)
+sem|a)
+sem|a]
+sem|a}
+sem|{
+sem|}
+sem|[
+sem|[a
+sem|[a b]
+sem|[a, b
+sem|f(
+sem|f(a
+sem|f(a,
+sem|f(a b)
+sem|f(a, b
+sem|f(a, , b)
+sem|f(, a)
+sem|f(a, )
+sem|f(...a)
+sem|f(...a, ...b, )
+sem|f(...)
+sem|f(a; b)
+sem|f(a = 1)
+sem|f(a => b, c)
+sem|new f(a b)
+sem|new f(a
+sem|new
+sem|new a.
+sem|new.
+sem|a.
+sem|a[
+sem|a[]
+sem|a[b
+sem|a[b, c]
+sem|a[b c]
+sem|(a b)
+sem|(a; b)
+sem|((a)
+sem|(a))
+sem|if a
+sem|if (a
+sem|if ()
+sem|while a b
+sem|a = 
+sem|= a
+sem|a = = b
+sem|a == = b
+sem|a =! b
+sem|a =+ b
+sem|a = b c
+sem|=> a
+sem|a => 
+sem|a =>
+sem|... a
+sem|a ... b
+sem|a ; b ;; c
+sem|, a
+sem|a ,
+sem|a : b : c
+sem|: a
+sem|. a
+sem|.. a
+sem|a..b
+sem|a?b?c:d:e
+sem|a ? b ? c : d
+sem|new.target.a
+sem|import
+sem|import a
+sem|export
+sem|export a
+
+## `import()` e `import.meta`
+sem|import()
+sem|import(...a)
+sem|import(a, ...b)
+sem|import(a, b, c)
+sem|import(a b)
+sem|import(a
+sem|import(, a)
+sem|import(a)(b)
+sem|import(a).then(b)
+sem|import(a) ? b : c
+sem|import⏎(a)
+sem|import(a => b)
+sem|import(a, b => c)
+sem|import(a in b)
+sem|new import(a)
+sem|new (import(a))
+sem|new (import(a))(b)
+sem|new import(a).b
+sem|new import(a b)
+sem|new import.meta
+sem|new import.meta.a()
+sem|import.a
+sem|import.meta
+sem|import.meta.a; import.meta?.b; import.meta()
+sem|import.m\u0065ta
+sem|import . meta
+sem|import⏎.⏎meta
+sem|() => import.meta
+sem|function f() { return import.meta }
+sem|import.meta => 1
+sem|import.meta++
+sem|typeof import.meta
+sem|delete import.meta.a
+sem|typeof import(a)
+sem|delete import(a)
+sem|import(a)++
+
+## Módulos
+m|import a from "m"
+m|import a from "m"; import { b } from "m"; import * as c from "m"
+m|import a, { b, c as d } from "m"
+m|import a, * as b from "m"
+m|import * as a, b from "m"
+m|import { a }, b from "m"
+m|import a, b from "m"
+m|import {} from "m"
+m|import { a, } from "m"
+m|import { , } from "m"
+m|import { a, , b } from "m"
+m|import { a b } from "m"
+m|import "m"
+m|import 'm';
+m|import "m" "n"
+m|import "m"⏎import "n"
+m|import a "m"
+m|import a from m
+m|import a from
+m|import a from `m`
+m|import a
+m|import {
+m|import { a
+m|import { a }
+m|import { a } from
+m|import *
+m|import * from "m"
+m|import * as from "m"
+m|import * as "a" from "m"
+m|import { default as a } from "m"
+m|import { default } from "m"
+m|import { if as a } from "m"
+m|import { if } from "m"
+m|import { a as if } from "m"
+m|import { a as a } from "m"
+m|import { as } from "m"
+m|import { as as as } from "m"
+m|import { as as } from "m"
+m|import { "a b" as c } from "m"
+m|import { "a b" } from "m"
+m|import { "a" as "b" } from "m"
+m|import { a as "b" } from "m"
+m|import { "\ud800" as a } from "m"
+m|import { "\ud83d\ude00" as a } from "m"
+m|import { 1 as a } from "m"
+m|import { a.b } from "m"
+m|import { [a] } from "m"
+m|import { type a } from "m"
+m|import from "m"
+m|import from from "m"
+m|import as from "m"; import { from } from "m"
+m|import let from "m"
+m|import { let } from "m"
+m|import { a as let } from "m"
+m|import await from "m"
+m|import { await } from "m"
+m|import { await as a } from "m"
+m|import eval from "m"
+m|import { eval } from "m"
+m|import { a as arguments } from "m"
+m|import * as eval from "m"
+m|import yield from "m"
+m|import async from "m"; import { get, set, of } from "m"
+m|import a from "m"; let a
+m|import a from "m"; var a
+m|import { a } from "m"; function a() {}
+m|import a, { a } from "m"
+m|import { a, a } from "m"
+m|import { a, b as a } from "m"
+m|import * as a from "m"; import { a } from "m"
+m|import a from "m"; { let a }
+m|import a from "m"; { var a }
+m|import a from "m"; a = 1
+m|{ import a from "m" }
+m|if (a) import "m"
+m|function f() { import "m" }
+m|a: import "m"
+m|() => { import "m" }
+m|import a from "m" with { type: "json" }
+m|import a from "m" with { type: "json", }
+m|import a from "m" with {}
+m|import a from "m" with { "type": "json", a: "b" }
+m|import a from "m" with { type: "json", type: "css" }
+m|import a from "m" with { type: "json", "type": "css" }
+m|import a from "m" with { type: json }
+m|import a from "m" with { type }
+m|import a from "m" with { 1: "a" }
+m|import a from "m" with { if: "a" }
+m|import a from "m" with { [a]: "b" }
+m|import a from "m" with { a: "b" c: "d" }
+m|import a from "m" with
+m|import a from "m"⏎with { a: "b" }
+m|import "m" with { type: "json" }
+m|import a from "m" assert { type: "json" }
+m|import "m"⏎(a)
+m|import("m")⏎import "n"
+m|import.meta⏎import "n"
+m|im\u0070ort "m"
+m|import a fr\u006fm "m"
+m|import * \u0061s a from "m"
+m|import { a \u0061s b } from "m"
+m|export {}
+m|export {};
+m|export { a }; var a
+m|export { a }; let a
+m|export { a }; function a() {}
+m|export { a }; class a {}
+m|export { a }; import a from "m"
+m|export { a }; { var a }
+m|export { a }; { let a }
+m|export { a }; { function a() {} }
+m|export { a }; function f() { var a }
+m|export { a }; function f(a) {}
+m|export { a }
+m|export { a, b }; var a
+m|export { a, a }; var a
+m|export { a as b, a as c }; var a
+m|export { a as b, c as b }; var a, c
+m|export { a as default }; var a
+m|export { a as default }; export default 1; var a
+m|export { default }
+m|export { default } from "m"
+m|export { default as a } from "m"
+m|export { a as default } from "m"
+m|export { if }
+m|export { if as a }
+m|export { if } from "m"
+m|export { a as if }; var a
+m|export { let }
+m|export { await }
+m|export { yield }
+m|export { interface }
+m|export { eval }
+m|export { eval }; var a
+m|export { a as eval }; var a
+m|export { "a" }
+m|export { "a" as b }
+m|export { a as "b c" }; var a
+m|export { a as "b", c as "b" }; var a, c
+m|export { a as "\ud800" }; var a
+m|export { "a" } from "m"
+m|export { "a" as "b" } from "m"
+m|export { a as "a" } from "m"
+m|export { a, } from "m"
+m|export { , }
+m|export { a b }
+m|export { a } from
+m|export { a } from m
+m|export { a } "m"
+m|export { a as } from "m"
+m|export { 1 }
+m|export { a.b }
+m|export { a }⏎from "m"
+m|export { a } b; var a
+m|export { a }⏎b; var a
+m|export *
+m|export * from
+m|export * from "m"
+m|export * from "m"; export * from "n"
+m|export * as a from "m"
+m|export * as "a b" from "m"
+m|export * as default from "m"
+m|export * as if from "m"
+m|export * as a from "m"; export * as a from "m"
+m|export * as a from "m"; export let a
+m|export * as "\ud800" from "m"
+m|export * as 1 from "m"
+m|export * as from "m"
+m|export *, a from "m"
+m|export * from "m" with { type: "json" }
+m|export { a } from "m" with { type: "json" }
+m|export { a } with { type: "json" }; var a
+m|export var a, b = 1
+m|export let a, b
+m|export const a = 1
+m|export const a
+m|export const { a, b: [c, ...d] } = e
+m|export var a; var a
+m|export var a; export var a
+m|export var a; export { a }
+m|export let a; let a
+m|export let a; export { a as b }
+m|export function f() {}
+m|export function f() {} f()
+m|export function () {}
+m|export function* f() {}
+m|export async function f() {}
+m|export async function* f() {}
+m|export async⏎function f() {}
+m|export async () => {}
+m|export async
+m|export class A {}
+m|export class {}
+m|export class A {} export class A {}
+m|export function f() {} export function f() {}
+m|export function f() {} function f() {}
+m|export default 1
+m|export default 1;
+m|export default 1; export default 2
+m|export default a = 1
+m|export default a, b
+m|export default (a, b)
+m|export default { a: 1 }
+m|export default [1]
+m|export default
+m|export default;
+m|export default var a
+m|export default let a
+m|export default let
+m|export default const a = 1
+m|export default function () {}
+m|export default function () {} a
+m|export default function () {}()
+m|export default function () {}⏎(a)
+m|export default (function () {})()
+m|export default function f() {}
+m|export default function f() {} f()
+m|export default function f() {} let f
+m|export default function f() {} export { f }
+m|export default function* () {}
+m|export default function* f() {}
+m|export default async function () {}
+m|export default async function f() {}
+m|export default async function* () {}
+m|export default async⏎function f() {}
+m|export default async () => {}
+m|export default async a => a
+m|export default async (a)
+m|export default async
+m|export default async; var async
+m|export default a => a
+m|export default () => {}
+m|export default () => {} a
+m|export default class {}
+m|export default class A {}
+m|export default class A {} let A
+m|export default class A {} new A
+m|export default class extends A {}
+m|export default class {} a
+m|export default class {}⏎a
+m|export default class {}.a
+m|export default await a
+m|export default yield
+m|export default from "m"
+m|export default a in b
+m|export default a from "m"
+m|export 1
+m|export a = 1
+m|export "a"
+m|export a, b
+m|export (a)
+m|export if (a) b
+m|export import a from "m"
+m|export export var a
+m|{ export var a }
+m|if (a) export var b
+m|function f() { export var a }
+m|() => { export default 1 }
+m|class A { static { export var a } }
+m|export var a = 1⏎export var b = 2
+m|exp\u006frt var a
+m|export { a \u0061s b }; var a
+m|export default clas\u0073 {}
+m|return
+m|with (a) b
+m|010
+m|"\01"
+m|delete a
+m|eval = 1
+m|new.target
+m|super.a
+m|this; arguments; undefined
+m|function f(a, a) {}
+m|let a; let a
+m|let a; var a
+m|function a() {} var a
+m|function a() {} function a() {}
+m|function a() {} let a
+m|var a; function a() {}
+m|async function f() {} var f
+m|var await2, async, of, get
+s|import a from "m"
+s|import "m"
+s|import { a } from "m"
+s|import * as a from "m"
+s|import.meta
+s|export var a
+s|export default 1
+s|export { a }
+s|{ import "m" }
+s|{ export var a }

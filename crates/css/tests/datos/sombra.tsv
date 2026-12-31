@@ -1,0 +1,290 @@
+:host { z-index: 1 }	:host { z-index: 2 }	:host { z-index: 3 }	7:2 13:3	
+:host(.a) { z-index: 1 }	:host(.a) { z-index: 2 }	:host(.a) { z-index: 3 }	7:2 13:3	
+:host(.grande) { z-index: 1 }	:host(.grande) { z-index: 2 }	:host(.grande) { z-index: 3 }	7:2	
+:host(x-caja) { z-index: 1 }	:host(x-caja) { z-index: 2 }	:host(x-caja) { z-index: 3 }	7:2	
+:host(x-hoja, x-caja) { z-index: 1 }	:host(x-hoja, x-caja) { z-index: 2 }	:host(x-hoja, x-caja) { z-index: 3 }		
+:host(:not(.grande)) { z-index: 1 }	:host(:not(.grande)) { z-index: 2 }	:host(:not(.grande)) { z-index: 3 }	13:3	
+:host([title]) { z-index: 1 }	:host([title]) { z-index: 2 }	:host([title]) { z-index: 3 }	7:2	
+:host(.cuerpo x-caja) { z-index: 1 }	:host(.cuerpo x-caja) { z-index: 2 }	:host(.cuerpo x-caja) { z-index: 3 }		
+:host() { z-index: 1 }	:host() { z-index: 2 }	:host() { z-index: 3 }		
+:host-context(.cuerpo) { z-index: 1 }	:host-context(.cuerpo) { z-index: 2 }	:host-context(.cuerpo) { z-index: 3 }	7:2 13:3	
+:host-context(x-caja) { z-index: 1 }	:host-context(x-caja) { z-index: 2 }	:host-context(x-caja) { z-index: 3 }	7:2 13:3	
+:host-context(.grande) { z-index: 1 }	:host-context(.grande) { z-index: 2 }	:host-context(.grande) { z-index: 3 }	7:2 13:3	
+:host-context(#marco) { z-index: 1 }	:host-context(#marco) { z-index: 2 }	:host-context(#marco) { z-index: 3 }	13:3	
+:host-context(html) { z-index: 1 }	:host-context(html) { z-index: 2 }	:host-context(html) { z-index: 3 }	7:2 13:3	
+:host.a { z-index: 1 }	:host.a { z-index: 2 }	:host.a { z-index: 3 }		
+.a:host { z-index: 1 }	.a:host { z-index: 2 }	.a:host { z-index: 3 }		
+*:host { z-index: 1 }	*:host { z-index: 2 }	*:host { z-index: 3 }		
+x-caja:host { z-index: 1 }	x-caja:host { z-index: 2 }	x-caja:host { z-index: 3 }		
+:host#caja { z-index: 1 }	:host#caja { z-index: 2 }	:host#caja { z-index: 3 }		
+:host[title] { z-index: 1 }	:host[title] { z-index: 2 }	:host[title] { z-index: 3 }		
+:host:hover { z-index: 1 }	:host:hover { z-index: 2 }	:host:hover { z-index: 3 }		
+:host:defined { z-index: 1 }	:host:defined { z-index: 2 }	:host:defined { z-index: 3 }		
+:host:first-child { z-index: 1 }	:host:first-child { z-index: 2 }	:host:first-child { z-index: 3 }		
+:host:not(.b) { z-index: 1 }	:host:not(.b) { z-index: 2 }	:host:not(.b) { z-index: 3 }		
+:host:not(:host) { z-index: 1 }	:host:not(:host) { z-index: 2 }	:host:not(:host) { z-index: 3 }		
+:host:is(.a) { z-index: 1 }	:host:is(.a) { z-index: 2 }	:host:is(.a) { z-index: 3 }		
+:host:is(:host) { z-index: 1 }	:host:is(:host) { z-index: 2 }	:host:is(:host) { z-index: 3 }	7:2 13:3	
+:host:where(:host(.a), b) { z-index: 1 }	:host:where(:host(.a), b) { z-index: 2 }	:host:where(:host(.a), b) { z-index: 3 }	7:2 13:3	
+:host:has(p) { z-index: 1 }	:host:has(p) { z-index: 2 }	:host:has(p) { z-index: 3 }	7:2	
+:host:has(> div) { z-index: 1 }	:host:has(> div) { z-index: 2 }	:host:has(> div) { z-index: 3 }	7:2	
+:host:has(#fondo) { z-index: 1 }	:host:has(#fondo) { z-index: 2 }	:host:has(#fondo) { z-index: 3 }	13:3	
+:host:has(u) { z-index: 1 }	:host:has(u) { z-index: 2 }	:host:has(u) { z-index: 3 }		
+:has(p) { z-index: 1 }	:has(p) { z-index: 2 }	:has(p) { z-index: 3 }	8:2	
+:host:host(.a) { z-index: 1 }	:host:host(.a) { z-index: 2 }	:host:host(.a) { z-index: 3 }	7:2 13:3	
+:is(:host) { z-index: 1 }	:is(:host) { z-index: 2 }	:is(:host) { z-index: 3 }	7:2 13:3	
+:is(:host, .c) { z-index: 1 }	:is(:host, .c) { z-index: 2 }	:is(:host, .c) { z-index: 3 }	6:1 7:2 10:2 13:3 16:3 17:2 20:1 21:1 23:1	
+:where(:host, .c) { z-index: 1 }	:where(:host, .c) { z-index: 2 }	:where(:host, .c) { z-index: 3 }	6:1 7:2 10:2 13:3 16:3 17:2 20:1 21:1 23:1	
+:not(:host) { z-index: 1 }	:not(:host) { z-index: 2 }	:not(:host) { z-index: 3 }	0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:2 9:2 10:2 11:2 13:2 14:3 15:3 16:3 17:2 18:2 19:2 20:1 21:1 23:1 24:1	
+:not(.c) { z-index: 1 }	:not(.c) { z-index: 2 }	:not(.c) { z-index: 3 }	0:1 1:1 2:1 3:1 4:1 5:1 7:1 8:2 9:2 11:2 13:2 14:3 15:3 18:2 19:2 24:1	
+:not(p) { z-index: 1 }	:not(p) { z-index: 2 }	:not(p) { z-index: 3 }	0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:2 9:2 11:2 13:2 14:3 15:3 16:3 17:2 18:2 19:2 20:1 21:1 23:1 24:1	
+* { z-index: 1 }	* { z-index: 2 }	* { z-index: 3 }	0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:2 9:2 10:2 11:2 13:2 14:3 15:3 16:3 17:2 18:2 19:2 20:1 21:1 23:1 24:1	
+.a { z-index: 1 }	.a { z-index: 2 }	.a { z-index: 3 }	5:1 7:1 8:2 13:2 14:3 19:2 21:1 24:1	
+.c { z-index: 1 }	.c { z-index: 2 }	.c { z-index: 3 }	6:1 10:2 16:3 17:2 20:1 21:1 23:1	
+div { z-index: 1 }	div { z-index: 2 }	div { z-index: 3 }	5:1 8:2	
+x-caja { z-index: 1 }	x-caja { z-index: 2 }	x-caja { z-index: 3 }	7:1 24:1	
+x-hoja { z-index: 1 }	x-hoja { z-index: 2 }	x-hoja { z-index: 3 }	13:2	
+#marco { z-index: 1 }	#marco { z-index: 2 }	#marco { z-index: 3 }	8:2	
+:host > div { z-index: 1 }	:host > div { z-index: 2 }	:host > div { z-index: 3 }	8:2	
+:host > hr { z-index: 1 }	:host > hr { z-index: 2 }	:host > hr { z-index: 3 }	19:2	
+:host > * { z-index: 1 }	:host > * { z-index: 2 }	:host > * { z-index: 3 }	8:2 14:3 16:3 19:2	
+:host * { z-index: 1 }	:host * { z-index: 2 }	:host * { z-index: 3 }	8:2 9:2 10:2 11:2 13:2 14:3 15:3 16:3 17:2 18:2 19:2	
+:host .c { z-index: 1 }	:host .c { z-index: 2 }	:host .c { z-index: 3 }	10:2 16:3 17:2	
+:host p + slot { z-index: 1 }	:host p + slot { z-index: 2 }	:host p + slot { z-index: 3 }	11:2	
+:host ~ hr { z-index: 1 }	:host ~ hr { z-index: 2 }	:host ~ hr { z-index: 3 }		
+:host + x-caja { z-index: 1 }	:host + x-caja { z-index: 2 }	:host + x-caja { z-index: 3 }		
+:host > :first-child { z-index: 1 }	:host > :first-child { z-index: 2 }	:host > :first-child { z-index: 3 }	8:2 14:3	
+* > div { z-index: 1 }	* > div { z-index: 2 }	* > div { z-index: 3 }	5:1	
+* > * { z-index: 1 }	* > * { z-index: 2 }	* > * { z-index: 3 }	1:1 2:1 3:1 4:1 5:1 6:1 7:1 9:2 10:2 11:2 13:2 15:3 17:2 18:2 20:1 21:1 23:1 24:1	
+:not(:host) > div { z-index: 1 }	:not(:host) > div { z-index: 2 }	:not(:host) > div { z-index: 3 }	5:1	
+.a .c { z-index: 1 }	.a .c { z-index: 2 }	.a .c { z-index: 3 }	6:1 10:2 17:2 20:1 21:1 23:1	
+.a > .c { z-index: 1 }	.a > .c { z-index: 2 }	.a > .c { z-index: 3 }	6:1 10:2 17:2 20:1 21:1 23:1	
+x-caja div { z-index: 1 }	x-caja div { z-index: 2 }	x-caja div { z-index: 3 }		
+body * { z-index: 1 }	body * { z-index: 2 }	body * { z-index: 3 }	5:1 6:1 7:1 20:1 21:1 23:1 24:1	
+body .c { z-index: 1 }	body .c { z-index: 2 }	body .c { z-index: 3 }	6:1 20:1 21:1 23:1	
+:is(:host, div) > p { z-index: 1 }	:is(:host, div) > p { z-index: 2 }	:is(:host, div) > p { z-index: 3 }	10:2	
+:is(:host > div) p { z-index: 1 }	:is(:host > div) p { z-index: 2 }	:is(:host > div) p { z-index: 3 }	10:2	
+:where(:host) p { z-index: 1 }	:where(:host) p { z-index: 2 }	:where(:host) p { z-index: 3 }	10:2	
+:host(.a) > div > .c { z-index: 1 }	:host(.a) > div > .c { z-index: 2 }	:host(.a) > div > .c { z-index: 3 }	10:2	
+:host(.grande) .c { z-index: 1 }	:host(.grande) .c { z-index: 2 }	:host(.grande) .c { z-index: 3 }	10:2 17:2	
+:host-context(.cuerpo) p { z-index: 1 }	:host-context(.cuerpo) p { z-index: 2 }	:host-context(.cuerpo) p { z-index: 3 }	10:2	
+:root { z-index: 1 }	:root { z-index: 2 }	:root { z-index: 3 }	0:1	
+:root * { z-index: 1 }	:root * { z-index: 2 }	:root * { z-index: 3 }	1:1 2:1 3:1 4:1 5:1 6:1 7:1 20:1 21:1 23:1 24:1	
+:scope { z-index: 1 }	:scope { z-index: 2 }	:scope { z-index: 3 }	0:1	
+:scope > div { z-index: 1 }	:scope > div { z-index: 2 }	:scope > div { z-index: 3 }		
+:scope > * { z-index: 1 }	:scope > * { z-index: 2 }	:scope > * { z-index: 3 }	1:1 4:1	
+:first-child { z-index: 1 }	:first-child { z-index: 2 }	:first-child { z-index: 3 }	0:1 1:1 2:1 5:1 6:1 8:2 9:2 14:3 15:3 17:2 20:1	
+:last-child { z-index: 1 }	:last-child { z-index: 2 }	:last-child { z-index: 3 }	0:1 3:1 4:1 6:1 13:2 15:3 16:3 18:2 19:2 23:1 24:1	
+:only-child { z-index: 1 }	:only-child { z-index: 2 }	:only-child { z-index: 3 }	0:1 6:1 15:3	
+:nth-child(1) { z-index: 1 }	:nth-child(1) { z-index: 2 }	:nth-child(1) { z-index: 3 }	0:1 1:1 2:1 5:1 6:1 8:2 9:2 14:3 15:3 17:2 20:1	
+:nth-child(2 of .c) { z-index: 1 }	:nth-child(2 of .c) { z-index: 2 }	:nth-child(2 of .c) { z-index: 3 }	21:1	
+:nth-last-child(1) { z-index: 1 }	:nth-last-child(1) { z-index: 2 }	:nth-last-child(1) { z-index: 3 }	0:1 3:1 4:1 6:1 13:2 15:3 16:3 18:2 19:2 23:1 24:1	
+:first-of-type { z-index: 1 }	:first-of-type { z-index: 2 }	:first-of-type { z-index: 3 }	0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:2 9:2 10:2 13:2 14:3 15:3 16:3 17:2 18:2 19:2 20:1 21:1 23:1	
+:empty { z-index: 1 }	:empty { z-index: 2 }	:empty { z-index: 3 }	2:1 9:2 15:3 18:2 19:2 24:1	
+div:first-child { z-index: 1 }	div:first-child { z-index: 2 }	div:first-child { z-index: 3 }	5:1 8:2	
+p:nth-child(2) { z-index: 1 }	p:nth-child(2) { z-index: 2 }	p:nth-child(2) { z-index: 3 }	10:2	
+hr:last-child { z-index: 1 }	hr:last-child { z-index: 2 }	hr:last-child { z-index: 3 }	19:2	
+hr:nth-child(2) { z-index: 1 }	hr:nth-child(2) { z-index: 2 }	hr:nth-child(2) { z-index: 3 }	19:2	
+div + hr { z-index: 1 }	div + hr { z-index: 2 }	div + hr { z-index: 3 }	19:2	
+div ~ hr { z-index: 1 }	div ~ hr { z-index: 2 }	div ~ hr { z-index: 3 }	19:2	
+slot { z-index: 1 }	slot { z-index: 2 }	slot { z-index: 3 }	9:2 11:2 15:3 18:2	
+slot:empty { z-index: 1 }	slot:empty { z-index: 2 }	slot:empty { z-index: 3 }	9:2 15:3 18:2	
+slot > em { z-index: 1 }	slot > em { z-index: 2 }	slot > em { z-index: 3 }		
+slot * { z-index: 1 }	slot * { z-index: 2 }	slot * { z-index: 3 }		
+:slotted(b) { z-index: 1 }	:slotted(b) { z-index: 2 }	:slotted(b) { z-index: 3 }		
+::slotted(*) { z-index: 1 }	::slotted(*) { z-index: 2 }	::slotted(*) { z-index: 3 }	17:3 20:2 21:2 23:2	
+::slotted(.c) { z-index: 1 }	::slotted(.c) { z-index: 2 }	::slotted(.c) { z-index: 3 }	17:3 20:2 21:2 23:2	
+::slotted(h2) { z-index: 1 }	::slotted(h2) { z-index: 2 }	::slotted(h2) { z-index: 3 }	20:2	
+::slotted(h2, u) { z-index: 1 }	::slotted(h2, u) { z-index: 2 }	::slotted(h2, u) { z-index: 3 }		
+::slotted(:not(.a)) { z-index: 1 }	::slotted(:not(.a)) { z-index: 2 }	::slotted(:not(.a)) { z-index: 3 }	17:3 20:2 23:2	
+::slotted(:first-child) { z-index: 1 }	::slotted(:first-child) { z-index: 2 }	::slotted(:first-child) { z-index: 3 }	17:3 20:2	
+::slotted(:nth-child(2)) { z-index: 1 }	::slotted(:nth-child(2)) { z-index: 2 }	::slotted(:nth-child(2)) { z-index: 3 }	21:2	
+::slotted(:host) { z-index: 1 }	::slotted(:host) { z-index: 2 }	::slotted(:host) { z-index: 3 }		
+::slotted(x-caja > h2) { z-index: 1 }	::slotted(x-caja > h2) { z-index: 2 }	::slotted(x-caja > h2) { z-index: 3 }		
+::slotted(.a.c) { z-index: 1 }	::slotted(.a.c) { z-index: 2 }	::slotted(.a.c) { z-index: 3 }	21:2	
+::slotted(:is(h2, q)) { z-index: 1 }	::slotted(:is(h2, q)) { z-index: 2 }	::slotted(:is(h2, q)) { z-index: 3 }	20:2 23:2	
+::slotted([slot]) { z-index: 1 }	::slotted([slot]) { z-index: 2 }	::slotted([slot]) { z-index: 3 }	20:2 23:2	
+slot::slotted(*) { z-index: 1 }	slot::slotted(*) { z-index: 2 }	slot::slotted(*) { z-index: 3 }	17:3 20:2 21:2 23:2	
+slot[name]::slotted(*) { z-index: 1 }	slot[name]::slotted(*) { z-index: 2 }	slot[name]::slotted(*) { z-index: 3 }	20:2 23:2	
+[name=titulo]::slotted(.c) { z-index: 1 }	[name=titulo]::slotted(.c) { z-index: 2 }	[name=titulo]::slotted(.c) { z-index: 3 }	20:2	
+#hueco::slotted(*) { z-index: 1 }	#hueco::slotted(*) { z-index: 2 }	#hueco::slotted(*) { z-index: 3 }	21:2	
+#hueco-fondo::slotted(*) { z-index: 1 }	#hueco-fondo::slotted(*) { z-index: 2 }	#hueco-fondo::slotted(*) { z-index: 3 }	17:3 23:3	
+div ::slotted(*) { z-index: 1 }	div ::slotted(*) { z-index: 2 }	div ::slotted(*) { z-index: 3 }	20:2 21:2 23:2	
+div > ::slotted(*) { z-index: 1 }	div > ::slotted(*) { z-index: 2 }	div > ::slotted(*) { z-index: 3 }	20:2 21:2	
+section > slot::slotted(.c) { z-index: 1 }	section > slot::slotted(.c) { z-index: 2 }	section > slot::slotted(.c) { z-index: 3 }	17:3 23:3	
+:host ::slotted(.c) { z-index: 1 }	:host ::slotted(.c) { z-index: 2 }	:host ::slotted(.c) { z-index: 3 }	17:3 20:2 21:2 23:2	
+:host(.grande) ::slotted(h2) { z-index: 1 }	:host(.grande) ::slotted(h2) { z-index: 2 }	:host(.grande) ::slotted(h2) { z-index: 3 }	20:2	
+.a > slot::slotted(u) { z-index: 1 }	.a > slot::slotted(u) { z-index: 2 }	.a > slot::slotted(u) { z-index: 3 }	21:2	
+p + slot::slotted(*) { z-index: 1 }	p + slot::slotted(*) { z-index: 2 }	p + slot::slotted(*) { z-index: 3 }	21:2	
+p ~ ::slotted(*) { z-index: 1 }	p ~ ::slotted(*) { z-index: 2 }	p ~ ::slotted(*) { z-index: 3 }	21:2	
+::slotted(*):hover { z-index: 1 }	::slotted(*):hover { z-index: 2 }	::slotted(*):hover { z-index: 3 }		
+::slotted(slot) { z-index: 1 }	::slotted(slot) { z-index: 2 }	::slotted(slot) { z-index: 3 }		
+:is(::slotted(h2)) { z-index: 1 }	:is(::slotted(h2)) { z-index: 2 }	:is(::slotted(h2)) { z-index: 3 }		
+::part(texto) { z-index: 1 }	::part(texto) { z-index: 2 }	::part(texto) { z-index: 3 }	10:1	
+::part(resaltado) { z-index: 1 }	::part(resaltado) { z-index: 2 }	::part(resaltado) { z-index: 3 }	10:1	
+::part(texto resaltado) { z-index: 1 }	::part(texto resaltado) { z-index: 2 }	::part(texto resaltado) { z-index: 3 }	10:1	
+::part(resaltado texto) { z-index: 1 }	::part(resaltado texto) { z-index: 2 }	::part(resaltado texto) { z-index: 3 }	10:1	
+::part(texto nada) { z-index: 1 }	::part(texto nada) { z-index: 2 }	::part(texto nada) { z-index: 3 }		
+::part(marco) { z-index: 1 }	::part(marco) { z-index: 2 }	::part(marco) { z-index: 3 }	8:1	
+::part(hoja) { z-index: 1 }	::part(hoja) { z-index: 2 }	::part(hoja) { z-index: 3 }	13:1	
+::part(fondo) { z-index: 1 }	::part(fondo) { z-index: 2 }	::part(fondo) { z-index: 3 }	14:2	
+::part(fondo-de-hoja) { z-index: 1 }	::part(fondo-de-hoja) { z-index: 2 }	::part(fondo-de-hoja) { z-index: 3 }	14:1	
+::part(ajena) { z-index: 1 }	::part(ajena) { z-index: 2 }	::part(ajena) { z-index: 3 }		
+::part(texto):hover { z-index: 1 }	::part(texto):hover { z-index: 2 }	::part(texto):hover { z-index: 3 }		
+::part(texto):not(:hover) { z-index: 1 }	::part(texto):not(:hover) { z-index: 2 }	::part(texto):not(:hover) { z-index: 3 }	10:1	
+::part(texto):is(p) { z-index: 1 }	::part(texto):is(p) { z-index: 2 }	::part(texto):is(p) { z-index: 3 }		
+#caja::part(texto) { z-index: 1 }	#caja::part(texto) { z-index: 2 }	#caja::part(texto) { z-index: 3 }	10:1	
+#vacia::part(texto) { z-index: 1 }	#vacia::part(texto) { z-index: 2 }	#vacia::part(texto) { z-index: 3 }		
+x-caja::part(texto) { z-index: 1 }	x-caja::part(texto) { z-index: 2 }	x-caja::part(texto) { z-index: 3 }	10:1	
+x-hoja::part(fondo) { z-index: 1 }	x-hoja::part(fondo) { z-index: 2 }	x-hoja::part(fondo) { z-index: 3 }	14:2	
+.cuerpo > ::part(texto) { z-index: 1 }	.cuerpo > ::part(texto) { z-index: 2 }	.cuerpo > ::part(texto) { z-index: 3 }	10:1	
+.cuerpo .grande::part(marco) { z-index: 1 }	.cuerpo .grande::part(marco) { z-index: 2 }	.cuerpo .grande::part(marco) { z-index: 3 }	8:1	
+:host::part(texto) { z-index: 1 }	:host::part(texto) { z-index: 2 }	:host::part(texto) { z-index: 3 }	10:2	
+:host::part(fondo) { z-index: 1 }	:host::part(fondo) { z-index: 2 }	:host::part(fondo) { z-index: 3 }	14:3	
+div::part(fondo) { z-index: 1 }	div::part(fondo) { z-index: 2 }	div::part(fondo) { z-index: 3 }		
+#marco ::part(fondo) { z-index: 1 }	#marco ::part(fondo) { z-index: 2 }	#marco ::part(fondo) { z-index: 3 }	14:2	
+:is(#caja, #hoja)::part(fondo) { z-index: 1 }	:is(#caja, #hoja)::part(fondo) { z-index: 2 }	:is(#caja, #hoja)::part(fondo) { z-index: 3 }	14:2	
+:not(::part(texto)) { z-index: 1 }	:not(::part(texto)) { z-index: 2 }	:not(::part(texto)) { z-index: 3 }		
+p::part(texto) { z-index: 1 }	p::part(texto) { z-index: 2 }	p::part(texto) { z-index: 3 }		
+::part(texto) p { z-index: 1 }	::part(texto) p { z-index: 2 }	::part(texto) p { z-index: 3 }		
+:lang(es) { z-index: 1 }	:lang(es) { z-index: 2 }	:lang(es) { z-index: 3 }	0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:2 9:2 10:2 11:2 13:2 14:3 15:3 16:3 17:2 18:2 19:2 20:1 21:1 23:1 24:1	
+:dir(ltr) { z-index: 1 }	:dir(ltr) { z-index: 2 }	:dir(ltr) { z-index: 3 }	0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:2 9:2 10:2 11:2 13:2 14:3 15:3 16:3 17:2 18:2 19:2 20:1 21:1 23:1 24:1	
+:host:has(> div > p) { z-index: 1 }	:host:has(> div > p) { z-index: 2 }	:host:has(> div > p) { z-index: 3 }	7:2	
+:host:has(> p) { z-index: 1 }	:host:has(> p) { z-index: 2 }	:host:has(> p) { z-index: 3 }		
+:host:has(+ x-caja) { z-index: 1 }	:host:has(+ x-caja) { z-index: 2 }	:host:has(+ x-caja) { z-index: 3 }		
+:host:has(~ x-caja) { z-index: 1 }	:host:has(~ x-caja) { z-index: 2 }	:host:has(~ x-caja) { z-index: 3 }		
+:host:has(h2) { z-index: 1 }	:host:has(h2) { z-index: 2 }	:host:has(h2) { z-index: 3 }		
+:host:has(div p) { z-index: 1 }	:host:has(div p) { z-index: 2 }	:host:has(div p) { z-index: 3 }	7:2	
+:host:has(x-hoja > section) { z-index: 1 }	:host:has(x-hoja > section) { z-index: 2 }	:host:has(x-hoja > section) { z-index: 3 }		
+:host:has(:host p) { z-index: 1 }	:host:has(:host p) { z-index: 2 }	:host:has(:host p) { z-index: 3 }		
+:host:has(p):has(hr) { z-index: 1 }	:host:has(p):has(hr) { z-index: 2 }	:host:has(p):has(hr) { z-index: 3 }	7:2	
+:host:has(p, h2) { z-index: 1 }	:host:has(p, h2) { z-index: 2 }	:host:has(p, h2) { z-index: 3 }	7:2	
+:host:has(> div:has(p)) { z-index: 1 }	:host:has(> div:has(p)) { z-index: 2 }	:host:has(> div:has(p)) { z-index: 3 }		
+:host(:has(h2)) { z-index: 1 }	:host(:has(h2)) { z-index: 2 }	:host(:has(h2)) { z-index: 3 }		
+x-caja:has(p) { z-index: 1 }	x-caja:has(p) { z-index: 2 }	x-caja:has(p) { z-index: 3 }		
+x-caja:has(h2) { z-index: 1 }	x-caja:has(h2) { z-index: 2 }	x-caja:has(h2) { z-index: 3 }	7:1	
+div:has(p) { z-index: 1 }	div:has(p) { z-index: 2 }	div:has(p) { z-index: 3 }	8:2	
+div:has(> slot > em) { z-index: 1 }	div:has(> slot > em) { z-index: 2 }	div:has(> slot > em) { z-index: 3 }	8:2	
+:is(:host, div):has(p) { z-index: 1 }	:is(:host, div):has(p) { z-index: 2 }	:is(:host, div):has(p) { z-index: 3 }	8:2	
+:not(:has(p)) { z-index: 1 }	:not(:has(p)) { z-index: 2 }	:not(:has(p)) { z-index: 3 }	0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:1 9:2 10:2 11:2 13:2 14:3 15:3 16:3 17:2 18:2 19:2 20:1 21:1 23:1 24:1	
+:host > div:has(section) { z-index: 1 }	:host > div:has(section) { z-index: 2 }	:host > div:has(section) { z-index: 3 }		
+:host:nth-child(1) { z-index: 1 }	:host:nth-child(1) { z-index: 2 }	:host:nth-child(1) { z-index: 3 }		
+:host:empty { z-index: 1 }	:host:empty { z-index: 2 }	:host:empty { z-index: 3 }		
+:host:lang(es) { z-index: 1 }	:host:lang(es) { z-index: 2 }	:host:lang(es) { z-index: 3 }		
+:host(:lang(es)) { z-index: 1 }	:host(:lang(es)) { z-index: 2 }	:host(:lang(es)) { z-index: 3 }	7:2 13:3	
+:host-context(:lang(es)) > div { z-index: 1 }	:host-context(:lang(es)) > div { z-index: 2 }	:host-context(:lang(es)) > div { z-index: 3 }	8:2	
+:host-context(body > x-caja) { z-index: 1 }	:host-context(body > x-caja) { z-index: 2 }	:host-context(body > x-caja) { z-index: 3 }		
+:host::part(marco):hover { z-index: 1 }	:host::part(marco):hover { z-index: 2 }	:host::part(marco):hover { z-index: 3 }		
+:host(.a)::part(texto) { z-index: 1 }	:host(.a)::part(texto) { z-index: 2 }	:host(.a)::part(texto) { z-index: 3 }	10:2	
+:host p::part(texto) { z-index: 1 }	:host p::part(texto) { z-index: 2 }	:host p::part(texto) { z-index: 3 }		
+:host::part(texto)::before { z-index: 1 }	:host::part(texto)::before { z-index: 2 }	:host::part(texto)::before { z-index: 3 }		10:2
+::part(texto)::before { z-index: 1 }	::part(texto)::before { z-index: 2 }	::part(texto)::before { z-index: 3 }		10:1
+::part(texto)::part(texto) { z-index: 1 }	::part(texto)::part(texto) { z-index: 2 }	::part(texto)::part(texto) { z-index: 3 }		
+::slotted(*)::before { z-index: 1 }	::slotted(*)::before { z-index: 2 }	::slotted(*)::before { z-index: 3 }		17:3 20:2 21:2 23:2
+::slotted(h2)::after { z-index: 1 }	::slotted(h2)::after { z-index: 2 }	::slotted(h2)::after { z-index: 3 }		
+::slotted(*)::part(texto) { z-index: 1 }	::slotted(*)::part(texto) { z-index: 2 }	::slotted(*)::part(texto) { z-index: 3 }		
+slot::slotted(h2)::before { z-index: 1 }	slot::slotted(h2)::before { z-index: 2 }	slot::slotted(h2)::before { z-index: 3 }		20:2
+#caja { z-index: 1 }	:host { z-index: 2 }		7:1	
+* { z-index: 1 }	:host(#caja) { z-index: 2 }		0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:1 20:1 21:1 23:1 24:1	
+#caja { z-index: 1 }	:host { z-index: 2 !important }		7:2	
+#caja { z-index: 1 !important }	:host { z-index: 2 !important }		7:2	
+* { z-index: 1 !important }	:host(#caja) { z-index: 2 !important }		0:1 1:1 2:1 3:1 4:1 5:1 6:1 7:2 20:1 21:1 23:1 24:1	
+h2 { z-index: 1 }	::slotted(#titulo) { z-index: 2 }		20:1	
+h2 { z-index: 1 }	::slotted(h2) { z-index: 2 !important }		20:2	
+h2 { z-index: 1 !important }	::slotted(h2) { z-index: 2 !important }		20:2	
+q { z-index: 1 }	::slotted(q) { z-index: 2 }	::slotted(*) { z-index: 3 }	17:3 23:1	
+	::slotted(q) { z-index: 2 }	::slotted(*) { z-index: 3 }	17:3 23:2	
+	::slotted(q) { z-index: 2 !important }	::slotted(*) { z-index: 3 !important }	17:3 23:3	
+	span { z-index: 2 }	::slotted(span) { z-index: 3 }	17:2	
+	span { z-index: 2 }	::slotted(span) { z-index: 3 !important }	17:3	
+#caja::part(texto) { z-index: 1 }	p { z-index: 2 }		10:1	
+::part(texto) { z-index: 1 }	#texto { z-index: 2 }		10:1	
+::part(texto) { z-index: 1 }	#texto { z-index: 2 !important }		10:2	
+::part(texto) { z-index: 1 !important }	#texto { z-index: 2 !important }		10:2	
+::part(hoja) { z-index: 1 }	x-hoja { z-index: 2 }	:host { z-index: 3 }	13:1	
+::part(hoja) { z-index: 1 }	x-hoja { z-index: 2 }	:host { z-index: 3 !important }	13:3	
+	::part(fondo) { z-index: 2 }	section { z-index: 3 }	14:2	
+	x-hoja { z-index: 2 }	:host { z-index: 3 }	13:2	
+	:host { z-index: 2 } :host(.a) { z-index: 3 } :host { z-index: 4 }		7:3	
+	:host(.a) { z-index: 2 } :host(.a.grande) { z-index: 3 } :host(.a) { z-index: 4 }		7:3	
+	:host-context(.cuerpo) { z-index: 2 } :host { z-index: 3 }		7:2	
+	:host-context(html) { z-index: 2 } :host(.a) { z-index: 3 }		7:3	
+	::slotted(*) { z-index: 2 } slot::slotted(*) { z-index: 3 } ::slotted(*) { z-index: 4 }		20:3 21:3 23:3	
+	::slotted(.c) { z-index: 2 } ::slotted(*) { z-index: 3 }		20:2 21:2 23:2	
+	@layer x { :host { z-index: 2 } } :host { z-index: 3 }		7:3	
+	@layer x { :host(.a) { z-index: 2 !important } } :host { z-index: 3 !important }		7:2	
+@layer x { #caja { z-index: 1 } }	:host { z-index: 2 }		7:1	
+@layer x { #caja { z-index: 1 !important } }	@layer x { :host { z-index: 2 !important } }		7:2	
+#caja { z-index: revert }	:host { z-index: 2 }			
+#caja { z-index: revert-layer }	:host { z-index: 2 }		7:2	
+@layer x { #caja { z-index: revert-layer } }	:host { z-index: 2 }		7:2	
+#caja { z-index: unset }	:host { z-index: 2 }			
+	@layer x { :host { z-index: 2 } } :host { z-index: revert-layer }		7:2	
+	:host { z-index: 2; & p { z-index: 3 } }		7:2 10:3	
+	:host { z-index: 2; & > div { z-index: 3 } &.a { z-index: 4 } }		7:2 8:3	
+	:host { @media all { z-index: 2 } }		7:2	
+	:host { &(.a) { z-index: 2 } }			
+	div { :host & { z-index: 2 } }		8:2	
+	.a { &:host { z-index: 2 } }			
+	slot { &::slotted(h2) { z-index: 2 } }		20:2	
+	@scope (.a) { .c { z-index: 2 } }		10:2 17:2	
+	@scope (.a) { :scope { z-index: 2 } }		8:2 13:2 19:2	
+	@scope (:host) { :scope { z-index: 2 } }		7:2	
+	@scope (:host) { p { z-index: 2 } }		10:2	
+	@scope (:host) { :scope > div { z-index: 2 } }		8:2	
+	@scope (div) to (x-hoja) { * { z-index: 2 } }		9:2 10:2 11:2	
+@scope (#caja) { :scope { z-index: 1 } }	:host { z-index: 2 }		7:1	
+@scope (#caja) { p { z-index: 1 } h2 { z-index: 2 } }			20:2	
+	:host::before { z-index: 2 }			7:2
+	:host::before, p::before, ::slotted(h2)::before { z-index: 2 }			7:2 10:2 20:2
+#caja::before { z-index: 1 }	:host::before { z-index: 2 }			7:1
+#caja::before { z-index: 1 }	:host::before { z-index: 2 !important }			7:2
+h2::before { z-index: 1 }	::slotted(h2)::before { z-index: 2 }			20:1
+::part(texto)::before { z-index: 1 }	p::before { z-index: 2 }			10:1
+::part(texto)::before { z-index: 1 }	p::before { z-index: 2 !important }			10:2
+#caja::part(texto):not(.x)::before { z-index: 1 }				
+	:host(.grande)::before { z-index: 2 }	:host(.a)::before { z-index: 3 }		7:2 13:3
+	::slotted(q)::before { z-index: 2 }	::slotted(q)::before { z-index: 3 }		23:2
+::part(fondo-de-hoja) { z-index: 1 }	::part(fondo) { z-index: 2 }	section { z-index: 3 }	14:1	
+::part(fondo-de-hoja) { z-index: 1 !important }	::part(fondo) { z-index: 2 !important }	section { z-index: 3 !important }	14:3	
+#caja::part(fondo-de-hoja) { z-index: 1 }		section { z-index: 3 }	14:1	
+#caja::part(fondo-de-hoja)::before { z-index: 1 }				14:1
+	:host::part(texto) { z-index: 2 } p { z-index: 3 }		10:2	
+	p { z-index: 2 } :host::part(texto) { z-index: 3 } p { z-index: 4 }		10:3	
+	@layer x { :host::part(texto) { z-index: 2 } } p { z-index: 3 }		10:3	
+	@scope (:host) to (x-hoja) { * { z-index: 2 } }		8:2 9:2 10:2 11:2 19:2	
+	@scope (:host) to (:scope > div > p) { * { z-index: 2 } }		8:2 9:2 11:2 13:2 17:2 18:2 19:2	
+	@scope (:host) { z-index: 2; }		7:2	
+	@scope (:host(.grande)) { p { z-index: 2 } } p { z-index: 3 }		10:2	
+	@scope (div) { p { z-index: 2 } } @scope (:host) { p { z-index: 3 } }		10:2	
+	@scope (:host) { p { z-index: 2 } } @scope (div) { p { z-index: 3 } }		10:3	
+	@scope (:host) { @scope (div) { p { z-index: 2 } } }		10:2	
+	@scope (div) { @scope (:host) { p { z-index: 2 } } }			
+	@scope (:host) { ::slotted(h2) { z-index: 2 } }			
+	@scope (:host) { :host { z-index: 2 } }			
+	@scope (:host) { & { z-index: 2 } }			
+	@scope (:host) { & > div { z-index: 2 } }			
+	@scope (.b, :host) { :scope { z-index: 2 } }		7:2	
+	@scope { p { z-index: 2 } }		10:2	
+@scope (body) { x-caja::part(texto) { z-index: 1 } }	p { z-index: 2 }		10:1	
+@scope (#caja) { ::part(texto) { z-index: 1 } }				
+@scope (#caja) { :scope::part(texto) { z-index: 1 } }			10:1	
+	:host { h2 { z-index: 2 } p { z-index: 3 } ::slotted(h2) { z-index: 4 } }		10:3 20:4	
+	:host(.a) { .c { z-index: 2 } } .c { z-index: 3 }		10:2 17:2	
+	:is(:host, .c) { z-index: 2 } .c { z-index: 3 }		7:2 10:3 17:3	
+	:is(:host(.a), p) { & { z-index: 2 } } p { z-index: 3 } :host { z-index: 4 }		7:2 10:2	
+	@scope (div) { ::slotted(h2) { z-index: 2 } }			
+	@scope (div) { slot::slotted(h2) { z-index: 2 } }			
+	@scope (div) { :scope > slot::slotted(h2) { z-index: 2 } }			
+	@scope (slot) { ::slotted(h2) { z-index: 2 } }			
+	@scope (slot) { :scope::slotted(h2) { z-index: 2 } }			
+@scope (.a) { h2 { z-index: 1 } }	@scope (.a) { ::slotted(h2) { z-index: 2 } }		20:1	
+@scope (#caja) { ::part(texto) { z-index: 1 } }	p { z-index: 2 }		10:2	
+@scope (#caja) { :scope::part(texto) { z-index: 1 } }	p { z-index: 2 }		10:1	
+@scope (body) to (#caja) { ::part(texto) { z-index: 1 } }	p { z-index: 2 }		10:2	
+@scope (body) to (#caja) { :scope > ::part(texto) { z-index: 1 } }	p { z-index: 2 }		10:2	
+@scope (#fuera) { ::part(texto) { z-index: 1 } }	p { z-index: 2 }		10:2	
+	@scope (:host) { :host::part(texto) { z-index: 2 } } p { z-index: 1 }		10:1	
+	@scope (div) { :host::part(texto) { z-index: 2 } } p { z-index: 1 }		10:1	
+	@scope (.a) { ::part(fondo) { z-index: 2 } }		14:2	
+@scope (#caja) { ::part(fondo-de-hoja) { z-index: 1 } }				

@@ -1,0 +1,218 @@
+Intl
+  getCanonicalLocales w-c getCanonicalLocales(1)
+  supportedValuesOf w-c supportedValuesOf(1)
+  DateTimeFormat w-c DateTimeFormat(0) clase
+  NumberFormat w-c NumberFormat(0) clase
+  Collator w-c Collator(0) clase
+  PluralRules w-c PluralRules(0) clase
+  RelativeTimeFormat w-c RelativeTimeFormat(0) clase
+  ListFormat w-c ListFormat(0) clase
+  Locale w-c Locale(1) clase
+  DisplayNames w-c DisplayNames(2) clase
+  Segmenter w-c Segmenter(0) clase
+  DurationFormat w-c DurationFormat(0) clase
+  Symbol(Symbol.toStringTag) --c Intl
+false [object Intl] object true
+DateTimeFormat
+  length --c 0
+  name --c DateTimeFormat
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+DateTimeFormat.prototype
+  constructor w-c DateTimeFormat(0) clase
+  resolvedOptions w-c resolvedOptions(0)
+  formatToParts w-c formatToParts(1)
+  format --c get get format(0)
+  formatRange w-c formatRange(2)
+  formatRangeToParts w-c formatRangeToParts(2)
+  Symbol(Symbol.toStringTag) --c Intl.DateTimeFormat
+true true
+NumberFormat
+  length --c 0
+  name --c NumberFormat
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+NumberFormat.prototype
+  constructor w-c NumberFormat(0) clase
+  resolvedOptions w-c resolvedOptions(0)
+  formatToParts w-c formatToParts(1)
+  format --c get get format(0)
+  formatRange w-c formatRange(2)
+  formatRangeToParts w-c formatRangeToParts(2)
+  Symbol(Symbol.toStringTag) --c Intl.NumberFormat
+true true
+Collator
+  length --c 0
+  name --c Collator
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+Collator.prototype
+  constructor w-c Collator(0) clase
+  resolvedOptions w-c resolvedOptions(0)
+  compare --c get get compare(0)
+  Symbol(Symbol.toStringTag) --c Intl.Collator
+true true
+PluralRules
+  length --c 0
+  name --c PluralRules
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+PluralRules.prototype
+  constructor w-c PluralRules(0) clase
+  resolvedOptions w-c resolvedOptions(0)
+  select w-c select(1)
+  selectRange w-c selectRange(2)
+  Symbol(Symbol.toStringTag) --c Intl.PluralRules
+true true
+RelativeTimeFormat
+  length --c 0
+  name --c RelativeTimeFormat
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+RelativeTimeFormat.prototype
+  constructor w-c RelativeTimeFormat(0) clase
+  resolvedOptions w-c resolvedOptions(0)
+  format w-c format(2)
+  formatToParts w-c formatToParts(2)
+  Symbol(Symbol.toStringTag) --c Intl.RelativeTimeFormat
+true true
+ListFormat
+  length --c 0
+  name --c ListFormat
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+ListFormat.prototype
+  constructor w-c ListFormat(0) clase
+  resolvedOptions w-c resolvedOptions(0)
+  format w-c format(1)
+  formatToParts w-c formatToParts(1)
+  Symbol(Symbol.toStringTag) --c Intl.ListFormat
+true true
+Locale
+  length --c 1
+  name --c Locale
+  prototype --- object
+Locale.prototype
+  constructor w-c Locale(1) clase
+  toString w-c toString(0)
+  maximize w-c maximize(0)
+  minimize w-c minimize(0)
+  language --c get get language(0)
+  script --c get get script(0)
+  region --c get get region(0)
+  baseName --c get get baseName(0)
+  calendar --c get get calendar(0)
+  caseFirst --c get get caseFirst(0)
+  collation --c get get collation(0)
+  firstDayOfWeek --c get get firstDayOfWeek(0)
+  hourCycle --c get get hourCycle(0)
+  numeric --c get get numeric(0)
+  numberingSystem --c get get numberingSystem(0)
+  getCalendars w-c getCalendars(0)
+  getCollations w-c getCollations(0)
+  getHourCycles w-c getHourCycles(0)
+  getNumberingSystems w-c getNumberingSystems(0)
+  getTimeZones w-c getTimeZones(0)
+  getTextInfo w-c getTextInfo(0)
+  getWeekInfo w-c getWeekInfo(0)
+  Symbol(Symbol.toStringTag) --c Intl.Locale
+true true
+DisplayNames
+  length --c 2
+  name --c DisplayNames
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+DisplayNames.prototype
+  constructor w-c DisplayNames(2) clase
+  resolvedOptions w-c resolvedOptions(0)
+  of w-c of(1)
+  Symbol(Symbol.toStringTag) --c Intl.DisplayNames
+true true
+Segmenter
+  length --c 0
+  name --c Segmenter
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+Segmenter.prototype
+  constructor w-c Segmenter(0) clase
+  resolvedOptions w-c resolvedOptions(0)
+  segment w-c segment(1)
+  Symbol(Symbol.toStringTag) --c Intl.Segmenter
+true true
+DurationFormat
+  length --c 0
+  name --c DurationFormat
+  prototype --- object
+  supportedLocalesOf w-c supportedLocalesOf(1)
+DurationFormat.prototype
+  constructor w-c DurationFormat(0) clase
+  resolvedOptions w-c resolvedOptions(0)
+  format w-c format(1)
+  formatToParts w-c formatToParts(1)
+  Symbol(Symbol.toStringTag) --c Intl.DurationFormat
+true true
+containing w-c containing(1)
+  Symbol(Symbol.iterator) w-c [Symbol.iterator](0) true [object Object]
+next w-c next(0)
+  Symbol(Symbol.toStringTag) --c Segmenter String Iterator [object Segmenter String Iterator]
+true true
+DateTimeFormat [object Intl.DateTimeFormat] 0 true [object Intl.DateTimeFormat]
+true true
+true
+false true
+NumberFormat [object Intl.NumberFormat] 0 true [object Intl.NumberFormat]
+true true
+true
+false true
+Collator [object Intl.Collator] 0 true [object Intl.Collator]
+true true
+true
+false true
+PluralRules [object Intl.PluralRules] 0 true [object Intl.PluralRules]
+true true
+TypeError: Constructor Intl.PluralRules requires 'new'
+false true
+RelativeTimeFormat [object Intl.RelativeTimeFormat] 0 true [object Intl.RelativeTimeFormat]
+true true
+TypeError: Constructor Intl.RelativeTimeFormat requires 'new'
+false true
+ListFormat [object Intl.ListFormat] 0 true [object Intl.ListFormat]
+true true
+TypeError: Constructor Intl.ListFormat requires 'new'
+false true
+Locale es 0 true [object Intl.Locale]
+true true
+TypeError: Constructor Intl.Locale requires 'new'
+false true
+DisplayNames [object Intl.DisplayNames] 0 true [object Intl.DisplayNames]
+true true
+TypeError: Constructor Intl.DisplayNames requires 'new'
+false true
+Segmenter [object Intl.Segmenter] 0 true [object Intl.Segmenter]
+true true
+TypeError: Constructor Intl.Segmenter requires 'new'
+false true
+DurationFormat [object Intl.DurationFormat] 0 true [object Intl.DurationFormat]
+true true
+TypeError: Constructor Intl.DurationFormat requires 'new'
+false true
+true
+Symbol(IntlLegacyConstructedSymbol) false false false true
+es true true
+TypeError: Method Intl.NumberFormat.prototype.formatToParts called on incompatible receiver #<NumberFormat>
+TypeError: Cannot redefine property: Symbol(IntlLegacyConstructedSymbol)
+TypeError: Method UnwrapNumberFormat called on incompatible receiver undefined
+TypeError: Method UnwrapNumberFormat called on incompatible receiver undefined
+TypeError: Method UnwrapNumberFormat called on incompatible receiver undefined
+TypeError: Method Intl.NumberFormat.prototype.resolvedOptions called on incompatible receiver 1
+true true
+true
+Symbol(IntlLegacyConstructedSymbol) false false false true
+es true true
+TypeError: Method Intl.DateTimeFormat.prototype.formatToParts called on incompatible receiver #<DateTimeFormat>
+TypeError: Cannot redefine property: Symbol(IntlLegacyConstructedSymbol)
+TypeError: Method UnwrapDateTimeFormat called on incompatible receiver #<DateTimeFormat>
+TypeError: Method UnwrapDateTimeFormat called on incompatible receiver #<DateTimeFormat>
+TypeError: Method UnwrapDateTimeFormat called on incompatible receiver #<DateTimeFormat>
+TypeError: Method Intl.DateTimeFormat.prototype.resolvedOptions called on incompatible receiver 1
+true true

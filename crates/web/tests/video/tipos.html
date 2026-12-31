@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="registro.js"></script><body><video controls></video><audio></audio><audio controls></audio><video width="200" height="100"></video><script>
+prueba('todo', () => {
+const v = document.createElement('video');
+for (const t of ['video/mp4', 'video/webm', 'audio/mp4', 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"', 'video/webm; codecs="vp9, opus"', 'video/webm; codecs="vp09.00.10.08"', 'video/mp4; codecs="av01.0.05M.08"', 'video/mp4; codecs="vp09.00.10.08"', 'video/mp4; codecs="nada"', 'video/webm; codecs="avc1.42E01E"', 'audio/webm; codecs=opus', 'audio/mp4; codecs="mp4a.40.2"', 'text/html', '', 'video/quicktime', 'VIDEO/MP4']) log(t, `«${v.canPlayType(t)}»`);
+for (const e of document.querySelectorAll('video, audio')) log(e.localName, e.offsetWidth, e.offsetHeight, getComputedStyle(e).display);
+log(HTMLMediaElement.HAVE_ENOUGH_DATA, v.NETWORK_NO_SOURCE, new Audio('a.mp4').preload, new Audio() instanceof HTMLAudioElement, v instanceof HTMLMediaElement);
+log(v.defaultMuted, v.loop, v.controls, v.autoplay, v.crossOrigin, v.defaultPlaybackRate, v.preservesPitch, v.srcObject, v.textTracks.length, v.playsInline, v.poster);
+});
+</script>

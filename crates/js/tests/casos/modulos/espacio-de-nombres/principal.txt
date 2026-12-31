@@ -1,0 +1,82 @@
+[
+  '$',
+  'B',
+  '_',
+  'a',
+  'b',
+  'con espacio',
+  'default',
+  'fn',
+  'ñ',
+  Symbol(Symbol.toStringTag)
+] { value: 'a', writable: true, enumerable: true, configurable: false } Module {
+  value: 'Module',
+  writable: false,
+  enumerable: false,
+  configurable: false
+}
+true false undefined true b false false true false true true false
+false true true false false
+$
+B
+_
+a
+b
+con espacio
+default
+fn
+ñ
+{
+  '$': '$',
+  B: 'B',
+  _: '_',
+  a: 'a',
+  b: 'b',
+  'con espacio': 'a',
+  default: 'def',
+  fn: [Function: fn],
+  'ñ': 'ñ'
+} [
+  [ '$', '$' ],
+  [ 'B', 'B' ],
+  [ '_', '_' ],
+  [ 'a', 'a' ],
+  [ 'b', 'b' ],
+  [ 'con espacio', 'a' ],
+  [ 'default', 'def' ],
+  [ 'fn', [Function: fn] ],
+  [ 'ñ', 'ñ' ]
+] {"$":"$","B":"B","_":"_","a":"a","b":"b","con espacio":"a","default":"def","ñ":"ñ"}
+a {
+  '$': '$',
+  B: 'B',
+  _: '_',
+  b: 'b',
+  'con espacio': 'a',
+  default: 'def',
+  fn: [Function: fn],
+  'ñ': 'ñ'
+}
+TypeError Cannot redefine property: $
+[Module: null prototype] {
+  '$': '$',
+  B: 'B',
+  _: '_',
+  a: 'a',
+  b: 'b',
+  'con espacio': 'a',
+  default: 'def',
+  fn: [Function: fn],
+  'ñ': 'ñ'
+}
+TypeError [object Module] is not extensible
+TypeError Cannot assign to property 'a' of [object Module]
+TypeError Cannot assign to property 'a' of [object Module]
+TypeError Cannot delete property 'a' of [object Module]
+TypeError ns is not a function
+TypeError ns.b is not a constructor
+TypeError Cannot convert object to primitive value
+object
+a
+TypeError Cannot assign to property 'a' of [object Module]
+TypeError Cannot assign to property 'nueva' of [object Module]

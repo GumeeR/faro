@@ -1,0 +1,652 @@
+[background]
+red
+none
+transparent
+url(a.png)
+url("a.png") no-repeat
+url(a.png) no-repeat center
+url(a.png) center / cover
+url(a.png) center/cover no-repeat
+url(a.png) no-repeat right 10px top 20px / 50% auto fixed content-box red
+center url(a.png)
+center / cover
+/ cover
+red url(a.png)
+url(a.png), red
+red, url(a.png)
+url(a.png), url(b.png) red
+url(a.png) 0 0, linear-gradient(red, blue)
+linear-gradient(red, blue)
+fixed
+border-box
+border-box padding-box
+content-box
+padding-box border-box red
+text
+red text
+repeat-x
+repeat no-repeat
+no-repeat no-repeat no-repeat
+0
+0 0
+0 0 0
+left
+left top
+left right
+url(a.png) url(b.png)
+red blue
+none, none
+none none
+inherit
+url(a.png),
+initial
+scroll fixed
+local
+0% 0% / auto auto repeat scroll padding-box border-box none transparent
+currentcolor
+url(a.png) center / contain space round
+#fff url( "a b.png" ) repeat-y 50% 0
+[background-image]
+none
+url(a.png)
+url('a.png')
+url("a.png")
+url( a.png )
+url(a b.png)
+url(a\ b.png)
+url()
+url("")
+url(#foo)
+url(data:image/png;base64,iVBORw0KGgo=)
+url(https://example.com/a?b=c&d=e#f)
+url("a\"b.png")
+URL(a.png)
+url(a.png), none
+none, url(a.png)
+none, none
+url(a.png) url(b.png)
+src("a.png")
+image-set("a.png" 1x, "b.png" 2x)
+image-set(url(a.png) 1x, url(b.png) 2x)
+image-set("a.png", "b.png" 2x)
+-webkit-image-set(url(a.png) 1x, url(b.png) 2x)
+image-set("a.png" type("image/png"))
+image-set("a.png" 1x type("image/png"))
+image-set("a.png" type("image/avif") 2x, "b.png" 192dpi)
+image-set(linear-gradient(red, blue) 1x)
+image-set("a.png" 0x)
+image-set("a.png" -1x)
+image-set()
+image-set("a.png" 1dppx, "b.png" 96dpi, "c.png" 100dpcm)
+cross-fade(url(a.png), url(b.png), 50%)
+-webkit-cross-fade(url(a.png), url(b.png), 0.5)
+cross-fade(url(a.png) 30%, url(b.png))
+cross-fade(url(a.png), red)
+element(#foo)
+image(red)
+paint(foo)
+linear-gradient(red, blue)
+linear-gradient(red)
+linear-gradient()
+linear-gradient(to right, red, blue)
+linear-gradient(to bottom, red, blue)
+linear-gradient(to top, red, blue)
+linear-gradient(to left top, red, blue)
+linear-gradient(to top left, red, blue)
+linear-gradient(to left right, red, blue)
+linear-gradient(to, red, blue)
+linear-gradient(right, red, blue)
+linear-gradient(45deg, red, blue)
+linear-gradient(0, red, blue)
+linear-gradient(0deg, red, blue)
+linear-gradient(180deg, red, blue)
+linear-gradient(0.25turn, red, blue)
+linear-gradient(100grad, red, blue)
+linear-gradient(calc(1turn - 10deg), red, blue)
+linear-gradient(red 10%, blue 90%)
+linear-gradient(red 10px, blue 90%)
+linear-gradient(red, 30%, blue)
+linear-gradient(30%, red, blue)
+linear-gradient(red, 30%, 40%, blue)
+linear-gradient(red, blue, 30%)
+linear-gradient(red 10% 20%, blue)
+linear-gradient(10% red, blue)
+linear-gradient(red 10% 20% 30%, blue)
+linear-gradient(red, blue 1em)
+linear-gradient(red calc(10% + 1em), blue)
+linear-gradient(red -10%, blue 110%)
+linear-gradient(red 0, blue 0)
+linear-gradient(red, transparent, currentcolor)
+linear-gradient(in oklch, red, blue)
+linear-gradient(in oklab, red, blue)
+linear-gradient(in srgb, red, blue)
+linear-gradient(in hsl longer hue, red, blue)
+linear-gradient(in hsl shorter hue, red, blue)
+linear-gradient(to right in oklch, red, blue)
+linear-gradient(in oklch to right, red, blue)
+linear-gradient(45deg in lab, red, blue)
+linear-gradient(in foo, red, blue)
+linear-gradient(oklch(0.5 0.1 20), lab(50 10 10))
+linear-gradient(in oklch, oklch(0.5 0.1 20), blue)
+linear-gradient(rgba(0,0,0,.5), #fff 50%, transparent)
+linear-gradient(red blue)
+linear-gradient(to right red, blue)
+linear-gradient(red, blue) foo
+repeating-linear-gradient(red, blue 10px)
+repeating-linear-gradient(45deg, #000 0 10px, #fff 10px 20px)
+-webkit-linear-gradient(red, blue)
+-webkit-linear-gradient(left, red, blue)
+-webkit-linear-gradient(top, red, blue)
+-webkit-linear-gradient(top left, red, blue)
+-webkit-linear-gradient(45deg, red, blue)
+-webkit-linear-gradient(to left, red, blue)
+-webkit-repeating-linear-gradient(left, red, blue 10px)
+-webkit-gradient(linear, left top, left bottom, from(red), to(blue))
+-webkit-gradient(linear, 0 0, 0 100%, color-stop(0.5, red), color-stop(80%, blue), from(#fff), to(#000))
+-webkit-gradient(radial, center center, 0, center center, 100, from(red), to(blue))
+-webkit-radial-gradient(center, circle, red, blue)
+-webkit-radial-gradient(red, blue)
+-webkit-radial-gradient(center, red, blue)
+-webkit-radial-gradient(top, red, blue)
+-webkit-radial-gradient(10px, red, blue)
+-webkit-radial-gradient(circle, red, blue)
+-webkit-radial-gradient(center, 10px 20px, red, blue)
+-webkit-radial-gradient(contain, red, blue)
+-webkit-radial-gradient(50% 50%, 10px 20px, red, blue)
+-webkit-radial-gradient(center, ellipse cover, red, blue)
+-moz-linear-gradient(red, blue)
+radial-gradient(red, blue)
+radial-gradient(circle, red, blue)
+radial-gradient(ellipse, red, blue)
+radial-gradient(circle closest-side, red, blue)
+radial-gradient(closest-side, red, blue)
+radial-gradient(farthest-corner, red, blue)
+radial-gradient(circle farthest-corner, red, blue)
+radial-gradient(ellipse farthest-corner, red, blue)
+radial-gradient(10px, red, blue)
+radial-gradient(circle 10px, red, blue)
+radial-gradient(10px circle, red, blue)
+radial-gradient(10px 20px, red, blue)
+radial-gradient(ellipse 10px 20%, red, blue)
+radial-gradient(ellipse 10px, red, blue)
+radial-gradient(circle 10px 20px, red, blue)
+radial-gradient(circle 10%, red, blue)
+radial-gradient(-10px, red, blue)
+radial-gradient(at center, red, blue)
+radial-gradient(at top left, red, blue)
+radial-gradient(at 10px 20%, red, blue)
+radial-gradient(circle at 10px, red, blue)
+radial-gradient(circle at right 10px bottom 20px, red, blue)
+radial-gradient(circle closest-corner at 10% 20%, red, blue)
+radial-gradient(at, red, blue)
+radial-gradient(circle at center in oklab, red, blue)
+radial-gradient(in oklch circle, red, blue)
+radial-gradient(circle circle, red, blue)
+radial-gradient(red 0%, blue 70%)
+radial-gradient(1em 2em at 1em 2em, red 1em, blue)
+repeating-radial-gradient(red, blue 20px)
+repeating-radial-gradient(circle at 0 0, red, blue 20px)
+conic-gradient(red, blue)
+conic-gradient(from 45deg, red, blue)
+conic-gradient(from 0deg, red, blue)
+conic-gradient(at 10% 20%, red, blue)
+conic-gradient(from 45deg at 10% 20%, red, blue)
+conic-gradient(at 10% 20% from 45deg, red, blue)
+conic-gradient(red 90deg, blue)
+conic-gradient(red 25%, blue 0.5turn)
+conic-gradient(red 0 90deg, blue 90deg 180deg)
+conic-gradient(red 10px, blue)
+conic-gradient(red calc(10% + 30deg), blue)
+conic-gradient(from 45deg in hsl longer hue, red, blue)
+conic-gradient(red, 40deg, blue)
+conic-gradient(at center, red, blue)
+conic-gradient(from 45, red, blue)
+repeating-conic-gradient(red 0 15deg, blue 0 30deg)
+repeating-conic-gradient(from 10deg, red, blue 30deg)
+[background-position]
+left
+right
+top
+bottom
+center
+left top
+top left
+left center
+center left
+center center
+10px
+10px 20px
+10% 20%
+0 0
+0
+left 10px
+10px left
+top 10px
+left 10px top 20px
+right 10px bottom 20px
+right 10px top
+right top 10px
+right 1em bottom 10%
+bottom 10px right 5%
+center 10px left 5px
+left 10px, right
+calc(100% - 10px) 5px
+left calc(1px + 1em) top 0
+x
+10px 20px 30px
+right 10%
+left left
+-5px 100%
+[background-position-x mask-position-x -webkit-mask-position-x]
+left
+right
+center
+10px
+10%
+right 10px
+right 10%
+left 10px
+center 10px
+top
+left, 10px
+x-start
+0
+[background-position-y]
+top
+bottom
+center
+10px
+bottom 10px
+left
+bottom 20%
+[background-size -webkit-background-size]
+auto
+cover
+contain
+10px
+10px 20px
+10% auto
+auto 10px
+auto auto
+10px auto
+-1px
+0
+cover contain
+cover, 10px
+10px 20px 30px
+calc(1px + 10%)
+[background-repeat]
+repeat
+no-repeat
+repeat-x
+repeat-y
+space
+round
+repeat no-repeat
+no-repeat repeat
+no-repeat no-repeat
+repeat repeat
+space round
+space space
+repeat-x repeat
+repeat, no-repeat
+none
+[background-attachment]
+scroll
+fixed
+local
+scroll, fixed
+none
+[background-clip -webkit-background-clip]
+border-box
+padding-box
+content-box
+text
+border-area
+border-box, text
+text border-box
+margin-box
+border
+[background-origin -webkit-background-origin]
+border-box
+padding-box
+content-box
+text
+content-box, border-box
+border
+padding
+content
+border, content
+[background-blend-mode]
+normal
+multiply
+multiply, screen
+plus-lighter
+none
+[border border-top border-inline-start border-block]
+1px solid red
+solid
+red
+1px
+solid red
+red solid 1px
+thin dotted
+medium
+thick double blue
+none
+0
+0 none
+none 0
+hidden
+1px solid
+1px solid currentcolor
+1em solid
+-1px solid
+10% solid
+1px solid red blue
+1px 2px solid
+solid solid
+inherit
+initial
+auto
+1px solid rgb(0 0 0 / .1)
+calc(1px + 1em) dashed
+medium none
+medium none currentcolor
+[border-width]
+1px
+thin
+medium
+thick
+1px 2px
+thin medium thick 1px
+0
+-1px
+10%
+1px 2px 3px 4px 5px
+0.4px
+1.6px
+0.9px
+2.5px
+[border-top-width column-rule-width outline-width border-inline-end-width]
+0
+1px
+thin
+medium
+thick
+0.1px
+0.5px
+1.5px
+1.9px
+2.99px
+-1px
+10%
+1em
+calc(1px + 1em)
+calc(-1px)
+THIN
+[border-style]
+none
+solid
+hidden
+dotted
+dashed
+double
+groove
+ridge
+inset
+outset
+solid dashed
+solid dashed dotted double
+wavy
+solid solid solid solid
+[border-top-style outline-style column-rule-style]
+none
+hidden
+dotted
+dashed
+solid
+double
+groove
+ridge
+inset
+outset
+auto
+wavy
+[border-color]
+red
+red blue
+red blue green
+red blue green yellow
+red red red red
+currentcolor
+transparent
+auto
+[border-block-color border-inline-style border-block-width]
+red
+red blue
+solid
+solid none
+1px
+1px thin
+[border-radius -webkit-border-radius]
+0
+10px
+50%
+10px 20px
+10px 20px 30px
+10px 20px 30px 40px
+10px / 20px
+10px 20px / 30px 40px
+10px / 10px
+10px 20px / 10px 20px
+10px 5% / 20px 30px
+1em
+-1px
+10px / -1px
+10px /
+/ 10px
+1px 2px 3px 4px 5px
+calc(1px + 1%)
+auto
+inherit
+10px 10px 10px 10px / 10px 10px
+[border-top-left-radius border-end-end-radius -webkit-border-top-left-radius]
+0
+10px
+10px 20px
+50%
+10px 10%
+10px / 20px
+-1px
+1em 2em
+10px 20px 30px
+[border-image]
+none
+url(a.png)
+url(a.png) 30
+url(a.png) 30 round
+url(a.png) 30 / 10px
+url(a.png) 30 / 10px / 5px
+url(a.png) 30 / 10px / 5px stretch
+url(a.png) 30% fill / 1 / 2 repeat space
+30 url(a.png)
+url(a.png) 30 / / 5px
+url(a.png) / 10px
+stretch
+round space
+url(a.png) 1 2 3 4 / 1px 2px 3px 4px / 1 2 3 4 round
+linear-gradient(red, blue) 1
+url(a.png) fill 30
+url(a.png) 30 30 30 30 30
+inherit
+30 fill
+url(a.png) 100%
+[border-image-source mask-border-source]
+none
+url(a.png)
+linear-gradient(red, blue)
+red
+[border-image-slice]
+100%
+30
+30 fill
+fill 30
+fill
+1 2 3 4
+1 2
+10% 20%
+-1
+1px
+30 fill 30
+calc(1 + 1)
+[border-image-width]
+1
+auto
+10px
+10%
+1 2 3 4
+1px auto 2 3%
+-1
+0
+[border-image-outset]
+0
+1
+10px
+1 2px
+10%
+-1
+1 2 3 4
+[border-image-repeat]
+stretch
+repeat
+round
+space
+stretch round
+round round
+none
+[-webkit-border-image]
+none
+url(a.png) 30
+url(a.png) 30 round
+[border-spacing]
+0
+10px
+10px 20px
+1em 2px
+-1px
+10%
+10px 10px
+1px 2px 3px
+[border-collapse]
+collapse
+separate
+none
+[outline]
+1px solid red
+none
+0
+red
+solid
+auto
+auto red
+auto 5px -webkit-focus-ring-color
+-webkit-focus-ring-color auto 1px
+thin dotted
+hidden
+invert
+1px
+medium none
+0 none
+inherit
+5px solid red blue
+[outline-offset]
+0
+2px
+-2px
+10%
+1em
+[box-shadow -webkit-box-shadow]
+none
+1px 1px
+1px 1px 2px
+1px 1px 2px 3px
+1px 1px 2px 3px red
+red 1px 1px
+inset 1px 1px
+1px 1px inset
+inset 1px 1px red
+red 1px 1px inset
+red inset 1px 1px
+inset red 1px 1px
+1px 1px red inset
+0 0 0 1px rgba(0,0,0,.1), 0 2px 4px rgba(0,0,0,.2)
+1px
+1px 1px -1px
+1px 1px 1px -1px
+1px 1px 1px 1px 1px
+1em 1em
+inset inset 1px 1px
+none, 1px 1px
+1px 1px,
+1px red 1px
+red blue 1px 1px
+0 0 10px currentcolor
+calc(1px + 1em) 0 calc(-1px)
+0 0 #0000
+[corner-shape]
+round
+squircle
+bevel
+scoop
+notch
+square
+superellipse(2)
+superellipse(infinity)
+superellipse(-infinity)
+round bevel
+angle
+round bevel scoop notch
+[corner-top-left-shape]
+round
+squircle
+superellipse(0.5)
+superellipse(calc(1 + 1))
+round round
+[border-image-slice]
+2.5
+0.4 0.5 1.5 2.5
+2.5 fill
+calc(1 / 3)
+33.3%
+[-webkit-background-size]
+10px, 20px
+10px, auto
+10px 10px, 20px
+## Con tres valores solo valen los fondos y lo antiguo.
+[mask-position -webkit-mask-position background-position object-position perspective-origin transform-origin]
+left 10px top
+top left 10px
+left 10px top 5px
+10px, left 5px top
+[mask -webkit-mask]
+url(a.png) left 10px top
+[background-image]
+linear-gradient(in at to right, red, blue)
+linear-gradient(in foo to right, red, blue)
+linear-gradient(to right in foo, red, blue)
+linear-gradient(in oklchview-box red, blue)
+conic-gradient(in from 3deg, red, blue)
+radial-gradient(in circle, red, blue)
+radial-gradient(circle in, red, blue)
+
+## Los nombres de las cajas antes de que fueran norma, que solo valen con el prefijo.
+[-webkit-mask-origin -webkit-mask-clip mask-origin mask-clip]
+border
+padding
+content
+text
+no-clip
+border, content-box
+border-box, padding
+padding content

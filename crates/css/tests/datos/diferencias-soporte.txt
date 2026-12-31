@@ -1,0 +1,11 @@
+# Condiciones de `@supports` en las que Faro no contesta lo mismo que Chromium, y por qué.
+# condición<TAB>motivo
+font-tech(color-COLRv1)	los degradados de las fuentes de colores no se pintan
+(offset-path: path("M0 0"))	movimiento por un trazado, sin implementar
+(anchor-name: --x)	posición respecto a un ancla, sin implementar
+(animation-timeline: scroll())	animaciones ligadas al desplazamiento, sin implementar
+(view-transition-name: x)	transiciones de vista, sin implementar
+(initial-letter: 2)	capitulares, sin implementar
+(math-style: compact)	propiedades de MathML, sin implementar
+(corner-shape: squircle)	esquinas que no son elipses, sin implementar
+(width: random(1px, 2px))	valores al azar, sin implementar

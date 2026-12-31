@@ -1,0 +1,4 @@
+sin nadie,sin nadie 2
+1 2 3 6 true 7 8 9 10 11 12 13 14 31
+4 5
+campo privado; clave de un mapa; clave dentro de una clave; destino de un proxy; en un acceso; en un array con huecos; en un cierre; en un generador; en un símbolo; en un then; en una función asíncrona; sin nadie; sin nadie 2; this ligado; valor de una clave viva; valor de una promesa

@@ -1,0 +1,23 @@
+1 a2 true true true true false true
+5
+6
+5
+5 5 7
+true
+null undefined [Object: null prototype] {}
+5 { ['__proto__']: 1 } __proto__
+[ '__proto__' ] 1
+TypeError Cyclic __proto__ value
+TypeError Object prototype may only be an Object or null: 1
+TypeError Object.setPrototypeOf called on null or undefined
+TypeError Object prototype may only be an Object or null: undefined
+TypeError Immutable prototype object 'Object.prototype' cannot have their prototype set
+TypeError Object prototype may only be an Object or null: undefined
+TypeError Object prototype may only be an Object or null: 1
+TypeError Cannot read properties of null (reading 'x')
+TypeError Cannot convert undefined or null to object
+true true 1
+m nuevo false true true true true
+sí undefined
+1
+102103

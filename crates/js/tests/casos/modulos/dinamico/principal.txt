@@ -1,0 +1,17 @@
+se evalúa una vez
+42 def true [ 'default', 'valor' ]
+then 42
+no existe: Error no se encuentra
+sintaxis: SyntaxError Unexpected token '='
+lanza.mjs
+lanza: RangeError al evaluar
+lanza otra vez: RangeError al evaluar
+especificador: Error toString
+símbolo: TypeError Cannot convert a Symbol value to a string
+exportación que falta: SyntaxError The requested module './cargado.mjs' does not provide an export named 'nada'
+42
+object string true null true
+true desde Function
+mientras
+listo
+listo 42

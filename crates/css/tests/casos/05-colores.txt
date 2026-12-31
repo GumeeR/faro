@@ -1,0 +1,521 @@
+[color]
+red
+RED
+transparent
+currentcolor
+currentColor
+rebeccapurple
+aliceblue
+darkslategray
+darkslategrey
+grey
+notacolor
+#f00
+#F00
+#ff0000
+#ff0000ff
+#f008
+#ff000080
+#12345
+#1234567
+#ggg
+#
+ff0000
+rgb(255, 0, 0)
+rgb(255 0 0)
+rgb(100%, 0%, 0%)
+rgb(100% 0% 0%)
+rgb(100% 0 0)
+rgb(100%, 0, 0)
+rgb(255, 0, 0, 0.5)
+rgb(255, 0, 0, 50%)
+rgba(255, 0, 0, .5)
+rgba(255 0 0 / 0.5)
+rgb(255 0 0 / 50%)
+rgb(255 0 0, 0.5)
+rgb(255, 0, 0 / 0.5)
+rgb(255, 0 0)
+rgb(300, -10, 0)
+rgb(1.5, 2.4, 2.5)
+rgb(127.5 0.4 0.6)
+rgb(none 0 0)
+rgb(none none none / none)
+rgb(none, 0, 0)
+rgb(255, 0)
+rgb(255)
+rgb()
+rgb(1 2 3 4)
+rgba(0, 0, 0, 0)
+rgba(0,0,0,.05)
+rgba(1,2,3,0.123456)
+rgba(1,2,3,0.999)
+rgba(1,2,3,2)
+rgba(1,2,3,-1)
+rgb(calc(100 + 50) 0 0)
+rgb(calc(1em / 1px) 0 0)
+rgb(50% 50% 50%)
+rgb(33.3% 66.6% 12.5%)
+RGB(1,2,3)
+rgb (1,2,3)
+rgb(1deg 2 3)
+rgb(0 0 0 / calc(0.5))
+hsl(120, 100%, 50%)
+hsl(120 100% 50%)
+hsl(120deg 100% 50%)
+hsl(120 100 50)
+hsl(120, 100, 50)
+hsl(480 100% 50%)
+hsl(-120 100% 50%)
+hsl(0.5turn 100% 50%)
+hsl(120 100% 50% / 0.5)
+hsla(120, 100%, 50%, 0.5)
+hsl(120, 100%, 50%, 50%)
+hsl(none 100% 50%)
+hsl(120 none 50%)
+hsl(120 100% 50% / none)
+hsl(33.33 45.6% 78.9%)
+hsl(210 200% 50%)
+hsl(210 -10% 50%)
+hsl(210 50% 150%)
+hsl(50% 50% 50%)
+hwb(120 0% 0%)
+hwb(120 20% 30%)
+hwb(120, 20%, 30%)
+hwb(120 60% 60%)
+hwb(120 20 30)
+hwb(120 20% 30% / 0.5)
+hwb(none 20% 30%)
+lab(50% 40 -20)
+lab(50 40 -20)
+lab(150% 0 0)
+lab(-10 0 0)
+lab(50% 100% -100%)
+lab(none none none)
+lab(50% 40 -20 / 0.5)
+lab(50% 40 -20 / 50%)
+lab(50, 40, 20)
+lab(50% 40deg 20)
+lab(50.123456 40.123456 -20.987654)
+lch(50% 40 120)
+lch(50 40 120deg)
+lch(50 -40 120)
+lch(50 100% 480)
+lch(none none none / none)
+lch(0 40 120)
+lch(100 40 120)
+oklab(0.5 0.1 -0.1)
+oklab(50% 100% -100%)
+oklab(150% 0 0)
+oklab(none 0.1 0.1)
+oklab(0.5 0.1 -0.1 / 0.25)
+oklch(0.7 0.1 200)
+oklch(70% 0.1 200deg)
+oklch(70% 50% 200)
+oklch(0.7 0.1 none)
+oklch(0.7 -0.1 200)
+oklch(0.7 0.1 -30)
+oklch(0.7 0.1 200 / 30%)
+oklch(0.623 0.214 259.815)
+color(srgb 1 0 0)
+color(srgb 100% 0% 0%)
+color(srgb 1 0 0 / 0.5)
+color(srgb 1.5 -0.5 0)
+color(srgb none 0 0)
+color(srgb-linear 0.5 0 0)
+color(display-p3 1 0 0)
+color(display-p3 0.123456789 0 0)
+color(display-p3-linear 1 0 0)
+color(a98-rgb 1 0 0)
+color(prophoto-rgb 1 0 0)
+color(rec2020 1 0 0)
+color(xyz 0.5 0.5 0.5)
+color(xyz-d50 0.5 0.5 0.5)
+color(xyz-d65 0.5 0.5 0.5)
+color(srgb 1 0)
+color(srgb 1)
+color(srgb)
+color(srgb 1 0 0 0)
+color(foo 1 0 0)
+color(--foo 1 0 0)
+color(srgb, 1, 0, 0)
+color-mix(in srgb, red, blue)
+color-mix(in srgb, red 30%, blue)
+color-mix(in srgb, red, blue 30%)
+color-mix(in srgb, 30% red, blue)
+color-mix(in srgb, red 30%, blue 30%)
+color-mix(in srgb, red 80%, blue 80%)
+color-mix(in srgb, red 0%, blue 0%)
+color-mix(in srgb, red 0%, blue)
+color-mix(in srgb, red 100%, blue)
+color-mix(in srgb, red 150%, blue)
+color-mix(in srgb, red -10%, blue)
+color-mix(in lch, red, blue)
+color-mix(in hsl, red, blue)
+color-mix(in hsl shorter hue, red, blue)
+color-mix(in hsl longer hue, red, blue)
+color-mix(in hsl increasing hue, red, blue)
+color-mix(in hsl decreasing hue, red, blue)
+color-mix(in hwb, red, blue)
+color-mix(in lab, red, blue)
+color-mix(in oklab, red, blue)
+color-mix(in oklch, red, blue)
+color-mix(in xyz, red, blue)
+color-mix(in xyz-d50, red, blue)
+color-mix(in srgb-linear, red, blue)
+color-mix(in display-p3, red, blue)
+color-mix(in srgb, red, transparent)
+color-mix(in srgb, transparent 20%, red)
+color-mix(in srgb, rgb(255 0 0 / 0.5), blue)
+color-mix(in srgb, currentcolor, red)
+color-mix(in srgb, currentcolor 20%, red 30%)
+color-mix(in oklab, currentcolor, transparent 40%)
+color-mix(in srgb, red)
+color-mix(in srgb, red, blue, green)
+color-mix(red, blue)
+color-mix(in foo, red, blue)
+color-mix(in srgb longer hue, red, blue)
+color-mix(in srgb, color-mix(in srgb, red, blue), green)
+color-mix(in oklch, white, black)
+color-mix(in hsl, white, blue)
+color-mix(in lch, oklch(none 0.1 20), blue)
+color-mix(in srgb, rgb(none 0 0), rgb(100 0 0))
+color-mix(in srgb, red calc(10% + 20%), blue)
+color-mix(in hsl, hsl(120deg 10% 20%), hsl(30deg 30% 40%))
+color-mix(in hsl, hsl(120deg 10% 20% / .4), hsl(30deg 30% 40% / .8))
+color-mix(in hwb, hwb(120deg 10% 20%), hwb(30deg 30% 40%))
+light-dark(red, blue)
+light-dark(red)
+light-dark(red, blue, green)
+light-dark(currentcolor, blue)
+light-dark(#fff, rgb(1 2 3 / 0.5))
+contrast-color(red)
+contrast-color(white)
+contrast-color(currentcolor)
+rgb(from red r g b)
+rgb(from red g r b)
+rgb(from red calc(r - 50) g b)
+rgb(from red r g b / 0.5)
+rgb(from red r g b / alpha)
+rgb(from rgb(1 2 3 / 0.4) r g b)
+rgb(from rgb(1 2 3 / 0.4) r g b / calc(alpha * 0.5))
+rgb(from currentcolor r g b)
+rgb(from currentcolor r g b / 0.5)
+rgb(from currentcolor r 100 b / 0.5)
+rgb(from red 50% 20 30)
+rgb(from red none g b)
+rgb(from red, r, g, b)
+rgb(from red x y z)
+rgb(from notacolor r g b)
+hsl(from red h s l)
+hsl(from red calc(h + 120) s l)
+hsl(from red h s calc(l * 0.5))
+hwb(from red h w b)
+lab(from red l a b)
+lch(from red l c h)
+oklab(from red l a b)
+oklch(from red l c h)
+oklch(from red calc(l * 0.8) c h)
+oklch(from #1e90ff 0.9 c h / 0.5)
+color(from red srgb r g b)
+color(from red display-p3 r g b)
+color(from red xyz x y z)
+color(from red srgb r g b / 0.3)
+rgb(from color(display-p3 0 1 0) r g b)
+rgb(from oklch(0.7 0.1 200) r g b)
+alpha(from red / 0.5)
+CanvasText
+Canvas
+LinkText
+VisitedText
+ActiveText
+ButtonFace
+ButtonText
+ButtonBorder
+Field
+FieldText
+Highlight
+HighlightText
+SelectedItem
+SelectedItemText
+Mark
+MarkText
+GrayText
+AccentColor
+AccentColorText
+ActiveBorder
+ActiveCaption
+AppWorkspace
+Background
+ButtonHighlight
+ButtonShadow
+CaptionText
+InactiveBorder
+InactiveCaption
+InactiveCaptionText
+InfoBackground
+InfoText
+Menu
+MenuText
+Scrollbar
+ThreeDDarkShadow
+ThreeDFace
+ThreeDHighlight
+ThreeDLightShadow
+ThreeDShadow
+Window
+WindowFrame
+WindowText
+-webkit-link
+-webkit-text
+-webkit-activelink
+-webkit-focus-ring-color
+-internal-foo
+rgba(1, 2, 3, .1)
+rgba(1, 2, 3, .2)
+rgba(1, 2, 3, .3)
+rgba(1, 2, 3, .4)
+rgba(1, 2, 3, .5)
+rgba(1, 2, 3, .6)
+rgba(1, 2, 3, .7)
+rgba(1, 2, 3, .8)
+rgba(1, 2, 3, .9)
+rgb(1 2 3 / 10%)
+rgb(1 2 3 / 20%)
+rgb(1 2 3 / 30%)
+rgb(1 2 3 / 40%)
+rgb(1 2 3 / 50%)
+rgb(1 2 3 / 60%)
+rgb(1 2 3 / 70%)
+rgb(1 2 3 / 80%)
+rgb(1 2 3 / 90%)
+hsla(0, 0%, 96%, .7)
+hsla(0, 0%, 96%, .9)
+hwb(0 96% 4% / .7)
+hwb(0 96% 4% / .9)
+color-mix(in srgb, rgba(0, 0, 0, .7), rgba(0, 0, 0, .9))
+color(from rgba(10%,20%,30%,.7) srgb r g b / alpha)
+color(from rgba(calc(1),2,3,.7) srgb r g b / alpha)
+color(from rgba(1,2,3,calc(.7)) srgb r g b / alpha)
+color(from rgba(1,2,3,70%) srgb r g b / alpha)
+color(from RGBA(1,2,3,.7) srgb r g b / alpha)
+color(from rgb( 1 , 2 , 3 , .7 ) srgb r g b / alpha)
+color(from rgb(1,2,3,.7) srgb r g b / alpha)
+color(from rgba(1,2,3,.3) srgb r g b / alpha)
+color(from rgba(1,2,3,.1) srgb r g b / alpha)
+color(from rgba(1,2,3,.05) srgb r g b / alpha)
+color(from rgba(1,2,3,.001) srgb r g b / alpha)
+color(from rgba(1,2,3,.999) srgb r g b / alpha)
+color(from rgba(1,2,3,0) srgb r g b / alpha)
+color(from rgba(1,2,3,1) srgb r g b / alpha)
+color(from rgba(1,2,3,2) srgb r g b / alpha)
+color(from rgba(300,2,3,.7) srgb r g b / alpha)
+color(from hsla(120deg,50%,50%,.7) srgb r g b / alpha)
+color(from hsl(120,50%,50%,.7) srgb r g b / alpha)
+color(from rgb(1 2 3 / .7) srgb r g b / alpha)
+color(from rgb(1 2 3 / 70%) srgb r g b / alpha)
+color(from rgb(1,2,3,sin(45deg)) srgb r g b / alpha)
+color(from rgb(1.5,2,3,.7) srgb r g b / alpha)
+color-mix(in srgb, rgba(0,0,0,.5), rgba(0,0,0,.5))
+color-mix(in srgb, rgba(0,0,0,.7), red)
+color-mix(in oklab, rgba(0,0,0,.7), red)
+color-mix(in srgb, hsla(0,0%,50%,.3), rgba(0,0,0,.3))
+color-mix(in srgb, rgba(10,20,30,.7) 30%, transparent)
+rgb(from rgba(10,20,30,.7) r g b / calc(alpha * 0.5))
+oklch(from rgba(1,2,3,.3) l c h / alpha)
+oklch(from oklch(0.5 0 30) l c h)
+lch(from lch(50 0 30) l c h)
+hsl(from hsl(30 0% 50%) h s l)
+oklch(from oklab(0.5 0.0199 0) l c h)
+oklch(from oklab(0.5 0.0201 0) l c h)
+color-mix(in oklch, oklab(0.5 0.0199 0), oklch(0.5 0.1 200))
+color-mix(in oklch, oklab(0.5 0.0201 0), oklch(0.5 0.1 200))
+color-mix(in lch, lab(50 0.0199 0), lch(50 10 200))
+color-mix(in lch, lab(50 0.0201 0), lch(50 10 200))
+color-mix(in oklch, rgb(10 11 12), blue)
+color-mix(in oklch, #888, blue)
+color-mix(in lch, white, blue)
+color-mix(in hsl, color(srgb 0.5001 0.5 0.5), hsl(120 100% 50%))
+color-mix(in hsl, gray, hsl(120 100% 50%))
+[background-color border-top-color outline-color fill caret-color accent-color text-emphasis-color -webkit-tap-highlight-color scrollbar-color flood-color stop-color lighting-color column-rule-color]
+red
+transparent
+currentcolor
+#1234
+rgb(0 0 0 / 50%)
+color-mix(in srgb, currentcolor, red)
+light-dark(red, blue)
+rgb(from currentcolor r g b / 0.5)
+CanvasText
+auto
+none
+red blue
+invert
+oklch(0.7 0.1 200)
+[color-scheme]
+normal
+light
+dark
+light dark
+dark light
+only light
+light only
+only dark
+only light dark
+only
+none
+light light
+foo
+foo light
+light foo
+[forced-color-adjust print-color-adjust -webkit-print-color-adjust]
+auto
+none
+exact
+economy
+preserve-parent-color
+[background-color]
+AliceBlue
+AntiqueWhite
+Aqua
+Aquamarine
+Azure
+Beige
+Bisque
+Black
+BlanchedAlmond
+Blue
+BlueViolet
+Brown
+BurlyWood
+CadetBlue
+Chartreuse
+Chocolate
+Coral
+CornflowerBlue
+Cornsilk
+Crimson
+Cyan
+DarkBlue
+DarkCyan
+DarkGoldenRod
+DarkGray
+DarkGrey
+DarkGreen
+DarkKhaki
+DarkMagenta
+DarkOliveGreen
+DarkOrange
+DarkOrchid
+DarkRed
+DarkSalmon
+DarkSeaGreen
+DarkSlateBlue
+DarkSlateGray
+DarkTurquoise
+DarkViolet
+DeepPink
+DeepSkyBlue
+DimGray
+DimGrey
+DodgerBlue
+FireBrick
+FloralWhite
+ForestGreen
+Fuchsia
+Gainsboro
+GhostWhite
+Gold
+GoldenRod
+Gray
+Green
+GreenYellow
+HoneyDew
+HotPink
+IndianRed
+Indigo
+Ivory
+Khaki
+Lavender
+LavenderBlush
+LawnGreen
+LemonChiffon
+LightBlue
+LightCoral
+LightCyan
+LightGoldenRodYellow
+LightGray
+LightGrey
+LightGreen
+LightPink
+LightSalmon
+LightSeaGreen
+LightSkyBlue
+LightSlateGray
+LightSlateGrey
+LightSteelBlue
+LightYellow
+Lime
+LimeGreen
+Linen
+Magenta
+Maroon
+MediumAquaMarine
+MediumBlue
+MediumOrchid
+MediumPurple
+MediumSeaGreen
+MediumSlateBlue
+MediumSpringGreen
+MediumTurquoise
+MediumVioletRed
+MidnightBlue
+MintCream
+MistyRose
+Moccasin
+NavajoWhite
+Navy
+OldLace
+Olive
+OliveDrab
+Orange
+OrangeRed
+Orchid
+PaleGoldenRod
+PaleGreen
+PaleTurquoise
+PaleVioletRed
+PapayaWhip
+PeachPuff
+Peru
+Pink
+Plum
+PowderBlue
+Purple
+RebeccaPurple
+RosyBrown
+RoyalBlue
+SaddleBrown
+Salmon
+SandyBrown
+SeaGreen
+SeaShell
+Sienna
+Silver
+SkyBlue
+SlateBlue
+SlateGray
+SlateGrey
+Snow
+SpringGreen
+SteelBlue
+Tan
+Teal
+Thistle
+Tomato
+Turquoise
+Violet
+Wheat
+White
+WhiteSmoke
+Yellow
+YellowGreen

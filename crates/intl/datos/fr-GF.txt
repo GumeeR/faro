@@ -1,0 +1,6 @@
+[metazone]
+French_Guiana	|heure de la Guyane française|||GFT
+[place]
+clock	H
+plural	fr
+region	GF

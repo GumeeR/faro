@@ -1,0 +1,32 @@
+{ [...g().x]; } → TypeError: g.x is not iterable
+{ [...g().x()]; } → TypeError: g.x is not a function or its return value is not iterable
+{ for (const x of g().x); } → TypeError: g.x is not iterable
+{ for (const x of g()); } → TypeError: g is not a function or its return value is not iterable
+{ for (const x of g(1).x.y); } → TypeError: Cannot read properties of undefined (reading 'y')
+{ const [a] = !g(); } → TypeError: (!g) is not iterable
+{ [...g()[g()]]; } → TypeError: g[g] is not iterable
+{ [...[g()].x]; } → TypeError: [g].x is not iterable
+{ [...g() + g()]; } → undefined
+{ [...(g(), g().x)]; } → TypeError: (g , g.x) is not iterable
+{ [...new g().x]; } → TypeError: g is not a constructor
+{ [...g`x`.x]; } → TypeError: g.x is not iterable
+{ const { ...x } = u; } → TypeError: Cannot destructure 'u' as it is undefined.
+{ const { ['name']: a } = u; } → TypeError: Cannot destructure 'u' as it is undefined.
+{ const { ['name']: a, b } = u; } → TypeError: Cannot destructure 'u' as it is undefined.
+{ const { [n]: a, b } = u; } → TypeError: Cannot destructure 'u' as it is undefined.
+{ const { [5]: a } = u; } → TypeError: Cannot destructure 'u' as it is undefined.
+{ const { 5: a } = u; } → TypeError: Cannot destructure property '5' of 'u' as it is undefined.
+{ const { ['name']: a = 5 } = u; } → TypeError: Cannot destructure 'u' as it is undefined.
+{ const { ['name']: { a } } = o; } → TypeError: Cannot read properties of undefined (reading 'a')
+{ const { ['name']: { } } = o; } → TypeError: Cannot destructure property 'name' of 'o' as it is undefined.
+{ const { ['name']: [a] } = o; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ ({ ['name']: n } = u); } → TypeError: Cannot destructure 'u' as it is undefined.
+{ ({ ['name']: n } = null); } → TypeError: Cannot destructure 'null' as it is null.
+{ const { x: { ['name']: a } } = o; } → TypeError: Cannot destructure property 'x' of 'o' as it is undefined.
+{ const { x: { ['name']: a } = 5 } = { x: null }; } → TypeError: Cannot destructure '5' as it is null.
+{ const { [`name`]: a } = u; } → TypeError: Cannot destructure 'u' as it is undefined.
+{ const { a: { b } = n } = { a: null }; } → TypeError: Cannot destructure property 'b' of 'n' as it is null.
+{ const { ['a']: { b } = n } = { a: null }; } → TypeError: Cannot destructure property 'b' of 'n' as it is null.
+{ const { 2: { b } } = {}; } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { y: { b }, 2: c } = {}; } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { 2: b } = {}, { 2: { c } = {} } = u; } → TypeError: Cannot destructure property '2' of '{}' as it is undefined.

@@ -1,0 +1,21 @@
+# Hojas en las que Faro no entiende las mismas reglas que Chromium, y por qué.
+# hoja<TAB>motivo
+@keyframes x{entry 0%{color:red}}	las animaciones que avanzan con el desplazamiento no están
+@container scroll-state(stuck:top){p{color:red}}	scroll-state() no está: es una condición desconocida y se conserva tal cual
+@page :first{margin:1cm;size:a4}	Faro no imprime: de @page solo se guardan las propiedades corrientes
+@page{@top-left{content:"x"}}	Faro no imprime: de @page solo se guardan las propiedades corrientes
+@page{size:landscape;color:red}	Faro no imprime: de @page solo se guardan las propiedades corrientes
+@font-palette-values --x{font-family:y;base-palette:1;override-colors:0 red,1 #00f}	regla no implementada
+@font-feature-values x{@styleset{y:1;z:2 3}}	regla no implementada
+@view-transition{navigation:auto}	las transiciones entre vistas no están
+@position-try --x{top:0}	la colocación por anclas no está
+@function --f(){result:1}	las funciones de autor no están
+@import "a" supports(DISPLAY : GRID );	Chromium conserva los espacios del final
+@import "a" supports((display:grid) foo);	Chromium recorta la condición por donde deja de entenderla y la da por buena
+@font-face{font-variation-settings:"wght"}	Chromium pone un 1 donde falta el valor, cosa que no hace en la propiedad
+@font-face{font-variation-settings:"wght" 1, "wdth"}	Chromium pone un 1 donde falta el valor, cosa que no hace en la propiedad
+@keyframes x{0.00001%{top:0}}	Chromium escribe los porcentajes de los fotogramas como JavaScript, sin exponente
+@keyframes x{50%{all:initial;top:0}}	Faro guarda `all` como una sola declaración, y Chromium la reparte entre todas las propiedades
+@keyframes x{50%{animation-timeline:auto;top:0}}	las animaciones que avanzan con el desplazamiento no están
+@keyframes x{50%{animation:inherit;top:0}}	Chromium se salta la prohibición de `animation` con las palabras globales, que ahí no hacen nada
+p{top:0!important;all:initial}	Chromium se come al escribirla la importante, que sigue mandando

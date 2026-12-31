@@ -1,0 +1,1 @@
+d0 f0 g0 síncrono a1 b1 c1 q1 d1 e1 e2 g-then j l1 a2 c-then d2 g1 h i k l2 m n1 a3 c2 d-then f1 a4 b2 d3 e3 n2 d4 l3 n-fin

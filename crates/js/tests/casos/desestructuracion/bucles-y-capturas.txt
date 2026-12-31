@@ -1,0 +1,18 @@
+[ 'Ana', 'x', [ 'y' ], 'Lugo', {} ]
+[ 'Eva', '-', [], '?', {} ]
+[ 'nadie', 'z', [], 'Vigo', { zip: 5 } ]
+0 Ana
+1 Eva
+2 undefined
+uno 1
+dos 2
+x y
+z z
+7 p o
+[ [ 0, 10 ], [ 3, 8 ] ]
+1 2 4
+{ key: 2, x: 2, in: 'q' } [ 1, 2, 'a', 'b', 'p', 'q' ]
+[ 'xx10', 'yy20' ]
+5 [ 'pan', 'sal' ]
+10 0
+10

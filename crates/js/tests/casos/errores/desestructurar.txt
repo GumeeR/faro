@@ -1,0 +1,44 @@
+{ (function ({ a } = null) { })(); } → TypeError: Cannot destructure property 'a' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.
+{ (function ({ a }) { })(null); } → TypeError: Cannot destructure property 'a' of 'object null' as it is null.
+{ (function ({ a: { b } } = {}) { })(); } → TypeError: Cannot read properties of undefined (reading 'b')
+{ (function ({ a: { b } }) { })({}); } → TypeError: Cannot read properties of undefined (reading 'b')
+{ (function ({ a = 1 } = null) { })(); } → TypeError: Cannot read properties of null (reading 'a')
+{ (function ({ a: { b } = null }) { })({}); } → TypeError: Cannot destructure property 'b' of 'null' as it is null.
+{ (function ([{ b }]) { })([]); } → TypeError: Cannot read properties of undefined (reading 'b')
+{ (function ([{ b } = null]) { })([]); } → TypeError: Cannot destructure property 'b' of 'null' as it is null.
+{ (function ({ } = null) { })(); } → TypeError: Cannot destructure '(intermediate value)(intermediate value)(intermediate value)' as it is null.
+{ (function ({ ...a } = null) { })(); } → TypeError: Cannot destructure '(intermediate value)(intermediate value)(intermediate value)' as it is null.
+{ (function ({ [k]: a } = null) { })(); } → TypeError: Cannot destructure '(intermediate value)(intermediate value)(intermediate value)' as it is null.
+{ const { p: { x: { y } } } = o; } → TypeError: Cannot read properties of undefined (reading 'y')
+{ const { z: { x } } = o; } → TypeError: Cannot read properties of undefined (reading 'x')
+{ const { z: { } } = o; } → TypeError: Cannot destructure property 'z' of 'o' as it is undefined.
+{ const { z: { ...a } } = o; } → TypeError: Cannot read properties of undefined
+{ const { z: { [k]: a } } = o; } → TypeError: Cannot destructure property 'z' of 'o' as it is undefined.
+{ const { z: { x } = null } = o; } → TypeError: Cannot destructure property 'x' of 'null' as it is null.
+{ const { z: { x: { y } } } = o; } → TypeError: Cannot read properties of undefined (reading 'x')
+{ const { z: { x: [y] } } = o; } → TypeError: Cannot read properties of undefined (reading 'x')
+{ const { z: { x = 5 } } = o; } → TypeError: Cannot read properties of undefined (reading 'x')
+{ ({ z: { x: a } } = o); } → TypeError: Cannot read properties of undefined (reading 'x')
+{ ({ z: { x: a = 1 } } = o); } → TypeError: Cannot read properties of undefined (reading 'x')
+{ ({ z: { x: o.y } } = o); } → TypeError: Cannot read properties of undefined (reading 'x')
+{ ({ z: { } } = o); } → TypeError: Cannot destructure property 'z' of 'o' as it is undefined.
+{ [{ x: a }] = []; } → TypeError: Cannot read properties of undefined (reading 'x')
+{ [{ x: o.y }] = []; } → TypeError: Cannot read properties of undefined (reading 'x')
+{ [{}] = []; } → TypeError: Cannot read properties of undefined
+{ for (const { a } of [null]); } → TypeError: Cannot destructure property 'a' of '.for' as it is null.
+{ for (const { a: { b } } of [{}]); } → TypeError: Cannot read properties of undefined (reading 'b')
+{ for (const [{ b }] of [[]]); } → TypeError: Cannot read properties of undefined (reading 'b')
+{ for ({ a } of [null]); } → TypeError: Cannot read properties of null (reading 'a')
+{ for ({ a: o.x } of [null]); } → TypeError: Cannot read properties of null (reading 'a')
+{ for ({ a: { b } } of [{}]); } → TypeError: Cannot read properties of undefined (reading 'b')
+{ try { throw null; } catch ({ a }) { } } → TypeError: Cannot destructure property 'a' of '.catch' as it is null.
+{ try { throw {}; } catch ({ a: { b } }) { } } → TypeError: Cannot read properties of undefined (reading 'b')
+{ try { throw []; } catch ([{ b }]) { } } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { a: { b } } = o; } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { a: { 'x y': b } } = o; } → TypeError: Cannot read properties of undefined (reading 'x y')
+{ const { a: { 5: b } } = o; } → TypeError: Cannot read properties of undefined (reading '5')
+{ const { 5: { b } } = o; } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { z: a, y: { b } } = o; } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { q: { b: { a } } } = o; } → TypeError: Cannot read properties of undefined (reading 'a')
+{ const { q: { b: { a, c } } } = o; } → TypeError: Cannot read properties of undefined (reading 'a')
+{ const { z: { a: { b } = 5 } } = o; } → TypeError: Cannot destructure property 'a' of '5' as it is undefined.

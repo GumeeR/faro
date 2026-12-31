@@ -1,0 +1,47 @@
+Set(7) { 1, '1', NaN, 0, null, undefined, 'a' } 7 true true false
+true true false true hola 3,3|1,1|2,2
+true true 0
+union Set(5) { 1, 2, 3, 4, 5 } Set(5) { 3, 4, 5, 1, 2 } Set(4) { 1, 2, 3, 4 } Set(4) { 1, 2, 3, 4 } Set(4) { 1, 2, 3, 4 }
+intersection Set(2) { 3, 4 } Set(2) { 3, 4 } Set(0) {} Set(0) {} Set(4) { 1, 2, 3, 4 }
+difference Set(2) { 1, 2 } Set(1) { 5 } Set(4) { 1, 2, 3, 4 } Set(0) {} Set(0) {}
+symmetricDifference Set(3) { 1, 2, 5 } Set(3) { 5, 1, 2 } Set(4) { 1, 2, 3, 4 } Set(4) { 1, 2, 3, 4 } Set(0) {}
+isSubsetOf false false false true true
+isSupersetOf false false true false true
+isDisjointFrom false false true true false
+con un Map Set(5) { 1, 2, 3, 4, 9 }
+intersección con un Map Set(1) { 1 }
+con un array ! TypeError: The .size property is NaN
+con nada ! TypeError: Set.prototype.union argument must be an object
+con un parecido Set(6) { 1, 2, 3, 4, 7, 8 }
+size NaN ! TypeError: The .size property is NaN
+size negativo ! RangeError: '-1' is an invalid size
+sin has ! TypeError: string "has" is not a function
+sin keys ! TypeError: string "keys" is not a function
+keys que no da un iterador ! TypeError: Result of the keys method is not an object
+union 2 1,2,3,4 | keys
+union 6 1,2,3,4,5,6,7 | keys
+intersection 2 1,2 | keys
+intersection 6 2,3,4 | has 1 has 2 has 3 has 4
+difference 2 3,4 | keys
+difference 6 1 | has 1 has 2 has 3 has 4
+symmetricDifference 2 3,4 | keys
+symmetricDifference 6 1,5,6,7 | keys
+isSubsetOf 2 false | 
+isSubsetOf 6 false | has 1
+isSupersetOf 2 true | keys
+isSupersetOf 6 false | 
+isDisjointFrom 2 false | keys
+isDisjointFrom 6 false | has 1 has 2
+orden de la intersección 3,2 1,2,3
+cambiar mientras se pregunta 1,2,3
+el resultado no hereda la clase Set
+receptor equivocado ! TypeError: Method Set.prototype.union called on incompatible receiver #<Map>
+size ajeno ! TypeError: Method get Set.prototype.size called on incompatible receiver [object Array]
+1,2,3,11,12,13,21,22 0
+Set(3) {
+  Set(2) { 1, Set(1) { 'x' } },
+  { a: Set(0) {} },
+  [ Set(1) { 1 } ]
+}
+Set(3) { '1', '2', '3' } Set(0) {} Mine(1) [Set] { 1 } [ Set(1) { [] } ]
+forEach aa2,bb2

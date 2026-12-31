@@ -1,0 +1,65 @@
+lee then de A
+ejecutor
+lee then de B
+fin del ejecutor
+lee then de C
+lee then de D
+lee then de I
+then propio
+then propio
+nueva Loud
+Loud.then
+species
+species
+Loud.then
+species
+true false false true false
+nueva Loud
+nueva Loud
+Loud.then
+species
+Loud.then
+species
+Loud.then
+species
+TypeError: Promise resolver undefined is not a function
+TypeError: Promise resolver 5 is not a function
+TypeError: Promise resolver #<Object> is not a function
+TypeError: Promise constructor cannot be invoked without 'new'
+TypeError: PromiseResolve called on non-object
+TypeError: Method Promise.prototype.then called on incompatible receiver #<Object>
+capacidad z
+true
+TypeError: Promise executor has already been invoked with non-undefined arguments
+TypeError: Promise resolve or reject function is not callable
+llama a then de A
+llama a then de B
+llama a then de C
+llama a then de D
+lee then de E
+F ✗ RangeError: desde el getter
+G → object
+lee then de H
+llama a then de I
+microtarea
+mismo objeto 1 true
+await no lo usa 1
+Loud.then
+species
+A → a
+B → b
+C ✗ Error: desde then
+llama a then de E
+llama a then de H
+await → i
+lee then de J
+all sí 1,2
+Loud.all 1,x
+D → anidado
+H ✗ rechazo
+llama a then de J
+await ✗ j
+lee then de K
+llama a then de K
+return → k
+ella misma TypeError: Chaining cycle detected for promise #<Promise>

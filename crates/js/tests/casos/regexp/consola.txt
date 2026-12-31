@@ -1,0 +1,21 @@
+/a/g [ /a/, /b/i ] { re: /[/]\/\n/u } Map(1) { /k/ => /v/ } Set(1) { /s/ }
+/a/g { x: 1, y: [ 1, 2 ] } /a/ { Symbol(s): 1 }
+{ a: { b: { c: [Object], re: /x/, otra: /y/ } } } { a: { b: { c: [Object] } } }
+Mia /a/g Rotulada [Rótulo] /b/ Mia /c/ { x: 1 } [ Mia /d/ ]
+[RegExp: null prototype] /a/g [RegExp: null prototype] /a/g { x: 1 } Array /undefined/undefined RegExp {} RegExp {}
+{} [Function: RegExp] Object [RegExp String Iterator] {} Object [RegExp String Iterator] {} [class Mia extends RegExp]
+/otra/g { toString: [Function (anonymous)] } [ /otra/g { toString: [Function (anonymous)] } ]
+/a/g /b/ { [lastIndex]: 0 } /c/ NaN {}
+/a/g /a/b /a/,/b/ {"a":{}} []
+<ref *1> /c/ { yo: [Circular *1] } [ 'a', index: 1, input: 'ba', groups: undefined ] [
+  'x',
+  'x',
+  index: 0,
+  input: 'x',
+  groups: [Object: null prototype] { n: 'x' }
+] [ 'a', 'a' ]
+{
+  largo: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+  m: [ 'ab', 'a', 'b', index: 0, input: 'ab', groups: undefined ]
+}
+Proxy(/a/g)

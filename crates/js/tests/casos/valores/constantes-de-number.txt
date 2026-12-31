@@ -1,0 +1,23 @@
+1.7976931348623157e+308 5e-324 9007199254740991 -9007199254740991 2.220446049250313e-16 Infinity -Infinity NaN
+true true true false true false
+false false true false true false
+true true true false true false
+true false true false true false
+true true true false true false
+true false true false true false
+false false false true false true
+false false false false false false
+false false false false true false
+false false false false true false
+false false false false true
+false false false false true false
+false false false false true false
+true true {
+  value: 1.7976931348623157e+308,
+  writable: false,
+  enumerable: false,
+  configurable: false
+}
+Cannot convert a BigInt value to a number
+[Number: 5] number object true false true true 5 5
+8 [Number (N): 4]

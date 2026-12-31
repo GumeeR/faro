@@ -1,0 +1,156 @@
+[symbols]
+latn	.|,|-|+|%|e|∞|NaN|~
+[currency]
+AFN	|؋||Afghan Afghanis|Afghan Afghani
+AUD	$|$|Australian Dollar|Australian dollars|Australian dollar
+BAM	|KM|Bosnia-Herzegovina Convertible Marka|Bosnia-Herzegovina convertible marka
+BBD	|$|Barbados Dollar|Barbados dollars|Barbados dollar
+BDT	|Tk|Bangladeshi Taka|Bangladeshi taka
+BMD	|$|Bermuda Dollar|Bermuda dollars|Bermuda dollar
+BOB	|Bs||Bolivian bolivianos|Bolivian boliviano
+BRL	|R$|Brazilian Real|Brazilian reals|Brazilian real
+CAD	|$|Canadian Dollar|Canadian dollars|Canadian dollar
+CNY	|¥|Chinese Yuan|Chinese yuan
+CUP	|₱|Cuban Peso|Cuban pesos|Cuban peso
+EGP	|£|Egyptian Pound|Egyptian pounds|Egyptian pound
+ETB	||Ethiopian Birr|Ethiopian birrs|Ethiopian birr
+EUR	|€|Euro|euros|euro
+GBP	|£|British Pound|British pounds|British pound
+GEL	|₾|Georgian Lari|Georgian lari
+HKD	|$|Hong Kong Dollar|Hong Kong dollars|Hong Kong dollar
+ILS	|₪|Israeli Shekel|Israeli sheckles|Israeli shekel
+INR	|₹|Indian Rupee|Indian rupees|Indian rupee
+ISK	|Kr|Icelandic Króna|Icelandic krónur|Icelandic króna
+JPY	|¥|Japanese Yen|Japanese yen
+KRW	|₩|South Korean Won|South Korean won
+KZT	|₸|Kazakhstani Tenge|Kazakhstani tenge
+LAK	|₭|Laotian Kip|Laotian kip
+LSL	||Lesotho Loti|Lesotho lotis|Lesotho loti
+MKD	||Macedonian Denar|Macedonian denar
+MVR	||Maldivian Rufiyaa|Maldivian rufiyaas|Maldivian rufiyaa
+MXN	|$|Mexican Peso|Mexican pesos|Mexican peso
+NZD	|$|New Zealand Dollar|New Zealand dollars|New Zealand dollar
+PGK	||Papua New Guinean Kina|Papua New Guinean kinas|Papua New Guinean kina
+PHP	|₱|Philippine Peso|Philippine pesos|Philippine peso
+PYG	|Gs|Paraguayan Guarani|Paraguayan guaranis|Paraguayan guarani
+QAR	||Qatari Riyal|Quatari riyals|Qatari riyal
+SCR	Rs||Seychellois Rupee|Seychellois rupees|Seychellois rupee
+SEK	|Kr|Swedish Krona|Swedish kronor|Swedish krona
+SRD	|$|Suriname Dollar|Suriname dollars|Suriname dollar
+TRY	|₺|Turkish Lira|Turkish lire|Turkish lira
+TWD	|$|New Taiwan Dollar|New Taiwan dollars|New Taiwan dollar
+USD	|$|US Dollar|US dollars|US dollar
+UYU	|$U|Peso Uruguayo|Uruguayan pesos|Uruguayan peso
+UZS	||Uzbekistani Som|Uzbekistani soms|Uzbekistani som
+VES	|||Venezuelan bolívars|Venezuelan bolívar
+VND	|₫|Vietnamese Dong|Vietnamese dongs|Vietnamese dong
+VUV	||Vanuatu Vatu|Vanuatu vatus|Vanuatu vatu
+WST	||Samoan Tala|Samoan talas|Samoan tala
+XAF	||Central African CFA Franc|Central African CFA francs|Central African CFA franc
+XCD	|$|East Caribbean Dollar|East Caribbean dollars|East Caribbean dollar
+XOF	||West African CFA Franc|West African CFA francs|West African CFA franc
+XPF	CFP||CFP Franc|CFP francs|CFP franc
+[unit]
+gallon/narrow	{0}/USgal|{0} gal US
+gallon/short	{0}/gal US|{0} gal US
+kilometer-per-hour/narrow	
+liter-per-kilometer/narrow	|{0}L/km
+liter-per-kilometer/short	|{0} L/km
+liter/narrow	{0}/L|{0}L
+liter/short	{0}/L|{0} L
+meter-per-second/short	|{0} m/s.
+milliliter/narrow	|{0}mL
+milliliter/short	|{0} mL
+[calendar]
+ampm/narrow	am|pm
+period/format/abbreviated	midday|in the morning||in the afternoon||in the evening||at night
+period/format/narrow	midday|in the morning||in the afternoon||in the evening||at night
+period/format/wide	midday|in the morning||in the afternoon||in the evening||at night
+period/stand-alone/abbreviated	midday|morning||afternoon||evening||night
+period/stand-alone/narrow	midday|morning||afternoon||evening||night
+period/stand-alone/wide	midday|morning||afternoon||evening||night
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d MMMM y|d MMMM y|d MMM y|d/M/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[interval]
+GyMEd	E dd/MM/y G~ – |E dd/MM/y~ – ~ G|=|=
+GyMMMEd	E d MMM y G~ – |E d MMM y~ – ~ G|E d MMM~ – ~ y G|=
+GyMMMd	d MMM y G~ – |d MMM y~ – ~ G|d MMM~ – ~ y G|d–d MMM y G
+GyMd	d/M/y G~ – |d/M/y~ – ~ G|=|=
+MMMEd	||E d MMM~ – |=
+MMMMd	||d MMMM~ – |d–d MMMM
+yMEd	|E dd/MM/y~ – |=|=
+yMMMEEEEd	|EEEE d MMM y~ – |EEEE d MMM~ – ~ y|EEEE d~ – ~ MMM y
+yMMMEd	|E d MMM y~ – |E d MMM~ – ~ y|=
+yMMMMEEEEd	|EEEE d MMMM y~ – |EEEE d MMMM~ – ~ y|EEEE d~ – ~ MMMM y
+[relative]
+hour/future/short	in {0} hrs|in {0} hr
+hour/past/short	{0} hrs ago|{0} hr ago
+minute/future/short	in {0} mins|in {0} min
+minute/past/short	{0} mins ago|{0} min ago
+quarter/future/short	in {0} qtrs|in {0} qtr
+quarter/past/short	{0} qtrs ago|{0} qtr ago
+second/future/short	in {0} secs|in {0} sec
+second/past/short	{0} secs ago|{0} sec ago
+week/future/short	in {0} wks|in {0} wk
+week/past/short	{0} wks ago|{0} wk ago
+year/future/short	in {0} yrs|in {0} yr
+year/past/short	{0} yrs ago|{0} yr ago
+[city]
+Pacific/Wallis	Wallis and Futuna
+[metazone]
+Australia_Central	Australian Central __Time|Standard |Daylight |ACT|ACST|ACDT
+Australia_CentralWestern	Australian Central Western __Time|Standard |Daylight |ACWT|ACWST|ACWDT
+Australia_Eastern	Australian Eastern __Time|Standard |Daylight |AET|AEST|AEDT
+Australia_Western	Australian Western __Time|Standard |Daylight |AWT|AWST|AWDT
+China	China __Time|Standard |Summer 
+French_Southern	|French Southern and Antarctic Time
+Japan	Japan __Time|Standard |Summer 
+Korea	Korean __Time|Standard |Summer 
+Lord_Howe	Lord Howe __Time|Standard |Daylight |LHT|LHST|LHDT
+New_Zealand	New Zealand __Time|Standard |Daylight |NZT|NZST|NZDT
+Taipei	Tai_wan_ Time|wan Standard|pei Summer
+[language]
+bn	Bengali
+en-US	United States English
+ro-MD	Moldovan
+[script]
+Beng	Bengali
+[region]
+001	World
+AG	Antigua and Barbuda
+BA	Bosnia and Herzegovina
+EA	Ceuta and Melilla
+GS	South Georgia and South Sandwich Islands
+HM	Heard Island and McDonald Islands
+KN	St Kitts and Nevis
+PM	St Pierre and Miquelon
+SH	St Helena, Ascension and Tristan da Cunha
+SJ	Svalbard and Jan Mayen
+ST	São Tomé and Príncipe
+TC	Turks and Caicos Islands
+TT	Trinidad and Tobago
+VC	St Vincent and the Grenadines
+WF	Wallis and Futuna
+[region-short]
+HM	Heard and McDonald Islands
+[calendar-name]
+dangi	Korean Calendar
+ethiopic	Ethiopian Calendar
+[available]
+GyMMMEEEEd	EEEE d MMM y G
+GyMMMEddd	E ddd MMM y G
+GyMMMMEd	E d MMMM y G
+GyMMMMEddd	E ddd MMMM y G
+GyMMMddd	ddd MMM y G
+MEd	E dd/MM
+MMMEd	E d MMM
+Md	d/M
+yMEd	E dd/MM/y
+yMMMEEEEd	EEEE d MMM y
+yMMMEd	E d MMM y
+yMMMEddd	E ddd MMM y
+yMMMMEEEEd	EEEE d MMMM y
+yMMMMEd	E d MMMM y
+[place]
+clock	h
+plural	en
+region	AU

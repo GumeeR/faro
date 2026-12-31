@@ -1,0 +1,36 @@
+[package]
+name = "faro-web"
+description = "La página viva: carga, DOM en JavaScript, eventos, formularios, canvas, fetch y almacenamiento"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-base.workspace = true
+faro-unicode.workspace = true
+faro-compress.workspace = true
+faro-crypto.workspace = true
+faro-url.workspace = true
+faro-http.workspace = true
+faro-image.workspace = true
+faro-font.workspace = true
+faro-gfx.workspace = true
+faro-intl.workspace = true
+faro-js.workspace = true
+faro-dom.workspace = true
+faro-html.workspace = true
+faro-css.workspace = true
+faro-style.workspace = true
+faro-layout.workspace = true
+faro-svg.workspace = true
+faro-paint.workspace = true
+faro-media.workspace = true
+faro-codec.workspace = true
+
+[dev-dependencies]
+faro-window.workspace = true
+
+[lints]
+workspace = true

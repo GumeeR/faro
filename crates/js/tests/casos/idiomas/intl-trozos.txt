@@ -1,0 +1,373 @@
+{"locale":"es","granularity":"grapheme"}
+[]
+[["h",0,null],["o",1,null],["l",2,null],["a",3,null]]
+[["ñ",0,null],["u",2,null],[" ",3,null],["👨‍👩‍👧",4,null],[" ",12,null],["🇪🇸",13,null],["🇫🇷",17,null],[" ",21,null],["é",22,null]]
+[["\r\n",0,null],["\n",2,null]]
+[["\ud83d",0,null]]
+[["\ud83d́",0,null],["x",2,null]]
+[["a",0,null],["\udc00",1,null],["\ud800",2,null],["b",3,null]]
+[["H",0,null],["o",1,null],["l",2,null],["a",3,null],[",",4,null],[" ",5,null],["¿",6,null],["q",7,null],["u",8,null],["é",9,null],[" ",10,null],["t",11,null],["a",12,null],["l",13,null],["?",14,null],[" ",15,null],["B",16,null],["i",17,null],["e",18,null],["n",19,null],[".",20,null],[" ",21,null],["¡",22,null],["A",23,null],["d",24,null],["i",25,null],["ó",26,null],["s",27,null],["!",28,null]]
+[["E",0,null],["l",1,null],[" ",2,null],["S",3,null],["r",4,null],[".",5,null],[" ",6,null],["P",7,null],["é",8,null],["r",9,null],["e",10,null],["z",11,null],[" ",12,null],["v",13,null],["i",14,null],["v",15,null],["e",16,null],[" ",17,null],["e",18,null],["n",19,null],[" ",20,null],["E",21,null],["E",22,null],[".",23,null],["U",24,null],["U",25,null],[".",26,null],[" ",27,null],["d",28,null],["e",29,null],["s",30,null],["d",31,null],["e",32,null],[" ",33,null],["1",34,null],[".",35,null],["9",36,null],["9",37,null],["0",38,null],[".",39,null],[" ",40,null],["E",41,null],["s",42,null],[" ",43,null],["f",44,null],["e",45,null],["l",46,null],["i",47,null],["z",48,null],[".",49,null]]
+[["w",0,null],["w",1,null],["w",2,null],[".",3,null],["x",4,null],[".",5,null],["c",6,null],["o",7,null],["m",8,null],[" ",9,null],["d",10,null],["i",11,null],["j",12,null],["o",13,null],[":",14,null],[" ",15,null],["«",16,null],["N",17,null],["o",18,null],[".",19,null],["»",20,null],[" ",21,null],["Y",22,null],[" ",23,null],["s",24,null],["e",25,null],[" ",26,null],["f",27,null],["u",28,null],["e",29,null],["…",30,null],[" ",31,null],["s",32,null],["i",33,null],["n",34,null],[" ",35,null],["m",36,null],["á",37,null],["s",38,null]]
+[["U",0,null],["n",1,null],["o",2,null],[".",3,null],["\n",4,null],["D",5,null],["o",6,null],["s",7,null],[".",8,null],["\r\n",9,null],["T",11,null],["r",12,null],["e",13,null],["s",14,null],[" ",15,null],["C",16,null],["u",17,null],["a",18,null],["t",19,null],["r",20,null],["o",21,null]]
+[["c",0,null],["a",1,null],["n",2,null],["'",3,null],["t",4,null],[" ",5,null],["3",6,null],[",",7,null],["1",8,null],["4",9,null],[" ",10,null],["a",11,null],["_",12,null],["b",13,null],[" ",14,null],["n",15,null],["a",16,null],["ï",17,null],["v",18,null],["e",19,null]]
+[["«",0,null],["¿",1,null],["S",2,null],["í",3,null],["?",4,null],["»",5,null],[" ",6,null],["p",7,null],["r",8,null],["e",9,null],["g",10,null],["u",11,null],["n",12,null],["t",13,null],["ó",14,null],[".",15,null],[" ",16,null],["(",17,null],["N",18,null],["o",19,null],[".",20,null],[")",21,null],[" ",22,null],["\"",23,null],["Y",24,null],["a",25,null],[".",26,null],["\"",27,null],[" ",28,null],["f",29,null],["i",30,null],["n",31,null]]
+[["V",0,null],["e",1,null],["r",2,null],[" ",3,null],["p",4,null],["á",5,null],["g",6,null],[".",7,null],[" ",8,null],["5",9,null],[".",10,null],[" ",11,null],["L",12,null],["u",13,null],["e",14,null],["g",15,null],["o",16,null],[".",17,null],[" ",18,null],["7",19,null],[" ",20,null],["d",21,null],["í",22,null],["a",23,null],["s",24,null]]
+[["a",0,null],[".",1,null],["b",2,null],[".",3,null],[" ",4,null],["C",5,null],[".",6,null],["d",7,null],["!",8,null],[" ",9,null],["e",10,null],["?",11,null],["!",12,null],[" ",13,null],["F",14,null],[".",15,null],[".",16,null],[".",17,null],[" ",18,null],["g",19,null],[".",20,null],[".",21,null],[".",22,null],[" ",23,null],["H",24,null]]
+[["1",0,null],[".",1,null],[" ",2,null],["2",3,null],[".",4,null],[" ",5,null],["3",6,null],[".",7,null],[" ",8,null],["a",9,null]]
+[[".",0,null],[" ",1,null],[".",2,null],[" ",3,null],[".",4,null]]
+[["日",0,null],["本",1,null],["。",2,null],["中",3,null],["国",4,null],["！",5,null],["한",6,null],["국",7,null],["어",8,null],[".",9,null],[" ",10,null],["끝",11,null]]
+{"locale":"es","granularity":"word"}
+[]
+[["hola",0,true]]
+[["ñu",0,true],[" ",3,false],["👨‍👩‍👧",4,false],[" ",12,false],["🇪🇸",13,false],["🇫🇷",17,false],[" ",21,false],["é",22,true]]
+[["\r\n",0,false],["\n",2,false]]
+[["\ud83d",0,false]]
+[["\ud83d́",0,false],["x",2,true]]
+[["a",0,true],["\udc00",1,false],["\ud800",2,false],["b",3,true]]
+[["Hola",0,true],[",",4,false],[" ",5,false],["¿",6,false],["qué",7,true],[" ",10,false],["tal",11,true],["?",14,false],[" ",15,false],["Bien",16,true],[".",20,false],[" ",21,false],["¡",22,false],["Adiós",23,true],["!",28,false]]
+[["El",0,true],[" ",2,false],["Sr",3,true],[".",5,false],[" ",6,false],["Pérez",7,true],[" ",12,false],["vive",13,true],[" ",17,false],["en",18,true],[" ",20,false],["EE.UU",21,true],[".",26,false],[" ",27,false],["desde",28,true],[" ",33,false],["1.990",34,true],[".",39,false],[" ",40,false],["Es",41,true],[" ",43,false],["feliz",44,true],[".",49,false]]
+[["www.x.com",0,true],[" ",9,false],["dijo",10,true],[":",14,false],[" ",15,false],["«",16,false],["No",17,true],[".",19,false],["»",20,false],[" ",21,false],["Y",22,true],[" ",23,false],["se",24,true],[" ",26,false],["fue",27,true],["…",30,false],[" ",31,false],["sin",32,true],[" ",35,false],["más",36,true]]
+[["Uno",0,true],[".",3,false],["\n",4,false],["Dos",5,true],[".",8,false],["\r\n",9,false],["Tres",11,true],[" ",15,false],["Cuatro",16,true]]
+[["can't",0,true],[" ",5,false],["3,14",6,true],[" ",10,false],["a_b",11,true],[" ",14,false],["naïve",15,true]]
+[["«",0,false],["¿",1,false],["Sí",2,true],["?",4,false],["»",5,false],[" ",6,false],["preguntó",7,true],[".",15,false],[" ",16,false],["(",17,false],["No",18,true],[".",20,false],[")",21,false],[" ",22,false],["\"",23,false],["Ya",24,true],[".",26,false],["\"",27,false],[" ",28,false],["fin",29,true]]
+[["Ver",0,true],[" ",3,false],["pág",4,true],[".",7,false],[" ",8,false],["5",9,true],[".",10,false],[" ",11,false],["Luego",12,true],[".",17,false],[" ",18,false],["7",19,true],[" ",20,false],["días",21,true]]
+[["a.b",0,true],[".",3,false],[" ",4,false],["C.d",5,true],["!",8,false],[" ",9,false],["e",10,true],["?",11,false],["!",12,false],[" ",13,false],["F",14,true],[".",15,false],[".",16,false],[".",17,false],[" ",18,false],["g",19,true],[".",20,false],[".",21,false],[".",22,false],[" ",23,false],["H",24,true]]
+[["1",0,true],[".",1,false],[" ",2,false],["2",3,true],[".",4,false],[" ",5,false],["3",6,true],[".",7,false],[" ",8,false],["a",9,true]]
+[[".",0,false],[" ",1,false],[".",2,false],[" ",3,false],[".",4,false]]
+{"locale":"es","granularity":"sentence"}
+[]
+[["hola",0,null]]
+[["ñu 👨‍👩‍👧 🇪🇸🇫🇷 é",0,null]]
+[["\r\n",0,null],["\n",2,null]]
+[["\ud83d",0,null]]
+[["\ud83d́x",0,null]]
+[["a\udc00\ud800b",0,null]]
+[["Hola, ¿qué tal? ",0,null],["Bien. ",16,null],["¡Adiós!",22,null]]
+[["El Sr. ",0,null],["Pérez vive en EE.UU. desde 1.990. ",7,null],["Es feliz.",41,null]]
+[["www.x.com dijo: «No.» ",0,null],["Y se fue… sin más",22,null]]
+[["Uno.\n",0,null],["Dos.\r\n",5,null],["Tres ",11,null],["Cuatro",16,null]]
+[["can't 3,14 a_b naïve",0,null]]
+[["«¿Sí?» ",0,null],["preguntó. ",7,null],["(No.) ",17,null],["\"Ya.\" fin",23,null]]
+[["Ver pág. ",0,null],["5. ",9,null],["Luego. 7 días",12,null]]
+[["a.b. ",0,null],["C.d! ",5,null],["e?! ",10,null],["F... g... ",14,null],["H",24,null]]
+[["1. ",0,null],["2. ",3,null],["3. a",6,null]]
+[[". . .",0,null]]
+[["日本。",0,null],["中国！",3,null],["한국어. ",6,null],["끝",11,null]]
+0,2,3
+0,3,7,10,13
+0,13
+0,7,11
+0,5,8
+0,9
+0,2,4,12
+0,10
+0,9,13
+0,9,14
+0,3,9,13
+0,1,8,11
+0,5,6
+0,3
+0,4,12
+0,3,4,5,12,14
+0,1,3,9
+0,3,6,9,12,14
+0,12
+0,7,15
+0,3,10
+0,2
+0,11,12
+0,2,3,5,12
+0,2,3,6,10
+0,3,8,12
+0,12
+0,9
+0,2,7,10,14
+0,8,10
+0,2,11,18
+0,2
+0,4,11,13
+0,11
+0,7,9,16
+0,1
+0
+0,1
+0,4,8,11
+0,1,7,9
+0,4,8,11
+0,2,3,7,13
+0,1,2,5,13,14
+0,4,6,12,13
+0,9,11
+0,2,4,8,11
+0,2,4,10,15
+0,9,11,14,15
+0,1,3,9,10,13
+0,11
+0,4,9
+0,9,12,14
+0,3
+0,8,11
+0,1,3,5,10,11
+0,9,16
+0,14
+0,1
+0,3,7
+0,8,13,14
+0,6,9,11
+0,2,5,11
+0
+0,13
+0,9
+0,6
+0,3,8,15
+0,2,8,10
+0
+0,8,14
+0,10
+0,1,7,13
+0,1
+0,10
+0,5
+0,5,10
+0,2,3,8
+0,5
+0
+0,2,3,8,12
+0,9,12
+0,6,13
+0,5,8,11,13
+0,9
+0,6,14
+0,4,7,9,10,11
+0,2,3,7
+0,6,11
+0,2,4,5,7,12
+0,10,13,15
+0,6,11
+0,12
+0,1,2,5
+0,9
+0,5,10
+0,6
+0,1,6,15
+0,6,10,13
+0,4,6,11,13
+0,2,3,6,10
+0,3,11,14
+0,1,3,4,6,13
+0,3,9,13
+0,1,7
+0,7,15
+0,5,7,11
+0,4,11
+0,12
+0,4
+0,3,13
+0,4
+0,4,9,11,14
+0,5,10
+0,3,9,12,16
+0,3,5,8,15
+0,2,10
+0,4,7,10,12
+0,5,12
+0,11,14
+0,11,13
+0,4,10,13
+0,1,5
+0,2,5
+0,6,11
+0,6,7,10,13
+0,2,10,12
+0,2,4,6,10
+0,1,11
+0,4
+0,13
+0,2,8,12
+0,5,6
+0,7,11
+0,2,5,7
+0,4
+0,2
+0,4
+0,2,5
+0,6,10
+0,3,6,11,13
+0,1,3,6,10,15
+0,1,4,10,14
+0,2,4,9
+0,8
+0,8,10,12
+0,5,8,12
+0,7,11
+0,10,11
+0,4,6
+0,3,12
+0
+0,4
+0,3,11
+0,8
+0,4,8
+0,2
+0,5,8
+0,4,7
+0
+0,7,9,11,12
+0,1,5,6,10,11
+0,4,9,13
+0,1,8,16
+0,4,8,13
+0,2,8,12
+0,12
+0,3,8
+0,2,8,13
+0
+0,4,10,13
+0,5,13
+0,4,7,11
+0,7,11,12
+0,7,13
+0,2,7,13
+0,7,8,14
+0,1
+0,2,8
+0
+0,8
+0,4,9,10,11
+0,3,12
+0,1,4,8,15
+0,7,12
+0,2,5,12
+0,3,13
+0,5,13
+0,2,9,14
+0,12
+0,5,13
+0,2,14
+0,2,3,7,15
+0,5,12
+0,5,13
+0,5,7,13
+0,2,9,13
+0,4,11,12
+0,2
+0,7,9
+0,4,11,12
+0,1,9
+0,7,11,14
+0,2,8
+0,1,13
+0,4
+0,7
+0,3,9,15
+0,3,9,12
+0,1,2,4,14
+0,6
+0,6,8,13
+0
+0
+0,1,2,6
+0,10,12
+0,1,6,10
+0,3,6,13
+0,1,2,5,13
+0,9
+0,1,13
+0,3,9
+0,14
+0,4,13
+0,2,3,4,5,9,14
+0,4
+0,9,13
+0,9,17
+0,7,11
+0,9
+0,10,16
+0
+0,1,7,9,11,12
+0,3,6,10
+0,6,10,12,13
+0,7,14
+0,5,8,10,11,13
+0,1
+0,10
+0,4,8
+0,4,11
+0,5,14
+0,8,12
+0,7,9,14
+0,4,10
+0,6,13,14
+0,11
+0,5,14
+0,3,6,9,11
+0,15
+0,4,10,15
+0
+0,1,2,3,9
+0,7,12
+0,5,9,12
+0,7,12
+0,4,12
+0,3,5,6,7,10,14
+0,2,6,10
+0,2,14
+0,4,5,8,10,13
+0,6,9,15
+0,1,4
+0,3,10
+0,3,8
+0,1
+0,12
+0
+0,2,12
+0,6
+0
+0,3,11,17
+0,3,7,8,12
+0
+0,2,12
+0,2,6,10
+0,4,5,17
+0,6,10
+0,2,8,9,10
+0,2,13
+0,8
+0,1,3,4,8
+0,1
+0,2,10
+0,2,3
+0,6
+0,3,5,14
+0,3,5,7,9,15
+0,2,4,11,13
+0,3,9
+0,1,5,8
+0,2,10,13,16
+0,4,10,14
+0,15
+0,3,7,12
+0,7
+0,9,14,15
+0,5,10,12
+0,4,7
+0,8
+0,1,10
+segment,index,input,isWordLike segment,index,input {"value":{"segment":"uno","index":0,"input":"uno dos","isWordLike":true},"done":false} 2 {"done":true}
+[...S().segment()].length → 9
+[...S().segment(null)].length → 4
+S().segment(Symbol()) → TypeError: Cannot convert a Symbol value to a string
+S().segment('abc').containing('1') → {"segment":"b","index":1,"input":"abc"}
+S().segment('abc').containing(1.9) → {"segment":"b","index":1,"input":"abc"}
+S().segment('abc').containing(-0.5) → {"segment":"a","index":0,"input":"abc"}
+S().segment('abc').containing(NaN) → {"segment":"a","index":0,"input":"abc"}
+S().segment('abc').containing(3) → undefined
+S().segment('abc').containing(1n) → TypeError: Cannot convert a BigInt value to a number
+S().segment('abc').containing(Infinity) → undefined
+trozos.containing.call({}) → TypeError: Method %Segments.prototype%.containing called on incompatible receiver #<Object>
+trozos[Symbol.iterator].call({}) → TypeError: Method %SegmentIsPrototype%[@@iterator] called on incompatible receiver #<Object>
+it.next.call({}) → TypeError: Method %SegmentIterator.prototype%.next called on incompatible receiver #<Object>
+s.segment.call({}, 'a') → TypeError: Method Intl.Segmenter.prototype.segment called on incompatible receiver #<Object>
+S('x') → RangeError: Value x out of range for Intl.Segmenter options property granularity
+new Intl.Segmenter('pt-BR-u-nu-thai').resolvedOptions() → {"locale":"pt-BR","granularity":"grapheme"}

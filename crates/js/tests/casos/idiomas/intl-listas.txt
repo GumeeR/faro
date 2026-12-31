@@ -1,0 +1,157 @@
+{"locale":"es","type":"conjunction","style":"long"}  | a | a y b | a, b y c | a, b, c y d
+{"locale":"es","type":"conjunction","style":"short"}  | a | a y b | a, b y c | a, b, c y d
+{"locale":"es","type":"conjunction","style":"narrow"}  | a | a y b | a, b y c | a, b, c y d
+{"locale":"es","type":"disjunction","style":"long"}  | a | a o b | a, b o c | a, b, c o d
+{"locale":"es","type":"disjunction","style":"short"}  | a | a o b | a, b o c | a, b, c o d
+{"locale":"es","type":"disjunction","style":"narrow"}  | a | a o b | a, b o c | a, b, c o d
+{"locale":"es","type":"unit","style":"long"}  | a | a y b | a, b y c | a, b, c y d
+{"locale":"es","type":"unit","style":"short"}  | a | a y b | a, b, c | a, b, c, d
+{"locale":"es","type":"unit","style":"narrow"}  | a | a b | a b c | a b c d
+{"locale":"en","type":"conjunction","style":"long"}  | a | a and b | a, b, and c | a, b, c, and d
+{"locale":"en","type":"conjunction","style":"short"}  | a | a & b | a, b, & c | a, b, c, & d
+{"locale":"en","type":"conjunction","style":"narrow"}  | a | a, b | a, b, c | a, b, c, d
+{"locale":"en","type":"disjunction","style":"long"}  | a | a or b | a, b, or c | a, b, c, or d
+{"locale":"en","type":"disjunction","style":"short"}  | a | a or b | a, b, or c | a, b, c, or d
+{"locale":"en","type":"disjunction","style":"narrow"}  | a | a or b | a, b, or c | a, b, c, or d
+{"locale":"en","type":"unit","style":"long"}  | a | a, b | a, b, c | a, b, c, d
+{"locale":"en","type":"unit","style":"short"}  | a | a, b | a, b, c | a, b, c, d
+{"locale":"en","type":"unit","style":"narrow"}  | a | a b | a b c | a b c d
+{"locale":"fr","type":"conjunction","style":"long"}  | a | a et b | a, b et c | a, b, c et d
+{"locale":"fr","type":"conjunction","style":"short"}  | a | a et b | a, b et c | a, b, c et d
+{"locale":"fr","type":"conjunction","style":"narrow"}  | a | a, b | a, b, c | a, b, c, d
+{"locale":"fr","type":"disjunction","style":"long"}  | a | a ou b | a, b ou c | a, b, c ou d
+{"locale":"fr","type":"disjunction","style":"short"}  | a | a ou b | a, b ou c | a, b, c ou d
+{"locale":"fr","type":"disjunction","style":"narrow"}  | a | a ou b | a, b ou c | a, b, c ou d
+{"locale":"fr","type":"unit","style":"long"}  | a | a et b | a, b et c | a, b, c et d
+{"locale":"fr","type":"unit","style":"short"}  | a | a et b | a, b et c | a, b, c et d
+{"locale":"fr","type":"unit","style":"narrow"}  | a | a b | a b c | a b c d
+{"locale":"de","type":"conjunction","style":"long"}  | a | a und b | a, b und c | a, b, c und d
+{"locale":"de","type":"conjunction","style":"short"}  | a | a und b | a, b und c | a, b, c und d
+{"locale":"de","type":"conjunction","style":"narrow"}  | a | a und b | a, b und c | a, b, c und d
+{"locale":"de","type":"disjunction","style":"long"}  | a | a oder b | a, b oder c | a, b, c oder d
+{"locale":"de","type":"disjunction","style":"short"}  | a | a oder b | a, b oder c | a, b, c oder d
+{"locale":"de","type":"disjunction","style":"narrow"}  | a | a oder b | a, b oder c | a, b, c oder d
+{"locale":"de","type":"unit","style":"long"}  | a | a, b | a, b und c | a, b, c und d
+{"locale":"de","type":"unit","style":"short"}  | a | a, b | a, b und c | a, b, c und d
+{"locale":"de","type":"unit","style":"narrow"}  | a | a, b | a, b und c | a, b, c und d
+{"locale":"pt","type":"conjunction","style":"long"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"pt","type":"conjunction","style":"short"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"pt","type":"conjunction","style":"narrow"}  | a | a, b | a, b, c | a, b, c, d
+{"locale":"pt","type":"disjunction","style":"long"}  | a | a ou b | a, b ou c | a, b, c ou d
+{"locale":"pt","type":"disjunction","style":"short"}  | a | a ou b | a, b ou c | a, b, c ou d
+{"locale":"pt","type":"disjunction","style":"narrow"}  | a | a ou b | a, b ou c | a, b, c ou d
+{"locale":"pt","type":"unit","style":"long"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"pt","type":"unit","style":"short"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"pt","type":"unit","style":"narrow"}  | a | a b | a b c | a b c d
+{"locale":"it","type":"conjunction","style":"long"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"it","type":"conjunction","style":"short"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"it","type":"conjunction","style":"narrow"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"it","type":"disjunction","style":"long"}  | a | a o b | a, b o c | a, b, c o d
+{"locale":"it","type":"disjunction","style":"short"}  | a | a o b | a, b o c | a, b, c o d
+{"locale":"it","type":"disjunction","style":"narrow"}  | a | a o b | a, b o c | a, b, c o d
+{"locale":"it","type":"unit","style":"long"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"it","type":"unit","style":"short"}  | a | a e b | a, b e c | a, b, c e d
+{"locale":"it","type":"unit","style":"narrow"}  | a | a b | a b c | a b c d
+f.format() → ""
+f.formatToParts() → []
+f.format([]) → ""
+f.format('aeiou') → "a, e, i, o y u"
+f.format(new Set(['x', 'y'])) → "x y y"
+f.format(['pan', 'higos']) → "pan e higos"
+f.format(['a', 'hielo']) → "a y hielo"
+f.format(['a', 'Inés']) → "a e Inés"
+o.format(['siete', 'ocho']) → "siete u ocho"
+o.format(['1', '8']) → "1 u 8"
+o.format(['1', '11']) → "1 u 11"
+o.format(['a', 'hola']) → "a u hola"
+f.format([1]) → TypeError: Iterable yielded 1 which is not a string
+f.format(['a', null]) → TypeError: Iterable yielded null which is not a string
+f.format(['a', {}]) → TypeError: Iterable yielded #<Object> which is not a string
+f.format(null) → TypeError: object null is not iterable (cannot read property Symbol(Symbol.iterator))
+f.format(5) → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+f.format({}) → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+f.format([new String('a')]) → TypeError: Iterable yielded [object String] which is not a string
+f.formatToParts(['a', 'b', 'c']) → [{"type":"element","value":"a"},{"type":"literal","value":", "},{"type":"element","value":"b"},{"type":"literal","value":" y "},{"type":"element","value":"c"}]
+f.formatToParts(['', '', '']) → [{"type":"literal","value":",  y "}]
+f.formatToParts(['a', '', 'b']) → [{"type":"element","value":"a"},{"type":"literal","value":",  y "},{"type":"element","value":"b"}]
+f.formatToParts(['', 'a']) → [{"type":"literal","value":" y "},{"type":"element","value":"a"}]
+f.formatToParts(['a', '']) → [{"type":"element","value":"a"},{"type":"literal","value":" y "}]
+f.formatToParts(['']) → []
+f.format(['\ud800', '\udc00']).length → 5
+f.formatToParts(['i', 'i']) → [{"type":"element","value":"i"},{"type":"literal","value":" e "},{"type":"element","value":"i"}]
+f.format.call({}, []) → TypeError: Method Intl.ListFormat.prototype.format called on incompatible receiver #<Object>
+Intl.ListFormat.prototype.formatToParts.call(1) → TypeError: Method Intl.ListFormat.prototype.formatToParts called on incompatible receiver 1
+f.format(lista) → TypeError: Iterable yielded 3 which is not a string
+cerrada → 1
+{"locale":"es","style":"long","type":"language","fallback":"code","languageDisplay":"dialect"} español | español de México | inglés estadounidense | chino tradicional | portugués de Brasil | francés suizo | español latinoamericano | alemán austríaco | xx
+{"locale":"es","style":"short","type":"language","fallback":"code","languageDisplay":"standard"} español (México) | chino (tradicional, Taiwán) | inglés (RU)
+{"locale":"es","style":"long","type":"region","fallback":"code"} España | co | Latinoamérica | Estados Unidos | Kosovo | AA
+{"locale":"es","style":"narrow","type":"region","fallback":"code"} EE. UU. | RU
+{"locale":"es","style":"long","type":"script","fallback":"code"} latino | hant | cirílico | Abcd
+{"locale":"es","style":"long","type":"currency","fallback":"code"} euro | peso colombiano | dólar estadounidense | ZZZ | zzz
+{"locale":"es","style":"short","type":"currency","fallback":"none"} euro | peso colombiano | dólar estadounidense
+{"locale":"es","style":"long","type":"calendar","fallback":"code"} calendario gregoriano | calendario budista | nada
+{"locale":"es","style":"long","type":"dateTimeField","fallback":"code"} era | año | trimestre | mes | semana | día de la semana | día | a. m./p. m. | hora | minuto | segundo | zona horaria
+{"locale":"en","style":"long","type":"language","fallback":"code","languageDisplay":"dialect"} Spanish | Mexican Spanish | American English | Traditional Chinese | Brazilian Portuguese | Swiss French | Latin American Spanish | Austrian German | xx
+{"locale":"en","style":"short","type":"language","fallback":"code","languageDisplay":"standard"} Spanish (Mexico) | Chinese (Traditional, Taiwan) | English (UK)
+{"locale":"en","style":"long","type":"region","fallback":"code"} Spain | co | Latin America | United States | Kosovo | AA
+{"locale":"en","style":"narrow","type":"region","fallback":"code"} US | UK
+{"locale":"en","style":"long","type":"script","fallback":"code"} Latin | hant | Cyrillic | Abcd
+{"locale":"en","style":"long","type":"currency","fallback":"code"} Euro | Colombian Peso | US Dollar | ZZZ | zzz
+{"locale":"en","style":"short","type":"currency","fallback":"none"} Euro | Colombian Peso | US Dollar
+{"locale":"en","style":"long","type":"calendar","fallback":"code"} Gregorian Calendar | Buddhist Calendar | nada
+{"locale":"en","style":"long","type":"dateTimeField","fallback":"code"} era | year | quarter | month | week | day of the week | day | AM/PM | hour | minute | second | time zone
+{"locale":"fr","style":"long","type":"language","fallback":"code","languageDisplay":"dialect"} espagnol | espagnol du Mexique | anglais américain | chinois traditionnel | portugais brésilien | français suisse | espagnol d’Amérique latine | allemand autrichien | xx
+{"locale":"fr","style":"short","type":"language","fallback":"code","languageDisplay":"standard"} espagnol (Mexique) | chinois (traditionnel, Taïwan) | anglais (R.-U.)
+{"locale":"fr","style":"long","type":"region","fallback":"code"} Espagne | co | Amérique latine | États-Unis | Kosovo | AA
+{"locale":"fr","style":"narrow","type":"region","fallback":"code"} É.-U. | R.-U.
+{"locale":"fr","style":"long","type":"script","fallback":"code"} latin | hant | cyrillique | Abcd
+{"locale":"fr","style":"long","type":"currency","fallback":"code"} euro | peso colombien | dollar des États-Unis | ZZZ | zzz
+{"locale":"fr","style":"short","type":"currency","fallback":"none"} euro | peso colombien | dollar des États-Unis
+{"locale":"fr","style":"long","type":"calendar","fallback":"code"} calendrier grégorien | calendrier bouddhiste | nada
+{"locale":"fr","style":"long","type":"dateTimeField","fallback":"code"} ère | année | trimestre | mois | semaine | jour de la semaine | jour | cadran | heure | minute | seconde | fuseau horaire
+{"locale":"de","style":"long","type":"language","fallback":"code","languageDisplay":"dialect"} Spanisch | Spanisch (Mexiko) | Englisch (Vereinigte Staaten) | Chinesisch (traditionell) | Portugiesisch (Brasilien) | Französisch (Schweiz) | Spanisch (Lateinamerika) | Österreichisches Deutsch | xx
+{"locale":"de","style":"short","type":"language","fallback":"code","languageDisplay":"standard"} Spanisch (Mexiko) | Chinesisch (Traditionell, Taiwan) | Englisch (UK)
+{"locale":"de","style":"long","type":"region","fallback":"code"} Spanien | co | Lateinamerika | Vereinigte Staaten | Kosovo | AA
+{"locale":"de","style":"narrow","type":"region","fallback":"code"} USA | UK
+{"locale":"de","style":"long","type":"script","fallback":"code"} Lateinisch | hant | Kyrillisch | Abcd
+{"locale":"de","style":"long","type":"currency","fallback":"code"} Euro | Kolumbianischer Peso | US-Dollar | ZZZ | zzz
+{"locale":"de","style":"short","type":"currency","fallback":"none"} Euro | Kolumbianischer Peso | US-Dollar
+{"locale":"de","style":"long","type":"calendar","fallback":"code"} Gregorianischer Kalender | Buddhistischer Kalender | nada
+{"locale":"de","style":"long","type":"dateTimeField","fallback":"code"} Epoche | Jahr | Quartal | Monat | Woche | Wochentag | Tag | Tageshälfte | Stunde | Minute | Sekunde | Zeitzone
+{"locale":"pt","style":"long","type":"language","fallback":"code","languageDisplay":"dialect"} espanhol | espanhol (México) | inglês (Estados Unidos) | chinês tradicional | português (Brasil) | francês (Suíça) | espanhol (América Latina) | alemão (Áustria) | xx
+{"locale":"pt","style":"short","type":"language","fallback":"code","languageDisplay":"standard"} espanhol (México) | chinês (tradicional, Taiwan) | inglês (Reino Unido)
+{"locale":"pt","style":"long","type":"region","fallback":"code"} Espanha | co | América Latina | Estados Unidos | Kosovo | AA
+{"locale":"pt","style":"narrow","type":"region","fallback":"code"} EUA | Reino Unido
+{"locale":"pt","style":"long","type":"script","fallback":"code"} latim | hant | cirílico | Abcd
+{"locale":"pt","style":"long","type":"currency","fallback":"code"} Euro | Peso colombiano | Dólar americano | ZZZ | zzz
+{"locale":"pt","style":"short","type":"currency","fallback":"none"} Euro | Peso colombiano | Dólar americano
+{"locale":"pt","style":"long","type":"calendar","fallback":"code"} Calendário Gregoriano | Calendário Budista | nada
+{"locale":"pt","style":"long","type":"dateTimeField","fallback":"code"} era | ano | trimestre | mês | semana | dia da semana | dia | AM/PM | hora | minuto | segundo | fuso horário
+{"locale":"it","style":"long","type":"language","fallback":"code","languageDisplay":"dialect"} spagnolo | spagnolo messicano | inglese americano | cinese tradizionale | portoghese brasiliano | francese svizzero | spagnolo latinoamericano | tedesco austriaco | xx
+{"locale":"it","style":"short","type":"language","fallback":"code","languageDisplay":"standard"} spagnolo (Messico) | cinese (tradizionale, Taiwan) | inglese (UK)
+{"locale":"it","style":"long","type":"region","fallback":"code"} Spagna | co | America Latina | Stati Uniti | Kosovo | AA
+{"locale":"it","style":"narrow","type":"region","fallback":"code"} USA | UK
+{"locale":"it","style":"long","type":"script","fallback":"code"} latino | hant | cirillico | Abcd
+{"locale":"it","style":"long","type":"currency","fallback":"code"} euro | peso colombiano | dollaro statunitense | ZZZ | zzz
+{"locale":"it","style":"short","type":"currency","fallback":"none"} euro | peso colombiano | dollaro statunitense
+{"locale":"it","style":"long","type":"calendar","fallback":"code"} Calendario gregoriano | Calendario buddista | nada
+{"locale":"it","style":"long","type":"dateTimeField","fallback":"code"} era | anno | trimestre | mese | settimana | giorno della settimana | giorno | AM/PM | ora | minuto | secondo | fuso orario
+D() → TypeError: invalid_argument
+D('es') → TypeError: invalid_argument
+D('es', {}) → TypeError: invalid_argument
+D('es', 5) → TypeError: invalid_argument
+D('es', { type: 'x' }) → RangeError: Value x out of range for Intl.DisplayNames options property type
+D('es', { type: 'region' }).of() → RangeError: invalid_argument
+D('es', { type: 'region' }).of('x') → RangeError: invalid_argument
+D('es', { type: 'region' }).of('') → RangeError: invalid_argument
+D('es', { type: 'language' }).of('es_ES') → RangeError: invalid_argument
+D('es', { type: 'language' }).of('ES-mx') → "español de México"
+D('es', { type: 'currency' }).of('eu') → RangeError: invalid_argument
+D('es', { type: 'script' }).of('Lat') → RangeError: invalid_argument
+D('es', { type: 'dateTimeField' }).of('siglo') → RangeError: invalid_argument
+D('es', { type: 'calendar' }).of('!') → RangeError: invalid_argument
+D('es', { type: 'region', fallback: 'none' }).of('AA') → undefined
+D('es', { type: 'language', fallback: 'none' }).of('xx') → undefined
+D('es', { type: 'region' }).of(Symbol()) → TypeError: Cannot convert a Symbol value to a string
+D('es', { type: 'region' }).of.call({}, 'ES') → TypeError: Method Intl.DisplayNames.prototype.of called on incompatible receiver #<Object>

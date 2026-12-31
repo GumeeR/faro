@@ -1,0 +1,147 @@
+— todo
+pending null null
+result !! InvalidStateError: Failed to read the 'result' property from 'IDBRequest': The request has not finished.
+error !! InvalidStateError: Failed to read the 'error' property from 'IDBRequest': The request has not finished.
+· up upgradeneeded IDBVersionChangeEvent false false IDBOpenDBRequest IDBOpenDBRequest 0 3 2
+faro-errores 3 DSL[] done versionchange default null true DSL[]
+crear => IDBObjectStore
+a id true DSL[] true
+repetido !! ConstraintError: Failed to execute 'createObjectStore' on 'IDBDatabase': An object store with the specified name already exists.
+ruta mala !! SyntaxError: Failed to execute 'createObjectStore' on 'IDBDatabase': The keyPath option is not a valid key path.
+ruta ñu.a => ñu.a
+ruta a..b !! SyntaxError: Failed to execute 'createObjectStore' on 'IDBDatabase': The keyPath option is not a valid key path.
+ruta 1a !! SyntaxError: Failed to execute 'createObjectStore' on 'IDBDatabase': The keyPath option is not a valid key path.
+ruta a1$_ => a1$_
+ruta 名 => 名
+ruta a-b !! SyntaxError: Failed to execute 'createObjectStore' on 'IDBDatabase': The keyPath option is not a valid key path.
+ruta . !! SyntaxError: Failed to execute 'createObjectStore' on 'IDBDatabase': The keyPath option is not a valid key path.
+ruta a. !! SyntaxError: Failed to execute 'createObjectStore' on 'IDBDatabase': The keyPath option is not a valid key path.
+ruta vacía auto !! InvalidAccessError: Failed to execute 'createObjectStore' on 'IDBDatabase': The autoIncrement option was set but the keyPath option was empty or an array.
+ruta lista auto !! InvalidAccessError: Failed to execute 'createObjectStore' on 'IDBDatabase': The autoIncrement option was set but the keyPath option was empty or an array.
+lista vacía !! SyntaxError: Failed to execute 'createObjectStore' on 'IDBDatabase': The keyPath option is not a valid key path.
+sin nombre !! TypeError: Failed to execute 'createObjectStore' on 'IDBDatabase': 1 argument required, but only 0 present.
+null => [null, "n"]
+borrar !! NotFoundError: Failed to execute 'deleteObjectStore' on 'IDBDatabase': The specified object store was not found.
+borrar !! TypeError: Failed to execute 'deleteObjectStore' on 'IDBDatabase': 1 argument required, but only 0 present.
+borrar => undefined
+usar borrado !! InvalidStateError: Failed to execute 'put' on 'IDBObjectStore': The object store has been deleted.
+nombre borrado => n
+índice en borrado !! InvalidStateError: Failed to execute 'createIndex' on 'IDBObjectStore': The object store has been deleted.
+índice !! InvalidStateError: Failed to execute 'index' on 'IDBObjectStore': The object store has been deleted.
+índice => IDBIndex
+i x true false true DSL["i"]
+ya !! ConstraintError: Failed to execute 'createIndex' on 'IDBObjectStore': An index with the specified name already exists.
+multi lista !! InvalidAccessError: Failed to execute 'createIndex' on 'IDBObjectStore': The keyPath argument was an array and the multiEntry option is true.
+mala !! SyntaxError: Failed to execute 'createIndex' on 'IDBObjectStore': The keyPath argument contains an invalid key path.
+sin !! TypeError: Failed to execute 'createIndex' on 'IDBObjectStore': 2 arguments required, but only 1 present.
+sin nada !! TypeError: Failed to execute 'createIndex' on 'IDBObjectStore': 2 arguments required, but only 0 present.
+["a", "b"] DSL["i","k"]
+mismo => true
+quitar !! NotFoundError: Failed to execute 'deleteIndex' on 'IDBObjectStore': The specified index was not found.
+quitar => undefined
+usar !! InvalidStateError: Failed to execute 'get' on 'IDBIndex': The index or its object store has been deleted.
+no está !! NotFoundError: Failed to execute 'index' on 'IDBObjectStore': The specified index was not found.
+renombrar => ["c", "c", "c"]
+renombrar índice !! ConstraintError: Failed to set the 'name' property on 'IDBIndex': An index with the specified name already exists.
+renombrar índice => ["k", "q"]
+renombrar !! ConstraintError: Failed to set the 'name' property on 'IDBObjectStore': An object store with the specified name already exists.
+transaction en upgrade !! InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': A version change transaction is running.
+close? => 1
+· complete complete Event false false IDBTransaction IDBTransaction undefined undefined 2
+· ok success Event false false IDBOpenDBRequest IDBOpenDBRequest undefined undefined 2
+done null true null
+crear fuera !! InvalidStateError: Failed to execute 'createObjectStore' on 'IDBDatabase': The database is not running a version change transaction.
+borrar fuera !! InvalidStateError: Failed to execute 'deleteObjectStore' on 'IDBDatabase': The database is not running a version change transaction.
+st después !! TransactionInactiveError: Failed to execute 'put' on 'IDBObjectStore': The transaction has finished.
+crear índice después !! TransactionInactiveError: Failed to execute 'createIndex' on 'IDBObjectStore': The transaction has finished.
+borrar índice después !! TransactionInactiveError: Failed to execute 'deleteIndex' on 'IDBObjectStore': The transaction has finished.
+nombre después !! TransactionInactiveError: Failed to set the 'name' property on 'IDBObjectStore': The transaction has finished.
+tx0.objectStore !! InvalidStateError: Failed to execute 'objectStore' on 'IDBTransaction': The transaction has finished.
+abort !! InvalidStateError: Failed to execute 'abort' on 'IDBTransaction': The transaction has finished.
+commit !! InvalidStateError: Failed to execute 'commit' on 'IDBTransaction': The transaction has finished.
+sin almacenes !! InvalidAccessError: Failed to execute 'transaction' on 'IDBDatabase': The storeNames parameter was empty.
+no hay !! NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.
+modo !! TypeError: Failed to execute 'transaction' on 'IDBDatabase': The provided value 'x' is not a valid enum value of type IDBTransactionMode.
+versionchange !! TypeError: Failed to execute 'transaction' on 'IDBDatabase': The mode provided ('versionchange') is not one of 'readonly' or 'readwrite'.
+nada !! TypeError: Failed to execute 'transaction' on 'IDBDatabase': 1 argument required, but only 0 present.
+durab !! TypeError: Failed to execute 'transaction' on 'IDBDatabase': Failed to read the 'durability' property from 'IDBTransactionOptions': The provided value 'x' is not a valid enum value of type IDBTransactionDurability.
+DSL["a","libre"] readwrite strict null
+true
+otro !! NotFoundError: Failed to execute 'objectStore' on 'IDBTransaction': The specified object store was not found.
+ninguno !! TypeError: Failed to execute 'objectStore' on 'IDBTransaction': 1 argument required, but only 0 present.
+put clave de más !! DataError: Failed to execute 'put' on 'IDBObjectStore': The object store uses in-line keys and the key parameter was provided.
+put sin objeto !! DataError: Failed to execute 'put' on 'IDBObjectStore': A generated key could not be inserted into the value.
+put clave mala !! DataError: Failed to execute 'put' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+put idx malo => 1
+libre sin clave !! DataError: Failed to execute 'put' on 'IDBObjectStore': The object store uses out-of-line keys and has no key generator and the key parameter was not provided.
+libre mala !! DataError: Failed to execute 'put' on 'IDBObjectStore': The parameter is not a valid key.
+función !! DataCloneError: Failed to execute 'put' on 'IDBObjectStore': () => 1 could not be cloned.
+put() !! TypeError: Failed to execute 'put' on 'IDBObjectStore': 1 argument required, but only 0 present.
+get() !! TypeError: Failed to execute 'get' on 'IDBObjectStore': 1 argument required, but only 0 present.
+get mal !! DataError: Failed to execute 'get' on 'IDBObjectStore': The parameter is not a valid key.
+get undefined !! DataError: Failed to execute 'get' on 'IDBObjectStore': No key or key range specified.
+get null !! DataError: Failed to execute 'get' on 'IDBObjectStore': No key or key range specified.
+delete !! TypeError: Failed to execute 'delete' on 'IDBObjectStore': 1 argument required, but only 0 present.
+delete !! DataError: Failed to execute 'delete' on 'IDBObjectStore': The parameter is not a valid key.
+delete u !! DataError: Failed to execute 'delete' on 'IDBObjectStore': No key or key range specified.
+count !! DataError: Failed to execute 'count' on 'IDBObjectStore': The parameter is not a valid key.
+getAll => IDBRequest
+getAll !! TypeError: Failed to execute 'getAll' on 'IDBObjectStore': Value is outside the 'unsigned long' value range.
+oc !! DataError: Failed to execute 'openCursor' on 'IDBObjectStore': The parameter is not a valid key.
+oc !! TypeError: Failed to execute 'openCursor' on 'IDBObjectStore': The provided value 'x' is not a valid enum value of type IDBCursorDirection.
+getKey !! TypeError: Failed to execute 'getKey' on 'IDBObjectStore': 1 argument required, but only 0 present.
+nombre !! InvalidStateError: Failed to set the 'name' property on 'IDBObjectStore': The database is not running a version change transaction.
+ci !! InvalidStateError: Failed to execute 'createIndex' on 'IDBObjectStore': The database is not running a version change transaction.
+di !! InvalidStateError: Failed to execute 'deleteIndex' on 'IDBObjectStore': The database is not running a version change transaction.
+true true pending IDBRequest
+r !! InvalidStateError: Failed to read the 'result' property from 'IDBRequest': The request has not finished.
+· add success Event false false IDBRequest IDBRequest undefined undefined 2
+ConstraintError: Key already exists in the object store.
+1
+ConstraintError: Unable to add key to index 'i': at least one key does not satisfy the uniqueness requirements.
+7.5
+8
+[{x: 1, id: 1}, {x: 2, id: 7.5}, {x: 3, id: 8}]
+3 [1, 7.5, 8] undefined 7.5
+IDBCursorWithValue 1 1 {x: 1, id: 1} next true true
+cpk !! InvalidAccessError: Failed to execute 'continuePrimaryKey' on 'IDBCursor': The cursor's source is not an index.
+adv !! TypeError: Failed to execute 'advance' on 'IDBCursor': A count argument with value 0 (zero) was supplied, must be greater than 0.
+adv !! TypeError: Failed to execute 'advance' on 'IDBCursor': 1 argument required, but only 0 present.
+cont !! DataError: Failed to execute 'continue' on 'IDBCursor': The parameter is less than or equal to this cursor's position.
+cont !! DataError: Failed to execute 'continue' on 'IDBCursor': The parameter is not a valid key.
+upd !! DataError: Failed to execute 'update' on 'IDBCursor': The effective object store of this cursor uses in-line keys and evaluating the key path of the value parameter results in a different value than the cursor's effective key.
+upd !! TypeError: Failed to execute 'update' on 'IDBCursor': 1 argument required, but only 0 present.
+cont => undefined
+cont2 !! InvalidStateError: Failed to execute 'continue' on 'IDBCursor': The cursor is being iterated or has iterated past its end.
+upd2 !! InvalidStateError: Failed to execute 'update' on 'IDBCursor': The cursor is being iterated or has iterated past its end.
+del2 !! InvalidStateError: Failed to execute 'delete' on 'IDBCursor': The cursor is being iterated or has iterated past its end.
+true 7.5
+null 7.5 undefined
+fin !! InvalidStateError: Failed to execute 'continue' on 'IDBCursor': The cursor is being iterated or has iterated past its end.
+fin !! InvalidStateError: Failed to execute 'delete' on 'IDBCursor': The cursor is being iterated or has iterated past its end.
+fin !! InvalidStateError: Failed to execute 'update' on 'IDBCursor': The cursor is being iterated or has iterated past its end.
+IDBCursor undefined
+kd !! InvalidStateError: Failed to execute 'delete' on 'IDBCursor': The cursor is a key cursor.
+ku !! InvalidStateError: Failed to execute 'update' on 'IDBCursor': The cursor is a key cursor.
+3 8 prev i
+ic !! DataError: Failed to execute 'continue' on 'IDBCursor': The parameter is greater than or equal to this cursor's position.
+icp !! DataError: Failed to execute 'continuePrimaryKey' on 'IDBCursor': The parameter is greater than or equal to this cursor's position.
+ku !! InvalidStateError: Failed to execute 'delete' on 'IDBCursor': The cursor is a key cursor.
+commit2 !! InvalidStateError: Failed to execute 'commit' on 'IDBTransaction': The transaction has finished.
+tras commit !! TransactionInactiveError: Failed to execute 'get' on 'IDBObjectStore': The transaction has finished.
+abort !! InvalidStateError: Failed to execute 'abort' on 'IDBTransaction': The transaction has finished.
+· T fin complete Event false false IDBTransaction IDBTransaction undefined undefined 2
+tras !! TransactionInactiveError: Failed to execute 'get' on 'IDBObjectStore': The transaction has finished.
+tras !! InvalidStateError: Failed to execute 'objectStore' on 'IDBTransaction': The transaction has finished.
+tras !! InvalidStateError: Failed to execute 'abort' on 'IDBTransaction': The transaction has finished.
+tras c !! InvalidStateError: Failed to execute 'commit' on 'IDBTransaction': The transaction has finished.
+ro !! ReadOnlyError: Failed to execute 'put' on 'IDBObjectStore': The transaction is read-only.
+ro !! ReadOnlyError: Failed to execute 'delete' on 'IDBObjectStore': The transaction is read-only.
+ro !! ReadOnlyError: Failed to execute 'clear' on 'IDBObjectStore': The transaction is read-only.
+ro !! ReadOnlyError: Failed to execute 'delete' on 'IDBCursor': The record may not be deleted inside a read-only transaction.
+ro !! ReadOnlyError: Failed to execute 'update' on 'IDBCursor': The record may not be updated inside a read-only transaction.
+c fin !! TransactionInactiveError: Failed to execute 'continue' on 'IDBCursor': The transaction has finished.
+· e error Event true true IDBOpenDBRequest IDBOpenDBRequest undefined undefined 2
+VersionError: The requested version (2) is less than the existing version (3). done
+res => undefined
+cerrada !! InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.

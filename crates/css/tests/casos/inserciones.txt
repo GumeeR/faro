@@ -1,0 +1,133 @@
+## `insertRule()` y `deleteRule()`: hoja ⟶ camino hasta la regla en la que se mete (vacío, en la propia hoja) ⟶ regla nueva.
+## Cada caso se prueba en todos los sitios. Sin regla nueva, se quita la que hay en cada uno.
+ ⟶  ⟶ a{top:0}
+ ⟶  ⟶ @import "z";
+ ⟶  ⟶ @namespace n "u";
+ ⟶  ⟶ @layer z;
+ ⟶  ⟶ @charset "utf-8";
+ ⟶  ⟶ 
+ ⟶  ⟶ color:red
+ ⟶  ⟶ a{top:0}b{left:0}
+ ⟶  ⟶ a{top:0} foo
+ ⟶  ⟶ a{top:0};
+ ⟶  ⟶ /* x */ a{top:0} /* y */
+ ⟶  ⟶ <!-- a{top:0} -->
+ ⟶  ⟶ a{top:0
+ ⟶  ⟶ :nada{top:0}
+ ⟶  ⟶ @foo{}
+ ⟶  ⟶ @media all{a{top:0}}
+ ⟶  ⟶ @media all
+ ⟶  ⟶ @font-face{font-family:x}
+ ⟶  ⟶ @keyframes x{from{top:0}}
+ ⟶  ⟶ from{top:0}
+ ⟶  ⟶ &{top:0}
+ ⟶  ⟶ & b{top:0}
+ ⟶  ⟶ > b{top:0}
+q{left:0}p{right:0} ⟶  ⟶ a{top:0}
+q{left:0}p{right:0} ⟶  ⟶ @import "z";
+q{left:0}p{right:0} ⟶  ⟶ @namespace n "u";
+q{left:0}p{right:0} ⟶  ⟶ @layer z;
+q{left:0}p{right:0} ⟶  ⟶ 
+@import "b";q{left:0} ⟶  ⟶ a{top:0}
+@import "b";q{left:0} ⟶  ⟶ @import "z";
+@import "b";q{left:0} ⟶  ⟶ @namespace n "u";
+@import "b";q{left:0} ⟶  ⟶ @layer z;
+@import "b";q{left:0} ⟶  ⟶ @layer z{}
+@import "b";q{left:0} ⟶  ⟶ 
+@import "b";@import "c"; ⟶  ⟶ a{top:0}
+@import "b";@import "c"; ⟶  ⟶ @import "z";
+@import "b";@import "c"; ⟶  ⟶ @namespace n "u";
+@import "b";@import "c"; ⟶  ⟶ @layer z;
+@import "b";@import "c"; ⟶  ⟶ 
+@layer a;@import "b";q{left:0} ⟶  ⟶ a{top:0}
+@layer a;@import "b";q{left:0} ⟶  ⟶ @import "z";
+@layer a;@import "b";q{left:0} ⟶  ⟶ @namespace n "u";
+@layer a;@import "b";q{left:0} ⟶  ⟶ @layer z;
+@layer a;@import "b";q{left:0} ⟶  ⟶ @layer z{}
+@layer a;@import "b";q{left:0} ⟶  ⟶ 
+@layer a;@layer b;q{left:0} ⟶  ⟶ @import "z";
+@layer a;@layer b;q{left:0} ⟶  ⟶ @namespace n "u";
+@layer a;@layer b;q{left:0} ⟶  ⟶ @layer z;
+@layer a;@layer b; ⟶  ⟶ @import "z";
+@layer a;@layer b; ⟶  ⟶ @namespace n "u";
+@import "b";@layer a;q{left:0} ⟶  ⟶ @import "z";
+@import "b";@layer a;q{left:0} ⟶  ⟶ @namespace n "u";
+@import "b";@layer a;q{left:0} ⟶  ⟶ @layer z;
+@import "b";@layer a; ⟶  ⟶ @import "z";
+@import "b";@layer a; ⟶  ⟶ @namespace n "u";
+@import "b";@layer a; ⟶  ⟶ a{top:0}
+@import "b";@layer a; ⟶  ⟶ 
+@import "b";@namespace x "y"; ⟶  ⟶ a{top:0}
+@import "b";@namespace x "y"; ⟶  ⟶ @import "z";
+@import "b";@namespace x "y"; ⟶  ⟶ @namespace n "u";
+@import "b";@namespace x "y"; ⟶  ⟶ @layer z;
+@import "b";@namespace x "y"; ⟶  ⟶ x|a{top:0}
+@import "b";@namespace x "y"; ⟶  ⟶ 
+@namespace x "y";x|q{left:0} ⟶  ⟶ x|a{top:0}
+@namespace x "y";x|q{left:0} ⟶  ⟶ n|a{top:0}
+@namespace x "y";x|q{left:0} ⟶  ⟶ @import "z";
+@namespace x "y";x|q{left:0} ⟶  ⟶ @namespace n "u";
+@namespace x "y";x|q{left:0} ⟶  ⟶ @layer z;
+@namespace x "y";x|q{left:0} ⟶  ⟶ 
+@namespace x "y";@layer a; ⟶  ⟶ @namespace n "u";
+@namespace x "y";@layer a; ⟶  ⟶ @import "z";
+@namespace x "y";@layer a; ⟶  ⟶ @layer z;
+@namespace x "y";@layer a; ⟶  ⟶ 
+@namespace x "y";@namespace z "w"; ⟶  ⟶ 
+@layer a;@namespace x "y"; ⟶  ⟶ @namespace n "u";
+@layer a;@namespace x "y"; ⟶  ⟶ @layer z;
+@layer a;@namespace x "y"; ⟶  ⟶ a{top:0}
+@layer a;@namespace x "y"; ⟶  ⟶ @import "z";
+@layer a;@namespace x "y"; ⟶  ⟶ 
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ a{top:0}
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ @import "z";
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ @namespace n "u";
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ @layer z;
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ @font-face{font-family:x}
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ @keyframes x{from{top:0}}
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ @media print{a{top:0}}
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ color:red
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ :nada{top:0}
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ & b{top:0}
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ > b{top:0}
+@media all{q{left:0}p{right:0}} ⟶ 0 ⟶ 
+@media all{} ⟶ 0 ⟶ a{top:0}
+@layer x{q{left:0}} ⟶ 0 ⟶ a{top:0}
+@layer x{q{left:0}} ⟶ 0 ⟶ @layer z;
+@supports (top:0){q{left:0}} ⟶ 0 ⟶ a{top:0}
+@container (width){q{left:0}} ⟶ 0 ⟶ a{top:0}
+@scope (.a){q{left:0}} ⟶ 0 ⟶ a{top:0}
+@scope (.a){q{left:0}} ⟶ 0 ⟶ > a{top:0}
+@scope (.a){q{left:0}} ⟶ 0 ⟶ color:red
+@scope (.a){q{left:0}} ⟶ 0 ⟶ & a{top:0}
+@scope (.a){q{left:0}} ⟶ 0 ⟶ 
+@starting-style{q{left:0}} ⟶ 0 ⟶ a{top:0}
+p{left:0;q{right:0}} ⟶ 0 ⟶ a{top:0}
+p{left:0;q{right:0}} ⟶ 0 ⟶ & a{top:0}
+p{left:0;q{right:0}} ⟶ 0 ⟶ > a{top:0}
+p{left:0;q{right:0}} ⟶ 0 ⟶ a &{top:0}
+p{left:0;q{right:0}} ⟶ 0 ⟶ color:red
+p{left:0;q{right:0}} ⟶ 0 ⟶ color:red;margin:0
+p{left:0;q{right:0}} ⟶ 0 ⟶ color:rojo
+p{left:0;q{right:0}} ⟶ 0 ⟶ color:rojo;left:0
+p{left:0;q{right:0}} ⟶ 0 ⟶ --x:1
+p{left:0;q{right:0}} ⟶ 0 ⟶ 
+p{left:0;q{right:0}} ⟶ 0 ⟶ @media all{color:red}
+p{left:0;q{right:0}} ⟶ 0 ⟶ @media all{a{top:0}}
+p{left:0;q{right:0}} ⟶ 0 ⟶ @layer z;
+p{left:0;q{right:0}} ⟶ 0 ⟶ @layer z{color:red}
+p{left:0;q{right:0}} ⟶ 0 ⟶ @font-face{font-family:x}
+p{left:0;q{right:0}} ⟶ 0 ⟶ @keyframes x{from{top:0}}
+p{left:0;q{right:0}} ⟶ 0 ⟶ @import "z";
+p{left:0;q{right:0}} ⟶ 0 ⟶ @scope (.a){b{top:0}}
+p{left:0;q{right:0}} ⟶ 0 ⟶ @starting-style{color:red}
+p{left:0;q{right:0}color:red;top:0} ⟶ 0 ⟶ a{top:0}
+p{left:0;q{right:0}color:red;top:0} ⟶ 0 ⟶ 
+p{left:0;q{right:0}} ⟶ 0.0 ⟶ a{top:0}
+p{left:0;q{right:0}} ⟶ 0.0 ⟶ color:red
+p{@media all{left:0;q{right:0}}} ⟶ 0.0 ⟶ a{top:0}
+p{@media all{left:0;q{right:0}}} ⟶ 0.0 ⟶ color:red
+p{@media all{left:0;q{right:0}}} ⟶ 0.0 ⟶ @font-face{font-family:x}
+p{@media all{left:0;q{right:0}}} ⟶ 0.0 ⟶ 
+p{@scope (.a){q{right:0}}} ⟶ 0.0 ⟶ a{top:0}
+p{@scope (.a){q{right:0}}} ⟶ 0.0 ⟶ color:red

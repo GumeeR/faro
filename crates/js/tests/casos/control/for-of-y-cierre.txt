@@ -1,0 +1,33 @@
+completo: x next0,next0,next0
+break: x next0,next0,return0
+continue: x next0,next0,next0
+return: 0 next0,return0
+throw: lanza cuerpo next0,return0
+error en next: lanza next next0,next0
+break con return que lanza: lanza return next0,return0
+throw con return que lanza: lanza cuerpo next0,return0
+return no objeto: lanza Iterator result 5 is not an object next0,return0
+return no objeto con throw: lanza cuerpo next0,return0
+sin return: x next0
+continue exterior: 2 next0,return0,next0,return0
+break etiquetado: x next0,return0
+desestructurar uno: 0 next0,return0
+desestructurar todos: [ 0, undefined, undefined ] next0,next0
+desestructurar con resto: [ 0, [ 1, 2 ] ] next0,next0,next0,next0
+desestructurar vacío: x return0
+desestructurar con error: lanza def n,n,return0
+spread: 3 next0,next0,next0,next0
+Array.from: 3 next0,next0,next0,next0
+Map malo: lanza Iterator value 0 is not an entry object next0,return0
+Set: 3 next0,next0,next0,next0
+Promise.all: object next0,next0,next0
+yield*: 0,1 next1,next1,next1
+en try finally: r next0,f,return0,g
+error en destino: lanza Cannot read properties of undefined (reading 'b') next0,return0
+TypeError Result of the Symbol.iterator method is not an object
+TypeError undefined is not a function
+TypeError Iterator result 5 is not an object
+TypeError b is not iterable
+TypeError number 5 is not a function
+se lee next una vez
+[ 1, 2, 3 ]

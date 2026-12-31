@@ -1,0 +1,223 @@
+[currency]
+AFN	|؋|Afghan Afghani|Afghan afghanis|Afghan afghani
+BMD	|$|Bermudian Dollar|Bermudian dollars|Bermudian dollar
+CAD	$|$|Canadian Dollar|Canadian dollars|Canadian dollar
+JPY	JP¥|¥|Japanese Yen|Japanese yen
+SHP	|£|Saint Helena Pound|Saint Helena pounds|Saint Helena pound
+STN	|Db|São Tomé and Príncipe Dobra|São Tomé and Príncipe dobras|São Tomé and Príncipe dobra
+TTD	|$|Trinidad and Tobago Dollar|Trinidad and Tobago dollars|Trinidad and Tobago dollar
+USD	US$|$|US Dollar|US dollars|US dollar
+XCG	Cg|||Caribbean guilders|Caribbean guilder
+XXX	¤||unknown currency|(unknown currency)|(unknown unit of currency)
+[unit]
+bit/narrow	|{0}bits|{0}bit
+bit/short	
+byte/short	
+celsius/narrow	|{0}°
+celsius/short	|{0} °C
+centimeter/long	{0} per centimetre|{0} centimetres|{0} centimetre
+fahrenheit/narrow	|{0}°F
+fahrenheit/short	|{0} °F
+fluid-ounce/long	|{0} US fluid ounces|{0} US fluid ounce
+fluid-ounce/narrow	|{0}US fl oz
+fluid-ounce/short	|{0} US fl oz
+gallon/long	{0} per US gallon|{0} US gallons|{0} US gallon
+gallon/narrow	{0}/USgal|{0}USgal
+gallon/short	{0}/US gal|{0} US gal
+hour/narrow	{0}/hr|{0}h
+hour/short	{0}/hr|{0} hrs|{0} hr
+kilometer-per-hour/long	|{0} kilometres per hour|{0} kilometre per hour
+kilometer/long	{0} per kilometre|{0} kilometres|{0} kilometre
+liter-per-kilometer/long	|{0} litres per kilometre|{0} litre per kilometre
+liter/long	{0} per litre|{0} litres|{0} litre
+meter-per-second/long	|{0} metres per second|{0} metre per second
+meter/long	{0} per metre|{0} metres|{0} metre
+microsecond/short	|{0} μsecs|{0} μsec
+mile-per-gallon/long	|{0} miles per US gallon|{0} mile per US gallon
+mile-per-gallon/narrow	|{0}mpgUS
+mile-per-gallon/short	|{0} mpg US
+mile-scandinavian/long	|{0} Scandinavian miles|{0} Scandinavian mile
+milliliter/long	|{0} millilitres|{0} millilitre
+millimeter/long	|{0} millimetres|{0} millimetre
+millisecond/short	|{0} millisecs|{0} millisec
+minute/narrow	{0}/min|{0}min
+minute/short	{0}/min|{0} mins|{0} min
+month/narrow	{0}/mo|{0}m
+month/short	{0}/mo|{0} mos|{0} mo
+nanosecond/short	|{0} nanosecs|{0} nanosec
+pound/narrow	{0}/lb|{0}lb
+second/narrow	{0}/sec|{0}s
+second/short	{0}/sec|{0} secs|{0} sec
+stone/long	|{0} stone
+week/narrow	{0}/wk|{0}w
+week/short	{0}/wk|{0} wks|{0} wk
+year/narrow	{0}/yr|{0}y
+year/short	{0}/yr|{0} yrs|{0} yr
+[calendar]
+ampm/abbreviated	a.m.|p.m.
+ampm/narrow	am|pm
+ampm/wide	a.m.|p.m.
+period/format/narrow	n|mor||aft||eve||night
+period/stand-alone/narrow	noon|mor||aft||eve||night
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, MMMM d, y|MMMM d, y|MMM d, y|y-MM-dd|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	a.m./p.m.
+hour/narrow	
+hour/short	hr
+minute/narrow	
+minute/short	min
+month/narrow	
+month/short	mo
+quarter/narrow	
+quarter/short	qtr
+second/narrow	
+second/short	sec
+week/narrow	
+week/short	wk
+weekday/short	day of wk
+year/narrow	
+year/short	yr
+[interval]
+Bh	||||h B~–||h–h B
+Bhm	||||h:mm B~–||h:mm~–~ B||=
+Gy	y G~–|y–y G
+GyM	M/y G~–|M/y~–~ G|=
+GyMEd	E, M/d/y G~–|E, M/d/y~–~ G|=|=
+GyMMM	MMM y G~–|MMM y~–~ G|MMM~–~ y G
+GyMMMEd	E, MMM d, y G~–|E, MMM d, y~–~ G|E, MMM d~–~, y G|=
+GyMMMd	MMM d, y G~–|MMM d, y~–~ G|MMM d~–~, y G|MMM d–d, y G
+GyMd	M/d/y G~–|M/d/y~–~ G|=|=
+H	|||||||HH~–
+Hm	|||||||HH:mm~–|=
+Hmv	|||||||HH:mm~–~ v|=
+Hv	|||||||HH–HH v
+M	||M–M
+MEd	||E, M/d~–|=
+MMM	||MMM~–
+MMMEd	||E, MMM d~–|=
+MMMd	||MMM d~–|MMM d–d
+Md	||M/d~–|=
+d	|||d–d
+fallback	{0}–{1}
+h	|||||h a~–|h–h a
+hm	|||||h:mm a~–|h:mm~–~ a||=
+hmv	|||||h:mm a~–~ v|h:mm~–~ a v||=
+hv	|||||h a~–~ v|h–h a v
+y	|y–y
+yM	|M/y~–|=
+yMEd	|E, M/d/y~–|=|=
+yMMM	|MMM y~–|MMM~–~ y
+yMMMEd	|E, MMM d, y~–|E, MMM d~–~, y|=
+yMMMM	|MMMM y~–|MMMM~–~ y
+yMMMd	|MMM d, y~–|MMM d~–~, y|MMM d–d, y
+yMd	|M/d/y~–|=|=
+[relative]
+hour/future/narrow	
+hour/future/short	in {0} hrs|in {0} hr
+hour/past/narrow	
+hour/past/short	{0} hrs ago|{0} hr ago
+minute/future/narrow	
+minute/future/short	in {0} mins|in {0} min
+minute/past/narrow	
+minute/past/short	{0} mins ago|{0} min ago
+month/auto/short	|last mo|this mo|next mo
+month/future/narrow	
+month/future/short	in {0} mos|in {0} mo
+month/past/narrow	
+month/past/short	{0} mos ago|{0} mo ago
+quarter/future/narrow	
+quarter/future/short	in {0} qtrs|in {0} qtr
+quarter/past/narrow	
+quarter/past/short	{0} qtrs ago|{0} qtr ago
+second/future/narrow	
+second/future/short	in {0} secs|in {0} sec
+second/past/narrow	
+second/past/short	{0} secs ago|{0} sec ago
+week/auto/short	|last wk|this wk|next wk
+week/future/narrow	
+week/future/short	in {0} wks|in {0} wk
+week/past/narrow	
+week/past/short	{0} wks ago|{0} wk ago
+year/auto/short	|last yr|this yr|next yr
+year/future/narrow	
+year/future/short	in {0} yrs|in {0} yr
+year/past/narrow	
+year/past/short	{0} yrs ago|{0} yr ago
+[list]
+conjunction/long	{0} and {1}|{0}, {1}|{0}, {1}|{0} and {1}
+conjunction/short	
+disjunction/long	{0} or {1}|{0}, {1}|{0}, {1}|{0} or {1}
+[city]
+America/St_Barthelemy	Saint-Barthélemy
+America/St_Johns	Saint John’s
+America/St_Kitts	Saint Kitts
+America/St_Lucia	Saint Lucia
+America/St_Thomas	Saint Thomas
+America/St_Vincent	Saint Vincent
+Atlantic/St_Helena	Saint Helena
+[metazone]
+French_Southern	|French Southern and Antarctic Time
+Newfoundland	Newfoundland __Time|Standard |Daylight |NT|NST|NDT
+Pierre_Miquelon	Saint-Pierre-et-Miquelon __Time|Standard |Daylight |PMT|PMST|PMDT
+Wallis	|Wallis and Futuna Time
+[language]
+ar-001	Arabic (Modern Standard)
+bn	Bengali
+mfe	Mauritian Creole
+nds-NL	West Low German
+ro-MD	Moldovan
+[region]
+057	Micronesian region
+AG	Antigua and Barbuda
+BA	Bosnia and Herzegovina
+BL	Saint-Barthélemy
+EA	Ceuta and Melilla
+GS	South Georgia and South Sandwich Islands
+HM	Heard and McDonald Islands
+KN	Saint Kitts and Nevis
+LC	Saint Lucia
+MF	Saint Martin
+PM	Saint-Pierre-et-Miquelon
+PS	Palestinian territories
+SH	Saint Helena, Ascension & Tristan da Cunha
+SJ	Svalbard and Jan Mayen
+ST	São Tomé and Príncipe
+TC	Turks and Caicos Islands
+TT	Trinidad and Tobago
+UM	US Outlying Islands
+VC	Saint Vincent and the Grenadines
+VI	US Virgin Islands
+WF	Wallis and Futuna
+[region-short]
+MO	Macau
+SH	Saint Helena
+[calendar-name]
+buddhist	Buddhist calendar
+chinese	Chinese calendar
+coptic	Coptic calendar
+dangi	Dangi calendar
+ethioaa	Ethiopic Amete Alem calendar
+ethiopic	Ethiopic calendar
+gregory	Gregorian calendar
+hebrew	Hebrew calendar
+indian	Indian national calendar
+islamic	Hijri calendar
+islamic-civil	Hijri calendar (tabular, civil epoch)
+islamic-tbla	Hijri calendar (tabular, astronomical epoch)
+islamic-umalqura	Hijri calendar (Umm al-Qura)
+iso8601	ISO-8601 calendar
+japanese	Japanese calendar
+persian	Persian calendar
+roc	Minguo calendar
+[available]
+Ed	E d
+MEd	E, MM-dd
+MMdd	MM-dd
+Md	MM-dd
+yM	y-MM
+yMEd	E, y-MM-dd
+yMd	y-MM-dd
+[place]
+clock	h
+plural	en
+region	CA

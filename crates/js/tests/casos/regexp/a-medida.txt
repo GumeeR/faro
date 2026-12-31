@@ -1,0 +1,92 @@
+match  [ 'a', index: 0, input: 'aab', groups: undefined ]
+   get Symbol(Symbol.match)
+matchAll  TypeError: String.prototype.matchAll called with a non-global RegExp argument
+   get Symbol(Symbol.match), get flags
+replace  [a]ab
+   get Symbol(Symbol.replace)
+replaceAll  TypeError: String.prototype.replaceAll called with a non-global RegExp argument
+   get Symbol(Symbol.match), get flags
+search  0
+   get Symbol(Symbol.search)
+split  [ 'x', '', 'by' ]
+   get Symbol(Symbol.split)
+test  true
+   get exec
+match g [ 'a', 'a' ]
+   get Symbol(Symbol.match)
+matchAll g 2
+   get Symbol(Symbol.match), get flags, get Symbol(Symbol.matchAll)
+replace g [a][a]b
+   get Symbol(Symbol.replace)
+replaceAll g [a][a]b
+   get Symbol(Symbol.match), get flags, get Symbol(Symbol.replace)
+search g 0
+   get Symbol(Symbol.search)
+split g [ 'x', '', 'by' ]
+   get Symbol(Symbol.split)
+test g true
+   get exec
+match gu [ 'a', 'a' ]
+   get Symbol(Symbol.match)
+matchAll gu 2
+   get Symbol(Symbol.match), get flags, get Symbol(Symbol.matchAll)
+replace gu [a][a]b
+   get Symbol(Symbol.replace)
+replaceAll gu [a][a]b
+   get Symbol(Symbol.match), get flags, get Symbol(Symbol.replace)
+search gu 0
+   get Symbol(Symbol.search)
+split gu [ 'x', '', 'by' ]
+   get Symbol(Symbol.split)
+test gu true
+   get exec
+match y [ 'a', index: 0, input: 'aab', groups: undefined ]
+   get Symbol(Symbol.match)
+matchAll y TypeError: String.prototype.matchAll called with a non-global RegExp argument
+   get Symbol(Symbol.match), get flags
+replace y [a]ab
+   get Symbol(Symbol.replace)
+replaceAll y TypeError: String.prototype.replaceAll called with a non-global RegExp argument
+   get Symbol(Symbol.match), get flags
+search y 0
+   get Symbol(Symbol.search)
+split y [ 'x', '', 'by' ]
+   get Symbol(Symbol.split)
+test y true
+   get exec
+replace desordenado abc<d>e<f>g
+replace fuera abc<zzzz|abc|>
+replace negativo <q|7|null|$3>bc
+replace con groups 5nullbc
+replace con groups texto 4bc
+replace con groups nulo TypeError: Cannot convert undefined or null to object
+replace función a["b","9",1,"abc",3]c
+match [ '1', '', 'null' ]
+search x
+exec raro null
+exec número TypeError: RegExp exec method returned something other than an Object or null
+exec undefined TypeError: RegExp exec method returned something other than an Object or null
+exec propio match [ [ 'a', 'a' ], 3, 0 ]
+exec propio matchAll [ 2, 0, 0 ]
+exec propio replace [ '[a][a]b', 3, 0 ]
+exec propio replaceAll [ '[a][a]b', 3, 0 ]
+exec propio search [ 0, 1, 0 ]
+exec propio split [ [ 'x', '', 'by' ], 0, 0 ]
+exec propio test [ true, 1, 1 ]
+flags propio [ [ 'a', index: 0, input: 'aaa', groups: undefined ], 'aba', 2 ]
+global de mentira [ 'a', 'a', 'a' ]
+Symbol.match nulo xy
+Symbol.split indefinido [ 'a,b', 'c' ]
+Symbol.search mal TypeError: '5' returned for property 'Symbol(Symbol.search)' of object '[object RegExp]' is not a function
+R match [ [ 'A', 'A' ], [ [ 'a', 'g' ] ] ]
+R matchAll [ 2, [ [ 'a', 'g' ], [ '/a/g', 'g' ] ] ]
+R replace [ '«[A][A]b»', [ [ 'a', 'g' ] ] ]
+R replaceAll [ '«[A][A]b»', [ [ 'a', 'g' ] ] ]
+R search [ 0, [ [ 'a', 'g' ] ] ]
+R split [ [ 'x', '', 'by' ], [ [ 'a', 'g' ], [ '/a/g', 'gy' ] ] ]
+R test [ true, [ [ 'a', 'g' ] ] ]
+species [ [ 'a', 'b' ], 2 ]
+species mal TypeError: object.constructor[Symbol.species] is not a constructor
+constructor mal TypeError: The .constructor property is not an object
+constructor indefinido [ 'b', 'b' ]
+species da otra cosa [ 'bab' ]

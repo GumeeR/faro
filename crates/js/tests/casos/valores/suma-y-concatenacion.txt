@@ -1,0 +1,21 @@
+2 | 1 | NaN | "1" | "1a" | "15" | 2 | 1 | NaN | "1" | "11,2" | "1[object Object]" | TypeError | "1() => 1" | 4 | "1s" | TypeError
+1 | -0 | NaN | "0" | "0a" | "05" | 1 | 0 | NaN | "0" | "01,2" | "0[object Object]" | TypeError | "0() => 1" | 3 | "0s" | TypeError
+NaN | NaN | NaN | "NaN" | "NaNa" | "NaN5" | NaN | NaN | NaN | "NaN" | "NaN1,2" | "NaN[object Object]" | TypeError | "NaN() => 1" | NaN | "NaNs" | TypeError
+"1" | "0" | "NaN" | "" | "a" | "5" | "true" | "null" | "undefined" | "" | "1,2" | "[object Object]" | "7" | "() => 1" | "3" | "s" | "2"
+"a1" | "a0" | "aNaN" | "a" | "aa" | "a5" | "atrue" | "anull" | "aundefined" | "a" | "a1,2" | "a[object Object]" | "a7" | "a() => 1" | "a3" | "as" | "a2"
+"51" | "50" | "5NaN" | "5" | "5a" | "55" | "5true" | "5null" | "5undefined" | "5" | "51,2" | "5[object Object]" | "57" | "5() => 1" | "53" | "5s" | "52"
+2 | 1 | NaN | "true" | "truea" | "true5" | 2 | 1 | NaN | "true" | "true1,2" | "true[object Object]" | TypeError | "true() => 1" | 4 | "trues" | TypeError
+1 | 0 | NaN | "null" | "nulla" | "null5" | 1 | 0 | NaN | "null" | "null1,2" | "null[object Object]" | TypeError | "null() => 1" | 3 | "nulls" | TypeError
+NaN | NaN | NaN | "undefined" | "undefineda" | "undefined5" | NaN | NaN | NaN | "undefined" | "undefined1,2" | "undefined[object Object]" | TypeError | "undefined() => 1" | NaN | "undefineds" | TypeError
+"1" | "0" | "NaN" | "" | "a" | "5" | "true" | "null" | "undefined" | "" | "1,2" | "[object Object]" | "7" | "() => 1" | "3" | "s" | "2"
+"1,21" | "1,20" | "1,2NaN" | "1,2" | "1,2a" | "1,25" | "1,2true" | "1,2null" | "1,2undefined" | "1,2" | "1,21,2" | "1,2[object Object]" | "1,27" | "1,2() => 1" | "1,23" | "1,2s" | "1,22"
+"[object Object]1" | "[object Object]0" | "[object Object]NaN" | "[object Object]" | "[object Object]a" | "[object Object]5" | "[object Object]true" | "[object Object]null" | "[object Object]undefined" | "[object Object]" | "[object Object]1,2" | "[object Object][object Object]" | "[object Object]7" | "[object Object]() => 1" | "[object Object]3" | "[object Object]s" | "[object Object]2"
+TypeError | TypeError | TypeError | "7" | "7a" | "75" | TypeError | TypeError | TypeError | "7" | "71,2" | "7[object Object]" | 14 | "7() => 1" | TypeError | "7s" | 9
+"() => 11" | "() => 10" | "() => 1NaN" | "() => 1" | "() => 1a" | "() => 15" | "() => 1true" | "() => 1null" | "() => 1undefined" | "() => 1" | "() => 11,2" | "() => 1[object Object]" | "() => 17" | "() => 1() => 1" | "() => 13" | "() => 1s" | "() => 12"
+4 | 3 | NaN | "3" | "3a" | "35" | 4 | 3 | NaN | "3" | "31,2" | "3[object Object]" | TypeError | "3() => 1" | 6 | "3s" | TypeError
+"s1" | "s0" | "sNaN" | "s" | "sa" | "s5" | "strue" | "snull" | "sundefined" | "s" | "s1,2" | "s[object Object]" | "s7" | "s() => 1" | "s3" | "ss" | "s2"
+TypeError | TypeError | TypeError | "2" | "2a" | "25" | TypeError | TypeError | TypeError | "2" | "21,2" | "2[object Object]" | 9 | "2() => 1" | TypeError | "2s" | 4
+3 [ 'a.valueOf', 'b.valueOf' ]
+c [ 'c.toString' ]
+d [ 'd.valueOf', 'd.toString' ]
+default 6 string

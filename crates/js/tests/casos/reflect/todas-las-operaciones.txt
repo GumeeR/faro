@@ -1,0 +1,89 @@
+defineProperty (3) sin nada ! TypeError: Reflect.defineProperty called on non-object
+defineProperty con un número ! TypeError: Reflect.defineProperty called on non-object
+deleteProperty (2) sin nada ! TypeError: Reflect.deleteProperty called on non-object
+deleteProperty con un número ! TypeError: Reflect.deleteProperty called on non-object
+apply (3) sin nada ! TypeError: Function.prototype.apply was called on undefined, which is undefined and not a function
+apply con un número ! TypeError: Function.prototype.apply was called on 5, which is a number and not a function
+construct (2) sin nada ! TypeError: undefined is not a constructor
+construct con un número ! TypeError: 5 is not a constructor
+get (2) sin nada ! TypeError: Reflect.get called on non-object
+get con un número ! TypeError: Reflect.get called on non-object
+getOwnPropertyDescriptor (2) sin nada ! TypeError: Reflect.getOwnPropertyDescriptor called on non-object
+getOwnPropertyDescriptor con un número ! TypeError: Reflect.getOwnPropertyDescriptor called on non-object
+getPrototypeOf (1) sin nada ! TypeError: Reflect.getPrototypeOf called on non-object
+getPrototypeOf con un número ! TypeError: Reflect.getPrototypeOf called on non-object
+has (2) sin nada ! TypeError: Reflect.has called on non-object
+has con un número ! TypeError: Reflect.has called on non-object
+isExtensible (1) sin nada ! TypeError: Reflect.isExtensible called on non-object
+isExtensible con un número ! TypeError: Reflect.isExtensible called on non-object
+ownKeys (1) sin nada ! TypeError: Reflect.ownKeys called on non-object
+ownKeys con un número ! TypeError: Reflect.ownKeys called on non-object
+preventExtensions (1) sin nada ! TypeError: Reflect.preventExtensions called on non-object
+preventExtensions con un número ! TypeError: Reflect.preventExtensions called on non-object
+set (3) sin nada ! TypeError: Reflect.set called on non-object
+set con un número ! TypeError: Reflect.set called on non-object
+setPrototypeOf (2) sin nada ! TypeError: Reflect.setPrototypeOf called on non-object
+setPrototypeOf con un número ! TypeError: Reflect.setPrototypeOf called on non-object
+Symbol(Symbol.toStringTag) Reflect
+get con receptor [ 'hijo', 'otro', 1, 2, undefined ]
+get con receptor primitivo number
+set con receptor [
+  true,
+  { name: 'nuevo', plain: 2 },
+  'hijo',
+  true,
+  { name: 'nuevo', plain: 2 },
+  1
+]
+set con receptor primitivo false
+set con receptor cerrado [ false, false ]
+set con receptor de solo lectura [ false, false, false ]
+set con receptor que tiene un accessor [ false, 'no' ]
+set sin getter ni setter false
+has [ true, false, true, true ]
+ownKeys [
+  '1',          '2',
+  '4294967294', 'b',
+  'a',          '-1',
+  '01',         '4294967295',
+  Symbol(s)
+]
+ownKeys de una función [ 'length', 'name', 'prototype' ]
+ownKeys de una clase [ 'length', 'name', 'prototype', 'a', 'z' ]
+ownKeys de un array [ '1', 'length' ]
+ownKeys de un texto [ '0', '1', '5', 'length', 'x' ]
+defineProperty [
+  true,
+  false,
+  true,
+  { value: 1, writable: false, enumerable: false, configurable: false }
+]
+defineProperty mezclado ! TypeError: Invalid property descriptor. Cannot both specify accessors and a value or writable attribute, #<Object>
+defineProperty sin descriptor ! TypeError: Property description must be an object: undefined
+defineProperty en un array [ true, [ 1, <4 empty items> ], true, false, 5 ]
+defineProperty length mala ! RangeError: Invalid array length
+deleteProperty [ true, true, false, false ]
+getOwnPropertyDescriptor [
+  {
+    get: [Function: get x],
+    set: undefined,
+    enumerable: true,
+    configurable: true
+  },
+  { value: 1, writable: true, enumerable: false, configurable: false },
+  undefined
+]
+prototipos [ true, true, null, false, true, false ]
+ciclo de prototipos [ false, false ]
+setPrototypeOf malo ! TypeError: Object prototype may only be an Object or null: 5
+extensible [ true, true, false, true ]
+apply [ 3, [ false, [ undefined, 'x' ] ], 'ola' ]
+construct [
+  Base { args: [ 1, 2 ], target: 'Base' },
+  Other { args: [], target: 'Other' },
+  true,
+  3
+]
+construct con prototype que no es un objeto true
+construct con una flecha ! TypeError: () => {} is not a constructor
+construct con new.target malo ! TypeError: () => {} is not a constructor

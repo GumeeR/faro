@@ -1,0 +1,153 @@
+["es",null] {"locale":"es","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1234,567 | 98.765,432 | 1.000.000.000.000.000.000.000 | NaN | ∞ | 12.345.678.901.234.567.890 | 0,123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":"."},{"type":"integer","value":"234"},{"type":"group","value":"."},{"type":"integer","value":"567"},{"type":"decimal","value":","},{"type":"fraction","value":"891"}]
+3-5 | -2 - 1.000.000 | ~2
+["en-US",{"style":"currency","currency":"usd"}] {"locale":"en-US","numberingSystem":"latn","style":"currency","currency":"USD","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+$0.00 | -$0.00 | $1.00 | -$1,234.57 | $98,765.43 | $1,000,000,000,000,000,000,000.00 | $NaN | $∞ | $12,345,678,901,234,567,890.00 | $0.12
+[{"type":"minusSign","value":"-"},{"type":"currency","value":"$"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"group","value":","},{"type":"integer","value":"567"},{"type":"decimal","value":"."},{"type":"fraction","value":"89"}]
+$3.00 – $5.00 | -$2.00 – $1,000,000.00 | ~$2.00
+["de",{"style":"currency","currency":"EUR","currencyDisplay":"name","currencySign":"accounting"}] {"locale":"de","numberingSystem":"latn","style":"currency","currency":"EUR","currencyDisplay":"name","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0,00 Euro | -0,00 Euro | 1,00 Euro | -1.234,57 Euro | 98.765,43 Euro | 1.000.000.000.000.000.000.000,00 Euro | NaN Euro | ∞ Euro | 12.345.678.901.234.567.890,00 Euro | 0,12 Euro
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":"."},{"type":"integer","value":"234"},{"type":"group","value":"."},{"type":"integer","value":"567"},{"type":"decimal","value":","},{"type":"fraction","value":"89"},{"type":"literal","value":" "},{"type":"currency","value":"Euro"}]
+3,00–5,00 Euro | -2,00 – 1.000.000,00 Euro | ≈2,00 Euro
+["fr",{"style":"unit","unit":"kilometer-per-hour","unitDisplay":"long"}] {"locale":"fr","numberingSystem":"latn","style":"unit","unit":"kilometer-per-hour","unitDisplay":"long","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0 kilomètre par heure | -0 kilomètre par heure | 1 kilomètre par heure | -1 234,567 kilomètres par heure | 98 765,432 kilomètres par heure | 1 000 000 000 000 000 000 000 kilomètre par heure | NaN kilomètres par heure | ∞ kilomètres par heure | 12 345 678 901 234 567 890 kilomètres par heure | 0,123 kilomètre par heure
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":" "},{"type":"integer","value":"234"},{"type":"group","value":" "},{"type":"integer","value":"567"},{"type":"decimal","value":","},{"type":"fraction","value":"891"},{"type":"literal","value":" "},{"type":"unit","value":"kilomètres par heure"}]
+3–5 kilomètres par heure | -2 – 1 000 000 kilomètres par heure | ≃2 kilomètres par heure
+["pt-BR",{"notation":"compact"}] {"locale":"pt-BR","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1,2 mil | 99 mil | 1.000.000.000 tri | NaN | ∞ | 12.345.679 tri | 0,12
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"decimal","value":","},{"type":"fraction","value":"2"},{"type":"literal","value":" "},{"type":"compact","value":"mi"}]
+3–5 | -2 – 1 mi | ~2
+["en",{"notation":"compact","compactDisplay":"long"}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"long","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1.2 thousand | 99 thousand | 1,000,000,000 trillion | NaN | ∞ | 12,345,679 trillion | 0.12
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"decimal","value":"."},{"type":"fraction","value":"2"},{"type":"literal","value":" "},{"type":"compact","value":"million"}]
+3–5 | -2 – 1 million | ~2
+["es-CO",{"style":"percent","maximumFractionDigits":2}] {"locale":"es-CO","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0% | -0% | 100% | -123.456,7% | 9.876.543,21% | 100.000.000.000.000.000.000.000% | NaN% | ∞% | 1.234.567.890.123.456.789.000% | 12,35%
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"123"},{"type":"group","value":"."},{"type":"integer","value":"456"},{"type":"group","value":"."},{"type":"integer","value":"789"},{"type":"decimal","value":","},{"type":"fraction","value":"1"},{"type":"percentSign","value":"%"}]
+300% - 500% | -200% - 100.000.000% | 200% - 200,01%
+["it",{"notation":"scientific","maximumSignificantDigits":3}] {"locale":"it","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":3,"useGrouping":"auto","notation":"scientific","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0E0 | -0E0 | 1E0 | -1,23E3 | 9,88E4 | 1E21 | NaN | ∞ | 1,23E19 | 1,23E-1
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"decimal","value":","},{"type":"fraction","value":"23"},{"type":"exponentSeparator","value":"E"},{"type":"exponentInteger","value":"6"}]
+3E0 - 5E0 | -2E0 - 1E6 | ~2E0
+["en",{"notation":"engineering"}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"engineering","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0E0 | -0E0 | 1E0 | -1.235E3 | 98.765E3 | 1E21 | NaN | ∞ | 12.346E18 | 123.457E-3
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"decimal","value":"."},{"type":"fraction","value":"235"},{"type":"exponentSeparator","value":"E"},{"type":"exponentInteger","value":"6"}]
+3E0 – 5E0 | -2E0 – 1E6 | ~2E0
+["en",{"useGrouping":false}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":false,"notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1234.567 | 98765.432 | 1000000000000000000000 | NaN | ∞ | 12345678901234567890 | 0.123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1234567"},{"type":"decimal","value":"."},{"type":"fraction","value":"891"}]
+3–5 | -2 – 1000000 | ~2
+["en",{"useGrouping":"always","signDisplay":"exceptZero"}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"always","notation":"standard","signDisplay":"exceptZero","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0 | 0 | +1 | -1,234.567 | +98,765.432 | +1,000,000,000,000,000,000,000 | NaN | +∞ | +12,345,678,901,234,567,890 | +0.123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"group","value":","},{"type":"integer","value":"567"},{"type":"decimal","value":"."},{"type":"fraction","value":"891"}]
++3 – +5 | -2 – +1,000,000 | ~+2
+["en",{"useGrouping":"min2"}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"min2","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1234.567 | 98,765.432 | 1,000,000,000,000,000,000,000 | NaN | ∞ | 12,345,678,901,234,567,890 | 0.123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"group","value":","},{"type":"integer","value":"567"},{"type":"decimal","value":"."},{"type":"fraction","value":"891"}]
+3–5 | -2 – 1,000,000 | ~2
+["en",{"useGrouping":""}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":false,"notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1234.567 | 98765.432 | 1000000000000000000000 | NaN | ∞ | 12345678901234567890 | 0.123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1234567"},{"type":"decimal","value":"."},{"type":"fraction","value":"891"}]
+3–5 | -2 – 1000000 | ~2
+["en",{"useGrouping":"true"}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1,234.567 | 98,765.432 | 1,000,000,000,000,000,000,000 | NaN | ∞ | 12,345,678,901,234,567,890 | 0.123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"group","value":","},{"type":"integer","value":"567"},{"type":"decimal","value":"."},{"type":"fraction","value":"891"}]
+3–5 | -2 – 1,000,000 | ~2
+["es-u-nu-arab",null] {"locale":"es-u-nu-arab","numberingSystem":"arab","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+٠ | ؜-٠ | ١ | ؜-١٢٣٤٫٥٦٧ | ٩٨٬٧٦٥٫٤٣٢ | ١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠ | NaN | ∞ | ١٢٬٣٤٥٬٦٧٨٬٩٠١٬٢٣٤٬٥٦٧٬٨٩٠ | ٠٫١٢٣
+[{"type":"literal","value":"؜"},{"type":"minusSign","value":"-"},{"type":"integer","value":"١"},{"type":"group","value":"٬"},{"type":"integer","value":"٢٣٤"},{"type":"group","value":"٬"},{"type":"integer","value":"٥٦٧"},{"type":"decimal","value":"٫"},{"type":"fraction","value":"٨٩١"}]
+٣-٥ | ؜-٢ - ١٬٠٠٠٬٠٠٠ | ~٢
+["es",{"numberingSystem":"deva"}] {"locale":"es","numberingSystem":"deva","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+० | -० | १ | -१२३४,५६७ | ९८.७६५,४३२ | १.०००.०००.०००.०००.०००.०००.००० | NaN | ∞ | १२.३४५.६७८.९०१.२३४.५६७.८९० | ०,१२३
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"१"},{"type":"group","value":"."},{"type":"integer","value":"२३४"},{"type":"group","value":"."},{"type":"integer","value":"५६७"},{"type":"decimal","value":","},{"type":"fraction","value":"८९१"}]
+३-५ | -२ - १.०००.००० | ~२
+["es",{"numberingSystem":"nada"}] {"locale":"es","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1234,567 | 98.765,432 | 1.000.000.000.000.000.000.000 | NaN | ∞ | 12.345.678.901.234.567.890 | 0,123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":"."},{"type":"integer","value":"234"},{"type":"group","value":"."},{"type":"integer","value":"567"},{"type":"decimal","value":","},{"type":"fraction","value":"891"}]
+3-5 | -2 - 1.000.000 | ~2
+[[],{"minimumIntegerDigits":4}] {"locale":"es-CO","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":4,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0.000 | -0.000 | 0.001 | -1.234,567 | 98.765,432 | 1.000.000.000.000.000.000.000 | NaN | ∞ | 12.345.678.901.234.567.890 | 0.000,123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":"."},{"type":"integer","value":"234"},{"type":"group","value":"."},{"type":"integer","value":"567"},{"type":"decimal","value":","},{"type":"fraction","value":"891"}]
+0.003-0.005 | -0.002 - 1.000.000 | ~0.002
+["en",{"minimumFractionDigits":2,"maximumSignificantDigits":3,"roundingPriority":"lessPrecision"}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":3,"minimumSignificantDigits":1,"maximumSignificantDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"lessPrecision","trailingZeroDisplay":"auto"}
+0 | -0 | 1 | -1,230 | 98,800 | 1,000,000,000,000,000,000,000 | NaN | ∞ | 12,300,000,000,000,000,000 | 0.123
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"230"},{"type":"group","value":","},{"type":"integer","value":"000"}]
+3–5 | -2 – 1,000,000 | ~2
+["en",{"maximumFractionDigits":1,"roundingMode":"floor","trailingZeroDisplay":"stripIfInteger"}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":1,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"floor","roundingPriority":"auto","trailingZeroDisplay":"stripIfInteger"}
+0 | -0 | 1 | -1,234.6 | 98,765.4 | 1,000,000,000,000,000,000,000 | NaN | ∞ | 12,345,678,901,234,567,890 | 0.1
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"group","value":","},{"type":"integer","value":"567"},{"type":"decimal","value":"."},{"type":"fraction","value":"9"}]
+3–5 | -2 – 1,000,000 | ~2
+["en",{"style":"currency","currency":"JPY"}] {"locale":"en","numberingSystem":"latn","style":"currency","currency":"JPY","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+¥0 | -¥0 | ¥1 | -¥1,235 | ¥98,765 | ¥1,000,000,000,000,000,000,000 | ¥NaN | ¥∞ | ¥12,345,678,901,234,567,890 | ¥0
+[{"type":"minusSign","value":"-"},{"type":"currency","value":"¥"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"group","value":","},{"type":"integer","value":"568"}]
+¥3 – ¥5 | -¥2 – ¥1,000,000 | ~¥2
+["en",{"minimumFractionDigits":2,"maximumFractionDigits":2,"roundingIncrement":25}] {"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":25,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0.00 | -0.00 | 1.00 | -1,234.50 | 98,765.50 | 1,000,000,000,000,000,000,000.00 | NaN | ∞ | 12,345,678,901,234,567,890.00 | 0.00
+[{"type":"minusSign","value":"-"},{"type":"integer","value":"1"},{"type":"group","value":","},{"type":"integer","value":"234"},{"type":"group","value":","},{"type":"integer","value":"568"},{"type":"decimal","value":"."},{"type":"fraction","value":"00"}]
+3.00–5.00 | -2.00 – 1,000,000.00 | ~2.00
+true 1 true false 1234,5 1000 20.000
+f.format() → NaN
+f.format(null) → 0
+f.format('x') → NaN
+f.format('  12  ') → 12
+f.format('0x10') → 16
+f.format('1e400') → ∞
+f.format(Symbol()) → TypeError: Cannot convert a Symbol value to a number
+f.format({ valueOf: () => 7n }) → 7
+f.format({ toString: () => '123456789012345678901' }) → 123.456.789.012.345.678.901
+f.format([]) → 0
+f.format(true) → 1
+new format(1) → TypeError: format is not a constructor
+f.formatRange() → TypeError: Invalid start : undefined
+f.formatRange(1) → TypeError: Invalid end : undefined
+f.formatRange(NaN, 1) → RangeError: Invalid start : NaN
+f.formatRange(1, 'x') → RangeError: Invalid end : x
+f.formatRange({}, 1) → RangeError: Invalid start : #<Object>
+f.formatRange(5, 1) → 5-1
+f.formatRange('1', 9007199254740993n) → 1-9.007.199.254.740.993
+f.formatRange(-Infinity, Infinity) → -∞ - ∞
+f.formatRange(Symbol(), 1) → TypeError: Cannot convert a Symbol value to a number
+f.formatRangeToParts(1, 2) → [{"type":"integer","value":"1","source":"startRange"},{"type":"literal","value":"-","source":"shared"},{"type":"integer","value":"2","source":"endRange"}]
+f.formatRangeToParts(1, 1) → [{"type":"approximatelySign","value":"~","source":"shared"},{"type":"integer","value":"1","source":"shared"}]
+f.formatRangeToParts(undefined, 1) → TypeError: Invalid start : undefined
+N('en', { style: 'currency', currency: 'EUR' }).formatRangeToParts(1, 2) → [{"type":"currency","value":"€","source":"startRange"},{"type":"integer","value":"1","source":"startRange"},{"type":"decimal","value":".","source":"startRange"},{"type":"fraction","value":"00","source":"startRange"},{"type":"literal","value":" – ","source":"shared"},{"type":"currency","value":"€","source":"endRange"},{"type":"integer","value":"2","source":"endRange"},{"type":"decimal","value":".","source":"endRange"},{"type":"fraction","value":"00","source":"endRange"}]
+f.formatToParts() → [{"type":"nan","value":"NaN"}]
+f.formatToParts(NaN) → [{"type":"nan","value":"NaN"}]
+f.formatToParts(-0) → [{"type":"minusSign","value":"-"},{"type":"integer","value":"0"}]
+f.formatToParts('1.50') → [{"type":"integer","value":"1"},{"type":"decimal","value":","},{"type":"fraction","value":"5"}]
+Intl.NumberFormat.prototype.formatToParts.call({}, 1) → TypeError: Method Intl.NumberFormat.prototype.formatToParts called on incompatible receiver #<Object>
+Intl.NumberFormat.prototype.formatRange.call(f.format, 1) → TypeError: Method Intl.NumberFormat.prototype.formatRange called on incompatible receiver function () { [native code] }
+Intl.NumberFormat.prototype.formatRangeToParts.call(null) → TypeError: Method Intl.NumberFormat.prototype.formatRangeToParts called on incompatible receiver null
+N('no_vale') → RangeError: Invalid language tag: no_vale
+N('es', { style: 'currency', currency: 'EUR', minimumFractionDigits: 3 }).resolvedOptions().maximumFractionDigits → 3
+["es",null] {"locale":"es","type":"cardinal","notation":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"pluralCategories":["one","many","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+other,one,other,other,other,other,other,other,other,other,many,other,one,one,other,other other other other
+["en",{"type":"ordinal"}] {"locale":"en","type":"ordinal","notation":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"pluralCategories":["one","two","few","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+other,one,other,two,few,other,other,other,one,two,other,other,one,one,other,other other other other
+["fr",{"notation":"compact"}] {"locale":"fr","type":"cardinal","notation":"compact","compactDisplay":"short","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"pluralCategories":["one","many","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+one,one,one,other,other,other,other,other,other,other,many,many,one,one,other,other one other one
+["it",{"type":"ordinal","minimumFractionDigits":1}] {"locale":"it","type":"ordinal","notation":"standard","minimumIntegerDigits":1,"minimumFractionDigits":1,"maximumFractionDigits":3,"pluralCategories":["many","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+other,other,other,other,other,other,many,many,other,other,other,other,other,other,other,other other other other
+["pt",{"maximumSignificantDigits":2}] {"locale":"pt","type":"cardinal","notation":"standard","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"pluralCategories":["one","many","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+one,one,one,other,other,other,other,other,other,other,many,other,one,one,other,other one other one
+["de",{"minimumIntegerDigits":2,"roundingMode":"trunc"}] {"locale":"de","type":"cardinal","notation":"standard","minimumIntegerDigits":2,"minimumFractionDigits":0,"maximumFractionDigits":3,"pluralCategories":["one","other"],"roundingIncrement":1,"roundingMode":"trunc","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+other,one,other,other,other,other,other,other,other,other,other,other,one,one,other,other one other other
+["es",{"notation":"compact","compactDisplay":"long","maximumFractionDigits":1}] {"locale":"es","type":"cardinal","notation":"compact","compactDisplay":"long","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":1,"pluralCategories":["one","many","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+other,one,other,other,other,other,other,other,other,other,many,many,one,one,other,other other other other
+["es",{"notation":"scientific"}] {"locale":"es","type":"cardinal","notation":"scientific","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"pluralCategories":["one","many","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+other,one,other,other,other,other,other,other,other,other,many,many,one,one,other,other other other other
+["es",{"notation":"compact","maximumSignificantDigits":2}] {"locale":"es","type":"cardinal","notation":"compact","compactDisplay":"short","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"pluralCategories":["one","many","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+other,one,other,other,other,other,other,other,other,other,many,many,one,one,other,other other other other
+["es",{"roundingPriority":"lessPrecision"}] {"locale":"es","type":"cardinal","notation":"standard","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":21,"pluralCategories":["one","many","other"],"roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"lessPrecision","trailingZeroDisplay":"auto"}
+other,one,other,other,other,other,other,other,other,other,many,other,one,one,other,other other other other
+p.select() → other
+p.select(1n) → TypeError: Cannot convert a BigInt value to a number
+p.select('uno') → other
+p.selectRange() → TypeError: Invalid startRange : undefined
+p.selectRange(1) → TypeError: Invalid endRange : undefined
+p.selectRange(NaN, 1) → RangeError: Invalid startRange : NaN
+p.selectRange(1, 'x') → RangeError: Invalid endRange : NaN
+p.selectRange(3, 1) → other
+Intl.PluralRules.prototype.select.call({}, 1) → TypeError: Method Intl.PluralRules.prototype.select called on incompatible receiver #<Object>
+p.resolvedOptions().pluralCategories === p.resolvedOptions().pluralCategories → false

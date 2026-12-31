@@ -1,0 +1,601 @@
+[cursor]
+auto
+default
+none
+context-menu
+help
+pointer
+progress
+wait
+cell
+crosshair
+text
+vertical-text
+alias
+copy
+move
+no-drop
+not-allowed
+grab
+grabbing
+-webkit-grab
+-webkit-grabbing
+all-scroll
+col-resize
+row-resize
+n-resize
+e-resize
+s-resize
+w-resize
+ne-resize
+nw-resize
+se-resize
+sw-resize
+ew-resize
+ns-resize
+nesw-resize
+nwse-resize
+zoom-in
+zoom-out
+-webkit-zoom-in
+hand
+url(a.cur), auto
+url(a.cur) 1 2, pointer
+url(a.cur)
+url(a.cur) 1, auto
+url(a.cur) 1 2 3, auto
+url(a.cur), url(b.cur) 3 4, move
+auto, url(a.cur)
+pointer pointer
+image-set("a.png" 1x), auto
+linear-gradient(red, blue), auto
+[pointer-events]
+auto
+none
+visiblePainted
+visiblefill
+visibleStroke
+visible
+painted
+fill
+stroke
+all
+bounding-box
+[user-select -webkit-user-select]
+auto
+none
+text
+all
+contain
+element
+[touch-action]
+auto
+none
+pan-x
+pan-y
+pan-x pan-y
+manipulation
+pinch-zoom
+pan-x pinch-zoom
+pan-left
+pan-left pan-up
+pan-x pan-left
+pan-y pinch-zoom pan-x
+none pan-x
+pan-x pan-x
+[resize]
+none
+both
+horizontal
+vertical
+block
+inline
+auto
+[appearance -webkit-appearance]
+none
+auto
+button
+textfield
+menulist
+menulist-button
+checkbox
+radio
+searchfield
+textarea
+listbox
+meter
+progress-bar
+push-button
+square-button
+slider-horizontal
+slider-vertical
+base-select
+base
+foo
+[caret-color]
+auto
+transparent
+[caret-shape]
+auto
+bar
+block
+underscore
+[caret-animation]
+auto
+manual
+[scrollbar-width]
+auto
+thin
+none
+10px
+[scrollbar-gutter]
+auto
+stable
+stable both-edges
+both-edges
+both-edges stable
+always
+[scrollbar-color]
+auto
+red blue
+red
+red blue green
+currentcolor transparent
+[scroll-behavior]
+auto
+smooth
+instant
+[scroll-snap-type]
+none
+x
+y
+both
+block
+inline
+x mandatory
+y proximity
+mandatory
+both mandatory
+x y
+mandatory x
+none mandatory
+[scroll-snap-align]
+none
+start
+end
+center
+start end
+start start
+none center
+left
+start end center
+[scroll-snap-stop]
+normal
+always
+[scroll-margin-top scroll-margin-inline-end]
+0
+10px
+-10px
+10%
+auto
+[scroll-padding-left scroll-padding-block-start]
+auto
+0
+10px
+-10px
+10%
+[overscroll-behavior]
+auto
+contain
+none
+contain none
+auto auto
+none none
+contain none auto
+chain
+[overscroll-behavior-x overscroll-behavior-inline]
+auto
+contain
+none
+[image-rendering]
+auto
+pixelated
+crisp-edges
+-webkit-optimize-contrast
+smooth
+optimizeQuality
+optimizeSpeed
+high-quality
+[image-orientation]
+from-image
+none
+90deg
+[interactivity]
+auto
+inert
+[field-sizing]
+fixed
+content
+[interpolate-size]
+numeric-only
+allow-keywords
+[-webkit-user-drag]
+auto
+none
+element
+[-webkit-user-modify]
+read-only
+read-write
+read-write-plaintext-only
+[-webkit-box-align]
+stretch
+start
+end
+center
+baseline
+[-webkit-box-pack]
+start
+end
+center
+justify
+[-webkit-box-orient]
+horizontal
+vertical
+inline-axis
+block-axis
+[-webkit-box-direction]
+normal
+reverse
+[-webkit-box-flex]
+0
+1
+1.5
+-1
+[-webkit-box-ordinal-group]
+1
+2
+0
+-1
+[-webkit-rtl-ordering]
+logical
+visual
+[-webkit-align-items -webkit-justify-content -webkit-flex-direction -webkit-flex-wrap]
+center
+column
+wrap
+space-between
+[-webkit-flex -webkit-flex-flow -webkit-order -webkit-align-self -webkit-align-content -webkit-flex-grow]
+1
+column wrap
+center
+[-webkit-margin-start -webkit-margin-end -webkit-margin-before -webkit-padding-start -webkit-padding-end -webkit-logical-width -webkit-min-logical-height]
+10px
+auto
+0
+[-webkit-border-start -webkit-border-before]
+1px solid red
+[-webkit-perspective -webkit-backface-visibility -webkit-opacity -webkit-box-sizing]
+none
+hidden
+0.5
+border-box
+100px
+[-moz-user-select -ms-flex -o-transition -moz-box-sizing -webkit-foo foo mso-font filter-foo]
+none
+1
+[fill]
+none
+red
+currentcolor
+url(#foo)
+url(#foo) red
+url(#foo) none
+url(#foo) currentcolor
+context-fill
+context-stroke
+red url(#foo)
+transparent
+color-mix(in srgb, currentcolor, red)
+inherit
+[stroke]
+none
+red
+currentcolor
+url(#foo) blue
+[fill-opacity stroke-opacity stop-opacity flood-opacity]
+0
+0.5
+50%
+1
+2
+-1
+calc(0.5)
+[fill-rule clip-rule]
+nonzero
+evenodd
+none
+[stroke-width]
+1
+1px
+0
+2.5
+10%
+-1
+1em
+calc(1px + 1%)
+auto
+[stroke-dasharray]
+none
+1
+1 2
+1, 2
+1px 2px 3px
+1,2 3
+-1
+10%
+0
+1 , , 2
+1em 5%
+[stroke-dashoffset]
+0
+1
+-1
+10%
+1px
+[stroke-linecap]
+butt
+round
+square
+[stroke-linejoin]
+miter
+round
+bevel
+arcs
+miter-clip
+[stroke-miterlimit]
+4
+1
+0
+0.5
+-1
+[paint-order]
+normal
+fill
+stroke
+markers
+stroke fill
+stroke fill markers
+markers stroke
+fill stroke markers
+fill stroke
+fill fill
+normal fill
+[marker]
+none
+url(#m)
+url(#m) url(#n)
+[marker-start marker-mid]
+none
+url(#m)
+foo
+[text-anchor]
+start
+middle
+end
+left
+[dominant-baseline]
+auto
+middle
+central
+hanging
+alphabetic
+ideographic
+mathematical
+text-before-edge
+text-after-edge
+text-top
+use-script
+[alignment-baseline]
+auto
+baseline
+middle
+central
+before-edge
+hanging
+top
+[baseline-shift]
+baseline
+sub
+super
+10px
+10%
+5
+[baseline-source]
+auto
+first
+last
+[vector-effect]
+none
+non-scaling-stroke
+non-rotation
+[shape-rendering]
+auto
+optimizeSpeed
+crispEdges
+geometricPrecision
+[color-interpolation color-interpolation-filters]
+auto
+sRGB
+linearRGB
+[color-rendering]
+auto
+optimizeSpeed
+optimizeQuality
+[cx cy x y]
+0
+10px
+10%
+10
+-5px
+auto
+[r]
+0
+10px
+10%
+-1px
+auto
+[rx ry]
+auto
+10px
+-1px
+0
+[d]
+none
+path("M0 0L10 10")
+"M0 0"
+path(evenodd, "M0 0")
+[math-style]
+normal
+compact
+[math-depth]
+0
+1
+auto-add
+add(1)
+[math-shift]
+normal
+compact
+[anchor-name]
+none
+--foo
+--foo, --bar
+foo
+[position-anchor]
+auto
+--foo
+normal
+none
+foo
+[position-area]
+none
+top
+top left
+left top
+top span-right
+center
+start end
+block-start inline-end
+top bottom
+span-all
+top span-all
+span-all top
+x-start y-end
+self-start end
+[position-try-order]
+normal
+most-width
+most-height
+[position-try-fallbacks]
+none
+flip-block
+flip-inline
+flip-block flip-inline
+--foo
+--foo flip-block
+flip-block, flip-inline
+top left
+[position-visibility]
+always
+anchors-visible
+no-overflow
+anchor-visible
+[view-transition-name]
+none
+auto
+foo
+match-element
+root
+[view-transition-class]
+none
+foo
+foo bar
+[page]
+auto
+foo
+[size]
+auto
+a4
+[src unicode-range font-display]
+swap
+url(a.ttf)
+U+0-7F
+[all]
+initial
+inherit
+unset
+revert
+revert-layer
+red
+none
+[speak]
+normal
+none
+spell-out
+[text-decoration-inset]
+auto
+0
+1px 2px
+[column-height]
+auto
+10px
+[column-wrap]
+auto
+wrap
+nowrap
+[overlay]
+none
+auto
+[dynamic-range-limit]
+no-limit
+standard
+constrained
+dynamic-range-limit-mix(standard 10%, no-limit 90%)
+[font-smooth]
+auto
+[reading-flow]
+normal
+flex-visual
+flex-flow
+grid-rows
+source-order
+[reading-order]
+0
+1
+-1
+[scroll-marker-group]
+none
+before
+after
+[scroll-initial-target]
+none
+nearest
+[box-decoration-break]
+CLONE
+[marker-end]
+url("a b.svg#m")
+[tab-size]
+0.5em
+[color-scheme]
+DARK LIGHT foo ONLY
+Foo DARK
+[will-change]
+Foo, SCROLL-POSITION, Contents
+TRANSFORM, Opacity
+-WEBKIT-TRANSFORM
+[overflow-anchor]
+visible
+[cursor]
+url(a.cur) 2.5 2, pointer
+url(a.cur) -2.7 1e3, pointer
+url(a.cur) 2, pointer
+url(a.cur) calc(2.5) 2, pointer

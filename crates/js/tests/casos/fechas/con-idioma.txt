@@ -1,0 +1,112 @@
+toLocaleString undefined 5/1/2024, 1:07:09 p. m.
+toLocaleString es 5/1/2024, 13:07:09
+toLocaleString es-ES 5/1/2024, 13:07:09
+toLocaleString es-MX 5/1/2024, 1:07:09 p.m.
+toLocaleString en 1/5/2024, 1:07:09 PM
+toLocaleString en-GB 05/01/2024, 13:07:09
+toLocaleString fr 05/01/2024 13:07:09
+toLocaleString de 5.1.2024, 13:07:09
+toLocaleString pt-BR 05/01/2024, 13:07:09
+toLocaleString zz 5/1/2024, 1:07:09 p. m.
+toLocaleString [] 5/1/2024, 1:07:09 p. m.
+toLocaleString [ 'zz', 'fr' ] 05/01/2024 13:07:09
+toLocaleString { '0': 'en', length: 1 } 1/5/2024, 1:07:09 PM
+toLocaleString 5 5/1/2024, 1:07:09 p. m.
+toLocaleString true 5/1/2024, 1:07:09 p. m.
+toLocaleString Set(1) { 'en' } 5/1/2024, 1:07:09 p. m.
+toLocaleDateString undefined 5/1/2024
+toLocaleDateString es 5/1/2024
+toLocaleDateString es-ES 5/1/2024
+toLocaleDateString es-MX 5/1/2024
+toLocaleDateString en 1/5/2024
+toLocaleDateString en-GB 05/01/2024
+toLocaleDateString fr 05/01/2024
+toLocaleDateString de 5.1.2024
+toLocaleDateString pt-BR 05/01/2024
+toLocaleDateString zz 5/1/2024
+toLocaleDateString [] 5/1/2024
+toLocaleDateString [ 'zz', 'fr' ] 05/01/2024
+toLocaleDateString { '0': 'en', length: 1 } 1/5/2024
+toLocaleDateString 5 5/1/2024
+toLocaleDateString true 5/1/2024
+toLocaleDateString Set(1) { 'en' } 5/1/2024
+toLocaleTimeString undefined 1:07:09 p. m.
+toLocaleTimeString es 13:07:09
+toLocaleTimeString es-ES 13:07:09
+toLocaleTimeString es-MX 1:07:09 p.m.
+toLocaleTimeString en 1:07:09 PM
+toLocaleTimeString en-GB 13:07:09
+toLocaleTimeString fr 13:07:09
+toLocaleTimeString de 13:07:09
+toLocaleTimeString pt-BR 13:07:09
+toLocaleTimeString zz 1:07:09 p. m.
+toLocaleTimeString [] 1:07:09 p. m.
+toLocaleTimeString [ 'zz', 'fr' ] 13:07:09
+toLocaleTimeString { '0': 'en', length: 1 } 1:07:09 PM
+toLocaleTimeString 5 1:07:09 p. m.
+toLocaleTimeString true 1:07:09 p. m.
+toLocaleTimeString Set(1) { 'en' } 1:07:09 p. m.
+toLocaleString { timeZone: 'UTC' } 5/1/2024, 18:07:09
+toLocaleString { timeZone: 'Asia/Tokyo', timeZoneName: 'long' } 6/1/2024, 3:07:09 (hora estándar de Japón)
+toLocaleString { year: 'numeric' } 2024
+toLocaleString { hour: '2-digit' } 13
+toLocaleString { month: 'long', day: 'numeric' } 5 de enero
+toLocaleString { weekday: 'short', hour: 'numeric', hour12: false } vie, 13
+toLocaleString { dateStyle: 'full' } viernes, 5 de enero de 2024
+toLocaleString { timeStyle: 'short' } 13:07
+toLocaleString { dateStyle: 'long', timeStyle: 'long' } 5 de enero de 2024 a las 13:07:09 GMT-5
+toLocaleString { fractionalSecondDigits: 3 } 045
+toLocaleString { era: 'short' } 5/1/2024 d. C., 13:07:09
+toLocaleDateString { timeZone: 'UTC' } 5/1/2024
+toLocaleDateString { timeZone: 'Asia/Tokyo', timeZoneName: 'long' } 6/1/2024, hora estándar de Japón
+toLocaleDateString { year: 'numeric' } 2024
+toLocaleDateString { hour: '2-digit' } 5/1/2024, 13
+toLocaleDateString { month: 'long', day: 'numeric' } 5 de enero
+toLocaleDateString { weekday: 'short', hour: 'numeric', hour12: false } vie, 13
+toLocaleDateString { dateStyle: 'full' } viernes, 5 de enero de 2024
+toLocaleDateString { timeStyle: 'short' } TypeError: Invalid option : timeStyle
+toLocaleDateString { dateStyle: 'long', timeStyle: 'long' } TypeError: Invalid option : timeStyle
+toLocaleDateString { fractionalSecondDigits: 3 } 5/1/2024, 045
+toLocaleDateString { era: 'short' } 5/1/2024 d. C.
+toLocaleTimeString { timeZone: 'UTC' } 18:07:09
+toLocaleTimeString { timeZone: 'Asia/Tokyo', timeZoneName: 'long' } 3:07:09 (hora estándar de Japón)
+toLocaleTimeString { year: 'numeric' } 2024, 13:07:09
+toLocaleTimeString { hour: '2-digit' } 13
+toLocaleTimeString { month: 'long', day: 'numeric' } 5 de enero a las 13:07:09
+toLocaleTimeString { weekday: 'short', hour: 'numeric', hour12: false } vie, 13
+toLocaleTimeString { dateStyle: 'full' } TypeError: Invalid option : dateStyle
+toLocaleTimeString { timeStyle: 'short' } 13:07
+toLocaleTimeString { dateStyle: 'long', timeStyle: 'long' } TypeError: Invalid option : dateStyle
+toLocaleTimeString { fractionalSecondDigits: 3 } 045
+toLocaleTimeString { era: 'short' } d. C., 13:07:09
+null TypeError: Cannot convert undefined or null to object
+ RangeError: Invalid language tag: 
+xx- RangeError: Invalid language tag: xx-
+[ 'es', 5 ] TypeError: Language ID should be string or object.
+[ {} ] RangeError: Invalid language tag: [object Object]
+[ 'es', null ] TypeError: Language ID should be string or object.
+es_ES RangeError: Invalid language tag: es_ES
+[String: 'en'] RangeError: Invalid language tag: e
+i-klingon RangeError: Invalid language tag: i-klingon
+[ 'es', 'x_' ] RangeError: Invalid language tag: x_
+d.toLocaleString('es', { year: 'x' }) → RangeError: Value x out of range for Date.prototype.toLocaleString options property year
+d.toLocaleDateString('es', { year: null }) → RangeError: Value null out of range for Date.prototype.toLocaleDateString options property year
+d.toLocaleTimeString('es', { hourCycle: 'h25' }) → RangeError: Value h25 out of range for Date.prototype.toLocaleTimeString options property hourCycle
+d.toLocaleString('es', null) → TypeError: Date.prototype.toLocaleString called on null or undefined
+d.toLocaleString('es', 5) → 5/1/2024, 13:07:09
+new Date(NaN).toLocaleString('es', { year: 'x' }) → Invalid Date
+new Date(NaN).toLocaleString('es-') → Invalid Date
+d.toLocaleString('es', { timeZone: 'Nada' }) → RangeError: Invalid time zone specified: Nada
+d.toLocaleString('es', { timeZone: '' }) → RangeError: Invalid time zone specified: 
+d.toLocaleString('es', { fractionalSecondDigits: 9 }) → RangeError: fractionalSecondDigits value is out of range.
+d.toLocaleString('es', { fractionalSecondDigits: 'a' }) → RangeError: fractionalSecondDigits value is out of range.
+d.toLocaleString('es', { localeMatcher: 'a' }) → RangeError: Value a out of range for Date.prototype.toLocaleString options property localeMatcher
+d.toLocaleString('es', { formatMatcher: 'a' }) → RangeError: Value a out of range for Date.prototype.toLocaleString options property formatMatcher
+d.toLocaleString('es', { timeZone: { toString() { throw new Error('mío'); } } }) → Error: mío
+toLocaleString localeMatcher,calendar,numberingSystem,hour12,hourCycle,timeZone,weekday,era,year,month,day,dayPeriod,hour,minute,second,fractionalSecondDigits,timeZoneName,formatMatcher,dateStyle,timeStyle
+toLocaleDateString localeMatcher,calendar,numberingSystem,hour12,hourCycle,timeZone,weekday,era,year,month,day,dayPeriod,hour,minute,second,fractionalSecondDigits,timeZoneName,formatMatcher,dateStyle,timeStyle
+toLocaleTimeString localeMatcher,calendar,numberingSystem,hour12,hourCycle,timeZone,weekday,era,year,month,day,dayPeriod,hour,minute,second,fractionalSecondDigits,timeZoneName,formatMatcher,dateStyle,timeStyle
+1/5/2024, 1:07:09 PM 5/1/2024, 1:07:09 p. m. 1/5/2024 1:07:09 PM 1/5/2024, 1:07:09 PM
+1/5/2024, 1:07:09 PM 5/1/2024, 1:07:09 p. m. 1/5/2024 1:07:09 PM 1/5/2024, 1:07:09 PM
+1/5/2024, 1:07:09 PM 5/1/2024, 1:07:09 p. m. 1/5/2024 1:07:09 PM 1/5/2024, 1:07:09 PM
+5/1/2024, 1:07:09 p. m.,5/1/2024, 1:07:09 p. m.,1.234,5,,a 1/5/2024, 6:07:09 PM,1,234.500

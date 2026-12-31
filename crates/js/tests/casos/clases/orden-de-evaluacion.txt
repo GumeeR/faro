@@ -1,0 +1,16 @@
+base | clave estática | clave campo | clave método | clave get | clave método estático | valor estático | bloque | -- | valor campo | valor campo
+clave una
+a texto,creada
+p1,v1,p2,p3,s,p4,v4 [ 'p1', 'p2', 'p3', 'z', 'p4' ]
+t,k1,val,f,a1,sp,a2,ctor,n1
+src,dk1,dk2,dv2
+i,j,k,c,no,1,0,fin
+get a,get b,d,set b 6,get a,e,set b e,ka,get a,kb,get b,set b 2
+arr,ix,r1,r2,m1,m2,o1,o2,q1,q2
+ret ret,fin
+dob,dkey,ty,vo,l1,l2,l3,l4
+Cannot read properties of null (reading 'nulo') nulo
+Cannot set properties of undefined (setting 'indef') indef,no se evalúa
+Cannot set properties of undefined (setting 'x') sí se evalúa
+(void 0) is not a function arg
+{}.m is not a function arg

@@ -1,0 +1,34 @@
+— se hereda lo que se ve
+0 rgb(0, 0, 0) rgb(0, 0, 0) rgb(1, 2, 3) 10px 20px 10px
+500 rgb(100, 50, 0) rgb(100, 50, 0) rgb(1, 2, 3) 20px 40px 20px
+750 rgb(150, 75, 0) rgb(150, 75, 0) rgb(1, 2, 3) 25px 50px 25px
+— al quitarla, los hijos vuelven
+rgb(0, 0, 0) 20px
+— lo importante manda más
+50px
+7px
+50px
+— un guion manda más que una regla
+400px
+50px
+— el atributo style no manda más
+350px 1px
+— pseudoelementos
+0 1
+0.25 "a" 1 1
+0.75 "b"
+— un guion mueve un pseudoelemento
+0.3 1 ::after <div#e>
+1
+— las transiciones mandan más que lo importante
+0.05 1
+— una animación tapa a una transición
+0.1
+0.05
+— entre dos de guion manda la última que se creó
+20px ["x", "y"]
+10px
+7px
+— sin caja no hay animación, y con ella vuelve a empezar
+idle null 0
+false paused 0

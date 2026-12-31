@@ -1,0 +1,15 @@
+— paréntesis en la línea siguiente: es una llamada
+llamada con 1
+— corchete en la línea siguiente: es un acceso
+30
+— acento grave en la línea siguiente: es una plantilla etiquetada
+etiqueta hola
+— signos en la línea siguiente: operación binaria
+3 7
+— una barra en la línea siguiente divide
+6
+— el punto encadena aunque haya comentarios en medio
+CBA
+— la función inmediata sin punto y coma delante llama a lo anterior
+TypeError: 1 is not a function
+bien separada

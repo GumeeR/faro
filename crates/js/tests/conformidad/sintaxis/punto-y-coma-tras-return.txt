@@ -1,0 +1,10 @@
+— return seguido de un salto devuelve undefined
+undefined 1
+— un comentario de varias líneas también cuenta como salto
+undefined 1
+— break y continue no toman la etiqueta de la línea siguiente
+["00", "10", "20"]
+— continue seguido de un salto afecta solo al bucle interior
+46
+— throw no admite salto
+SyntaxError lanza 1

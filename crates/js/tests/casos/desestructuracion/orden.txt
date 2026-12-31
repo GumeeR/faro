@@ -1,0 +1,13 @@
+src k1 o1 p1 get a d1 o1.x=1 k2 o2 p2 get b o2.y=2
+iterator o1 p1 next done value o1.x=1 o2 p2 next done value o2.y=2 return
+iterator o1 next done value o1.x=1 o2 next done value next done o2.y=2
+iterator next done next done next done
+clave iterator o return
+set iterator next done value return
+a obj b arr c cuerpo
+x vacío dz z
+{ '0': 'A', '1': 'B' } 2
+6
+1 { r: 2 }
+[ 3, 2, 2 ]
+kv tpl dk

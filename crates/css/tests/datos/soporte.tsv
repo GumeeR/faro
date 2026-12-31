@@ -1,0 +1,169 @@
+(display: grid)	sí
+(display:grid)	sí
+( display : grid )	sí
+(DISPLAY: GRID)	sí
+display: grid	sí
+display:grid	sí
+display: foo	no
+(display: foo)	no
+(foo: bar)	no
+(display: grid !important)	sí
+display: grid !important	sí
+(display: grid;)	no
+(display:)	no
+(display)	no
+()	no
+not (display: grid)	no
+not (display: foo)	sí
+not not (display: foo)	no
+not (not (display: grid))	sí
+(not (display: foo))	sí
+((display: grid))	sí
+(((display: grid)))	sí
+(display: grid) and (color: red)	sí
+(display: grid) and (color: foo)	no
+(display: foo) or (color: red)	sí
+(display: foo) or (color: foo)	no
+(display: grid)and (color: red)	sí
+(display: grid) and(color: red)	no
+(display: grid) and (color: red) and (width: 1px)	sí
+(display: grid) or (color: foo) or (width: foo)	sí
+(display: grid) and (color: red) or (width: 1px)	no
+(display: grid) and ((color: foo) or (width: 1px))	sí
+((display: grid) and (color: red)) or (width: foo)	sí
+not (display: grid) and (color: red)	no
+(not (display: foo)) and (color: red)	sí
+(display: grid) and not (display: foo)	no
+(display: grid) and (not (display: foo))	sí
+(--foo: bar)	sí
+(--foo:)	sí
+(--foo: )	sí
+(--foo)	no
+(--foo: {a:b})	sí
+(--foo: ;)	no
+(color: var(--x))	sí
+(foo: var(--x))	no
+(width: calc(1px + 2px))	sí
+(width: calc(1px + 2))	no
+(margin: 1px 2px)	sí
+(margin: 1px foo)	no
+(-webkit-appearance: none)	sí
+(-moz-appearance: none)	no
+(appearance: none)	sí
+(-webkit-line-clamp: 2)	sí
+(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))	sí
+(position: sticky)	sí
+(position: -webkit-sticky) or (position: sticky)	sí
+(aspect-ratio: 1)	sí
+(gap: 1px)	sí
+(inset: 0)	sí
+(color: lab(50% 1 1))	sí
+(color: color(display-p3 1 0 0))	sí
+(color: oklch(0.5 0.1 20))	sí
+(font-variation-settings: "wght" 1)	sí
+(font-family: system-ui)	sí
+(content-visibility: auto)	sí
+(width: min(1px, 2px))	sí
+(height: 100dvh)	sí
+(width: 10cqw)	sí
+(display: flow-root)	sí
+(display: inline flex)	sí
+(overflow: clip)	sí
+(grid-template-rows: subgrid)	sí
+(grid-template-rows: masonry)	no
+(text-wrap: balance)	sí
+(font-size: 1rem)	sí
+(background: -webkit-linear-gradient(red, blue))	sí
+(background: -moz-linear-gradient(red, blue))	no
+(-ms-ime-align: auto)	no
+(-webkit-overflow-scrolling: touch)	no
+(-moz-orient: inline)	no
+(zoom: 1)	sí
+(selector(a > b))	sí
+selector(a > b)	sí
+selector(a >> b)	no
+selector(:has(a))	sí
+selector(:focus-visible)	sí
+selector(:foo)	no
+selector(::before)	sí
+selector(::-webkit-scrollbar)	sí
+selector(::-webkit-foo)	no
+selector(::-moz-range-thumb)	no
+selector(:is(a, b))	sí
+selector(:is(:foo))	no
+selector(:is(a, :foo))	no
+selector(a, b)	no
+selector(&)	sí
+selector()	no
+selector(svg|a)	no
+selector(*|a)	sí
+not selector(:foo)	sí
+selector(:has(a)) and (display: grid)	sí
+selector(:nth-child(1 of a))	sí
+selector(:has(:foo))	no
+selector(:not(a, b))	sí
+font-tech(color-COLRv1)	sí
+font-tech(variations)	sí
+font-tech(foo)	no
+font-format(woff2)	sí
+font-format(opentype)	sí
+font-format("woff2")	no
+font-format(foo)	no
+at-rule(@media)	sí
+at-rule(@container)	sí
+at-rule(@foo)	no
+foo(bar)	no
+not foo(bar)	sí
+foo(bar) or (display: grid)	sí
+foo(bar) and (display: grid)	no
+(foo bar)	no
+not (foo bar)	sí
+(foo bar) or (display: grid)	sí
+(foo bar) and (display: grid)	no
+[display: grid]	no
+"display: grid"	no
+(display: grid	sí
+(display: grid))	no
+(display: grid) foo	no
+and (display: grid)	no
+or	no
+(display: grid) and	no
+(display: grid) or	no
+(display: grid) and and (display: grid)	no
+(display: inherit)	sí
+(all: initial)	sí
+(all: red)	no
+(margin: inherit)	sí
+(-webkit-transform: rotate(1deg))	sí
+(transition: all 1s)	sí
+(animation: foo 1s)	sí
+(transform: translateZ(0))	sí
+(image-rendering: pixelated)	sí
+(mask: url(a.svg))	sí
+(clip-path: path("M0 0"))	sí
+(offset-path: path("M0 0"))	sí
+(anchor-name: --x)	sí
+(animation-timeline: scroll())	sí
+(view-transition-name: x)	sí
+(initial-letter: 2)	sí
+(math-style: compact)	sí
+(corner-shape: squircle)	sí
+(color: if(style(--a: 1): red; else: blue))	sí
+(width: random(1px, 2px))	sí
+(clip-path: shape(from 0 0, line to 1px 1px))	sí
+(color: var(--x, !))	no
+(color: var(--x, a;b))	no
+(color: var(--x, (!)))	sí
+(color: var(--x, (;)))	sí
+(color: attr(x, !))	no
+(color: env(x, ;))	no
+(color: if(else: a;))	sí
+(color: if(else: !))	no
+(color: if(else: (!)))	sí
+(color: if(else:))	sí
+(--a: var(--x, !))	no
+(--a: f(!))	sí
+(--a: if(else: !))	no
+not (f[oo not.bar)	no
+not (foo})	no
+not foo(a]b)	no

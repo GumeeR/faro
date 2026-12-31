@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="registro.js"></script><body>
+<video id="lista" muted><source src="nada.mp4" type="video/ogg; codecs=theora"><source src="no-existe.mp4"><source src="h264-delante.mp4" type="video/mp4"></video>
+<script>
+const once = (e, name) => new Promise((yes) => e.addEventListener(name, yes, { once: true }));
+const attempt = async (name, f) => { try { log(name, await f()); } catch (e) { log(name, e.name, e.code ?? ''); } };
+for (const s of document.querySelectorAll('source')) s.addEventListener('error', () => log('fuente mala', s.getAttribute('src')));
+prueba('todo', async () => {
+  await once(lista, 'loadeddata'); log('elige', lista.currentSrc.split('/').pop(), lista.error);
+  const v = document.createElement('video'); v.muted = true;
+  v.src = 'no-existe.mp4'; await once(v, 'error'); log(v.error.code, v.error instanceof MediaError, v.networkState, v.readyState); await attempt('play', () => v.play());
+  v.src = 'registro.js'; await once(v, 'error'); log(v.error.code, v.networkState);
+  v.src = 'h264-delante.mp4'; log('se olvida', v.error); const p = v.play(); v.pause(); await attempt('interrumpido', () => p);
+  const q = v.play(); v.load(); await attempt('recargado', () => q);
+  await attempt('volumen', () => { v.volume = 2; }); await attempt('tiempo', () => { v.currentTime = NaN; }); await attempt('velocidad', () => { v.playbackRate = 99; }); await attempt('intervalo', () => v.played.start(3));
+  const loud = document.createElement('video'); loud.src = 'h264-delante.mp4'; document.body.append(loud);
+  await attempt('con sonido', () => loud.play().then(() => 'suena'));
+  const auto = document.createElement('video'); Object.assign(auto, { autoplay: true, muted: true, loop: true, src: 'h264-delante.mp4' }); document.body.append(auto);
+  await once(auto, 'playing'); log('solo', auto.paused); await once(auto, 'seeked'); log('da la vuelta', auto.paused, auto.ended, auto.currentTime < 0.5);
+  auto.remove(); await new Promise((r) => setTimeout(r, 20)); log('fuera', auto.paused);
+  const d = document.createElement('canvas').getContext('2d'); lista.currentTime = 0.6; await once(lista, 'seeked'); d.drawImage(lista, 0, 0); log('dibuja', d.canvas.width > 0);
+});
+</script>

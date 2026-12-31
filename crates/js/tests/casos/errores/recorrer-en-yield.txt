@@ -1,0 +1,24 @@
+{ const { [n()]: x } = o; } → TypeError: number 5 is not a function
+{ let x; ({ [n()]: x } = o); } → TypeError: number 5 is not a function
+{ ({ [n()]: 1 }); } → TypeError: number 5 is not a function
+{ ({ [n()]() { } }); } → TypeError: number 5 is not a function
+{ ({ get [n()]() { } }); } → TypeError: number 5 is not a function
+{ ({ a: n() }); } → TypeError: n is not a function
+{ ({ [o.x.y]: 1 }); } → TypeError: Cannot read properties of undefined (reading 'y')
+{ ({ [`${n()}`]: 1 }); } → TypeError: number 5 is not a function
+{ ({ [(() => n())()]: 1 }); } → TypeError: n is not a function
+{ (({ [n()]: x }) => x)(o); } → TypeError: number 5 is not a function
+{ ({ ...n() }); } → TypeError: n is not a function
+{ ({ a: { [n()]: 1 } }); } → TypeError: number 5 is not a function
+{ ({ [{ a: n() }]: 1 }); } → TypeError: number 5 is not a function
+{ ({ x: 1, [new n()]: 2 }); } → TypeError: number 5 is not a constructor
+{ ({ [n`x`]: 2 }); } → TypeError: number 5 is not a function
+{ ({ [n.a.b.c]: 2 }); } → TypeError: Cannot read properties of undefined (reading 'b')
+{ ({ [[...n]]: 2 }); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ({ [await_()]: 2 }); } → ReferenceError: await_ is not defined
+{ ({ [u.x()]: 2 }); } → TypeError: Cannot read properties of undefined (reading 'x')
+{ ({ [1 in n]: 2 }); } → TypeError: Cannot use 'in' operator to search for '1' in 5
+{ ({ [1 instanceof n]: 2 }); } → TypeError: Right-hand side of 'instanceof' is not an object
+{ class A { [1 instanceof n] = 2; } } → TypeError: Right-hand side of 'instanceof' is not an object
+{ ({ [Symbol() + 1]: 2 }); } → TypeError: Cannot convert a Symbol value to a number
+sin capturar: ReferenceError: t is not defined

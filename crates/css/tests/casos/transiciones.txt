@@ -1,0 +1,124 @@
+## Un estilo por columna, separados por ` => `. Un número entre dos estilos son los milisegundos que se deja pasar antes del cambio.
+width: 0px => width: 100px; transition: width 1s
+width: 0px => width: 100px; transition: width 1s linear
+width: 0px => width: 100px; transition: width 1s 0.5s linear
+width: 0px => width: 100px; transition: width 1s -0.5s linear
+width: 0px => width: 100px; transition: width 1s -2s linear
+width: 0px => width: 100px; transition: width 0s 1s
+width: 0px => width: 100px; transition: width 0s
+width: 0px => width: 100px
+width: 0px; transition: width 1s => width: 100px
+width: 0px; transition: width 1s => width: 100px; transition: width 1s
+width: 0px; transition: width 1s linear => width: 100px; transition: width 2s linear
+width: 10px; height: 10px => width: 100px; height: 100px; transition: all 1s linear
+width: 10px; height: 10px => width: 100px; height: 100px; transition: 1s linear
+width: 10px; height: 10px => width: 100px; height: 100px; transition: height 1s linear
+width: 10px; height: 10px => width: 100px; height: 100px; transition: width 1s linear, height 2s linear
+width: 10px; height: 10px => width: 100px; height: 100px; transition: all 1s linear, height 2s linear
+width: 10px; height: 10px => width: 100px; height: 100px; transition: height 2s linear, all 1s linear
+width: 10px; height: 10px; opacity: 0 => width: 100px; height: 100px; opacity: 1; transition-property: width, height, opacity; transition-duration: 1s, 2s; transition-timing-function: linear
+width: 10px; height: 10px => width: 100px; height: 100px; transition-property: none; transition-duration: 1s
+width: 10px => width: 100px; transition-property: WIDTH; transition-duration: 1s; transition-timing-function: linear
+width: 10px => width: 100px; transition: noexiste 1s, width 1s linear
+margin: 0px => margin: 10px 20px 30px 40px; transition: margin 1s linear
+margin: 0px => margin: 10px 20px 30px 40px; transition: margin 1s linear, margin-left 2s linear
+margin-left: 0px => margin-left: 40px; transition: margin-inline-start 1s linear
+margin-left: 0px; direction: rtl => margin-left: 40px; direction: rtl; transition: margin-inline-end 1s linear
+margin-left: 0px; writing-mode: vertical-rl => margin-left: 40px; writing-mode: vertical-rl; transition: margin-block 1s linear
+inset: 0px => inset: 10px; transition: inset-inline 1s linear
+width: 10px => width: 100px; transition: inline-size 1s linear
+padding: 1px => padding: 5px; transition: padding-block 1s linear
+border: 1px solid red => border: 5px solid blue; transition: border 1s linear
+border: 1px solid red => border: 5px solid blue; transition: border-color 1s linear
+color: red => color: blue; transition: all 1s linear
+color: red; border: 1px solid => color: blue; border: 1px solid; transition: all 1s linear
+color: red; border: 1px solid => color: blue; border: 1px solid; transition: border-color 1s linear
+color: red; border: 1px solid => color: red; border: 1px solid blue; transition: border-left-color 1s linear
+background: red => background: blue; transition: background 1s linear
+background: red => background: linear-gradient(red, blue); transition: background 1s linear
+background: url(a.png) => background: none; transition: background-image 1s linear
+background-position: 0 0 => background-position: 100% 50%; transition: background-position 1s linear
+font-size: 10px; width: 1em => font-size: 20px; width: 1em; transition: all 1s linear
+font-size: 10px; width: 1em => font-size: 20px; width: 1em; transition: width 1s linear
+font-size: 10px; letter-spacing: 1em => font-size: 20px; letter-spacing: 1em; transition: letter-spacing 1s linear
+font: 10px serif => font: bold 20px serif; transition: font 1s linear
+line-height: 1 => line-height: 2; transition: line-height 1s linear
+line-height: normal => line-height: 2; transition: line-height 1s linear
+width: auto => width: 100px; transition: width 1s linear
+height: 10px => height: auto; transition: height 1s linear
+margin-left: auto => margin-left: 10px; transition: margin 1s linear
+opacity: 0 => opacity: 1; transition: opacity 1s cubic-bezier(0, 0, 1, 1)
+opacity: 0 => opacity: 1; transition: opacity 1s ease-in
+opacity: 0 => opacity: 1; transition: opacity 1s ease-out
+opacity: 0 => opacity: 1; transition: opacity 1s ease-in-out
+opacity: 0 => opacity: 1; transition: opacity 1s steps(4)
+opacity: 0 => opacity: 1; transition: opacity 1s steps(4, start)
+opacity: 0 => opacity: 1; transition: opacity 1s 1s steps(4, start)
+opacity: 0 => opacity: 1; transition: opacity 1s steps(3, jump-none)
+opacity: 0 => opacity: 1; transition: opacity 1s steps(3, jump-both)
+opacity: 0 => opacity: 1; transition: opacity 1s linear(0, 0.8 20%, 1)
+width: 0px => width: 100px; transition: width 1s cubic-bezier(0.3, -2, 0.7, 3)
+opacity: 0.2 => opacity: 0.4; transition: opacity 1s cubic-bezier(0.3, -2, 0.7, 3)
+visibility: hidden => visibility: visible; transition: visibility 1s linear
+visibility: visible => visibility: hidden; transition: visibility 1s linear
+visibility: visible => visibility: hidden; transition: all 1s 1s
+visibility: visible => visibility: collapse; transition: all 1s
+text-align: left => text-align: right; transition: all 1s linear
+text-align: left => text-align: right; transition: all 1s linear allow-discrete
+text-align: left => text-align: right; transition: text-align 1s linear allow-discrete
+float: left => float: right; transition: float 1s steps(1) allow-discrete
+position: static => position: relative; transition: position 1s allow-discrete, all 2s
+width: 10px; text-align: left => width: 50px; text-align: right; transition-property: width, text-align; transition-duration: 1s; transition-behavior: allow-discrete, normal
+max-height: none => max-height: 100px; transition: max-height 1s linear allow-discrete
+background-image: none => background-image: linear-gradient(red, blue); transition: all 1s allow-discrete
+transform: none => transform: rotate(90deg); transition: transform 1s linear
+transform: translateX(10px) => transform: translateY(20px); transition: transform 1s linear
+transform: translateX(10px) => transform: none; transition: all 1s linear
+translate: 0 => translate: 50px 20px; transition: translate 1s linear
+rotate: none => rotate: 1turn; transition: all 1s linear
+box-shadow: none => box-shadow: 0 4px 8px rgb(0 0 0 / 50%); transition: box-shadow 1s linear
+filter: none => filter: blur(4px); transition: filter 1s linear
+clip-path: circle(10px) => clip-path: circle(50%); transition: clip-path 1s linear
+clip-path: circle(10px) => clip-path: inset(10px); transition: clip-path 1s linear
+grid-template-columns: 10px 1fr => grid-template-columns: 50px 2fr; transition: grid-template-columns 1s linear
+grid-template-rows: 0fr => grid-template-rows: 1fr; transition: grid-template-rows 1s linear
+grid-template-rows: 0fr => grid-template-rows: 1fr 1fr; transition: grid-template-rows 1s linear
+fill: red => fill: blue; transition: fill 1s linear
+stroke-dashoffset: 100 => stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear
+z-index: 1 => z-index: 9; transition: z-index 1s linear
+transition-duration: 1s => transition-duration: 2s; transition-timing-function: linear
+animation-duration: 1s => animation-duration: 2s; transition: all 1s linear allow-discrete
+--numero: 0 => --numero: 100; transition: --numero 1s linear
+--numero: 0 => --numero: 100; transition: all 1s linear
+--numero: 0; width: calc(var(--numero) * 1px) => --numero: 100; width: calc(var(--numero) * 1px); transition: --numero 1s linear
+--numero: 0; width: calc(var(--numero) * 1px) => --numero: 100; width: calc(var(--numero) * 1px); transition: all 1s linear
+--color: red => --color: blue; transition: --color 1s linear, width 1s
+--libre: 0 => --libre: 100; transition: all 1s linear
+--libre: 0 => --libre: 100; transition: --libre 1s linear allow-discrete
+--libre: 0 => transition: --libre 1s linear allow-discrete
+--numero: 5 => transition: --numero 1s linear
+## Cambios de rumbo
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 0px; transition: width 1s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 0px
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 0px; transition: height 1s
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 100px; transition: height 1s
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 100px; transition: width 3s
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 25px; transition: width 1s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 200px; transition: width 1s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 0px; transition: width 2s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 0px; transition: width 2s 1s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 0px; transition: width 2s -1s linear
+width: 0px => width: 100px; transition: width 1s ease => 250 => width: 0px; transition: width 1s ease
+width: 0px => width: 100px; transition: width 1s 1s linear => 500 => width: 0px; transition: width 1s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 0px; transition: width 1s linear => 100 => width: 100px; transition: width 1s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 0px; transition: width 1s linear => 100 => width: 50px; transition: width 1s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 200px; transition: width 1s linear => 500 => width: 0px; transition: width 1s linear
+width: 0px => width: 100px; transition: width 1s linear => 250 => width: 200px; transition: width 1s linear => 500 => width: 25px; transition: width 1s linear
+opacity: 0 => opacity: 1; transition: opacity 1s linear => 750 => opacity: 0; transition: opacity 1s steps(2)
+color: red => color: blue; transition: color 1s linear => 500 => color: red; transition: color 1s linear
+transform: none => transform: translateX(100px); transition: transform 1s linear => 500 => transform: none; transition: transform 1s linear
+visibility: hidden => visibility: visible; transition: visibility 1s linear => 500 => visibility: hidden; transition: visibility 1s linear
+text-align: left => text-align: right; transition: text-align 1s linear allow-discrete => 250 => text-align: left; transition: text-align 1s linear allow-discrete
+--numero: 0 => --numero: 100; transition: --numero 1s linear => 250 => --numero: 0; transition: --numero 1s linear
+width: auto => width: 100px; transition: width 1s linear => 250 => width: 50px; transition: width 1s linear
+width: 10px => width: 100px; transition: width 1s linear => 250 => width: auto; transition: width 1s linear

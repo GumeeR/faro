@@ -1,0 +1,15 @@
+[ <3 empty items> ] 3 [ 1, 2 ] [ '3' ] [ <2 empty items> ] [ 3 ] [] [ 'a', 'ñ', '😀' ] [ undefined, undefined, undefined ] [ 'a', 'b' ] [ 2, 4, 6 ] [ 0, 1, 4 ] [ 1, 2 ] [ [ 1, 2 ] ] [ 1, undefined, 3 ] [] []
+[ 11, 12 ]
+RangeError Invalid array length
+RangeError Invalid array length
+RangeError Invalid array length
+RangeError Invalid array length
+TypeError object null is not iterable (cannot read property Symbol(Symbol.iterator))
+TypeError number 1 is not a function
+TypeError %Array%.from requires that the property of the first argument, items[Symbol.iterator], when exists, be a function
+L(3) [ 1, 2, 3 ] 6 true 12 L(1) [ 7 ] L(3) [ <3 empty items> ] L(2) [ 2, 3 ] L(4) [ 1, 2, 3, 4 ] L(2) [ 2, 3 ] false 3 true false
+false [ 1, 2, 3 ]
+[] 2 6 [ 1 ]
+{ '0': 1, length: 1 } [ undefined, undefined ] [] true false true false
+[ 1, 2 ] [ 1, 2, 1, 2 ] [ [ 0, 1 ], [ 1, 2 ] ]
+basta [ 'cerrado' ]

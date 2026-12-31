@@ -1,0 +1,6 @@
+[currency]
+MGA	Ar|Ar||ariarys malgaches|ariary malgache
+[place]
+clock	H
+plural	fr
+region	MG

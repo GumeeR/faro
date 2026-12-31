@@ -1,0 +1,42 @@
+A {
+  '7': 'siete',
+  a: 2,
+  b: 3,
+  c: undefined,
+  'd e': 1,
+  k1: 'calculado',
+  f: [Function: f],
+  g: [Function: g]
+} A {
+  '7': 'siete',
+  a: 3,
+  b: 4,
+  c: undefined,
+  'd e': 1,
+  k1: 'calculado',
+  f: [Function: f],
+  g: [Function: g]
+} estático! 1 true true 2 [ 's', 't', 'u1', 'v' ]
+{ value: 2, writable: true, enumerable: true, configurable: true }
+Child { x: 'child x', log: 'x', y: 'child x', after: 'x,log,y' }
+5 true
+[ 1 ] []
+en el campo
+en el estático
+Args { a: 'number', b: 'object', d: undefined } undefined
+SyntaxError 'arguments' is not allowed in class field initializer or static initialization block
+0 clave
+1 a
+2 bloque
+3 b
+[ 'a', 'b', 'undefined' ]
+TypeError Cannot define property x, object is not extensible
+{ t: 1, mark: 'puesto' }
+arrow c1 cls x y
+Asi { a: 1, b: 2 } 3 4
+Ctor { constructor2: 1 }
+class X { constructor = 1 } SyntaxError Classes may not have a field named 'constructor'
+class X { static prototype = 1 } SyntaxError Classes may not have a static property named 'prototype'
+class X { "constructor" = 1 } SyntaxError Classes may not have a field named 'constructor'
+class X { #constructor = 1 } SyntaxError Classes may not have a field named 'constructor'
+class X { static constructor = 1 } SyntaxError Classes may not have a field named 'constructor'

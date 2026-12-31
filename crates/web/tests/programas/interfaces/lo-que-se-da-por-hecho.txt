@@ -1,0 +1,24 @@
+nodos SVGSVGElement>SVGGraphicsElement>SVGElement>Element>Node>EventTarget SVGAnimateElement>SVGAnimationElement>SVGElement>Element>Node>EventTarget SVGMarkerElement>SVGElement>Element>Node>EventTarget SVGLinearGradientElement>SVGGradientElement>SVGElement>Element>Node>EventTarget SVGFilterElement>SVGElement>Element>Node>EventTarget SVGFEBlendElement>SVGElement>Element>Node>EventTarget SVGFEFuncAElement>SVGComponentTransferFunctionElement>SVGElement>Element>Node>EventTarget SVGForeignObjectElement>SVGGraphicsElement>SVGElement>Element>Node>EventTarget SVGClipPathElement>SVGElement>Element>Node>EventTarget SVGStopElement>SVGElement>Element>Node>EventTarget SVGTitleElement>SVGElement>Element>Node>EventTarget MathMLElement>Element>Node>EventTarget HTMLMarqueeElement>HTMLElement>Element>Node>EventTarget
+CDATASection>Text>CharacterData>Node>EventTarget true
+ProcessingInstruction>CharacterData>Node>EventTarget true
+Text>CharacterData>Node>EventTarget true
+Comment>CharacterData>Node>EventTarget true
+instrucción a b c a 7 [object ProcessingInstruction] true
+InvalidCharacterError: Failed to execute 'createProcessingInstruction' on 'Document': The data provided ('?>') contains '?>'. InvalidCharacterError: Failed to execute 'createProcessingInstruction' on 'Document': The target provided ('1') is not a valid name. NotSupportedError: Failed to execute 'createCDATASection' on 'Document': This operation is not supported for HTML documents.
+cdata a<b #cdata-section 4 [object CDATASection] <x><![CDATA[a<b]]></x> InvalidCharacterError: Failed to execute 'createCDATASection' on 'Document': String cannot contain ']]>' since that is the end delimiter of a CData section.
+XMLDocument>Document>Node>EventTarget XMLDocument>Document>Node>EventTarget
+[object DOMImplementation] TypeError: Failed to construct 'DOMImplementation': Illegal constructor 0
+[object Screen] [object ScreenOrientation] landscape-primary [object BarProp] true [object External]
+[object Permissions] [object Clipboard] [object PluginArray] [object MimeTypeArray] [object Geolocation] [object MediaDevices] [object LockManager] [object UserActivation] [object CookieStore] [object Scheduler] [object TrustedTypePolicyFactory]
+{"x":0,"y":1,"width":6,"height":6,"top":1,"right":6,"bottom":7,"left":0} {"x":3,"y":4,"z":0,"w":1}
+<b>a1</b> [object TrustedHTML] "<b>a1</b>" B true false mia null TypeError: Failed to execute 'createScript' on 'TrustedTypePolicy': Policy mia's TrustedTypePolicyOptions did not specify a 'createScript' member. TypeError: Failed to construct 'TrustedHTML': Illegal constructor true
+[object PerformanceMark] m mark 5 0 1 null 5 4 [object PerformanceMeasure] SyntaxError: Failed to execute 'measure' on 'Performance': The mark 'nada' does not exist. 3
+m,n 0 1 PerformanceNavigationTiming>PerformanceResourceTiming>PerformanceEntry true
+1 true [object PerformanceTiming] 0
+observado uno,dos true
+tareas ya,normal,fondo
+prioridad background user-blocking
+AbortError TaskSignal>AbortSignal>EventTarget
+nadie true 7 undefined aexclusive,fin,segundo
+[object ViewTransition] cambiado
+true TypeError: Failed to construct 'Notification': 1 argument required, but only 0 present.

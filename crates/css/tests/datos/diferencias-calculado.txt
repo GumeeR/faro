@@ -1,0 +1,5 @@
+# Declaraciones cuyo valor calculado no coincide con el de Chromium, y por qué.
+# propiedad<TAB>valor<TAB>motivo
+font-variant-alternates	historical-forms swash(x) ornaments(y) annotation(z) character-variant(a, b)	solo cambia el orden: Chromium usa uno al escribir lo declarado y otro lo calculado
+--x	 inherit 	Chromium no reconoce la palabra en `setProperty` si lleva espacios, y en una hoja sí
+--x	/* a */ inherit /* b */	lo mismo, con comentarios

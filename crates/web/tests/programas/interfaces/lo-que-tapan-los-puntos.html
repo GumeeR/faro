@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Lo que mide un texto recortado con puntos suspensivos</title><script src="../registro.js"></script>
+<style>body{margin:0;font:16px/20px Arial}div{width:100px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}</style>
+<div id=d>ab <span id=a>una frase bastante larga que no cabe</span></div><div><b id=b>otra frase larguísima que <i id=c>tampoco</i></b></div><div><span id=e>corta</span></div>
+<script>
+prueba('anchos', () => { for (const e of [a, b, e_()]) { const r = e.getBoundingClientRect(); log(e.id, e.offsetWidth, r.x.toFixed(1), r.width.toFixed(1), r.height); } log(d.scrollWidth, d.clientWidth); });
+function e_() { return document.getElementById('e'); }
+</script>

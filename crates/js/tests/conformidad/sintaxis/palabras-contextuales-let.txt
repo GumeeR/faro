@@ -1,0 +1,30 @@
+— let como identificador fuera del modo estricto
+1 3 5 3 4
+— let seguido de [ siempre declara
+SyntaxError 7
+— let y un salto de línea
+6 no lanza: undefined ReferenceError SyntaxError
+— no se puede llamar let a lo que se declara con let, const o class
+let let = 1 SyntaxError
+const let = 1 SyntaxError
+let [let] = [1] SyntaxError
+class let {} SyntaxError
+var let no lanza: "undefined"
+function let() {} no lanza: "undefined"
+for (let let of []); SyntaxError
+for (let of []); SyntaxError
+for (let of = 0; 0;); no lanza: "undefined"
+for (let in {}); no lanza: "undefined"
+— en modo estricto está reservada
+var let SyntaxError
+let SyntaxError
+let.x SyntaxError
+({ let: 1 }).let no lanza: 1
+— una declaración no puede ser el cuerpo de un if o un bucle
+if (1) let x SyntaxError
+if (1) const x = 1 SyntaxError
+while (0) let x SyntaxError
+for (;0;) class A {} SyntaxError
+if (1) class A {} SyntaxError
+a: let x SyntaxError
+a: { let x } no lanza: undefined

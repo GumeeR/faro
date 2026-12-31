@@ -1,0 +1,29 @@
+Point { x: 3, y: 4 } (3, 4) 5 Point { x: 6, y: 8 } Point { x: 0, y: 0 } [ 3, 4 ] c e n
+Point { x: 6, y: 8 } 0 Point { x: 1, y: 2 } 1
+function Point 2 [ 'length', 'name', 'prototype', 'origin', 'create', 'count' ] [
+  '42',
+  'constructor',
+  'add',
+  'length',
+  'toString',
+  'calculado',
+  'con espacios'
+] []
+{ value: {}, writable: false, enumerable: false, configurable: false } false true
+TypeError Class constructor Point cannot be invoked without 'new'
+TypeError Class constructor Point cannot be invoked without 'new'
+TypeError Cannot read properties of undefined (reading 'x')
+TypeError p.add is not a constructor
+ok
+TypeError Cannot assign to read only property 'prototype' of function 'class Point {
+  constructor(x, y) { this.x = x; this.y = y; }
+  add(o) { return new Point(this.x + o.x, this.y ...<omitted>...
+}'
+TypeError Cannot assign to read only property 'x' of object '[object Object]'
+TypeError Cannot set property r of #<R> which has only a getter
+Anon Inner true undefined
+{ otro: 1 } {}
+Empty {} true {}
+static
+set a 1
+a bc 5 [object Etiqueta]

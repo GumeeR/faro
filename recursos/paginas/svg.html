@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Láminas</title>
+<meta name="description" content="Galería de SVG: trazados, máscaras, patrones, símbolos y texto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f3ead5'/%3E%3Cpath d='M16 2l4 14H12z' fill='%23c93c26'/%3E%3Cpath d='M16 30l4-14H12z' fill='%231d4e6e'/%3E%3C/svg%3E">
+<style>
+  :root { --papel: #f3ead5; --claro: #f7f0df; --tinta: #23262b; --bermellon: #c93c26; --prusia: #1d4e6e; color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.45 Georgia, "Times New Roman", serif; counter-reset: lamina; }
+  h1, p, figure { margin: 0; }
+  a { color: var(--bermellon); }
+  code { font: .84em Menlo, Consolas, monospace; }
+  :focus-visible { outline: 3px solid var(--bermellon); outline-offset: 3px; }
+
+  /* ------------------------------------------------ portulano */
+  .portulano { position: relative; overflow: hidden; border-bottom: 1px solid var(--tinta); }
+  .portulano > svg { display: block; width: 100%; height: clamp(500px, 58.4vw, 760px); }
+  .rumbo { fill: none; stroke-width: .8; }
+  .negro { stroke: #4c4636; opacity: .62; } .verde { stroke: #3f7d67; opacity: .7; } .rojo.rumbo { stroke: var(--bermellon); opacity: .5; }
+  .tierra { fill: #e6d3a5; } .isla { stroke: var(--tinta); stroke-width: 1.6; } .costa { fill: none; stroke: var(--tinta); stroke-width: 1.8; }
+  .aro { fill: none; stroke: var(--tinta); stroke-width: 2.2; } .aro.fino { stroke-width: .8; }
+  .viento { font: italic 19px Georgia, serif; text-anchor: middle; fill: var(--tinta); } .norte { fill: var(--bermellon); }
+  .titulo { position: absolute; left: clamp(18px, 4vw, 52px); bottom: clamp(20px, 5vw, 58px); max-width: 370px; padding: 0 20px 6px 0; }
+  h1 { font-size: clamp(56px, 8.6vw, 112px); line-height: .9; font-weight: 400; letter-spacing: -.045em; }
+  .titulo p { margin-top: 14px; padding: 2px 0; font-size: 19px; line-height: 1.38; text-shadow: 0 0 5px var(--papel), 0 0 5px var(--papel), 0 0 10px var(--papel); }
+
+  /* ------------------------------------------------ láminas */
+  .atlas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 30px; max-width: 1280px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 52px) 30px; }
+  .lamina { counter-increment: lamina; }
+  .lamina button { display: block; width: 100%; padding: 7px; border: 1px solid var(--tinta); background: var(--claro); color: inherit; cursor: zoom-in; box-shadow: inset 0 0 0 4px var(--claro), inset 0 0 0 5px var(--tinta); }
+  .lamina button:hover { background: #fffaf0; box-shadow: inset 0 0 0 4px #fffaf0, inset 0 0 0 5px var(--bermellon); }
+  .lamina svg { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 11px; font-size: 15.5px; line-height: 1.42; }
+  figcaption::before { content: "Lám. " counter(lamina, upper-roman) "."; margin-right: .35em; font-variant-caps: small-caps; color: var(--bermellon); }
+  figcaption b { font-weight: 400; font-style: italic; font-size: 19px; }
+  figcaption b::after { content: "."; }
+  .ancha { grid-column: 1 / -1; }
+
+  /* trazos que comparten las láminas */
+  .t1 { stroke: var(--tinta); stroke-width: 1; }
+  .t2 { fill: none; stroke: var(--tinta); stroke-width: 2.2; stroke-linecap: round; }
+  .t2r { stroke: var(--tinta); stroke-width: 2.2; stroke-linejoin: round; }
+  .t4 { fill: none; stroke-width: 5; stroke-linecap: round; } .azul { stroke: var(--prusia); } .t4.rojo { stroke: var(--bermellon); }
+  .tirador { stroke: var(--bermellon); stroke-dasharray: 4 3; }
+  .soga { stroke: #dba53f; stroke-width: 22px; } .hebra { stroke: #7d551b; stroke-width: 22px; stroke-dasharray: 1.6 8.4; } .filo { stroke: var(--tinta); stroke-width: 27px; } .hueco { stroke: var(--claro); stroke-width: 39px; }
+  .letra { font-family: Georgia, serif; fill: var(--tinta); }
+  .mar { font: italic 25px Georgia, serif; letter-spacing: .12em; fill: var(--prusia); }
+  .sonda { font: 12.5px Georgia, serif; fill: #55717a; }
+  .azul-c { color: var(--prusia); } .rojo-c { color: var(--bermellon); } .ocre-c { color: #c28a24; }
+  .fantasma { fill: none; stroke: #8d8571; stroke-dasharray: 2.5 2.5; }
+
+  .fin { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 52px) 44px; font-size: 15.5px; }
+
+  /* ------------------------------------------------ lámina ampliada, con su código */
+  dialog { width: min(1080px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 22px 26px 24px; border: 1px solid var(--tinta); background: var(--claro); color: inherit; }
+  dialog::backdrop { background: rgba(35, 38, 43, .72); }
+  dialog svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 230px); }
+  dialog .barra { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 14px; }
+  dialog .barra b { font-weight: 400; font-style: italic; font-size: 23px; }
+  dialog .barra button { padding: 8px 17px 9px; border: 1px solid var(--tinta); background: none; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  dialog .barra button:hover { background: var(--papel); }
+  dialog pre { max-height: 180px; margin: 14px 0 0; padding: 12px 14px; overflow: auto; background: var(--tinta); color: #f0e3c4; font: 12px/1.5 Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  @media (max-width: 980px) {
+    .atlas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .desliza { overflow-x: auto; }
+    .ancha button { width: 900px; }
+  }
+  @media (max-width: 620px) {
+    .atlas { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+    .portulano > svg { height: 372px; }
+    .titulo { position: static; max-width: none; padding: 4px 18px 26px; }
+    .titulo p { font-size: 17px; }
+    dialog { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="portulano">
+  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Rosa de los vientos sobre una carta antigua con su red de rumbos">
+    <defs>
+      <g id="punta-1"><path d="M0 -172 22 -28 0 0Z" fill="#23262b"/><path d="M0 -172 -22 -28 0 0Z" fill="#c93c26"/><path d="M0 -172 22 -28 0 0 -22 -28Z" fill="none" stroke="#23262b" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <g id="punta-2"><path d="M0 -138 20 -26 0 0Z" fill="#1d4e6e"/><path d="M0 -138 -20 -26 0 0Z" fill="#f7f0df"/><path d="M0 -138 20 -26 0 0 -20 -26Z" fill="none" stroke="#23262b" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <g id="punta-3"><path d="M0 -104 15 -22 0 0Z" fill="#dba53f"/><path d="M0 -104 -15 -22 0 0Z" fill="#f7f0df"/><path d="M0 -104 15 -22 0 0 -15 -22Z" fill="none" stroke="#23262b" stroke-width="1.2" stroke-linejoin="round"/></g>
+    </defs>
+<path class="rumbo negro" d="M846 352L846 -948M846 352L1765.2 -567.2M846 352L2146 352M846 352L1765.2 1271.2M846 352L846 1652M846 352L-73.2 1271.2M846 352L-454 352M846 352L-73.2 -567.2M846 -288L1298.5 804.5M1298.5 -100.5L846 992M1486 352L393.5 804.5M1298.5 804.5L206 352M846 992L393.5 -100.5M393.5 804.5L846 -288M206 352L1298.5 -100.5M393.5 -100.5L1486 352"/>
+<path class="rumbo verde" d="M846 352L1343.5 -849M846 352L2047 -145.5M846 352L2047 849.5M846 352L1343.5 1553M846 352L348.5 1553M846 352L-355 849.5M846 352L-355 -145.5M846 352L348.5 -849M846 -288L1437.3 596.9M1090.9 -239.3L1298.5 804.5M1298.5 -100.5L1090.9 943.3M1437.3 107.1L846 992M1486 352L601.1 943.3M1437.3 596.9L393.5 804.5M1298.5 804.5L254.7 596.9M1090.9 943.3L206 352M846 992L254.7 107.1M601.1 943.3L393.5 -100.5M393.5 804.5L601.1 -239.3M254.7 596.9L846 -288M206 352L1090.9 -239.3M254.7 107.1L1298.5 -100.5M393.5 -100.5L1437.3 107.1M601.1 -239.3L1486 352"/>
+<path class="rumbo rojo" d="M846 352L1099.6 -923M846 352L1568.2 -728.9M846 352L1926.9 -370.2M846 352L2121 98.4M846 352L2121 605.6M846 352L1926.9 1074.2M846 352L1568.2 1432.9M846 352L1099.6 1627M846 352L592.4 1627M846 352L123.8 1432.9M846 352L-234.9 1074.2M846 352L-429 605.6M846 352L-429 98.4M846 352L-234.9 -370.2M846 352L123.8 -728.9M846 352L592.4 -923M846 -288L1437.3 107.1M846 -288L1090.9 943.3M1090.9 -239.3L846 992M1298.5 -100.5L1437.3 596.9M1298.5 -100.5L601.1 943.3M1437.3 107.1L393.5 804.5M1486 352L1090.9 943.3M1486 352L254.7 596.9M1437.3 596.9L206 352M1298.5 804.5L601.1 943.3M1298.5 804.5L254.7 107.1M1090.9 943.3L393.5 -100.5M846 992L254.7 596.9M846 992L601.1 -239.3M601.1 943.3L846 -288M393.5 804.5L254.7 107.1M393.5 804.5L1090.9 -239.3M254.7 596.9L1298.5 -100.5M206 352L601.1 -239.3M206 352L1437.3 107.1M254.7 107.1L1486 352M393.5 -100.5L1090.9 -239.3M393.5 -100.5L1437.3 596.9M601.1 -239.3L1298.5 804.5"/>
+<path class="tierra" d="M0 0H470C452 26 470 48 442 62S396 54 382 80s22 34-2 52-52 0-66 22-6 44-34 50-46-20-66 2-10 40-36 46-40-10-58 10-22 34-46 32S24 284 0 300Z"/>
+<path class="costa" d="M470 0C452 26 470 48 442 62S396 54 382 80s22 34-2 52-52 0-66 22-6 44-34 50-46-20-66 2-10 40-36 46-40-10-58 10-22 34-46 32S24 284 0 300"/>
+<path class="tierra isla" d="M1118 560c18-16 46-14 58 2s34 6 30 28-30 20-46 34-40 4-44-18-16-30 2-46Z"/><path class="tierra isla" d="M520 604c10-9 28-8 34 2s16 8 12 18-22 8-32 10-22-20-14-30Z"/>
+<g transform="translate(846 352)">
+<circle r="236" fill="#f7f0df"/><circle r="236" class="aro"/><circle r="229" class="aro fino"/>
+<circle r="221" fill="none" stroke="#23262b" stroke-width="10" pathLength="360" stroke-dasharray=".6 4.4" stroke-dashoffset=".3"/><circle r="216" class="aro fino"/><circle r="176" class="aro fino"/>
+<circle r="221" fill="none" stroke="#c93c26" stroke-width="16" pathLength="360" stroke-dasharray="1 44" stroke-dashoffset=".5"/>
+<use href="#punta-3" transform="rotate(22.5)"/><use href="#punta-3" transform="rotate(67.5)"/><use href="#punta-3" transform="rotate(112.5)"/><use href="#punta-3" transform="rotate(157.5)"/><use href="#punta-3" transform="rotate(202.5)"/><use href="#punta-3" transform="rotate(247.5)"/><use href="#punta-3" transform="rotate(292.5)"/><use href="#punta-3" transform="rotate(337.5)"/>
+<use href="#punta-2" transform="rotate(45)"/><use href="#punta-2" transform="rotate(135)"/><use href="#punta-2" transform="rotate(225)"/><use href="#punta-2" transform="rotate(315)"/>
+<use href="#punta-1" transform="rotate(0)"/><use href="#punta-1" transform="rotate(90)"/><use href="#punta-1" transform="rotate(180)"/><use href="#punta-1" transform="rotate(270)"/>
+<circle r="25" fill="#f7f0df" stroke="#23262b" stroke-width="1.5"/><circle r="16" fill="#1d4e6e"/><circle r="6" fill="#dba53f"/>
+<path id="anillo" d="M0 -190A190 190 0 1 1 -.1 -190" fill="none"/>
+<path id="anillo-n" d="M0 190A190 190 0 1 1 .1 190" fill="none"/>
+<text class="viento norte"><textPath href="#anillo-n" startOffset="596.9">Tramontana</textPath></text>
+<text class="viento"><textPath href="#anillo" startOffset="149.2">Gregal</textPath></text>
+<text class="viento"><textPath href="#anillo" startOffset="298.5">Levante</textPath></text>
+<text class="viento"><textPath href="#anillo" startOffset="447.7">Siroco</textPath></text>
+<text class="viento"><textPath href="#anillo" startOffset="596.9">Mediodía</textPath></text>
+<text class="viento"><textPath href="#anillo" startOffset="746.1">Lebeche</textPath></text>
+<text class="viento"><textPath href="#anillo" startOffset="895.4">Poniente</textPath></text>
+<text class="viento"><textPath href="#anillo" startOffset="1044.6">Mistral</textPath></text>
+<path d="M0 -276c9 10 13 17 13 24 7-7 18-4 18 5 0 8-9 10-13 5 1 8-6 12-13 12h-10c-7 0-14-4-13-12-4 5-13 3-13-5 0-9 11-12 18-5 0-7 4-14 13-24Z" fill="#c93c26"/>
+</g>
+  </svg>
+  <div class="titulo"><h1>Láminas</h1><p>Dieciséis dibujos hechos con SVG, uno por cada cosa que sabe hacer. Toca cualquiera para verlo grande y leer su código.</p></div>
+</header>
+
+<main class="atlas">
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Nudo de trébol"><svg viewBox="0 0 360 300" role="img" aria-label="Nudo de trébol">
+<defs><path id="nudo" d="M180 125C206.8 125 233.4 131.8 254.9 143.7C276.3 155.7 292.4 172.6 300.2 190.3C308 207.9 307.5 226.1 299.5 240C291.5 253.9 276 263.4 256.8 265.4C237.6 267.5 214.9 262.1 193.8 249.5C172.8 236.9 153.5 217.2 140.2 194C126.8 170.8 119.3 144.3 119 119.8C118.6 95.3 125.2 72.9 136.6 57.3C148 41.7 163.9 33 180 33C196.1 33 212 41.7 223.4 57.3C234.8 72.9 241.4 95.3 241 119.8C240.7 144.3 233.2 170.8 219.8 194C206.5 217.2 187.2 236.9 166.2 249.5C145.1 262.1 122.4 267.5 103.2 265.4C84 263.4 68.5 253.9 60.5 240C52.5 226.1 52 207.9 59.8 190.3C67.6 172.6 83.7 155.7 105.1 143.7C126.6 131.8 153.2 125 180 125Z"/><path id="encima" d="M298.1 242.3C289.5 255.2 274.2 263.8 255.7 265.5C237.1 267.3 215.3 262 195 250.2C174.7 238.3 156 219.9 142.5 198M182.8 33.1C198.2 34 213.3 43 224.1 58.2C234.8 73.4 241.2 94.9 241 118.4C240.9 141.9 234.3 167.3 222.1 190M59.2 237.6C52.3 223.7 52.5 206.2 60.3 189.3C68.1 172.3 83.5 156.1 103.9 144.4C124.3 132.8 149.7 125.8 175.4 125.1"/></defs>
+<g fill="none" stroke-linejoin="round"><use href="#nudo" class="filo"/><use href="#nudo" class="soga"/><use href="#nudo" class="hebra"/><use href="#encima" class="hueco"/><use href="#encima" class="filo"/><use href="#encima" class="soga"/><use href="#encima" class="hebra"/></g>
+</svg></button>
+<figcaption><b>Nudo de trébol</b> Una sola curva cerrada que pasa por encima y por debajo de sí misma.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Concha"><svg viewBox="0 0 360 300" role="img" aria-label="Concha">
+<path d="M86.3 141A133.4 133.4 0 0 1 104.7 93.1A142.8 142.8 0 0 1 142.2 53.1A152.8 152.8 0 0 1 195.6 28.6A163.6 163.6 0 0 1 258.4 25.8Q187.4 86.3 223.2 131.6A54.1 54.1 0 0 0 202.4 132.5A50.6 50.6 0 0 0 184.7 140.7A47.2 47.2 0 0 0 172.3 153.9A44.1 44.1 0 0 0 166.2 169.8Z" fill="#fbf6e9"/><path d="M228.9 188.7A24.6 24.6 0 0 1 227.3 196.6A10.4 10.4 0 0 1 212.9 188.2A8.2 8.2 0 0 0 213.4 185.5A9.8 9.8 0 0 0 228.9 188.7Z" fill="rgb(219 165 63)" fill-opacity=".55"/>
+<path d="M227.3 196.6A26.1 26.1 0 0 1 223 204A11 11 0 0 1 211.5 190.6A8.6 8.6 0 0 0 212.9 188.2A10.4 10.4 0 0 0 227.3 196.6Z" fill="rgb(218 158 61)" fill-opacity=".9"/>
+<path d="M223 204A27.7 27.7 0 0 1 216.2 210A11.6 11.6 0 0 1 209.2 192.6A9.2 9.2 0 0 0 211.5 190.6A11 11 0 0 0 223 204Z" fill="rgb(216 150 59)" fill-opacity=".55"/>
+<path d="M216.2 210A29.3 29.3 0 0 1 207.3 213.7A12.3 12.3 0 0 1 206.3 193.8A9.7 9.7 0 0 0 209.2 192.6A11.6 11.6 0 0 0 216.2 210Z" fill="rgb(215 142 58)" fill-opacity=".9"/>
+<path d="M207.3 213.7A31.1 31.1 0 0 1 197.1 214.3A13.1 13.1 0 0 1 202.9 194A10.3 10.3 0 0 0 206.3 193.8A12.3 12.3 0 0 0 207.3 213.7Z" fill="rgb(214 135 56)" fill-opacity=".55"/>
+<path d="M197.1 214.3A32.9 32.9 0 0 1 186.7 211.4A13.8 13.8 0 0 1 199.4 193A10.9 10.9 0 0 0 202.9 194A13.1 13.1 0 0 0 197.1 214.3Z" fill="rgb(213 128 54)" fill-opacity=".9"/>
+<path d="M186.7 211.4A34.9 34.9 0 0 1 177.2 204.9A14.7 14.7 0 0 1 196.3 190.9A11.5 11.5 0 0 0 199.4 193A13.8 13.8 0 0 0 186.7 211.4Z" fill="rgb(211 120 52)" fill-opacity=".55"/>
+<path d="M177.2 204.9A37 37 0 0 1 170 195.1A15.6 15.6 0 0 1 193.9 187.7A12.2 12.2 0 0 0 196.3 190.9A14.7 14.7 0 0 0 177.2 204.9Z" fill="rgb(210 112 50)" fill-opacity=".9"/>
+<path d="M170 195.1A39.2 39.2 0 0 1 166 182.8A16.5 16.5 0 0 1 192.6 183.6A13 13 0 0 0 193.9 187.7A15.6 15.6 0 0 0 170 195.1Z" fill="rgb(209 105 49)" fill-opacity=".55"/>
+<path d="M166 182.8A41.5 41.5 0 0 1 166.3 169.2A17.5 17.5 0 0 1 192.7 179.1A13.7 13.7 0 0 0 192.6 183.6A16.5 16.5 0 0 0 166 182.8Z" fill="rgb(207 98 47)" fill-opacity=".9"/>
+<path d="M166.3 169.2A44 44 0 0 1 171.3 155.6A18.5 18.5 0 0 1 194.4 174.6A14.6 14.6 0 0 0 192.7 179.1A17.5 17.5 0 0 0 166.3 169.2Z" fill="rgb(206 90 45)" fill-opacity=".55"/>
+<path d="M171.3 155.6A46.7 46.7 0 0 1 180.9 143.7A19.6 19.6 0 0 1 197.6 170.6A15.4 15.4 0 0 0 194.4 174.6A18.5 18.5 0 0 0 171.3 155.6Z" fill="rgb(205 82 43)" fill-opacity=".9"/>
+<path d="M180.9 143.7A49.4 49.4 0 0 1 194.7 135.1A20.8 20.8 0 0 1 202.1 167.8A16.4 16.4 0 0 0 197.6 170.6A19.6 19.6 0 0 0 180.9 143.7Z" fill="rgb(204 75 42)" fill-opacity=".55"/>
+<path d="M194.7 135.1A52.4 52.4 0 0 1 211.5 131.2A22 22 0 0 1 207.7 166.5A17.3 17.3 0 0 0 202.1 167.8A20.8 20.8 0 0 0 194.7 135.1Z" fill="rgb(202 68 40)" fill-opacity=".9"/>
+<path d="M211.5 131.2A55.5 55.5 0 0 1 229.6 133A23.4 23.4 0 0 1 213.7 167.1A18.4 18.4 0 0 0 207.7 166.5A22 22 0 0 0 211.5 131.2Z" fill="rgb(201 60 38)" fill-opacity=".55"/>
+<path d="M229.6 133A58.9 58.9 0 0 1 247.2 141A24.8 24.8 0 0 1 219.5 169.8A19.5 19.5 0 0 0 213.7 167.1A23.4 23.4 0 0 0 229.6 133Z" fill="rgb(189 61 43)" fill-opacity=".9"/>
+<path d="M247.2 141A62.4 62.4 0 0 1 262.1 155.2A26.2 26.2 0 0 1 224.4 174.4A20.6 20.6 0 0 0 219.5 169.8A24.8 24.8 0 0 0 247.2 141Z" fill="rgb(176 63 48)" fill-opacity=".55"/>
+<path d="M262.1 155.2A66.1 66.1 0 0 1 272.1 174.4A27.8 27.8 0 0 1 227.7 180.8A21.9 21.9 0 0 0 224.4 174.4A26.2 26.2 0 0 0 262.1 155.2Z" fill="rgb(164 64 53)" fill-opacity=".9"/>
+<path d="M272.1 174.4A70.1 70.1 0 0 1 275.6 197.2A29.5 29.5 0 0 1 228.9 188.3A23.2 23.2 0 0 0 227.7 180.8A27.8 27.8 0 0 0 272.1 174.4Z" fill="rgb(152 65 59)" fill-opacity=".55"/>
+<path d="M275.6 197.2A74.2 74.2 0 0 1 271.2 221.2A31.2 31.2 0 0 1 227.4 196.3A24.6 24.6 0 0 0 228.9 188.3A29.5 29.5 0 0 0 275.6 197.2Z" fill="rgb(140 66 64)" fill-opacity=".9"/>
+<path d="M271.2 221.2A78.7 78.7 0 0 1 258.6 243.7A33.1 33.1 0 0 1 223.3 203.8A26 26 0 0 0 227.4 196.3A31.2 31.2 0 0 0 271.2 221.2Z" fill="rgb(127 68 69)" fill-opacity=".55"/>
+<path d="M258.6 243.7A83.4 83.4 0 0 1 238.2 262A35.1 35.1 0 0 1 216.5 209.8A27.6 27.6 0 0 0 223.3 203.8A33.1 33.1 0 0 0 258.6 243.7Z" fill="rgb(115 69 74)" fill-opacity=".9"/>
+<path d="M238.2 262A88.4 88.4 0 0 1 211.5 273.4A37.2 37.2 0 0 1 207.7 213.6A29.2 29.2 0 0 0 216.5 209.8A35.1 35.1 0 0 0 238.2 262Z" fill="rgb(103 70 79)" fill-opacity=".55"/>
+<path d="M211.5 273.4A93.7 93.7 0 0 1 180.8 275.6A39.4 39.4 0 0 1 197.5 214.3A31 31 0 0 0 207.7 213.6A37.2 37.2 0 0 0 211.5 273.4Z" fill="rgb(90 72 84)" fill-opacity=".9"/>
+<path d="M180.8 275.6A99.3 99.3 0 0 1 149.3 267.3A41.7 41.7 0 0 1 187.1 211.5A32.9 32.9 0 0 0 197.5 214.3A39.4 39.4 0 0 0 180.8 275.6Z" fill="rgb(78 73 89)" fill-opacity=".55"/>
+<path d="M149.3 267.3A105.2 105.2 0 0 1 120.5 248.1A44.2 44.2 0 0 1 177.6 205.2A34.8 34.8 0 0 0 187.1 211.5A41.7 41.7 0 0 0 149.3 267.3Z" fill="rgb(66 74 95)" fill-opacity=".9"/>
+<path d="M120.5 248.1A111.5 111.5 0 0 1 98.3 219A46.9 46.9 0 0 1 170.2 195.6A36.9 36.9 0 0 0 177.6 205.2A44.2 44.2 0 0 0 120.5 248.1Z" fill="rgb(54 75 100)" fill-opacity=".55"/>
+<path d="M98.3 219A118.2 118.2 0 0 1 86 182.1A49.7 49.7 0 0 1 166.1 183.4A39.1 39.1 0 0 0 170.2 195.6A46.9 46.9 0 0 0 98.3 219Z" fill="rgb(41 77 105)" fill-opacity=".9"/>
+<path d="M86 182.1A125.2 125.2 0 0 1 86.3 141A52.7 52.7 0 0 1 166.2 169.8A41.4 41.4 0 0 0 166.1 183.4A49.7 49.7 0 0 0 86 182.1Z" fill="rgb(29 78 110)" fill-opacity=".55"/>
+<path d="M213.3 184A8 8 0 0 1 213 187.8A8.7 8.7 0 0 1 210.8 191.4A9.5 9.5 0 0 1 206.8 193.7A10.3 10.3 0 0 1 201.8 193.8A11.3 11.3 0 0 1 196.9 191.4A12.3 12.3 0 0 1 193.4 186.6A13.4 13.4 0 0 1 192.6 180.2A14.6 14.6 0 0 1 195 173.5A15.9 15.9 0 0 1 200.7 168.4A17.3 17.3 0 0 1 208.9 166.5A18.9 18.9 0 0 1 217.7 168.7A20.6 20.6 0 0 1 225.1 175.4A22.4 22.4 0 0 1 228.7 185.6A24.4 24.4 0 0 1 227 197.3A26.6 26.6 0 0 1 219.4 207.7A29 29 0 0 1 206.7 213.8A31.6 31.6 0 0 1 191.4 213.1A34.5 34.5 0 0 1 177 204.7A37.5 37.5 0 0 1 167.5 189.2A40.9 40.9 0 0 1 166.3 169.4A44.6 44.6 0 0 1 175.2 149.8A48.6 48.6 0 0 1 193.9 135.4A53 53 0 0 1 219.2 131.2A57.7 57.7 0 0 1 245.7 140A62.9 62.9 0 0 1 266.7 162.1A68.6 68.6 0 0 1 275.5 194.1A74.7 74.7 0 0 1 267.7 229.5A81.5 81.5 0 0 1 242.1 259.4A88.8 88.8 0 0 1 202.1 275.2A96.7 96.7 0 0 1 155.5 269.8A105.4 105.4 0 0 1 113.5 240.9A114.9 114.9 0 0 1 87.9 191.5A125.2 125.2 0 0 1 88.5 130.8A136.5 136.5 0 0 1 120.1 72.8A148.8 148.8 0 0 1 180.2 33.2A162.1 162.1 0 0 1 258.4 25.8" class="t2"/><path d="M258.4 25.8Q187.4 86.3 223.2 131.6" class="t2"/>
+</svg></button>
+<figcaption><b>Concha</b> Nada más que arcos de circunferencia, cada uno algo mayor que el anterior.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Curvas y tiradores"><svg viewBox="0 0 360 300" role="img" aria-label="Curvas y tiradores">
+<g class="t1 tirador" fill="none"><path d="M40 120 80 26M170 90 120 152M170 90 220 28M320 100 300 160"/></g>
+<path class="t4 azul" d="M40 120C80 26 120 152 170 90S300 160 320 100"/>
+<g fill="#f7f0df" stroke="#c93c26" stroke-width="1.6"><circle cx="80" cy="26" r="4.5"/><circle cx="120" cy="152" r="4.5"/><circle cx="220" cy="28" r="4.5"/><circle cx="300" cy="160" r="4.5"/></g>
+<g fill="#23262b"><path d="M35 115h10v10H35zM165 85h10v10h-10zM315 95h10v10h-10z"/></g>
+<g class="t1 tirador" fill="none"><path d="M40 238 75 188 110 238M110 238 145 288 180 238M180 238 215 188 250 238M250 238 285 288 320 238"/></g>
+<path class="t4 rojo" d="M40 238Q75 188 110 238T180 238T250 238T320 238"/>
+<g fill="#23262b"><circle cx="40" cy="238" r="5"/><circle cx="110" cy="238" r="5"/><circle cx="180" cy="238" r="5"/><circle cx="250" cy="238" r="5"/><circle cx="320" cy="238" r="5"/></g>
+</svg></button>
+<figcaption><b>Curvas y tiradores</b> Arriba, cúbicas <code>C</code> y <code>S</code>; abajo, cuadráticas <code>Q</code> y <code>T</code>.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Cuatro arcos, dos puntos"><svg viewBox="0 0 360 300" role="img" aria-label="Cuatro arcos, dos puntos">
+<g fill="none" stroke-width="5"><path d="M128 178A92 62 -18 0 0 232 122" stroke="#dba53f"/><path d="M128 178A92 62 -18 0 1 232 122" stroke="#c93c26"/><path d="M128 178A92 62 -18 1 0 232 122" stroke="#1d4e6e"/><path d="M128 178A92 62 -18 1 1 232 122" stroke="#6f9c8d"/></g>
+<g fill="#23262b"><circle cx="128" cy="178" r="6"/><circle cx="232" cy="122" r="6"/></g>
+<g class="letra" font-size="15" style="font-family: Menlo, monospace"><text x="196" y="182">0 0</text><text x="142" y="128">0 1</text><text x="292" y="252">1 0</text><text x="42" y="62">1 1</text></g>
+</svg></button>
+<figcaption><b>Cuatro arcos, dos puntos</b> Por los mismos dos puntos pasan cuatro arcos iguales; dos banderas dicen cuál.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Cabos y uniones"><svg viewBox="0 0 360 300" role="img" aria-label="Cabos y uniones">
+<g stroke="#1d4e6e" stroke-width="22"><path d="M44 42h84" stroke-linecap="butt"/><path d="M44 82h84" stroke-linecap="round"/><path d="M44 122h84" stroke-linecap="square"/></g>
+<g stroke="#f7f0df" stroke-width="1.5"><path d="M44 42h84M44 82h84M44 122h84"/></g><path class="t1" fill="none" stroke-dasharray="3 3" d="M44 22v120M128 22v120"/>
+<g fill="none" stroke="#c93c26" stroke-width="17"><path d="M176 122l24-78 24 78" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M234 122l24-78 24 78" stroke-linejoin="round"/><path d="M292 122l24-78 24 78" stroke-linejoin="bevel"/></g>
+<g fill="none" stroke="#23262b" stroke-width="5"><path d="M32 176h296" stroke-dasharray="20 8"/><path d="M32 200h296" stroke-dasharray="20 8 3 8"/><path d="M32 224h296" stroke-dasharray="0 11" stroke-linecap="round" stroke-width="6"/><path d="M32 248h296" stroke-dasharray="20 8" stroke-dashoffset="14"/><path d="M32 272h296" stroke-dasharray="2 4 6 8 10 12"/></g>
+</svg></button>
+<figcaption><b>Cabos y uniones</b> Cómo acaba un trazo, cómo dobla y a qué ritmo se interrumpe.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Dentro o fuera"><svg viewBox="0 0 360 300" role="img" aria-label="Dentro o fuera">
+<path d="M98 48L147.4 200L18.1 106L177.9 106L48.6 200Z" fill="#c93c26" class="t2r" fill-rule="nonzero"/><path d="M262 48L311.4 200L182.1 106L341.9 106L212.6 200Z" fill="#1d4e6e" class="t2r" fill-rule="evenodd"/>
+<g><path d="M98 272m-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0M98 272m-13 0a13 13 0 1 0 26 0a13 13 0 1 0 -26 0" fill="#c93c26" transform="translate(0 -24)"/><path d="M262 272m-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0M262 272m-13 0a13 13 0 1 0 26 0a13 13 0 1 0 -26 0" fill="#1d4e6e" fill-rule="evenodd" transform="translate(0 -24)"/></g>
+</svg></button>
+<figcaption><b>Dentro o fuera</b> El mismo trazado con <code>nonzero</code> y con <code>evenodd</code>.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Amanecer"><svg viewBox="0 0 360 300" role="img" aria-label="Amanecer">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4e6e"/><stop offset=".55" stop-color="#e2a877"/><stop offset="1" stop-color="#f6ddb0"/></linearGradient>
+<radialGradient id="sol" cx=".5" cy=".5" r=".5" fx=".34" fy=".3"><stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#f3b63f"/><stop offset="1" stop-color="#c93c26"/></radialGradient>
+<radialGradient id="aura" gradientUnits="userSpaceOnUse" cx="238" cy="112" r="120"><stop offset="0" stop-color="#fff2c4" stop-opacity=".95"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
+<linearGradient id="agua" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#143a54"/><stop offset=".62" stop-color="#e7a25c"/><stop offset="1" stop-color="#1d4e6e"/></linearGradient>
+<linearGradient id="g-pad" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="80" y2="0" gradientTransform="rotate(12)"><stop offset="0" stop-color="#f7f0df"/><stop offset="1" stop-color="#c93c26"/></linearGradient>
+<linearGradient id="g-reflect" href="#g-pad" spreadMethod="reflect"/><linearGradient id="g-repeat" href="#g-pad" spreadMethod="repeat"/></defs>
+<rect x="24" y="20" width="312" height="140" fill="url(#cielo)"/><rect x="24" y="20" width="312" height="140" fill="url(#aura)"/><circle cx="238" cy="112" r="34" fill="url(#sol)"/><rect x="24" y="130" width="312" height="66" fill="url(#agua)"/>
+<rect x="24" y="20" width="312" height="176" class="t1" fill="none"/>
+<g class="t1"><rect x="24" y="214" width="96" height="42" fill="url(#g-pad)"/><rect x="132" y="214" width="96" height="42" fill="url(#g-reflect)"/><rect x="240" y="214" width="96" height="42" fill="url(#g-repeat)"/></g>
+<g class="letra" font-size="13" text-anchor="middle"><text x="72" y="276">pad</text><text x="180" y="276">reflect</text><text x="288" y="276">repeat</text></g>
+</svg></button>
+<figcaption><b>Amanecer</b> Degradados lineales y radiales, con foco descentrado y tres maneras de seguir más allá.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Pez de roca"><svg viewBox="0 0 360 300" role="img" aria-label="Pez de roca">
+<defs><pattern id="escamas" width="22" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" fill="#dba53f"/><path d="M0 0a11 11 0 0 0 22 0M-11 9a11 11 0 0 0 22 0M11 9a11 11 0 0 0 22 0" fill="none" stroke="#8c3a1c" stroke-width="1.6"/></pattern>
+<pattern id="rayas" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0v7" stroke="#c93c26" stroke-width="6"/></pattern>
+<pattern id="olas" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8q10-8 20 0t20 0" fill="none" stroke="#1d4e6e" stroke-width="1.2" opacity=".55"/></pattern></defs>
+<rect width="360" height="300" fill="url(#olas)"/>
+<path d="M262 150c26-26 44-44 66-48-10 26-10 70 0 96-22-4-40-22-66-48Z" fill="url(#rayas)" class="t2r"/><path d="M128 92c24-38 70-44 104-34-10 14-16 28-18 46ZM140 208c18 30 44 36 70 32-10-12-14-24-14-40Z" fill="url(#rayas)" class="t2r"/>
+<path d="M34 156C74 84 206 74 270 150 206 226 74 224 34 156Z" fill="#f7f0df"/><path d="M34 156C74 84 206 74 270 150 206 226 74 224 34 156Z" fill="url(#escamas)" class="t2r"/>
+<path d="M34 156C48 131 72 114 98 106c16 32 16 66 0 100-26-8-50-26-64-50Z" fill="#c93c26" class="t2r"/><circle cx="72" cy="140" r="10" fill="#f7f0df" class="t2r"/><circle cx="70" cy="140" r="4.5" fill="#23262b"/><path d="M42 168q14 6 26 0" class="t2"/>
+</svg></button>
+<figcaption><b>Pez de roca</b> Escamas, rayas y agua: tres dibujos pequeños repetidos.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Eclipse"><svg viewBox="0 0 360 300" role="img" aria-label="Eclipse">
+<defs><radialGradient id="luna"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#e8bd63"/></radialGradient><mask id="fase-0" maskUnits="userSpaceOnUse" x="20" y="50" width="64" height="70"><circle cx="52" cy="86" r="27" fill="#fff"/><circle cx="6" cy="86" r="27" fill="#000"/></mask><mask id="fase-1" maskUnits="userSpaceOnUse" x="84" y="50" width="64" height="70"><circle cx="116" cy="86" r="27" fill="#fff"/><circle cx="92" cy="86" r="27" fill="#000"/></mask><mask id="fase-2" maskUnits="userSpaceOnUse" x="148" y="50" width="64" height="70"><circle cx="180" cy="86" r="27" fill="#fff"/><circle cx="180" cy="86" r="27" fill="#000"/></mask><mask id="fase-3" maskUnits="userSpaceOnUse" x="212" y="50" width="64" height="70"><circle cx="244" cy="86" r="27" fill="#fff"/><circle cx="268" cy="86" r="27" fill="#000"/></mask><mask id="fase-4" maskUnits="userSpaceOnUse" x="276" y="50" width="64" height="70"><circle cx="308" cy="86" r="27" fill="#fff"/><circle cx="354" cy="86" r="27" fill="#000"/></mask>
+<linearGradient id="desvanecer"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fundido"><rect x="20" y="150" width="320" height="130" fill="url(#desvanecer)"/></mask></defs>
+<rect width="360" height="300" fill="#10202c"/><circle cx="52" cy="86" r="27" fill="#3a2a2a"/><g mask="url(#fase-0)"><circle cx="52" cy="86" r="27" fill="url(#luna)"/><g fill="#c98f3a" opacity=".55"><circle cx="44" cy="78" r="6"/><circle cx="62" cy="94" r="8"/><circle cx="48" cy="101" r="4"/></g></g><circle cx="116" cy="86" r="27" fill="#3a2a2a"/><g mask="url(#fase-1)"><circle cx="116" cy="86" r="27" fill="url(#luna)"/><g fill="#c98f3a" opacity=".55"><circle cx="108" cy="78" r="6"/><circle cx="126" cy="94" r="8"/><circle cx="112" cy="101" r="4"/></g></g><circle cx="180" cy="86" r="27" fill="#3a2a2a"/><g mask="url(#fase-2)"><circle cx="180" cy="86" r="27" fill="url(#luna)"/><g fill="#c98f3a" opacity=".55"><circle cx="172" cy="78" r="6"/><circle cx="190" cy="94" r="8"/><circle cx="176" cy="101" r="4"/></g></g><circle cx="244" cy="86" r="27" fill="#3a2a2a"/><g mask="url(#fase-3)"><circle cx="244" cy="86" r="27" fill="url(#luna)"/><g fill="#c98f3a" opacity=".55"><circle cx="236" cy="78" r="6"/><circle cx="254" cy="94" r="8"/><circle cx="240" cy="101" r="4"/></g></g><circle cx="308" cy="86" r="27" fill="#3a2a2a"/><g mask="url(#fase-4)"><circle cx="308" cy="86" r="27" fill="url(#luna)"/><g fill="#c98f3a" opacity=".55"><circle cx="300" cy="78" r="6"/><circle cx="318" cy="94" r="8"/><circle cx="304" cy="101" r="4"/></g></g>
+<g mask="url(#fundido)"><rect x="20" y="158" width="320" height="106" fill="#c93c26"/><text x="180" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="62" fill="#fff6d8" textLength="286" lengthAdjust="spacingAndGlyphs">ECLIPSE</text></g>
+</svg></button>
+<figcaption><b>Eclipse</b> Cada luna se ve a través de su máscara: lo blanco deja pasar, lo negro tapa, lo gris a medias.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Ojo de buey"><svg viewBox="0 0 360 300" role="img" aria-label="Ojo de buey">
+<defs><clipPath id="ojo"><circle cx="180" cy="150" r="96"/></clipPath><clipPath id="vela"><path d="M196 176V86l56 90ZM188 176h-46l46-70Z"/></clipPath><g id="perno"><circle cx="180" cy="36" r="6.5" fill="#dba53f" class="t2r"/><path d="M176 33l8 6" class="t2"/></g></defs>
+<circle cx="180" cy="150" r="130" fill="#b88430" class="t2r"/><circle cx="180" cy="150" r="98" fill="#7d551b" class="t2r"/>
+<g clip-path="url(#ojo)"><rect x="60" y="30" width="240" height="240" fill="#cfe0dc"/><circle cx="128" cy="98" r="21" fill="#c93c26"/><rect x="60" y="176" width="240" height="100" fill="#1d4e6e"/>
+<g clip-path="url(#vela)"><rect x="130" y="80" width="130" height="100" fill="#fbf6e9"/><path d="M130 104h130M130 132h130M130 160h130" stroke="#c93c26" stroke-width="12"/></g><path d="M192 82v104" class="t2"/><path d="M130 182h126l-20 24h-88Z" fill="#23262b"/>
+<path d="M50 210q18-14 36 0t36 0 36 0 36 0 36 0 36 0 36 0v80H50Z" fill="#2c6a8d"/><path d="M40 234q18-14 36 0t36 0 36 0 36 0 36 0 36 0 36 0v60H40Z" fill="#143a54"/></g>
+<use href="#perno" transform="rotate(22.5 180 150)"/><use href="#perno" transform="rotate(67.5 180 150)"/><use href="#perno" transform="rotate(112.5 180 150)"/><use href="#perno" transform="rotate(157.5 180 150)"/><use href="#perno" transform="rotate(202.5 180 150)"/><use href="#perno" transform="rotate(247.5 180 150)"/><use href="#perno" transform="rotate(292.5 180 150)"/><use href="#perno" transform="rotate(337.5 180 150)"/><path d="M112 108a82 82 0 0 1 44-34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+</svg></button>
+<figcaption><b>Ojo de buey</b> El mar entero está dibujado; el recorte circular solo enseña lo que cabe.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Cardumen"><svg viewBox="0 0 360 300" role="img" aria-label="Cardumen">
+<defs><symbol id="pez" viewBox="0 0 60 30"><path d="M4 15C14 2 34 2 44 15l13-10c-3 6-3 14 0 20L44 15C34 28 14 28 4 15Z" fill="currentColor"/><path d="M24 7q7 8 0 16M32 8q6 7 0 14" fill="none" stroke="#f7f0df" stroke-width="2"/><circle cx="13" cy="13" r="2.2" fill="#f7f0df"/></symbol></defs>
+<g transform="translate(360 0) scale(-1 1)"><use href="#pez" class="azul-c" x="-17" y="-9" width="34" height="17" transform="translate(264 150) rotate(90)"/><use href="#pez" class="ocre-c" x="-23" y="-12" width="46" height="23" transform="translate(304.1 173.4) rotate(108.5)"/><use href="#pez" class="rojo-c" x="-17" y="-9" width="34" height="17" transform="translate(254 177.4) rotate(127.9)"/><use href="#pez" class="rojo-c" x="-23" y="-12" width="46" height="23" transform="translate(274.6 214.7) rotate(140.6)"/><use href="#pez" class="azul-c" x="-17" y="-9" width="34" height="17" transform="translate(226.4 198.4) rotate(155.4)"/><use href="#pez" class="azul-c" x="-23" y="-12" width="46" height="23" transform="translate(222.5 240.6) rotate(165.2)"/><use href="#pez" class="ocre-c" x="-17" y="-9" width="34" height="17" transform="translate(187.7 207.8) rotate(176.4)"/><use href="#pez" class="rojo-c" x="-23" y="-12" width="46" height="23" transform="translate(160.3 244.9) rotate(-173.3)"/><use href="#pez" class="rojo-c" x="-17" y="-9" width="34" height="17" transform="translate(147.2 203.4) rotate(-163.7)"/><use href="#pez" class="azul-c" x="-23" y="-12" width="46" height="23" transform="translate(102.8 226.6) rotate(-150.4)"/><use href="#pez" class="azul-c" x="-17" y="-9" width="34" height="17" transform="translate(114.5 186.3) rotate(-139.3)"/><use href="#pez" class="ocre-c" x="-23" y="-12" width="46" height="23" transform="translate(63.7 190) rotate(-121.5)"/><use href="#pez" class="rojo-c" x="-17" y="-9" width="34" height="17" transform="translate(97.4 160.6) rotate(-105.1)"/><use href="#pez" class="rojo-c" x="-23" y="-12" width="46" height="23" transform="translate(52.3 144) rotate(-85.2)"/><use href="#pez" class="azul-c" x="-17" y="-9" width="34" height="17" transform="translate(100 132.3) rotate(-65.2)"/><use href="#pez" class="azul-c" x="-23" y="-12" width="46" height="23" transform="translate(71.3 99.3) rotate(-50.4)"/><use href="#pez" class="ocre-c" x="-17" y="-9" width="34" height="17" transform="translate(121.6 108.3) rotate(-33.7)"/><use href="#pez" class="rojo-c" x="-23" y="-12" width="46" height="23" transform="translate(116.2 66.8) rotate(-23.3)"/><use href="#pez" class="rojo-c" x="-17" y="-9" width="34" height="17" transform="translate(157.2 94.2) rotate(-11)"/><use href="#pez" class="azul-c" x="-23" y="-12" width="46" height="23" transform="translate(176.3 54) rotate(-1.2)"/><use href="#pez" class="azul-c" x="-17" y="-9" width="34" height="17" transform="translate(198.1 93.4) rotate(8.7)"/><use href="#pez" class="ocre-c" x="-23" y="-12" width="46" height="23" transform="translate(237.3 64.1) rotate(20.6)"/><use href="#pez" class="rojo-c" x="-17" y="-9" width="34" height="17" transform="translate(234.8 106) rotate(30.7)"/><use href="#pez" class="rojo-c" x="-23" y="-12" width="46" height="23" transform="translate(284.6 94.7) rotate(46.8)"/><use href="#pez" class="azul-c" x="-17" y="-9" width="34" height="17" transform="translate(258.4 129.2) rotate(60.9)"/><use href="#pez" class="azul-c" x="-23" y="-12" width="46" height="23" transform="translate(307.1 138.4) rotate(80.8)"/></g><use href="#pez" x="148" y="134" width="64" height="32" color="#23262b"/>
+</svg></button>
+<figcaption><b>Cardumen</b> Un solo pez, <code>&lt;symbol&gt;</code>, y veintiséis copias con <code>&lt;use&gt;</code>: cambian sitio, tamaño, giro y color.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Seis maneras de mover una barca"><svg viewBox="0 0 360 300" role="img" aria-label="Seis maneras de mover una barca">
+<g transform="translate(68 74)"><g class="fantasma"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><g fill="#1d4e6e" transform="translate(14 -8)"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><text class="letra" font-size="13.5" text-anchor="middle" y="56">translate</text></g><g transform="translate(180 74)"><g class="fantasma"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><g fill="#c93c26" transform="rotate(-24)"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><text class="letra" font-size="13.5" text-anchor="middle" y="56">rotate</text></g><g transform="translate(292 74)"><g class="fantasma"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><g fill="#1d4e6e" transform="scale(1.35)"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><text class="letra" font-size="13.5" text-anchor="middle" y="56">scale</text></g><g transform="translate(68 212)"><g class="fantasma"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><g fill="#1d4e6e" transform="skewX(-26)"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><text class="letra" font-size="13.5" text-anchor="middle" y="56">skewX</text></g><g transform="translate(180 212)"><g class="fantasma"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><g fill="#c93c26" transform="skewY(18)"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><text class="letra" font-size="13.5" text-anchor="middle" y="56">skewY</text></g><g transform="translate(292 212)"><g class="fantasma"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><g fill="#1d4e6e" transform="matrix(-1 0 .25 .8 0 3)"><path d="M-24 6h48l-9 13h-30zM-2-24v26h-19zM3-18v20h15z"/></g><text class="letra" font-size="13.5" text-anchor="middle" y="56">matrix</text></g>
+</svg></button>
+<figcaption><b>Seis maneras de mover una barca</b> La línea de puntos es la barca antes de transformarla.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Carta de la ría"><svg viewBox="0 0 360 300" role="img" aria-label="Carta de la ría">
+<rect x="18" y="16" width="324" height="268" fill="#dfe8e0" class="t1"/>
+<path d="M18 16H190c-6 22 14 32 2 52s-40 10-46 34 20 30 4 50-38 6-54 24-2 40-24 50-36-6-54 4Z" fill="#ecd9ae" class="t2r"/><path d="M342 204c-22 2-26 20-46 26s-34-2-46 16-2 28-14 38H342Z" fill="#ecd9ae" class="t2r"/>
+<path id="curso" d="M104 276C152 212 204 216 240 170S286 98 336 74" fill="none"/><text class="mar"><textPath href="#curso" startOffset="50%" text-anchor="middle">Ría de Centella</textPath></text>
+<g class="letra" font-size="13.5"><text x="146" y="52" text-anchor="end">Puerto Hondo</text><circle cx="156" cy="48" r="3.5"/><text x="284" y="262" text-anchor="middle">La Hoz</text><text x="92" y="126" text-anchor="middle"><tspan font-style="italic">Alto</tspan><tspan x="92" dy="15">del Vigía</tspan></text><text transform="translate(48 216) rotate(-62)">camino viejo</text></g>
+<g class="sonda"><text x="222" y="62">12</text><text x="222" y="104">18</text><text x="268" y="196">9</text><text x="196" y="252">7</text><text x="312" y="148">24</text><text x="106" y="272">4</text></g>
+<text x="236" y="38" class="letra" font-size="14" rotate="0 8 16 24 16 8 0 -8 -16">corrientes</text>
+<g><path d="M166 137l4-15h6l4 15z" fill="#c93c26"/><circle cx="173" cy="118" r="4" fill="#dba53f"/><text x="184" y="133" font-size="14" font-weight="700" font-family="Georgia, serif" fill="#23262b" stroke="#dfe8e0" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Faro</text></g>
+</svg></button>
+<figcaption><b>Carta de la ría</b> Texto anclado, girado, espaciado y tendido sobre una curva.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Derrota"><svg viewBox="0 0 360 300" role="img" aria-label="Derrota">
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10 3 5Z" fill="#c93c26"/></marker><marker id="boya" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4"><circle cx="5" cy="5" r="3.6" fill="#f7f0df" stroke="#c93c26" stroke-width="2"/></marker><marker id="puerto" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5"><path d="M1 1h8v8H1z" fill="#c93c26"/></marker>
+<marker id="cota" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 10 5 1 9" fill="none" stroke="#23262b" stroke-width="1.6"/></marker></defs>
+<g fill="#6f9c8d" class="t2r"><path d="M118 92l20-14 24 8 6 22-22 16-28-8ZM206 176l26-6 16 18-10 24-28 2-12-20ZM86 210l18-10 14 14-10 16-20-2Z"/></g>
+<polyline points="38,252 62,170 108,150 176,146 196,92 262,74 316,40" fill="none" stroke="#c93c26" stroke-width="4" stroke-dasharray="11 6" marker-start="url(#puerto)" marker-mid="url(#boya)" marker-end="url(#flecha)"/>
+<path d="M40 276h276" class="t1" fill="none" marker-start="url(#cota)" marker-end="url(#cota)"/><text x="178" y="268" text-anchor="middle" class="letra" font-size="14">31 millas</text>
+</svg></button>
+<figcaption><b>Derrota</b> Las flechas y los puntos son marcadores: se colocan y se orientan solos en cada vértice.</figcaption></figure>
+
+<figure class="lamina">
+<button type="button" aria-label="Ampliar: Banderas de señales"><svg viewBox="0 0 360 300" role="img" aria-label="Banderas de señales">
+<line x1="26" y1="286" x2="42" y2="18" stroke="#23262b" stroke-width="7" stroke-linecap="round"/><circle cx="42" cy="16" r="8" fill="#dba53f" class="t2r"/><polyline points="42,28 120,44 200,54 280,58 340,56" class="t2"/>
+<g class="t2r"><g transform="translate(66 46) rotate(8)"><rect width="104" height="78" fill="#fbf6e9"/><polygon points="52,4 98,39 52,74 6,39" fill="#c93c26"/></g>
+<g transform="translate(206 62) rotate(3)"><path d="M0 0h52v78H0z" fill="#fbf6e9"/><polygon points="52,0 112,0 88,39 112,78 52,78" fill="#1d4e6e"/></g>
+<g transform="translate(66 160) rotate(6)"><rect width="104" height="78" rx="3" fill="#c93c26"/><rect x="42" width="20" height="78" fill="#eab830" stroke="none"/><rect y="29" width="104" height="20" fill="#eab830" stroke="none"/><rect width="104" height="78" rx="3" fill="none"/></g>
+<g transform="translate(206 170) rotate(2)"><polygon points="0,0 104,0 104,78" fill="#c93c26"/><polygon points="0,0 104,78 0,78" fill="#eab830"/></g></g>
+</svg></button>
+<figcaption><b>Banderas de señales</b> F, A, R, O en el código internacional, con rectángulos, polígonos, líneas y círculos.</figcaption></figure>
+
+<figure class="lamina ancha">
+<div class="desliza"><button type="button" aria-label="Ampliar: Un cuadrado en diez marcos"><svg viewBox="0 0 1130 300" role="img" aria-label="Un cuadrado en diez marcos">
+<defs><g id="escena"><rect width="100" height="100" fill="#cfe0dc"/><circle cx="26" cy="24" r="11" fill="#dba53f"/><path d="M0 74q12-10 25 0t25 0 25 0 25 0v26H0Z" fill="#1d4e6e"/><path d="M60 76l4-44h12l4 44Z" fill="#fbf6e9"/><path d="M63.2 43h13.6l1 11H62.2ZM61.2 65h17.6l1 11H60.2Z" fill="#c93c26"/><path d="M62 32h16v-3H62zM65 29v-9l5-6 5 6v9z" fill="#23262b"/><circle cx="50" cy="50" r="49" fill="none" stroke="#23262b" stroke-dasharray="3 3"/></g></defs><rect x="20" y="24" width="200" height="120" fill="#e8dcc0"/><svg x="20" y="24" width="200" height="120" viewBox="0 0 100 100" preserveAspectRatio="xMinYMid meet"><use href="#escena"/></svg><rect x="20" y="24" width="200" height="120" class="t2"/><text x="120" y="166" text-anchor="middle" class="letra" font-size="14">xMinYMid meet</text><rect x="242" y="24" width="200" height="120" fill="#e8dcc0"/><svg x="242" y="24" width="200" height="120" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><use href="#escena"/></svg><rect x="242" y="24" width="200" height="120" class="t2"/><text x="342" y="166" text-anchor="middle" class="letra" font-size="14">xMidYMid meet</text><rect x="464" y="24" width="200" height="120" fill="#e8dcc0"/><svg x="464" y="24" width="200" height="120" viewBox="0 0 100 100" preserveAspectRatio="xMaxYMid meet"><use href="#escena"/></svg><rect x="464" y="24" width="200" height="120" class="t2"/><text x="564" y="166" text-anchor="middle" class="letra" font-size="14">xMaxYMid meet</text><rect x="686" y="24" width="200" height="120" fill="#e8dcc0"/><svg x="686" y="24" width="200" height="120" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><use href="#escena"/></svg><rect x="686" y="24" width="200" height="120" class="t2"/><text x="786" y="166" text-anchor="middle" class="letra" font-size="14">xMidYMid slice</text><rect x="908" y="24" width="200" height="120" fill="#e8dcc0"/><svg x="908" y="24" width="200" height="120" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#escena"/></svg><rect x="908" y="24" width="200" height="120" class="t2"/><text x="1008" y="166" text-anchor="middle" class="letra" font-size="14">none</text><rect x="60" y="184" width="78" height="96" fill="#e8dcc0"/><svg x="60" y="184" width="78" height="96" viewBox="0 0 100 100" preserveAspectRatio="xMidYMin meet"><use href="#escena"/></svg><rect x="60" y="184" width="78" height="96" class="t2"/><text x="150" y="237" class="letra" font-size="14">xMidYMin<tspan x="150" dy="17">meet</tspan></text><rect x="278" y="184" width="78" height="96" fill="#e8dcc0"/><svg x="278" y="184" width="78" height="96" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet"><use href="#escena"/></svg><rect x="278" y="184" width="78" height="96" class="t2"/><text x="368" y="237" class="letra" font-size="14">xMidYMax<tspan x="368" dy="17">meet</tspan></text><rect x="496" y="184" width="78" height="96" fill="#e8dcc0"/><svg x="496" y="184" width="78" height="96" viewBox="0 0 100 100" preserveAspectRatio="xMidYMin slice"><use href="#escena"/></svg><rect x="496" y="184" width="78" height="96" class="t2"/><text x="586" y="237" class="letra" font-size="14">xMidYMin<tspan x="586" dy="17">slice</tspan></text><rect x="714" y="184" width="78" height="96" fill="#e8dcc0"/><svg x="714" y="184" width="78" height="96" viewBox="0 0 100 100" preserveAspectRatio="xMinYMid slice"><use href="#escena"/></svg><rect x="714" y="184" width="78" height="96" class="t2"/><text x="804" y="237" class="letra" font-size="14">xMinYMid<tspan x="804" dy="17">slice</tspan></text><rect x="932" y="184" width="78" height="96" fill="#e8dcc0"/><svg x="932" y="184" width="78" height="96" viewBox="0 0 100 100" preserveAspectRatio="xMaxYMid slice"><use href="#escena"/></svg><rect x="932" y="184" width="78" height="96" class="t2"/><text x="1022" y="237" class="letra" font-size="14">xMaxYMid<tspan x="1022" dy="17">slice</tspan></text>
+</svg></button></div>
+<figcaption><b>Un cuadrado en diez marcos</b> La misma escena cuadrada, según <code>preserveAspectRatio</code>: encajada, recortada o estirada.</figcaption></figure>
+</main>
+<p class="fin">Todo son vectores escritos en la propia página. La ría, los vientos y el pez no salen de ningún atlas. <a href="inicio.html">Portada de Faro</a></p>
+
+<dialog id="ampliada" aria-labelledby="t-ampliada">
+  <div id="hueco"></div>
+  <div class="barra"><b id="t-ampliada"></b><div><button type="button" id="ver-codigo" aria-expanded="false">Ver el código</button> <button type="button" id="cerrar">Cerrar</button></div></div>
+  <pre id="codigo" hidden></pre>
+</dialog>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id), dialogo = $('ampliada');
+  document.querySelector('.atlas').addEventListener('click', (ev) => {
+    const lamina = ev.target.closest('.lamina button') && ev.target.closest('.lamina');
+    if (!lamina) return;
+    const svg = lamina.querySelector('svg');
+    // La copia pierde sus id: las referencias siguen apuntando al dibujo original, que está en la página.
+    const copia = svg.cloneNode(true);
+    for (const con of copia.querySelectorAll('[id]')) con.removeAttribute('id');
+    $('hueco').replaceChildren(copia);
+    $('t-ampliada').textContent = lamina.querySelector('b').textContent;
+    $('codigo').textContent = svg.outerHTML.replace(/ xmlns="[^"]*"/, '');
+    mostrar(false);
+    dialogo.showModal();
+  });
+  function mostrar(si) {
+    $('codigo').hidden = !si;
+    $('ver-codigo').textContent = si ? 'Ocultar el código' : 'Ver el código';
+    $('ver-codigo').setAttribute('aria-expanded', String(si));
+  }
+  $('ver-codigo').addEventListener('click', () => mostrar($('codigo').hidden));
+  $('cerrar').addEventListener('click', () => dialogo.close());
+  dialogo.addEventListener('click', (ev) => { if (ev.target === dialogo) dialogo.close(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4800 @@
+0	0	0	normal	none	0		
+0	0	0	normal	none	0.5		
+0	0	0	normal	none	1		
+0	0	0	normal	none	2		
+0	0	0	normal	none	2.5		
+0	0	0	normal	none	3		
+0	0	0	normal	none	5		
+0	0	0	normal	none	6		
+0	0	0	normal	none	7		
+0	0	0	normal	none	100		
+0	0	0	normal	forwards	0	0	0
+0	0	0	normal	forwards	0.5	0	0
+0	0	0	normal	forwards	1	0	0
+0	0	0	normal	forwards	2	0	0
+0	0	0	normal	forwards	2.5	0	0
+0	0	0	normal	forwards	3	0	0
+0	0	0	normal	forwards	5	0	0
+0	0	0	normal	forwards	6	0	0
+0	0	0	normal	forwards	7	0	0
+0	0	0	normal	forwards	100	0	0
+0	0	0	normal	backwards	0		
+0	0	0	normal	backwards	0.5		
+0	0	0	normal	backwards	1		
+0	0	0	normal	backwards	2		
+0	0	0	normal	backwards	2.5		
+0	0	0	normal	backwards	3		
+0	0	0	normal	backwards	5		
+0	0	0	normal	backwards	6		
+0	0	0	normal	backwards	7		
+0	0	0	normal	backwards	100		
+0	0	0	normal	both	0	0	0
+0	0	0	normal	both	0.5	0	0
+0	0	0	normal	both	1	0	0
+0	0	0	normal	both	2	0	0
+0	0	0	normal	both	2.5	0	0
+0	0	0	normal	both	3	0	0
+0	0	0	normal	both	5	0	0
+0	0	0	normal	both	6	0	0
+0	0	0	normal	both	7	0	0
+0	0	0	normal	both	100	0	0
+0	0	0	reverse	none	0		
+0	0	0	reverse	none	0.5		
+0	0	0	reverse	none	1		
+0	0	0	reverse	none	2		
+0	0	0	reverse	none	2.5		
+0	0	0	reverse	none	3		
+0	0	0	reverse	none	5		
+0	0	0	reverse	none	6		
+0	0	0	reverse	none	7		
+0	0	0	reverse	none	100		
+0	0	0	reverse	forwards	0	1	0
+0	0	0	reverse	forwards	0.5	1	0
+0	0	0	reverse	forwards	1	1	0
+0	0	0	reverse	forwards	2	1	0
+0	0	0	reverse	forwards	2.5	1	0
+0	0	0	reverse	forwards	3	1	0
+0	0	0	reverse	forwards	5	1	0
+0	0	0	reverse	forwards	6	1	0
+0	0	0	reverse	forwards	7	1	0
+0	0	0	reverse	forwards	100	1	0
+0	0	0	reverse	backwards	0		
+0	0	0	reverse	backwards	0.5		
+0	0	0	reverse	backwards	1		
+0	0	0	reverse	backwards	2		
+0	0	0	reverse	backwards	2.5		
+0	0	0	reverse	backwards	3		
+0	0	0	reverse	backwards	5		
+0	0	0	reverse	backwards	6		
+0	0	0	reverse	backwards	7		
+0	0	0	reverse	backwards	100		
+0	0	0	reverse	both	0	1	0
+0	0	0	reverse	both	0.5	1	0
+0	0	0	reverse	both	1	1	0
+0	0	0	reverse	both	2	1	0
+0	0	0	reverse	both	2.5	1	0
+0	0	0	reverse	both	3	1	0
+0	0	0	reverse	both	5	1	0
+0	0	0	reverse	both	6	1	0
+0	0	0	reverse	both	7	1	0
+0	0	0	reverse	both	100	1	0
+0	0	0	alternate	none	0		
+0	0	0	alternate	none	0.5		
+0	0	0	alternate	none	1		
+0	0	0	alternate	none	2		
+0	0	0	alternate	none	2.5		
+0	0	0	alternate	none	3		
+0	0	0	alternate	none	5		
+0	0	0	alternate	none	6		
+0	0	0	alternate	none	7		
+0	0	0	alternate	none	100		
+0	0	0	alternate	forwards	0	0	0
+0	0	0	alternate	forwards	0.5	0	0
+0	0	0	alternate	forwards	1	0	0
+0	0	0	alternate	forwards	2	0	0
+0	0	0	alternate	forwards	2.5	0	0
+0	0	0	alternate	forwards	3	0	0
+0	0	0	alternate	forwards	5	0	0
+0	0	0	alternate	forwards	6	0	0
+0	0	0	alternate	forwards	7	0	0
+0	0	0	alternate	forwards	100	0	0
+0	0	0	alternate	backwards	0		
+0	0	0	alternate	backwards	0.5		
+0	0	0	alternate	backwards	1		
+0	0	0	alternate	backwards	2		
+0	0	0	alternate	backwards	2.5		
+0	0	0	alternate	backwards	3		
+0	0	0	alternate	backwards	5		
+0	0	0	alternate	backwards	6		
+0	0	0	alternate	backwards	7		
+0	0	0	alternate	backwards	100		
+0	0	0	alternate	both	0	0	0
+0	0	0	alternate	both	0.5	0	0
+0	0	0	alternate	both	1	0	0
+0	0	0	alternate	both	2	0	0
+0	0	0	alternate	both	2.5	0	0
+0	0	0	alternate	both	3	0	0
+0	0	0	alternate	both	5	0	0
+0	0	0	alternate	both	6	0	0
+0	0	0	alternate	both	7	0	0
+0	0	0	alternate	both	100	0	0
+0	0	0	alternate-reverse	none	0		
+0	0	0	alternate-reverse	none	0.5		
+0	0	0	alternate-reverse	none	1		
+0	0	0	alternate-reverse	none	2		
+0	0	0	alternate-reverse	none	2.5		
+0	0	0	alternate-reverse	none	3		
+0	0	0	alternate-reverse	none	5		
+0	0	0	alternate-reverse	none	6		
+0	0	0	alternate-reverse	none	7		
+0	0	0	alternate-reverse	none	100		
+0	0	0	alternate-reverse	forwards	0	1	0
+0	0	0	alternate-reverse	forwards	0.5	1	0
+0	0	0	alternate-reverse	forwards	1	1	0
+0	0	0	alternate-reverse	forwards	2	1	0
+0	0	0	alternate-reverse	forwards	2.5	1	0
+0	0	0	alternate-reverse	forwards	3	1	0
+0	0	0	alternate-reverse	forwards	5	1	0
+0	0	0	alternate-reverse	forwards	6	1	0
+0	0	0	alternate-reverse	forwards	7	1	0
+0	0	0	alternate-reverse	forwards	100	1	0
+0	0	0	alternate-reverse	backwards	0		
+0	0	0	alternate-reverse	backwards	0.5		
+0	0	0	alternate-reverse	backwards	1		
+0	0	0	alternate-reverse	backwards	2		
+0	0	0	alternate-reverse	backwards	2.5		
+0	0	0	alternate-reverse	backwards	3		
+0	0	0	alternate-reverse	backwards	5		
+0	0	0	alternate-reverse	backwards	6		
+0	0	0	alternate-reverse	backwards	7		
+0	0	0	alternate-reverse	backwards	100		
+0	0	0	alternate-reverse	both	0	1	0
+0	0	0	alternate-reverse	both	0.5	1	0
+0	0	0	alternate-reverse	both	1	1	0
+0	0	0	alternate-reverse	both	2	1	0
+0	0	0	alternate-reverse	both	2.5	1	0
+0	0	0	alternate-reverse	both	3	1	0
+0	0	0	alternate-reverse	both	5	1	0
+0	0	0	alternate-reverse	both	6	1	0
+0	0	0	alternate-reverse	both	7	1	0
+0	0	0	alternate-reverse	both	100	1	0
+0	0	1	normal	none	0		
+0	0	1	normal	none	0.5		
+0	0	1	normal	none	1		
+0	0	1	normal	none	2		
+0	0	1	normal	none	2.5		
+0	0	1	normal	none	3		
+0	0	1	normal	none	5		
+0	0	1	normal	none	6		
+0	0	1	normal	none	7		
+0	0	1	normal	none	100		
+0	0	1	normal	forwards	0	1	0
+0	0	1	normal	forwards	0.5	1	0
+0	0	1	normal	forwards	1	1	0
+0	0	1	normal	forwards	2	1	0
+0	0	1	normal	forwards	2.5	1	0
+0	0	1	normal	forwards	3	1	0
+0	0	1	normal	forwards	5	1	0
+0	0	1	normal	forwards	6	1	0
+0	0	1	normal	forwards	7	1	0
+0	0	1	normal	forwards	100	1	0
+0	0	1	normal	backwards	0		
+0	0	1	normal	backwards	0.5		
+0	0	1	normal	backwards	1		
+0	0	1	normal	backwards	2		
+0	0	1	normal	backwards	2.5		
+0	0	1	normal	backwards	3		
+0	0	1	normal	backwards	5		
+0	0	1	normal	backwards	6		
+0	0	1	normal	backwards	7		
+0	0	1	normal	backwards	100		
+0	0	1	normal	both	0	1	0
+0	0	1	normal	both	0.5	1	0
+0	0	1	normal	both	1	1	0
+0	0	1	normal	both	2	1	0
+0	0	1	normal	both	2.5	1	0
+0	0	1	normal	both	3	1	0
+0	0	1	normal	both	5	1	0
+0	0	1	normal	both	6	1	0
+0	0	1	normal	both	7	1	0
+0	0	1	normal	both	100	1	0
+0	0	1	reverse	none	0		
+0	0	1	reverse	none	0.5		
+0	0	1	reverse	none	1		
+0	0	1	reverse	none	2		
+0	0	1	reverse	none	2.5		
+0	0	1	reverse	none	3		
+0	0	1	reverse	none	5		
+0	0	1	reverse	none	6		
+0	0	1	reverse	none	7		
+0	0	1	reverse	none	100		
+0	0	1	reverse	forwards	0	0	0
+0	0	1	reverse	forwards	0.5	0	0
+0	0	1	reverse	forwards	1	0	0
+0	0	1	reverse	forwards	2	0	0
+0	0	1	reverse	forwards	2.5	0	0
+0	0	1	reverse	forwards	3	0	0
+0	0	1	reverse	forwards	5	0	0
+0	0	1	reverse	forwards	6	0	0
+0	0	1	reverse	forwards	7	0	0
+0	0	1	reverse	forwards	100	0	0
+0	0	1	reverse	backwards	0		
+0	0	1	reverse	backwards	0.5		
+0	0	1	reverse	backwards	1		
+0	0	1	reverse	backwards	2		
+0	0	1	reverse	backwards	2.5		
+0	0	1	reverse	backwards	3		
+0	0	1	reverse	backwards	5		
+0	0	1	reverse	backwards	6		
+0	0	1	reverse	backwards	7		
+0	0	1	reverse	backwards	100		
+0	0	1	reverse	both	0	0	0
+0	0	1	reverse	both	0.5	0	0
+0	0	1	reverse	both	1	0	0
+0	0	1	reverse	both	2	0	0
+0	0	1	reverse	both	2.5	0	0
+0	0	1	reverse	both	3	0	0
+0	0	1	reverse	both	5	0	0
+0	0	1	reverse	both	6	0	0
+0	0	1	reverse	both	7	0	0
+0	0	1	reverse	both	100	0	0
+0	0	1	alternate	none	0		
+0	0	1	alternate	none	0.5		
+0	0	1	alternate	none	1		
+0	0	1	alternate	none	2		
+0	0	1	alternate	none	2.5		
+0	0	1	alternate	none	3		
+0	0	1	alternate	none	5		
+0	0	1	alternate	none	6		
+0	0	1	alternate	none	7		
+0	0	1	alternate	none	100		
+0	0	1	alternate	forwards	0	1	0
+0	0	1	alternate	forwards	0.5	1	0
+0	0	1	alternate	forwards	1	1	0
+0	0	1	alternate	forwards	2	1	0
+0	0	1	alternate	forwards	2.5	1	0
+0	0	1	alternate	forwards	3	1	0
+0	0	1	alternate	forwards	5	1	0
+0	0	1	alternate	forwards	6	1	0
+0	0	1	alternate	forwards	7	1	0
+0	0	1	alternate	forwards	100	1	0
+0	0	1	alternate	backwards	0		
+0	0	1	alternate	backwards	0.5		
+0	0	1	alternate	backwards	1		
+0	0	1	alternate	backwards	2		
+0	0	1	alternate	backwards	2.5		
+0	0	1	alternate	backwards	3		
+0	0	1	alternate	backwards	5		
+0	0	1	alternate	backwards	6		
+0	0	1	alternate	backwards	7		
+0	0	1	alternate	backwards	100		
+0	0	1	alternate	both	0	1	0
+0	0	1	alternate	both	0.5	1	0
+0	0	1	alternate	both	1	1	0
+0	0	1	alternate	both	2	1	0
+0	0	1	alternate	both	2.5	1	0
+0	0	1	alternate	both	3	1	0
+0	0	1	alternate	both	5	1	0
+0	0	1	alternate	both	6	1	0
+0	0	1	alternate	both	7	1	0
+0	0	1	alternate	both	100	1	0
+0	0	1	alternate-reverse	none	0		
+0	0	1	alternate-reverse	none	0.5		
+0	0	1	alternate-reverse	none	1		
+0	0	1	alternate-reverse	none	2		
+0	0	1	alternate-reverse	none	2.5		
+0	0	1	alternate-reverse	none	3		
+0	0	1	alternate-reverse	none	5		
+0	0	1	alternate-reverse	none	6		
+0	0	1	alternate-reverse	none	7		
+0	0	1	alternate-reverse	none	100		
+0	0	1	alternate-reverse	forwards	0	0	0
+0	0	1	alternate-reverse	forwards	0.5	0	0
+0	0	1	alternate-reverse	forwards	1	0	0
+0	0	1	alternate-reverse	forwards	2	0	0
+0	0	1	alternate-reverse	forwards	2.5	0	0
+0	0	1	alternate-reverse	forwards	3	0	0
+0	0	1	alternate-reverse	forwards	5	0	0
+0	0	1	alternate-reverse	forwards	6	0	0
+0	0	1	alternate-reverse	forwards	7	0	0
+0	0	1	alternate-reverse	forwards	100	0	0
+0	0	1	alternate-reverse	backwards	0		
+0	0	1	alternate-reverse	backwards	0.5		
+0	0	1	alternate-reverse	backwards	1		
+0	0	1	alternate-reverse	backwards	2		
+0	0	1	alternate-reverse	backwards	2.5		
+0	0	1	alternate-reverse	backwards	3		
+0	0	1	alternate-reverse	backwards	5		
+0	0	1	alternate-reverse	backwards	6		
+0	0	1	alternate-reverse	backwards	7		
+0	0	1	alternate-reverse	backwards	100		
+0	0	1	alternate-reverse	both	0	0	0
+0	0	1	alternate-reverse	both	0.5	0	0
+0	0	1	alternate-reverse	both	1	0	0
+0	0	1	alternate-reverse	both	2	0	0
+0	0	1	alternate-reverse	both	2.5	0	0
+0	0	1	alternate-reverse	both	3	0	0
+0	0	1	alternate-reverse	both	5	0	0
+0	0	1	alternate-reverse	both	6	0	0
+0	0	1	alternate-reverse	both	7	0	0
+0	0	1	alternate-reverse	both	100	0	0
+0	0	2.5	normal	none	0		
+0	0	2.5	normal	none	0.5		
+0	0	2.5	normal	none	1		
+0	0	2.5	normal	none	2		
+0	0	2.5	normal	none	2.5		
+0	0	2.5	normal	none	3		
+0	0	2.5	normal	none	5		
+0	0	2.5	normal	none	6		
+0	0	2.5	normal	none	7		
+0	0	2.5	normal	none	100		
+0	0	2.5	normal	forwards	0	0.5	2
+0	0	2.5	normal	forwards	0.5	0.5	2
+0	0	2.5	normal	forwards	1	0.5	2
+0	0	2.5	normal	forwards	2	0.5	2
+0	0	2.5	normal	forwards	2.5	0.5	2
+0	0	2.5	normal	forwards	3	0.5	2
+0	0	2.5	normal	forwards	5	0.5	2
+0	0	2.5	normal	forwards	6	0.5	2
+0	0	2.5	normal	forwards	7	0.5	2
+0	0	2.5	normal	forwards	100	0.5	2
+0	0	2.5	normal	backwards	0		
+0	0	2.5	normal	backwards	0.5		
+0	0	2.5	normal	backwards	1		
+0	0	2.5	normal	backwards	2		
+0	0	2.5	normal	backwards	2.5		
+0	0	2.5	normal	backwards	3		
+0	0	2.5	normal	backwards	5		
+0	0	2.5	normal	backwards	6		
+0	0	2.5	normal	backwards	7		
+0	0	2.5	normal	backwards	100		
+0	0	2.5	normal	both	0	0.5	2
+0	0	2.5	normal	both	0.5	0.5	2
+0	0	2.5	normal	both	1	0.5	2
+0	0	2.5	normal	both	2	0.5	2
+0	0	2.5	normal	both	2.5	0.5	2
+0	0	2.5	normal	both	3	0.5	2
+0	0	2.5	normal	both	5	0.5	2
+0	0	2.5	normal	both	6	0.5	2
+0	0	2.5	normal	both	7	0.5	2
+0	0	2.5	normal	both	100	0.5	2
+0	0	2.5	reverse	none	0		
+0	0	2.5	reverse	none	0.5		
+0	0	2.5	reverse	none	1		
+0	0	2.5	reverse	none	2		
+0	0	2.5	reverse	none	2.5		
+0	0	2.5	reverse	none	3		
+0	0	2.5	reverse	none	5		
+0	0	2.5	reverse	none	6		
+0	0	2.5	reverse	none	7		
+0	0	2.5	reverse	none	100		
+0	0	2.5	reverse	forwards	0	0.5	2
+0	0	2.5	reverse	forwards	0.5	0.5	2
+0	0	2.5	reverse	forwards	1	0.5	2
+0	0	2.5	reverse	forwards	2	0.5	2
+0	0	2.5	reverse	forwards	2.5	0.5	2
+0	0	2.5	reverse	forwards	3	0.5	2
+0	0	2.5	reverse	forwards	5	0.5	2
+0	0	2.5	reverse	forwards	6	0.5	2
+0	0	2.5	reverse	forwards	7	0.5	2
+0	0	2.5	reverse	forwards	100	0.5	2
+0	0	2.5	reverse	backwards	0		
+0	0	2.5	reverse	backwards	0.5		
+0	0	2.5	reverse	backwards	1		
+0	0	2.5	reverse	backwards	2		
+0	0	2.5	reverse	backwards	2.5		
+0	0	2.5	reverse	backwards	3		
+0	0	2.5	reverse	backwards	5		
+0	0	2.5	reverse	backwards	6		
+0	0	2.5	reverse	backwards	7		
+0	0	2.5	reverse	backwards	100		
+0	0	2.5	reverse	both	0	0.5	2
+0	0	2.5	reverse	both	0.5	0.5	2
+0	0	2.5	reverse	both	1	0.5	2
+0	0	2.5	reverse	both	2	0.5	2
+0	0	2.5	reverse	both	2.5	0.5	2
+0	0	2.5	reverse	both	3	0.5	2
+0	0	2.5	reverse	both	5	0.5	2
+0	0	2.5	reverse	both	6	0.5	2
+0	0	2.5	reverse	both	7	0.5	2
+0	0	2.5	reverse	both	100	0.5	2
+0	0	2.5	alternate	none	0		
+0	0	2.5	alternate	none	0.5		
+0	0	2.5	alternate	none	1		
+0	0	2.5	alternate	none	2		
+0	0	2.5	alternate	none	2.5		
+0	0	2.5	alternate	none	3		
+0	0	2.5	alternate	none	5		
+0	0	2.5	alternate	none	6		
+0	0	2.5	alternate	none	7		
+0	0	2.5	alternate	none	100		
+0	0	2.5	alternate	forwards	0	0.5	2
+0	0	2.5	alternate	forwards	0.5	0.5	2
+0	0	2.5	alternate	forwards	1	0.5	2
+0	0	2.5	alternate	forwards	2	0.5	2
+0	0	2.5	alternate	forwards	2.5	0.5	2
+0	0	2.5	alternate	forwards	3	0.5	2
+0	0	2.5	alternate	forwards	5	0.5	2
+0	0	2.5	alternate	forwards	6	0.5	2
+0	0	2.5	alternate	forwards	7	0.5	2
+0	0	2.5	alternate	forwards	100	0.5	2
+0	0	2.5	alternate	backwards	0		
+0	0	2.5	alternate	backwards	0.5		
+0	0	2.5	alternate	backwards	1		
+0	0	2.5	alternate	backwards	2		
+0	0	2.5	alternate	backwards	2.5		
+0	0	2.5	alternate	backwards	3		
+0	0	2.5	alternate	backwards	5		
+0	0	2.5	alternate	backwards	6		
+0	0	2.5	alternate	backwards	7		
+0	0	2.5	alternate	backwards	100		
+0	0	2.5	alternate	both	0	0.5	2
+0	0	2.5	alternate	both	0.5	0.5	2
+0	0	2.5	alternate	both	1	0.5	2
+0	0	2.5	alternate	both	2	0.5	2
+0	0	2.5	alternate	both	2.5	0.5	2
+0	0	2.5	alternate	both	3	0.5	2
+0	0	2.5	alternate	both	5	0.5	2
+0	0	2.5	alternate	both	6	0.5	2
+0	0	2.5	alternate	both	7	0.5	2
+0	0	2.5	alternate	both	100	0.5	2
+0	0	2.5	alternate-reverse	none	0		
+0	0	2.5	alternate-reverse	none	0.5		
+0	0	2.5	alternate-reverse	none	1		
+0	0	2.5	alternate-reverse	none	2		
+0	0	2.5	alternate-reverse	none	2.5		
+0	0	2.5	alternate-reverse	none	3		
+0	0	2.5	alternate-reverse	none	5		
+0	0	2.5	alternate-reverse	none	6		
+0	0	2.5	alternate-reverse	none	7		
+0	0	2.5	alternate-reverse	none	100		
+0	0	2.5	alternate-reverse	forwards	0	0.5	2
+0	0	2.5	alternate-reverse	forwards	0.5	0.5	2
+0	0	2.5	alternate-reverse	forwards	1	0.5	2
+0	0	2.5	alternate-reverse	forwards	2	0.5	2
+0	0	2.5	alternate-reverse	forwards	2.5	0.5	2
+0	0	2.5	alternate-reverse	forwards	3	0.5	2
+0	0	2.5	alternate-reverse	forwards	5	0.5	2
+0	0	2.5	alternate-reverse	forwards	6	0.5	2
+0	0	2.5	alternate-reverse	forwards	7	0.5	2
+0	0	2.5	alternate-reverse	forwards	100	0.5	2
+0	0	2.5	alternate-reverse	backwards	0		
+0	0	2.5	alternate-reverse	backwards	0.5		
+0	0	2.5	alternate-reverse	backwards	1		
+0	0	2.5	alternate-reverse	backwards	2		
+0	0	2.5	alternate-reverse	backwards	2.5		
+0	0	2.5	alternate-reverse	backwards	3		
+0	0	2.5	alternate-reverse	backwards	5		
+0	0	2.5	alternate-reverse	backwards	6		
+0	0	2.5	alternate-reverse	backwards	7		
+0	0	2.5	alternate-reverse	backwards	100		
+0	0	2.5	alternate-reverse	both	0	0.5	2
+0	0	2.5	alternate-reverse	both	0.5	0.5	2
+0	0	2.5	alternate-reverse	both	1	0.5	2
+0	0	2.5	alternate-reverse	both	2	0.5	2
+0	0	2.5	alternate-reverse	both	2.5	0.5	2
+0	0	2.5	alternate-reverse	both	3	0.5	2
+0	0	2.5	alternate-reverse	both	5	0.5	2
+0	0	2.5	alternate-reverse	both	6	0.5	2
+0	0	2.5	alternate-reverse	both	7	0.5	2
+0	0	2.5	alternate-reverse	both	100	0.5	2
+0	0	3	normal	none	0		
+0	0	3	normal	none	0.5		
+0	0	3	normal	none	1		
+0	0	3	normal	none	2		
+0	0	3	normal	none	2.5		
+0	0	3	normal	none	3		
+0	0	3	normal	none	5		
+0	0	3	normal	none	6		
+0	0	3	normal	none	7		
+0	0	3	normal	none	100		
+0	0	3	normal	forwards	0	1	2
+0	0	3	normal	forwards	0.5	1	2
+0	0	3	normal	forwards	1	1	2
+0	0	3	normal	forwards	2	1	2
+0	0	3	normal	forwards	2.5	1	2
+0	0	3	normal	forwards	3	1	2
+0	0	3	normal	forwards	5	1	2
+0	0	3	normal	forwards	6	1	2
+0	0	3	normal	forwards	7	1	2
+0	0	3	normal	forwards	100	1	2
+0	0	3	normal	backwards	0		
+0	0	3	normal	backwards	0.5		
+0	0	3	normal	backwards	1		
+0	0	3	normal	backwards	2		
+0	0	3	normal	backwards	2.5		
+0	0	3	normal	backwards	3		
+0	0	3	normal	backwards	5		
+0	0	3	normal	backwards	6		
+0	0	3	normal	backwards	7		
+0	0	3	normal	backwards	100		
+0	0	3	normal	both	0	1	2
+0	0	3	normal	both	0.5	1	2
+0	0	3	normal	both	1	1	2
+0	0	3	normal	both	2	1	2
+0	0	3	normal	both	2.5	1	2
+0	0	3	normal	both	3	1	2
+0	0	3	normal	both	5	1	2
+0	0	3	normal	both	6	1	2
+0	0	3	normal	both	7	1	2
+0	0	3	normal	both	100	1	2
+0	0	3	reverse	none	0		
+0	0	3	reverse	none	0.5		
+0	0	3	reverse	none	1		
+0	0	3	reverse	none	2		
+0	0	3	reverse	none	2.5		
+0	0	3	reverse	none	3		
+0	0	3	reverse	none	5		
+0	0	3	reverse	none	6		
+0	0	3	reverse	none	7		
+0	0	3	reverse	none	100		
+0	0	3	reverse	forwards	0	0	2
+0	0	3	reverse	forwards	0.5	0	2
+0	0	3	reverse	forwards	1	0	2
+0	0	3	reverse	forwards	2	0	2
+0	0	3	reverse	forwards	2.5	0	2
+0	0	3	reverse	forwards	3	0	2
+0	0	3	reverse	forwards	5	0	2
+0	0	3	reverse	forwards	6	0	2
+0	0	3	reverse	forwards	7	0	2
+0	0	3	reverse	forwards	100	0	2
+0	0	3	reverse	backwards	0		
+0	0	3	reverse	backwards	0.5		
+0	0	3	reverse	backwards	1		
+0	0	3	reverse	backwards	2		
+0	0	3	reverse	backwards	2.5		
+0	0	3	reverse	backwards	3		
+0	0	3	reverse	backwards	5		
+0	0	3	reverse	backwards	6		
+0	0	3	reverse	backwards	7		
+0	0	3	reverse	backwards	100		
+0	0	3	reverse	both	0	0	2
+0	0	3	reverse	both	0.5	0	2
+0	0	3	reverse	both	1	0	2
+0	0	3	reverse	both	2	0	2
+0	0	3	reverse	both	2.5	0	2
+0	0	3	reverse	both	3	0	2
+0	0	3	reverse	both	5	0	2
+0	0	3	reverse	both	6	0	2
+0	0	3	reverse	both	7	0	2
+0	0	3	reverse	both	100	0	2
+0	0	3	alternate	none	0		
+0	0	3	alternate	none	0.5		
+0	0	3	alternate	none	1		
+0	0	3	alternate	none	2		
+0	0	3	alternate	none	2.5		
+0	0	3	alternate	none	3		
+0	0	3	alternate	none	5		
+0	0	3	alternate	none	6		
+0	0	3	alternate	none	7		
+0	0	3	alternate	none	100		
+0	0	3	alternate	forwards	0	1	2
+0	0	3	alternate	forwards	0.5	1	2
+0	0	3	alternate	forwards	1	1	2
+0	0	3	alternate	forwards	2	1	2
+0	0	3	alternate	forwards	2.5	1	2
+0	0	3	alternate	forwards	3	1	2
+0	0	3	alternate	forwards	5	1	2
+0	0	3	alternate	forwards	6	1	2
+0	0	3	alternate	forwards	7	1	2
+0	0	3	alternate	forwards	100	1	2
+0	0	3	alternate	backwards	0		
+0	0	3	alternate	backwards	0.5		
+0	0	3	alternate	backwards	1		
+0	0	3	alternate	backwards	2		
+0	0	3	alternate	backwards	2.5		
+0	0	3	alternate	backwards	3		
+0	0	3	alternate	backwards	5		
+0	0	3	alternate	backwards	6		
+0	0	3	alternate	backwards	7		
+0	0	3	alternate	backwards	100		
+0	0	3	alternate	both	0	1	2
+0	0	3	alternate	both	0.5	1	2
+0	0	3	alternate	both	1	1	2
+0	0	3	alternate	both	2	1	2
+0	0	3	alternate	both	2.5	1	2
+0	0	3	alternate	both	3	1	2
+0	0	3	alternate	both	5	1	2
+0	0	3	alternate	both	6	1	2
+0	0	3	alternate	both	7	1	2
+0	0	3	alternate	both	100	1	2
+0	0	3	alternate-reverse	none	0		
+0	0	3	alternate-reverse	none	0.5		
+0	0	3	alternate-reverse	none	1		
+0	0	3	alternate-reverse	none	2		
+0	0	3	alternate-reverse	none	2.5		
+0	0	3	alternate-reverse	none	3		
+0	0	3	alternate-reverse	none	5		
+0	0	3	alternate-reverse	none	6		
+0	0	3	alternate-reverse	none	7		
+0	0	3	alternate-reverse	none	100		
+0	0	3	alternate-reverse	forwards	0	0	2
+0	0	3	alternate-reverse	forwards	0.5	0	2
+0	0	3	alternate-reverse	forwards	1	0	2
+0	0	3	alternate-reverse	forwards	2	0	2
+0	0	3	alternate-reverse	forwards	2.5	0	2
+0	0	3	alternate-reverse	forwards	3	0	2
+0	0	3	alternate-reverse	forwards	5	0	2
+0	0	3	alternate-reverse	forwards	6	0	2
+0	0	3	alternate-reverse	forwards	7	0	2
+0	0	3	alternate-reverse	forwards	100	0	2
+0	0	3	alternate-reverse	backwards	0		
+0	0	3	alternate-reverse	backwards	0.5		
+0	0	3	alternate-reverse	backwards	1		
+0	0	3	alternate-reverse	backwards	2		
+0	0	3	alternate-reverse	backwards	2.5		
+0	0	3	alternate-reverse	backwards	3		
+0	0	3	alternate-reverse	backwards	5		
+0	0	3	alternate-reverse	backwards	6		
+0	0	3	alternate-reverse	backwards	7		
+0	0	3	alternate-reverse	backwards	100		
+0	0	3	alternate-reverse	both	0	0	2
+0	0	3	alternate-reverse	both	0.5	0	2
+0	0	3	alternate-reverse	both	1	0	2
+0	0	3	alternate-reverse	both	2	0	2
+0	0	3	alternate-reverse	both	2.5	0	2
+0	0	3	alternate-reverse	both	3	0	2
+0	0	3	alternate-reverse	both	5	0	2
+0	0	3	alternate-reverse	both	6	0	2
+0	0	3	alternate-reverse	both	7	0	2
+0	0	3	alternate-reverse	both	100	0	2
+0	0	infinite	normal	none	0		
+0	0	infinite	normal	none	0.5		
+0	0	infinite	normal	none	1		
+0	0	infinite	normal	none	2		
+0	0	infinite	normal	none	2.5		
+0	0	infinite	normal	none	3		
+0	0	infinite	normal	none	5		
+0	0	infinite	normal	none	6		
+0	0	infinite	normal	none	7		
+0	0	infinite	normal	none	100		
+0	0	infinite	normal	forwards	0	1	Infinity
+0	0	infinite	normal	forwards	0.5	1	Infinity
+0	0	infinite	normal	forwards	1	1	Infinity
+0	0	infinite	normal	forwards	2	1	Infinity
+0	0	infinite	normal	forwards	2.5	1	Infinity
+0	0	infinite	normal	forwards	3	1	Infinity
+0	0	infinite	normal	forwards	5	1	Infinity
+0	0	infinite	normal	forwards	6	1	Infinity
+0	0	infinite	normal	forwards	7	1	Infinity
+0	0	infinite	normal	forwards	100	1	Infinity
+0	0	infinite	normal	backwards	0		
+0	0	infinite	normal	backwards	0.5		
+0	0	infinite	normal	backwards	1		
+0	0	infinite	normal	backwards	2		
+0	0	infinite	normal	backwards	2.5		
+0	0	infinite	normal	backwards	3		
+0	0	infinite	normal	backwards	5		
+0	0	infinite	normal	backwards	6		
+0	0	infinite	normal	backwards	7		
+0	0	infinite	normal	backwards	100		
+0	0	infinite	normal	both	0	1	Infinity
+0	0	infinite	normal	both	0.5	1	Infinity
+0	0	infinite	normal	both	1	1	Infinity
+0	0	infinite	normal	both	2	1	Infinity
+0	0	infinite	normal	both	2.5	1	Infinity
+0	0	infinite	normal	both	3	1	Infinity
+0	0	infinite	normal	both	5	1	Infinity
+0	0	infinite	normal	both	6	1	Infinity
+0	0	infinite	normal	both	7	1	Infinity
+0	0	infinite	normal	both	100	1	Infinity
+0	0	infinite	reverse	none	0		
+0	0	infinite	reverse	none	0.5		
+0	0	infinite	reverse	none	1		
+0	0	infinite	reverse	none	2		
+0	0	infinite	reverse	none	2.5		
+0	0	infinite	reverse	none	3		
+0	0	infinite	reverse	none	5		
+0	0	infinite	reverse	none	6		
+0	0	infinite	reverse	none	7		
+0	0	infinite	reverse	none	100		
+0	0	infinite	reverse	forwards	0	0	Infinity
+0	0	infinite	reverse	forwards	0.5	0	Infinity
+0	0	infinite	reverse	forwards	1	0	Infinity
+0	0	infinite	reverse	forwards	2	0	Infinity
+0	0	infinite	reverse	forwards	2.5	0	Infinity
+0	0	infinite	reverse	forwards	3	0	Infinity
+0	0	infinite	reverse	forwards	5	0	Infinity
+0	0	infinite	reverse	forwards	6	0	Infinity
+0	0	infinite	reverse	forwards	7	0	Infinity
+0	0	infinite	reverse	forwards	100	0	Infinity
+0	0	infinite	reverse	backwards	0		
+0	0	infinite	reverse	backwards	0.5		
+0	0	infinite	reverse	backwards	1		
+0	0	infinite	reverse	backwards	2		
+0	0	infinite	reverse	backwards	2.5		
+0	0	infinite	reverse	backwards	3		
+0	0	infinite	reverse	backwards	5		
+0	0	infinite	reverse	backwards	6		
+0	0	infinite	reverse	backwards	7		
+0	0	infinite	reverse	backwards	100		
+0	0	infinite	reverse	both	0	0	Infinity
+0	0	infinite	reverse	both	0.5	0	Infinity
+0	0	infinite	reverse	both	1	0	Infinity
+0	0	infinite	reverse	both	2	0	Infinity
+0	0	infinite	reverse	both	2.5	0	Infinity
+0	0	infinite	reverse	both	3	0	Infinity
+0	0	infinite	reverse	both	5	0	Infinity
+0	0	infinite	reverse	both	6	0	Infinity
+0	0	infinite	reverse	both	7	0	Infinity
+0	0	infinite	reverse	both	100	0	Infinity
+0	0	infinite	alternate	none	0		
+0	0	infinite	alternate	none	0.5		
+0	0	infinite	alternate	none	1		
+0	0	infinite	alternate	none	2		
+0	0	infinite	alternate	none	2.5		
+0	0	infinite	alternate	none	3		
+0	0	infinite	alternate	none	5		
+0	0	infinite	alternate	none	6		
+0	0	infinite	alternate	none	7		
+0	0	infinite	alternate	none	100		
+0	0	infinite	alternate	forwards	0	1	Infinity
+0	0	infinite	alternate	forwards	0.5	1	Infinity
+0	0	infinite	alternate	forwards	1	1	Infinity
+0	0	infinite	alternate	forwards	2	1	Infinity
+0	0	infinite	alternate	forwards	2.5	1	Infinity
+0	0	infinite	alternate	forwards	3	1	Infinity
+0	0	infinite	alternate	forwards	5	1	Infinity
+0	0	infinite	alternate	forwards	6	1	Infinity
+0	0	infinite	alternate	forwards	7	1	Infinity
+0	0	infinite	alternate	forwards	100	1	Infinity
+0	0	infinite	alternate	backwards	0		
+0	0	infinite	alternate	backwards	0.5		
+0	0	infinite	alternate	backwards	1		
+0	0	infinite	alternate	backwards	2		
+0	0	infinite	alternate	backwards	2.5		
+0	0	infinite	alternate	backwards	3		
+0	0	infinite	alternate	backwards	5		
+0	0	infinite	alternate	backwards	6		
+0	0	infinite	alternate	backwards	7		
+0	0	infinite	alternate	backwards	100		
+0	0	infinite	alternate	both	0	1	Infinity
+0	0	infinite	alternate	both	0.5	1	Infinity
+0	0	infinite	alternate	both	1	1	Infinity
+0	0	infinite	alternate	both	2	1	Infinity
+0	0	infinite	alternate	both	2.5	1	Infinity
+0	0	infinite	alternate	both	3	1	Infinity
+0	0	infinite	alternate	both	5	1	Infinity
+0	0	infinite	alternate	both	6	1	Infinity
+0	0	infinite	alternate	both	7	1	Infinity
+0	0	infinite	alternate	both	100	1	Infinity
+0	0	infinite	alternate-reverse	none	0		
+0	0	infinite	alternate-reverse	none	0.5		
+0	0	infinite	alternate-reverse	none	1		
+0	0	infinite	alternate-reverse	none	2		
+0	0	infinite	alternate-reverse	none	2.5		
+0	0	infinite	alternate-reverse	none	3		
+0	0	infinite	alternate-reverse	none	5		
+0	0	infinite	alternate-reverse	none	6		
+0	0	infinite	alternate-reverse	none	7		
+0	0	infinite	alternate-reverse	none	100		
+0	0	infinite	alternate-reverse	forwards	0	0	Infinity
+0	0	infinite	alternate-reverse	forwards	0.5	0	Infinity
+0	0	infinite	alternate-reverse	forwards	1	0	Infinity
+0	0	infinite	alternate-reverse	forwards	2	0	Infinity
+0	0	infinite	alternate-reverse	forwards	2.5	0	Infinity
+0	0	infinite	alternate-reverse	forwards	3	0	Infinity
+0	0	infinite	alternate-reverse	forwards	5	0	Infinity
+0	0	infinite	alternate-reverse	forwards	6	0	Infinity
+0	0	infinite	alternate-reverse	forwards	7	0	Infinity
+0	0	infinite	alternate-reverse	forwards	100	0	Infinity
+0	0	infinite	alternate-reverse	backwards	0		
+0	0	infinite	alternate-reverse	backwards	0.5		
+0	0	infinite	alternate-reverse	backwards	1		
+0	0	infinite	alternate-reverse	backwards	2		
+0	0	infinite	alternate-reverse	backwards	2.5		
+0	0	infinite	alternate-reverse	backwards	3		
+0	0	infinite	alternate-reverse	backwards	5		
+0	0	infinite	alternate-reverse	backwards	6		
+0	0	infinite	alternate-reverse	backwards	7		
+0	0	infinite	alternate-reverse	backwards	100		
+0	0	infinite	alternate-reverse	both	0	0	Infinity
+0	0	infinite	alternate-reverse	both	0.5	0	Infinity
+0	0	infinite	alternate-reverse	both	1	0	Infinity
+0	0	infinite	alternate-reverse	both	2	0	Infinity
+0	0	infinite	alternate-reverse	both	2.5	0	Infinity
+0	0	infinite	alternate-reverse	both	3	0	Infinity
+0	0	infinite	alternate-reverse	both	5	0	Infinity
+0	0	infinite	alternate-reverse	both	6	0	Infinity
+0	0	infinite	alternate-reverse	both	7	0	Infinity
+0	0	infinite	alternate-reverse	both	100	0	Infinity
+0	2	0	normal	none	0		
+0	2	0	normal	none	0.5		
+0	2	0	normal	none	1		
+0	2	0	normal	none	2		
+0	2	0	normal	none	2.5		
+0	2	0	normal	none	3		
+0	2	0	normal	none	5		
+0	2	0	normal	none	6		
+0	2	0	normal	none	7		
+0	2	0	normal	none	100		
+0	2	0	normal	forwards	0	0	0
+0	2	0	normal	forwards	0.5	0	0
+0	2	0	normal	forwards	1	0	0
+0	2	0	normal	forwards	2	0	0
+0	2	0	normal	forwards	2.5	0	0
+0	2	0	normal	forwards	3	0	0
+0	2	0	normal	forwards	5	0	0
+0	2	0	normal	forwards	6	0	0
+0	2	0	normal	forwards	7	0	0
+0	2	0	normal	forwards	100	0	0
+0	2	0	normal	backwards	0		
+0	2	0	normal	backwards	0.5		
+0	2	0	normal	backwards	1		
+0	2	0	normal	backwards	2		
+0	2	0	normal	backwards	2.5		
+0	2	0	normal	backwards	3		
+0	2	0	normal	backwards	5		
+0	2	0	normal	backwards	6		
+0	2	0	normal	backwards	7		
+0	2	0	normal	backwards	100		
+0	2	0	normal	both	0	0	0
+0	2	0	normal	both	0.5	0	0
+0	2	0	normal	both	1	0	0
+0	2	0	normal	both	2	0	0
+0	2	0	normal	both	2.5	0	0
+0	2	0	normal	both	3	0	0
+0	2	0	normal	both	5	0	0
+0	2	0	normal	both	6	0	0
+0	2	0	normal	both	7	0	0
+0	2	0	normal	both	100	0	0
+0	2	0	reverse	none	0		
+0	2	0	reverse	none	0.5		
+0	2	0	reverse	none	1		
+0	2	0	reverse	none	2		
+0	2	0	reverse	none	2.5		
+0	2	0	reverse	none	3		
+0	2	0	reverse	none	5		
+0	2	0	reverse	none	6		
+0	2	0	reverse	none	7		
+0	2	0	reverse	none	100		
+0	2	0	reverse	forwards	0	1	0
+0	2	0	reverse	forwards	0.5	1	0
+0	2	0	reverse	forwards	1	1	0
+0	2	0	reverse	forwards	2	1	0
+0	2	0	reverse	forwards	2.5	1	0
+0	2	0	reverse	forwards	3	1	0
+0	2	0	reverse	forwards	5	1	0
+0	2	0	reverse	forwards	6	1	0
+0	2	0	reverse	forwards	7	1	0
+0	2	0	reverse	forwards	100	1	0
+0	2	0	reverse	backwards	0		
+0	2	0	reverse	backwards	0.5		
+0	2	0	reverse	backwards	1		
+0	2	0	reverse	backwards	2		
+0	2	0	reverse	backwards	2.5		
+0	2	0	reverse	backwards	3		
+0	2	0	reverse	backwards	5		
+0	2	0	reverse	backwards	6		
+0	2	0	reverse	backwards	7		
+0	2	0	reverse	backwards	100		
+0	2	0	reverse	both	0	1	0
+0	2	0	reverse	both	0.5	1	0
+0	2	0	reverse	both	1	1	0
+0	2	0	reverse	both	2	1	0
+0	2	0	reverse	both	2.5	1	0
+0	2	0	reverse	both	3	1	0
+0	2	0	reverse	both	5	1	0
+0	2	0	reverse	both	6	1	0
+0	2	0	reverse	both	7	1	0
+0	2	0	reverse	both	100	1	0
+0	2	0	alternate	none	0		
+0	2	0	alternate	none	0.5		
+0	2	0	alternate	none	1		
+0	2	0	alternate	none	2		
+0	2	0	alternate	none	2.5		
+0	2	0	alternate	none	3		
+0	2	0	alternate	none	5		
+0	2	0	alternate	none	6		
+0	2	0	alternate	none	7		
+0	2	0	alternate	none	100		
+0	2	0	alternate	forwards	0	0	0
+0	2	0	alternate	forwards	0.5	0	0
+0	2	0	alternate	forwards	1	0	0
+0	2	0	alternate	forwards	2	0	0
+0	2	0	alternate	forwards	2.5	0	0
+0	2	0	alternate	forwards	3	0	0
+0	2	0	alternate	forwards	5	0	0
+0	2	0	alternate	forwards	6	0	0
+0	2	0	alternate	forwards	7	0	0
+0	2	0	alternate	forwards	100	0	0
+0	2	0	alternate	backwards	0		
+0	2	0	alternate	backwards	0.5		
+0	2	0	alternate	backwards	1		
+0	2	0	alternate	backwards	2		
+0	2	0	alternate	backwards	2.5		
+0	2	0	alternate	backwards	3		
+0	2	0	alternate	backwards	5		
+0	2	0	alternate	backwards	6		
+0	2	0	alternate	backwards	7		
+0	2	0	alternate	backwards	100		
+0	2	0	alternate	both	0	0	0
+0	2	0	alternate	both	0.5	0	0
+0	2	0	alternate	both	1	0	0
+0	2	0	alternate	both	2	0	0
+0	2	0	alternate	both	2.5	0	0
+0	2	0	alternate	both	3	0	0
+0	2	0	alternate	both	5	0	0
+0	2	0	alternate	both	6	0	0
+0	2	0	alternate	both	7	0	0
+0	2	0	alternate	both	100	0	0
+0	2	0	alternate-reverse	none	0		
+0	2	0	alternate-reverse	none	0.5		
+0	2	0	alternate-reverse	none	1		
+0	2	0	alternate-reverse	none	2		
+0	2	0	alternate-reverse	none	2.5		
+0	2	0	alternate-reverse	none	3		
+0	2	0	alternate-reverse	none	5		
+0	2	0	alternate-reverse	none	6		
+0	2	0	alternate-reverse	none	7		
+0	2	0	alternate-reverse	none	100		
+0	2	0	alternate-reverse	forwards	0	1	0
+0	2	0	alternate-reverse	forwards	0.5	1	0
+0	2	0	alternate-reverse	forwards	1	1	0
+0	2	0	alternate-reverse	forwards	2	1	0
+0	2	0	alternate-reverse	forwards	2.5	1	0
+0	2	0	alternate-reverse	forwards	3	1	0
+0	2	0	alternate-reverse	forwards	5	1	0
+0	2	0	alternate-reverse	forwards	6	1	0
+0	2	0	alternate-reverse	forwards	7	1	0
+0	2	0	alternate-reverse	forwards	100	1	0
+0	2	0	alternate-reverse	backwards	0		
+0	2	0	alternate-reverse	backwards	0.5		
+0	2	0	alternate-reverse	backwards	1		
+0	2	0	alternate-reverse	backwards	2		
+0	2	0	alternate-reverse	backwards	2.5		
+0	2	0	alternate-reverse	backwards	3		
+0	2	0	alternate-reverse	backwards	5		
+0	2	0	alternate-reverse	backwards	6		
+0	2	0	alternate-reverse	backwards	7		
+0	2	0	alternate-reverse	backwards	100		
+0	2	0	alternate-reverse	both	0	1	0
+0	2	0	alternate-reverse	both	0.5	1	0
+0	2	0	alternate-reverse	both	1	1	0
+0	2	0	alternate-reverse	both	2	1	0
+0	2	0	alternate-reverse	both	2.5	1	0
+0	2	0	alternate-reverse	both	3	1	0
+0	2	0	alternate-reverse	both	5	1	0
+0	2	0	alternate-reverse	both	6	1	0
+0	2	0	alternate-reverse	both	7	1	0
+0	2	0	alternate-reverse	both	100	1	0
+0	2	1	normal	none	0	0	0
+0	2	1	normal	none	0.5	0.25	0
+0	2	1	normal	none	1	0.5	0
+0	2	1	normal	none	2		
+0	2	1	normal	none	2.5		
+0	2	1	normal	none	3		
+0	2	1	normal	none	5		
+0	2	1	normal	none	6		
+0	2	1	normal	none	7		
+0	2	1	normal	none	100		
+0	2	1	normal	forwards	0	0	0
+0	2	1	normal	forwards	0.5	0.25	0
+0	2	1	normal	forwards	1	0.5	0
+0	2	1	normal	forwards	2	1	0
+0	2	1	normal	forwards	2.5	1	0
+0	2	1	normal	forwards	3	1	0
+0	2	1	normal	forwards	5	1	0
+0	2	1	normal	forwards	6	1	0
+0	2	1	normal	forwards	7	1	0
+0	2	1	normal	forwards	100	1	0
+0	2	1	normal	backwards	0	0	0
+0	2	1	normal	backwards	0.5	0.25	0
+0	2	1	normal	backwards	1	0.5	0
+0	2	1	normal	backwards	2		
+0	2	1	normal	backwards	2.5		
+0	2	1	normal	backwards	3		
+0	2	1	normal	backwards	5		
+0	2	1	normal	backwards	6		
+0	2	1	normal	backwards	7		
+0	2	1	normal	backwards	100		
+0	2	1	normal	both	0	0	0
+0	2	1	normal	both	0.5	0.25	0
+0	2	1	normal	both	1	0.5	0
+0	2	1	normal	both	2	1	0
+0	2	1	normal	both	2.5	1	0
+0	2	1	normal	both	3	1	0
+0	2	1	normal	both	5	1	0
+0	2	1	normal	both	6	1	0
+0	2	1	normal	both	7	1	0
+0	2	1	normal	both	100	1	0
+0	2	1	reverse	none	0	1	0
+0	2	1	reverse	none	0.5	0.75	0
+0	2	1	reverse	none	1	0.5	0
+0	2	1	reverse	none	2		
+0	2	1	reverse	none	2.5		
+0	2	1	reverse	none	3		
+0	2	1	reverse	none	5		
+0	2	1	reverse	none	6		
+0	2	1	reverse	none	7		
+0	2	1	reverse	none	100		
+0	2	1	reverse	forwards	0	1	0
+0	2	1	reverse	forwards	0.5	0.75	0
+0	2	1	reverse	forwards	1	0.5	0
+0	2	1	reverse	forwards	2	0	0
+0	2	1	reverse	forwards	2.5	0	0
+0	2	1	reverse	forwards	3	0	0
+0	2	1	reverse	forwards	5	0	0
+0	2	1	reverse	forwards	6	0	0
+0	2	1	reverse	forwards	7	0	0
+0	2	1	reverse	forwards	100	0	0
+0	2	1	reverse	backwards	0	1	0
+0	2	1	reverse	backwards	0.5	0.75	0
+0	2	1	reverse	backwards	1	0.5	0
+0	2	1	reverse	backwards	2		
+0	2	1	reverse	backwards	2.5		
+0	2	1	reverse	backwards	3		
+0	2	1	reverse	backwards	5		
+0	2	1	reverse	backwards	6		
+0	2	1	reverse	backwards	7		
+0	2	1	reverse	backwards	100		
+0	2	1	reverse	both	0	1	0
+0	2	1	reverse	both	0.5	0.75	0
+0	2	1	reverse	both	1	0.5	0
+0	2	1	reverse	both	2	0	0
+0	2	1	reverse	both	2.5	0	0
+0	2	1	reverse	both	3	0	0
+0	2	1	reverse	both	5	0	0
+0	2	1	reverse	both	6	0	0
+0	2	1	reverse	both	7	0	0
+0	2	1	reverse	both	100	0	0
+0	2	1	alternate	none	0	0	0
+0	2	1	alternate	none	0.5	0.25	0
+0	2	1	alternate	none	1	0.5	0
+0	2	1	alternate	none	2		
+0	2	1	alternate	none	2.5		
+0	2	1	alternate	none	3		
+0	2	1	alternate	none	5		
+0	2	1	alternate	none	6		
+0	2	1	alternate	none	7		
+0	2	1	alternate	none	100		
+0	2	1	alternate	forwards	0	0	0
+0	2	1	alternate	forwards	0.5	0.25	0
+0	2	1	alternate	forwards	1	0.5	0
+0	2	1	alternate	forwards	2	1	0
+0	2	1	alternate	forwards	2.5	1	0
+0	2	1	alternate	forwards	3	1	0
+0	2	1	alternate	forwards	5	1	0
+0	2	1	alternate	forwards	6	1	0
+0	2	1	alternate	forwards	7	1	0
+0	2	1	alternate	forwards	100	1	0
+0	2	1	alternate	backwards	0	0	0
+0	2	1	alternate	backwards	0.5	0.25	0
+0	2	1	alternate	backwards	1	0.5	0
+0	2	1	alternate	backwards	2		
+0	2	1	alternate	backwards	2.5		
+0	2	1	alternate	backwards	3		
+0	2	1	alternate	backwards	5		
+0	2	1	alternate	backwards	6		
+0	2	1	alternate	backwards	7		
+0	2	1	alternate	backwards	100		
+0	2	1	alternate	both	0	0	0
+0	2	1	alternate	both	0.5	0.25	0
+0	2	1	alternate	both	1	0.5	0
+0	2	1	alternate	both	2	1	0
+0	2	1	alternate	both	2.5	1	0
+0	2	1	alternate	both	3	1	0
+0	2	1	alternate	both	5	1	0
+0	2	1	alternate	both	6	1	0
+0	2	1	alternate	both	7	1	0
+0	2	1	alternate	both	100	1	0
+0	2	1	alternate-reverse	none	0	1	0
+0	2	1	alternate-reverse	none	0.5	0.75	0
+0	2	1	alternate-reverse	none	1	0.5	0
+0	2	1	alternate-reverse	none	2		
+0	2	1	alternate-reverse	none	2.5		
+0	2	1	alternate-reverse	none	3		
+0	2	1	alternate-reverse	none	5		
+0	2	1	alternate-reverse	none	6		
+0	2	1	alternate-reverse	none	7		
+0	2	1	alternate-reverse	none	100		
+0	2	1	alternate-reverse	forwards	0	1	0
+0	2	1	alternate-reverse	forwards	0.5	0.75	0
+0	2	1	alternate-reverse	forwards	1	0.5	0
+0	2	1	alternate-reverse	forwards	2	0	0
+0	2	1	alternate-reverse	forwards	2.5	0	0
+0	2	1	alternate-reverse	forwards	3	0	0
+0	2	1	alternate-reverse	forwards	5	0	0
+0	2	1	alternate-reverse	forwards	6	0	0
+0	2	1	alternate-reverse	forwards	7	0	0
+0	2	1	alternate-reverse	forwards	100	0	0
+0	2	1	alternate-reverse	backwards	0	1	0
+0	2	1	alternate-reverse	backwards	0.5	0.75	0
+0	2	1	alternate-reverse	backwards	1	0.5	0
+0	2	1	alternate-reverse	backwards	2		
+0	2	1	alternate-reverse	backwards	2.5		
+0	2	1	alternate-reverse	backwards	3		
+0	2	1	alternate-reverse	backwards	5		
+0	2	1	alternate-reverse	backwards	6		
+0	2	1	alternate-reverse	backwards	7		
+0	2	1	alternate-reverse	backwards	100		
+0	2	1	alternate-reverse	both	0	1	0
+0	2	1	alternate-reverse	both	0.5	0.75	0
+0	2	1	alternate-reverse	both	1	0.5	0
+0	2	1	alternate-reverse	both	2	0	0
+0	2	1	alternate-reverse	both	2.5	0	0
+0	2	1	alternate-reverse	both	3	0	0
+0	2	1	alternate-reverse	both	5	0	0
+0	2	1	alternate-reverse	both	6	0	0
+0	2	1	alternate-reverse	both	7	0	0
+0	2	1	alternate-reverse	both	100	0	0
+0	2	2.5	normal	none	0	0	0
+0	2	2.5	normal	none	0.5	0.25	0
+0	2	2.5	normal	none	1	0.5	0
+0	2	2.5	normal	none	2	0	1
+0	2	2.5	normal	none	2.5	0.25	1
+0	2	2.5	normal	none	3	0.5	1
+0	2	2.5	normal	none	5		
+0	2	2.5	normal	none	6		
+0	2	2.5	normal	none	7		
+0	2	2.5	normal	none	100		
+0	2	2.5	normal	forwards	0	0	0
+0	2	2.5	normal	forwards	0.5	0.25	0
+0	2	2.5	normal	forwards	1	0.5	0
+0	2	2.5	normal	forwards	2	0	1
+0	2	2.5	normal	forwards	2.5	0.25	1
+0	2	2.5	normal	forwards	3	0.5	1
+0	2	2.5	normal	forwards	5	0.5	2
+0	2	2.5	normal	forwards	6	0.5	2
+0	2	2.5	normal	forwards	7	0.5	2
+0	2	2.5	normal	forwards	100	0.5	2
+0	2	2.5	normal	backwards	0	0	0
+0	2	2.5	normal	backwards	0.5	0.25	0
+0	2	2.5	normal	backwards	1	0.5	0
+0	2	2.5	normal	backwards	2	0	1
+0	2	2.5	normal	backwards	2.5	0.25	1
+0	2	2.5	normal	backwards	3	0.5	1
+0	2	2.5	normal	backwards	5		
+0	2	2.5	normal	backwards	6		
+0	2	2.5	normal	backwards	7		
+0	2	2.5	normal	backwards	100		
+0	2	2.5	normal	both	0	0	0
+0	2	2.5	normal	both	0.5	0.25	0
+0	2	2.5	normal	both	1	0.5	0
+0	2	2.5	normal	both	2	0	1
+0	2	2.5	normal	both	2.5	0.25	1
+0	2	2.5	normal	both	3	0.5	1
+0	2	2.5	normal	both	5	0.5	2
+0	2	2.5	normal	both	6	0.5	2
+0	2	2.5	normal	both	7	0.5	2
+0	2	2.5	normal	both	100	0.5	2
+0	2	2.5	reverse	none	0	1	0
+0	2	2.5	reverse	none	0.5	0.75	0
+0	2	2.5	reverse	none	1	0.5	0
+0	2	2.5	reverse	none	2	1	1
+0	2	2.5	reverse	none	2.5	0.75	1
+0	2	2.5	reverse	none	3	0.5	1
+0	2	2.5	reverse	none	5		
+0	2	2.5	reverse	none	6		
+0	2	2.5	reverse	none	7		
+0	2	2.5	reverse	none	100		
+0	2	2.5	reverse	forwards	0	1	0
+0	2	2.5	reverse	forwards	0.5	0.75	0
+0	2	2.5	reverse	forwards	1	0.5	0
+0	2	2.5	reverse	forwards	2	1	1
+0	2	2.5	reverse	forwards	2.5	0.75	1
+0	2	2.5	reverse	forwards	3	0.5	1
+0	2	2.5	reverse	forwards	5	0.5	2
+0	2	2.5	reverse	forwards	6	0.5	2
+0	2	2.5	reverse	forwards	7	0.5	2
+0	2	2.5	reverse	forwards	100	0.5	2
+0	2	2.5	reverse	backwards	0	1	0
+0	2	2.5	reverse	backwards	0.5	0.75	0
+0	2	2.5	reverse	backwards	1	0.5	0
+0	2	2.5	reverse	backwards	2	1	1
+0	2	2.5	reverse	backwards	2.5	0.75	1
+0	2	2.5	reverse	backwards	3	0.5	1
+0	2	2.5	reverse	backwards	5		
+0	2	2.5	reverse	backwards	6		
+0	2	2.5	reverse	backwards	7		
+0	2	2.5	reverse	backwards	100		
+0	2	2.5	reverse	both	0	1	0
+0	2	2.5	reverse	both	0.5	0.75	0
+0	2	2.5	reverse	both	1	0.5	0
+0	2	2.5	reverse	both	2	1	1
+0	2	2.5	reverse	both	2.5	0.75	1
+0	2	2.5	reverse	both	3	0.5	1
+0	2	2.5	reverse	both	5	0.5	2
+0	2	2.5	reverse	both	6	0.5	2
+0	2	2.5	reverse	both	7	0.5	2
+0	2	2.5	reverse	both	100	0.5	2
+0	2	2.5	alternate	none	0	0	0
+0	2	2.5	alternate	none	0.5	0.25	0
+0	2	2.5	alternate	none	1	0.5	0
+0	2	2.5	alternate	none	2	1	1
+0	2	2.5	alternate	none	2.5	0.75	1
+0	2	2.5	alternate	none	3	0.5	1
+0	2	2.5	alternate	none	5		
+0	2	2.5	alternate	none	6		
+0	2	2.5	alternate	none	7		
+0	2	2.5	alternate	none	100		
+0	2	2.5	alternate	forwards	0	0	0
+0	2	2.5	alternate	forwards	0.5	0.25	0
+0	2	2.5	alternate	forwards	1	0.5	0
+0	2	2.5	alternate	forwards	2	1	1
+0	2	2.5	alternate	forwards	2.5	0.75	1
+0	2	2.5	alternate	forwards	3	0.5	1
+0	2	2.5	alternate	forwards	5	0.5	2
+0	2	2.5	alternate	forwards	6	0.5	2
+0	2	2.5	alternate	forwards	7	0.5	2
+0	2	2.5	alternate	forwards	100	0.5	2
+0	2	2.5	alternate	backwards	0	0	0
+0	2	2.5	alternate	backwards	0.5	0.25	0
+0	2	2.5	alternate	backwards	1	0.5	0
+0	2	2.5	alternate	backwards	2	1	1
+0	2	2.5	alternate	backwards	2.5	0.75	1
+0	2	2.5	alternate	backwards	3	0.5	1
+0	2	2.5	alternate	backwards	5		
+0	2	2.5	alternate	backwards	6		
+0	2	2.5	alternate	backwards	7		
+0	2	2.5	alternate	backwards	100		
+0	2	2.5	alternate	both	0	0	0
+0	2	2.5	alternate	both	0.5	0.25	0
+0	2	2.5	alternate	both	1	0.5	0
+0	2	2.5	alternate	both	2	1	1
+0	2	2.5	alternate	both	2.5	0.75	1
+0	2	2.5	alternate	both	3	0.5	1
+0	2	2.5	alternate	both	5	0.5	2
+0	2	2.5	alternate	both	6	0.5	2
+0	2	2.5	alternate	both	7	0.5	2
+0	2	2.5	alternate	both	100	0.5	2
+0	2	2.5	alternate-reverse	none	0	1	0
+0	2	2.5	alternate-reverse	none	0.5	0.75	0
+0	2	2.5	alternate-reverse	none	1	0.5	0
+0	2	2.5	alternate-reverse	none	2	0	1
+0	2	2.5	alternate-reverse	none	2.5	0.25	1
+0	2	2.5	alternate-reverse	none	3	0.5	1
+0	2	2.5	alternate-reverse	none	5		
+0	2	2.5	alternate-reverse	none	6		
+0	2	2.5	alternate-reverse	none	7		
+0	2	2.5	alternate-reverse	none	100		
+0	2	2.5	alternate-reverse	forwards	0	1	0
+0	2	2.5	alternate-reverse	forwards	0.5	0.75	0
+0	2	2.5	alternate-reverse	forwards	1	0.5	0
+0	2	2.5	alternate-reverse	forwards	2	0	1
+0	2	2.5	alternate-reverse	forwards	2.5	0.25	1
+0	2	2.5	alternate-reverse	forwards	3	0.5	1
+0	2	2.5	alternate-reverse	forwards	5	0.5	2
+0	2	2.5	alternate-reverse	forwards	6	0.5	2
+0	2	2.5	alternate-reverse	forwards	7	0.5	2
+0	2	2.5	alternate-reverse	forwards	100	0.5	2
+0	2	2.5	alternate-reverse	backwards	0	1	0
+0	2	2.5	alternate-reverse	backwards	0.5	0.75	0
+0	2	2.5	alternate-reverse	backwards	1	0.5	0
+0	2	2.5	alternate-reverse	backwards	2	0	1
+0	2	2.5	alternate-reverse	backwards	2.5	0.25	1
+0	2	2.5	alternate-reverse	backwards	3	0.5	1
+0	2	2.5	alternate-reverse	backwards	5		
+0	2	2.5	alternate-reverse	backwards	6		
+0	2	2.5	alternate-reverse	backwards	7		
+0	2	2.5	alternate-reverse	backwards	100		
+0	2	2.5	alternate-reverse	both	0	1	0
+0	2	2.5	alternate-reverse	both	0.5	0.75	0
+0	2	2.5	alternate-reverse	both	1	0.5	0
+0	2	2.5	alternate-reverse	both	2	0	1
+0	2	2.5	alternate-reverse	both	2.5	0.25	1
+0	2	2.5	alternate-reverse	both	3	0.5	1
+0	2	2.5	alternate-reverse	both	5	0.5	2
+0	2	2.5	alternate-reverse	both	6	0.5	2
+0	2	2.5	alternate-reverse	both	7	0.5	2
+0	2	2.5	alternate-reverse	both	100	0.5	2
+0	2	3	normal	none	0	0	0
+0	2	3	normal	none	0.5	0.25	0
+0	2	3	normal	none	1	0.5	0
+0	2	3	normal	none	2	0	1
+0	2	3	normal	none	2.5	0.25	1
+0	2	3	normal	none	3	0.5	1
+0	2	3	normal	none	5	0.5	2
+0	2	3	normal	none	6		
+0	2	3	normal	none	7		
+0	2	3	normal	none	100		
+0	2	3	normal	forwards	0	0	0
+0	2	3	normal	forwards	0.5	0.25	0
+0	2	3	normal	forwards	1	0.5	0
+0	2	3	normal	forwards	2	0	1
+0	2	3	normal	forwards	2.5	0.25	1
+0	2	3	normal	forwards	3	0.5	1
+0	2	3	normal	forwards	5	0.5	2
+0	2	3	normal	forwards	6	1	2
+0	2	3	normal	forwards	7	1	2
+0	2	3	normal	forwards	100	1	2
+0	2	3	normal	backwards	0	0	0
+0	2	3	normal	backwards	0.5	0.25	0
+0	2	3	normal	backwards	1	0.5	0
+0	2	3	normal	backwards	2	0	1
+0	2	3	normal	backwards	2.5	0.25	1
+0	2	3	normal	backwards	3	0.5	1
+0	2	3	normal	backwards	5	0.5	2
+0	2	3	normal	backwards	6		
+0	2	3	normal	backwards	7		
+0	2	3	normal	backwards	100		
+0	2	3	normal	both	0	0	0
+0	2	3	normal	both	0.5	0.25	0
+0	2	3	normal	both	1	0.5	0
+0	2	3	normal	both	2	0	1
+0	2	3	normal	both	2.5	0.25	1
+0	2	3	normal	both	3	0.5	1
+0	2	3	normal	both	5	0.5	2
+0	2	3	normal	both	6	1	2
+0	2	3	normal	both	7	1	2
+0	2	3	normal	both	100	1	2
+0	2	3	reverse	none	0	1	0
+0	2	3	reverse	none	0.5	0.75	0
+0	2	3	reverse	none	1	0.5	0
+0	2	3	reverse	none	2	1	1
+0	2	3	reverse	none	2.5	0.75	1
+0	2	3	reverse	none	3	0.5	1
+0	2	3	reverse	none	5	0.5	2
+0	2	3	reverse	none	6		
+0	2	3	reverse	none	7		
+0	2	3	reverse	none	100		
+0	2	3	reverse	forwards	0	1	0
+0	2	3	reverse	forwards	0.5	0.75	0
+0	2	3	reverse	forwards	1	0.5	0
+0	2	3	reverse	forwards	2	1	1
+0	2	3	reverse	forwards	2.5	0.75	1
+0	2	3	reverse	forwards	3	0.5	1
+0	2	3	reverse	forwards	5	0.5	2
+0	2	3	reverse	forwards	6	0	2
+0	2	3	reverse	forwards	7	0	2
+0	2	3	reverse	forwards	100	0	2
+0	2	3	reverse	backwards	0	1	0
+0	2	3	reverse	backwards	0.5	0.75	0
+0	2	3	reverse	backwards	1	0.5	0
+0	2	3	reverse	backwards	2	1	1
+0	2	3	reverse	backwards	2.5	0.75	1
+0	2	3	reverse	backwards	3	0.5	1
+0	2	3	reverse	backwards	5	0.5	2
+0	2	3	reverse	backwards	6		
+0	2	3	reverse	backwards	7		
+0	2	3	reverse	backwards	100		
+0	2	3	reverse	both	0	1	0
+0	2	3	reverse	both	0.5	0.75	0
+0	2	3	reverse	both	1	0.5	0
+0	2	3	reverse	both	2	1	1
+0	2	3	reverse	both	2.5	0.75	1
+0	2	3	reverse	both	3	0.5	1
+0	2	3	reverse	both	5	0.5	2
+0	2	3	reverse	both	6	0	2
+0	2	3	reverse	both	7	0	2
+0	2	3	reverse	both	100	0	2
+0	2	3	alternate	none	0	0	0
+0	2	3	alternate	none	0.5	0.25	0
+0	2	3	alternate	none	1	0.5	0
+0	2	3	alternate	none	2	1	1
+0	2	3	alternate	none	2.5	0.75	1
+0	2	3	alternate	none	3	0.5	1
+0	2	3	alternate	none	5	0.5	2
+0	2	3	alternate	none	6		
+0	2	3	alternate	none	7		
+0	2	3	alternate	none	100		
+0	2	3	alternate	forwards	0	0	0
+0	2	3	alternate	forwards	0.5	0.25	0
+0	2	3	alternate	forwards	1	0.5	0
+0	2	3	alternate	forwards	2	1	1
+0	2	3	alternate	forwards	2.5	0.75	1
+0	2	3	alternate	forwards	3	0.5	1
+0	2	3	alternate	forwards	5	0.5	2
+0	2	3	alternate	forwards	6	1	2
+0	2	3	alternate	forwards	7	1	2
+0	2	3	alternate	forwards	100	1	2
+0	2	3	alternate	backwards	0	0	0
+0	2	3	alternate	backwards	0.5	0.25	0
+0	2	3	alternate	backwards	1	0.5	0
+0	2	3	alternate	backwards	2	1	1
+0	2	3	alternate	backwards	2.5	0.75	1
+0	2	3	alternate	backwards	3	0.5	1
+0	2	3	alternate	backwards	5	0.5	2
+0	2	3	alternate	backwards	6		
+0	2	3	alternate	backwards	7		
+0	2	3	alternate	backwards	100		
+0	2	3	alternate	both	0	0	0
+0	2	3	alternate	both	0.5	0.25	0
+0	2	3	alternate	both	1	0.5	0
+0	2	3	alternate	both	2	1	1
+0	2	3	alternate	both	2.5	0.75	1
+0	2	3	alternate	both	3	0.5	1
+0	2	3	alternate	both	5	0.5	2
+0	2	3	alternate	both	6	1	2
+0	2	3	alternate	both	7	1	2
+0	2	3	alternate	both	100	1	2
+0	2	3	alternate-reverse	none	0	1	0
+0	2	3	alternate-reverse	none	0.5	0.75	0
+0	2	3	alternate-reverse	none	1	0.5	0
+0	2	3	alternate-reverse	none	2	0	1
+0	2	3	alternate-reverse	none	2.5	0.25	1
+0	2	3	alternate-reverse	none	3	0.5	1
+0	2	3	alternate-reverse	none	5	0.5	2
+0	2	3	alternate-reverse	none	6		
+0	2	3	alternate-reverse	none	7		
+0	2	3	alternate-reverse	none	100		
+0	2	3	alternate-reverse	forwards	0	1	0
+0	2	3	alternate-reverse	forwards	0.5	0.75	0
+0	2	3	alternate-reverse	forwards	1	0.5	0
+0	2	3	alternate-reverse	forwards	2	0	1
+0	2	3	alternate-reverse	forwards	2.5	0.25	1
+0	2	3	alternate-reverse	forwards	3	0.5	1
+0	2	3	alternate-reverse	forwards	5	0.5	2
+0	2	3	alternate-reverse	forwards	6	0	2
+0	2	3	alternate-reverse	forwards	7	0	2
+0	2	3	alternate-reverse	forwards	100	0	2
+0	2	3	alternate-reverse	backwards	0	1	0
+0	2	3	alternate-reverse	backwards	0.5	0.75	0
+0	2	3	alternate-reverse	backwards	1	0.5	0
+0	2	3	alternate-reverse	backwards	2	0	1
+0	2	3	alternate-reverse	backwards	2.5	0.25	1
+0	2	3	alternate-reverse	backwards	3	0.5	1
+0	2	3	alternate-reverse	backwards	5	0.5	2
+0	2	3	alternate-reverse	backwards	6		
+0	2	3	alternate-reverse	backwards	7		
+0	2	3	alternate-reverse	backwards	100		
+0	2	3	alternate-reverse	both	0	1	0
+0	2	3	alternate-reverse	both	0.5	0.75	0
+0	2	3	alternate-reverse	both	1	0.5	0
+0	2	3	alternate-reverse	both	2	0	1
+0	2	3	alternate-reverse	both	2.5	0.25	1
+0	2	3	alternate-reverse	both	3	0.5	1
+0	2	3	alternate-reverse	both	5	0.5	2
+0	2	3	alternate-reverse	both	6	0	2
+0	2	3	alternate-reverse	both	7	0	2
+0	2	3	alternate-reverse	both	100	0	2
+0	2	infinite	normal	none	0	0	0
+0	2	infinite	normal	none	0.5	0.25	0
+0	2	infinite	normal	none	1	0.5	0
+0	2	infinite	normal	none	2	0	1
+0	2	infinite	normal	none	2.5	0.25	1
+0	2	infinite	normal	none	3	0.5	1
+0	2	infinite	normal	none	5	0.5	2
+0	2	infinite	normal	none	6	0	3
+0	2	infinite	normal	none	7	0.5	3
+0	2	infinite	normal	none	100	0	50
+0	2	infinite	normal	forwards	0	0	0
+0	2	infinite	normal	forwards	0.5	0.25	0
+0	2	infinite	normal	forwards	1	0.5	0
+0	2	infinite	normal	forwards	2	0	1
+0	2	infinite	normal	forwards	2.5	0.25	1
+0	2	infinite	normal	forwards	3	0.5	1
+0	2	infinite	normal	forwards	5	0.5	2
+0	2	infinite	normal	forwards	6	0	3
+0	2	infinite	normal	forwards	7	0.5	3
+0	2	infinite	normal	forwards	100	0	50
+0	2	infinite	normal	backwards	0	0	0
+0	2	infinite	normal	backwards	0.5	0.25	0
+0	2	infinite	normal	backwards	1	0.5	0
+0	2	infinite	normal	backwards	2	0	1
+0	2	infinite	normal	backwards	2.5	0.25	1
+0	2	infinite	normal	backwards	3	0.5	1
+0	2	infinite	normal	backwards	5	0.5	2
+0	2	infinite	normal	backwards	6	0	3
+0	2	infinite	normal	backwards	7	0.5	3
+0	2	infinite	normal	backwards	100	0	50
+0	2	infinite	normal	both	0	0	0
+0	2	infinite	normal	both	0.5	0.25	0
+0	2	infinite	normal	both	1	0.5	0
+0	2	infinite	normal	both	2	0	1
+0	2	infinite	normal	both	2.5	0.25	1
+0	2	infinite	normal	both	3	0.5	1
+0	2	infinite	normal	both	5	0.5	2
+0	2	infinite	normal	both	6	0	3
+0	2	infinite	normal	both	7	0.5	3
+0	2	infinite	normal	both	100	0	50
+0	2	infinite	reverse	none	0	1	0
+0	2	infinite	reverse	none	0.5	0.75	0
+0	2	infinite	reverse	none	1	0.5	0
+0	2	infinite	reverse	none	2	1	1
+0	2	infinite	reverse	none	2.5	0.75	1
+0	2	infinite	reverse	none	3	0.5	1
+0	2	infinite	reverse	none	5	0.5	2
+0	2	infinite	reverse	none	6	1	3
+0	2	infinite	reverse	none	7	0.5	3
+0	2	infinite	reverse	none	100	1	50
+0	2	infinite	reverse	forwards	0	1	0
+0	2	infinite	reverse	forwards	0.5	0.75	0
+0	2	infinite	reverse	forwards	1	0.5	0
+0	2	infinite	reverse	forwards	2	1	1
+0	2	infinite	reverse	forwards	2.5	0.75	1
+0	2	infinite	reverse	forwards	3	0.5	1
+0	2	infinite	reverse	forwards	5	0.5	2
+0	2	infinite	reverse	forwards	6	1	3
+0	2	infinite	reverse	forwards	7	0.5	3
+0	2	infinite	reverse	forwards	100	1	50
+0	2	infinite	reverse	backwards	0	1	0
+0	2	infinite	reverse	backwards	0.5	0.75	0
+0	2	infinite	reverse	backwards	1	0.5	0
+0	2	infinite	reverse	backwards	2	1	1
+0	2	infinite	reverse	backwards	2.5	0.75	1
+0	2	infinite	reverse	backwards	3	0.5	1
+0	2	infinite	reverse	backwards	5	0.5	2
+0	2	infinite	reverse	backwards	6	1	3
+0	2	infinite	reverse	backwards	7	0.5	3
+0	2	infinite	reverse	backwards	100	1	50
+0	2	infinite	reverse	both	0	1	0
+0	2	infinite	reverse	both	0.5	0.75	0
+0	2	infinite	reverse	both	1	0.5	0
+0	2	infinite	reverse	both	2	1	1
+0	2	infinite	reverse	both	2.5	0.75	1
+0	2	infinite	reverse	both	3	0.5	1
+0	2	infinite	reverse	both	5	0.5	2
+0	2	infinite	reverse	both	6	1	3
+0	2	infinite	reverse	both	7	0.5	3
+0	2	infinite	reverse	both	100	1	50
+0	2	infinite	alternate	none	0	0	0
+0	2	infinite	alternate	none	0.5	0.25	0
+0	2	infinite	alternate	none	1	0.5	0
+0	2	infinite	alternate	none	2	1	1
+0	2	infinite	alternate	none	2.5	0.75	1
+0	2	infinite	alternate	none	3	0.5	1
+0	2	infinite	alternate	none	5	0.5	2
+0	2	infinite	alternate	none	6	1	3
+0	2	infinite	alternate	none	7	0.5	3
+0	2	infinite	alternate	none	100	0	50
+0	2	infinite	alternate	forwards	0	0	0
+0	2	infinite	alternate	forwards	0.5	0.25	0
+0	2	infinite	alternate	forwards	1	0.5	0
+0	2	infinite	alternate	forwards	2	1	1
+0	2	infinite	alternate	forwards	2.5	0.75	1
+0	2	infinite	alternate	forwards	3	0.5	1
+0	2	infinite	alternate	forwards	5	0.5	2
+0	2	infinite	alternate	forwards	6	1	3
+0	2	infinite	alternate	forwards	7	0.5	3
+0	2	infinite	alternate	forwards	100	0	50
+0	2	infinite	alternate	backwards	0	0	0
+0	2	infinite	alternate	backwards	0.5	0.25	0
+0	2	infinite	alternate	backwards	1	0.5	0
+0	2	infinite	alternate	backwards	2	1	1
+0	2	infinite	alternate	backwards	2.5	0.75	1
+0	2	infinite	alternate	backwards	3	0.5	1
+0	2	infinite	alternate	backwards	5	0.5	2
+0	2	infinite	alternate	backwards	6	1	3
+0	2	infinite	alternate	backwards	7	0.5	3
+0	2	infinite	alternate	backwards	100	0	50
+0	2	infinite	alternate	both	0	0	0
+0	2	infinite	alternate	both	0.5	0.25	0
+0	2	infinite	alternate	both	1	0.5	0
+0	2	infinite	alternate	both	2	1	1
+0	2	infinite	alternate	both	2.5	0.75	1
+0	2	infinite	alternate	both	3	0.5	1
+0	2	infinite	alternate	both	5	0.5	2
+0	2	infinite	alternate	both	6	1	3
+0	2	infinite	alternate	both	7	0.5	3
+0	2	infinite	alternate	both	100	0	50
+0	2	infinite	alternate-reverse	none	0	1	0
+0	2	infinite	alternate-reverse	none	0.5	0.75	0
+0	2	infinite	alternate-reverse	none	1	0.5	0
+0	2	infinite	alternate-reverse	none	2	0	1
+0	2	infinite	alternate-reverse	none	2.5	0.25	1
+0	2	infinite	alternate-reverse	none	3	0.5	1
+0	2	infinite	alternate-reverse	none	5	0.5	2
+0	2	infinite	alternate-reverse	none	6	0	3
+0	2	infinite	alternate-reverse	none	7	0.5	3
+0	2	infinite	alternate-reverse	none	100	1	50
+0	2	infinite	alternate-reverse	forwards	0	1	0
+0	2	infinite	alternate-reverse	forwards	0.5	0.75	0
+0	2	infinite	alternate-reverse	forwards	1	0.5	0
+0	2	infinite	alternate-reverse	forwards	2	0	1
+0	2	infinite	alternate-reverse	forwards	2.5	0.25	1
+0	2	infinite	alternate-reverse	forwards	3	0.5	1
+0	2	infinite	alternate-reverse	forwards	5	0.5	2
+0	2	infinite	alternate-reverse	forwards	6	0	3
+0	2	infinite	alternate-reverse	forwards	7	0.5	3
+0	2	infinite	alternate-reverse	forwards	100	1	50
+0	2	infinite	alternate-reverse	backwards	0	1	0
+0	2	infinite	alternate-reverse	backwards	0.5	0.75	0
+0	2	infinite	alternate-reverse	backwards	1	0.5	0
+0	2	infinite	alternate-reverse	backwards	2	0	1
+0	2	infinite	alternate-reverse	backwards	2.5	0.25	1
+0	2	infinite	alternate-reverse	backwards	3	0.5	1
+0	2	infinite	alternate-reverse	backwards	5	0.5	2
+0	2	infinite	alternate-reverse	backwards	6	0	3
+0	2	infinite	alternate-reverse	backwards	7	0.5	3
+0	2	infinite	alternate-reverse	backwards	100	1	50
+0	2	infinite	alternate-reverse	both	0	1	0
+0	2	infinite	alternate-reverse	both	0.5	0.75	0
+0	2	infinite	alternate-reverse	both	1	0.5	0
+0	2	infinite	alternate-reverse	both	2	0	1
+0	2	infinite	alternate-reverse	both	2.5	0.25	1
+0	2	infinite	alternate-reverse	both	3	0.5	1
+0	2	infinite	alternate-reverse	both	5	0.5	2
+0	2	infinite	alternate-reverse	both	6	0	3
+0	2	infinite	alternate-reverse	both	7	0.5	3
+0	2	infinite	alternate-reverse	both	100	1	50
+1	0	0	normal	none	0		
+1	0	0	normal	none	0.5		
+1	0	0	normal	none	1		
+1	0	0	normal	none	2		
+1	0	0	normal	none	2.5		
+1	0	0	normal	none	3		
+1	0	0	normal	none	5		
+1	0	0	normal	none	6		
+1	0	0	normal	none	7		
+1	0	0	normal	none	100		
+1	0	0	normal	forwards	0		
+1	0	0	normal	forwards	0.5		
+1	0	0	normal	forwards	1	0	0
+1	0	0	normal	forwards	2	0	0
+1	0	0	normal	forwards	2.5	0	0
+1	0	0	normal	forwards	3	0	0
+1	0	0	normal	forwards	5	0	0
+1	0	0	normal	forwards	6	0	0
+1	0	0	normal	forwards	7	0	0
+1	0	0	normal	forwards	100	0	0
+1	0	0	normal	backwards	0	0	0
+1	0	0	normal	backwards	0.5	0	0
+1	0	0	normal	backwards	1		
+1	0	0	normal	backwards	2		
+1	0	0	normal	backwards	2.5		
+1	0	0	normal	backwards	3		
+1	0	0	normal	backwards	5		
+1	0	0	normal	backwards	6		
+1	0	0	normal	backwards	7		
+1	0	0	normal	backwards	100		
+1	0	0	normal	both	0	0	0
+1	0	0	normal	both	0.5	0	0
+1	0	0	normal	both	1	0	0
+1	0	0	normal	both	2	0	0
+1	0	0	normal	both	2.5	0	0
+1	0	0	normal	both	3	0	0
+1	0	0	normal	both	5	0	0
+1	0	0	normal	both	6	0	0
+1	0	0	normal	both	7	0	0
+1	0	0	normal	both	100	0	0
+1	0	0	reverse	none	0		
+1	0	0	reverse	none	0.5		
+1	0	0	reverse	none	1		
+1	0	0	reverse	none	2		
+1	0	0	reverse	none	2.5		
+1	0	0	reverse	none	3		
+1	0	0	reverse	none	5		
+1	0	0	reverse	none	6		
+1	0	0	reverse	none	7		
+1	0	0	reverse	none	100		
+1	0	0	reverse	forwards	0		
+1	0	0	reverse	forwards	0.5		
+1	0	0	reverse	forwards	1	1	0
+1	0	0	reverse	forwards	2	1	0
+1	0	0	reverse	forwards	2.5	1	0
+1	0	0	reverse	forwards	3	1	0
+1	0	0	reverse	forwards	5	1	0
+1	0	0	reverse	forwards	6	1	0
+1	0	0	reverse	forwards	7	1	0
+1	0	0	reverse	forwards	100	1	0
+1	0	0	reverse	backwards	0	1	0
+1	0	0	reverse	backwards	0.5	1	0
+1	0	0	reverse	backwards	1		
+1	0	0	reverse	backwards	2		
+1	0	0	reverse	backwards	2.5		
+1	0	0	reverse	backwards	3		
+1	0	0	reverse	backwards	5		
+1	0	0	reverse	backwards	6		
+1	0	0	reverse	backwards	7		
+1	0	0	reverse	backwards	100		
+1	0	0	reverse	both	0	1	0
+1	0	0	reverse	both	0.5	1	0
+1	0	0	reverse	both	1	1	0
+1	0	0	reverse	both	2	1	0
+1	0	0	reverse	both	2.5	1	0
+1	0	0	reverse	both	3	1	0
+1	0	0	reverse	both	5	1	0
+1	0	0	reverse	both	6	1	0
+1	0	0	reverse	both	7	1	0
+1	0	0	reverse	both	100	1	0
+1	0	0	alternate	none	0		
+1	0	0	alternate	none	0.5		
+1	0	0	alternate	none	1		
+1	0	0	alternate	none	2		
+1	0	0	alternate	none	2.5		
+1	0	0	alternate	none	3		
+1	0	0	alternate	none	5		
+1	0	0	alternate	none	6		
+1	0	0	alternate	none	7		
+1	0	0	alternate	none	100		
+1	0	0	alternate	forwards	0		
+1	0	0	alternate	forwards	0.5		
+1	0	0	alternate	forwards	1	0	0
+1	0	0	alternate	forwards	2	0	0
+1	0	0	alternate	forwards	2.5	0	0
+1	0	0	alternate	forwards	3	0	0
+1	0	0	alternate	forwards	5	0	0
+1	0	0	alternate	forwards	6	0	0
+1	0	0	alternate	forwards	7	0	0
+1	0	0	alternate	forwards	100	0	0
+1	0	0	alternate	backwards	0	0	0
+1	0	0	alternate	backwards	0.5	0	0
+1	0	0	alternate	backwards	1		
+1	0	0	alternate	backwards	2		
+1	0	0	alternate	backwards	2.5		
+1	0	0	alternate	backwards	3		
+1	0	0	alternate	backwards	5		
+1	0	0	alternate	backwards	6		
+1	0	0	alternate	backwards	7		
+1	0	0	alternate	backwards	100		
+1	0	0	alternate	both	0	0	0
+1	0	0	alternate	both	0.5	0	0
+1	0	0	alternate	both	1	0	0
+1	0	0	alternate	both	2	0	0
+1	0	0	alternate	both	2.5	0	0
+1	0	0	alternate	both	3	0	0
+1	0	0	alternate	both	5	0	0
+1	0	0	alternate	both	6	0	0
+1	0	0	alternate	both	7	0	0
+1	0	0	alternate	both	100	0	0
+1	0	0	alternate-reverse	none	0		
+1	0	0	alternate-reverse	none	0.5		
+1	0	0	alternate-reverse	none	1		
+1	0	0	alternate-reverse	none	2		
+1	0	0	alternate-reverse	none	2.5		
+1	0	0	alternate-reverse	none	3		
+1	0	0	alternate-reverse	none	5		
+1	0	0	alternate-reverse	none	6		
+1	0	0	alternate-reverse	none	7		
+1	0	0	alternate-reverse	none	100		
+1	0	0	alternate-reverse	forwards	0		
+1	0	0	alternate-reverse	forwards	0.5		
+1	0	0	alternate-reverse	forwards	1	1	0
+1	0	0	alternate-reverse	forwards	2	1	0
+1	0	0	alternate-reverse	forwards	2.5	1	0
+1	0	0	alternate-reverse	forwards	3	1	0
+1	0	0	alternate-reverse	forwards	5	1	0
+1	0	0	alternate-reverse	forwards	6	1	0
+1	0	0	alternate-reverse	forwards	7	1	0
+1	0	0	alternate-reverse	forwards	100	1	0
+1	0	0	alternate-reverse	backwards	0	1	0
+1	0	0	alternate-reverse	backwards	0.5	1	0
+1	0	0	alternate-reverse	backwards	1		
+1	0	0	alternate-reverse	backwards	2		
+1	0	0	alternate-reverse	backwards	2.5		
+1	0	0	alternate-reverse	backwards	3		
+1	0	0	alternate-reverse	backwards	5		
+1	0	0	alternate-reverse	backwards	6		
+1	0	0	alternate-reverse	backwards	7		
+1	0	0	alternate-reverse	backwards	100		
+1	0	0	alternate-reverse	both	0	1	0
+1	0	0	alternate-reverse	both	0.5	1	0
+1	0	0	alternate-reverse	both	1	1	0
+1	0	0	alternate-reverse	both	2	1	0
+1	0	0	alternate-reverse	both	2.5	1	0
+1	0	0	alternate-reverse	both	3	1	0
+1	0	0	alternate-reverse	both	5	1	0
+1	0	0	alternate-reverse	both	6	1	0
+1	0	0	alternate-reverse	both	7	1	0
+1	0	0	alternate-reverse	both	100	1	0
+1	0	1	normal	none	0		
+1	0	1	normal	none	0.5		
+1	0	1	normal	none	1		
+1	0	1	normal	none	2		
+1	0	1	normal	none	2.5		
+1	0	1	normal	none	3		
+1	0	1	normal	none	5		
+1	0	1	normal	none	6		
+1	0	1	normal	none	7		
+1	0	1	normal	none	100		
+1	0	1	normal	forwards	0		
+1	0	1	normal	forwards	0.5		
+1	0	1	normal	forwards	1	1	0
+1	0	1	normal	forwards	2	1	0
+1	0	1	normal	forwards	2.5	1	0
+1	0	1	normal	forwards	3	1	0
+1	0	1	normal	forwards	5	1	0
+1	0	1	normal	forwards	6	1	0
+1	0	1	normal	forwards	7	1	0
+1	0	1	normal	forwards	100	1	0
+1	0	1	normal	backwards	0	0	0
+1	0	1	normal	backwards	0.5	0	0
+1	0	1	normal	backwards	1		
+1	0	1	normal	backwards	2		
+1	0	1	normal	backwards	2.5		
+1	0	1	normal	backwards	3		
+1	0	1	normal	backwards	5		
+1	0	1	normal	backwards	6		
+1	0	1	normal	backwards	7		
+1	0	1	normal	backwards	100		
+1	0	1	normal	both	0	0	0
+1	0	1	normal	both	0.5	0	0
+1	0	1	normal	both	1	1	0
+1	0	1	normal	both	2	1	0
+1	0	1	normal	both	2.5	1	0
+1	0	1	normal	both	3	1	0
+1	0	1	normal	both	5	1	0
+1	0	1	normal	both	6	1	0
+1	0	1	normal	both	7	1	0
+1	0	1	normal	both	100	1	0
+1	0	1	reverse	none	0		
+1	0	1	reverse	none	0.5		
+1	0	1	reverse	none	1		
+1	0	1	reverse	none	2		
+1	0	1	reverse	none	2.5		
+1	0	1	reverse	none	3		
+1	0	1	reverse	none	5		
+1	0	1	reverse	none	6		
+1	0	1	reverse	none	7		
+1	0	1	reverse	none	100		
+1	0	1	reverse	forwards	0		
+1	0	1	reverse	forwards	0.5		
+1	0	1	reverse	forwards	1	0	0
+1	0	1	reverse	forwards	2	0	0
+1	0	1	reverse	forwards	2.5	0	0
+1	0	1	reverse	forwards	3	0	0
+1	0	1	reverse	forwards	5	0	0
+1	0	1	reverse	forwards	6	0	0
+1	0	1	reverse	forwards	7	0	0
+1	0	1	reverse	forwards	100	0	0
+1	0	1	reverse	backwards	0	1	0
+1	0	1	reverse	backwards	0.5	1	0
+1	0	1	reverse	backwards	1		
+1	0	1	reverse	backwards	2		
+1	0	1	reverse	backwards	2.5		
+1	0	1	reverse	backwards	3		
+1	0	1	reverse	backwards	5		
+1	0	1	reverse	backwards	6		
+1	0	1	reverse	backwards	7		
+1	0	1	reverse	backwards	100		
+1	0	1	reverse	both	0	1	0
+1	0	1	reverse	both	0.5	1	0
+1	0	1	reverse	both	1	0	0
+1	0	1	reverse	both	2	0	0
+1	0	1	reverse	both	2.5	0	0
+1	0	1	reverse	both	3	0	0
+1	0	1	reverse	both	5	0	0
+1	0	1	reverse	both	6	0	0
+1	0	1	reverse	both	7	0	0
+1	0	1	reverse	both	100	0	0
+1	0	1	alternate	none	0		
+1	0	1	alternate	none	0.5		
+1	0	1	alternate	none	1		
+1	0	1	alternate	none	2		
+1	0	1	alternate	none	2.5		
+1	0	1	alternate	none	3		
+1	0	1	alternate	none	5		
+1	0	1	alternate	none	6		
+1	0	1	alternate	none	7		
+1	0	1	alternate	none	100		
+1	0	1	alternate	forwards	0		
+1	0	1	alternate	forwards	0.5		
+1	0	1	alternate	forwards	1	1	0
+1	0	1	alternate	forwards	2	1	0
+1	0	1	alternate	forwards	2.5	1	0
+1	0	1	alternate	forwards	3	1	0
+1	0	1	alternate	forwards	5	1	0
+1	0	1	alternate	forwards	6	1	0
+1	0	1	alternate	forwards	7	1	0
+1	0	1	alternate	forwards	100	1	0
+1	0	1	alternate	backwards	0	0	0
+1	0	1	alternate	backwards	0.5	0	0
+1	0	1	alternate	backwards	1		
+1	0	1	alternate	backwards	2		
+1	0	1	alternate	backwards	2.5		
+1	0	1	alternate	backwards	3		
+1	0	1	alternate	backwards	5		
+1	0	1	alternate	backwards	6		
+1	0	1	alternate	backwards	7		
+1	0	1	alternate	backwards	100		
+1	0	1	alternate	both	0	0	0
+1	0	1	alternate	both	0.5	0	0
+1	0	1	alternate	both	1	1	0
+1	0	1	alternate	both	2	1	0
+1	0	1	alternate	both	2.5	1	0
+1	0	1	alternate	both	3	1	0
+1	0	1	alternate	both	5	1	0
+1	0	1	alternate	both	6	1	0
+1	0	1	alternate	both	7	1	0
+1	0	1	alternate	both	100	1	0
+1	0	1	alternate-reverse	none	0		
+1	0	1	alternate-reverse	none	0.5		
+1	0	1	alternate-reverse	none	1		
+1	0	1	alternate-reverse	none	2		
+1	0	1	alternate-reverse	none	2.5		
+1	0	1	alternate-reverse	none	3		
+1	0	1	alternate-reverse	none	5		
+1	0	1	alternate-reverse	none	6		
+1	0	1	alternate-reverse	none	7		
+1	0	1	alternate-reverse	none	100		
+1	0	1	alternate-reverse	forwards	0		
+1	0	1	alternate-reverse	forwards	0.5		
+1	0	1	alternate-reverse	forwards	1	0	0
+1	0	1	alternate-reverse	forwards	2	0	0
+1	0	1	alternate-reverse	forwards	2.5	0	0
+1	0	1	alternate-reverse	forwards	3	0	0
+1	0	1	alternate-reverse	forwards	5	0	0
+1	0	1	alternate-reverse	forwards	6	0	0
+1	0	1	alternate-reverse	forwards	7	0	0
+1	0	1	alternate-reverse	forwards	100	0	0
+1	0	1	alternate-reverse	backwards	0	1	0
+1	0	1	alternate-reverse	backwards	0.5	1	0
+1	0	1	alternate-reverse	backwards	1		
+1	0	1	alternate-reverse	backwards	2		
+1	0	1	alternate-reverse	backwards	2.5		
+1	0	1	alternate-reverse	backwards	3		
+1	0	1	alternate-reverse	backwards	5		
+1	0	1	alternate-reverse	backwards	6		
+1	0	1	alternate-reverse	backwards	7		
+1	0	1	alternate-reverse	backwards	100		
+1	0	1	alternate-reverse	both	0	1	0
+1	0	1	alternate-reverse	both	0.5	1	0
+1	0	1	alternate-reverse	both	1	0	0
+1	0	1	alternate-reverse	both	2	0	0
+1	0	1	alternate-reverse	both	2.5	0	0
+1	0	1	alternate-reverse	both	3	0	0
+1	0	1	alternate-reverse	both	5	0	0
+1	0	1	alternate-reverse	both	6	0	0
+1	0	1	alternate-reverse	both	7	0	0
+1	0	1	alternate-reverse	both	100	0	0
+1	0	2.5	normal	none	0		
+1	0	2.5	normal	none	0.5		
+1	0	2.5	normal	none	1		
+1	0	2.5	normal	none	2		
+1	0	2.5	normal	none	2.5		
+1	0	2.5	normal	none	3		
+1	0	2.5	normal	none	5		
+1	0	2.5	normal	none	6		
+1	0	2.5	normal	none	7		
+1	0	2.5	normal	none	100		
+1	0	2.5	normal	forwards	0		
+1	0	2.5	normal	forwards	0.5		
+1	0	2.5	normal	forwards	1	0.5	2
+1	0	2.5	normal	forwards	2	0.5	2
+1	0	2.5	normal	forwards	2.5	0.5	2
+1	0	2.5	normal	forwards	3	0.5	2
+1	0	2.5	normal	forwards	5	0.5	2
+1	0	2.5	normal	forwards	6	0.5	2
+1	0	2.5	normal	forwards	7	0.5	2
+1	0	2.5	normal	forwards	100	0.5	2
+1	0	2.5	normal	backwards	0	0	0
+1	0	2.5	normal	backwards	0.5	0	0
+1	0	2.5	normal	backwards	1		
+1	0	2.5	normal	backwards	2		
+1	0	2.5	normal	backwards	2.5		
+1	0	2.5	normal	backwards	3		
+1	0	2.5	normal	backwards	5		
+1	0	2.5	normal	backwards	6		
+1	0	2.5	normal	backwards	7		
+1	0	2.5	normal	backwards	100		
+1	0	2.5	normal	both	0	0	0
+1	0	2.5	normal	both	0.5	0	0
+1	0	2.5	normal	both	1	0.5	2
+1	0	2.5	normal	both	2	0.5	2
+1	0	2.5	normal	both	2.5	0.5	2
+1	0	2.5	normal	both	3	0.5	2
+1	0	2.5	normal	both	5	0.5	2
+1	0	2.5	normal	both	6	0.5	2
+1	0	2.5	normal	both	7	0.5	2
+1	0	2.5	normal	both	100	0.5	2
+1	0	2.5	reverse	none	0		
+1	0	2.5	reverse	none	0.5		
+1	0	2.5	reverse	none	1		
+1	0	2.5	reverse	none	2		
+1	0	2.5	reverse	none	2.5		
+1	0	2.5	reverse	none	3		
+1	0	2.5	reverse	none	5		
+1	0	2.5	reverse	none	6		
+1	0	2.5	reverse	none	7		
+1	0	2.5	reverse	none	100		
+1	0	2.5	reverse	forwards	0		
+1	0	2.5	reverse	forwards	0.5		
+1	0	2.5	reverse	forwards	1	0.5	2
+1	0	2.5	reverse	forwards	2	0.5	2
+1	0	2.5	reverse	forwards	2.5	0.5	2
+1	0	2.5	reverse	forwards	3	0.5	2
+1	0	2.5	reverse	forwards	5	0.5	2
+1	0	2.5	reverse	forwards	6	0.5	2
+1	0	2.5	reverse	forwards	7	0.5	2
+1	0	2.5	reverse	forwards	100	0.5	2
+1	0	2.5	reverse	backwards	0	1	0
+1	0	2.5	reverse	backwards	0.5	1	0
+1	0	2.5	reverse	backwards	1		
+1	0	2.5	reverse	backwards	2		
+1	0	2.5	reverse	backwards	2.5		
+1	0	2.5	reverse	backwards	3		
+1	0	2.5	reverse	backwards	5		
+1	0	2.5	reverse	backwards	6		
+1	0	2.5	reverse	backwards	7		
+1	0	2.5	reverse	backwards	100		
+1	0	2.5	reverse	both	0	1	0
+1	0	2.5	reverse	both	0.5	1	0
+1	0	2.5	reverse	both	1	0.5	2
+1	0	2.5	reverse	both	2	0.5	2
+1	0	2.5	reverse	both	2.5	0.5	2
+1	0	2.5	reverse	both	3	0.5	2
+1	0	2.5	reverse	both	5	0.5	2
+1	0	2.5	reverse	both	6	0.5	2
+1	0	2.5	reverse	both	7	0.5	2
+1	0	2.5	reverse	both	100	0.5	2
+1	0	2.5	alternate	none	0		
+1	0	2.5	alternate	none	0.5		
+1	0	2.5	alternate	none	1		
+1	0	2.5	alternate	none	2		
+1	0	2.5	alternate	none	2.5		
+1	0	2.5	alternate	none	3		
+1	0	2.5	alternate	none	5		
+1	0	2.5	alternate	none	6		
+1	0	2.5	alternate	none	7		
+1	0	2.5	alternate	none	100		
+1	0	2.5	alternate	forwards	0		
+1	0	2.5	alternate	forwards	0.5		
+1	0	2.5	alternate	forwards	1	0.5	2
+1	0	2.5	alternate	forwards	2	0.5	2
+1	0	2.5	alternate	forwards	2.5	0.5	2
+1	0	2.5	alternate	forwards	3	0.5	2
+1	0	2.5	alternate	forwards	5	0.5	2
+1	0	2.5	alternate	forwards	6	0.5	2
+1	0	2.5	alternate	forwards	7	0.5	2
+1	0	2.5	alternate	forwards	100	0.5	2
+1	0	2.5	alternate	backwards	0	0	0
+1	0	2.5	alternate	backwards	0.5	0	0
+1	0	2.5	alternate	backwards	1		
+1	0	2.5	alternate	backwards	2		
+1	0	2.5	alternate	backwards	2.5		
+1	0	2.5	alternate	backwards	3		
+1	0	2.5	alternate	backwards	5		
+1	0	2.5	alternate	backwards	6		
+1	0	2.5	alternate	backwards	7		
+1	0	2.5	alternate	backwards	100		
+1	0	2.5	alternate	both	0	0	0
+1	0	2.5	alternate	both	0.5	0	0
+1	0	2.5	alternate	both	1	0.5	2
+1	0	2.5	alternate	both	2	0.5	2
+1	0	2.5	alternate	both	2.5	0.5	2
+1	0	2.5	alternate	both	3	0.5	2
+1	0	2.5	alternate	both	5	0.5	2
+1	0	2.5	alternate	both	6	0.5	2
+1	0	2.5	alternate	both	7	0.5	2
+1	0	2.5	alternate	both	100	0.5	2
+1	0	2.5	alternate-reverse	none	0		
+1	0	2.5	alternate-reverse	none	0.5		
+1	0	2.5	alternate-reverse	none	1		
+1	0	2.5	alternate-reverse	none	2		
+1	0	2.5	alternate-reverse	none	2.5		
+1	0	2.5	alternate-reverse	none	3		
+1	0	2.5	alternate-reverse	none	5		
+1	0	2.5	alternate-reverse	none	6		
+1	0	2.5	alternate-reverse	none	7		
+1	0	2.5	alternate-reverse	none	100		
+1	0	2.5	alternate-reverse	forwards	0		
+1	0	2.5	alternate-reverse	forwards	0.5		
+1	0	2.5	alternate-reverse	forwards	1	0.5	2
+1	0	2.5	alternate-reverse	forwards	2	0.5	2
+1	0	2.5	alternate-reverse	forwards	2.5	0.5	2
+1	0	2.5	alternate-reverse	forwards	3	0.5	2
+1	0	2.5	alternate-reverse	forwards	5	0.5	2
+1	0	2.5	alternate-reverse	forwards	6	0.5	2
+1	0	2.5	alternate-reverse	forwards	7	0.5	2
+1	0	2.5	alternate-reverse	forwards	100	0.5	2
+1	0	2.5	alternate-reverse	backwards	0	1	0
+1	0	2.5	alternate-reverse	backwards	0.5	1	0
+1	0	2.5	alternate-reverse	backwards	1		
+1	0	2.5	alternate-reverse	backwards	2		
+1	0	2.5	alternate-reverse	backwards	2.5		
+1	0	2.5	alternate-reverse	backwards	3		
+1	0	2.5	alternate-reverse	backwards	5		
+1	0	2.5	alternate-reverse	backwards	6		
+1	0	2.5	alternate-reverse	backwards	7		
+1	0	2.5	alternate-reverse	backwards	100		
+1	0	2.5	alternate-reverse	both	0	1	0
+1	0	2.5	alternate-reverse	both	0.5	1	0
+1	0	2.5	alternate-reverse	both	1	0.5	2
+1	0	2.5	alternate-reverse	both	2	0.5	2
+1	0	2.5	alternate-reverse	both	2.5	0.5	2
+1	0	2.5	alternate-reverse	both	3	0.5	2
+1	0	2.5	alternate-reverse	both	5	0.5	2
+1	0	2.5	alternate-reverse	both	6	0.5	2
+1	0	2.5	alternate-reverse	both	7	0.5	2
+1	0	2.5	alternate-reverse	both	100	0.5	2
+1	0	3	normal	none	0		
+1	0	3	normal	none	0.5		
+1	0	3	normal	none	1		
+1	0	3	normal	none	2		
+1	0	3	normal	none	2.5		
+1	0	3	normal	none	3		
+1	0	3	normal	none	5		
+1	0	3	normal	none	6		
+1	0	3	normal	none	7		
+1	0	3	normal	none	100		
+1	0	3	normal	forwards	0		
+1	0	3	normal	forwards	0.5		
+1	0	3	normal	forwards	1	1	2
+1	0	3	normal	forwards	2	1	2
+1	0	3	normal	forwards	2.5	1	2
+1	0	3	normal	forwards	3	1	2
+1	0	3	normal	forwards	5	1	2
+1	0	3	normal	forwards	6	1	2
+1	0	3	normal	forwards	7	1	2
+1	0	3	normal	forwards	100	1	2
+1	0	3	normal	backwards	0	0	0
+1	0	3	normal	backwards	0.5	0	0
+1	0	3	normal	backwards	1		
+1	0	3	normal	backwards	2		
+1	0	3	normal	backwards	2.5		
+1	0	3	normal	backwards	3		
+1	0	3	normal	backwards	5		
+1	0	3	normal	backwards	6		
+1	0	3	normal	backwards	7		
+1	0	3	normal	backwards	100		
+1	0	3	normal	both	0	0	0
+1	0	3	normal	both	0.5	0	0
+1	0	3	normal	both	1	1	2
+1	0	3	normal	both	2	1	2
+1	0	3	normal	both	2.5	1	2
+1	0	3	normal	both	3	1	2
+1	0	3	normal	both	5	1	2
+1	0	3	normal	both	6	1	2
+1	0	3	normal	both	7	1	2
+1	0	3	normal	both	100	1	2
+1	0	3	reverse	none	0		
+1	0	3	reverse	none	0.5		
+1	0	3	reverse	none	1		
+1	0	3	reverse	none	2		
+1	0	3	reverse	none	2.5		
+1	0	3	reverse	none	3		
+1	0	3	reverse	none	5		
+1	0	3	reverse	none	6		
+1	0	3	reverse	none	7		
+1	0	3	reverse	none	100		
+1	0	3	reverse	forwards	0		
+1	0	3	reverse	forwards	0.5		
+1	0	3	reverse	forwards	1	0	2
+1	0	3	reverse	forwards	2	0	2
+1	0	3	reverse	forwards	2.5	0	2
+1	0	3	reverse	forwards	3	0	2
+1	0	3	reverse	forwards	5	0	2
+1	0	3	reverse	forwards	6	0	2
+1	0	3	reverse	forwards	7	0	2
+1	0	3	reverse	forwards	100	0	2
+1	0	3	reverse	backwards	0	1	0
+1	0	3	reverse	backwards	0.5	1	0
+1	0	3	reverse	backwards	1		
+1	0	3	reverse	backwards	2		
+1	0	3	reverse	backwards	2.5		
+1	0	3	reverse	backwards	3		
+1	0	3	reverse	backwards	5		
+1	0	3	reverse	backwards	6		
+1	0	3	reverse	backwards	7		
+1	0	3	reverse	backwards	100		
+1	0	3	reverse	both	0	1	0
+1	0	3	reverse	both	0.5	1	0
+1	0	3	reverse	both	1	0	2
+1	0	3	reverse	both	2	0	2
+1	0	3	reverse	both	2.5	0	2
+1	0	3	reverse	both	3	0	2
+1	0	3	reverse	both	5	0	2
+1	0	3	reverse	both	6	0	2
+1	0	3	reverse	both	7	0	2
+1	0	3	reverse	both	100	0	2
+1	0	3	alternate	none	0		
+1	0	3	alternate	none	0.5		
+1	0	3	alternate	none	1		
+1	0	3	alternate	none	2		
+1	0	3	alternate	none	2.5		
+1	0	3	alternate	none	3		
+1	0	3	alternate	none	5		
+1	0	3	alternate	none	6		
+1	0	3	alternate	none	7		
+1	0	3	alternate	none	100		
+1	0	3	alternate	forwards	0		
+1	0	3	alternate	forwards	0.5		
+1	0	3	alternate	forwards	1	1	2
+1	0	3	alternate	forwards	2	1	2
+1	0	3	alternate	forwards	2.5	1	2
+1	0	3	alternate	forwards	3	1	2
+1	0	3	alternate	forwards	5	1	2
+1	0	3	alternate	forwards	6	1	2
+1	0	3	alternate	forwards	7	1	2
+1	0	3	alternate	forwards	100	1	2
+1	0	3	alternate	backwards	0	0	0
+1	0	3	alternate	backwards	0.5	0	0
+1	0	3	alternate	backwards	1		
+1	0	3	alternate	backwards	2		
+1	0	3	alternate	backwards	2.5		
+1	0	3	alternate	backwards	3		
+1	0	3	alternate	backwards	5		
+1	0	3	alternate	backwards	6		
+1	0	3	alternate	backwards	7		
+1	0	3	alternate	backwards	100		
+1	0	3	alternate	both	0	0	0
+1	0	3	alternate	both	0.5	0	0
+1	0	3	alternate	both	1	1	2
+1	0	3	alternate	both	2	1	2
+1	0	3	alternate	both	2.5	1	2
+1	0	3	alternate	both	3	1	2
+1	0	3	alternate	both	5	1	2
+1	0	3	alternate	both	6	1	2
+1	0	3	alternate	both	7	1	2
+1	0	3	alternate	both	100	1	2
+1	0	3	alternate-reverse	none	0		
+1	0	3	alternate-reverse	none	0.5		
+1	0	3	alternate-reverse	none	1		
+1	0	3	alternate-reverse	none	2		
+1	0	3	alternate-reverse	none	2.5		
+1	0	3	alternate-reverse	none	3		
+1	0	3	alternate-reverse	none	5		
+1	0	3	alternate-reverse	none	6		
+1	0	3	alternate-reverse	none	7		
+1	0	3	alternate-reverse	none	100		
+1	0	3	alternate-reverse	forwards	0		
+1	0	3	alternate-reverse	forwards	0.5		
+1	0	3	alternate-reverse	forwards	1	0	2
+1	0	3	alternate-reverse	forwards	2	0	2
+1	0	3	alternate-reverse	forwards	2.5	0	2
+1	0	3	alternate-reverse	forwards	3	0	2
+1	0	3	alternate-reverse	forwards	5	0	2
+1	0	3	alternate-reverse	forwards	6	0	2
+1	0	3	alternate-reverse	forwards	7	0	2
+1	0	3	alternate-reverse	forwards	100	0	2
+1	0	3	alternate-reverse	backwards	0	1	0
+1	0	3	alternate-reverse	backwards	0.5	1	0
+1	0	3	alternate-reverse	backwards	1		
+1	0	3	alternate-reverse	backwards	2		
+1	0	3	alternate-reverse	backwards	2.5		
+1	0	3	alternate-reverse	backwards	3		
+1	0	3	alternate-reverse	backwards	5		
+1	0	3	alternate-reverse	backwards	6		
+1	0	3	alternate-reverse	backwards	7		
+1	0	3	alternate-reverse	backwards	100		
+1	0	3	alternate-reverse	both	0	1	0
+1	0	3	alternate-reverse	both	0.5	1	0
+1	0	3	alternate-reverse	both	1	0	2
+1	0	3	alternate-reverse	both	2	0	2
+1	0	3	alternate-reverse	both	2.5	0	2
+1	0	3	alternate-reverse	both	3	0	2
+1	0	3	alternate-reverse	both	5	0	2
+1	0	3	alternate-reverse	both	6	0	2
+1	0	3	alternate-reverse	both	7	0	2
+1	0	3	alternate-reverse	both	100	0	2
+1	0	infinite	normal	none	0		
+1	0	infinite	normal	none	0.5		
+1	0	infinite	normal	none	1		
+1	0	infinite	normal	none	2		
+1	0	infinite	normal	none	2.5		
+1	0	infinite	normal	none	3		
+1	0	infinite	normal	none	5		
+1	0	infinite	normal	none	6		
+1	0	infinite	normal	none	7		
+1	0	infinite	normal	none	100		
+1	0	infinite	normal	forwards	0		
+1	0	infinite	normal	forwards	0.5		
+1	0	infinite	normal	forwards	1	1	Infinity
+1	0	infinite	normal	forwards	2	1	Infinity
+1	0	infinite	normal	forwards	2.5	1	Infinity
+1	0	infinite	normal	forwards	3	1	Infinity
+1	0	infinite	normal	forwards	5	1	Infinity
+1	0	infinite	normal	forwards	6	1	Infinity
+1	0	infinite	normal	forwards	7	1	Infinity
+1	0	infinite	normal	forwards	100	1	Infinity
+1	0	infinite	normal	backwards	0	0	0
+1	0	infinite	normal	backwards	0.5	0	0
+1	0	infinite	normal	backwards	1		
+1	0	infinite	normal	backwards	2		
+1	0	infinite	normal	backwards	2.5		
+1	0	infinite	normal	backwards	3		
+1	0	infinite	normal	backwards	5		
+1	0	infinite	normal	backwards	6		
+1	0	infinite	normal	backwards	7		
+1	0	infinite	normal	backwards	100		
+1	0	infinite	normal	both	0	0	0
+1	0	infinite	normal	both	0.5	0	0
+1	0	infinite	normal	both	1	1	Infinity
+1	0	infinite	normal	both	2	1	Infinity
+1	0	infinite	normal	both	2.5	1	Infinity
+1	0	infinite	normal	both	3	1	Infinity
+1	0	infinite	normal	both	5	1	Infinity
+1	0	infinite	normal	both	6	1	Infinity
+1	0	infinite	normal	both	7	1	Infinity
+1	0	infinite	normal	both	100	1	Infinity
+1	0	infinite	reverse	none	0		
+1	0	infinite	reverse	none	0.5		
+1	0	infinite	reverse	none	1		
+1	0	infinite	reverse	none	2		
+1	0	infinite	reverse	none	2.5		
+1	0	infinite	reverse	none	3		
+1	0	infinite	reverse	none	5		
+1	0	infinite	reverse	none	6		
+1	0	infinite	reverse	none	7		
+1	0	infinite	reverse	none	100		
+1	0	infinite	reverse	forwards	0		
+1	0	infinite	reverse	forwards	0.5		
+1	0	infinite	reverse	forwards	1	0	Infinity
+1	0	infinite	reverse	forwards	2	0	Infinity
+1	0	infinite	reverse	forwards	2.5	0	Infinity
+1	0	infinite	reverse	forwards	3	0	Infinity
+1	0	infinite	reverse	forwards	5	0	Infinity
+1	0	infinite	reverse	forwards	6	0	Infinity
+1	0	infinite	reverse	forwards	7	0	Infinity
+1	0	infinite	reverse	forwards	100	0	Infinity
+1	0	infinite	reverse	backwards	0	1	0
+1	0	infinite	reverse	backwards	0.5	1	0
+1	0	infinite	reverse	backwards	1		
+1	0	infinite	reverse	backwards	2		
+1	0	infinite	reverse	backwards	2.5		
+1	0	infinite	reverse	backwards	3		
+1	0	infinite	reverse	backwards	5		
+1	0	infinite	reverse	backwards	6		
+1	0	infinite	reverse	backwards	7		
+1	0	infinite	reverse	backwards	100		
+1	0	infinite	reverse	both	0	1	0
+1	0	infinite	reverse	both	0.5	1	0
+1	0	infinite	reverse	both	1	0	Infinity
+1	0	infinite	reverse	both	2	0	Infinity
+1	0	infinite	reverse	both	2.5	0	Infinity
+1	0	infinite	reverse	both	3	0	Infinity
+1	0	infinite	reverse	both	5	0	Infinity
+1	0	infinite	reverse	both	6	0	Infinity
+1	0	infinite	reverse	both	7	0	Infinity
+1	0	infinite	reverse	both	100	0	Infinity
+1	0	infinite	alternate	none	0		
+1	0	infinite	alternate	none	0.5		
+1	0	infinite	alternate	none	1		
+1	0	infinite	alternate	none	2		
+1	0	infinite	alternate	none	2.5		
+1	0	infinite	alternate	none	3		
+1	0	infinite	alternate	none	5		
+1	0	infinite	alternate	none	6		
+1	0	infinite	alternate	none	7		
+1	0	infinite	alternate	none	100		
+1	0	infinite	alternate	forwards	0		
+1	0	infinite	alternate	forwards	0.5		
+1	0	infinite	alternate	forwards	1	1	Infinity
+1	0	infinite	alternate	forwards	2	1	Infinity
+1	0	infinite	alternate	forwards	2.5	1	Infinity
+1	0	infinite	alternate	forwards	3	1	Infinity
+1	0	infinite	alternate	forwards	5	1	Infinity
+1	0	infinite	alternate	forwards	6	1	Infinity
+1	0	infinite	alternate	forwards	7	1	Infinity
+1	0	infinite	alternate	forwards	100	1	Infinity
+1	0	infinite	alternate	backwards	0	0	0
+1	0	infinite	alternate	backwards	0.5	0	0
+1	0	infinite	alternate	backwards	1		
+1	0	infinite	alternate	backwards	2		
+1	0	infinite	alternate	backwards	2.5		
+1	0	infinite	alternate	backwards	3		
+1	0	infinite	alternate	backwards	5		
+1	0	infinite	alternate	backwards	6		
+1	0	infinite	alternate	backwards	7		
+1	0	infinite	alternate	backwards	100		
+1	0	infinite	alternate	both	0	0	0
+1	0	infinite	alternate	both	0.5	0	0
+1	0	infinite	alternate	both	1	1	Infinity
+1	0	infinite	alternate	both	2	1	Infinity
+1	0	infinite	alternate	both	2.5	1	Infinity
+1	0	infinite	alternate	both	3	1	Infinity
+1	0	infinite	alternate	both	5	1	Infinity
+1	0	infinite	alternate	both	6	1	Infinity
+1	0	infinite	alternate	both	7	1	Infinity
+1	0	infinite	alternate	both	100	1	Infinity
+1	0	infinite	alternate-reverse	none	0		
+1	0	infinite	alternate-reverse	none	0.5		
+1	0	infinite	alternate-reverse	none	1		
+1	0	infinite	alternate-reverse	none	2		
+1	0	infinite	alternate-reverse	none	2.5		
+1	0	infinite	alternate-reverse	none	3		
+1	0	infinite	alternate-reverse	none	5		
+1	0	infinite	alternate-reverse	none	6		
+1	0	infinite	alternate-reverse	none	7		
+1	0	infinite	alternate-reverse	none	100		
+1	0	infinite	alternate-reverse	forwards	0		
+1	0	infinite	alternate-reverse	forwards	0.5		
+1	0	infinite	alternate-reverse	forwards	1	0	Infinity
+1	0	infinite	alternate-reverse	forwards	2	0	Infinity
+1	0	infinite	alternate-reverse	forwards	2.5	0	Infinity
+1	0	infinite	alternate-reverse	forwards	3	0	Infinity
+1	0	infinite	alternate-reverse	forwards	5	0	Infinity
+1	0	infinite	alternate-reverse	forwards	6	0	Infinity
+1	0	infinite	alternate-reverse	forwards	7	0	Infinity
+1	0	infinite	alternate-reverse	forwards	100	0	Infinity
+1	0	infinite	alternate-reverse	backwards	0	1	0
+1	0	infinite	alternate-reverse	backwards	0.5	1	0
+1	0	infinite	alternate-reverse	backwards	1		
+1	0	infinite	alternate-reverse	backwards	2		
+1	0	infinite	alternate-reverse	backwards	2.5		
+1	0	infinite	alternate-reverse	backwards	3		
+1	0	infinite	alternate-reverse	backwards	5		
+1	0	infinite	alternate-reverse	backwards	6		
+1	0	infinite	alternate-reverse	backwards	7		
+1	0	infinite	alternate-reverse	backwards	100		
+1	0	infinite	alternate-reverse	both	0	1	0
+1	0	infinite	alternate-reverse	both	0.5	1	0
+1	0	infinite	alternate-reverse	both	1	0	Infinity
+1	0	infinite	alternate-reverse	both	2	0	Infinity
+1	0	infinite	alternate-reverse	both	2.5	0	Infinity
+1	0	infinite	alternate-reverse	both	3	0	Infinity
+1	0	infinite	alternate-reverse	both	5	0	Infinity
+1	0	infinite	alternate-reverse	both	6	0	Infinity
+1	0	infinite	alternate-reverse	both	7	0	Infinity
+1	0	infinite	alternate-reverse	both	100	0	Infinity
+1	2	0	normal	none	0		
+1	2	0	normal	none	0.5		
+1	2	0	normal	none	1		
+1	2	0	normal	none	2		
+1	2	0	normal	none	2.5		
+1	2	0	normal	none	3		
+1	2	0	normal	none	5		
+1	2	0	normal	none	6		
+1	2	0	normal	none	7		
+1	2	0	normal	none	100		
+1	2	0	normal	forwards	0		
+1	2	0	normal	forwards	0.5		
+1	2	0	normal	forwards	1	0	0
+1	2	0	normal	forwards	2	0	0
+1	2	0	normal	forwards	2.5	0	0
+1	2	0	normal	forwards	3	0	0
+1	2	0	normal	forwards	5	0	0
+1	2	0	normal	forwards	6	0	0
+1	2	0	normal	forwards	7	0	0
+1	2	0	normal	forwards	100	0	0
+1	2	0	normal	backwards	0	0	0
+1	2	0	normal	backwards	0.5	0	0
+1	2	0	normal	backwards	1		
+1	2	0	normal	backwards	2		
+1	2	0	normal	backwards	2.5		
+1	2	0	normal	backwards	3		
+1	2	0	normal	backwards	5		
+1	2	0	normal	backwards	6		
+1	2	0	normal	backwards	7		
+1	2	0	normal	backwards	100		
+1	2	0	normal	both	0	0	0
+1	2	0	normal	both	0.5	0	0
+1	2	0	normal	both	1	0	0
+1	2	0	normal	both	2	0	0
+1	2	0	normal	both	2.5	0	0
+1	2	0	normal	both	3	0	0
+1	2	0	normal	both	5	0	0
+1	2	0	normal	both	6	0	0
+1	2	0	normal	both	7	0	0
+1	2	0	normal	both	100	0	0
+1	2	0	reverse	none	0		
+1	2	0	reverse	none	0.5		
+1	2	0	reverse	none	1		
+1	2	0	reverse	none	2		
+1	2	0	reverse	none	2.5		
+1	2	0	reverse	none	3		
+1	2	0	reverse	none	5		
+1	2	0	reverse	none	6		
+1	2	0	reverse	none	7		
+1	2	0	reverse	none	100		
+1	2	0	reverse	forwards	0		
+1	2	0	reverse	forwards	0.5		
+1	2	0	reverse	forwards	1	1	0
+1	2	0	reverse	forwards	2	1	0
+1	2	0	reverse	forwards	2.5	1	0
+1	2	0	reverse	forwards	3	1	0
+1	2	0	reverse	forwards	5	1	0
+1	2	0	reverse	forwards	6	1	0
+1	2	0	reverse	forwards	7	1	0
+1	2	0	reverse	forwards	100	1	0
+1	2	0	reverse	backwards	0	1	0
+1	2	0	reverse	backwards	0.5	1	0
+1	2	0	reverse	backwards	1		
+1	2	0	reverse	backwards	2		
+1	2	0	reverse	backwards	2.5		
+1	2	0	reverse	backwards	3		
+1	2	0	reverse	backwards	5		
+1	2	0	reverse	backwards	6		
+1	2	0	reverse	backwards	7		
+1	2	0	reverse	backwards	100		
+1	2	0	reverse	both	0	1	0
+1	2	0	reverse	both	0.5	1	0
+1	2	0	reverse	both	1	1	0
+1	2	0	reverse	both	2	1	0
+1	2	0	reverse	both	2.5	1	0
+1	2	0	reverse	both	3	1	0
+1	2	0	reverse	both	5	1	0
+1	2	0	reverse	both	6	1	0
+1	2	0	reverse	both	7	1	0
+1	2	0	reverse	both	100	1	0
+1	2	0	alternate	none	0		
+1	2	0	alternate	none	0.5		
+1	2	0	alternate	none	1		
+1	2	0	alternate	none	2		
+1	2	0	alternate	none	2.5		
+1	2	0	alternate	none	3		
+1	2	0	alternate	none	5		
+1	2	0	alternate	none	6		
+1	2	0	alternate	none	7		
+1	2	0	alternate	none	100		
+1	2	0	alternate	forwards	0		
+1	2	0	alternate	forwards	0.5		
+1	2	0	alternate	forwards	1	0	0
+1	2	0	alternate	forwards	2	0	0
+1	2	0	alternate	forwards	2.5	0	0
+1	2	0	alternate	forwards	3	0	0
+1	2	0	alternate	forwards	5	0	0
+1	2	0	alternate	forwards	6	0	0
+1	2	0	alternate	forwards	7	0	0
+1	2	0	alternate	forwards	100	0	0
+1	2	0	alternate	backwards	0	0	0
+1	2	0	alternate	backwards	0.5	0	0
+1	2	0	alternate	backwards	1		
+1	2	0	alternate	backwards	2		
+1	2	0	alternate	backwards	2.5		
+1	2	0	alternate	backwards	3		
+1	2	0	alternate	backwards	5		
+1	2	0	alternate	backwards	6		
+1	2	0	alternate	backwards	7		
+1	2	0	alternate	backwards	100		
+1	2	0	alternate	both	0	0	0
+1	2	0	alternate	both	0.5	0	0
+1	2	0	alternate	both	1	0	0
+1	2	0	alternate	both	2	0	0
+1	2	0	alternate	both	2.5	0	0
+1	2	0	alternate	both	3	0	0
+1	2	0	alternate	both	5	0	0
+1	2	0	alternate	both	6	0	0
+1	2	0	alternate	both	7	0	0
+1	2	0	alternate	both	100	0	0
+1	2	0	alternate-reverse	none	0		
+1	2	0	alternate-reverse	none	0.5		
+1	2	0	alternate-reverse	none	1		
+1	2	0	alternate-reverse	none	2		
+1	2	0	alternate-reverse	none	2.5		
+1	2	0	alternate-reverse	none	3		
+1	2	0	alternate-reverse	none	5		
+1	2	0	alternate-reverse	none	6		
+1	2	0	alternate-reverse	none	7		
+1	2	0	alternate-reverse	none	100		
+1	2	0	alternate-reverse	forwards	0		
+1	2	0	alternate-reverse	forwards	0.5		
+1	2	0	alternate-reverse	forwards	1	1	0
+1	2	0	alternate-reverse	forwards	2	1	0
+1	2	0	alternate-reverse	forwards	2.5	1	0
+1	2	0	alternate-reverse	forwards	3	1	0
+1	2	0	alternate-reverse	forwards	5	1	0
+1	2	0	alternate-reverse	forwards	6	1	0
+1	2	0	alternate-reverse	forwards	7	1	0
+1	2	0	alternate-reverse	forwards	100	1	0
+1	2	0	alternate-reverse	backwards	0	1	0
+1	2	0	alternate-reverse	backwards	0.5	1	0
+1	2	0	alternate-reverse	backwards	1		
+1	2	0	alternate-reverse	backwards	2		
+1	2	0	alternate-reverse	backwards	2.5		
+1	2	0	alternate-reverse	backwards	3		
+1	2	0	alternate-reverse	backwards	5		
+1	2	0	alternate-reverse	backwards	6		
+1	2	0	alternate-reverse	backwards	7		
+1	2	0	alternate-reverse	backwards	100		
+1	2	0	alternate-reverse	both	0	1	0
+1	2	0	alternate-reverse	both	0.5	1	0
+1	2	0	alternate-reverse	both	1	1	0
+1	2	0	alternate-reverse	both	2	1	0
+1	2	0	alternate-reverse	both	2.5	1	0
+1	2	0	alternate-reverse	both	3	1	0
+1	2	0	alternate-reverse	both	5	1	0
+1	2	0	alternate-reverse	both	6	1	0
+1	2	0	alternate-reverse	both	7	1	0
+1	2	0	alternate-reverse	both	100	1	0
+1	2	1	normal	none	0		
+1	2	1	normal	none	0.5		
+1	2	1	normal	none	1	0	0
+1	2	1	normal	none	2	0.5	0
+1	2	1	normal	none	2.5	0.75	0
+1	2	1	normal	none	3		
+1	2	1	normal	none	5		
+1	2	1	normal	none	6		
+1	2	1	normal	none	7		
+1	2	1	normal	none	100		
+1	2	1	normal	forwards	0		
+1	2	1	normal	forwards	0.5		
+1	2	1	normal	forwards	1	0	0
+1	2	1	normal	forwards	2	0.5	0
+1	2	1	normal	forwards	2.5	0.75	0
+1	2	1	normal	forwards	3	1	0
+1	2	1	normal	forwards	5	1	0
+1	2	1	normal	forwards	6	1	0
+1	2	1	normal	forwards	7	1	0
+1	2	1	normal	forwards	100	1	0
+1	2	1	normal	backwards	0	0	0
+1	2	1	normal	backwards	0.5	0	0
+1	2	1	normal	backwards	1	0	0
+1	2	1	normal	backwards	2	0.5	0
+1	2	1	normal	backwards	2.5	0.75	0
+1	2	1	normal	backwards	3		
+1	2	1	normal	backwards	5		
+1	2	1	normal	backwards	6		
+1	2	1	normal	backwards	7		
+1	2	1	normal	backwards	100		
+1	2	1	normal	both	0	0	0
+1	2	1	normal	both	0.5	0	0
+1	2	1	normal	both	1	0	0
+1	2	1	normal	both	2	0.5	0
+1	2	1	normal	both	2.5	0.75	0
+1	2	1	normal	both	3	1	0
+1	2	1	normal	both	5	1	0
+1	2	1	normal	both	6	1	0
+1	2	1	normal	both	7	1	0
+1	2	1	normal	both	100	1	0
+1	2	1	reverse	none	0		
+1	2	1	reverse	none	0.5		
+1	2	1	reverse	none	1	1	0
+1	2	1	reverse	none	2	0.5	0
+1	2	1	reverse	none	2.5	0.25	0
+1	2	1	reverse	none	3		
+1	2	1	reverse	none	5		
+1	2	1	reverse	none	6		
+1	2	1	reverse	none	7		
+1	2	1	reverse	none	100		
+1	2	1	reverse	forwards	0		
+1	2	1	reverse	forwards	0.5		
+1	2	1	reverse	forwards	1	1	0
+1	2	1	reverse	forwards	2	0.5	0
+1	2	1	reverse	forwards	2.5	0.25	0
+1	2	1	reverse	forwards	3	0	0
+1	2	1	reverse	forwards	5	0	0
+1	2	1	reverse	forwards	6	0	0
+1	2	1	reverse	forwards	7	0	0
+1	2	1	reverse	forwards	100	0	0
+1	2	1	reverse	backwards	0	1	0
+1	2	1	reverse	backwards	0.5	1	0
+1	2	1	reverse	backwards	1	1	0
+1	2	1	reverse	backwards	2	0.5	0
+1	2	1	reverse	backwards	2.5	0.25	0
+1	2	1	reverse	backwards	3		
+1	2	1	reverse	backwards	5		
+1	2	1	reverse	backwards	6		
+1	2	1	reverse	backwards	7		
+1	2	1	reverse	backwards	100		
+1	2	1	reverse	both	0	1	0
+1	2	1	reverse	both	0.5	1	0
+1	2	1	reverse	both	1	1	0
+1	2	1	reverse	both	2	0.5	0
+1	2	1	reverse	both	2.5	0.25	0
+1	2	1	reverse	both	3	0	0
+1	2	1	reverse	both	5	0	0
+1	2	1	reverse	both	6	0	0
+1	2	1	reverse	both	7	0	0
+1	2	1	reverse	both	100	0	0
+1	2	1	alternate	none	0		
+1	2	1	alternate	none	0.5		
+1	2	1	alternate	none	1	0	0
+1	2	1	alternate	none	2	0.5	0
+1	2	1	alternate	none	2.5	0.75	0
+1	2	1	alternate	none	3		
+1	2	1	alternate	none	5		
+1	2	1	alternate	none	6		
+1	2	1	alternate	none	7		
+1	2	1	alternate	none	100		
+1	2	1	alternate	forwards	0		
+1	2	1	alternate	forwards	0.5		
+1	2	1	alternate	forwards	1	0	0
+1	2	1	alternate	forwards	2	0.5	0
+1	2	1	alternate	forwards	2.5	0.75	0
+1	2	1	alternate	forwards	3	1	0
+1	2	1	alternate	forwards	5	1	0
+1	2	1	alternate	forwards	6	1	0
+1	2	1	alternate	forwards	7	1	0
+1	2	1	alternate	forwards	100	1	0
+1	2	1	alternate	backwards	0	0	0
+1	2	1	alternate	backwards	0.5	0	0
+1	2	1	alternate	backwards	1	0	0
+1	2	1	alternate	backwards	2	0.5	0
+1	2	1	alternate	backwards	2.5	0.75	0
+1	2	1	alternate	backwards	3		
+1	2	1	alternate	backwards	5		
+1	2	1	alternate	backwards	6		
+1	2	1	alternate	backwards	7		
+1	2	1	alternate	backwards	100		
+1	2	1	alternate	both	0	0	0
+1	2	1	alternate	both	0.5	0	0
+1	2	1	alternate	both	1	0	0
+1	2	1	alternate	both	2	0.5	0
+1	2	1	alternate	both	2.5	0.75	0
+1	2	1	alternate	both	3	1	0
+1	2	1	alternate	both	5	1	0
+1	2	1	alternate	both	6	1	0
+1	2	1	alternate	both	7	1	0
+1	2	1	alternate	both	100	1	0
+1	2	1	alternate-reverse	none	0		
+1	2	1	alternate-reverse	none	0.5		
+1	2	1	alternate-reverse	none	1	1	0
+1	2	1	alternate-reverse	none	2	0.5	0
+1	2	1	alternate-reverse	none	2.5	0.25	0
+1	2	1	alternate-reverse	none	3		
+1	2	1	alternate-reverse	none	5		
+1	2	1	alternate-reverse	none	6		
+1	2	1	alternate-reverse	none	7		
+1	2	1	alternate-reverse	none	100		
+1	2	1	alternate-reverse	forwards	0		
+1	2	1	alternate-reverse	forwards	0.5		
+1	2	1	alternate-reverse	forwards	1	1	0
+1	2	1	alternate-reverse	forwards	2	0.5	0
+1	2	1	alternate-reverse	forwards	2.5	0.25	0
+1	2	1	alternate-reverse	forwards	3	0	0
+1	2	1	alternate-reverse	forwards	5	0	0
+1	2	1	alternate-reverse	forwards	6	0	0
+1	2	1	alternate-reverse	forwards	7	0	0
+1	2	1	alternate-reverse	forwards	100	0	0
+1	2	1	alternate-reverse	backwards	0	1	0
+1	2	1	alternate-reverse	backwards	0.5	1	0
+1	2	1	alternate-reverse	backwards	1	1	0
+1	2	1	alternate-reverse	backwards	2	0.5	0
+1	2	1	alternate-reverse	backwards	2.5	0.25	0
+1	2	1	alternate-reverse	backwards	3		
+1	2	1	alternate-reverse	backwards	5		
+1	2	1	alternate-reverse	backwards	6		
+1	2	1	alternate-reverse	backwards	7		
+1	2	1	alternate-reverse	backwards	100		
+1	2	1	alternate-reverse	both	0	1	0
+1	2	1	alternate-reverse	both	0.5	1	0
+1	2	1	alternate-reverse	both	1	1	0
+1	2	1	alternate-reverse	both	2	0.5	0
+1	2	1	alternate-reverse	both	2.5	0.25	0
+1	2	1	alternate-reverse	both	3	0	0
+1	2	1	alternate-reverse	both	5	0	0
+1	2	1	alternate-reverse	both	6	0	0
+1	2	1	alternate-reverse	both	7	0	0
+1	2	1	alternate-reverse	both	100	0	0
+1	2	2.5	normal	none	0		
+1	2	2.5	normal	none	0.5		
+1	2	2.5	normal	none	1	0	0
+1	2	2.5	normal	none	2	0.5	0
+1	2	2.5	normal	none	2.5	0.75	0
+1	2	2.5	normal	none	3	0	1
+1	2	2.5	normal	none	5	0	2
+1	2	2.5	normal	none	6		
+1	2	2.5	normal	none	7		
+1	2	2.5	normal	none	100		
+1	2	2.5	normal	forwards	0		
+1	2	2.5	normal	forwards	0.5		
+1	2	2.5	normal	forwards	1	0	0
+1	2	2.5	normal	forwards	2	0.5	0
+1	2	2.5	normal	forwards	2.5	0.75	0
+1	2	2.5	normal	forwards	3	0	1
+1	2	2.5	normal	forwards	5	0	2
+1	2	2.5	normal	forwards	6	0.5	2
+1	2	2.5	normal	forwards	7	0.5	2
+1	2	2.5	normal	forwards	100	0.5	2
+1	2	2.5	normal	backwards	0	0	0
+1	2	2.5	normal	backwards	0.5	0	0
+1	2	2.5	normal	backwards	1	0	0
+1	2	2.5	normal	backwards	2	0.5	0
+1	2	2.5	normal	backwards	2.5	0.75	0
+1	2	2.5	normal	backwards	3	0	1
+1	2	2.5	normal	backwards	5	0	2
+1	2	2.5	normal	backwards	6		
+1	2	2.5	normal	backwards	7		
+1	2	2.5	normal	backwards	100		
+1	2	2.5	normal	both	0	0	0
+1	2	2.5	normal	both	0.5	0	0
+1	2	2.5	normal	both	1	0	0
+1	2	2.5	normal	both	2	0.5	0
+1	2	2.5	normal	both	2.5	0.75	0
+1	2	2.5	normal	both	3	0	1
+1	2	2.5	normal	both	5	0	2
+1	2	2.5	normal	both	6	0.5	2
+1	2	2.5	normal	both	7	0.5	2
+1	2	2.5	normal	both	100	0.5	2
+1	2	2.5	reverse	none	0		
+1	2	2.5	reverse	none	0.5		
+1	2	2.5	reverse	none	1	1	0
+1	2	2.5	reverse	none	2	0.5	0
+1	2	2.5	reverse	none	2.5	0.25	0
+1	2	2.5	reverse	none	3	1	1
+1	2	2.5	reverse	none	5	1	2
+1	2	2.5	reverse	none	6		
+1	2	2.5	reverse	none	7		
+1	2	2.5	reverse	none	100		
+1	2	2.5	reverse	forwards	0		
+1	2	2.5	reverse	forwards	0.5		
+1	2	2.5	reverse	forwards	1	1	0
+1	2	2.5	reverse	forwards	2	0.5	0
+1	2	2.5	reverse	forwards	2.5	0.25	0
+1	2	2.5	reverse	forwards	3	1	1
+1	2	2.5	reverse	forwards	5	1	2
+1	2	2.5	reverse	forwards	6	0.5	2
+1	2	2.5	reverse	forwards	7	0.5	2
+1	2	2.5	reverse	forwards	100	0.5	2
+1	2	2.5	reverse	backwards	0	1	0
+1	2	2.5	reverse	backwards	0.5	1	0
+1	2	2.5	reverse	backwards	1	1	0
+1	2	2.5	reverse	backwards	2	0.5	0
+1	2	2.5	reverse	backwards	2.5	0.25	0
+1	2	2.5	reverse	backwards	3	1	1
+1	2	2.5	reverse	backwards	5	1	2
+1	2	2.5	reverse	backwards	6		
+1	2	2.5	reverse	backwards	7		
+1	2	2.5	reverse	backwards	100		
+1	2	2.5	reverse	both	0	1	0
+1	2	2.5	reverse	both	0.5	1	0
+1	2	2.5	reverse	both	1	1	0
+1	2	2.5	reverse	both	2	0.5	0
+1	2	2.5	reverse	both	2.5	0.25	0
+1	2	2.5	reverse	both	3	1	1
+1	2	2.5	reverse	both	5	1	2
+1	2	2.5	reverse	both	6	0.5	2
+1	2	2.5	reverse	both	7	0.5	2
+1	2	2.5	reverse	both	100	0.5	2
+1	2	2.5	alternate	none	0		
+1	2	2.5	alternate	none	0.5		
+1	2	2.5	alternate	none	1	0	0
+1	2	2.5	alternate	none	2	0.5	0
+1	2	2.5	alternate	none	2.5	0.75	0
+1	2	2.5	alternate	none	3	1	1
+1	2	2.5	alternate	none	5	0	2
+1	2	2.5	alternate	none	6		
+1	2	2.5	alternate	none	7		
+1	2	2.5	alternate	none	100		
+1	2	2.5	alternate	forwards	0		
+1	2	2.5	alternate	forwards	0.5		
+1	2	2.5	alternate	forwards	1	0	0
+1	2	2.5	alternate	forwards	2	0.5	0
+1	2	2.5	alternate	forwards	2.5	0.75	0
+1	2	2.5	alternate	forwards	3	1	1
+1	2	2.5	alternate	forwards	5	0	2
+1	2	2.5	alternate	forwards	6	0.5	2
+1	2	2.5	alternate	forwards	7	0.5	2
+1	2	2.5	alternate	forwards	100	0.5	2
+1	2	2.5	alternate	backwards	0	0	0
+1	2	2.5	alternate	backwards	0.5	0	0
+1	2	2.5	alternate	backwards	1	0	0
+1	2	2.5	alternate	backwards	2	0.5	0
+1	2	2.5	alternate	backwards	2.5	0.75	0
+1	2	2.5	alternate	backwards	3	1	1
+1	2	2.5	alternate	backwards	5	0	2
+1	2	2.5	alternate	backwards	6		
+1	2	2.5	alternate	backwards	7		
+1	2	2.5	alternate	backwards	100		
+1	2	2.5	alternate	both	0	0	0
+1	2	2.5	alternate	both	0.5	0	0
+1	2	2.5	alternate	both	1	0	0
+1	2	2.5	alternate	both	2	0.5	0
+1	2	2.5	alternate	both	2.5	0.75	0
+1	2	2.5	alternate	both	3	1	1
+1	2	2.5	alternate	both	5	0	2
+1	2	2.5	alternate	both	6	0.5	2
+1	2	2.5	alternate	both	7	0.5	2
+1	2	2.5	alternate	both	100	0.5	2
+1	2	2.5	alternate-reverse	none	0		
+1	2	2.5	alternate-reverse	none	0.5		
+1	2	2.5	alternate-reverse	none	1	1	0
+1	2	2.5	alternate-reverse	none	2	0.5	0
+1	2	2.5	alternate-reverse	none	2.5	0.25	0
+1	2	2.5	alternate-reverse	none	3	0	1
+1	2	2.5	alternate-reverse	none	5	1	2
+1	2	2.5	alternate-reverse	none	6		
+1	2	2.5	alternate-reverse	none	7		
+1	2	2.5	alternate-reverse	none	100		
+1	2	2.5	alternate-reverse	forwards	0		
+1	2	2.5	alternate-reverse	forwards	0.5		
+1	2	2.5	alternate-reverse	forwards	1	1	0
+1	2	2.5	alternate-reverse	forwards	2	0.5	0
+1	2	2.5	alternate-reverse	forwards	2.5	0.25	0
+1	2	2.5	alternate-reverse	forwards	3	0	1
+1	2	2.5	alternate-reverse	forwards	5	1	2
+1	2	2.5	alternate-reverse	forwards	6	0.5	2
+1	2	2.5	alternate-reverse	forwards	7	0.5	2
+1	2	2.5	alternate-reverse	forwards	100	0.5	2
+1	2	2.5	alternate-reverse	backwards	0	1	0
+1	2	2.5	alternate-reverse	backwards	0.5	1	0
+1	2	2.5	alternate-reverse	backwards	1	1	0
+1	2	2.5	alternate-reverse	backwards	2	0.5	0
+1	2	2.5	alternate-reverse	backwards	2.5	0.25	0
+1	2	2.5	alternate-reverse	backwards	3	0	1
+1	2	2.5	alternate-reverse	backwards	5	1	2
+1	2	2.5	alternate-reverse	backwards	6		
+1	2	2.5	alternate-reverse	backwards	7		
+1	2	2.5	alternate-reverse	backwards	100		
+1	2	2.5	alternate-reverse	both	0	1	0
+1	2	2.5	alternate-reverse	both	0.5	1	0
+1	2	2.5	alternate-reverse	both	1	1	0
+1	2	2.5	alternate-reverse	both	2	0.5	0
+1	2	2.5	alternate-reverse	both	2.5	0.25	0
+1	2	2.5	alternate-reverse	both	3	0	1
+1	2	2.5	alternate-reverse	both	5	1	2
+1	2	2.5	alternate-reverse	both	6	0.5	2
+1	2	2.5	alternate-reverse	both	7	0.5	2
+1	2	2.5	alternate-reverse	both	100	0.5	2
+1	2	3	normal	none	0		
+1	2	3	normal	none	0.5		
+1	2	3	normal	none	1	0	0
+1	2	3	normal	none	2	0.5	0
+1	2	3	normal	none	2.5	0.75	0
+1	2	3	normal	none	3	0	1
+1	2	3	normal	none	5	0	2
+1	2	3	normal	none	6	0.5	2
+1	2	3	normal	none	7		
+1	2	3	normal	none	100		
+1	2	3	normal	forwards	0		
+1	2	3	normal	forwards	0.5		
+1	2	3	normal	forwards	1	0	0
+1	2	3	normal	forwards	2	0.5	0
+1	2	3	normal	forwards	2.5	0.75	0
+1	2	3	normal	forwards	3	0	1
+1	2	3	normal	forwards	5	0	2
+1	2	3	normal	forwards	6	0.5	2
+1	2	3	normal	forwards	7	1	2
+1	2	3	normal	forwards	100	1	2
+1	2	3	normal	backwards	0	0	0
+1	2	3	normal	backwards	0.5	0	0
+1	2	3	normal	backwards	1	0	0
+1	2	3	normal	backwards	2	0.5	0
+1	2	3	normal	backwards	2.5	0.75	0
+1	2	3	normal	backwards	3	0	1
+1	2	3	normal	backwards	5	0	2
+1	2	3	normal	backwards	6	0.5	2
+1	2	3	normal	backwards	7		
+1	2	3	normal	backwards	100		
+1	2	3	normal	both	0	0	0
+1	2	3	normal	both	0.5	0	0
+1	2	3	normal	both	1	0	0
+1	2	3	normal	both	2	0.5	0
+1	2	3	normal	both	2.5	0.75	0
+1	2	3	normal	both	3	0	1
+1	2	3	normal	both	5	0	2
+1	2	3	normal	both	6	0.5	2
+1	2	3	normal	both	7	1	2
+1	2	3	normal	both	100	1	2
+1	2	3	reverse	none	0		
+1	2	3	reverse	none	0.5		
+1	2	3	reverse	none	1	1	0
+1	2	3	reverse	none	2	0.5	0
+1	2	3	reverse	none	2.5	0.25	0
+1	2	3	reverse	none	3	1	1
+1	2	3	reverse	none	5	1	2
+1	2	3	reverse	none	6	0.5	2
+1	2	3	reverse	none	7		
+1	2	3	reverse	none	100		
+1	2	3	reverse	forwards	0		
+1	2	3	reverse	forwards	0.5		
+1	2	3	reverse	forwards	1	1	0
+1	2	3	reverse	forwards	2	0.5	0
+1	2	3	reverse	forwards	2.5	0.25	0
+1	2	3	reverse	forwards	3	1	1
+1	2	3	reverse	forwards	5	1	2
+1	2	3	reverse	forwards	6	0.5	2
+1	2	3	reverse	forwards	7	0	2
+1	2	3	reverse	forwards	100	0	2
+1	2	3	reverse	backwards	0	1	0
+1	2	3	reverse	backwards	0.5	1	0
+1	2	3	reverse	backwards	1	1	0
+1	2	3	reverse	backwards	2	0.5	0
+1	2	3	reverse	backwards	2.5	0.25	0
+1	2	3	reverse	backwards	3	1	1
+1	2	3	reverse	backwards	5	1	2
+1	2	3	reverse	backwards	6	0.5	2
+1	2	3	reverse	backwards	7		
+1	2	3	reverse	backwards	100		
+1	2	3	reverse	both	0	1	0
+1	2	3	reverse	both	0.5	1	0
+1	2	3	reverse	both	1	1	0
+1	2	3	reverse	both	2	0.5	0
+1	2	3	reverse	both	2.5	0.25	0
+1	2	3	reverse	both	3	1	1
+1	2	3	reverse	both	5	1	2
+1	2	3	reverse	both	6	0.5	2
+1	2	3	reverse	both	7	0	2
+1	2	3	reverse	both	100	0	2
+1	2	3	alternate	none	0		
+1	2	3	alternate	none	0.5		
+1	2	3	alternate	none	1	0	0
+1	2	3	alternate	none	2	0.5	0
+1	2	3	alternate	none	2.5	0.75	0
+1	2	3	alternate	none	3	1	1
+1	2	3	alternate	none	5	0	2
+1	2	3	alternate	none	6	0.5	2
+1	2	3	alternate	none	7		
+1	2	3	alternate	none	100		
+1	2	3	alternate	forwards	0		
+1	2	3	alternate	forwards	0.5		
+1	2	3	alternate	forwards	1	0	0
+1	2	3	alternate	forwards	2	0.5	0
+1	2	3	alternate	forwards	2.5	0.75	0
+1	2	3	alternate	forwards	3	1	1
+1	2	3	alternate	forwards	5	0	2
+1	2	3	alternate	forwards	6	0.5	2
+1	2	3	alternate	forwards	7	1	2
+1	2	3	alternate	forwards	100	1	2
+1	2	3	alternate	backwards	0	0	0
+1	2	3	alternate	backwards	0.5	0	0
+1	2	3	alternate	backwards	1	0	0
+1	2	3	alternate	backwards	2	0.5	0
+1	2	3	alternate	backwards	2.5	0.75	0
+1	2	3	alternate	backwards	3	1	1
+1	2	3	alternate	backwards	5	0	2
+1	2	3	alternate	backwards	6	0.5	2
+1	2	3	alternate	backwards	7		
+1	2	3	alternate	backwards	100		
+1	2	3	alternate	both	0	0	0
+1	2	3	alternate	both	0.5	0	0
+1	2	3	alternate	both	1	0	0
+1	2	3	alternate	both	2	0.5	0
+1	2	3	alternate	both	2.5	0.75	0
+1	2	3	alternate	both	3	1	1
+1	2	3	alternate	both	5	0	2
+1	2	3	alternate	both	6	0.5	2
+1	2	3	alternate	both	7	1	2
+1	2	3	alternate	both	100	1	2
+1	2	3	alternate-reverse	none	0		
+1	2	3	alternate-reverse	none	0.5		
+1	2	3	alternate-reverse	none	1	1	0
+1	2	3	alternate-reverse	none	2	0.5	0
+1	2	3	alternate-reverse	none	2.5	0.25	0
+1	2	3	alternate-reverse	none	3	0	1
+1	2	3	alternate-reverse	none	5	1	2
+1	2	3	alternate-reverse	none	6	0.5	2
+1	2	3	alternate-reverse	none	7		
+1	2	3	alternate-reverse	none	100		
+1	2	3	alternate-reverse	forwards	0		
+1	2	3	alternate-reverse	forwards	0.5		
+1	2	3	alternate-reverse	forwards	1	1	0
+1	2	3	alternate-reverse	forwards	2	0.5	0
+1	2	3	alternate-reverse	forwards	2.5	0.25	0
+1	2	3	alternate-reverse	forwards	3	0	1
+1	2	3	alternate-reverse	forwards	5	1	2
+1	2	3	alternate-reverse	forwards	6	0.5	2
+1	2	3	alternate-reverse	forwards	7	0	2
+1	2	3	alternate-reverse	forwards	100	0	2
+1	2	3	alternate-reverse	backwards	0	1	0
+1	2	3	alternate-reverse	backwards	0.5	1	0
+1	2	3	alternate-reverse	backwards	1	1	0
+1	2	3	alternate-reverse	backwards	2	0.5	0
+1	2	3	alternate-reverse	backwards	2.5	0.25	0
+1	2	3	alternate-reverse	backwards	3	0	1
+1	2	3	alternate-reverse	backwards	5	1	2
+1	2	3	alternate-reverse	backwards	6	0.5	2
+1	2	3	alternate-reverse	backwards	7		
+1	2	3	alternate-reverse	backwards	100		
+1	2	3	alternate-reverse	both	0	1	0
+1	2	3	alternate-reverse	both	0.5	1	0
+1	2	3	alternate-reverse	both	1	1	0
+1	2	3	alternate-reverse	both	2	0.5	0
+1	2	3	alternate-reverse	both	2.5	0.25	0
+1	2	3	alternate-reverse	both	3	0	1
+1	2	3	alternate-reverse	both	5	1	2
+1	2	3	alternate-reverse	both	6	0.5	2
+1	2	3	alternate-reverse	both	7	0	2
+1	2	3	alternate-reverse	both	100	0	2
+1	2	infinite	normal	none	0		
+1	2	infinite	normal	none	0.5		
+1	2	infinite	normal	none	1	0	0
+1	2	infinite	normal	none	2	0.5	0
+1	2	infinite	normal	none	2.5	0.75	0
+1	2	infinite	normal	none	3	0	1
+1	2	infinite	normal	none	5	0	2
+1	2	infinite	normal	none	6	0.5	2
+1	2	infinite	normal	none	7	0	3
+1	2	infinite	normal	none	100	0.5	49
+1	2	infinite	normal	forwards	0		
+1	2	infinite	normal	forwards	0.5		
+1	2	infinite	normal	forwards	1	0	0
+1	2	infinite	normal	forwards	2	0.5	0
+1	2	infinite	normal	forwards	2.5	0.75	0
+1	2	infinite	normal	forwards	3	0	1
+1	2	infinite	normal	forwards	5	0	2
+1	2	infinite	normal	forwards	6	0.5	2
+1	2	infinite	normal	forwards	7	0	3
+1	2	infinite	normal	forwards	100	0.5	49
+1	2	infinite	normal	backwards	0	0	0
+1	2	infinite	normal	backwards	0.5	0	0
+1	2	infinite	normal	backwards	1	0	0
+1	2	infinite	normal	backwards	2	0.5	0
+1	2	infinite	normal	backwards	2.5	0.75	0
+1	2	infinite	normal	backwards	3	0	1
+1	2	infinite	normal	backwards	5	0	2
+1	2	infinite	normal	backwards	6	0.5	2
+1	2	infinite	normal	backwards	7	0	3
+1	2	infinite	normal	backwards	100	0.5	49
+1	2	infinite	normal	both	0	0	0
+1	2	infinite	normal	both	0.5	0	0
+1	2	infinite	normal	both	1	0	0
+1	2	infinite	normal	both	2	0.5	0
+1	2	infinite	normal	both	2.5	0.75	0
+1	2	infinite	normal	both	3	0	1
+1	2	infinite	normal	both	5	0	2
+1	2	infinite	normal	both	6	0.5	2
+1	2	infinite	normal	both	7	0	3
+1	2	infinite	normal	both	100	0.5	49
+1	2	infinite	reverse	none	0		
+1	2	infinite	reverse	none	0.5		
+1	2	infinite	reverse	none	1	1	0
+1	2	infinite	reverse	none	2	0.5	0
+1	2	infinite	reverse	none	2.5	0.25	0
+1	2	infinite	reverse	none	3	1	1
+1	2	infinite	reverse	none	5	1	2
+1	2	infinite	reverse	none	6	0.5	2
+1	2	infinite	reverse	none	7	1	3
+1	2	infinite	reverse	none	100	0.5	49
+1	2	infinite	reverse	forwards	0		
+1	2	infinite	reverse	forwards	0.5		
+1	2	infinite	reverse	forwards	1	1	0
+1	2	infinite	reverse	forwards	2	0.5	0
+1	2	infinite	reverse	forwards	2.5	0.25	0
+1	2	infinite	reverse	forwards	3	1	1
+1	2	infinite	reverse	forwards	5	1	2
+1	2	infinite	reverse	forwards	6	0.5	2
+1	2	infinite	reverse	forwards	7	1	3
+1	2	infinite	reverse	forwards	100	0.5	49
+1	2	infinite	reverse	backwards	0	1	0
+1	2	infinite	reverse	backwards	0.5	1	0
+1	2	infinite	reverse	backwards	1	1	0
+1	2	infinite	reverse	backwards	2	0.5	0
+1	2	infinite	reverse	backwards	2.5	0.25	0
+1	2	infinite	reverse	backwards	3	1	1
+1	2	infinite	reverse	backwards	5	1	2
+1	2	infinite	reverse	backwards	6	0.5	2
+1	2	infinite	reverse	backwards	7	1	3
+1	2	infinite	reverse	backwards	100	0.5	49
+1	2	infinite	reverse	both	0	1	0
+1	2	infinite	reverse	both	0.5	1	0
+1	2	infinite	reverse	both	1	1	0
+1	2	infinite	reverse	both	2	0.5	0
+1	2	infinite	reverse	both	2.5	0.25	0
+1	2	infinite	reverse	both	3	1	1
+1	2	infinite	reverse	both	5	1	2
+1	2	infinite	reverse	both	6	0.5	2
+1	2	infinite	reverse	both	7	1	3
+1	2	infinite	reverse	both	100	0.5	49
+1	2	infinite	alternate	none	0		
+1	2	infinite	alternate	none	0.5		
+1	2	infinite	alternate	none	1	0	0
+1	2	infinite	alternate	none	2	0.5	0
+1	2	infinite	alternate	none	2.5	0.75	0
+1	2	infinite	alternate	none	3	1	1
+1	2	infinite	alternate	none	5	0	2
+1	2	infinite	alternate	none	6	0.5	2
+1	2	infinite	alternate	none	7	1	3
+1	2	infinite	alternate	none	100	0.5	49
+1	2	infinite	alternate	forwards	0		
+1	2	infinite	alternate	forwards	0.5		
+1	2	infinite	alternate	forwards	1	0	0
+1	2	infinite	alternate	forwards	2	0.5	0
+1	2	infinite	alternate	forwards	2.5	0.75	0
+1	2	infinite	alternate	forwards	3	1	1
+1	2	infinite	alternate	forwards	5	0	2
+1	2	infinite	alternate	forwards	6	0.5	2
+1	2	infinite	alternate	forwards	7	1	3
+1	2	infinite	alternate	forwards	100	0.5	49
+1	2	infinite	alternate	backwards	0	0	0
+1	2	infinite	alternate	backwards	0.5	0	0
+1	2	infinite	alternate	backwards	1	0	0
+1	2	infinite	alternate	backwards	2	0.5	0
+1	2	infinite	alternate	backwards	2.5	0.75	0
+1	2	infinite	alternate	backwards	3	1	1
+1	2	infinite	alternate	backwards	5	0	2
+1	2	infinite	alternate	backwards	6	0.5	2
+1	2	infinite	alternate	backwards	7	1	3
+1	2	infinite	alternate	backwards	100	0.5	49
+1	2	infinite	alternate	both	0	0	0
+1	2	infinite	alternate	both	0.5	0	0
+1	2	infinite	alternate	both	1	0	0
+1	2	infinite	alternate	both	2	0.5	0
+1	2	infinite	alternate	both	2.5	0.75	0
+1	2	infinite	alternate	both	3	1	1
+1	2	infinite	alternate	both	5	0	2
+1	2	infinite	alternate	both	6	0.5	2
+1	2	infinite	alternate	both	7	1	3
+1	2	infinite	alternate	both	100	0.5	49
+1	2	infinite	alternate-reverse	none	0		
+1	2	infinite	alternate-reverse	none	0.5		
+1	2	infinite	alternate-reverse	none	1	1	0
+1	2	infinite	alternate-reverse	none	2	0.5	0
+1	2	infinite	alternate-reverse	none	2.5	0.25	0
+1	2	infinite	alternate-reverse	none	3	0	1
+1	2	infinite	alternate-reverse	none	5	1	2
+1	2	infinite	alternate-reverse	none	6	0.5	2
+1	2	infinite	alternate-reverse	none	7	0	3
+1	2	infinite	alternate-reverse	none	100	0.5	49
+1	2	infinite	alternate-reverse	forwards	0		
+1	2	infinite	alternate-reverse	forwards	0.5		
+1	2	infinite	alternate-reverse	forwards	1	1	0
+1	2	infinite	alternate-reverse	forwards	2	0.5	0
+1	2	infinite	alternate-reverse	forwards	2.5	0.25	0
+1	2	infinite	alternate-reverse	forwards	3	0	1
+1	2	infinite	alternate-reverse	forwards	5	1	2
+1	2	infinite	alternate-reverse	forwards	6	0.5	2
+1	2	infinite	alternate-reverse	forwards	7	0	3
+1	2	infinite	alternate-reverse	forwards	100	0.5	49
+1	2	infinite	alternate-reverse	backwards	0	1	0
+1	2	infinite	alternate-reverse	backwards	0.5	1	0
+1	2	infinite	alternate-reverse	backwards	1	1	0
+1	2	infinite	alternate-reverse	backwards	2	0.5	0
+1	2	infinite	alternate-reverse	backwards	2.5	0.25	0
+1	2	infinite	alternate-reverse	backwards	3	0	1
+1	2	infinite	alternate-reverse	backwards	5	1	2
+1	2	infinite	alternate-reverse	backwards	6	0.5	2
+1	2	infinite	alternate-reverse	backwards	7	0	3
+1	2	infinite	alternate-reverse	backwards	100	0.5	49
+1	2	infinite	alternate-reverse	both	0	1	0
+1	2	infinite	alternate-reverse	both	0.5	1	0
+1	2	infinite	alternate-reverse	both	1	1	0
+1	2	infinite	alternate-reverse	both	2	0.5	0
+1	2	infinite	alternate-reverse	both	2.5	0.25	0
+1	2	infinite	alternate-reverse	both	3	0	1
+1	2	infinite	alternate-reverse	both	5	1	2
+1	2	infinite	alternate-reverse	both	6	0.5	2
+1	2	infinite	alternate-reverse	both	7	0	3
+1	2	infinite	alternate-reverse	both	100	0.5	49
+-1.5	0	0	normal	none	0		
+-1.5	0	0	normal	none	0.5		
+-1.5	0	0	normal	none	1		
+-1.5	0	0	normal	none	2		
+-1.5	0	0	normal	none	2.5		
+-1.5	0	0	normal	none	3		
+-1.5	0	0	normal	none	5		
+-1.5	0	0	normal	none	6		
+-1.5	0	0	normal	none	7		
+-1.5	0	0	normal	none	100		
+-1.5	0	0	normal	forwards	0	0	0
+-1.5	0	0	normal	forwards	0.5	0	0
+-1.5	0	0	normal	forwards	1	0	0
+-1.5	0	0	normal	forwards	2	0	0
+-1.5	0	0	normal	forwards	2.5	0	0
+-1.5	0	0	normal	forwards	3	0	0
+-1.5	0	0	normal	forwards	5	0	0
+-1.5	0	0	normal	forwards	6	0	0
+-1.5	0	0	normal	forwards	7	0	0
+-1.5	0	0	normal	forwards	100	0	0
+-1.5	0	0	normal	backwards	0		
+-1.5	0	0	normal	backwards	0.5		
+-1.5	0	0	normal	backwards	1		
+-1.5	0	0	normal	backwards	2		
+-1.5	0	0	normal	backwards	2.5		
+-1.5	0	0	normal	backwards	3		
+-1.5	0	0	normal	backwards	5		
+-1.5	0	0	normal	backwards	6		
+-1.5	0	0	normal	backwards	7		
+-1.5	0	0	normal	backwards	100		
+-1.5	0	0	normal	both	0	0	0
+-1.5	0	0	normal	both	0.5	0	0
+-1.5	0	0	normal	both	1	0	0
+-1.5	0	0	normal	both	2	0	0
+-1.5	0	0	normal	both	2.5	0	0
+-1.5	0	0	normal	both	3	0	0
+-1.5	0	0	normal	both	5	0	0
+-1.5	0	0	normal	both	6	0	0
+-1.5	0	0	normal	both	7	0	0
+-1.5	0	0	normal	both	100	0	0
+-1.5	0	0	reverse	none	0		
+-1.5	0	0	reverse	none	0.5		
+-1.5	0	0	reverse	none	1		
+-1.5	0	0	reverse	none	2		
+-1.5	0	0	reverse	none	2.5		
+-1.5	0	0	reverse	none	3		
+-1.5	0	0	reverse	none	5		
+-1.5	0	0	reverse	none	6		
+-1.5	0	0	reverse	none	7		
+-1.5	0	0	reverse	none	100		
+-1.5	0	0	reverse	forwards	0	1	0
+-1.5	0	0	reverse	forwards	0.5	1	0
+-1.5	0	0	reverse	forwards	1	1	0
+-1.5	0	0	reverse	forwards	2	1	0
+-1.5	0	0	reverse	forwards	2.5	1	0
+-1.5	0	0	reverse	forwards	3	1	0
+-1.5	0	0	reverse	forwards	5	1	0
+-1.5	0	0	reverse	forwards	6	1	0
+-1.5	0	0	reverse	forwards	7	1	0
+-1.5	0	0	reverse	forwards	100	1	0
+-1.5	0	0	reverse	backwards	0		
+-1.5	0	0	reverse	backwards	0.5		
+-1.5	0	0	reverse	backwards	1		
+-1.5	0	0	reverse	backwards	2		
+-1.5	0	0	reverse	backwards	2.5		
+-1.5	0	0	reverse	backwards	3		
+-1.5	0	0	reverse	backwards	5		
+-1.5	0	0	reverse	backwards	6		
+-1.5	0	0	reverse	backwards	7		
+-1.5	0	0	reverse	backwards	100		
+-1.5	0	0	reverse	both	0	1	0
+-1.5	0	0	reverse	both	0.5	1	0
+-1.5	0	0	reverse	both	1	1	0
+-1.5	0	0	reverse	both	2	1	0
+-1.5	0	0	reverse	both	2.5	1	0
+-1.5	0	0	reverse	both	3	1	0
+-1.5	0	0	reverse	both	5	1	0
+-1.5	0	0	reverse	both	6	1	0
+-1.5	0	0	reverse	both	7	1	0
+-1.5	0	0	reverse	both	100	1	0
+-1.5	0	0	alternate	none	0		
+-1.5	0	0	alternate	none	0.5		
+-1.5	0	0	alternate	none	1		
+-1.5	0	0	alternate	none	2		
+-1.5	0	0	alternate	none	2.5		
+-1.5	0	0	alternate	none	3		
+-1.5	0	0	alternate	none	5		
+-1.5	0	0	alternate	none	6		
+-1.5	0	0	alternate	none	7		
+-1.5	0	0	alternate	none	100		
+-1.5	0	0	alternate	forwards	0	0	0
+-1.5	0	0	alternate	forwards	0.5	0	0
+-1.5	0	0	alternate	forwards	1	0	0
+-1.5	0	0	alternate	forwards	2	0	0
+-1.5	0	0	alternate	forwards	2.5	0	0
+-1.5	0	0	alternate	forwards	3	0	0
+-1.5	0	0	alternate	forwards	5	0	0
+-1.5	0	0	alternate	forwards	6	0	0
+-1.5	0	0	alternate	forwards	7	0	0
+-1.5	0	0	alternate	forwards	100	0	0
+-1.5	0	0	alternate	backwards	0		
+-1.5	0	0	alternate	backwards	0.5		
+-1.5	0	0	alternate	backwards	1		
+-1.5	0	0	alternate	backwards	2		
+-1.5	0	0	alternate	backwards	2.5		
+-1.5	0	0	alternate	backwards	3		
+-1.5	0	0	alternate	backwards	5		
+-1.5	0	0	alternate	backwards	6		
+-1.5	0	0	alternate	backwards	7		
+-1.5	0	0	alternate	backwards	100		
+-1.5	0	0	alternate	both	0	0	0
+-1.5	0	0	alternate	both	0.5	0	0
+-1.5	0	0	alternate	both	1	0	0
+-1.5	0	0	alternate	both	2	0	0
+-1.5	0	0	alternate	both	2.5	0	0
+-1.5	0	0	alternate	both	3	0	0
+-1.5	0	0	alternate	both	5	0	0
+-1.5	0	0	alternate	both	6	0	0
+-1.5	0	0	alternate	both	7	0	0
+-1.5	0	0	alternate	both	100	0	0
+-1.5	0	0	alternate-reverse	none	0		
+-1.5	0	0	alternate-reverse	none	0.5		
+-1.5	0	0	alternate-reverse	none	1		
+-1.5	0	0	alternate-reverse	none	2		
+-1.5	0	0	alternate-reverse	none	2.5		
+-1.5	0	0	alternate-reverse	none	3		
+-1.5	0	0	alternate-reverse	none	5		
+-1.5	0	0	alternate-reverse	none	6		
+-1.5	0	0	alternate-reverse	none	7		
+-1.5	0	0	alternate-reverse	none	100		
+-1.5	0	0	alternate-reverse	forwards	0	1	0
+-1.5	0	0	alternate-reverse	forwards	0.5	1	0
+-1.5	0	0	alternate-reverse	forwards	1	1	0
+-1.5	0	0	alternate-reverse	forwards	2	1	0
+-1.5	0	0	alternate-reverse	forwards	2.5	1	0
+-1.5	0	0	alternate-reverse	forwards	3	1	0
+-1.5	0	0	alternate-reverse	forwards	5	1	0
+-1.5	0	0	alternate-reverse	forwards	6	1	0
+-1.5	0	0	alternate-reverse	forwards	7	1	0
+-1.5	0	0	alternate-reverse	forwards	100	1	0
+-1.5	0	0	alternate-reverse	backwards	0		
+-1.5	0	0	alternate-reverse	backwards	0.5		
+-1.5	0	0	alternate-reverse	backwards	1		
+-1.5	0	0	alternate-reverse	backwards	2		
+-1.5	0	0	alternate-reverse	backwards	2.5		
+-1.5	0	0	alternate-reverse	backwards	3		
+-1.5	0	0	alternate-reverse	backwards	5		
+-1.5	0	0	alternate-reverse	backwards	6		
+-1.5	0	0	alternate-reverse	backwards	7		
+-1.5	0	0	alternate-reverse	backwards	100		
+-1.5	0	0	alternate-reverse	both	0	1	0
+-1.5	0	0	alternate-reverse	both	0.5	1	0
+-1.5	0	0	alternate-reverse	both	1	1	0
+-1.5	0	0	alternate-reverse	both	2	1	0
+-1.5	0	0	alternate-reverse	both	2.5	1	0
+-1.5	0	0	alternate-reverse	both	3	1	0
+-1.5	0	0	alternate-reverse	both	5	1	0
+-1.5	0	0	alternate-reverse	both	6	1	0
+-1.5	0	0	alternate-reverse	both	7	1	0
+-1.5	0	0	alternate-reverse	both	100	1	0
+-1.5	0	1	normal	none	0		
+-1.5	0	1	normal	none	0.5		
+-1.5	0	1	normal	none	1		
+-1.5	0	1	normal	none	2		
+-1.5	0	1	normal	none	2.5		
+-1.5	0	1	normal	none	3		
+-1.5	0	1	normal	none	5		
+-1.5	0	1	normal	none	6		
+-1.5	0	1	normal	none	7		
+-1.5	0	1	normal	none	100		
+-1.5	0	1	normal	forwards	0	1	0
+-1.5	0	1	normal	forwards	0.5	1	0
+-1.5	0	1	normal	forwards	1	1	0
+-1.5	0	1	normal	forwards	2	1	0
+-1.5	0	1	normal	forwards	2.5	1	0
+-1.5	0	1	normal	forwards	3	1	0
+-1.5	0	1	normal	forwards	5	1	0
+-1.5	0	1	normal	forwards	6	1	0
+-1.5	0	1	normal	forwards	7	1	0
+-1.5	0	1	normal	forwards	100	1	0
+-1.5	0	1	normal	backwards	0		
+-1.5	0	1	normal	backwards	0.5		
+-1.5	0	1	normal	backwards	1		
+-1.5	0	1	normal	backwards	2		
+-1.5	0	1	normal	backwards	2.5		
+-1.5	0	1	normal	backwards	3		
+-1.5	0	1	normal	backwards	5		
+-1.5	0	1	normal	backwards	6		
+-1.5	0	1	normal	backwards	7		
+-1.5	0	1	normal	backwards	100		
+-1.5	0	1	normal	both	0	1	0
+-1.5	0	1	normal	both	0.5	1	0
+-1.5	0	1	normal	both	1	1	0
+-1.5	0	1	normal	both	2	1	0
+-1.5	0	1	normal	both	2.5	1	0
+-1.5	0	1	normal	both	3	1	0
+-1.5	0	1	normal	both	5	1	0
+-1.5	0	1	normal	both	6	1	0
+-1.5	0	1	normal	both	7	1	0
+-1.5	0	1	normal	both	100	1	0
+-1.5	0	1	reverse	none	0		
+-1.5	0	1	reverse	none	0.5		
+-1.5	0	1	reverse	none	1		
+-1.5	0	1	reverse	none	2		
+-1.5	0	1	reverse	none	2.5		
+-1.5	0	1	reverse	none	3		
+-1.5	0	1	reverse	none	5		
+-1.5	0	1	reverse	none	6		
+-1.5	0	1	reverse	none	7		
+-1.5	0	1	reverse	none	100		
+-1.5	0	1	reverse	forwards	0	0	0
+-1.5	0	1	reverse	forwards	0.5	0	0
+-1.5	0	1	reverse	forwards	1	0	0
+-1.5	0	1	reverse	forwards	2	0	0
+-1.5	0	1	reverse	forwards	2.5	0	0
+-1.5	0	1	reverse	forwards	3	0	0
+-1.5	0	1	reverse	forwards	5	0	0
+-1.5	0	1	reverse	forwards	6	0	0
+-1.5	0	1	reverse	forwards	7	0	0
+-1.5	0	1	reverse	forwards	100	0	0
+-1.5	0	1	reverse	backwards	0		
+-1.5	0	1	reverse	backwards	0.5		
+-1.5	0	1	reverse	backwards	1		
+-1.5	0	1	reverse	backwards	2		
+-1.5	0	1	reverse	backwards	2.5		
+-1.5	0	1	reverse	backwards	3		
+-1.5	0	1	reverse	backwards	5		
+-1.5	0	1	reverse	backwards	6		
+-1.5	0	1	reverse	backwards	7		
+-1.5	0	1	reverse	backwards	100		
+-1.5	0	1	reverse	both	0	0	0
+-1.5	0	1	reverse	both	0.5	0	0
+-1.5	0	1	reverse	both	1	0	0
+-1.5	0	1	reverse	both	2	0	0
+-1.5	0	1	reverse	both	2.5	0	0
+-1.5	0	1	reverse	both	3	0	0
+-1.5	0	1	reverse	both	5	0	0
+-1.5	0	1	reverse	both	6	0	0
+-1.5	0	1	reverse	both	7	0	0
+-1.5	0	1	reverse	both	100	0	0
+-1.5	0	1	alternate	none	0		
+-1.5	0	1	alternate	none	0.5		
+-1.5	0	1	alternate	none	1		
+-1.5	0	1	alternate	none	2		
+-1.5	0	1	alternate	none	2.5		
+-1.5	0	1	alternate	none	3		
+-1.5	0	1	alternate	none	5		
+-1.5	0	1	alternate	none	6		
+-1.5	0	1	alternate	none	7		
+-1.5	0	1	alternate	none	100		
+-1.5	0	1	alternate	forwards	0	1	0
+-1.5	0	1	alternate	forwards	0.5	1	0
+-1.5	0	1	alternate	forwards	1	1	0
+-1.5	0	1	alternate	forwards	2	1	0
+-1.5	0	1	alternate	forwards	2.5	1	0
+-1.5	0	1	alternate	forwards	3	1	0
+-1.5	0	1	alternate	forwards	5	1	0
+-1.5	0	1	alternate	forwards	6	1	0
+-1.5	0	1	alternate	forwards	7	1	0
+-1.5	0	1	alternate	forwards	100	1	0
+-1.5	0	1	alternate	backwards	0		
+-1.5	0	1	alternate	backwards	0.5		
+-1.5	0	1	alternate	backwards	1		
+-1.5	0	1	alternate	backwards	2		
+-1.5	0	1	alternate	backwards	2.5		
+-1.5	0	1	alternate	backwards	3		
+-1.5	0	1	alternate	backwards	5		
+-1.5	0	1	alternate	backwards	6		
+-1.5	0	1	alternate	backwards	7		
+-1.5	0	1	alternate	backwards	100		
+-1.5	0	1	alternate	both	0	1	0
+-1.5	0	1	alternate	both	0.5	1	0
+-1.5	0	1	alternate	both	1	1	0
+-1.5	0	1	alternate	both	2	1	0
+-1.5	0	1	alternate	both	2.5	1	0
+-1.5	0	1	alternate	both	3	1	0
+-1.5	0	1	alternate	both	5	1	0
+-1.5	0	1	alternate	both	6	1	0
+-1.5	0	1	alternate	both	7	1	0
+-1.5	0	1	alternate	both	100	1	0
+-1.5	0	1	alternate-reverse	none	0		
+-1.5	0	1	alternate-reverse	none	0.5		
+-1.5	0	1	alternate-reverse	none	1		
+-1.5	0	1	alternate-reverse	none	2		
+-1.5	0	1	alternate-reverse	none	2.5		
+-1.5	0	1	alternate-reverse	none	3		
+-1.5	0	1	alternate-reverse	none	5		
+-1.5	0	1	alternate-reverse	none	6		
+-1.5	0	1	alternate-reverse	none	7		
+-1.5	0	1	alternate-reverse	none	100		
+-1.5	0	1	alternate-reverse	forwards	0	0	0
+-1.5	0	1	alternate-reverse	forwards	0.5	0	0
+-1.5	0	1	alternate-reverse	forwards	1	0	0
+-1.5	0	1	alternate-reverse	forwards	2	0	0
+-1.5	0	1	alternate-reverse	forwards	2.5	0	0
+-1.5	0	1	alternate-reverse	forwards	3	0	0
+-1.5	0	1	alternate-reverse	forwards	5	0	0
+-1.5	0	1	alternate-reverse	forwards	6	0	0
+-1.5	0	1	alternate-reverse	forwards	7	0	0
+-1.5	0	1	alternate-reverse	forwards	100	0	0
+-1.5	0	1	alternate-reverse	backwards	0		
+-1.5	0	1	alternate-reverse	backwards	0.5		
+-1.5	0	1	alternate-reverse	backwards	1		
+-1.5	0	1	alternate-reverse	backwards	2		
+-1.5	0	1	alternate-reverse	backwards	2.5		
+-1.5	0	1	alternate-reverse	backwards	3		
+-1.5	0	1	alternate-reverse	backwards	5		
+-1.5	0	1	alternate-reverse	backwards	6		
+-1.5	0	1	alternate-reverse	backwards	7		
+-1.5	0	1	alternate-reverse	backwards	100		
+-1.5	0	1	alternate-reverse	both	0	0	0
+-1.5	0	1	alternate-reverse	both	0.5	0	0
+-1.5	0	1	alternate-reverse	both	1	0	0
+-1.5	0	1	alternate-reverse	both	2	0	0
+-1.5	0	1	alternate-reverse	both	2.5	0	0
+-1.5	0	1	alternate-reverse	both	3	0	0
+-1.5	0	1	alternate-reverse	both	5	0	0
+-1.5	0	1	alternate-reverse	both	6	0	0
+-1.5	0	1	alternate-reverse	both	7	0	0
+-1.5	0	1	alternate-reverse	both	100	0	0
+-1.5	0	2.5	normal	none	0		
+-1.5	0	2.5	normal	none	0.5		
+-1.5	0	2.5	normal	none	1		
+-1.5	0	2.5	normal	none	2		
+-1.5	0	2.5	normal	none	2.5		
+-1.5	0	2.5	normal	none	3		
+-1.5	0	2.5	normal	none	5		
+-1.5	0	2.5	normal	none	6		
+-1.5	0	2.5	normal	none	7		
+-1.5	0	2.5	normal	none	100		
+-1.5	0	2.5	normal	forwards	0	0.5	2
+-1.5	0	2.5	normal	forwards	0.5	0.5	2
+-1.5	0	2.5	normal	forwards	1	0.5	2
+-1.5	0	2.5	normal	forwards	2	0.5	2
+-1.5	0	2.5	normal	forwards	2.5	0.5	2
+-1.5	0	2.5	normal	forwards	3	0.5	2
+-1.5	0	2.5	normal	forwards	5	0.5	2
+-1.5	0	2.5	normal	forwards	6	0.5	2
+-1.5	0	2.5	normal	forwards	7	0.5	2
+-1.5	0	2.5	normal	forwards	100	0.5	2
+-1.5	0	2.5	normal	backwards	0		
+-1.5	0	2.5	normal	backwards	0.5		
+-1.5	0	2.5	normal	backwards	1		
+-1.5	0	2.5	normal	backwards	2		
+-1.5	0	2.5	normal	backwards	2.5		
+-1.5	0	2.5	normal	backwards	3		
+-1.5	0	2.5	normal	backwards	5		
+-1.5	0	2.5	normal	backwards	6		
+-1.5	0	2.5	normal	backwards	7		
+-1.5	0	2.5	normal	backwards	100		
+-1.5	0	2.5	normal	both	0	0.5	2
+-1.5	0	2.5	normal	both	0.5	0.5	2
+-1.5	0	2.5	normal	both	1	0.5	2
+-1.5	0	2.5	normal	both	2	0.5	2
+-1.5	0	2.5	normal	both	2.5	0.5	2
+-1.5	0	2.5	normal	both	3	0.5	2
+-1.5	0	2.5	normal	both	5	0.5	2
+-1.5	0	2.5	normal	both	6	0.5	2
+-1.5	0	2.5	normal	both	7	0.5	2
+-1.5	0	2.5	normal	both	100	0.5	2
+-1.5	0	2.5	reverse	none	0		
+-1.5	0	2.5	reverse	none	0.5		
+-1.5	0	2.5	reverse	none	1		
+-1.5	0	2.5	reverse	none	2		
+-1.5	0	2.5	reverse	none	2.5		
+-1.5	0	2.5	reverse	none	3		
+-1.5	0	2.5	reverse	none	5		
+-1.5	0	2.5	reverse	none	6		
+-1.5	0	2.5	reverse	none	7		
+-1.5	0	2.5	reverse	none	100		
+-1.5	0	2.5	reverse	forwards	0	0.5	2
+-1.5	0	2.5	reverse	forwards	0.5	0.5	2
+-1.5	0	2.5	reverse	forwards	1	0.5	2
+-1.5	0	2.5	reverse	forwards	2	0.5	2
+-1.5	0	2.5	reverse	forwards	2.5	0.5	2
+-1.5	0	2.5	reverse	forwards	3	0.5	2
+-1.5	0	2.5	reverse	forwards	5	0.5	2
+-1.5	0	2.5	reverse	forwards	6	0.5	2
+-1.5	0	2.5	reverse	forwards	7	0.5	2
+-1.5	0	2.5	reverse	forwards	100	0.5	2
+-1.5	0	2.5	reverse	backwards	0		
+-1.5	0	2.5	reverse	backwards	0.5		
+-1.5	0	2.5	reverse	backwards	1		
+-1.5	0	2.5	reverse	backwards	2		
+-1.5	0	2.5	reverse	backwards	2.5		
+-1.5	0	2.5	reverse	backwards	3		
+-1.5	0	2.5	reverse	backwards	5		
+-1.5	0	2.5	reverse	backwards	6		
+-1.5	0	2.5	reverse	backwards	7		
+-1.5	0	2.5	reverse	backwards	100		
+-1.5	0	2.5	reverse	both	0	0.5	2
+-1.5	0	2.5	reverse	both	0.5	0.5	2
+-1.5	0	2.5	reverse	both	1	0.5	2
+-1.5	0	2.5	reverse	both	2	0.5	2
+-1.5	0	2.5	reverse	both	2.5	0.5	2
+-1.5	0	2.5	reverse	both	3	0.5	2
+-1.5	0	2.5	reverse	both	5	0.5	2
+-1.5	0	2.5	reverse	both	6	0.5	2
+-1.5	0	2.5	reverse	both	7	0.5	2
+-1.5	0	2.5	reverse	both	100	0.5	2
+-1.5	0	2.5	alternate	none	0		
+-1.5	0	2.5	alternate	none	0.5		
+-1.5	0	2.5	alternate	none	1		
+-1.5	0	2.5	alternate	none	2		
+-1.5	0	2.5	alternate	none	2.5		
+-1.5	0	2.5	alternate	none	3		
+-1.5	0	2.5	alternate	none	5		
+-1.5	0	2.5	alternate	none	6		
+-1.5	0	2.5	alternate	none	7		
+-1.5	0	2.5	alternate	none	100		
+-1.5	0	2.5	alternate	forwards	0	0.5	2
+-1.5	0	2.5	alternate	forwards	0.5	0.5	2
+-1.5	0	2.5	alternate	forwards	1	0.5	2
+-1.5	0	2.5	alternate	forwards	2	0.5	2
+-1.5	0	2.5	alternate	forwards	2.5	0.5	2
+-1.5	0	2.5	alternate	forwards	3	0.5	2
+-1.5	0	2.5	alternate	forwards	5	0.5	2
+-1.5	0	2.5	alternate	forwards	6	0.5	2
+-1.5	0	2.5	alternate	forwards	7	0.5	2
+-1.5	0	2.5	alternate	forwards	100	0.5	2
+-1.5	0	2.5	alternate	backwards	0		
+-1.5	0	2.5	alternate	backwards	0.5		
+-1.5	0	2.5	alternate	backwards	1		
+-1.5	0	2.5	alternate	backwards	2		
+-1.5	0	2.5	alternate	backwards	2.5		
+-1.5	0	2.5	alternate	backwards	3		
+-1.5	0	2.5	alternate	backwards	5		
+-1.5	0	2.5	alternate	backwards	6		
+-1.5	0	2.5	alternate	backwards	7		
+-1.5	0	2.5	alternate	backwards	100		
+-1.5	0	2.5	alternate	both	0	0.5	2
+-1.5	0	2.5	alternate	both	0.5	0.5	2
+-1.5	0	2.5	alternate	both	1	0.5	2
+-1.5	0	2.5	alternate	both	2	0.5	2
+-1.5	0	2.5	alternate	both	2.5	0.5	2
+-1.5	0	2.5	alternate	both	3	0.5	2
+-1.5	0	2.5	alternate	both	5	0.5	2
+-1.5	0	2.5	alternate	both	6	0.5	2
+-1.5	0	2.5	alternate	both	7	0.5	2
+-1.5	0	2.5	alternate	both	100	0.5	2
+-1.5	0	2.5	alternate-reverse	none	0		
+-1.5	0	2.5	alternate-reverse	none	0.5		
+-1.5	0	2.5	alternate-reverse	none	1		
+-1.5	0	2.5	alternate-reverse	none	2		
+-1.5	0	2.5	alternate-reverse	none	2.5		
+-1.5	0	2.5	alternate-reverse	none	3		
+-1.5	0	2.5	alternate-reverse	none	5		
+-1.5	0	2.5	alternate-reverse	none	6		
+-1.5	0	2.5	alternate-reverse	none	7		
+-1.5	0	2.5	alternate-reverse	none	100		
+-1.5	0	2.5	alternate-reverse	forwards	0	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	0.5	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	1	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	2	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	2.5	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	3	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	5	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	6	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	7	0.5	2
+-1.5	0	2.5	alternate-reverse	forwards	100	0.5	2
+-1.5	0	2.5	alternate-reverse	backwards	0		
+-1.5	0	2.5	alternate-reverse	backwards	0.5		
+-1.5	0	2.5	alternate-reverse	backwards	1		
+-1.5	0	2.5	alternate-reverse	backwards	2		
+-1.5	0	2.5	alternate-reverse	backwards	2.5		
+-1.5	0	2.5	alternate-reverse	backwards	3		
+-1.5	0	2.5	alternate-reverse	backwards	5		
+-1.5	0	2.5	alternate-reverse	backwards	6		
+-1.5	0	2.5	alternate-reverse	backwards	7		
+-1.5	0	2.5	alternate-reverse	backwards	100		
+-1.5	0	2.5	alternate-reverse	both	0	0.5	2
+-1.5	0	2.5	alternate-reverse	both	0.5	0.5	2
+-1.5	0	2.5	alternate-reverse	both	1	0.5	2
+-1.5	0	2.5	alternate-reverse	both	2	0.5	2
+-1.5	0	2.5	alternate-reverse	both	2.5	0.5	2
+-1.5	0	2.5	alternate-reverse	both	3	0.5	2
+-1.5	0	2.5	alternate-reverse	both	5	0.5	2
+-1.5	0	2.5	alternate-reverse	both	6	0.5	2
+-1.5	0	2.5	alternate-reverse	both	7	0.5	2
+-1.5	0	2.5	alternate-reverse	both	100	0.5	2
+-1.5	0	3	normal	none	0		
+-1.5	0	3	normal	none	0.5		
+-1.5	0	3	normal	none	1		
+-1.5	0	3	normal	none	2		
+-1.5	0	3	normal	none	2.5		
+-1.5	0	3	normal	none	3		
+-1.5	0	3	normal	none	5		
+-1.5	0	3	normal	none	6		
+-1.5	0	3	normal	none	7		
+-1.5	0	3	normal	none	100		
+-1.5	0	3	normal	forwards	0	1	2
+-1.5	0	3	normal	forwards	0.5	1	2
+-1.5	0	3	normal	forwards	1	1	2
+-1.5	0	3	normal	forwards	2	1	2
+-1.5	0	3	normal	forwards	2.5	1	2
+-1.5	0	3	normal	forwards	3	1	2
+-1.5	0	3	normal	forwards	5	1	2
+-1.5	0	3	normal	forwards	6	1	2
+-1.5	0	3	normal	forwards	7	1	2
+-1.5	0	3	normal	forwards	100	1	2
+-1.5	0	3	normal	backwards	0		
+-1.5	0	3	normal	backwards	0.5		
+-1.5	0	3	normal	backwards	1		
+-1.5	0	3	normal	backwards	2		
+-1.5	0	3	normal	backwards	2.5		
+-1.5	0	3	normal	backwards	3		
+-1.5	0	3	normal	backwards	5		
+-1.5	0	3	normal	backwards	6		
+-1.5	0	3	normal	backwards	7		
+-1.5	0	3	normal	backwards	100		
+-1.5	0	3	normal	both	0	1	2
+-1.5	0	3	normal	both	0.5	1	2
+-1.5	0	3	normal	both	1	1	2
+-1.5	0	3	normal	both	2	1	2
+-1.5	0	3	normal	both	2.5	1	2
+-1.5	0	3	normal	both	3	1	2
+-1.5	0	3	normal	both	5	1	2
+-1.5	0	3	normal	both	6	1	2
+-1.5	0	3	normal	both	7	1	2
+-1.5	0	3	normal	both	100	1	2
+-1.5	0	3	reverse	none	0		
+-1.5	0	3	reverse	none	0.5		
+-1.5	0	3	reverse	none	1		
+-1.5	0	3	reverse	none	2		
+-1.5	0	3	reverse	none	2.5		
+-1.5	0	3	reverse	none	3		
+-1.5	0	3	reverse	none	5		
+-1.5	0	3	reverse	none	6		
+-1.5	0	3	reverse	none	7		
+-1.5	0	3	reverse	none	100		
+-1.5	0	3	reverse	forwards	0	0	2
+-1.5	0	3	reverse	forwards	0.5	0	2
+-1.5	0	3	reverse	forwards	1	0	2
+-1.5	0	3	reverse	forwards	2	0	2
+-1.5	0	3	reverse	forwards	2.5	0	2
+-1.5	0	3	reverse	forwards	3	0	2
+-1.5	0	3	reverse	forwards	5	0	2
+-1.5	0	3	reverse	forwards	6	0	2
+-1.5	0	3	reverse	forwards	7	0	2
+-1.5	0	3	reverse	forwards	100	0	2
+-1.5	0	3	reverse	backwards	0		
+-1.5	0	3	reverse	backwards	0.5		
+-1.5	0	3	reverse	backwards	1		
+-1.5	0	3	reverse	backwards	2		
+-1.5	0	3	reverse	backwards	2.5		
+-1.5	0	3	reverse	backwards	3		
+-1.5	0	3	reverse	backwards	5		
+-1.5	0	3	reverse	backwards	6		
+-1.5	0	3	reverse	backwards	7		
+-1.5	0	3	reverse	backwards	100		
+-1.5	0	3	reverse	both	0	0	2
+-1.5	0	3	reverse	both	0.5	0	2
+-1.5	0	3	reverse	both	1	0	2
+-1.5	0	3	reverse	both	2	0	2
+-1.5	0	3	reverse	both	2.5	0	2
+-1.5	0	3	reverse	both	3	0	2
+-1.5	0	3	reverse	both	5	0	2
+-1.5	0	3	reverse	both	6	0	2
+-1.5	0	3	reverse	both	7	0	2
+-1.5	0	3	reverse	both	100	0	2
+-1.5	0	3	alternate	none	0		
+-1.5	0	3	alternate	none	0.5		
+-1.5	0	3	alternate	none	1		
+-1.5	0	3	alternate	none	2		
+-1.5	0	3	alternate	none	2.5		
+-1.5	0	3	alternate	none	3		
+-1.5	0	3	alternate	none	5		
+-1.5	0	3	alternate	none	6		
+-1.5	0	3	alternate	none	7		
+-1.5	0	3	alternate	none	100		
+-1.5	0	3	alternate	forwards	0	1	2
+-1.5	0	3	alternate	forwards	0.5	1	2
+-1.5	0	3	alternate	forwards	1	1	2
+-1.5	0	3	alternate	forwards	2	1	2
+-1.5	0	3	alternate	forwards	2.5	1	2
+-1.5	0	3	alternate	forwards	3	1	2
+-1.5	0	3	alternate	forwards	5	1	2
+-1.5	0	3	alternate	forwards	6	1	2
+-1.5	0	3	alternate	forwards	7	1	2
+-1.5	0	3	alternate	forwards	100	1	2
+-1.5	0	3	alternate	backwards	0		
+-1.5	0	3	alternate	backwards	0.5		
+-1.5	0	3	alternate	backwards	1		
+-1.5	0	3	alternate	backwards	2		
+-1.5	0	3	alternate	backwards	2.5		
+-1.5	0	3	alternate	backwards	3		
+-1.5	0	3	alternate	backwards	5		
+-1.5	0	3	alternate	backwards	6		
+-1.5	0	3	alternate	backwards	7		
+-1.5	0	3	alternate	backwards	100		
+-1.5	0	3	alternate	both	0	1	2
+-1.5	0	3	alternate	both	0.5	1	2
+-1.5	0	3	alternate	both	1	1	2
+-1.5	0	3	alternate	both	2	1	2
+-1.5	0	3	alternate	both	2.5	1	2
+-1.5	0	3	alternate	both	3	1	2
+-1.5	0	3	alternate	both	5	1	2
+-1.5	0	3	alternate	both	6	1	2
+-1.5	0	3	alternate	both	7	1	2
+-1.5	0	3	alternate	both	100	1	2
+-1.5	0	3	alternate-reverse	none	0		
+-1.5	0	3	alternate-reverse	none	0.5		
+-1.5	0	3	alternate-reverse	none	1		
+-1.5	0	3	alternate-reverse	none	2		
+-1.5	0	3	alternate-reverse	none	2.5		
+-1.5	0	3	alternate-reverse	none	3		
+-1.5	0	3	alternate-reverse	none	5		
+-1.5	0	3	alternate-reverse	none	6		
+-1.5	0	3	alternate-reverse	none	7		
+-1.5	0	3	alternate-reverse	none	100		
+-1.5	0	3	alternate-reverse	forwards	0	0	2
+-1.5	0	3	alternate-reverse	forwards	0.5	0	2
+-1.5	0	3	alternate-reverse	forwards	1	0	2
+-1.5	0	3	alternate-reverse	forwards	2	0	2
+-1.5	0	3	alternate-reverse	forwards	2.5	0	2
+-1.5	0	3	alternate-reverse	forwards	3	0	2
+-1.5	0	3	alternate-reverse	forwards	5	0	2
+-1.5	0	3	alternate-reverse	forwards	6	0	2
+-1.5	0	3	alternate-reverse	forwards	7	0	2
+-1.5	0	3	alternate-reverse	forwards	100	0	2
+-1.5	0	3	alternate-reverse	backwards	0		
+-1.5	0	3	alternate-reverse	backwards	0.5		
+-1.5	0	3	alternate-reverse	backwards	1		
+-1.5	0	3	alternate-reverse	backwards	2		
+-1.5	0	3	alternate-reverse	backwards	2.5		
+-1.5	0	3	alternate-reverse	backwards	3		
+-1.5	0	3	alternate-reverse	backwards	5		
+-1.5	0	3	alternate-reverse	backwards	6		
+-1.5	0	3	alternate-reverse	backwards	7		
+-1.5	0	3	alternate-reverse	backwards	100		
+-1.5	0	3	alternate-reverse	both	0	0	2
+-1.5	0	3	alternate-reverse	both	0.5	0	2
+-1.5	0	3	alternate-reverse	both	1	0	2
+-1.5	0	3	alternate-reverse	both	2	0	2
+-1.5	0	3	alternate-reverse	both	2.5	0	2
+-1.5	0	3	alternate-reverse	both	3	0	2
+-1.5	0	3	alternate-reverse	both	5	0	2
+-1.5	0	3	alternate-reverse	both	6	0	2
+-1.5	0	3	alternate-reverse	both	7	0	2
+-1.5	0	3	alternate-reverse	both	100	0	2
+-1.5	0	infinite	normal	none	0		
+-1.5	0	infinite	normal	none	0.5		
+-1.5	0	infinite	normal	none	1		
+-1.5	0	infinite	normal	none	2		
+-1.5	0	infinite	normal	none	2.5		
+-1.5	0	infinite	normal	none	3		
+-1.5	0	infinite	normal	none	5		
+-1.5	0	infinite	normal	none	6		
+-1.5	0	infinite	normal	none	7		
+-1.5	0	infinite	normal	none	100		
+-1.5	0	infinite	normal	forwards	0	1	Infinity
+-1.5	0	infinite	normal	forwards	0.5	1	Infinity
+-1.5	0	infinite	normal	forwards	1	1	Infinity
+-1.5	0	infinite	normal	forwards	2	1	Infinity
+-1.5	0	infinite	normal	forwards	2.5	1	Infinity
+-1.5	0	infinite	normal	forwards	3	1	Infinity
+-1.5	0	infinite	normal	forwards	5	1	Infinity
+-1.5	0	infinite	normal	forwards	6	1	Infinity
+-1.5	0	infinite	normal	forwards	7	1	Infinity
+-1.5	0	infinite	normal	forwards	100	1	Infinity
+-1.5	0	infinite	normal	backwards	0		
+-1.5	0	infinite	normal	backwards	0.5		
+-1.5	0	infinite	normal	backwards	1		
+-1.5	0	infinite	normal	backwards	2		
+-1.5	0	infinite	normal	backwards	2.5		
+-1.5	0	infinite	normal	backwards	3		
+-1.5	0	infinite	normal	backwards	5		
+-1.5	0	infinite	normal	backwards	6		
+-1.5	0	infinite	normal	backwards	7		
+-1.5	0	infinite	normal	backwards	100		
+-1.5	0	infinite	normal	both	0	1	Infinity
+-1.5	0	infinite	normal	both	0.5	1	Infinity
+-1.5	0	infinite	normal	both	1	1	Infinity
+-1.5	0	infinite	normal	both	2	1	Infinity
+-1.5	0	infinite	normal	both	2.5	1	Infinity
+-1.5	0	infinite	normal	both	3	1	Infinity
+-1.5	0	infinite	normal	both	5	1	Infinity
+-1.5	0	infinite	normal	both	6	1	Infinity
+-1.5	0	infinite	normal	both	7	1	Infinity
+-1.5	0	infinite	normal	both	100	1	Infinity
+-1.5	0	infinite	reverse	none	0		
+-1.5	0	infinite	reverse	none	0.5		
+-1.5	0	infinite	reverse	none	1		
+-1.5	0	infinite	reverse	none	2		
+-1.5	0	infinite	reverse	none	2.5		
+-1.5	0	infinite	reverse	none	3		
+-1.5	0	infinite	reverse	none	5		
+-1.5	0	infinite	reverse	none	6		
+-1.5	0	infinite	reverse	none	7		
+-1.5	0	infinite	reverse	none	100		
+-1.5	0	infinite	reverse	forwards	0	0	Infinity
+-1.5	0	infinite	reverse	forwards	0.5	0	Infinity
+-1.5	0	infinite	reverse	forwards	1	0	Infinity
+-1.5	0	infinite	reverse	forwards	2	0	Infinity
+-1.5	0	infinite	reverse	forwards	2.5	0	Infinity
+-1.5	0	infinite	reverse	forwards	3	0	Infinity
+-1.5	0	infinite	reverse	forwards	5	0	Infinity
+-1.5	0	infinite	reverse	forwards	6	0	Infinity
+-1.5	0	infinite	reverse	forwards	7	0	Infinity
+-1.5	0	infinite	reverse	forwards	100	0	Infinity
+-1.5	0	infinite	reverse	backwards	0		
+-1.5	0	infinite	reverse	backwards	0.5		
+-1.5	0	infinite	reverse	backwards	1		
+-1.5	0	infinite	reverse	backwards	2		
+-1.5	0	infinite	reverse	backwards	2.5		
+-1.5	0	infinite	reverse	backwards	3		
+-1.5	0	infinite	reverse	backwards	5		
+-1.5	0	infinite	reverse	backwards	6		
+-1.5	0	infinite	reverse	backwards	7		
+-1.5	0	infinite	reverse	backwards	100		
+-1.5	0	infinite	reverse	both	0	0	Infinity
+-1.5	0	infinite	reverse	both	0.5	0	Infinity
+-1.5	0	infinite	reverse	both	1	0	Infinity
+-1.5	0	infinite	reverse	both	2	0	Infinity
+-1.5	0	infinite	reverse	both	2.5	0	Infinity
+-1.5	0	infinite	reverse	both	3	0	Infinity
+-1.5	0	infinite	reverse	both	5	0	Infinity
+-1.5	0	infinite	reverse	both	6	0	Infinity
+-1.5	0	infinite	reverse	both	7	0	Infinity
+-1.5	0	infinite	reverse	both	100	0	Infinity
+-1.5	0	infinite	alternate	none	0		
+-1.5	0	infinite	alternate	none	0.5		
+-1.5	0	infinite	alternate	none	1		
+-1.5	0	infinite	alternate	none	2		
+-1.5	0	infinite	alternate	none	2.5		
+-1.5	0	infinite	alternate	none	3		
+-1.5	0	infinite	alternate	none	5		
+-1.5	0	infinite	alternate	none	6		
+-1.5	0	infinite	alternate	none	7		
+-1.5	0	infinite	alternate	none	100		
+-1.5	0	infinite	alternate	forwards	0	1	Infinity
+-1.5	0	infinite	alternate	forwards	0.5	1	Infinity
+-1.5	0	infinite	alternate	forwards	1	1	Infinity
+-1.5	0	infinite	alternate	forwards	2	1	Infinity
+-1.5	0	infinite	alternate	forwards	2.5	1	Infinity
+-1.5	0	infinite	alternate	forwards	3	1	Infinity
+-1.5	0	infinite	alternate	forwards	5	1	Infinity
+-1.5	0	infinite	alternate	forwards	6	1	Infinity
+-1.5	0	infinite	alternate	forwards	7	1	Infinity
+-1.5	0	infinite	alternate	forwards	100	1	Infinity
+-1.5	0	infinite	alternate	backwards	0		
+-1.5	0	infinite	alternate	backwards	0.5		
+-1.5	0	infinite	alternate	backwards	1		
+-1.5	0	infinite	alternate	backwards	2		
+-1.5	0	infinite	alternate	backwards	2.5		
+-1.5	0	infinite	alternate	backwards	3		
+-1.5	0	infinite	alternate	backwards	5		
+-1.5	0	infinite	alternate	backwards	6		
+-1.5	0	infinite	alternate	backwards	7		
+-1.5	0	infinite	alternate	backwards	100		
+-1.5	0	infinite	alternate	both	0	1	Infinity
+-1.5	0	infinite	alternate	both	0.5	1	Infinity
+-1.5	0	infinite	alternate	both	1	1	Infinity
+-1.5	0	infinite	alternate	both	2	1	Infinity
+-1.5	0	infinite	alternate	both	2.5	1	Infinity
+-1.5	0	infinite	alternate	both	3	1	Infinity
+-1.5	0	infinite	alternate	both	5	1	Infinity
+-1.5	0	infinite	alternate	both	6	1	Infinity
+-1.5	0	infinite	alternate	both	7	1	Infinity
+-1.5	0	infinite	alternate	both	100	1	Infinity
+-1.5	0	infinite	alternate-reverse	none	0		
+-1.5	0	infinite	alternate-reverse	none	0.5		
+-1.5	0	infinite	alternate-reverse	none	1		
+-1.5	0	infinite	alternate-reverse	none	2		
+-1.5	0	infinite	alternate-reverse	none	2.5		
+-1.5	0	infinite	alternate-reverse	none	3		
+-1.5	0	infinite	alternate-reverse	none	5		
+-1.5	0	infinite	alternate-reverse	none	6		
+-1.5	0	infinite	alternate-reverse	none	7		
+-1.5	0	infinite	alternate-reverse	none	100		
+-1.5	0	infinite	alternate-reverse	forwards	0	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	0.5	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	1	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	2	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	2.5	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	3	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	5	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	6	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	7	0	Infinity
+-1.5	0	infinite	alternate-reverse	forwards	100	0	Infinity
+-1.5	0	infinite	alternate-reverse	backwards	0		
+-1.5	0	infinite	alternate-reverse	backwards	0.5		
+-1.5	0	infinite	alternate-reverse	backwards	1		
+-1.5	0	infinite	alternate-reverse	backwards	2		
+-1.5	0	infinite	alternate-reverse	backwards	2.5		
+-1.5	0	infinite	alternate-reverse	backwards	3		
+-1.5	0	infinite	alternate-reverse	backwards	5		
+-1.5	0	infinite	alternate-reverse	backwards	6		
+-1.5	0	infinite	alternate-reverse	backwards	7		
+-1.5	0	infinite	alternate-reverse	backwards	100		
+-1.5	0	infinite	alternate-reverse	both	0	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	0.5	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	1	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	2	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	2.5	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	3	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	5	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	6	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	7	0	Infinity
+-1.5	0	infinite	alternate-reverse	both	100	0	Infinity
+-1.5	2	0	normal	none	0		
+-1.5	2	0	normal	none	0.5		
+-1.5	2	0	normal	none	1		
+-1.5	2	0	normal	none	2		
+-1.5	2	0	normal	none	2.5		
+-1.5	2	0	normal	none	3		
+-1.5	2	0	normal	none	5		
+-1.5	2	0	normal	none	6		
+-1.5	2	0	normal	none	7		
+-1.5	2	0	normal	none	100		
+-1.5	2	0	normal	forwards	0	0	0
+-1.5	2	0	normal	forwards	0.5	0	0
+-1.5	2	0	normal	forwards	1	0	0
+-1.5	2	0	normal	forwards	2	0	0
+-1.5	2	0	normal	forwards	2.5	0	0
+-1.5	2	0	normal	forwards	3	0	0
+-1.5	2	0	normal	forwards	5	0	0
+-1.5	2	0	normal	forwards	6	0	0
+-1.5	2	0	normal	forwards	7	0	0
+-1.5	2	0	normal	forwards	100	0	0
+-1.5	2	0	normal	backwards	0		
+-1.5	2	0	normal	backwards	0.5		
+-1.5	2	0	normal	backwards	1		
+-1.5	2	0	normal	backwards	2		
+-1.5	2	0	normal	backwards	2.5		
+-1.5	2	0	normal	backwards	3		
+-1.5	2	0	normal	backwards	5		
+-1.5	2	0	normal	backwards	6		
+-1.5	2	0	normal	backwards	7		
+-1.5	2	0	normal	backwards	100		
+-1.5	2	0	normal	both	0	0	0
+-1.5	2	0	normal	both	0.5	0	0
+-1.5	2	0	normal	both	1	0	0
+-1.5	2	0	normal	both	2	0	0
+-1.5	2	0	normal	both	2.5	0	0
+-1.5	2	0	normal	both	3	0	0
+-1.5	2	0	normal	both	5	0	0
+-1.5	2	0	normal	both	6	0	0
+-1.5	2	0	normal	both	7	0	0
+-1.5	2	0	normal	both	100	0	0
+-1.5	2	0	reverse	none	0		
+-1.5	2	0	reverse	none	0.5		
+-1.5	2	0	reverse	none	1		
+-1.5	2	0	reverse	none	2		
+-1.5	2	0	reverse	none	2.5		
+-1.5	2	0	reverse	none	3		
+-1.5	2	0	reverse	none	5		
+-1.5	2	0	reverse	none	6		
+-1.5	2	0	reverse	none	7		
+-1.5	2	0	reverse	none	100		
+-1.5	2	0	reverse	forwards	0	1	0
+-1.5	2	0	reverse	forwards	0.5	1	0
+-1.5	2	0	reverse	forwards	1	1	0
+-1.5	2	0	reverse	forwards	2	1	0
+-1.5	2	0	reverse	forwards	2.5	1	0
+-1.5	2	0	reverse	forwards	3	1	0
+-1.5	2	0	reverse	forwards	5	1	0
+-1.5	2	0	reverse	forwards	6	1	0
+-1.5	2	0	reverse	forwards	7	1	0
+-1.5	2	0	reverse	forwards	100	1	0
+-1.5	2	0	reverse	backwards	0		
+-1.5	2	0	reverse	backwards	0.5		
+-1.5	2	0	reverse	backwards	1		
+-1.5	2	0	reverse	backwards	2		
+-1.5	2	0	reverse	backwards	2.5		
+-1.5	2	0	reverse	backwards	3		
+-1.5	2	0	reverse	backwards	5		
+-1.5	2	0	reverse	backwards	6		
+-1.5	2	0	reverse	backwards	7		
+-1.5	2	0	reverse	backwards	100		
+-1.5	2	0	reverse	both	0	1	0
+-1.5	2	0	reverse	both	0.5	1	0
+-1.5	2	0	reverse	both	1	1	0
+-1.5	2	0	reverse	both	2	1	0
+-1.5	2	0	reverse	both	2.5	1	0
+-1.5	2	0	reverse	both	3	1	0
+-1.5	2	0	reverse	both	5	1	0
+-1.5	2	0	reverse	both	6	1	0
+-1.5	2	0	reverse	both	7	1	0
+-1.5	2	0	reverse	both	100	1	0
+-1.5	2	0	alternate	none	0		
+-1.5	2	0	alternate	none	0.5		
+-1.5	2	0	alternate	none	1		
+-1.5	2	0	alternate	none	2		
+-1.5	2	0	alternate	none	2.5		
+-1.5	2	0	alternate	none	3		
+-1.5	2	0	alternate	none	5		
+-1.5	2	0	alternate	none	6		
+-1.5	2	0	alternate	none	7		
+-1.5	2	0	alternate	none	100		
+-1.5	2	0	alternate	forwards	0	0	0
+-1.5	2	0	alternate	forwards	0.5	0	0
+-1.5	2	0	alternate	forwards	1	0	0
+-1.5	2	0	alternate	forwards	2	0	0
+-1.5	2	0	alternate	forwards	2.5	0	0
+-1.5	2	0	alternate	forwards	3	0	0
+-1.5	2	0	alternate	forwards	5	0	0
+-1.5	2	0	alternate	forwards	6	0	0
+-1.5	2	0	alternate	forwards	7	0	0
+-1.5	2	0	alternate	forwards	100	0	0
+-1.5	2	0	alternate	backwards	0		
+-1.5	2	0	alternate	backwards	0.5		
+-1.5	2	0	alternate	backwards	1		
+-1.5	2	0	alternate	backwards	2		
+-1.5	2	0	alternate	backwards	2.5		
+-1.5	2	0	alternate	backwards	3		
+-1.5	2	0	alternate	backwards	5		
+-1.5	2	0	alternate	backwards	6		
+-1.5	2	0	alternate	backwards	7		
+-1.5	2	0	alternate	backwards	100		
+-1.5	2	0	alternate	both	0	0	0
+-1.5	2	0	alternate	both	0.5	0	0
+-1.5	2	0	alternate	both	1	0	0
+-1.5	2	0	alternate	both	2	0	0
+-1.5	2	0	alternate	both	2.5	0	0
+-1.5	2	0	alternate	both	3	0	0
+-1.5	2	0	alternate	both	5	0	0
+-1.5	2	0	alternate	both	6	0	0
+-1.5	2	0	alternate	both	7	0	0
+-1.5	2	0	alternate	both	100	0	0
+-1.5	2	0	alternate-reverse	none	0		
+-1.5	2	0	alternate-reverse	none	0.5		
+-1.5	2	0	alternate-reverse	none	1		
+-1.5	2	0	alternate-reverse	none	2		
+-1.5	2	0	alternate-reverse	none	2.5		
+-1.5	2	0	alternate-reverse	none	3		
+-1.5	2	0	alternate-reverse	none	5		
+-1.5	2	0	alternate-reverse	none	6		
+-1.5	2	0	alternate-reverse	none	7		
+-1.5	2	0	alternate-reverse	none	100		
+-1.5	2	0	alternate-reverse	forwards	0	1	0
+-1.5	2	0	alternate-reverse	forwards	0.5	1	0
+-1.5	2	0	alternate-reverse	forwards	1	1	0
+-1.5	2	0	alternate-reverse	forwards	2	1	0
+-1.5	2	0	alternate-reverse	forwards	2.5	1	0
+-1.5	2	0	alternate-reverse	forwards	3	1	0
+-1.5	2	0	alternate-reverse	forwards	5	1	0
+-1.5	2	0	alternate-reverse	forwards	6	1	0
+-1.5	2	0	alternate-reverse	forwards	7	1	0
+-1.5	2	0	alternate-reverse	forwards	100	1	0
+-1.5	2	0	alternate-reverse	backwards	0		
+-1.5	2	0	alternate-reverse	backwards	0.5		
+-1.5	2	0	alternate-reverse	backwards	1		
+-1.5	2	0	alternate-reverse	backwards	2		
+-1.5	2	0	alternate-reverse	backwards	2.5		
+-1.5	2	0	alternate-reverse	backwards	3		
+-1.5	2	0	alternate-reverse	backwards	5		
+-1.5	2	0	alternate-reverse	backwards	6		
+-1.5	2	0	alternate-reverse	backwards	7		
+-1.5	2	0	alternate-reverse	backwards	100		
+-1.5	2	0	alternate-reverse	both	0	1	0
+-1.5	2	0	alternate-reverse	both	0.5	1	0
+-1.5	2	0	alternate-reverse	both	1	1	0
+-1.5	2	0	alternate-reverse	both	2	1	0
+-1.5	2	0	alternate-reverse	both	2.5	1	0
+-1.5	2	0	alternate-reverse	both	3	1	0
+-1.5	2	0	alternate-reverse	both	5	1	0
+-1.5	2	0	alternate-reverse	both	6	1	0
+-1.5	2	0	alternate-reverse	both	7	1	0
+-1.5	2	0	alternate-reverse	both	100	1	0
+-1.5	2	1	normal	none	0	0.75	0
+-1.5	2	1	normal	none	0.5		
+-1.5	2	1	normal	none	1		
+-1.5	2	1	normal	none	2		
+-1.5	2	1	normal	none	2.5		
+-1.5	2	1	normal	none	3		
+-1.5	2	1	normal	none	5		
+-1.5	2	1	normal	none	6		
+-1.5	2	1	normal	none	7		
+-1.5	2	1	normal	none	100		
+-1.5	2	1	normal	forwards	0	0.75	0
+-1.5	2	1	normal	forwards	0.5	1	0
+-1.5	2	1	normal	forwards	1	1	0
+-1.5	2	1	normal	forwards	2	1	0
+-1.5	2	1	normal	forwards	2.5	1	0
+-1.5	2	1	normal	forwards	3	1	0
+-1.5	2	1	normal	forwards	5	1	0
+-1.5	2	1	normal	forwards	6	1	0
+-1.5	2	1	normal	forwards	7	1	0
+-1.5	2	1	normal	forwards	100	1	0
+-1.5	2	1	normal	backwards	0	0.75	0
+-1.5	2	1	normal	backwards	0.5		
+-1.5	2	1	normal	backwards	1		
+-1.5	2	1	normal	backwards	2		
+-1.5	2	1	normal	backwards	2.5		
+-1.5	2	1	normal	backwards	3		
+-1.5	2	1	normal	backwards	5		
+-1.5	2	1	normal	backwards	6		
+-1.5	2	1	normal	backwards	7		
+-1.5	2	1	normal	backwards	100		
+-1.5	2	1	normal	both	0	0.75	0
+-1.5	2	1	normal	both	0.5	1	0
+-1.5	2	1	normal	both	1	1	0
+-1.5	2	1	normal	both	2	1	0
+-1.5	2	1	normal	both	2.5	1	0
+-1.5	2	1	normal	both	3	1	0
+-1.5	2	1	normal	both	5	1	0
+-1.5	2	1	normal	both	6	1	0
+-1.5	2	1	normal	both	7	1	0
+-1.5	2	1	normal	both	100	1	0
+-1.5	2	1	reverse	none	0	0.25	0
+-1.5	2	1	reverse	none	0.5		
+-1.5	2	1	reverse	none	1		
+-1.5	2	1	reverse	none	2		
+-1.5	2	1	reverse	none	2.5		
+-1.5	2	1	reverse	none	3		
+-1.5	2	1	reverse	none	5		
+-1.5	2	1	reverse	none	6		
+-1.5	2	1	reverse	none	7		
+-1.5	2	1	reverse	none	100		
+-1.5	2	1	reverse	forwards	0	0.25	0
+-1.5	2	1	reverse	forwards	0.5	0	0
+-1.5	2	1	reverse	forwards	1	0	0
+-1.5	2	1	reverse	forwards	2	0	0
+-1.5	2	1	reverse	forwards	2.5	0	0
+-1.5	2	1	reverse	forwards	3	0	0
+-1.5	2	1	reverse	forwards	5	0	0
+-1.5	2	1	reverse	forwards	6	0	0
+-1.5	2	1	reverse	forwards	7	0	0
+-1.5	2	1	reverse	forwards	100	0	0
+-1.5	2	1	reverse	backwards	0	0.25	0
+-1.5	2	1	reverse	backwards	0.5		
+-1.5	2	1	reverse	backwards	1		
+-1.5	2	1	reverse	backwards	2		
+-1.5	2	1	reverse	backwards	2.5		
+-1.5	2	1	reverse	backwards	3		
+-1.5	2	1	reverse	backwards	5		
+-1.5	2	1	reverse	backwards	6		
+-1.5	2	1	reverse	backwards	7		
+-1.5	2	1	reverse	backwards	100		
+-1.5	2	1	reverse	both	0	0.25	0
+-1.5	2	1	reverse	both	0.5	0	0
+-1.5	2	1	reverse	both	1	0	0
+-1.5	2	1	reverse	both	2	0	0
+-1.5	2	1	reverse	both	2.5	0	0
+-1.5	2	1	reverse	both	3	0	0
+-1.5	2	1	reverse	both	5	0	0
+-1.5	2	1	reverse	both	6	0	0
+-1.5	2	1	reverse	both	7	0	0
+-1.5	2	1	reverse	both	100	0	0
+-1.5	2	1	alternate	none	0	0.75	0
+-1.5	2	1	alternate	none	0.5		
+-1.5	2	1	alternate	none	1		
+-1.5	2	1	alternate	none	2		
+-1.5	2	1	alternate	none	2.5		
+-1.5	2	1	alternate	none	3		
+-1.5	2	1	alternate	none	5		
+-1.5	2	1	alternate	none	6		
+-1.5	2	1	alternate	none	7		
+-1.5	2	1	alternate	none	100		
+-1.5	2	1	alternate	forwards	0	0.75	0
+-1.5	2	1	alternate	forwards	0.5	1	0
+-1.5	2	1	alternate	forwards	1	1	0
+-1.5	2	1	alternate	forwards	2	1	0
+-1.5	2	1	alternate	forwards	2.5	1	0
+-1.5	2	1	alternate	forwards	3	1	0
+-1.5	2	1	alternate	forwards	5	1	0
+-1.5	2	1	alternate	forwards	6	1	0
+-1.5	2	1	alternate	forwards	7	1	0
+-1.5	2	1	alternate	forwards	100	1	0
+-1.5	2	1	alternate	backwards	0	0.75	0
+-1.5	2	1	alternate	backwards	0.5		
+-1.5	2	1	alternate	backwards	1		
+-1.5	2	1	alternate	backwards	2		
+-1.5	2	1	alternate	backwards	2.5		
+-1.5	2	1	alternate	backwards	3		
+-1.5	2	1	alternate	backwards	5		
+-1.5	2	1	alternate	backwards	6		
+-1.5	2	1	alternate	backwards	7		
+-1.5	2	1	alternate	backwards	100		
+-1.5	2	1	alternate	both	0	0.75	0
+-1.5	2	1	alternate	both	0.5	1	0
+-1.5	2	1	alternate	both	1	1	0
+-1.5	2	1	alternate	both	2	1	0
+-1.5	2	1	alternate	both	2.5	1	0
+-1.5	2	1	alternate	both	3	1	0
+-1.5	2	1	alternate	both	5	1	0
+-1.5	2	1	alternate	both	6	1	0
+-1.5	2	1	alternate	both	7	1	0
+-1.5	2	1	alternate	both	100	1	0
+-1.5	2	1	alternate-reverse	none	0	0.25	0
+-1.5	2	1	alternate-reverse	none	0.5		
+-1.5	2	1	alternate-reverse	none	1		
+-1.5	2	1	alternate-reverse	none	2		
+-1.5	2	1	alternate-reverse	none	2.5		
+-1.5	2	1	alternate-reverse	none	3		
+-1.5	2	1	alternate-reverse	none	5		
+-1.5	2	1	alternate-reverse	none	6		
+-1.5	2	1	alternate-reverse	none	7		
+-1.5	2	1	alternate-reverse	none	100		
+-1.5	2	1	alternate-reverse	forwards	0	0.25	0
+-1.5	2	1	alternate-reverse	forwards	0.5	0	0
+-1.5	2	1	alternate-reverse	forwards	1	0	0
+-1.5	2	1	alternate-reverse	forwards	2	0	0
+-1.5	2	1	alternate-reverse	forwards	2.5	0	0
+-1.5	2	1	alternate-reverse	forwards	3	0	0
+-1.5	2	1	alternate-reverse	forwards	5	0	0
+-1.5	2	1	alternate-reverse	forwards	6	0	0
+-1.5	2	1	alternate-reverse	forwards	7	0	0
+-1.5	2	1	alternate-reverse	forwards	100	0	0
+-1.5	2	1	alternate-reverse	backwards	0	0.25	0
+-1.5	2	1	alternate-reverse	backwards	0.5		
+-1.5	2	1	alternate-reverse	backwards	1		
+-1.5	2	1	alternate-reverse	backwards	2		
+-1.5	2	1	alternate-reverse	backwards	2.5		
+-1.5	2	1	alternate-reverse	backwards	3		
+-1.5	2	1	alternate-reverse	backwards	5		
+-1.5	2	1	alternate-reverse	backwards	6		
+-1.5	2	1	alternate-reverse	backwards	7		
+-1.5	2	1	alternate-reverse	backwards	100		
+-1.5	2	1	alternate-reverse	both	0	0.25	0
+-1.5	2	1	alternate-reverse	both	0.5	0	0
+-1.5	2	1	alternate-reverse	both	1	0	0
+-1.5	2	1	alternate-reverse	both	2	0	0
+-1.5	2	1	alternate-reverse	both	2.5	0	0
+-1.5	2	1	alternate-reverse	both	3	0	0
+-1.5	2	1	alternate-reverse	both	5	0	0
+-1.5	2	1	alternate-reverse	both	6	0	0
+-1.5	2	1	alternate-reverse	both	7	0	0
+-1.5	2	1	alternate-reverse	both	100	0	0
+-1.5	2	2.5	normal	none	0	0.75	0
+-1.5	2	2.5	normal	none	0.5	0	1
+-1.5	2	2.5	normal	none	1	0.25	1
+-1.5	2	2.5	normal	none	2	0.75	1
+-1.5	2	2.5	normal	none	2.5	0	2
+-1.5	2	2.5	normal	none	3	0.25	2
+-1.5	2	2.5	normal	none	5		
+-1.5	2	2.5	normal	none	6		
+-1.5	2	2.5	normal	none	7		
+-1.5	2	2.5	normal	none	100		
+-1.5	2	2.5	normal	forwards	0	0.75	0
+-1.5	2	2.5	normal	forwards	0.5	0	1
+-1.5	2	2.5	normal	forwards	1	0.25	1
+-1.5	2	2.5	normal	forwards	2	0.75	1
+-1.5	2	2.5	normal	forwards	2.5	0	2
+-1.5	2	2.5	normal	forwards	3	0.25	2
+-1.5	2	2.5	normal	forwards	5	0.5	2
+-1.5	2	2.5	normal	forwards	6	0.5	2
+-1.5	2	2.5	normal	forwards	7	0.5	2
+-1.5	2	2.5	normal	forwards	100	0.5	2
+-1.5	2	2.5	normal	backwards	0	0.75	0
+-1.5	2	2.5	normal	backwards	0.5	0	1
+-1.5	2	2.5	normal	backwards	1	0.25	1
+-1.5	2	2.5	normal	backwards	2	0.75	1
+-1.5	2	2.5	normal	backwards	2.5	0	2
+-1.5	2	2.5	normal	backwards	3	0.25	2
+-1.5	2	2.5	normal	backwards	5		
+-1.5	2	2.5	normal	backwards	6		
+-1.5	2	2.5	normal	backwards	7		
+-1.5	2	2.5	normal	backwards	100		
+-1.5	2	2.5	normal	both	0	0.75	0
+-1.5	2	2.5	normal	both	0.5	0	1
+-1.5	2	2.5	normal	both	1	0.25	1
+-1.5	2	2.5	normal	both	2	0.75	1
+-1.5	2	2.5	normal	both	2.5	0	2
+-1.5	2	2.5	normal	both	3	0.25	2
+-1.5	2	2.5	normal	both	5	0.5	2
+-1.5	2	2.5	normal	both	6	0.5	2
+-1.5	2	2.5	normal	both	7	0.5	2
+-1.5	2	2.5	normal	both	100	0.5	2
+-1.5	2	2.5	reverse	none	0	0.25	0
+-1.5	2	2.5	reverse	none	0.5	1	1
+-1.5	2	2.5	reverse	none	1	0.75	1
+-1.5	2	2.5	reverse	none	2	0.25	1
+-1.5	2	2.5	reverse	none	2.5	1	2
+-1.5	2	2.5	reverse	none	3	0.75	2
+-1.5	2	2.5	reverse	none	5		
+-1.5	2	2.5	reverse	none	6		
+-1.5	2	2.5	reverse	none	7		
+-1.5	2	2.5	reverse	none	100		
+-1.5	2	2.5	reverse	forwards	0	0.25	0
+-1.5	2	2.5	reverse	forwards	0.5	1	1
+-1.5	2	2.5	reverse	forwards	1	0.75	1
+-1.5	2	2.5	reverse	forwards	2	0.25	1
+-1.5	2	2.5	reverse	forwards	2.5	1	2
+-1.5	2	2.5	reverse	forwards	3	0.75	2
+-1.5	2	2.5	reverse	forwards	5	0.5	2
+-1.5	2	2.5	reverse	forwards	6	0.5	2
+-1.5	2	2.5	reverse	forwards	7	0.5	2
+-1.5	2	2.5	reverse	forwards	100	0.5	2
+-1.5	2	2.5	reverse	backwards	0	0.25	0
+-1.5	2	2.5	reverse	backwards	0.5	1	1
+-1.5	2	2.5	reverse	backwards	1	0.75	1
+-1.5	2	2.5	reverse	backwards	2	0.25	1
+-1.5	2	2.5	reverse	backwards	2.5	1	2
+-1.5	2	2.5	reverse	backwards	3	0.75	2
+-1.5	2	2.5	reverse	backwards	5		
+-1.5	2	2.5	reverse	backwards	6		
+-1.5	2	2.5	reverse	backwards	7		
+-1.5	2	2.5	reverse	backwards	100		
+-1.5	2	2.5	reverse	both	0	0.25	0
+-1.5	2	2.5	reverse	both	0.5	1	1
+-1.5	2	2.5	reverse	both	1	0.75	1
+-1.5	2	2.5	reverse	both	2	0.25	1
+-1.5	2	2.5	reverse	both	2.5	1	2
+-1.5	2	2.5	reverse	both	3	0.75	2
+-1.5	2	2.5	reverse	both	5	0.5	2
+-1.5	2	2.5	reverse	both	6	0.5	2
+-1.5	2	2.5	reverse	both	7	0.5	2
+-1.5	2	2.5	reverse	both	100	0.5	2
+-1.5	2	2.5	alternate	none	0	0.75	0
+-1.5	2	2.5	alternate	none	0.5	1	1
+-1.5	2	2.5	alternate	none	1	0.75	1
+-1.5	2	2.5	alternate	none	2	0.25	1
+-1.5	2	2.5	alternate	none	2.5	0	2
+-1.5	2	2.5	alternate	none	3	0.25	2
+-1.5	2	2.5	alternate	none	5		
+-1.5	2	2.5	alternate	none	6		
+-1.5	2	2.5	alternate	none	7		
+-1.5	2	2.5	alternate	none	100		
+-1.5	2	2.5	alternate	forwards	0	0.75	0
+-1.5	2	2.5	alternate	forwards	0.5	1	1
+-1.5	2	2.5	alternate	forwards	1	0.75	1
+-1.5	2	2.5	alternate	forwards	2	0.25	1
+-1.5	2	2.5	alternate	forwards	2.5	0	2
+-1.5	2	2.5	alternate	forwards	3	0.25	2
+-1.5	2	2.5	alternate	forwards	5	0.5	2
+-1.5	2	2.5	alternate	forwards	6	0.5	2
+-1.5	2	2.5	alternate	forwards	7	0.5	2
+-1.5	2	2.5	alternate	forwards	100	0.5	2
+-1.5	2	2.5	alternate	backwards	0	0.75	0
+-1.5	2	2.5	alternate	backwards	0.5	1	1
+-1.5	2	2.5	alternate	backwards	1	0.75	1
+-1.5	2	2.5	alternate	backwards	2	0.25	1
+-1.5	2	2.5	alternate	backwards	2.5	0	2
+-1.5	2	2.5	alternate	backwards	3	0.25	2
+-1.5	2	2.5	alternate	backwards	5		
+-1.5	2	2.5	alternate	backwards	6		
+-1.5	2	2.5	alternate	backwards	7		
+-1.5	2	2.5	alternate	backwards	100		
+-1.5	2	2.5	alternate	both	0	0.75	0
+-1.5	2	2.5	alternate	both	0.5	1	1
+-1.5	2	2.5	alternate	both	1	0.75	1
+-1.5	2	2.5	alternate	both	2	0.25	1
+-1.5	2	2.5	alternate	both	2.5	0	2
+-1.5	2	2.5	alternate	both	3	0.25	2
+-1.5	2	2.5	alternate	both	5	0.5	2
+-1.5	2	2.5	alternate	both	6	0.5	2
+-1.5	2	2.5	alternate	both	7	0.5	2
+-1.5	2	2.5	alternate	both	100	0.5	2
+-1.5	2	2.5	alternate-reverse	none	0	0.25	0
+-1.5	2	2.5	alternate-reverse	none	0.5	0	1
+-1.5	2	2.5	alternate-reverse	none	1	0.25	1
+-1.5	2	2.5	alternate-reverse	none	2	0.75	1
+-1.5	2	2.5	alternate-reverse	none	2.5	1	2
+-1.5	2	2.5	alternate-reverse	none	3	0.75	2
+-1.5	2	2.5	alternate-reverse	none	5		
+-1.5	2	2.5	alternate-reverse	none	6		
+-1.5	2	2.5	alternate-reverse	none	7		
+-1.5	2	2.5	alternate-reverse	none	100		
+-1.5	2	2.5	alternate-reverse	forwards	0	0.25	0
+-1.5	2	2.5	alternate-reverse	forwards	0.5	0	1
+-1.5	2	2.5	alternate-reverse	forwards	1	0.25	1
+-1.5	2	2.5	alternate-reverse	forwards	2	0.75	1
+-1.5	2	2.5	alternate-reverse	forwards	2.5	1	2
+-1.5	2	2.5	alternate-reverse	forwards	3	0.75	2
+-1.5	2	2.5	alternate-reverse	forwards	5	0.5	2
+-1.5	2	2.5	alternate-reverse	forwards	6	0.5	2
+-1.5	2	2.5	alternate-reverse	forwards	7	0.5	2
+-1.5	2	2.5	alternate-reverse	forwards	100	0.5	2
+-1.5	2	2.5	alternate-reverse	backwards	0	0.25	0
+-1.5	2	2.5	alternate-reverse	backwards	0.5	0	1
+-1.5	2	2.5	alternate-reverse	backwards	1	0.25	1
+-1.5	2	2.5	alternate-reverse	backwards	2	0.75	1
+-1.5	2	2.5	alternate-reverse	backwards	2.5	1	2
+-1.5	2	2.5	alternate-reverse	backwards	3	0.75	2
+-1.5	2	2.5	alternate-reverse	backwards	5		
+-1.5	2	2.5	alternate-reverse	backwards	6		
+-1.5	2	2.5	alternate-reverse	backwards	7		
+-1.5	2	2.5	alternate-reverse	backwards	100		
+-1.5	2	2.5	alternate-reverse	both	0	0.25	0
+-1.5	2	2.5	alternate-reverse	both	0.5	0	1
+-1.5	2	2.5	alternate-reverse	both	1	0.25	1
+-1.5	2	2.5	alternate-reverse	both	2	0.75	1
+-1.5	2	2.5	alternate-reverse	both	2.5	1	2
+-1.5	2	2.5	alternate-reverse	both	3	0.75	2
+-1.5	2	2.5	alternate-reverse	both	5	0.5	2
+-1.5	2	2.5	alternate-reverse	both	6	0.5	2
+-1.5	2	2.5	alternate-reverse	both	7	0.5	2
+-1.5	2	2.5	alternate-reverse	both	100	0.5	2
+-1.5	2	3	normal	none	0	0.75	0
+-1.5	2	3	normal	none	0.5	0	1
+-1.5	2	3	normal	none	1	0.25	1
+-1.5	2	3	normal	none	2	0.75	1
+-1.5	2	3	normal	none	2.5	0	2
+-1.5	2	3	normal	none	3	0.25	2
+-1.5	2	3	normal	none	5		
+-1.5	2	3	normal	none	6		
+-1.5	2	3	normal	none	7		
+-1.5	2	3	normal	none	100		
+-1.5	2	3	normal	forwards	0	0.75	0
+-1.5	2	3	normal	forwards	0.5	0	1
+-1.5	2	3	normal	forwards	1	0.25	1
+-1.5	2	3	normal	forwards	2	0.75	1
+-1.5	2	3	normal	forwards	2.5	0	2
+-1.5	2	3	normal	forwards	3	0.25	2
+-1.5	2	3	normal	forwards	5	1	2
+-1.5	2	3	normal	forwards	6	1	2
+-1.5	2	3	normal	forwards	7	1	2
+-1.5	2	3	normal	forwards	100	1	2
+-1.5	2	3	normal	backwards	0	0.75	0
+-1.5	2	3	normal	backwards	0.5	0	1
+-1.5	2	3	normal	backwards	1	0.25	1
+-1.5	2	3	normal	backwards	2	0.75	1
+-1.5	2	3	normal	backwards	2.5	0	2
+-1.5	2	3	normal	backwards	3	0.25	2
+-1.5	2	3	normal	backwards	5		
+-1.5	2	3	normal	backwards	6		
+-1.5	2	3	normal	backwards	7		
+-1.5	2	3	normal	backwards	100		
+-1.5	2	3	normal	both	0	0.75	0
+-1.5	2	3	normal	both	0.5	0	1
+-1.5	2	3	normal	both	1	0.25	1
+-1.5	2	3	normal	both	2	0.75	1
+-1.5	2	3	normal	both	2.5	0	2
+-1.5	2	3	normal	both	3	0.25	2
+-1.5	2	3	normal	both	5	1	2
+-1.5	2	3	normal	both	6	1	2
+-1.5	2	3	normal	both	7	1	2
+-1.5	2	3	normal	both	100	1	2
+-1.5	2	3	reverse	none	0	0.25	0
+-1.5	2	3	reverse	none	0.5	1	1
+-1.5	2	3	reverse	none	1	0.75	1
+-1.5	2	3	reverse	none	2	0.25	1
+-1.5	2	3	reverse	none	2.5	1	2
+-1.5	2	3	reverse	none	3	0.75	2
+-1.5	2	3	reverse	none	5		
+-1.5	2	3	reverse	none	6		
+-1.5	2	3	reverse	none	7		
+-1.5	2	3	reverse	none	100		
+-1.5	2	3	reverse	forwards	0	0.25	0
+-1.5	2	3	reverse	forwards	0.5	1	1
+-1.5	2	3	reverse	forwards	1	0.75	1
+-1.5	2	3	reverse	forwards	2	0.25	1
+-1.5	2	3	reverse	forwards	2.5	1	2
+-1.5	2	3	reverse	forwards	3	0.75	2
+-1.5	2	3	reverse	forwards	5	0	2
+-1.5	2	3	reverse	forwards	6	0	2
+-1.5	2	3	reverse	forwards	7	0	2
+-1.5	2	3	reverse	forwards	100	0	2
+-1.5	2	3	reverse	backwards	0	0.25	0
+-1.5	2	3	reverse	backwards	0.5	1	1
+-1.5	2	3	reverse	backwards	1	0.75	1
+-1.5	2	3	reverse	backwards	2	0.25	1
+-1.5	2	3	reverse	backwards	2.5	1	2
+-1.5	2	3	reverse	backwards	3	0.75	2
+-1.5	2	3	reverse	backwards	5		
+-1.5	2	3	reverse	backwards	6		
+-1.5	2	3	reverse	backwards	7		
+-1.5	2	3	reverse	backwards	100		
+-1.5	2	3	reverse	both	0	0.25	0
+-1.5	2	3	reverse	both	0.5	1	1
+-1.5	2	3	reverse	both	1	0.75	1
+-1.5	2	3	reverse	both	2	0.25	1
+-1.5	2	3	reverse	both	2.5	1	2
+-1.5	2	3	reverse	both	3	0.75	2
+-1.5	2	3	reverse	both	5	0	2
+-1.5	2	3	reverse	both	6	0	2
+-1.5	2	3	reverse	both	7	0	2
+-1.5	2	3	reverse	both	100	0	2
+-1.5	2	3	alternate	none	0	0.75	0
+-1.5	2	3	alternate	none	0.5	1	1
+-1.5	2	3	alternate	none	1	0.75	1
+-1.5	2	3	alternate	none	2	0.25	1
+-1.5	2	3	alternate	none	2.5	0	2
+-1.5	2	3	alternate	none	3	0.25	2
+-1.5	2	3	alternate	none	5		
+-1.5	2	3	alternate	none	6		
+-1.5	2	3	alternate	none	7		
+-1.5	2	3	alternate	none	100		
+-1.5	2	3	alternate	forwards	0	0.75	0
+-1.5	2	3	alternate	forwards	0.5	1	1
+-1.5	2	3	alternate	forwards	1	0.75	1
+-1.5	2	3	alternate	forwards	2	0.25	1
+-1.5	2	3	alternate	forwards	2.5	0	2
+-1.5	2	3	alternate	forwards	3	0.25	2
+-1.5	2	3	alternate	forwards	5	1	2
+-1.5	2	3	alternate	forwards	6	1	2
+-1.5	2	3	alternate	forwards	7	1	2
+-1.5	2	3	alternate	forwards	100	1	2
+-1.5	2	3	alternate	backwards	0	0.75	0
+-1.5	2	3	alternate	backwards	0.5	1	1
+-1.5	2	3	alternate	backwards	1	0.75	1
+-1.5	2	3	alternate	backwards	2	0.25	1
+-1.5	2	3	alternate	backwards	2.5	0	2
+-1.5	2	3	alternate	backwards	3	0.25	2
+-1.5	2	3	alternate	backwards	5		
+-1.5	2	3	alternate	backwards	6		
+-1.5	2	3	alternate	backwards	7		
+-1.5	2	3	alternate	backwards	100		
+-1.5	2	3	alternate	both	0	0.75	0
+-1.5	2	3	alternate	both	0.5	1	1
+-1.5	2	3	alternate	both	1	0.75	1
+-1.5	2	3	alternate	both	2	0.25	1
+-1.5	2	3	alternate	both	2.5	0	2
+-1.5	2	3	alternate	both	3	0.25	2
+-1.5	2	3	alternate	both	5	1	2
+-1.5	2	3	alternate	both	6	1	2
+-1.5	2	3	alternate	both	7	1	2
+-1.5	2	3	alternate	both	100	1	2
+-1.5	2	3	alternate-reverse	none	0	0.25	0
+-1.5	2	3	alternate-reverse	none	0.5	0	1
+-1.5	2	3	alternate-reverse	none	1	0.25	1
+-1.5	2	3	alternate-reverse	none	2	0.75	1
+-1.5	2	3	alternate-reverse	none	2.5	1	2
+-1.5	2	3	alternate-reverse	none	3	0.75	2
+-1.5	2	3	alternate-reverse	none	5		
+-1.5	2	3	alternate-reverse	none	6		
+-1.5	2	3	alternate-reverse	none	7		
+-1.5	2	3	alternate-reverse	none	100		
+-1.5	2	3	alternate-reverse	forwards	0	0.25	0
+-1.5	2	3	alternate-reverse	forwards	0.5	0	1
+-1.5	2	3	alternate-reverse	forwards	1	0.25	1
+-1.5	2	3	alternate-reverse	forwards	2	0.75	1
+-1.5	2	3	alternate-reverse	forwards	2.5	1	2
+-1.5	2	3	alternate-reverse	forwards	3	0.75	2
+-1.5	2	3	alternate-reverse	forwards	5	0	2
+-1.5	2	3	alternate-reverse	forwards	6	0	2
+-1.5	2	3	alternate-reverse	forwards	7	0	2
+-1.5	2	3	alternate-reverse	forwards	100	0	2
+-1.5	2	3	alternate-reverse	backwards	0	0.25	0
+-1.5	2	3	alternate-reverse	backwards	0.5	0	1
+-1.5	2	3	alternate-reverse	backwards	1	0.25	1
+-1.5	2	3	alternate-reverse	backwards	2	0.75	1
+-1.5	2	3	alternate-reverse	backwards	2.5	1	2
+-1.5	2	3	alternate-reverse	backwards	3	0.75	2
+-1.5	2	3	alternate-reverse	backwards	5		
+-1.5	2	3	alternate-reverse	backwards	6		
+-1.5	2	3	alternate-reverse	backwards	7		
+-1.5	2	3	alternate-reverse	backwards	100		
+-1.5	2	3	alternate-reverse	both	0	0.25	0
+-1.5	2	3	alternate-reverse	both	0.5	0	1
+-1.5	2	3	alternate-reverse	both	1	0.25	1
+-1.5	2	3	alternate-reverse	both	2	0.75	1
+-1.5	2	3	alternate-reverse	both	2.5	1	2
+-1.5	2	3	alternate-reverse	both	3	0.75	2
+-1.5	2	3	alternate-reverse	both	5	0	2
+-1.5	2	3	alternate-reverse	both	6	0	2
+-1.5	2	3	alternate-reverse	both	7	0	2
+-1.5	2	3	alternate-reverse	both	100	0	2
+-1.5	2	infinite	normal	none	0	0.75	0
+-1.5	2	infinite	normal	none	0.5	0	1
+-1.5	2	infinite	normal	none	1	0.25	1
+-1.5	2	infinite	normal	none	2	0.75	1
+-1.5	2	infinite	normal	none	2.5	0	2
+-1.5	2	infinite	normal	none	3	0.25	2
+-1.5	2	infinite	normal	none	5	0.25	3
+-1.5	2	infinite	normal	none	6	0.75	3
+-1.5	2	infinite	normal	none	7	0.25	4
+-1.5	2	infinite	normal	none	100	0.75	50
+-1.5	2	infinite	normal	forwards	0	0.75	0
+-1.5	2	infinite	normal	forwards	0.5	0	1
+-1.5	2	infinite	normal	forwards	1	0.25	1
+-1.5	2	infinite	normal	forwards	2	0.75	1
+-1.5	2	infinite	normal	forwards	2.5	0	2
+-1.5	2	infinite	normal	forwards	3	0.25	2
+-1.5	2	infinite	normal	forwards	5	0.25	3
+-1.5	2	infinite	normal	forwards	6	0.75	3
+-1.5	2	infinite	normal	forwards	7	0.25	4
+-1.5	2	infinite	normal	forwards	100	0.75	50
+-1.5	2	infinite	normal	backwards	0	0.75	0
+-1.5	2	infinite	normal	backwards	0.5	0	1
+-1.5	2	infinite	normal	backwards	1	0.25	1
+-1.5	2	infinite	normal	backwards	2	0.75	1
+-1.5	2	infinite	normal	backwards	2.5	0	2
+-1.5	2	infinite	normal	backwards	3	0.25	2
+-1.5	2	infinite	normal	backwards	5	0.25	3
+-1.5	2	infinite	normal	backwards	6	0.75	3
+-1.5	2	infinite	normal	backwards	7	0.25	4
+-1.5	2	infinite	normal	backwards	100	0.75	50
+-1.5	2	infinite	normal	both	0	0.75	0
+-1.5	2	infinite	normal	both	0.5	0	1
+-1.5	2	infinite	normal	both	1	0.25	1
+-1.5	2	infinite	normal	both	2	0.75	1
+-1.5	2	infinite	normal	both	2.5	0	2
+-1.5	2	infinite	normal	both	3	0.25	2
+-1.5	2	infinite	normal	both	5	0.25	3
+-1.5	2	infinite	normal	both	6	0.75	3
+-1.5	2	infinite	normal	both	7	0.25	4
+-1.5	2	infinite	normal	both	100	0.75	50
+-1.5	2	infinite	reverse	none	0	0.25	0
+-1.5	2	infinite	reverse	none	0.5	1	1
+-1.5	2	infinite	reverse	none	1	0.75	1
+-1.5	2	infinite	reverse	none	2	0.25	1
+-1.5	2	infinite	reverse	none	2.5	1	2
+-1.5	2	infinite	reverse	none	3	0.75	2
+-1.5	2	infinite	reverse	none	5	0.75	3
+-1.5	2	infinite	reverse	none	6	0.25	3
+-1.5	2	infinite	reverse	none	7	0.75	4
+-1.5	2	infinite	reverse	none	100	0.25	50
+-1.5	2	infinite	reverse	forwards	0	0.25	0
+-1.5	2	infinite	reverse	forwards	0.5	1	1
+-1.5	2	infinite	reverse	forwards	1	0.75	1
+-1.5	2	infinite	reverse	forwards	2	0.25	1
+-1.5	2	infinite	reverse	forwards	2.5	1	2
+-1.5	2	infinite	reverse	forwards	3	0.75	2
+-1.5	2	infinite	reverse	forwards	5	0.75	3
+-1.5	2	infinite	reverse	forwards	6	0.25	3
+-1.5	2	infinite	reverse	forwards	7	0.75	4
+-1.5	2	infinite	reverse	forwards	100	0.25	50
+-1.5	2	infinite	reverse	backwards	0	0.25	0
+-1.5	2	infinite	reverse	backwards	0.5	1	1
+-1.5	2	infinite	reverse	backwards	1	0.75	1
+-1.5	2	infinite	reverse	backwards	2	0.25	1
+-1.5	2	infinite	reverse	backwards	2.5	1	2
+-1.5	2	infinite	reverse	backwards	3	0.75	2
+-1.5	2	infinite	reverse	backwards	5	0.75	3
+-1.5	2	infinite	reverse	backwards	6	0.25	3
+-1.5	2	infinite	reverse	backwards	7	0.75	4
+-1.5	2	infinite	reverse	backwards	100	0.25	50
+-1.5	2	infinite	reverse	both	0	0.25	0
+-1.5	2	infinite	reverse	both	0.5	1	1
+-1.5	2	infinite	reverse	both	1	0.75	1
+-1.5	2	infinite	reverse	both	2	0.25	1
+-1.5	2	infinite	reverse	both	2.5	1	2
+-1.5	2	infinite	reverse	both	3	0.75	2
+-1.5	2	infinite	reverse	both	5	0.75	3
+-1.5	2	infinite	reverse	both	6	0.25	3
+-1.5	2	infinite	reverse	both	7	0.75	4
+-1.5	2	infinite	reverse	both	100	0.25	50
+-1.5	2	infinite	alternate	none	0	0.75	0
+-1.5	2	infinite	alternate	none	0.5	1	1
+-1.5	2	infinite	alternate	none	1	0.75	1
+-1.5	2	infinite	alternate	none	2	0.25	1
+-1.5	2	infinite	alternate	none	2.5	0	2
+-1.5	2	infinite	alternate	none	3	0.25	2
+-1.5	2	infinite	alternate	none	5	0.75	3
+-1.5	2	infinite	alternate	none	6	0.25	3
+-1.5	2	infinite	alternate	none	7	0.25	4
+-1.5	2	infinite	alternate	none	100	0.75	50
+-1.5	2	infinite	alternate	forwards	0	0.75	0
+-1.5	2	infinite	alternate	forwards	0.5	1	1
+-1.5	2	infinite	alternate	forwards	1	0.75	1
+-1.5	2	infinite	alternate	forwards	2	0.25	1
+-1.5	2	infinite	alternate	forwards	2.5	0	2
+-1.5	2	infinite	alternate	forwards	3	0.25	2
+-1.5	2	infinite	alternate	forwards	5	0.75	3
+-1.5	2	infinite	alternate	forwards	6	0.25	3
+-1.5	2	infinite	alternate	forwards	7	0.25	4
+-1.5	2	infinite	alternate	forwards	100	0.75	50
+-1.5	2	infinite	alternate	backwards	0	0.75	0
+-1.5	2	infinite	alternate	backwards	0.5	1	1
+-1.5	2	infinite	alternate	backwards	1	0.75	1
+-1.5	2	infinite	alternate	backwards	2	0.25	1
+-1.5	2	infinite	alternate	backwards	2.5	0	2
+-1.5	2	infinite	alternate	backwards	3	0.25	2
+-1.5	2	infinite	alternate	backwards	5	0.75	3
+-1.5	2	infinite	alternate	backwards	6	0.25	3
+-1.5	2	infinite	alternate	backwards	7	0.25	4
+-1.5	2	infinite	alternate	backwards	100	0.75	50
+-1.5	2	infinite	alternate	both	0	0.75	0
+-1.5	2	infinite	alternate	both	0.5	1	1
+-1.5	2	infinite	alternate	both	1	0.75	1
+-1.5	2	infinite	alternate	both	2	0.25	1
+-1.5	2	infinite	alternate	both	2.5	0	2
+-1.5	2	infinite	alternate	both	3	0.25	2
+-1.5	2	infinite	alternate	both	5	0.75	3
+-1.5	2	infinite	alternate	both	6	0.25	3
+-1.5	2	infinite	alternate	both	7	0.25	4
+-1.5	2	infinite	alternate	both	100	0.75	50
+-1.5	2	infinite	alternate-reverse	none	0	0.25	0
+-1.5	2	infinite	alternate-reverse	none	0.5	0	1
+-1.5	2	infinite	alternate-reverse	none	1	0.25	1
+-1.5	2	infinite	alternate-reverse	none	2	0.75	1
+-1.5	2	infinite	alternate-reverse	none	2.5	1	2
+-1.5	2	infinite	alternate-reverse	none	3	0.75	2
+-1.5	2	infinite	alternate-reverse	none	5	0.25	3
+-1.5	2	infinite	alternate-reverse	none	6	0.75	3
+-1.5	2	infinite	alternate-reverse	none	7	0.75	4
+-1.5	2	infinite	alternate-reverse	none	100	0.25	50
+-1.5	2	infinite	alternate-reverse	forwards	0	0.25	0
+-1.5	2	infinite	alternate-reverse	forwards	0.5	0	1
+-1.5	2	infinite	alternate-reverse	forwards	1	0.25	1
+-1.5	2	infinite	alternate-reverse	forwards	2	0.75	1
+-1.5	2	infinite	alternate-reverse	forwards	2.5	1	2
+-1.5	2	infinite	alternate-reverse	forwards	3	0.75	2
+-1.5	2	infinite	alternate-reverse	forwards	5	0.25	3
+-1.5	2	infinite	alternate-reverse	forwards	6	0.75	3
+-1.5	2	infinite	alternate-reverse	forwards	7	0.75	4
+-1.5	2	infinite	alternate-reverse	forwards	100	0.25	50
+-1.5	2	infinite	alternate-reverse	backwards	0	0.25	0
+-1.5	2	infinite	alternate-reverse	backwards	0.5	0	1
+-1.5	2	infinite	alternate-reverse	backwards	1	0.25	1
+-1.5	2	infinite	alternate-reverse	backwards	2	0.75	1
+-1.5	2	infinite	alternate-reverse	backwards	2.5	1	2
+-1.5	2	infinite	alternate-reverse	backwards	3	0.75	2
+-1.5	2	infinite	alternate-reverse	backwards	5	0.25	3
+-1.5	2	infinite	alternate-reverse	backwards	6	0.75	3
+-1.5	2	infinite	alternate-reverse	backwards	7	0.75	4
+-1.5	2	infinite	alternate-reverse	backwards	100	0.25	50
+-1.5	2	infinite	alternate-reverse	both	0	0.25	0
+-1.5	2	infinite	alternate-reverse	both	0.5	0	1
+-1.5	2	infinite	alternate-reverse	both	1	0.25	1
+-1.5	2	infinite	alternate-reverse	both	2	0.75	1
+-1.5	2	infinite	alternate-reverse	both	2.5	1	2
+-1.5	2	infinite	alternate-reverse	both	3	0.75	2
+-1.5	2	infinite	alternate-reverse	both	5	0.25	3
+-1.5	2	infinite	alternate-reverse	both	6	0.75	3
+-1.5	2	infinite	alternate-reverse	both	7	0.75	4
+-1.5	2	infinite	alternate-reverse	both	100	0.25	50

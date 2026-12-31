@@ -1,0 +1,79 @@
+all Promise.all called on non-object
+all 1
+allSettled Promise.allSettled called on non-object
+allSettled 1
+any Promise.any called on non-object
+any 1
+race Promise.race called on non-object
+race 1
+true
+all vacío cumplida []
+all de un número rechazada TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator)) 
+all sin nada rechazada TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator)) 
+all iterador que falla rechazada Error: a medias 
+allSettled vacío cumplida []
+allSettled de un número rechazada TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator)) 
+allSettled sin nada rechazada TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator)) 
+allSettled iterador que falla rechazada Error: a medias 
+any vacío rechazada AggregateError: All promises were rejected []
+any de un número rechazada TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator)) 
+any sin nada rechazada TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator)) 
+any iterador que falla rechazada Error: a medias 
+race de un número rechazada TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator)) 
+race sin nada rechazada TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator)) 
+race iterador que falla rechazada Error: a medias 
+resolve roto 1
+resolve is not a function
+[AggregateError: All promises were rejected] { [errors]: [] } true [] 0 false
+all de un texto cumplida [ 'a', 'b' ]
+all de un conjunto cumplida [ 1, 2 ]
+allSettled de un texto cumplida [
+  { status: 'fulfilled', value: 'a' },
+  { status: 'fulfilled', value: 'b' }
+]
+allSettled de un conjunto cumplida [
+  { status: 'fulfilled', value: 1 },
+  { status: 'fulfilled', value: 2 }
+]
+any valores cumplida 1
+any de un texto cumplida a
+any de un conjunto cumplida 1
+race valores cumplida 1
+race de un texto cumplida a
+race de un conjunto cumplida 1
+[ 1, 2 ] Array 1,2
+status,value|status,reason t
+all parecida cumplida [ 'parecida' ]
+allSettled parecida cumplida [ { status: 'fulfilled', value: 'parecida' } ]
+any parecida cumplida parecida
+race parecida cumplida parecida
+all con quien resuelve dos veces cumplida [ 1, 5 ]
+race con una pendiente cumplida gana
+all con un rechazo rechazada mal 
+all todo rechazos rechazada b 
+any orden cumplida rápido
+race orden cumplida rápido
+race con un rechazo rechazada mal 
+race todo rechazos rechazada b 
+all valores cumplida [ 1, 2, 3 ]
+allSettled valores cumplida [
+  { status: 'fulfilled', value: 1 },
+  { status: 'fulfilled', value: 2 },
+  { status: 'fulfilled', value: 3 }
+]
+allSettled todo rechazos cumplida [
+  { status: 'rejected', reason: 'a' },
+  { status: 'rejected', reason: 'b' }
+]
+any todo rechazos rechazada AggregateError: All promises were rejected [ 'a', 'b' ]
+allSettled con un rechazo cumplida [
+  { status: 'rejected', reason: 'mal' },
+  { status: 'fulfilled', value: 'bien' }
+]
+any con un rechazo cumplida bien
+500 true
+all orden cumplida [ 'lento', 'rápido' ]
+allSettled orden cumplida [
+  { status: 'fulfilled', value: 'lento' },
+  { status: 'fulfilled', value: 'rápido' }
+]

@@ -1,0 +1,54 @@
+— un cuerpo solo se lee una vez
+false
+true
+TypeError Failed to execute 'text' on 'Response': body stream already read
+false
+true
+TypeError Failed to execute 'json' on 'Response': body stream already read
+false
+true
+TypeError Failed to execute 'arrayBuffer' on 'Response': body stream already read
+false
+true
+TypeError Failed to execute 'blob' on 'Response': body stream already read
+false
+true
+TypeError Failed to execute 'bytes' on 'Response': body stream already read
+false
+true
+TypeError Failed to execute 'formData' on 'Response': body stream already read
+— con alguien leyendo
+false
+TypeError Failed to execute 'text' on 'Response': body stream is locked
+TypeError Failed to execute 'clone' on 'Response': Response body is already used
+Uint8Array [97, 98] true
+TypeError Failed to execute 'text' on 'Response': body stream already read
+TypeError Failed to execute 'clone' on 'Response': Response body is already used
+— de un flujo
+true false
+año true
+TypeError Failed to construct 'Response': Response body object should not be disturbed or locked
+— de un flujo que no da octetos
+TypeError Failed to fetch
+TypeError Failed to fetch
+TypeError Failed to construct 'Response': Response body object should not be disturbed or locked
+— clone
+abc abc
+z z
+— sin cuerpo
+null  true
+TypeError Failed to construct 'Response': Response with null body status cannot have body
+204
+— Request
+true false half
+TypeError Failed to construct 'Request': Cannot construct a Request with a Request object that has already been used.
+TypeError Failed to execute 'clone' on 'Request': Request body is already used
+zz
+TypeError Failed to construct 'Request': The `duplex` member must be specified for a request with a streaming body
+— Blob.stream
+[104, 111, 108, 97, 32, 195, 177, 117] false
+{done: false, value: Uint8Array [104, 111, 108]}
+{done: true, value: undefined}
+true
+— fetch
+hola a todos true

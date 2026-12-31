@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<style>p{color:rgb(1,1,1)} x-c{--tinta:rgb(9,8,7);display:block} x-c::part(p){font-weight:700} .fuera{color:rgb(5,5,5)}</style>
+<x-c id=c><span id=s class=fuera slot=s>ranura</span></x-c><p id=p>fuera</p><x-c id=d></x-c><div id=e></div>
+<script>
+const E=document.getElementById('e'),K=document.getElementById('c'), cs=(e,k)=>getComputedStyle(e)[k];
+const h=new CSSStyleSheet(); h.replaceSync('p{color:rgb(2,2,2)} :host{padding:7px} ::slotted(span){margin-left:11px} b{color:var(--tinta)}');
+class C extends HTMLElement{constructor(){super();const r=this.attachShadow({mode:'open'});r.innerHTML='<style>i{letter-spacing:3px}</style><p part=p>x</p><b>b</b><i>i</i><slot name=s></slot>';r.adoptedStyleSheets=[h]}}
+customElements.define('x-c',C);
+const r=c.shadowRoot, q=(s)=>r.querySelector(s);
+const t=()=>log([cs(q('p'),'color'),cs(q('p'),'fontWeight'),cs(p,'color'),cs(c,'paddingLeft'),cs(s,'marginLeft'),cs(s,'color'),cs(q('b'),'color'),cs(q('i'),'letterSpacing'),cs(d.shadowRoot.querySelector('p'),'color')].join(' '));
+t(); h.insertRule('p{color:rgb(3,3,3)}',h.cssRules.length); t(); h.cssRules[0].style.color='rgb(4,4,4)'; h.deleteRule(h.cssRules.length-1); t();
+r.adoptedStyleSheets=[]; t();
+const g=new CSSStyleSheet({media:'print'}); g.replaceSync('p{color:red!important}'); document.adoptedStyleSheets.push(g); t();
+const k=new CSSStyleSheet(); k.replaceSync('p{color:rgb(6,6,6)}'); document.adoptedStyleSheets.push(k); t(); k.disabled=true; t(); k.disabled=false; document.adoptedStyleSheets.pop(); t();
+q('style').textContent='i{letter-spacing:5px}'; t();
+log(r.styleSheets.length,document.styleSheets.length,q('style').sheet.cssRules.length,k.ownerNode,k.cssRules.length);
+try{r.adoptedStyleSheets=[document.styleSheets[0]]}catch(x){log(x.name)} try{document.styleSheets[0].replaceSync('')}catch(x){log(x.name)}
+E.attachShadow({mode:'closed'}).innerHTML='<style>:host{color:rgb(7,7,7)}:host([a]){color:rgb(8,8,8)}</style>x'; log(cs(E,'color')); E.setAttribute('a',''); log(cs(E,'color')); E.remove(); document.body.append(E); log(cs(E,'color'));
+r.adoptedStyleSheets=[h]; t(); r.adoptedStyleSheets=[h,k,h]; t(); K.remove(); document.body.append(K); t();
+</script>

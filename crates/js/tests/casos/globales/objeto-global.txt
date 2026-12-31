@@ -1,0 +1,33 @@
+object true true 1 undefined undefined function undefined 4
+{ value: 1, writable: true, enumerable: true, configurable: false } { value: 4, writable: true, enumerable: true, configurable: true } false {
+  value: undefined,
+  writable: false,
+  enumerable: false,
+  configurable: false
+} false
+false true number undefined false false
+5
+6
+leído
+escrito 1
+undefined
+undefined NaN Infinity
+TypeError Cannot assign to read only property 'undefined' of object '#<Object>'
+ReferenceError noExiste is not defined
+2 propiedad
+undefined true
+ReferenceError Cannot access 'tdz' before initialization
+SyntaxError Identifier 'lexical' has already been declared
+1
+{ value: 7, writable: true, enumerable: true, configurable: true } true
+del prototipo string
+true del prototipo
+function
+string
+bloque function
+function
+undefinedFunction is not defined
+undefined
+1
+2
+true undefined

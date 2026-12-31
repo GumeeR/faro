@@ -1,0 +1,2 @@
+# Casos de cascada en los que Faro no contesta lo mismo que Chromium, y por qué.
+# caso<TAB>elemento y propiedad<TAB>motivo

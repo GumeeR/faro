@@ -1,0 +1,20 @@
+[package]
+name = "faro-codec"
+description = "Descodificar vídeo y audio y hacer sonar el resultado, con lo que trae macOS y sin bindings ajenos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-media.workspace = true
+
+# Habla con VideoToolbox y AudioToolbox, que son C: hace falta `unsafe`. Está todo en `src/macos`, y cada bloque explica por qué es correcto.
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+type_complexity = "allow"

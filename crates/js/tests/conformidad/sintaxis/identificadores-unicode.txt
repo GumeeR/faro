@@ -1,0 +1,18 @@
+— letras de cualquier alfabeto
+1 2 3 4 5 6 7 8 9
+— detrás del primero valen marcas, cifras y conectores
+1 2 3 4 5 6
+— no se normalizan: dos escrituras de é son dos nombres
+1 2 2
+— caracteres que no valen
+1a SyntaxError
+٣a SyntaxError
+€ SyntaxError
+a€ SyntaxError
+😀 SyntaxError
+a-b c SyntaxError
+‍a SyntaxError
+© SyntaxError
+a’b SyntaxError
+² SyntaxError
+° SyntaxError

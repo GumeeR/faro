@@ -1,0 +1,36 @@
+vacío preventExtensions true false true true
+vacío seal true false true true
+vacío freeze true false true true
+datos preventExtensions true false false false
+datos seal true false true false
+datos freeze true false true true
+lista preventExtensions true false false false
+lista seal true false true false
+lista freeze true false true true
+función preventExtensions true false false false
+función seal true false true true
+función freeze true false true true
+acceso preventExtensions true false false false
+acceso seal true false true true
+acceso freeze true false true true
+cadena preventExtensions true false true true
+cadena seal true false true true
+cadena freeze true false true true
+{ a: 1, n: { x: 2 } }
+TypeError Cannot assign to read only property 'a' of object '#<Object>'
+TypeError Cannot add property b, object is not extensible
+TypeError Cannot delete property 'a' of #<Object>
+TypeError #<Object> is not extensible
+ok
+TypeError #<Object> is not extensible
+TypeError Cannot define property q, object is not extensible
+1 true false true 1 1
+a true false true a a
+null true false true null null
+undefined true false true undefined undefined
+true true false true true true
+{ a: 9 }
+{} true true
+1 []
+6
+Cannot assign to read only property 'a' of object '#<Object>'

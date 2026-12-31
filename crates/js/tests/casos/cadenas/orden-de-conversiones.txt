@@ -1,0 +1,52 @@
+at → "b" this:texto i:valor
+charAt → "b" this:texto i:valor
+charCodeAt → 98 this:texto i:valor
+codePointAt → 98 this:texto i:valor
+concat → "abcabcxy" this:texto a:texto b:texto
+endsWith → true this:texto a:texto b:valor
+includes → true this:texto a:texto b:valor
+indexOf → 5 this:texto a:texto b:valor
+lastIndexOf → 2 this:texto a:texto b:valor
+padStart → "---abcabc" this:texto n:valor a:texto
+padEnd corto → "abcabc" this:texto n:valor
+repeat → "abcabcabcabc" this:texto n:valor
+replace → "ab[cab]abc" this:texto a:texto b:texto
+replaceAll → "ab1ab1" this:texto a:texto función función
+slice → "bcab" this:texto a:valor b:valor
+split → ["a","ca"] this:texto n:valor a:texto
+split con 0 → [] this:texto n:valor a:texto
+split sin separador → ["abcabc"] this:texto n:valor
+startsWith → true this:texto a:texto i:valor
+substring → "bca" this:texto a:valor b:valor
+substr → "ca" this:texto a:valor b:valor
+trim → "abcabc" this:texto
+toUpperCase → "ABCABC" this:texto
+anchor → "<a name=\"&quot;\">abcabc</a>" this:texto a:texto
+raw → "" 
+raw con longitud → "a1b2c" n:valor 0:texto x:texto 1:texto y:texto 2:texto
+fromCharCode → "AAB" a:valor b:valor c:valor
+fromCodePoint → "A😀" a:valor b:valor
+fromCodePoint mal → RangeError: Invalid code point 1.5 a:valor b:valor
+repeat mal → RangeError: Invalid count value: [object Object] this:texto n:valor
+trim de null → TypeError: String.prototype.trim called on null or undefined 
+indexOf de null → 0 
+concat de null → "xnull" 
+includes de null → false 
+trim de undefined → TypeError: String.prototype.trim called on null or undefined 
+indexOf de undefined → 5 
+concat de undefined → "xundefined" 
+includes de undefined → true 
+trim de Symbol(s) → TypeError: Cannot convert a Symbol value to a string 
+indexOf de Symbol(s) → TypeError: Cannot convert a Symbol value to a string 
+concat de Symbol(s) → TypeError: Cannot convert a Symbol value to a string 
+includes de Symbol(s) → TypeError: Cannot convert a Symbol value to a string 
+split delega → ["a-b",5,1] 
+replace delega → ["a-b","con"] 
+match delega → ["a-b"] 
+search delega → ["a-b"] 
+matchAll delega → ["a-b"] 
+delega aunque this no sea un texto → "number" 
+un número no delega → ["1","2",""] 
+startsWith con Symbol.match → true 
+startsWith con una expresión regular fingida → TypeError: First argument to String.prototype.startsWith must not be a regular expression 
+includes con una expresión regular fingida → TypeError: First argument to String.prototype.includes must not be a regular expression 

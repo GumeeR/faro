@@ -1,0 +1,13 @@
+[currency]
+KES	Ksh||Kenyan Shilling|Kenyan shillings|Kenyan shilling
+[calendar]
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d MMMM y|d MMMM y|d MMM y|dd/MM/y|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[metazone]
+Africa_Central	|Central Africa Time|||CAT
+Africa_Eastern	|East Africa Time|||EAT
+Africa_Southern	|South Africa Standard Time|||SAST
+Africa_Western	|West Africa Time||WAT|WAT|WAST
+[place]
+clock	H
+plural	en
+region	KE

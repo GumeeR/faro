@@ -1,0 +1,19 @@
+propia hijo | 
+heredada 1 | get heredada true
+acceso heredado hijo | get yo true
+no está undefined | get nada true
+escribir propia otro | 
+escribir nueva true | set nueva 1 true
+escribir otra vez 2 | 
+in propia true | 
+in heredada true | has heredada
+in nada false | has zz
+delete true | 
+instanceof true | getPrototypeOf
+for in name,heredada,yo | ownKeys; getPrototypeOf; gopd heredada; gopd yo
+índice undefined | get 3 true
+escribir índice tres | set 3 tres true
+toString function | get toString true
+100 5050
+interceptado true base
+true

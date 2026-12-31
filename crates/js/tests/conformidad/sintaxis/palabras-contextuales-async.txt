@@ -1,0 +1,25 @@
+— async es un nombre corriente
+1 8 5 1 7
+— flechas asíncronas y sus parecidos
+["AsyncFunction", "AsyncFunction", "AsyncFunction", "Function", "Function"]
+— un salto detrás de async
+SyntaxError no lanza: [function ] 1 function
+— un salto delante de la flecha
+SyntaxError SyntaxError function
+— en métodos y propiedades
+["1 AsyncFunction", "a AsyncFunction", "b AsyncGeneratorFunction", "c d AsyncFunction", "e AsyncFunction", "get AsyncFunction", "async AsyncFunction"]
+"({ async\na() {} })" SyntaxError
+"({ async a: 1 })" SyntaxError
+"({ async a })" SyntaxError
+"({ async get x() {} })" SyntaxError
+"({ *async a() {} })" SyntaxError
+"({ async })" no lanza: "object"
+"({ get async() { return 1 } })" no lanza: "object"
+"({ async * a() {} })" no lanza: "object"
+— for (async of ...) está prohibido salvo entre paréntesis
+for (async of []); SyntaxError
+for ((async) of []); no lanza: undefined
+for (async in {}); no lanza: undefined
+for (async of => {}; false;); no lanza: undefined
+for (async.x of []); no lanza: undefined
+for (let async of []); no lanza: undefined

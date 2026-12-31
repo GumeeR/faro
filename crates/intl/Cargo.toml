@@ -1,0 +1,16 @@
+[package]
+name = "faro-intl"
+description = "Fechas, zonas horarias, números y listas según el idioma"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+faro-base.workspace = true
+
+[lints]
+workspace = true

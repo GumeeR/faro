@@ -1,0 +1,54 @@
+{}
+{}
+[3,"s",false,{},"s"]
+TypeError: Do not know how to serialize a BigInt
+[null,null,0,1e+21,1e-7,0.30000000000000004,9007199254740992,-1e-320]
+[null,null,null,null]
+{"d":null}
+{"a":1,"b":{"c":2}}
+[1,[2]]
+undefined
+{"own":2,"get":3}
+{"0":1,"1":"a"}
+{}
+[1,2]
+[null,1,null,2]
+{"x":1}
+{}
+{"b":2}
+{"__proto__":1}
+{"x":[]}
+{"toJSON":5,"a":1}
+undefined
+[null,null]
+RangeError: desde toJSON
+RangeError: desde el getter
+{"big":"5n","list":["1180591620717411303424n"]}
+TypeError: Do not know how to serialize a BigInt
+["abc","object2"]
+TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    --- property 'self' closes the circle
+TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Array'
+    --- index 2 closes the circle
+TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Node'
+    |     property 'next' -> object with constructor 'Node'
+    |     property 'next' -> object with constructor 'Object'
+    |     property 'items' -> object with constructor 'Array'
+    --- index 1 closes the circle
+TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property 'b' -> object with constructor 'Object'
+    |     property 'c' -> object with constructor 'Object'
+    |     property 'd' -> object with constructor 'Object'
+    --- property 'back' closes the circle
+TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property 'x' -> object with constructor 'Array'
+    --- index 0 closes the circle
+[{"s":1},{"s":1},{"shared":{"s":1}}]
+"\"\\/\b\f\n\r\t\u000b\u0000\u001f  𐀀é😀\udead"
+{"\"":1,"\n":2,"á":3,"\ud800":4}
+"\ud83d" "\ude00\ud83d" 6

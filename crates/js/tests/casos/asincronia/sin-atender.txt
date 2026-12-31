@@ -1,0 +1,11 @@
+fin síncrono
+sin capturar: Error: en microtarea
+la siguiente se ejecuta igual
+atendida: atendida después
+sin capturar: Error: nadie
+sin capturar: TypeError: async sin catch
+sin capturar: desde then
+sin capturar: all
+sin capturar: dos ramas
+sin capturar: cadena
+sin capturar: undefined

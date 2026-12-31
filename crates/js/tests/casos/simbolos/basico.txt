@@ -1,0 +1,33 @@
+symbol Symbol(uno) uno undefined true undefined
+false true a undefined
+1 null [object Object] 1,2
+new ! TypeError: Symbol is not a constructor
++ ! TypeError: Cannot convert a Symbol value to a string
+plantilla ! TypeError: Cannot convert a Symbol value to a string
+número ! TypeError: Cannot convert a Symbol value to a number
+resta ! TypeError: Cannot convert a Symbol value to a number
+comparar ! TypeError: Cannot convert a Symbol value to a number
+== true,true,false,false
+String() Symbol(uno)
+booleano truefalse
+concat ! TypeError: Cannot convert a Symbol value to a string
+join ! TypeError: Cannot convert a Symbol value to a string
+JSON [null,{}]
+Object() object[object Symbol]
+Object(s).description uno
+propiedades de un símbolo undefined
+estricto ! TypeError: Cannot create property 'x' on symbol 'Symbol(uno)'
+keyFor de un texto ! TypeError: a is not a symbol
+for de un símbolo ! TypeError: Cannot convert a Symbol value to a string
+for() undefined
+valueOf de otro ! TypeError: Symbol.prototype.valueOf requires that 'this' be a Symbol
+toString de otro ! TypeError: Symbol.prototype.toString requires that 'this' be a Symbol
+description de otro ! TypeError: Symbol.prototype.description requires that 'this' be a Symbol
+valueOf true
+toPrimitive true
+0 Symbol Symbol [Symbol.toPrimitive]
+Symbol(Symbol.asyncDispose) Symbol(Symbol.asyncIterator) Symbol(Symbol.dispose) Symbol(Symbol.hasInstance) Symbol(Symbol.isConcatSpreadable) Symbol(Symbol.iterator) Symbol(Symbol.match) Symbol(Symbol.matchAll) Symbol(Symbol.replace) Symbol(Symbol.search) Symbol(Symbol.species) Symbol(Symbol.split) Symbol(Symbol.toPrimitive) Symbol(Symbol.toStringTag) Symbol(Symbol.unscopables)
+[ 'a' ] [ 'Symbol(uno)', 'Symbol(dos)' ] 1 true { a: 2, Symbol(uno): 1, Symbol(dos): 3 }
+a
+{ a: 2, Symbol(uno): 1, Symbol(dos): 3 } { a: 2, Symbol(uno): 1, Symbol(dos): 3 } {"a":2}
+1 { a: 2, Symbol(dos): 3 }

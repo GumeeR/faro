@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="registro.js"></script><body>
+<video id="v" muted src="h264-delante.mp4" crossorigin><track id="t" default label="Español" srclang="es" src="data:text/vtt,WEBVTT%0A%0Auno%0A00:00.000%20--%3E%2000:00.500%20align:start%20line:10%25%0AHola%20%3Cb%3Et%C3%BA%3C/b%3E%0A%0A00:00.400%20--%3E%2000:01.000%20size:50%25%20position:20%25,line-left%0ADos%0Al%C3%ADneas%0A%0ANOTE%20nada%0A%0Amal%0A00:05.000%20--%3E%2000:01.000%0Ano%0A"><track kind="chapters" label="Capítulos" src="data:text/plain,nada"><track kind="raro"></video>
+<script>
+const once = (e, name) => new Promise((yes) => e.addEventListener(name, yes, { once: true }));
+prueba('todo', async () => {
+  log(v.textTracks.length, [...v.textTracks].map((t) => [t.kind, t.label, t.language, t.mode, t.id].join('|')).join(' '), HTMLTrackElement.LOADED, t.LOADED);
+  log(t.track === v.textTracks[0], v.textTracks.getTrackById('t') === t.track, v.children[2].kind);
+  if (t.readyState !== 2) await once(t, 'load'); log(t.readyState, t.track.cues.length);
+  for (const c of t.track.cues) log(c.id, c.startTime, c.endTime, c.text, c.align, c.line, c.snapToLines, c.size, c.position, c.positionAlign, c.vertical, c instanceof VTTCue);
+  const other = v.children[1]; other.track.mode = 'hidden'; await once(other, 'error'); log('mala', other.readyState);
+  if (v.readyState < 2) await once(v, 'loadeddata');
+  v.currentTime = 0.45; await once(v, 'seeked'); await new Promise((r) => setTimeout(r, 30)); log([...t.track.activeCues].map((c) => c.text.length));
+  t.track.addEventListener('cuechange', () => log('cambia', t.track.activeCues.length)); v.currentTime = 1.1; await once(v, 'seeked'); await new Promise((r) => setTimeout(r, 30));
+  const own = v.addTextTrack('captions', 'Mía', 'es'); log(own.mode, v.textTracks.length); own.addCue(new VTTCue(1, 2, 'b')); own.addCue(new VTTCue(0, 3, 'a')); log([...own.cues].map((c) => c.text)); own.removeCue(own.cues[0]); log(own.cues.length, lanza(() => own.removeCue(new VTTCue(0, 1, ''))));
+  const old = t.track; t.remove(); log(v.textTracks.length, v.textTracks[0].kind); old.mode = 'disabled'; log(old.cues);
+});
+</script>

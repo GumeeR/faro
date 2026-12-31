@@ -1,0 +1,57 @@
+at 1 5,1,4,2
+concat [ Uint8Array(4) [ 5, 1, 4, 2 ], 9, Uint8Array(4) [ 5, 1, 4, 2 ] ] 5,1,4,2
+copyWithin Uint8Array(4) [ 4, 2, 4, 2 ] 4,2,4,2
+fill Uint8Array(4) [ 5, 7, 7, 2 ] 5,7,7,2
+find 1 5,1,4,2
+findIndex 1 5,1,4,2
+findLast 2 5,1,4,2
+findLastIndex 0 5,1,4,2
+lastIndexOf 2 5,1,4,2
+pop TypeError: Cannot delete property '3' of [object Uint8Array] 5,1,4,2
+push TypeError: Cannot set property length of [object Object] which has only a getter 5,1,4,2
+reverse Uint8Array(4) [ 2, 4, 1, 5 ] 2,4,1,5
+shift TypeError: Cannot delete property '3' of [object Uint8Array] 1,4,2,2
+unshift TypeError: Cannot set property length of [object Object] which has only a getter 1,5,1,4
+unshift0 TypeError: Cannot set property length of [object Object] which has only a getter 5,1,4,2
+slice [ 1, 4 ] 5,1,4,2
+sort Uint8Array(4) [ 1, 2, 4, 5 ] 1,2,4,5
+sort2 Uint8Array(4) [ 5, 4, 2, 1 ] 5,4,2,1
+splice TypeError: Cannot delete property '3' of [object Uint8Array] 5,4,2,2
+splice2 TypeError: Cannot set property length of [object Object] which has only a getter 5,8,4,2
+includes true 5,1,4,2
+indexOf 3 5,1,4,2
+join 5-1-4-2 5,1,4,2
+keys [ 0, 1, 2, 3 ] 5,1,4,2
+entries [ [ 0, 5 ], [ 1, 1 ], [ 2, 4 ], [ 3, 2 ] ] 5,1,4,2
+values [ 5, 1, 4, 2 ] 5,1,4,2
+forEach undefined 5,1,4,2
+filter [ 5, 4, 2 ] 5,1,4,2
+flat [ 5, 1, 4, 2 ] 5,1,4,2
+flatMap [
+  5, 5, 1, 1,
+  4, 4, 2, 2
+] 5,1,4,2
+map [ 500, 100, 400, 200 ] 5,1,4,2
+every true 5,1,4,2
+some false 5,1,4,2
+reduce 12 5,1,4,2
+reduceRight 2415 5,1,4,2
+toReversed [ 2, 4, 1, 5 ] 5,1,4,2
+toSorted [ 1, 2, 4, 5 ] 5,1,4,2
+toSpliced [ 5, 300, 2 ] 5,1,4,2
+with [ 300, 1, 4, 2 ] 5,1,4,2
+toLocaleString 5,1,4,2 5,1,4,2
+toString 5,1,4,2 5,1,4,2
+[ 5, 1, 4, 2 ] [ 10, 2, 8, 4 ] [ 5, 1, 4, 2 ] [ Uint8Array(4) [ 5, 1, 4, 2 ] ] [ Uint8Array(4) [ 5, 1, 4, 2 ] ] false [ Uint8Array(4) [ 5, 1, 4, 2 ], 1 ] [ 5, 1, 4, 2 ]
+[ 0, 5, 1, 4, 2 ]
+{"0":5,"1":1,"2":4,"3":2} [{"0":5,"1":1,"2":4,"3":2}] {"0":0.5,"1":null,"2":0} TypeError: Do not know how to serialize a BigInt {} {} {} {
+ "0": 5,
+ "1": 1,
+ "2": 4,
+ "3": 2
+} {"0":5,"2":4}
+5,1,4,2 5,1,4,2 true 7 5,1,4,21 Map(1) { 5 => 1 } Set(4) { 5, 1, 4, 2 } Map(4) { '0' => 5, '1' => 1, '2' => 4, '3' => 2 } { '5': 1 } [Object: null prototype] { impar: [ 5, 1 ], par: [ 4, 2 ] }
+1 true 5 [ 5, 1, 4, 2 ] AB
+2 Uint8Array(3) [ 1, 2, 3 ] [ 1, 2 ] [ 1, 2, 3 ] [ 1, 2, 3 ] [ 1, 2 ] Uint8Array(3) [ 1, 2, 3, Symbol(Symbol.iterator): undefined ]
+[ 5, 1, 4, 2 ]
+[ 5, 1, 4, 2 ]

@@ -1,0 +1,14 @@
+— la etiqueta recibe los trozos y los valores
+[["a", "b", ""], ["a", "b", ""], [1, 2]] [[""], [""], []] [["", ""], ["", ""], [0]] [["solo"], ["solo"], []]
+— raw conserva los escapes; cooked los interpreta
+[1, "\\n"] [1, "\\u0041"] [2, "\\x41\\\\"] [1, "\\`"] [0, "\\\n"]
+— String.raw
+C:\nuevo\x2 \` a1b2c x0yz 
+— los dos arrays están congelados y raw no es enumerable
+true true true ["0", "1"] false
+— el this de una etiqueta que es miembro
+obj:x obj:y
+— una etiqueta que devuelve otra función
+unodos
+— new abarca la etiqueta: construye lo que ella devuelve
+a1 bundefined TypeError

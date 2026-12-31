@@ -1,0 +1,55 @@
+x 1
+inc [ 1, 3, 9, 9 ]
+method #method 1
+calls 1
+compound NaN
+writeMethod ! TypeError: Private method '#method' is not writable
+readWriteonly ! TypeError: '#writeonly' was defined without a getter
+writeReadonly ! TypeError: '#readonly' was defined without a setter
+destructure [ 'desde patrón', 99 ]
+loop 8
+template #method 1
+same true
+name #method
+bound function
+in [ true, false, true, false ]
+inBad ! TypeError: Cannot use 'in' operator to search for '#x' in 5
+spread {}
+statics [ true, true ]
+arrow 1
+json {}
+keys []
+accessor get 42
+optional [ 42, undefined, undefined ]
+ajeno mismo 42
+ajeno otro 1
+ajeno heredero ! TypeError: Cannot read private member #x from an object whose class did not declare it
+ajeno proxy ! TypeError: Cannot read private member #x from an object whose class did not declare it
+ajeno nada ! TypeError: Cannot read properties of null (reading '#x')
+ajeno número ! TypeError: Cannot read private member #x from an object whose class did not declare it
+ajeno función ! TypeError: Cannot read private member #x from an object whose class did not declare it
+estática con otro ! TypeError: Cannot read private member #x from an object whose class did not declare it
+misma clase p
+otra evaluación ! TypeError: Cannot read private member #p from an object whose class did not declare it
+objeto marcado [ true, 'marcado', [] ]
+marcar dos veces ! TypeError: Cannot initialize #mark twice on the same object
+marcar uno congelado marcado
+marcar una función true
+  pronto ! Cannot read private member #v from an object whose class did not declare it
+  pronto: listo
+campo que usa otro posterior ! TypeError: Cannot read private member #b from an object whose class did not declare it
+pero los métodos sí los métodos ya están
+de dentro a fuera [ 'inner', 'outer' ]
+tapado ! TypeError: Cannot read private member #o from an object whose class did not declare it
+SyntaxError: Identifier '#a' has already been declared ← class C { #a; #a; }
+bien class C { get #a() {} set #a(v) {} }
+SyntaxError: Identifier '#a' has already been declared ← class C { get #a() {} get #a() {} }
+SyntaxError: Identifier '#a' has already been declared ← class C { static get #a() {} set #a(v) {} }
+SyntaxError: Classes may not have a field named 'constructor' ← class C { #constructor; }
+SyntaxError: Private field '#zz' must be declared in an enclosing class ← class C { m() { this.#zz; } }
+SyntaxError: Private fields can not be deleted ← class C { m() { delete this.#a; } #a; }
+SyntaxError: Unexpected identifier '#a' ← class C { #a; m() { return #a; } }
+bien class C { #a; m() { return #a in {} in {}; } }
+SyntaxError: Private field '#y' must be declared in an enclosing class ← x.#y
+SyntaxError: Private field '#q' must be declared in an enclosing class ← class C extends (o.#q) { #q; }
+TypeError: Cannot read private member #k from an object whose class did not declare it ← class C { [this.#k] = 1; #k; }

@@ -1,0 +1,301 @@
+@tag		
+only abcd-BE-1901-u-rg-gbzzzz	!RangeError: Invalid language tag: abcd-BE-1901-u-rg-gbzzzz
+only tlh-Hant-AT	tlh-Hant-AT
+es-1901	es-1901 1 es es latn h23
+only tlh-419-u-ca-buddhist	tlh-419-u-ca-buddhist
+only x-PC	!RangeError: Invalid language tag: x-PC
+pt-CT	pt-KI 1 pt pt latn h23
+only no-u-nu-latn-u-ca-gregory	!RangeError: Invalid language tag: no-u-nu-latn-u-ca-gregory
+fr-CT-u-ca-buddhist	fr-KI-u-ca-buddhist 1 fr fr-u-ca-buddhist latn h23
+only cmn	zh
+only mo-CA-u-nu-arab-nu-latn	ro-CA-u-nu-arab
+fr-Latn-BU-a-bbb-ccc	fr-Latn-MM-a-bbb-ccc 1 fr fr latn h23
+only x-GB	!RangeError: Invalid language tag: x-GB
+only ja-valencia-u-nu-roman	ja-valencia-u-nu-roman
+only art-zinh-XX-1996-u-nu-arab-u-co-phonebk	!RangeError: Invalid language tag: art-zinh-xx-1996-u-nu-arab-u-co-phonebk
+only cmn-heploc-u-tz-cnckg	zh-alalc97-u-tz-cnsha
+only mo-Latn-001-polytoni-u-co-phonebk	ro-Latn-001-polyton-u-co-phonebk
+es-Hant-u-sd-usca-u-nu-arab-nu-latn	!RangeError: Invalid language tag: es-hant-u-sd-usca-u-nu-arab-nu-latn
+pt-CO-u-kn	pt-CO-u-kn 1 pt pt latn h23
+only no-1901-u-co-phonebk	no-1901-u-co-phonebk
+only art-NT-u-ca-islamicc	art-SA-u-ca-islamic-civil
+only ja-Latn-419-t-es-latn-m0-true	ja-Latn-419-t-es-latn-m0-true
+de-u-nu-roman	de-u-nu-roman 1 de de latn h23
+only no-u-ca-islamicc	no-u-ca-islamic-civil
+only mo-zinh-u-tz-cnckg	ro-Zinh-u-tz-cnsha
+only art-GB-u-nu-latn	art-GB-u-nu-latn
+only abcd	!RangeError: Invalid language tag: abcd
+only x-CO-u-sd-usca	!RangeError: Invalid language tag: x-CO-u-sd-usca
+only abcd-arevela	!RangeError: Invalid language tag: abcd-arevela
+only abcd-CT-u-kn-true	!RangeError: Invalid language tag: abcd-CT-u-kn-true
+only sr-001	sr-001
+only no-u-nu-arab-u-ca-islamicc	!RangeError: Invalid language tag: no-u-nu-arab-u-ca-islamicc
+only no-zinh-u-tz-cnckg	no-Zinh-u-tz-cnsha
+es-419	es-419 1 es-419 es-419 latn h12
+only und	und
+only und-Hant-t-es-latn-m0-true	und-Hant-t-es-latn-m0-true
+only no-u-nu-arab-nu-latn	no-u-nu-arab
+only zh_Hant_SU	!RangeError: Invalid language tag: zh_Hant_SU
+only cmn	zh
+it-Latn-419-u-tz-cnckg-t-es-latn-m0-true	it-Latn-419-t-es-latn-m0-true-u-tz-cnsha 1 it it latn h23
+es-BU-u-nu-latn	es-MM-u-nu-latn 1 es-u-nu-latn es-u-nu-latn latn h23
+only sr-u-ca-buddhist	sr-u-ca-buddhist
+only art-Latn-BE-posix	art-Latn-BE-u-va-posix
+only sr-001	sr-001
+only tlh-u-ca-buddhist	tlh-u-ca-buddhist
+only abcd-Hant-CT-u-kn	!RangeError: Invalid language tag: abcd-Hant-CT-u-kn
+only und-cyrl-SU-u-ca-buddhist	und-Cyrl-RU-u-ca-buddhist
+only cmn-Hant	zh-Hant
+only x-001	!RangeError: Invalid language tag: x-001
+only x-MX-1901-u-nu-roman-x-priv	!RangeError: Invalid language tag: x-MX-1901-u-nu-roman-x-priv
+es	es 1 es es latn h23
+only sr	sr
+EN-heploc	en-alalc97 1 en en latn h12
+only zh-CT	zh-KI
+only sr-CO	sr-CO
+only art-u-sd-usca	art-u-sd-usca
+only cmn-GB	zh-GB
+only sr-1901	sr-1901
+pt-GB-u-foo-nu-thai	pt-GB-u-foo-nu-thai 1 pt-u-nu-thai pt-u-nu-thai thai h23
+only abcd-u-ca-islamicc	!RangeError: Invalid language tag: abcd-u-ca-islamicc
+only mo-CA-u-ca-buddhist	ro-CA-u-ca-buddhist
+pt-u-nu-latn	pt-u-nu-latn 1 pt-u-nu-latn pt-u-nu-latn latn h23
+only x-GB-u-nu-arab	!RangeError: Invalid language tag: x-GB-u-nu-arab
+only zh-valencia-u-ca-islamicc	zh-valencia-u-ca-islamic-civil
+only sh-u-foo-nu-thai	sr-Latn-u-foo-nu-thai
+EN	en 1 en en latn h12
+only no-CT	no-KI
+it-u-tz-uslax	it-u-tz-uslax 1 it it latn h23
+only abcd-u-nu-arab	!RangeError: Invalid language tag: abcd-u-nu-arab
+only ja	ja
+only sr-AT-u-kn	sr-AT-u-kn
+only cmn-419	zh-419
+fr	fr 1 fr fr latn h23
+only cmn_NT	!RangeError: Invalid language tag: cmn_NT
+only no-Latn	no-Latn
+only cmn-u-kn	zh-u-kn
+only sr-zinh-CT	sr-Zinh-KI
+fr-u-ca-gregory	fr-u-ca-gregory 1 fr fr-u-ca-gregory latn h23
+only zh-001-posix-a-bbb-ccc	zh-001-a-bbb-ccc-u-va-posix
+only tlh	tlh
+fr-FM-u-nu-arab	fr-FM-u-nu-arab 1 fr-u-nu-arab fr-u-nu-arab arab h23
+only abcd-polytoni	!RangeError: Invalid language tag: abcd-polytoni
+only ja-u-sd-usca	ja-u-sd-usca
+only mo-cyrl	ro-Cyrl
+fr-t-es-latn-m0-true	fr-t-es-latn-m0-true 1 fr fr latn h23
+only art-419	art-419
+it-419	it-419 1 it it latn h23
+only x-u-hc-h12-nu-deva-u-hc-h23	!RangeError: Invalid language tag: x-u-hc-h12-nu-deva-u-hc-h23
+EN-u-sd-usca	en-u-sd-usca 1 en en latn h12
+only art-AT-u-tz-uslax	art-AT-u-tz-uslax
+only iw-Latn-AT	he-Latn-AT
+only ja-840	ja-US
+only abcd-cyrl-840-u-nu-arab-nu-latn	!RangeError: Invalid language tag: abcd-cyrl-840-u-nu-arab-nu-latn
+only cmn-zinh-x-priv	zh-Zinh-x-priv
+only tlh-valencia-u-nu-arab	tlh-valencia-u-nu-arab
+only sr-Qaai	sr-Zinh
+only ja-PC-u-ca-buddhist	ja-FM-u-ca-buddhist
+only ja-001	ja-001
+only iw	he
+only abcd	!RangeError: Invalid language tag: abcd
+only sh	sr-Latn
+es-840-valencia-u-hc-h12-nu-deva-u-rg-gbzzzz	!RangeError: Invalid language tag: es-840-valencia-u-hc-h12-nu-deva-u-rg-gbzzzz
+only abcd-MX-u-kn-true	!RangeError: Invalid language tag: abcd-MX-u-kn-true
+only iw-heploc	he-alalc97
+only x-zinh	!RangeError: Invalid language tag: x-zinh
+only sr-cyrl-CA-a-bbb-ccc	sr-Cyrl-CA-a-bbb-ccc
+es	es 1 es es latn h23
+only mo-us	ro-US
+only iw-Qaai	he-Zinh
+only abcd-BE	!RangeError: Invalid language tag: abcd-BE
+de-GB-1996	de-GB-1996 1 de de latn h23
+pt-zinh-valencia	pt-Zinh-valencia 1 pt pt latn h23
+only tlh	tlh
+fr-419-u-ca-islamicc	fr-419-u-ca-islamic-civil 1 fr fr-u-ca-islamic-civil latn h23
+es-BU	es-MM 1 es es latn h23
+it-XX-u-nu-arab-nu-latn-u-nu-roman	!RangeError: Invalid language tag: it-xx-u-nu-arab-nu-latn-u-nu-roman
+only art	art
+it-x-priv	it-x-priv 1 it it latn h23
+only sr-CO-foobar-a-bbb-ccc	sr-CO-foobar-a-bbb-ccc
+only sh-BR	sr-Latn-BR
+only mo-Hant-a-bbb-ccc	ro-Hant-a-bbb-ccc
+only iw-CO	he-CO
+only mo-SU-u-nu-latn	ro-RU-u-nu-latn
+only ja-Qaai-BE-u-hc-h12-nu-deva-u-tz-cnckg	!RangeError: Invalid language tag: ja-qaai-be-u-hc-h12-nu-deva-u-tz-cnckg
+only x-BU-u-nu-arab	!RangeError: Invalid language tag: x-BU-u-nu-arab
+only art-Hant	art-Hant
+pt-Hant-u-ca-buddhist	pt-Hant-u-ca-buddhist 1 pt pt-u-ca-buddhist latn h23
+only sr-BR	sr-BR
+only mo-Hant-MX-u-tz-cnckg	ro-Hant-MX-u-tz-cnsha
+es-CO-u-nu-arab	es-CO-u-nu-arab 1 es-CO-u-nu-arab es-CO-u-nu-arab arab h12
+only sh-NT-foobar-u-kn	sr-Latn-SA-foobar-u-kn
+fr-Hant-CT-u-kn-true	fr-Hant-KI-u-kn 1 fr fr latn h23
+de-BE-u-hc-h23	de-BE-u-hc-h23 1 de-BE de-BE-u-hc-h23 latn h23
+only no-zinh-AT-u-ca-buddhist	no-Zinh-AT-u-ca-buddhist
+only ja-Latn-polytoni-u-kn	ja-Latn-polyton-u-kn
+only iw-FM	he-FM
+es-BR	es-BR 1 es-BR es-BR latn h23
+only abcd-u-ca-gregory	!RangeError: Invalid language tag: abcd-u-ca-gregory
+only x-Hant-heploc-u-kn	!RangeError: Invalid language tag: x-Hant-heploc-u-kn
+only sh-Latn-FM	sr-Latn-FM
+only x-PC-polytoni	!RangeError: Invalid language tag: x-PC-polytoni
+it-u-hc-h12-nu-deva	it-u-hc-h12-nu-deva 1 it-u-nu-deva it-u-hc-h12-nu-deva deva h12
+only mo-001-u-nu-roman	ro-001-u-nu-roman
+de-NT	de-SA 1 de de latn h23
+only zh-zinh-GB-u-kn	zh-Zinh-GB-u-kn
+only zh-001-valencia-u-co-phonebk	zh-001-valencia-u-co-phonebk
+only tlh-posix-u-nu-arab	tlh-u-nu-arab-va-posix
+only tlh-foobar	tlh-foobar
+only sr-cyrl-GB-x-priv	sr-Cyrl-GB-x-priv
+it-zinh-x-priv	it-Zinh-x-priv 1 it it latn h23
+only sr-MX-u-nu-roman	sr-MX-u-nu-roman
+only cmn-zinh-u-tz-cnckg	zh-Zinh-u-tz-cnsha
+it-cyrl	it-Cyrl 1 it it latn h23
+only x-NT	!RangeError: Invalid language tag: x-NT
+only pt_NT_u-nu-latn	!RangeError: Invalid language tag: pt_NT_u-nu-latn
+only iw-MX-u-nu-roman	he-MX-u-nu-roman
+de	de 1 de de latn h23
+only x-foobar	!RangeError: Invalid language tag: x-foobar
+it-XX-x-priv	it-XX-x-priv 1 it it latn h23
+only zh-cyrl-u-tz-uslax	zh-Cyrl-u-tz-uslax
+pt-GB-posix-u-kn	pt-GB-u-kn-va-posix 1 pt-u-va-posix pt-u-va-posix latn h23
+fr-BE-arevela-u-co-phonebk	fr-BE-u-co-phonebk 1 fr-BE fr-BE latn h23
+only abcd	!RangeError: Invalid language tag: abcd
+only sh-CA	sr-Latn-CA
+it-foobar-u-kn-true	it-foobar-u-kn 1 it it latn h23
+only sh-XX	sr-Latn-XX
+only mo-polytoni-u-kn	ro-polyton-u-kn
+only cmn-cyrl-1901-u-nu-arab	zh-Cyrl-1901-u-nu-arab
+only ja-CA	ja-CA
+only und-u-tz-uslax	und-u-tz-uslax
+EN-419	en-419 1 en en latn h12
+only tlh-x-priv	tlh-x-priv
+only tlh-x-priv	tlh-x-priv
+es-NT-u-ca-gregory	es-SA-u-ca-gregory 1 es es-u-ca-gregory latn h23
+only mo-u-hc-h12-nu-deva	ro-u-hc-h12-nu-deva
+only ja-1996	ja-1996
+only cmn-valencia-u-nu-arab	zh-valencia-u-nu-arab
+only cmn-FM-1901-u-ca-buddhist	zh-FM-1901-u-ca-buddhist
+only sr-CA	sr-CA
+only art-Latn-polytoni	art-Latn-polyton
+fr-BE	fr-BE 1 fr-BE fr-BE latn h23
+EN-u-nu-arab	en-u-nu-arab 1 en-u-nu-arab en-u-nu-arab arab h12
+only art-cyrl-u-kn	art-Cyrl-u-kn
+only de_CO_u-tz-cnckg	!RangeError: Invalid language tag: de_CO_u-tz-cnckg
+only cmn-zinh-MX-u-kn	zh-Zinh-MX-u-kn
+only tlh-valencia	tlh-valencia
+es	es 1 es es latn h23
+pt-cyrl-CT-u-ca-islamicc	pt-Cyrl-KI-u-ca-islamic-civil 1 pt pt-u-ca-islamic-civil latn h23
+only sh-CO-t-es-latn-m0-true	sr-Latn-CO-t-es-latn-m0-true
+it	it 1 it it latn h23
+fr-u-tz-cnckg	fr-u-tz-cnsha 1 fr fr latn h23
+only abcd-u-co-phonebk	!RangeError: Invalid language tag: abcd-u-co-phonebk
+es-u-hc-h12-nu-deva	es-u-hc-h12-nu-deva 1 es-u-nu-deva es-u-hc-h12-nu-deva deva h12
+de-us-u-nu-arab	de-US-u-nu-arab 1 de-u-nu-arab de-u-nu-arab arab h23
+only und-u-ca-gregory	und-u-ca-gregory
+only sr-GB	sr-GB
+only no-polytoni	no-polyton
+only cmn-arevela	zh
+only zh-CO-u-tz-uslax-a-bbb-ccc	zh-CO-a-bbb-ccc-u-tz-uslax
+only abcd-SU-u-nu-latn	!RangeError: Invalid language tag: abcd-SU-u-nu-latn
+EN-u-nu-arab-nu-latn	en-u-nu-arab 1 en-u-nu-arab en-u-nu-arab arab h12
+only ja-GB	ja-GB
+only no-Latn-GB	no-Latn-GB
+es-a-bbb-ccc	es-a-bbb-ccc 1 es es latn h23
+only no-zinh	no-Zinh
+es-840	es-US 1 es-US es-US latn h12
+only sh-u-rg-gbzzzz	sr-Latn-u-rg-gbzzzz
+pt-FM-1901-u-rg-gbzzzz	pt-FM-1901-u-rg-gbzzzz 1 pt pt latn h23
+it-zinh-FM-u-ca-buddhist	it-Zinh-FM-u-ca-buddhist 1 it it-u-ca-buddhist latn h23
+only cmn-Hant-x-priv	zh-Hant-x-priv
+only zh-GB-u-foo-nu-thai	zh-GB-u-foo-nu-thai
+only abcd-419-u-hc-h23	!RangeError: Invalid language tag: abcd-419-u-hc-h23
+only mo-u-ca-gregory	ro-u-ca-gregory
+only zh-840-u-hc-h12-nu-deva	zh-US-u-hc-h12-nu-deva
+only tlh-u-kn	tlh-u-kn
+only sr	sr
+only und-t-es-latn-m0-true	und-t-es-latn-m0-true
+fr-Qaai-CT-u-sd-usca	fr-Zinh-KI-u-sd-usca 1 fr fr latn h23
+only zh-840	zh-US
+pt-zinh-us-x-priv	pt-Zinh-US-x-priv 1 pt pt latn h23
+only zh-SU-u-nu-latn	zh-RU-u-nu-latn
+fr-Hant	fr-Hant 1 fr fr latn h23
+pt-zinh-MX-polytoni-u-hc-h12-nu-deva	pt-Zinh-MX-polyton-u-hc-h12-nu-deva 1 pt-u-nu-deva pt-u-hc-h12-nu-deva deva h12
+only und-NT	und-SA
+only und-Latn	und-Latn
+only sh	sr-Latn
+only und-Hant-001-u-ca-buddhist	und-Hant-001-u-ca-buddhist
+only ja-BR-u-ca-buddhist	ja-BR-u-ca-buddhist
+it	it 1 it it latn h23
+only x-Qaai-XX	!RangeError: Invalid language tag: x-Qaai-XX
+only mo-419-u-foo-nu-thai	ro-419-u-foo-nu-thai
+only tlh-heploc-u-rg-gbzzzz	tlh-alalc97-u-rg-gbzzzz
+de-a-bbb-ccc	de-a-bbb-ccc 1 de de latn h23
+es-BE	es-BE 1 es es latn h23
+only cmn-foobar	zh-foobar
+only cmn-u-hc-h23	zh-u-hc-h23
+only sh-419-arevela	sr-Latn-419
+only no-PC-1901-u-ca-gregory	no-FM-1901-u-ca-gregory
+only art-us	art-US
+only art	art
+only zh-CO-u-nu-arab	zh-CO-u-nu-arab
+pt-Hant-1901-u-nu-arab-nu-latn	pt-Hant-1901-u-nu-arab 1 pt-u-nu-arab pt-u-nu-arab arab h23
+only ja-u-ca-buddhist	ja-u-ca-buddhist
+es-BU	es-MM 1 es es latn h23
+de	de 1 de de latn h23
+only mo	ro
+only mo-419-posix-u-nu-arab-nu-latn	ro-419-u-nu-arab-va-posix
+only tlh	tlh
+de-zinh-us-u-rg-gbzzzz	de-Zinh-US-u-rg-gbzzzz 1 de de latn h23
+only art-u-nu-latn	art-u-nu-latn
+only x-u-ca-islamicc	!RangeError: Invalid language tag: x-u-ca-islamicc
+pt-zinh-CO-a-bbb-ccc	pt-Zinh-CO-a-bbb-ccc 1 pt pt latn h23
+fr-BU-u-kn-true-u-ca-gregory	!RangeError: Invalid language tag: fr-bu-u-kn-true-u-ca-gregory
+fr-u-ca-buddhist	fr-u-ca-buddhist 1 fr fr-u-ca-buddhist latn h23
+only mo-CT	ro-KI
+es-Latn-BE-u-kn	es-Latn-BE-u-kn 1 es es latn h23
+only sr-Hant-u-hc-h12-nu-deva	sr-Hant-u-hc-h12-nu-deva
+only pt_BR	!RangeError: Invalid language tag: pt_BR
+de-CT-u-kn	de-KI-u-kn 1 de de latn h23
+only no-Qaai-CA-valencia	no-Zinh-CA-valencia
+only zh-GB	zh-GB
+de-u-foo-nu-thai	de-u-foo-nu-thai 1 de-u-nu-thai de-u-nu-thai thai h23
+only x-840-a-bbb-ccc	!RangeError: Invalid language tag: x-840-a-bbb-ccc
+only sr-polytoni-u-ca-gregory	sr-polyton-u-ca-gregory
+only abcd	!RangeError: Invalid language tag: abcd
+only art-zinh-CT	art-Zinh-KI
+only und-Hant-001-t-es-latn-m0-true	und-Hant-001-t-es-latn-m0-true
+only x-419	!RangeError: Invalid language tag: x-419
+only und-zinh-SU	und-Zinh-RU
+only sh-Qaai-u-co-phonebk	sr-Zinh-u-co-phonebk
+fr-valencia	fr-valencia 1 fr fr latn h23
+only x-heploc-u-nu-latn	!RangeError: Invalid language tag: x-heploc-u-nu-latn
+only abcd-BR-a-bbb-ccc	!RangeError: Invalid language tag: abcd-BR-a-bbb-ccc
+only abcd-Qaai	!RangeError: Invalid language tag: abcd-Qaai
+only tlh-Hant-posix	tlh-Hant-u-va-posix
+only art-t-es-latn-m0-true-u-nu-roman	art-t-es-latn-m0-true-u-nu-roman
+only abcd-CO	!RangeError: Invalid language tag: abcd-CO
+only x-zinh-CA	!RangeError: Invalid language tag: x-zinh-CA
+es-t-es-latn-m0-true	es-t-es-latn-m0-true 1 es es latn h23
+only ja_AT	!RangeError: Invalid language tag: ja_AT
+es	es 1 es es latn h23
+only sh-BE-u-ca-buddhist	sr-Latn-BE-u-ca-buddhist
+only und-BE-valencia-u-nu-roman	und-BE-valencia-u-nu-roman
+es-BE-heploc-u-kn	es-BE-alalc97-u-kn 1 es es latn h23
+only iw-AT	he-AT
+pt-u-co-phonebk	pt-u-co-phonebk 1 pt pt latn h23
+de-SU	de-RU 1 de de latn h23
+only mo-Hant-u-kn	ro-Hant-u-kn
+EN-us	en-US 1 en-US en-US latn h12
+only und-BU-polytoni	und-MM-polyton
+it-zinh-CT	it-Zinh-KI 1 it it latn h23
+only sr-BE-arevela	sr-BE
+only mo-CA-u-kn	ro-CA-u-kn
+only cmn-419-x-priv	zh-419-x-priv
+only sr-AT	sr-AT
+pt-CO-a-bbb-ccc	pt-CO-a-bbb-ccc 1 pt pt latn h23
+fr	fr 1 fr fr latn h23
+EN-CA	en-CA 1 en-CA en-CA latn h12
+pt-SU	pt-RU 1 pt pt latn h23
+only zh-cyrl-us	zh-Cyrl-US
+only x	!RangeError: Invalid language tag: x

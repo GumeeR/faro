@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A bordo</title>
+<meta name="description" content="Lista de tareas que se guarda sola y se maneja con el teclado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6c945'/%3E%3Cpath d='M8 17l6 6L26 8' fill='none' stroke='%23223a8f' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --mesa: #f6c945;
+    --papel: #fffef9;
+    --tinta: #223a8f;
+    --tinta-2: #6d7cb4;
+    --raya: #cddcf0;
+    --margen: #ef8a8a;
+    --fila: 46px;
+    --sangria: 106px;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--mesa); color: var(--tinta); font: 17px/1.4 Georgia, "Times New Roman", serif; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2.5px solid var(--tinta); outline-offset: 2px; border-radius: 3px; }
+
+  .mesa { display: grid; grid-template-columns: minmax(0, 660px) 236px; justify-content: center; align-items: start; gap: 44px; padding: 44px 24px 60px; }
+
+  /* ------------------------------------------------ la hoja: rayas, margen y agujeros, todo con degradados */
+  .hoja {
+    position: relative;
+    padding-bottom: calc(var(--fila) * 2);
+    border-radius: 3px 10px 10px 3px;
+    background:
+      linear-gradient(90deg, transparent calc(var(--sangria) - 14px), var(--margen) 0, var(--margen) calc(var(--sangria) - 12.5px), transparent 0),
+      repeating-linear-gradient(transparent 0 calc(var(--fila) - 1px), var(--raya) 0 var(--fila)) 0 calc(var(--fila) * 2 - 1px),
+      var(--papel);
+    box-shadow: 0 1px 0 #e6ddc2, 0 2px 0 #fffef9, 0 3px 0 #e6ddc2, 0 18px 40px rgba(122, 84, 0, .32);
+  }
+  .hoja::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 17px; width: 20px;
+    background: radial-gradient(circle at 50% 50%, var(--mesa) 0 8px, #dfb127 8px 9px, transparent 9.5px) 0 0 / 20px 138px;
+  }
+  .hoja > * { position: relative; }
+  .cabecera { display: flex; align-items: flex-end; justify-content: space-between; height: calc(var(--fila) * 2); padding: 0 24px 7px var(--sangria); }
+  h1 { margin: 0; font-size: 42px; font-weight: 400; font-style: italic; line-height: 1; letter-spacing: -.02em; }
+  .cabecera time { font-style: italic; font-size: 16px; color: var(--tinta-2); }
+
+  /* ------------------------------------------------ añadir */
+  .nueva { display: flex; align-items: center; height: var(--fila); margin: 0; padding: 0 16px 0 var(--sangria); }
+  .nueva input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; font-size: 19px; }
+  .nueva input::placeholder { color: var(--tinta-2); opacity: 1; font-style: italic; }
+  .nueva input:focus { outline: 0; }
+  .nueva:focus-within { background: linear-gradient(90deg, transparent var(--sangria), #eaf1fb 0); }
+  .nueva button { padding: 4px 15px 5px; border: 0; border-radius: 99px; background: var(--tinta); color: #fff; font-size: 15px; }
+  .nueva button:hover { background: #16296b; }
+
+  /* ------------------------------------------------ tareas */
+  .lista { margin: 0; padding: 0; list-style: none; }
+  .tarea { position: relative; display: grid; grid-template-columns: var(--sangria) minmax(0, 1fr) 44px; align-items: start; min-height: var(--fila); outline: 0; }
+  .tarea .texto { padding-top: 5px; margin-bottom: -5px; line-height: var(--fila); font-size: 19px; overflow-wrap: anywhere; cursor: default; }
+  .tarea.elegida .texto span { background: linear-gradient(transparent 12%, #ffef8d 12%, #ffef8d 88%, transparent 88%); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; margin: 0 -4px; }
+  .marca { appearance: none; justify-self: end; align-self: start; top: calc(var(--fila) / 2 - 11px); position: relative; width: 21px; height: 21px; margin: 4px 28px 0 0; border: 2px solid var(--tinta); border-radius: 4px 3px 5px 3px; background: var(--papel); cursor: pointer; }
+  .marca:hover { background: #eaf1fb; }
+  .marca:checked { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13c2 1 4 4 5 6C12 12 16 6 22 2' fill='none' stroke='%23d8412f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 24px no-repeat var(--papel); }
+  .hecha .texto { color: var(--tinta-2); text-decoration: line-through 1.5px; }
+  .borrar { width: 32px; height: 32px; margin-top: calc(var(--fila) / 2 - 13px); padding: 0; border: 0; border-radius: 50%; background: none; font: 22px/1 Arial, sans-serif; color: var(--tinta-2); opacity: 0; }
+  .tarea:hover .borrar, .tarea.elegida .borrar, .borrar:focus-visible { opacity: 1; }
+  .borrar:hover { background: #fbe1df; color: #b3261e; }
+  .editor { width: 100%; height: calc(var(--fila) - 1px); padding: 9px 6px 0; margin-left: -6px; border: 0; background: #eaf1fb; font-size: 19px; }
+  .editor:focus { outline: 2px solid var(--tinta); outline-offset: -2px; }
+  .nada { height: calc(var(--fila) * 2); padding: 5px 0 0 var(--sangria); font-style: italic; font-size: 19px; line-height: var(--fila); color: var(--tinta-2); }
+
+  /* ------------------------------------------------ pie: cuenta, filtros y el barquito */
+  .pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: var(--fila); padding: 0 18px 0 var(--sangria); font-size: 16px; }
+  .filtros { display: flex; gap: 4px; margin-left: auto; }
+  .filtros button, .limpiar { padding: 3px 11px 4px; border: 0; border-radius: 99px; background: none; }
+  .filtros button:hover, .limpiar:hover { background: #eaf1fb; }
+  .filtros button[aria-pressed="true"] { background: #dbe6f7; }
+  .limpiar { color: #b3261e; }
+  .limpiar:disabled { visibility: hidden; }
+  .travesia { position: absolute !important; left: var(--sangria); right: 24px; bottom: 17px; height: 46px; border-bottom: 2px solid var(--tinta); }
+  .barquito { position: absolute; bottom: -3px; left: calc(var(--p, 0) * 1%); width: 50px; margin-left: calc(var(--p, 0) * -.5px); transition: left .5s ease-out, margin .5s ease-out; }
+  .barquito svg { display: block; }
+
+  /* ------------------------------------------------ papelito con los atajos */
+  .atajos { margin-top: 70px; padding: 20px 18px 24px; background: linear-gradient(170deg, #ffd7dc, #ffc3cc); color: #5c1f33; font: 14.5px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; box-shadow: 0 12px 24px rgba(122, 84, 0, .28); transform: rotate(1.6deg); }
+  .atajos h2 { margin: 0 0 11px; font: italic 21px/1 Georgia, serif; }
+  .atajos dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 11px; align-items: baseline; margin: 0; }
+  .atajos dt { white-space: nowrap; }
+  .atajos dd { margin: 0; }
+  kbd { display: inline-block; min-width: 23px; padding: 1px 6px 2px; border: 1px solid #c77f91; border-bottom-width: 2.5px; border-radius: 4px; background: #fff4f5; font: 12.5px/1.4 Menlo, Consolas, monospace; text-align: center; }
+  dialog { max-width: min(330px, calc(100vw - 32px)); padding: 0; border: 0; background: none; overflow: visible; }
+  dialog::backdrop { background: rgba(60, 40, 0, .55); }
+  dialog .atajos { margin: 0; transform: none; }
+  dialog form { margin: 16px 0 0; text-align: right; }
+  dialog button { padding: 5px 15px 6px; border: 0; border-radius: 99px; background: #5c1f33; color: #fff; }
+
+  .aviso { position: fixed; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 11px 12px 11px 20px; border-radius: 99px; background: #1b2550; color: #fff; font: 15px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; box-shadow: 0 10px 28px rgba(60, 40, 0, .4); transform: translate(-50%, 90px); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .aviso.visible { transform: translate(-50%, 0); visibility: visible; }
+  .aviso span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .aviso button { flex: none; padding: 4px 13px; border: 0; border-radius: 99px; background: var(--mesa); color: #1b2550; font-weight: 700; }
+  .vuelta { grid-column: 1 / -1; margin: 6px 0 0; text-align: center; font-size: 15px; color: #6b4d00; }
+  .vuelta a { color: inherit; }
+  .ayuda { display: none; }
+
+  @media (max-width: 1010px) {
+    .mesa { grid-template-columns: minmax(0, 660px); }
+    .mesa > .atajos { display: none; }
+    .ayuda { display: inline; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; }
+  }
+  @media (max-width: 560px) {
+    :root { --sangria: 58px; --fila: 42px; }
+    .mesa { padding: 0 0 40px; gap: 20px; }
+    .hoja { border-radius: 0; }
+    .hoja::before { display: none; }
+    .cabecera { padding-right: 16px; }
+    h1 { font-size: 36px; }
+    .cabecera time { font-size: 14.5px; }
+    .marca { margin-right: 22px; }
+    .pie { min-height: calc(var(--fila) * 2); align-content: space-evenly; padding-right: 10px; }
+    .filtros { order: 3; width: 100%; margin: 0 0 0 -10px; }
+    .limpiar { margin-left: auto; }
+    .borrar { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<main class="mesa">
+  <section class="hoja" aria-label="Lista de tareas">
+    <header class="cabecera"><h1>A bordo</h1><time datetime="2026-11-12">jueves, 12 de noviembre</time></header>
+    <form class="nueva" id="nueva">
+      <input name="texto" autocomplete="off" maxlength="140" placeholder="¿Qué hay que hacer?" aria-label="Tarea nueva">
+      <button>Apuntar</button>
+    </form>
+    <ul class="lista" id="lista"></ul>
+    <footer class="pie">
+      <span id="cuenta" role="status"></span>
+      <button type="button" class="limpiar" id="limpiar">Borrar las hechas</button>
+      <div class="filtros" role="group" aria-label="Qué tareas se ven">
+        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+        <button type="button" data-filtro="hechas" aria-pressed="false">Hechas</button>
+      </div>
+    </footer>
+    <div class="travesia" aria-hidden="true"><div class="barquito" id="barquito">
+      <svg width="50" height="36" viewBox="0 0 50 36"><path d="M2 21h46L40 35H10z" fill="#fff" stroke="#223a8f" stroke-width="2" stroke-linejoin="round"/><path d="M25 2 9 21h32z" fill="#fff" stroke="#223a8f" stroke-width="2" stroke-linejoin="round"/><path d="M25 2v19" stroke="#223a8f" stroke-width="1.5"/><path d="M11 21l14-9 14 9" fill="none" stroke="#223a8f" stroke-width="1.2"/></svg>
+    </div></div>
+  </section>
+
+  <aside class="atajos" id="atajos">
+    <h2>Sin ratón</h2>
+    <dl>
+      <dt><kbd>n</kbd></dt><dd>tarea nueva</dd>
+      <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>elegir</dd>
+      <dt><kbd>espacio</kbd></dt><dd>hecha o no</dd>
+      <dt><kbd>e</kbd></dt><dd>corregir (o doble clic)</dd>
+      <dt><kbd>supr</kbd></dt><dd>borrar</dd>
+      <dt><kbd>z</kbd></dt><dd>deshacer</dd>
+      <dt><kbd>alt</kbd> <kbd>↑</kbd></dt><dd>subir de sitio</dd>
+      <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>filtrar</dd>
+    </dl>
+  </aside>
+  <p class="vuelta"><button type="button" class="ayuda" id="ayuda">Atajos de teclado</button> Se guarda en este navegador y en ningún sitio más. <a href="inicio.html">Portada de Faro</a></p>
+</main>
+
+<dialog id="dialogo" aria-label="Atajos de teclado"></dialog>
+<div class="aviso" id="aviso" role="status"><span></span><button type="button">Deshacer</button></div>
+
+<script>
+(function () {
+  'use strict';
+  const CLAVE = 'faro.tareas';
+  const DE_FABRICA = [
+    ['Engrasar el motor de giro', true],
+    ['Limpiar por fuera los cristales de la linterna', false],
+    ['Cambiar el cabo de la barca, que está pelado', false],
+    ['Apuntar las horas de niebla de octubre', true],
+    ['Revisar la batería antes del temporal del sábado', false],
+    ['Comprar café, cerillas y pilas', false],
+    ['Contestar a la hermana de Anselmo', true],
+    ['Averiguar quién me deja gatos en la puerta', false],
+  ].map(([texto, hecha], i) => ({ id: i + 1, texto, hecha }));
+
+  const $ = (id) => document.getElementById(id);
+  const lista = $('lista'), aviso = $('aviso'), dialogo = $('dialogo'), campo = $('nueva').elements.texto;
+
+  // ------------------------------------------------ estado
+  let tareas = leer();
+  let filtro = 'todas';
+  let elegida = null;      // id de la tarea señalada con el teclado
+  let editando = null;     // id de la que se está corrigiendo
+  let anterior = null;     // copia para deshacer
+  let reloj = 0;
+
+  function leer() {
+    try {
+      const guardadas = JSON.parse(localStorage.getItem(CLAVE));
+      if (Array.isArray(guardadas)) return guardadas.filter((t) => t && typeof t.texto === 'string').map((t, i) => ({ id: i + 1, texto: t.texto, hecha: !!t.hecha }));
+    } catch (e) { /* Sin almacén o con datos rotos: se empieza de nuevo. */ }
+    return DE_FABRICA.map((t) => ({ ...t }));
+  }
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(tareas.map(({ texto, hecha }) => ({ texto, hecha })))); } catch (e) { /* no hay dónde */ }
+  }
+  const visibles = () => tareas.filter((t) => filtro === 'todas' || t.hecha === (filtro === 'hechas'));
+  const cambiar = (nuevas) => { tareas = nuevas; guardar(); pintar(); };
+
+  // ------------------------------------------------ dibujo
+  function fila(t) {
+    const li = document.createElement('li');
+    li.className = 'tarea' + (t.hecha ? ' hecha' : '') + (t.id === elegida ? ' elegida' : '');
+    li.dataset.id = t.id;
+    const marca = document.createElement('input');
+    marca.type = 'checkbox';
+    marca.className = 'marca';
+    marca.checked = t.hecha;
+    marca.setAttribute('aria-label', t.texto);
+    li.append(marca);
+    if (t.id === editando) {
+      const editor = document.createElement('input');
+      editor.className = 'editor';
+      editor.maxLength = 140;
+      editor.value = t.texto;
+      editor.setAttribute('aria-label', 'Corregir la tarea');
+      li.append(editor);
+    } else {
+      const texto = document.createElement('div');
+      texto.className = 'texto';
+      texto.appendChild(document.createElement('span')).textContent = t.texto;
+      const borrar = document.createElement('button');
+      borrar.type = 'button';
+      borrar.className = 'borrar';
+      borrar.textContent = '×';
+      borrar.setAttribute('aria-label', 'Borrar: ' + t.texto);
+      li.append(texto, borrar);
+    }
+    return li;
+  }
+  function pintar() {
+    const vistas = visibles();
+    if (vistas.length) lista.replaceChildren(...vistas.map(fila));
+    else {
+      const li = document.createElement('li');
+      li.className = 'nada';
+      li.textContent = !tareas.length ? 'Nada apuntado. Buena travesía.' : filtro === 'hechas' ? 'Todavía no hay ninguna hecha.' : 'Está todo hecho.';
+      lista.replaceChildren(li);
+    }
+    const hechas = tareas.filter((t) => t.hecha).length, faltan = tareas.length - hechas;
+    $('cuenta').textContent = faltan === 0 ? 'Nada pendiente' : faltan === 1 ? 'Queda 1' : `Quedan ${faltan}`;
+    $('limpiar').disabled = !hechas;
+    $('barquito').style.setProperty('--p', tareas.length ? Math.round(hechas / tareas.length * 100) : 0);
+    for (const b of document.querySelectorAll('.filtros button')) b.setAttribute('aria-pressed', String(b.dataset.filtro === filtro));
+    if (editando !== null) {
+      const editor = lista.querySelector('.editor');
+      if (editor) { editor.focus(); editor.setSelectionRange(editor.value.length, editor.value.length); }
+    }
+  }
+
+  // ------------------------------------------------ acciones
+  const siguienteId = () => tareas.reduce((m, t) => Math.max(m, t.id), 0) + 1;
+  function apuntar(texto) {
+    texto = texto.trim().replace(/\s+/g, ' ');
+    if (!texto) return;
+    if (filtro === 'hechas') filtro = 'todas';
+    cambiar([...tareas, { id: siguienteId(), texto, hecha: false }]);
+  }
+  const alternar = (id) => cambiar(tareas.map((t) => (t.id === id ? { ...t, hecha: !t.hecha } : t)));
+  function borrar(ids, mensaje) {
+    const vistas = visibles().map((t) => t.id), i = vistas.indexOf(elegida);
+    anterior = tareas;
+    if (ids.includes(elegida)) elegida = vistas.slice(i + 1).concat(vistas.slice(0, i).reverse()).find((v) => !ids.includes(v)) ?? null;
+    cambiar(tareas.filter((t) => !ids.includes(t.id)));
+    aviso.querySelector('span').textContent = mensaje;
+    aviso.classList.add('visible');
+    clearTimeout(reloj);
+    reloj = setTimeout(() => aviso.classList.remove('visible'), 6000);
+  }
+  function deshacer() {
+    if (!anterior) return;
+    const vuelve = anterior;
+    anterior = null;
+    aviso.classList.remove('visible');
+    cambiar(vuelve);
+  }
+  function terminarEdicion(texto) {
+    if (editando === null) return;
+    const id = editando;
+    editando = null;
+    if (texto === null) return pintar();
+    texto = texto.trim().replace(/\s+/g, ' ');
+    if (!texto) return borrar([id], 'Tarea borrada');
+    cambiar(tareas.map((t) => (t.id === id ? { ...t, texto } : t)));
+  }
+  function elegir(paso) {
+    const vistas = visibles();
+    if (!vistas.length) return;
+    const i = vistas.findIndex((t) => t.id === elegida);
+    elegida = vistas[i < 0 ? (paso > 0 ? 0 : vistas.length - 1) : Math.min(vistas.length - 1, Math.max(0, i + paso))].id;
+    pintar();
+    lista.querySelector('.elegida').scrollIntoView({ block: 'nearest' });
+  }
+  function mover(paso) {
+    const vistas = visibles(), i = vistas.findIndex((t) => t.id === elegida), vecina = vistas[i + paso];
+    if (i < 0 || !vecina) return;
+    const copia = tareas.slice(), a = copia.findIndex((t) => t.id === elegida), b = copia.findIndex((t) => t.id === vecina.id);
+    [copia[a], copia[b]] = [copia[b], copia[a]];
+    cambiar(copia);
+  }
+
+  // ------------------------------------------------ sucesos
+  const idDe = (nodo) => Number(nodo.closest('.tarea')?.dataset.id);
+  $('nueva').addEventListener('submit', (ev) => { ev.preventDefault(); apuntar(campo.value); campo.value = ''; });
+  lista.addEventListener('change', (ev) => { if (ev.target.className === 'marca') alternar(idDe(ev.target)); });
+  lista.addEventListener('click', (ev) => {
+    const id = idDe(ev.target);
+    if (!id || id === editando) return;
+    if (ev.target.className === 'borrar') return borrar([id], 'Tarea borrada');
+    if (ev.target.closest('.texto') && elegida !== id) {
+      elegida = id;
+      for (const li of lista.children) li.classList.toggle('elegida', Number(li.dataset.id) === id);
+    }
+  });
+  lista.addEventListener('dblclick', (ev) => { if (ev.target.closest('.texto')) { editando = elegida = idDe(ev.target); pintar(); } });
+  lista.addEventListener('focusout', (ev) => { if (ev.target.className === 'editor') terminarEdicion(ev.target.value); });
+  $('limpiar').addEventListener('click', () => {
+    const hechas = tareas.filter((t) => t.hecha).map((t) => t.id);
+    borrar(hechas, hechas.length === 1 ? 'Una tarea borrada' : `${hechas.length} tareas borradas`);
+  });
+  document.querySelector('.filtros').addEventListener('click', (ev) => { if (ev.target.dataset.filtro) { filtro = ev.target.dataset.filtro; elegida = null; pintar(); } });
+  aviso.querySelector('button').addEventListener('click', deshacer);
+
+  const ayuda = () => {
+    if (!dialogo.firstChild) {
+      const copia = $('atajos').cloneNode(true);
+      copia.removeAttribute('id');
+      copia.insertAdjacentHTML('beforeend', '<form method="dialog"><button>Entendido</button></form>');
+      dialogo.append(copia);
+    }
+    dialogo.showModal();
+  };
+  $('ayuda').addEventListener('click', ayuda);
+  dialogo.addEventListener('click', (ev) => { if (ev.target === dialogo) dialogo.close(); });
+
+  addEventListener('keydown', (ev) => {
+    if (dialogo.open || ev.ctrlKey || ev.metaKey) return;
+    const en = ev.target;
+    if (en.className === 'editor') {
+      if (ev.key === 'Enter') terminarEdicion(en.value);
+      if (ev.key === 'Escape') terminarEdicion(null);
+      return;
+    }
+    if (en === campo) {
+      if (ev.key === 'Escape') campo.blur();
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); campo.blur(); elegir(1); }
+      return;
+    }
+    if (en.closest && en.closest('button, a') && (ev.key === ' ' || ev.key === 'Enter')) return;
+    const acciones = {
+      n: () => campo.focus(),
+      ArrowDown: () => (ev.altKey ? mover(1) : elegir(1)),
+      ArrowUp: () => (ev.altKey ? mover(-1) : elegir(-1)),
+      ' ': () => elegida && alternar(elegida),
+      e: () => { if (elegida) { editando = elegida; pintar(); } },
+      Delete: () => elegida && borrar([elegida], 'Tarea borrada'),
+      Backspace: () => elegida && borrar([elegida], 'Tarea borrada'),
+      z: deshacer,
+      Escape: () => { elegida = null; pintar(); },
+      '?': ayuda,
+    };
+    const n = '123'.indexOf(ev.key);
+    if (n >= 0) { filtro = ['todas', 'pendientes', 'hechas'][n]; elegida = null; pintar(); return; }
+    if (!Object.hasOwn(acciones, ev.key)) return;
+    ev.preventDefault();
+    acciones[ev.key]();
+  });
+  // Otra pestaña con la misma lista: se actualiza sola.
+  addEventListener('storage', (ev) => { if (ev.key === CLAVE) { tareas = leer(); pintar(); } });
+
+  pintar();
+})();
+</script>
+</body>
+</html>

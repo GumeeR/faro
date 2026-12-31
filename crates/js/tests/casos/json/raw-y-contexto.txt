@@ -1,0 +1,53 @@
+{"big":12345678901234567890,"list":[12345678901234567890,"texto",null,1.0]}
+true false false false false
+true null [ 'rawJSON' ] 12345678901234567890 object
+rawJSON("1") 1
+rawJSON("-0") -0
+rawJSON("\"a\"") "a"
+rawJSON("true") true
+rawJSON("1e3") 1e3
+rawJSON("") SyntaxError: Invalid value for JSON.rawJSON
+rawJSON(" 1") SyntaxError: Unexpected token ' ', " 1" is not valid JSON
+rawJSON("1 ") SyntaxError: Invalid value for JSON.rawJSON
+rawJSON("\n1") SyntaxError: Unexpected token '
+', "
+1" is not valid JSON
+rawJSON("{}") SyntaxError: Unexpected token '{', "{}" is not valid JSON
+rawJSON("[]") SyntaxError: Unexpected token '[', "[]" is not valid JSON
+rawJSON("x") SyntaxError: Unexpected token 'x', "x" is not valid JSON
+rawJSON("01") SyntaxError: Unexpected number in JSON at position 1 (line 1 column 2)
+rawJSON("\"a") SyntaxError: Unterminated string in JSON at position 2 (line 1 column 3)
+rawJSON(undefined) SyntaxError: "undefined" is not valid JSON
+rawJSON(5) 5
+rawJSON(null) null
+rawJSON("1") 1
+rawJSON(símbolo) TypeError: Cannot convert a Symbol value to a string
+{"a":1}
+[
+  12345678901234567890
+] 12345678901234567890 {"x":{"rawJSON":"12345678901234567890"}}
+[
+  [ 'a', '1.0', 1 ],
+  [ '0', '-0', 1 ],
+  [ '1', '1e3', 1 ],
+  [ '2', '"x\\u0041"', 1 ],
+  [ '3', 'true', 1 ],
+  [ '4', 'null', 1 ],
+  [ '5', undefined, 0 ],
+  [ '6', undefined, 0 ],
+  [ 'b', undefined, 0 ],
+  [ 'd', '12345678901234567890', 1 ],
+  [ 'c', undefined, 0 ],
+  [ '', undefined, 0 ]
+]
+{ n: 12345678901234567890n }
+[
+  [ '0', 'number', '1' ],
+  [ '1', 'string', undefined ],
+  [ 'x', 'number', undefined ],
+  [ 'y', 'number', undefined ],
+  [ '2', 'object', undefined ],
+  [ '', 'object', undefined ]
+]
+[ 1, <1 empty item>, 3 ] { b: 2 }
+la función falla Error: mío

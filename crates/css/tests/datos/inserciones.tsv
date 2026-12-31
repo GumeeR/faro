@@ -1,0 +1,131 @@
+		a{top:0}	a { top: 0px; }	IndexSizeError
+		@import "z";	@import url("z");	IndexSizeError
+		@namespace n "u";	@namespace n url("u");	IndexSizeError
+		@layer z;	@layer z;	IndexSizeError
+		@charset "utf-8";	SyntaxError	IndexSizeError
+			IndexSizeError	IndexSizeError
+		color:red	SyntaxError	IndexSizeError
+		a{top:0}b{left:0}	SyntaxError	IndexSizeError
+		a{top:0} foo	SyntaxError	IndexSizeError
+		a{top:0};	SyntaxError	IndexSizeError
+		/* x */ a{top:0} /* y */	a { top: 0px; }	IndexSizeError
+		<!-- a{top:0} -->	SyntaxError	IndexSizeError
+		a{top:0	a { top: 0px; }	IndexSizeError
+		:nada{top:0}	SyntaxError	IndexSizeError
+		@foo{}	SyntaxError	IndexSizeError
+		@media all{a{top:0}}	@media all {\n  a { top: 0px; }\n}	IndexSizeError
+		@media all	SyntaxError	IndexSizeError
+		@font-face{font-family:x}	@font-face { font-family: x; }	IndexSizeError
+		@keyframes x{from{top:0}}	@keyframes x { \n  0% { top: 0px; }\n}	IndexSizeError
+		from{top:0}	from { top: 0px; }	IndexSizeError
+		&{top:0}	& { top: 0px; }	IndexSizeError
+		& b{top:0}	& b { top: 0px; }	IndexSizeError
+		> b{top:0}	SyntaxError	IndexSizeError
+q{left:0}p{right:0}		a{top:0}	a { top: 0px; } ¦ q { left: 0px; } ¦ p { right: 0px; }	q { left: 0px; } ¦ a { top: 0px; } ¦ p { right: 0px; }	q { left: 0px; } ¦ p { right: 0px; } ¦ a { top: 0px; }	IndexSizeError
+q{left:0}p{right:0}		@import "z";	@import url("z"); ¦ q { left: 0px; } ¦ p { right: 0px; }	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+q{left:0}p{right:0}		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+q{left:0}p{right:0}		@layer z;	@layer z; ¦ q { left: 0px; } ¦ p { right: 0px; }	q { left: 0px; } ¦ @layer z; ¦ p { right: 0px; }	q { left: 0px; } ¦ p { right: 0px; } ¦ @layer z;	IndexSizeError
+q{left:0}p{right:0}			p { right: 0px; }	q { left: 0px; }	IndexSizeError	IndexSizeError
+@import "b";q{left:0}		a{top:0}	HierarchyRequestError	@import url("b"); ¦ a { top: 0px; } ¦ q { left: 0px; }	@import url("b"); ¦ q { left: 0px; } ¦ a { top: 0px; }	IndexSizeError
+@import "b";q{left:0}		@import "z";	@import url("z"); ¦ @import url("b"); ¦ q { left: 0px; }	@import url("b"); ¦ @import url("z"); ¦ q { left: 0px; }	HierarchyRequestError	IndexSizeError
+@import "b";q{left:0}		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+@import "b";q{left:0}		@layer z;	@layer z; ¦ @import url("b"); ¦ q { left: 0px; }	@import url("b"); ¦ @layer z; ¦ q { left: 0px; }	@import url("b"); ¦ q { left: 0px; } ¦ @layer z;	IndexSizeError
+@import "b";q{left:0}		@layer z{}	HierarchyRequestError	@import url("b"); ¦ @layer z {\n} ¦ q { left: 0px; }	@import url("b"); ¦ q { left: 0px; } ¦ @layer z {\n}	IndexSizeError
+@import "b";q{left:0}			q { left: 0px; }	@import url("b");	IndexSizeError	IndexSizeError
+@import "b";@import "c";		a{top:0}	HierarchyRequestError	HierarchyRequestError	@import url("b"); ¦ @import url("c"); ¦ a { top: 0px; }	IndexSizeError
+@import "b";@import "c";		@import "z";	@import url("z"); ¦ @import url("b"); ¦ @import url("c");	@import url("b"); ¦ @import url("z"); ¦ @import url("c");	@import url("b"); ¦ @import url("c"); ¦ @import url("z");	IndexSizeError
+@import "b";@import "c";		@namespace n "u";	InvalidStateError	InvalidStateError	@import url("b"); ¦ @import url("c"); ¦ @namespace n url("u");	IndexSizeError
+@import "b";@import "c";		@layer z;	@layer z; ¦ @import url("b"); ¦ @import url("c");	HierarchyRequestError	@import url("b"); ¦ @import url("c"); ¦ @layer z;	IndexSizeError
+@import "b";@import "c";			@import url("c");	@import url("b");	IndexSizeError	IndexSizeError
+@layer a;@import "b";q{left:0}		a{top:0}	HierarchyRequestError	HierarchyRequestError	@layer a; ¦ @import url("b"); ¦ a { top: 0px; } ¦ q { left: 0px; }	@layer a; ¦ @import url("b"); ¦ q { left: 0px; } ¦ a { top: 0px; }	IndexSizeError
+@layer a;@import "b";q{left:0}		@import "z";	HierarchyRequestError	@layer a; ¦ @import url("z"); ¦ @import url("b"); ¦ q { left: 0px; }	@layer a; ¦ @import url("b"); ¦ @import url("z"); ¦ q { left: 0px; }	HierarchyRequestError	IndexSizeError
+@layer a;@import "b";q{left:0}		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+@layer a;@import "b";q{left:0}		@layer z;	@layer z; ¦ @layer a; ¦ @import url("b"); ¦ q { left: 0px; }	@layer a; ¦ @layer z; ¦ @import url("b"); ¦ q { left: 0px; }	@layer a; ¦ @import url("b"); ¦ @layer z; ¦ q { left: 0px; }	@layer a; ¦ @import url("b"); ¦ q { left: 0px; } ¦ @layer z;	IndexSizeError
+@layer a;@import "b";q{left:0}		@layer z{}	HierarchyRequestError	HierarchyRequestError	@layer a; ¦ @import url("b"); ¦ @layer z {\n} ¦ q { left: 0px; }	@layer a; ¦ @import url("b"); ¦ q { left: 0px; } ¦ @layer z {\n}	IndexSizeError
+@layer a;@import "b";q{left:0}			@import url("b"); ¦ q { left: 0px; }	@layer a; ¦ q { left: 0px; }	@layer a; ¦ @import url("b");	IndexSizeError	IndexSizeError
+@layer a;@layer b;q{left:0}		@import "z";	@import url("z"); ¦ @layer a; ¦ @layer b; ¦ q { left: 0px; }	HierarchyRequestError	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+@layer a;@layer b;q{left:0}		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+@layer a;@layer b;q{left:0}		@layer z;	@layer z; ¦ @layer a; ¦ @layer b; ¦ q { left: 0px; }	@layer a; ¦ @layer z; ¦ @layer b; ¦ q { left: 0px; }	@layer a; ¦ @layer b; ¦ @layer z; ¦ q { left: 0px; }	@layer a; ¦ @layer b; ¦ q { left: 0px; } ¦ @layer z;	IndexSizeError
+@layer a;@layer b;		@import "z";	@import url("z"); ¦ @layer a; ¦ @layer b;	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+@layer a;@layer b;		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+@import "b";@layer a;q{left:0}		@import "z";	@import url("z"); ¦ @import url("b"); ¦ @layer a; ¦ q { left: 0px; }	@import url("b"); ¦ @import url("z"); ¦ @layer a; ¦ q { left: 0px; }	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+@import "b";@layer a;q{left:0}		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+@import "b";@layer a;q{left:0}		@layer z;	@layer z; ¦ @import url("b"); ¦ @layer a; ¦ q { left: 0px; }	@import url("b"); ¦ @layer z; ¦ @layer a; ¦ q { left: 0px; }	@import url("b"); ¦ @layer a; ¦ @layer z; ¦ q { left: 0px; }	@import url("b"); ¦ @layer a; ¦ q { left: 0px; } ¦ @layer z;	IndexSizeError
+@import "b";@layer a;		@import "z";	@import url("z"); ¦ @import url("b"); ¦ @layer a;	@import url("b"); ¦ @import url("z"); ¦ @layer a;	HierarchyRequestError	IndexSizeError
+@import "b";@layer a;		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+@import "b";@layer a;		a{top:0}	HierarchyRequestError	@import url("b"); ¦ a { top: 0px; } ¦ @layer a;	@import url("b"); ¦ @layer a; ¦ a { top: 0px; }	IndexSizeError
+@import "b";@layer a;			@layer a;	@import url("b");	IndexSizeError	IndexSizeError
+@import "b";@namespace x "y";		a{top:0}	HierarchyRequestError	HierarchyRequestError	@import url("b"); ¦ @namespace x url("y"); ¦ a { top: 0px; }	IndexSizeError
+@import "b";@namespace x "y";		@import "z";	@import url("z"); ¦ @import url("b"); ¦ @namespace x url("y");	@import url("b"); ¦ @import url("z"); ¦ @namespace x url("y");	HierarchyRequestError	IndexSizeError
+@import "b";@namespace x "y";		@namespace n "u";	InvalidStateError	@import url("b"); ¦ @namespace n url("u"); ¦ @namespace x url("y");	@import url("b"); ¦ @namespace x url("y"); ¦ @namespace n url("u");	IndexSizeError
+@import "b";@namespace x "y";		@layer z;	@layer z; ¦ @import url("b"); ¦ @namespace x url("y");	HierarchyRequestError	@import url("b"); ¦ @namespace x url("y"); ¦ @layer z;	IndexSizeError
+@import "b";@namespace x "y";		x|a{top:0}	HierarchyRequestError	HierarchyRequestError	@import url("b"); ¦ @namespace x url("y"); ¦ x|a { top: 0px; }	IndexSizeError
+@import "b";@namespace x "y";			@namespace x url("y");	@import url("b");	IndexSizeError	IndexSizeError
+@namespace x "y";x|q{left:0}		x|a{top:0}	HierarchyRequestError	@namespace x url("y"); ¦ x|a { top: 0px; } ¦ x|q { left: 0px; }	@namespace x url("y"); ¦ x|q { left: 0px; } ¦ x|a { top: 0px; }	IndexSizeError
+@namespace x "y";x|q{left:0}		n|a{top:0}	SyntaxError	SyntaxError	SyntaxError	IndexSizeError
+@namespace x "y";x|q{left:0}		@import "z";	@import url("z"); ¦ @namespace x url("y"); ¦ x|q { left: 0px; }	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+@namespace x "y";x|q{left:0}		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+@namespace x "y";x|q{left:0}		@layer z;	@layer z; ¦ @namespace x url("y"); ¦ x|q { left: 0px; }	@namespace x url("y"); ¦ @layer z; ¦ x|q { left: 0px; }	@namespace x url("y"); ¦ x|q { left: 0px; } ¦ @layer z;	IndexSizeError
+@namespace x "y";x|q{left:0}			InvalidStateError	@namespace x url("y");	IndexSizeError	IndexSizeError
+@namespace x "y";@layer a;		@namespace n "u";	InvalidStateError	InvalidStateError	InvalidStateError	IndexSizeError
+@namespace x "y";@layer a;		@import "z";	@import url("z"); ¦ @namespace x url("y"); ¦ @layer a;	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+@namespace x "y";@layer a;		@layer z;	@layer z; ¦ @namespace x url("y"); ¦ @layer a;	@namespace x url("y"); ¦ @layer z; ¦ @layer a;	@namespace x url("y"); ¦ @layer a; ¦ @layer z;	IndexSizeError
+@namespace x "y";@layer a;			InvalidStateError	@namespace x url("y");	IndexSizeError	IndexSizeError
+@namespace x "y";@namespace z "w";			@namespace z url("w");	@namespace x url("y");	IndexSizeError	IndexSizeError
+@layer a;@namespace x "y";		@namespace n "u";	InvalidStateError	@layer a; ¦ @namespace n url("u"); ¦ @namespace x url("y");	@layer a; ¦ @namespace x url("y"); ¦ @namespace n url("u");	IndexSizeError
+@layer a;@namespace x "y";		@layer z;	@layer z; ¦ @layer a; ¦ @namespace x url("y");	@layer a; ¦ @layer z; ¦ @namespace x url("y");	@layer a; ¦ @namespace x url("y"); ¦ @layer z;	IndexSizeError
+@layer a;@namespace x "y";		a{top:0}	HierarchyRequestError	HierarchyRequestError	@layer a; ¦ @namespace x url("y"); ¦ a { top: 0px; }	IndexSizeError
+@layer a;@namespace x "y";		@import "z";	HierarchyRequestError	@layer a; ¦ @import url("z"); ¦ @namespace x url("y");	HierarchyRequestError	IndexSizeError
+@layer a;@namespace x "y";			@namespace x url("y");	@layer a;	IndexSizeError	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	a{top:0}	@media all {\n  a { top: 0px; }\n  q { left: 0px; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  a { top: 0px; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  p { right: 0px; }\n  a { top: 0px; }\n}	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	@import "z";	HierarchyRequestError	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	@namespace n "u";	HierarchyRequestError	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	@layer z;	@media all {\n  @layer z;\n  q { left: 0px; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  @layer z;\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  p { right: 0px; }\n  @layer z;\n}	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	@font-face{font-family:x}	@media all {\n  @font-face { font-family: x; }\n  q { left: 0px; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  @font-face { font-family: x; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  p { right: 0px; }\n  @font-face { font-family: x; }\n}	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	@keyframes x{from{top:0}}	@media all {\n  @keyframes x { \n  0% { top: 0px; }\n}\n  q { left: 0px; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  @keyframes x { \n  0% { top: 0px; }\n}\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  p { right: 0px; }\n  @keyframes x { \n  0% { top: 0px; }\n}\n}	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	@media print{a{top:0}}	@media all {\n  @media print {\n  a { top: 0px; }\n}\n  q { left: 0px; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  @media print {\n  a { top: 0px; }\n}\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  p { right: 0px; }\n  @media print {\n  a { top: 0px; }\n}\n}	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	color:red	SyntaxError	SyntaxError	SyntaxError	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	:nada{top:0}	SyntaxError	SyntaxError	SyntaxError	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	& b{top:0}	@media all {\n  & b { top: 0px; }\n  q { left: 0px; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  & b { top: 0px; }\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n  p { right: 0px; }\n  & b { top: 0px; }\n}	IndexSizeError
+@media all{q{left:0}p{right:0}}	0	> b{top:0}	SyntaxError	SyntaxError	SyntaxError	IndexSizeError
+@media all{q{left:0}p{right:0}}	0		@media all {\n  p { right: 0px; }\n}	@media all {\n  q { left: 0px; }\n}	IndexSizeError	IndexSizeError
+@media all{}	0	a{top:0}	@media all {\n  a { top: 0px; }\n}	IndexSizeError
+@layer x{q{left:0}}	0	a{top:0}	@layer x {\n  a { top: 0px; }\n  q { left: 0px; }\n}	@layer x {\n  q { left: 0px; }\n  a { top: 0px; }\n}	IndexSizeError
+@layer x{q{left:0}}	0	@layer z;	@layer x {\n  @layer z;\n  q { left: 0px; }\n}	@layer x {\n  q { left: 0px; }\n  @layer z;\n}	IndexSizeError
+@supports (top:0){q{left:0}}	0	a{top:0}	@supports (top:0) {\n  a { top: 0px; }\n  q { left: 0px; }\n}	@supports (top:0) {\n  q { left: 0px; }\n  a { top: 0px; }\n}	IndexSizeError
+@container (width){q{left:0}}	0	a{top:0}	@container (width) {\n  a { top: 0px; }\n  q { left: 0px; }\n}	@container (width) {\n  q { left: 0px; }\n  a { top: 0px; }\n}	IndexSizeError
+@scope (.a){q{left:0}}	0	a{top:0}	@scope (.a) {\n  a { top: 0px; }\n  q { left: 0px; }\n}	@scope (.a) {\n  q { left: 0px; }\n  a { top: 0px; }\n}	IndexSizeError
+@scope (.a){q{left:0}}	0	> a{top:0}	@scope (.a) {\n  > a { top: 0px; }\n  q { left: 0px; }\n}	@scope (.a) {\n  q { left: 0px; }\n  > a { top: 0px; }\n}	IndexSizeError
+@scope (.a){q{left:0}}	0	color:red	@scope (.a) {\n  color: red;\n  q { left: 0px; }\n}	@scope (.a) {\n  q { left: 0px; }\n  color: red;\n}	IndexSizeError
+@scope (.a){q{left:0}}	0	& a{top:0}	@scope (.a) {\n  & a { top: 0px; }\n  q { left: 0px; }\n}	@scope (.a) {\n  q { left: 0px; }\n  & a { top: 0px; }\n}	IndexSizeError
+@scope (.a){q{left:0}}	0		@scope (.a) {\n}	IndexSizeError	IndexSizeError
+@starting-style{q{left:0}}	0	a{top:0}	@starting-style {\n  a { top: 0px; }\n  q { left: 0px; }\n}	@starting-style {\n  q { left: 0px; }\n  a { top: 0px; }\n}	IndexSizeError
+p{left:0;q{right:0}}	0	a{top:0}	p {\n  left: 0px;\n  & a { top: 0px; }\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  & a { top: 0px; }\n}	IndexSizeError
+p{left:0;q{right:0}}	0	& a{top:0}	p {\n  left: 0px;\n  & a { top: 0px; }\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  & a { top: 0px; }\n}	IndexSizeError
+p{left:0;q{right:0}}	0	> a{top:0}	p {\n  left: 0px;\n  & > a { top: 0px; }\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  & > a { top: 0px; }\n}	IndexSizeError
+p{left:0;q{right:0}}	0	a &{top:0}	p {\n  left: 0px;\n  a & { top: 0px; }\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  a & { top: 0px; }\n}	IndexSizeError
+p{left:0;q{right:0}}	0	color:red	p {\n  left: 0px;\n  color: red;\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  color: red;\n}	IndexSizeError
+p{left:0;q{right:0}}	0	color:red;margin:0	p {\n  left: 0px;\n  color: red; margin: 0px;\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  color: red; margin: 0px;\n}	IndexSizeError
+p{left:0;q{right:0}}	0	color:rojo	SyntaxError	SyntaxError	IndexSizeError
+p{left:0;q{right:0}}	0	color:rojo;left:0	p {\n  left: 0px;\n  left: 0px;\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  left: 0px;\n}	IndexSizeError
+p{left:0;q{right:0}}	0	--x:1	p {\n  left: 0px;\n  --x: 1;\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  --x: 1;\n}	IndexSizeError
+p{left:0;q{right:0}}	0		p { left: 0px; }	IndexSizeError	IndexSizeError
+p{left:0;q{right:0}}	0	@media all{color:red}	p {\n  left: 0px;\n  @media all {\n  color: red;\n}\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  @media all {\n  color: red;\n}\n}	IndexSizeError
+p{left:0;q{right:0}}	0	@media all{a{top:0}}	p {\n  left: 0px;\n  @media all {\n  & a { top: 0px; }\n}\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  @media all {\n  & a { top: 0px; }\n}\n}	IndexSizeError
+p{left:0;q{right:0}}	0	@layer z;	SyntaxError	SyntaxError	IndexSizeError
+p{left:0;q{right:0}}	0	@layer z{color:red}	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+p{left:0;q{right:0}}	0	@font-face{font-family:x}	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+p{left:0;q{right:0}}	0	@keyframes x{from{top:0}}	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+p{left:0;q{right:0}}	0	@import "z";	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+p{left:0;q{right:0}}	0	@scope (.a){b{top:0}}	p {\n  left: 0px;\n  @scope (& .a) {\n  b { top: 0px; }\n}\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  @scope (& .a) {\n  b { top: 0px; }\n}\n}	IndexSizeError
+p{left:0;q{right:0}}	0	@starting-style{color:red}	p {\n  left: 0px;\n  @starting-style {\n  color: red;\n}\n  & q { right: 0px; }\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  @starting-style {\n  color: red;\n}\n}	IndexSizeError
+p{left:0;q{right:0}color:red;top:0}	0	a{top:0}	p {\n  left: 0px;\n  & a { top: 0px; }\n  & q { right: 0px; }\n  color: red; top: 0px;\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  & a { top: 0px; }\n  color: red; top: 0px;\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n  color: red; top: 0px;\n  & a { top: 0px; }\n}	IndexSizeError
+p{left:0;q{right:0}color:red;top:0}	0		p {\n  left: 0px;\n  color: red; top: 0px;\n}	p {\n  left: 0px;\n  & q { right: 0px; }\n}	IndexSizeError	IndexSizeError
+p{left:0;q{right:0}}	0.0	a{top:0}	p {\n  left: 0px;\n  & q {\n  right: 0px;\n  & a { top: 0px; }\n}\n}	IndexSizeError
+p{left:0;q{right:0}}	0.0	color:red	p {\n  left: 0px;\n  & q {\n  right: 0px;\n  color: red;\n}\n}	IndexSizeError
+p{@media all{left:0;q{right:0}}}	0.0	a{top:0}	p {\n  @media all {\n  & a { top: 0px; }\n  left: 0px;\n  & q { right: 0px; }\n}\n}	p {\n  @media all {\n  left: 0px;\n  & a { top: 0px; }\n  & q { right: 0px; }\n}\n}	p {\n  @media all {\n  left: 0px;\n  & q { right: 0px; }\n  & a { top: 0px; }\n}\n}	IndexSizeError
+p{@media all{left:0;q{right:0}}}	0.0	color:red	p {\n  @media all {\n  color: red;\n  left: 0px;\n  & q { right: 0px; }\n}\n}	p {\n  @media all {\n  left: 0px;\n  color: red;\n  & q { right: 0px; }\n}\n}	p {\n  @media all {\n  left: 0px;\n  & q { right: 0px; }\n  color: red;\n}\n}	IndexSizeError
+p{@media all{left:0;q{right:0}}}	0.0	@font-face{font-family:x}	HierarchyRequestError	HierarchyRequestError	HierarchyRequestError	IndexSizeError
+p{@media all{left:0;q{right:0}}}	0.0		p {\n  @media all {\n  & q { right: 0px; }\n}\n}	p {\n  @media all {\n  left: 0px;\n}\n}	IndexSizeError	IndexSizeError
+p{@scope (.a){q{right:0}}}	0.0	a{top:0}	p {\n  @scope (& .a) {\n  a { top: 0px; }\n  q { right: 0px; }\n}\n}	p {\n  @scope (& .a) {\n  q { right: 0px; }\n  a { top: 0px; }\n}\n}	IndexSizeError
+p{@scope (.a){q{right:0}}}	0.0	color:red	p {\n  @scope (& .a) {\n  color: red;\n  q { right: 0px; }\n}\n}	p {\n  @scope (& .a) {\n  q { right: 0px; }\n  color: red;\n}\n}	IndexSizeError

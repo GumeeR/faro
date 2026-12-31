@@ -1,0 +1,12 @@
+— el mismo sitio da siempre el mismo objeto
+true
+— sitios distintos con idéntico contenido
+false false
+— en un bucle es el mismo, aunque cambien los valores
+1
+— cada eval crea un sitio nuevo
+false
+— cada cierre de la misma función comparte el sitio
+true
+— sirve de clave para guardar lo ya analizado
+<li>?</li>1 <li>?</li>2 <li>?</li>3 1

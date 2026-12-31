@@ -1,0 +1,475 @@
+[ 'v' ]
+[ 'v', 'vv', 'vvv' ]
+[ 'v', 'vv', 'vvv', 'vvvv', 'vvvvv' ]
+[ 'v', 'vv', 'vvv', 'vvvv', 'vvvvv', 'vvvvvv' ]
+[
+  'v',       'vv',
+  'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv',
+  'vvvvvvv'
+]
+[
+  'v',       'vv',
+  'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v'
+]
+[
+  'v',       'vv',
+  'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v',
+  'vv',      'vvv',
+  'vvvv',    'vvvvv'
+]
+[
+  'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v',       'vv',
+  'vvv',     'vvvv',    'vvvvv',
+  'vvvvvv',  'vvvvvvv', 'v',
+  'vv'
+]
+[
+  'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v',       'vv',
+  'vvv',     'vvvv',    'vvvvv',
+  'vvvvvv',  'vvvvvvv', 'v',
+  'vv',      'vvv'
+]
+[
+  'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v',       'vv',
+  'vvv',     'vvvv',    'vvvvv',
+  'vvvvvv',  'vvvvvvv', 'v',
+  'vv',      'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv'
+]
+[
+  'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v',       'vv',
+  'vvv',     'vvvv',    'vvvvv',
+  'vvvvvv',  'vvvvvvv', 'v',
+  'vv',      'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv',  'vvvvvvv',
+  'v',       'vv',      'vvv',
+  'vvvv'
+]
+[
+  'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v',       'vv',
+  'vvv',     'vvvv',    'vvvvv',
+  'vvvvvv',  'vvvvvvv', 'v',
+  'vv',      'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv',  'vvvvvvv',
+  'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv'
+]
+[
+  'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v',       'vv',
+  'vvv',     'vvvv',    'vvvvv',
+  'vvvvvv',  'vvvvvvv', 'v',
+  'vv',      'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv',  'vvvvvvv',
+  'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv',   'vvvvvv'
+]
+[
+  'v',       'vv',      'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv',  'vvvvvvv', 'v',
+  'vv',      'vvv',     'vvvv',    'vvvvv',
+  'vvvvvv',  'vvvvvvv', 'v',       'vv',
+  'vvv',     'vvvv',    'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v',       'vv',      'vvv',
+  'vvvv',    'vvvvv',   'vvvvvv',  'vvvvvvv',
+  'v',       'vv',      'vvv',     'vvvv',
+  'vvvvv',   'vvvvvv',  'vvvvvvv', 'v',
+  'vv',      'vvv',     'vvvv',    'vvvvv',
+  'vvvvvv',  'vvvvvvv', 'v',       'vv',
+  'vvv',     'vvvv',    'vvvvv',   'vvvvvv',
+  'vvvvvvv', 'v'
+]
+{ a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' }
+{ a: 1, b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' }
+[ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' ]
+{ clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ] }
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{ a: 1, b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' }
+[ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' ]
+{ clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ] }
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{ clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ] }
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{
+  clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ]
+}
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{
+  clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ]
+}
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{
+  clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ]
+}
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{
+  clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ]
+}
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{
+  clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ]
+}
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{
+  clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ]
+}
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{
+  clave: [ 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'y' ]
+}
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+{
+  a: 1,
+  b: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+}
+[
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+]
+{
+  clave: [
+    'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+    'y'
+  ]
+}
+{ a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7 }
+{
+  a: 'aaaaaaaaaa',
+  b: 'bbbbbbbbbbbb',
+  c: 'cccccccccccccc',
+  d: 'dddddddddddddd',
+  e: 1
+}
+{ uno: { dos: { tres: 3 } }, cuatro: [ 1, 2, 3 ], cinco: 'cinco' }
+{ uno: { dos: { tres: [Object] } } }
+[
+  { id: 1, name: 'uno' },
+  { id: 2, name: 'dos' },
+  { id: 3, name: 'tres' }
+]
+[
+  { id: 1, name: 'uno', tags: [ 'a', 'b' ] },
+  { id: 2, name: 'dos', tags: [] }
+]
+[ [ 1, 2, [ 3, 4, [Array] ] ], { a: { b: [Object] } } ]
+[
+  [ 0, 0 ],  [ 1, 1 ],
+  [ 2, 4 ],  [ 3, 9 ],
+  [ 4, 16 ], [ 5, 25 ],
+  [ 6, 36 ], [ 7, 49 ],
+  [ 8, 64 ], [ 9, 81 ]
+]
+[
+                   0, 0.3333333333333333,
+  0.6666666666666666,                  1,
+  1.3333333333333333, 1.6666666666666667,
+                   2, 2.3333333333333335,
+  2.6666666666666665,                  3,
+  3.3333333333333335, 3.6666666666666665,
+                   4,  4.333333333333333,
+   4.666666666666667,                  5,
+   5.333333333333333,  5.666666666666667,
+                   6,  6.333333333333333,
+   6.666666666666667,                  7,
+   7.333333333333333,  7.666666666666667,
+                   8,  8.333333333333334,
+   8.666666666666666,                  9,
+   9.333333333333334,  9.666666666666666
+]
+[
+  { i: 0 },  { i: 1 },  { i: 2 },
+  { i: 3 },  { i: 4 },  { i: 5 },
+  { i: 6 },  { i: 7 },  { i: 8 },
+  { i: 9 },  { i: 10 }, { i: 11 },
+  { i: 12 }, { i: 13 }, { i: 14 },
+  { i: 15 }, { i: 16 }, { i: 17 },
+  { i: 18 }, { i: 19 }, { i: 20 },
+  { i: 21 }, { i: 22 }, { i: 23 },
+  { i: 24 }, { i: 25 }, { i: 26 },
+  { i: 27 }, { i: 28 }, { i: 29 }
+]
+[
+  0,       'texto', 2,
+  'texto', 4,       'texto',
+  6,       'texto', 8,
+  'texto', 10,      'texto'
+]
+[
+      1.5,  22.25,
+  333.125,   4444,
+    55555, 666666,
+  7777777,      8
+]
+[ 'a', 'b', 'c', 'd', 'e', 'f', { x: 1 } ]
+[ 1, 2, 3, 4, 5, 6, 7, [ 1, 2 ] ]
+Map(3) { 'a' => { x: 1 }, 'b' => [ 1, 2, 3 ], { k: 1 } => 'v' }
+Map(10) {
+  'clave0' => 'valor0',
+  'clave1' => 'valor1',
+  'clave2' => 'valor2',
+  'clave3' => 'valor3',
+  'clave4' => 'valor4',
+  'clave5' => 'valor5',
+  'clave6' => 'valor6',
+  'clave7' => 'valor7',
+  'clave8' => 'valor8',
+  'clave9' => 'valor9'
+}
+Set(120) {
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  ... 20 more items
+}
+{ m: Map(1) { 1 => Map(1) { 2 => [Map] } } }
+{
+  s: Set(2) {
+    'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+    'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+  }
+}
+[
+  [
+    'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+  ],
+  [ 'cccccccccccccccccccccccccccccc' ]
+]
+[ undefined, null, NaN, -0, 0, 1, 2, 3 ]
+{
+  k0: 0,
+  k1: 1,
+  k2: 2,
+  k3: 3,
+  k4: 4,
+  k5: 5,
+  k6: 6,
+  k7: 7,
+  k8: 8,
+  k9: 9,
+  k10: 10,
+  k11: 11,
+  k12: 12,
+  k13: 13,
+  k14: 14,
+  k15: 15,
+  k16: 16,
+  k17: 17,
+  k18: 18,
+  k19: 19,
+  k20: 20,
+  k21: 21,
+  k22: 22,
+  k23: 23,
+  k24: 24,
+  k25: 25,
+  k26: 26,
+  k27: 27,
+  k28: 28,
+  k29: 29
+}
+{
+  f: [Function: f],
+  g: [Function: g],
+  h: [class h],
+  i: [Getter/Setter],
+  j: [Getter],
+  k: [Setter]
+}
+[ 0, 1, 2, 3, 4, 5, 6, extra: 'propiedad', otra: [ 1 ] ]
+[ { x: 1 }, { y: 2 } ]
+[ 'ñ', 'a', 'n', 'd', 'ú' ] [ '日本語', '中文', '한국어', 'ab', 'c', 'd', 'e' ]
+[
+  '😀', '😀😀',
+  'é',  'á',
+  'b',  'c',
+  'd',  'e'
+]

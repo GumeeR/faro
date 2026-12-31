@@ -1,0 +1,30 @@
+cierre que se guarda a sí mismo: recogido
+generador parado: recogido
+generador sin empezar: recogido
+función asíncrona parada: recogido
+promesa con reacciones: recogido
+clase con privados: recogido
+mapa que se contiene: recogido
+conjunto en su propio elemento: recogido
+WeakMap con ciclo por el valor: recogido
+proxy: recogido
+bound: recogido
+arguments: recogido
+getter en defineProperty: recogido
+iterador de un array: recogido
+ayudante de iterador: recogido
+error con causa: recogido
+prototipos cruzados: recogido
+símbolo como clave: recogido
+lista muy larga: recogido
+usado por un cierre vivo: vivo
+usado por un mapa vivo: vivo
+usado por una promesa viva: vivo
+usado por un generador vivo: vivo
+usado por un campo privado vivo: vivo
+usado por la clave de un WeakMap viva: vivo
+no por un WeakMap sin su clave: recogido
+usado por un proxy vivo: vivo
+usado por una función ligada: vivo
+usado por el prototipo de otro: vivo
+1 true

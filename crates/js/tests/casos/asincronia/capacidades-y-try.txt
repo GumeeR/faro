@@ -1,0 +1,24 @@
+["promise","resolve","reject"] true 1 undefined undefined
+✗ Error: primero
+true true
+TypeError: Promise.withResolvers called on non-object
+try 3 async Error: síncrono
+TypeError: Promise.try called on non-object
+try sin función TypeError: number 5 is not a function
+["try","fuera","then"]
+[1,2,3] ["a","b","c"] ["x","y"]
+[10,21,32] [101,102]
+TypeError: Cannot read properties of null (reading 'Symbol(Symbol.asyncIterator)')
+TypeError: Cannot read properties of undefined (reading 'Symbol(Symbol.asyncIterator)')
+[]
+Error: getter
+TypeError: 5 is not a function
+  cerrado
+Error: función
+1
+v Error: pero esto no Error: sigue
+1 {}
+["function","function",false]
+["a0","b0","c0","a1","b1","c!","a2"]
+["f:1","f:2","r:3","f:4","f:Error: valor"]
+gana rápido ["AggregateError",0,"All promises were rejected"]

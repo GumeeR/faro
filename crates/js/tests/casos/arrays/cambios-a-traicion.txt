@@ -1,0 +1,45 @@
+splice que encoge [ [ 2, <2 empty items> ], [ 1, 'x', <1 empty item> ] ]
+splice que crece [ [ 1 ], [ 'x', 2 ] ]
+indexOf que encoge [ -1, [ 1 ] ]
+indexOf que crece -1
+includes que encoge true
+lastIndexOf que encoge 0
+fill que congela TypeError: Cannot assign to read only property '0' of object '[object Array]'
+copyWithin que encoge [ [ 2, 3, <1 empty item> ], 3 ]
+join que cambia y,z,
+join con separador que cambia 1--
+concat que cambia [ [ 1, 2, 3, 'get', 'cambiado' ], [], 3 ]
+flat que cambia [ 1, 'otro', 3 ]
+  set 2
+sort con getters [ 0, [Getter/Setter], 3 ]
+sort que hace crecer [ 1, 2, 3, 9, 9, 9 ]
+sort con error [ 3, 1, 2 ]
+toSorted que cambia [ [ 1, 2, 3 ], [] ]
+map que congela [ 1, 2, 3 ]
+forEach que borra [ 1, 3 ]
+forEach que pone [ 1, 'nuevo', 3 ]
+reduce que vacía 3
+every que se convierte en lista de propiedades true
+Array.from que cambia [ 1, 2, 3, 11, 12, 0 ]
+propagar que cambia [ 2, 3, 4 ]
+for-of que desplaza [ 1, 3 ]
+unshift en uno cerrado TypeError: Cannot add property 1, object is not extensible
+push en uno sellado TypeError: Cannot add property 1, object is not extensible
+push sin longitud escribible TypeError: Cannot assign to read only property 'length' of object '[object Array]'
+pop en uno congelado TypeError: Cannot delete property '0' of [object Array]
+pop sin nada, congelado TypeError: Cannot assign to read only property 'length' of object '[object Array]'
+shift con no configurable [ "Cannot delete property '2' of [object Array]", [ 2, 3, 3 ] ]
+length con no configurable [ 1, 2 ]
+length en estricto TypeError: Cannot delete property '1' of [object Array]
+  set 3
+reverse con getter [ 2, 'g' ]
+includes con getter [ true, 1 ]
+prototipo con elementos [
+  [ 1, 'del prototipo', 3 ],
+  '1,del prototipo,3',
+  1,
+  [ 1, 'del prototipo', 3 ],
+  [ 1, 3, 'del prototipo' ],
+  [ 1, 'del prototipo', 3 ],
+  [ <1 empty item>, 'del prototipo', <1 empty item> ]
+]

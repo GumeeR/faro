@@ -1,0 +1,18 @@
+#!/usr/bin/perl
+# Ejecuta una orden con un límite de segundos y otro de memoria, porque macOS no hace caso de `ulimit -v`.
+#   herramientas/tope 20 600 orden argumento…
+# Si se pasa, la mata, escribe «TOPE: …» en la salida de errores y termina con el código 137.
+use strict;
+use POSIX ':sys_wait_h';
+my ($segundos, $megas) = (shift, shift);
+die "uso: tope SEGUNDOS MEGAS orden…\n" unless $segundos && $megas && @ARGV;
+my $hijo = fork // die "tope: no se puede crear el proceso: $!\n";
+if (!$hijo) { exec { $ARGV[0] } @ARGV or do { print STDERR "tope: no se puede ejecutar «$ARGV[0]»: $!\n"; POSIX::_exit(127) } }
+my $fin = time + $segundos;
+while (waitpid($hijo, WNOHANG) == 0) {
+    my $usados = (`ps -o rss= -p $hijo` || 0) / 1024;
+    my $motivo = $usados > $megas ? sprintf('ha pasado de %d MB', $megas) : time > $fin ? "ha pasado de $segundos s" : '';
+    if ($motivo) { kill 'KILL', $hijo; waitpid $hijo, 0; print STDERR "TOPE: parado porque $motivo\n"; exit 137 }
+    select undef, undef, undef, 0.05;
+}
+exit($? & 127 ? 128 + ($? & 127) : $? >> 8);

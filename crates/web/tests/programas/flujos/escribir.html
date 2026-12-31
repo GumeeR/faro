@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script>
+// Escribir en un flujo.
+const pasos = () => { const fuera = []; const nota = (x) => fuera.push(x); nota.todo = () => fuera.join(' '); return nota; };
+const espera = async (n = 20) => { for (let i = 0; i < n; i++) await null; };
+prueba('una escritura detrás de otra, y luego close', async () => {
+  const n = pasos(), s = new WritableStream({ start(c) { n('start'); log(c instanceof WritableStreamDefaultController, this.k); }, async write(v, c) { n('>' + v); await espera(2); n('<' + v); }, close() { n('close' + arguments.length); }, k: 1 }), w = s.getWriter();
+  w.ready.then(() => n('listo')); w.closed.then(() => n('cerrado')); w.write(1).then(() => n('r1')); w.write(2).then(() => n('r2')); w.close().then(() => n('rc')); n('fuera'); log(w.desiredSize); await w.closed; await espera(); log(n.todo(), w.desiredSize);
+});
+prueba('ready cambia con la presión', async () => {
+  let sigue; const s = new WritableStream({ write() { return new Promise((r) => { sigue = r; }); } }, { highWaterMark: 2 }), w = s.getWriter(), a = w.ready; await a; log(w.desiredSize); w.write(1); log(w.desiredSize, w.ready === a); w.write(2); log(w.desiredSize, w.ready === a); const b = w.ready; let listo = false; b.then(() => { listo = true; }); await espera(); log(listo); sigue(); await espera(); log(listo, w.desiredSize, w.ready === b); sigue(); await espera(); log(w.desiredSize);
+});
+prueba('orden de las microtareas', async () => {
+  const n = pasos(), w = new WritableStream({ write(v) { n('w' + v); } }).getWriter(); await null; await null;
+  w.write('a').then(() => n('a')); w.write('b').then(() => n('b')); w.ready.then(() => n('ready')); Promise.resolve().then(() => n('1')).then(() => n('2')).then(() => n('3')).then(() => n('4')).then(() => n('5')).then(() => n('6')); await espera(); log(n.todo());
+});
+prueba('un error al escribir lo estropea todo', async () => {
+  const s = new WritableStream({ write(v) { if (v === 2) throw new Error('dos'); } }), w = s.getWriter(), r = []; for (const p of [w.write(1), w.write(2), w.write(3), w.close(), w.closed]) r.push(p.then(() => 'bien', (e) => e.message)); log(await Promise.all(r)); await w.ready.catch((e) => log('ready', e.message)); await w.write(4).catch((e) => log(e.message)); await w.close().catch((e) => log(e.name)); log(w.desiredSize); log(await w.abort());
+});
+prueba('error desde el controlador', async () => {
+  let c; const s = new WritableStream({ start(x) { c = x; } }), w = s.getWriter(); await null; c.error('fuera'); c.error('otra'); await w.closed.catch((e) => log(e)); await w.ready.catch((e) => log(e)); log(w.desiredSize);
+  try { new WritableStream({ start() { throw new Error('start'); } }); } catch (e) { log(e.message); } const x = new WritableStream({ start() { return Promise.reject('luego'); } }).getWriter(); await x.write(1).catch((e) => log(e)); await x.closed.catch((e) => log(e));
+});
+prueba('abort espera a lo que está en marcha', async () => {
+  const n = pasos(); let sigue, c; const s = new WritableStream({ start(x) { c = x; }, write(v) { n('w' + v); return new Promise((r) => { sigue = r; }); }, abort(m) { n('abort ' + m); }, close() { n('close'); } }), w = s.getWriter(); c.signal.addEventListener('abort', () => n('señal ' + c.signal.reason));
+  await espera(); w.write(1).then(() => n('r1')); w.write(2).catch((e) => n('e2 ' + e)); w.closed.catch((e) => n('cerrado ' + e)); await espera(); w.abort('ya').then(() => n('abortado')); n('-'); await espera(); sigue(); await espera(); log(n.todo()); log(await w.abort('otra'));
+});
+prueba('abort que falla, y sin empezar', async () => {
+  const w = new WritableStream({ abort() { throw new Error('no'); } }).getWriter(); await w.abort('x').catch((e) => log(e.message)); await w.closed.catch((e) => log(e));
+  let sigue; const s = new WritableStream({ start() { return new Promise((r) => { sigue = r; }); }, abort(m) { log('abort', m); } }), p = s.abort('pronto'); await espera(); log('sin empezar'); sigue(); log(await p, s.locked); await s.getWriter().closed.catch((e) => log(e));
+});
+prueba('close que falla y close dos veces', async () => {
+  const w = new WritableStream({ close() { throw new Error('no'); } }).getWriter(); await w.close().catch((e) => log(e.message)); await w.closed.catch((e) => log(e.message));
+  const s = new WritableStream(), p = s.close(); await s.close().catch((e) => log(e.name)); log(await p); const x = s.getWriter(); log(await x.closed, await x.ready, x.desiredSize); await x.write(1).catch((e) => log(e.name));
+});
+prueba('soltar el escritor', async () => {
+  const s = new WritableStream(), w = s.getWriter(), p = w.write(1); log(s.locked); w.releaseLock(); w.releaseLock(); log(s.locked, await p); await w.closed.catch((e) => log(e.name)); await w.ready.catch((e) => log(e.name)); const x = new WritableStreamDefaultWriter(s); log(await x.close());
+});
+prueba('size y tamaños', async () => {
+  const w = new WritableStream({}, { highWaterMark: 5, size: (x) => x.length }).getWriter(); await null; log(w.desiredSize); w.write('abc'); log(w.desiredSize); w.write('abcdef'); log(w.desiredSize); await espera(); log(w.desiredSize);
+  const x = new WritableStream({}, { size() { throw new Error('mal'); } }).getWriter(); await x.write(1).catch((e) => log(e.message)); const y = new WritableStream({}, { size: () => NaN }).getWriter(); await y.write(1).catch((e) => log(e.name, e.message));
+});
+</script>

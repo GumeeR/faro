@@ -1,0 +1,15 @@
+120 undefined inner
+function
+TypeError Assignment to constant variable.
+1 p me
+true
+Named undefined
+TypeError Assignment to constant variable.
+true null
+[ 'function' ]
+24
+function 2
+function number true function
+function
+nueva
+TypeError Assignment to constant variable.

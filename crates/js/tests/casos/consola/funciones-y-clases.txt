@@ -1,0 +1,33 @@
+[Function: plain] [AsyncFunction: later] [GeneratorFunction: gen] [AsyncGeneratorFunction: agen] [Function (anonymous)] [Function (anonymous)] [AsyncFunction (anonymous)] [class Empty] [class Base] { count: 1 } [class Child extends Base] [class (anonymous)] [class (anonymous) extends Base]
+[ [Function: plain], [class Empty] ] {
+  f: [Function: plain],
+  C: [class Child extends Base],
+  a: [Function: a],
+  m: [Function: m],
+  g: [GeneratorFunction: g],
+  n: [AsyncFunction: n]
+}
+Empty {} Base { pub: 4 } Child { pub: 4, more: [ 1 ] } [ Child { pub: 4, more: [ 1 ] } ] { c: Child { pub: 4, more: [ 1 ] } }
+[Function: plain] { prop: 1, nested: { f: [AsyncFunction: later] } } [Function (anonymous)] { x: 1 }
+[Function: bound plain] [Function: bound bound plain] [Function: max] [Function: Array] [Function: push] [Function: get size]
+[AsyncFunction: renombrada] [GeneratorFunction: 5] [AsyncGeneratorFunction (anonymous)]
+[Function (null prototype): f] [class K extends [null prototype]] [Function (anonymous)] Array
+Tagged [Etiqueta] {} Same {} { Symbol(Symbol.toStringTag): 'T' } Object [P] {} [Object: null prototype] [N] {}
+Base {} Base {} Child { x: 1 }
+{} {} Object <[Object: null prototype] {}> {} [Object: null prototype] {}
+{} Empty { '0': 1, '1': 2 } Child {}
+List(2) [ 1, 2 ] List(0) [] List(3) [ <3 empty items> ] [ 1 ] List(1) [ 1, extra: 1 ]
+{
+  '1': 3,
+  a: [Getter],
+  b: [Setter],
+  c: [Getter/Setter],
+  'd e': 1,
+  'f-g': 2,
+  'ñ': 6,
+  Symbol(sím): 4,
+  Symbol(): 5
+}
+[Arguments] { '0': 1, '1': 'a' } [Arguments] {} [Function: TypeError]
+true object [Object: null prototype] {} [Function (anonymous)] Object Object(0) [] Base {} Object [Generator] {}
+Object [Generator] {} Object [AsyncGenerator] {} Promise { undefined } 1 Object [Symbol] {} [Symbol: Symbol(x)] [BigInt: 1n] [Number: -0] [String: 'ab'] [Boolean: false]

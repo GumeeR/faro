@@ -1,0 +1,18 @@
+299,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined 1,2,3,4,5,6,7,8,9,10,11,12
+[object Object],undefined,undefined,undefined,undefined,undefined 65 65
+299
+3 2
+7 undefined
+897
+299,
+TypeError target is not a function
+TypeError
+string
+otra vez
+number,number,number,boolean,object,undefined,string,object,function,bigint,symbol true
+200
+RangeError
+299,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined
+1489 39899
+true
+desde dentro

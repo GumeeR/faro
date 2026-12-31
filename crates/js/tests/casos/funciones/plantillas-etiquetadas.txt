@@ -1,0 +1,14 @@
+{ s: [ 'a', 'b', 'c' ], raw: [ 'a', 'b', 'c' ], v: [ 1, 2 ] } { s: [ '' ], raw: [ '' ], v: [] } { s: [ '', '' ], raw: [ '', '' ], v: [ 0 ] } { s: [ '\nAA' ], raw: [ '\\n\\u0041\\x41' ], v: [] } { s: [ '😀' ], raw: [ '\\u{1F600}' ], v: [] }
+{ s: [ undefined ], raw: [ '\\unicode y \\xg y \\u{110000}' ], v: [] }
+SyntaxError Invalid Unicode escape sequence
+true false true true true {
+  value: [ 'x', '' ],
+  writable: false,
+  enumerable: false,
+  configurable: false
+}
+true
+yoa|b1 yox true
+<b>&lt;script></b>2
+unodos
+sin capturar: TypeError: Class constructors cannot be invoked without 'new'

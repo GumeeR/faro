@@ -1,0 +1,30 @@
+true [object AsyncFunction] true
+asíncrono
+parámetro
+capturado asíncrono
+finally
+8 [
+  'entra', 'fuera',
+  'entra', 'entra',
+  'sigue', 'sigue',
+  'sigue'
+]
+10 20
+5 1 tpl [ 1, 2 ] { k: 'v' } -5 true iife number
+499500
+7 7 object
+2 K
+2
+a1,a2,a3,b1,b2,b3,c1,c2,c3
+desenvuelto
+3
+if
+switch
+or nn
+[ 1, 2, [ 3, 4 ] ] g 1
+fin
+fuera r
+espera en finally
+try
+Cannot read properties of null (reading 'x')
+termina final

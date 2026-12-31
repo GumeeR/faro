@@ -1,0 +1,2166 @@
+@number	it	{"style":"currency","currency":"ERN","currencySign":"accounting","notation":"engineering","numberingSystem":"laoo"}
+-10	-໑໐E໐ ERN
+-9	-໙E໐ ERN
+1.005	໑,໐໐໕E໐ ERN
+-12	-໑໒E໐ ERN
+1000000	໑E໖ ERN
+9499.83	໙,໕E໓ ERN
+@number	es-AR	{"style":"percent","trailingZeroDisplay":"stripIfInteger"}
+78736.96	7.873.696%
+8563525	856.352.500%
+14	1.400%
+4981052600000	498.105.260.000.000%
+0.024247	2%
+"+082600628587984951.2421348031496"	8.260.062.858.798.495.124%
+@number	es-MX	{"signDisplay":"always"}
+parts NaN	plusSign:+|nan:NaN
+parts 0.005	plusSign:+|integer:0|decimal:.|fraction:005
+parts 830861.2	plusSign:+|integer:830|group:,|integer:861|decimal:.|fraction:2
+parts 809.831	plusSign:+|integer:809|decimal:.|fraction:831
+parts 5766954	plusSign:+|integer:5|group:,|integer:766|group:,|integer:954
+parts 2066983331n	plusSign:+|integer:2|group:,|integer:066|group:,|integer:983|group:,|integer:331
+@number	es-US	{"style":"currency","currency":"CZK","currencyDisplay":"symbol","signDisplay":"negative","maximumSignificantDigits":4}
+range 966753335331443479714208905322095685185n -19	CZK 966,800,000,000,000,000,000,000,000,000,000,000,000 - -CZK 19
+range 762 762	~CZK 762
+range -17 -16.999690908049057	~-CZK 17
+range -69727570000 -69727570000	~-CZK 69,730,000,000
+range 67743895200000 67743895200000.01	~CZK 67,740,000,000,000
+range -8 -7.9914073331675075	-CZK 8-7.991
+@number	en-CA	{"style":"currency","currency":"USD","currencyDisplay":"name"}
+parts 6491715	integer:6|group:,|integer:491|group:,|integer:715|decimal:.|fraction:00|literal: |currency:US dollars
+parts "376547033498502027.8747389983633027231436"	integer:376|group:,|integer:547|group:,|integer:033|group:,|integer:498|group:,|integer:502|group:,|integer:027|decimal:.|fraction:87|literal: |currency:US dollars
+parts -16	minusSign:-|integer:16|decimal:.|fraction:00|literal: |currency:US dollars
+parts -8	minusSign:-|integer:8|decimal:.|fraction:00|literal: |currency:US dollars
+parts -Infinity	minusSign:-|infinity:∞|literal: |currency:US dollars
+parts -8700000	minusSign:-|integer:8|group:,|integer:700|group:,|integer:000|decimal:.|fraction:00|literal: |currency:US dollars
+@number	fr-CA	{"style":"unit","unit":"megabyte","unitDisplay":"long","maximumFractionDigits":4,"trailingZeroDisplay":"stripIfInteger","roundingIncrement":250,"minimumFractionDigits":4}
+parts 93931204479737	integer:93|group: |integer:931|group: |integer:204|group: |integer:479|group: |integer:737|literal: |unit:mégaoctets
+parts 0	integer:0|literal: |unit:mégaoctet
+parts 4933	integer:4|group: |integer:933|literal: |unit:mégaoctets
+parts -542598464297516	minusSign:-|integer:542|group: |integer:598|group: |integer:464|group: |integer:297|group: |integer:516|literal: |unit:mégaoctets
+parts "+627811959516310732013501488779"	integer:627|group: |integer:811|group: |integer:959|group: |integer:516|group: |integer:310|group: |integer:732|group: |integer:013|group: |integer:501|group: |integer:488|group: |integer:779|literal: |unit:mégaoctets
+parts 8274034.1854	integer:8|group: |integer:274|group: |integer:034|decimal:,|fraction:1750|literal: |unit:mégaoctets
+@number	es-MX	{"style":"percent","roundingIncrement":3,"minimumFractionDigits":0,"maximumFractionDigits":0}
+error	!RangeError: roundingIncrement value is out of range.
+@number	es-419	{"style":"unit","unit":"petabyte-per-gallon","unitDisplay":"narrow"}
+resolved	{"locale":"es-419","numberingSystem":"latn","style":"unit","unit":"petabyte-per-gallon","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+rangeparts -14 -13.995918697852133	s/minusSign:-|s/integer:14|c/literal: - |e/minusSign:-|e/integer:13|e/decimal:.|e/fraction:996|c/unit:PB/gal
+rangeparts "+58390847237656306338.86769832731" "+58390847237656306338.86769832731"	c/approximatelySign:~|c/integer:58|c/group:,|c/integer:390|c/group:,|c/integer:847|c/group:,|c/integer:237|c/group:,|c/integer:656|c/group:,|c/integer:306|c/group:,|c/integer:338|c/decimal:.|c/fraction:868|c/unit:PB/gal
+rangeparts 36437.04 36437.0477003392	s/integer:36|s/group:,|s/integer:437|s/decimal:.|s/fraction:04|c/literal:-|e/integer:36|e/group:,|e/integer:437|e/decimal:.|e/fraction:048|c/unit:PB/gal
+rangeparts 0.0666 94508531150000	s/integer:0|s/decimal:.|s/fraction:067|c/literal:-|e/integer:94|e/group:,|e/integer:508|e/group:,|e/integer:531|e/group:,|e/integer:150|e/group:,|e/integer:000|c/unit:PB/gal
+rangeparts 219073701700 11	s/integer:219|s/group:,|s/integer:073|s/group:,|s/integer:701|s/group:,|s/integer:700|c/literal:-|e/integer:11|c/unit:PB/gal
+rangeparts 5e-324 9	s/integer:0|c/literal:-|e/integer:9|c/unit:PB/gal
+@number	pt-PT	{"notation":"compact","compactDisplay":"long","numberingSystem":"mymr"}
+range 18 721546.8	၁၈ - ၇၂၂ mil
+range 15604110834916640 15604110834916640	~၁၅ ၆၀၄ biliões
+range 78414600760000000 78414600760000000	~၇၈ ၄၁၅ biliões
+range -4 -3.9949716974951452	~-၄
+range 11716.58 2003.749	၁၂ - ၂ mil
+range 9562822 11.35979	၉,၆ milhões - ၁၁
+@number	pt-BR	{"style":"percent","notation":"compact","compactDisplay":"short"}
+resolved	{"locale":"pt-BR","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+range 920.1989 -19	92 mil – -1,9 mil%
+range 478.429216743214 478.429216743214	~48 mil%
+range 394200000000000 394200000000000	~39.420 tri%
+range 978.719 978.719	~98 mil%
+range 2000000 55895.26	200–5,6 mi%
+range 1e-7 0.00073	0,00001–0,073%
+@number	fr-CA	{"style":"currency","currency":"CHF","currencyDisplay":"symbol","maximumFractionDigits":4,"maximumSignificantDigits":7,"roundingMode":"halfEven","roundingIncrement":2}
+error	!TypeError: RoundingType is not fractionDigits
+@number	es-CL	{"style":"unit","unit":"celsius"}
+parts -8084286078	minusSign:-|integer:8|group:.|integer:084|group:.|integer:286|group:.|integer:078|literal: |unit:°C
+parts 1.125368e-7	integer:0|literal: |unit:°C
+parts -10	minusSign:-|integer:10|literal: |unit:°C
+parts 2366747.16922	integer:2|group:.|integer:366|group:.|integer:747|decimal:,|fraction:169|literal: |unit:°C
+parts -2	minusSign:-|integer:2|literal: |unit:°C
+parts 394.104	integer:394|decimal:,|fraction:104|literal: |unit:°C
+@number	es-419	{"notation":"engineering"}
+parts 9629163	integer:9|decimal:.|fraction:629|exponentSeparator:E|exponentInteger:6
+parts 5471409	integer:5|decimal:.|fraction:471|exponentSeparator:E|exponentInteger:6
+parts -Infinity	minusSign:-|infinity:∞
+parts 15	integer:15|exponentSeparator:E|exponentInteger:0
+parts -0.00000354845	minusSign:-|integer:3|decimal:.|fraction:548|exponentSeparator:E|exponentMinusSign:-|exponentInteger:6
+parts NaN	nan:NaN
+@number	en-AU	{"style":"unit","unit":"degree-per-microsecond","unitDisplay":"narrow","notation":"scientific","signDisplay":"never"}
+resolved	{"locale":"en-AU","numberingSystem":"latn","style":"unit","unit":"degree-per-microsecond","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"scientific","signDisplay":"never","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+6896154	6.896e6°/μs
+-12	1.2e1°/μs
+7	7e0°/μs
+"0120306203501195.8"	1.203e14°/μs
+8702.474	8.702e3°/μs
+-8	8e0°/μs
+@number	en	{"style":"currency","currency":"INR"}
+0	₹0.00
+1000000	₹1,000,000.00
+7694500000000000	₹7,694,500,000,000,000.00
+-70967200000000000	-₹70,967,200,000,000,000.00
+10	₹10.00
+-359087737000000000	-₹359,087,737,000,000,000.00
+@number	pt	{"style":"percent","minimumFractionDigits":3}
+6096496934351	609.649.693.435.100,000%
+131.968	13.196,800%
+929.643	92.964,300%
+26126.53	2.612.653,000%
+60261	6.026.100,000%
+10344228	1.034.422.800,000%
+@number	fr	{"style":"percent"}
+resolved	{"locale":"fr","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+244343.3498762946	24 434 335 %
+0.0002405172882	0 %
+1978.139	197 814 %
+0.00414	0 %
+718.3901	71 839 %
+812682.7	81 268 270 %
+@number	de-CH	{"style":"currency","currency":"MXN","currencyDisplay":"narrowSymbol","currencySign":"accounting","notation":"compact","useGrouping":"auto"}
+resolved	{"locale":"de-CH","numberingSystem":"latn","style":"currency","currency":"MXN","currencyDisplay":"narrowSymbol","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"auto","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+-16	$-16
+41038.33	$ 41'038
+79356.88	$ 79'357
+1e21	$ 1'000'000'000 Bio.
+4618.701	$ 4619
+5794000	$ 5.8 Mio.
+@number	en-GB	{"style":"percent","notation":"compact","compactDisplay":"long","signDisplay":"never","minimumIntegerDigits":6,"maximumSignificantDigits":4}
+7059875.574740544	000,706 million%
+365378n	000,036.54 million%
+0.003022	000,000.3022%
+622279800000000000	62,230,000 trillion%
+0.000009969631057788426	000,000.000997%
+71179.55	000,007.118 million%
+@number	es	{"style":"unit","unit":"petabyte-per-petabyte","unitDisplay":"long","notation":"standard","signDisplay":"negative"}
+resolved	{"locale":"es","numberingSystem":"latn","style":"unit","unit":"petabyte-per-petabyte","unitDisplay":"long","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"negative","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+range -10 -10	~-10 petabytes por petabyte
+range -2030798368.302 154.4066	-2.030.798.368,302 - 154,407 petabytes por petabyte
+range -11 -10.997836430519135	-11 - -10,998 petabytes por petabyte
+range 22377207313447024869543908876153244978n -0.038981995988010165	22.377.207.313.447.024.869.543.908.876.153.244.978--0,039 petabytes por petabyte
+range -170.20046538309 -2419400053.9688	-170,2 - -2.419.400.053,969 petabytes por petabyte
+range 0 7497.951	0-7497,951 petabytes por petabyte
+@number	fr	{"style":"currency","currency":"USD"}
+-7	-7,00 $US
+2162.218	2 162,22 $US
+-6662172845269n	-6 662 172 845 269,00 $US
+3675.259	3 675,26 $US
+1	1,00 $US
+91700000	91 700 000,00 $US
+@number	fr-CA	{"style":"currency","currency":"UAH","currencyDisplay":"symbol","notation":"scientific"}
+-8.64639382809	-8,646E0 UAH
+-12500000000000	-1,25E13 UAH
+5086914834.226433	5,087E9 UAH
+-57194944	-5,719E7 UAH
+1299.176	1,299E3 UAH
+80076.61	8,008E4 UAH
+@number	en-AU	{"style":"percent"}
+8076680459455646n	807,668,045,945,564,600%
+66330.94	6,633,094%
+9354.696	935,470%
+29111.209	2,911,121%
+5527670501414.543	552,767,050,141,454%
+-0	-0%
+@number	fr	{"style":"percent","notation":"engineering","signDisplay":"negative","maximumFractionDigits":3,"roundingMode":"floor","trailingZeroDisplay":"stripIfInteger"}
+5954.517	595,451E3 %
+8212710219132792982425289171883794n	821,271E33 %
+4	400E0 %
+0	0E0 %
+293	29,3E3 %
+-5	-500E0 %
+@number	es-AR	{"style":"percent"}
+0	0%
+-1286.9326791889	-128.693%
+7230245	723.024.500%
+-73938028	-7.393.802.800%
+10965.37	1.096.537%
+6	600%
+@number	es-CL	{"notation":"compact","compactDisplay":"short"}
+15634.37	16 k
+7301.122882	7,3 K
+2.5	2,5
+630535.9	631 k
+892.743	893
+2.58e-7	0,00000026
+@number	es-419	{"style":"currency","currency":"TRY","signDisplay":"exceptZero"}
+range 0.000653179161277352 0.0016222076232739813	~TRY 0.00
+range -12 -12	~-TRY 12.00
+range Infinity "+903396.503785658155788538408"	+TRY∞-903,396.50
+range 492502845155233600 -3791477	+TRY 492,502,845,155,233,600.00 - -TRY 3,791,477.00
+range 58861477600600 58861477600600.01	+TRY 58,861,477,600,600.00-58,861,477,600,600.01
+range 311887846665175864886n -203842840120983200	+TRY 311,887,846,665,175,864,886.00 - -TRY 203,842,840,120,983,200.00
+@number	es-PE	{"roundingMode":"floor"}
+parts 828156.5	integer:828|group:,|integer:156|decimal:.|fraction:5
+parts 591.1409	integer:591|decimal:.|fraction:14
+parts 650233385638325n	integer:650|group:,|integer:233|group:,|integer:385|group:,|integer:638|group:,|integer:325
+parts 9340.533282	integer:9|group:,|integer:340|decimal:.|fraction:533
+parts 54	integer:54
+parts 0.606759439846	integer:0|decimal:.|fraction:606
+@number	es-AR	{"notation":"compact","useGrouping":false,"maximumFractionDigits":4,"roundingIncrement":25,"minimumFractionDigits":4}
+resolved	{"locale":"es-AR","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":4,"maximumFractionDigits":4,"useGrouping":false,"notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":25,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+rangeparts -281.8296557 -281.8296557	c/approximatelySign:~|c/minusSign:-|c/integer:281|c/decimal:,|c/fraction:8300
+rangeparts -5334 0.001416743822626078	s/minusSign:-|s/integer:5|s/decimal:,|s/fraction:3350|s/literal: |s/compact:K|c/literal: - |e/integer:0|e/decimal:,|e/fraction:0025
+rangeparts 12 9898745	s/integer:12|s/decimal:,|s/fraction:0000|c/literal:-|e/integer:9|e/decimal:,|e/fraction:8975|e/literal: |e/compact:M
+rangeparts 644254.4 "0"	s/integer:644|s/decimal:,|s/fraction:2550|s/literal: |s/compact:k|c/literal: - |e/integer:0|e/decimal:,|e/fraction:0000
+rangeparts 156849.5 156849.50797626434	c/approximatelySign:~|c/integer:156|c/decimal:,|c/fraction:8500|c/literal: |c/compact:k
+rangeparts 3198.8650028411 4104493672815.6313	s/integer:3|s/decimal:,|s/fraction:2000|s/literal: |s/compact:K|c/literal: - |e/integer:4|e/decimal:,|e/fraction:1050|e/literal: |e/compact:B
+@number	pt-PT	{"style":"percent"}
+resolved	{"locale":"pt-PT","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+rangeparts 986585.4 986585.4	c/approximatelySign:~|c/integer:98|c/group: |c/integer:658|c/group: |c/integer:540|c/percentSign:%
+rangeparts 6507.484682665563 58334	s/integer:650|s/group: |s/integer:748|s/percentSign:%|c/literal: - |e/integer:5|e/group: |e/integer:833|e/group: |e/integer:400|e/percentSign:%
+rangeparts "+352271649" -17	s/integer:35|s/group: |s/integer:227|s/group: |s/integer:164|s/group: |s/integer:900|s/percentSign:%|c/literal: - |e/minusSign:-|e/integer:1700|e/percentSign:%
+rangeparts 17 -2	s/integer:1700|s/percentSign:%|c/literal: - |e/minusSign:-|e/integer:200|e/percentSign:%
+rangeparts 2.5 -12	s/integer:250|s/percentSign:%|c/literal: - |e/minusSign:-|e/integer:1200|e/percentSign:%
+rangeparts 122622040 122622040	c/approximatelySign:~|c/integer:12|c/group: |c/integer:262|c/group: |c/integer:204|c/group: |c/integer:000|c/percentSign:%
+@number	es-MX	{"style":"currency","currency":"XYZ","currencyDisplay":"code","minimumIntegerDigits":6}
+range NaN -5.6e-7	!RangeError: Invalid start : NaN
+range -491614 -7956176	-XYZ 491,614.00-7,956,176.00
+range 825762.2 825762.2035433693	~XYZ 825,762.20
+range 2467.595 2467.595	~XYZ 002,467.60
+range -60892056.6 -335171789981	-XYZ 60,892,056.60-335,171,789,981.00
+range 59887.8623853 2.5	XYZ 059,887.86-000,002.50
+@number	en-CA	{"style":"currency","currency":"PGK","currencyDisplay":"narrowSymbol","currencySign":"accounting","notation":"compact","compactDisplay":"long","minimumIntegerDigits":2,"maximumSignificantDigits":7}
+-7825045511699n	-PGK 07.825046T
+NaN	PGKNaN
+41000000	PGK 41M
+80206.23	PGK 80.20623K
+26976876088078.973	PGK 26.97688T
+16808.37	PGK 16.80837K
+@number	en-US	{"style":"unit","unit":"degree","unitDisplay":"short","notation":"standard","useGrouping":false}
+-0.0000036325	-0 deg
+2382926854258380	2382926854258380 deg
+1000000	1000000 deg
+0.272427674	0.272 deg
+-1	-1 deg
+817582117.6609261	817582117.661 deg
+@number	pt-PT	{"style":"unit","unit":"acre","unitDisplay":"short","numberingSystem":"mlym"}
+resolved	{"locale":"pt-PT","numberingSystem":"mlym","style":"unit","unit":"acre","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+84867446427120430	൮൪ ൮൬൭ ൪൪൬ ൪൨൭ ൧൨൦ ൪൩൦ acres
+0.99	൦,൯൯ acres
+5735905124	൫ ൭൩൫ ൯൦൫ ൧൨൪ acres
+0	൦ acres
+22079600	൨൨ ൦൭൯ ൬൦൦ acres
+291222305	൨൯൧ ൨൨൨ ൩൦൫ acres
+@number	en-US	{"style":"unit","unit":"kilogram","unitDisplay":"long","useGrouping":false}
+parts NaN	nan:NaN|literal: |unit:kilograms
+parts -12	minusSign:-|integer:12|literal: |unit:kilograms
+parts 648722.035178	integer:648722|decimal:.|fraction:035|literal: |unit:kilograms
+parts "185000119425754083738077"	integer:185000119425754083738077|literal: |unit:kilograms
+parts 0.00046768650721252	integer:0|literal: |unit:kilograms
+parts 0.005	integer:0|decimal:.|fraction:005|literal: |unit:kilograms
+@number	es-PE	{"style":"decimal","notation":"standard","useGrouping":"always","signDisplay":"never"}
+range 632727206733654n 632727206733654n	~632,727,206,733,654
+range 1000000 1000000.0062479181	1,000,000-1,000,000.006
+range 219732797 219732797.0074481	219,732,797-219,732,797.007
+range -5900239 -5900238.995185519	5,900,239-5,900,238.995
+range 975.48 975.4852577147332	975.48-975.485
+range 7092910n 0.00116730767	7,092,910-0.001
+@number	en	{"style":"currency","currency":"BRL","currencyDisplay":"narrowSymbol","notation":"engineering","signDisplay":"always","maximumSignificantDigits":2,"trailingZeroDisplay":"auto"}
+resolved	{"locale":"en","numberingSystem":"latn","style":"currency","currency":"BRL","currencyDisplay":"narrowSymbol","currencySign":"standard","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"auto","notation":"engineering","signDisplay":"always","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+range 1088140 1088140.0006559393	~+R$1.1E6
+range 3950.09713842 0.3443	+R$4E3 – 340E-3
+range 231.1381 231.1381	~+R$230E0
+range 1 25164.86	+R$1E0 – 25E3
+range 600151 0	+R$600E3 – 0E0
+range 2365.633 20	+R$2.4E3 – 20E0
+@number	en-CA	{"style":"unit","unit":"gallon","unitDisplay":"long","signDisplay":"exceptZero","numberingSystem":"laoo","minimumFractionDigits":4}
+resolved	{"locale":"en-CA","numberingSystem":"laoo","style":"unit","unit":"gallon","unitDisplay":"long","minimumIntegerDigits":1,"minimumFractionDigits":4,"maximumFractionDigits":4,"useGrouping":"auto","notation":"standard","signDisplay":"exceptZero","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0.0002343933492721	+໐.໐໐໐໒ US gallons
+"626849.117089821074"	+໖໒໖,໘໔໙.໑໑໗໑ US gallons
+-0.000047268583	໐.໐໐໐໐ US gallons
+7926289309068623017849651877208256393465n	+໗,໙໒໖,໒໘໙,໓໐໙,໐໖໘,໖໒໓,໐໑໗,໘໔໙,໖໕໑,໘໗໗,໒໐໘,໒໕໖,໓໙໓,໔໖໕.໐໐໐໐ US gallons
+268584.6	+໒໖໘,໕໘໔.໖໐໐໐ US gallons
+0	໐.໐໐໐໐ US gallons
+@number	es	{"style":"unit","unit":"gigabyte-per-foot","notation":"standard","maximumSignificantDigits":7}
+range -Infinity 16	-∞ - 16 GB/ft
+range 2494234 8391694590	2.494.234-8.391.695.000 GB/ft
+range -0.0062202232 875.0986	-0,006220223 - 875,0986 GB/ft
+range 0.0027079165316829 "024948719673618151986303717494.34278269"	0,002707917-24.948.720.000.000.000.000.000.000.000 GB/ft
+range 18723889299250000 0.000328423164322582	18.723.890.000.000.000-0,0003284232 GB/ft
+range 0.28479215492993737 0.28479215492993737	~0,2847922 GB/ft
+@number	en	{"style":"currency","currency":"EUR","notation":"compact","signDisplay":"always"}
+resolved	{"locale":"en","numberingSystem":"latn","style":"currency","currency":"EUR","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"always","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+range 2.593050418098 -400000000000000000	+€2.6 – -€400,000T
+range 8.98e-7 21035.69	+€0.0000009 – +€21K
+range 914149174995 45134.93	+€914B – +€45K
+range 5970000 0.952277	+€6M – +€0.95
+range 8213391440785696043931300307608n 8213391440785696043931300307608n	~+€8,213,391,440,785,696,044T
+range 7487.119 7487.121898027486	~+€7.5K
+@number	es-MX	{"style":"currency","currency":"CZK","signDisplay":"never","minimumSignificantDigits":5}
+rangeparts 5197991 -6	c/currency:CZK|s/literal: |s/integer:5|s/group:,|s/integer:197|s/group:,|c/integer:991|e/literal:-|e/integer:6|e/decimal:.|c/fraction:0000
+rangeparts 0.07459 0.07459	c/approximatelySign:~|c/currency:CZK|c/literal: |c/integer:0|c/decimal:.|c/fraction:074590
+rangeparts 97483200000000000 97483200000000000	c/approximatelySign:~|c/currency:CZK|c/literal: |c/integer:97|c/group:,|c/integer:483|c/group:,|c/integer:200|c/group:,|c/integer:000|c/group:,|c/integer:000|c/group:,|c/integer:000
+rangeparts -10 -10	c/approximatelySign:~|c/currency:CZK|c/literal: |c/integer:10|c/decimal:.|c/fraction:000
+rangeparts 5643167 5643167.00166817	c/currency:CZK|s/literal: |s/integer:5|s/group:,|s/integer:643|s/group:,|c/integer:167|e/literal:-|e/integer:5|e/group:,|e/integer:643|e/group:,|e/integer:167|e/decimal:.|c/fraction:00166817
+rangeparts 266203858013136000 16	c/currency:CZK|s/literal: |s/integer:266|s/group:,|s/integer:203|s/group:,|s/integer:858|s/group:,|s/integer:013|s/group:,|s/integer:136|s/group:,|c/integer:000|e/literal:-|e/integer:16|e/decimal:.|c/fraction:000
+@number	en-IN	{"signDisplay":"exceptZero"}
+resolved	{"locale":"en-IN","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"exceptZero","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+999999	+9,99,999
+37869.8	+37,869.8
+0.5351347111673654	+0.535
+-5.0613e-7	0
+613.089	+613.089
+1	+1
+@number	es-AR	{"style":"unit","unit":"yard","unitDisplay":"narrow"}
+resolved	{"locale":"es-AR","numberingSystem":"latn","style":"unit","unit":"yard","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+51633.165102384	51.633,165yd
+4190869700301	4.190.869.700.301yd
+0	0yd
+6472258227664.367	6.472.258.227.664,367yd
+16350501000000	16.350.501.000.000yd
+-18	-18yd
+@number	fr	{"style":"currency","currency":"KWD","notation":"standard","signDisplay":"never"}
+range -10 0.00000225563910739911	10,000–0,000 KWD
+range 45020.31 45020.31	≃45 020,310 KWD
+range 2835.992 2000000	2 835,992–2 000 000,000 KWD
+range -347364012301200000 2404830	347 364 012 301 200 000,000–2 404 830,000 KWD
+range 2691800.57935 801676.2	2 691 800,579–801 676,200 KWD
+range -270100000 -270100000	≃270 100 000,000 KWD
+@number	fr-CH	{"style":"unit","unit":"kilobyte-per-millimeter","unitDisplay":"long","useGrouping":"auto"}
+range 1.7976931348623157e308 1.7976931348623157e+308	≃179'769'313'486'231'570'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000'000 kilooctet par millimètre
+range 7 7	≃7 kilooctets par millimètre
+range -93000000000000000 -93000000000000000	≃-93'000'000'000'000'000 kilooctets par millimètre
+range -935460.9 "81920"	-935'460,9 – 81'920 kilooctets par millimètre
+range 6264.994 6.5528185813789	6'264,994–6,553 kilooctets par millimètre
+range 19 19.005792091937852	19–19,006 kilooctets par millimètre
+@number	es-PE	{"style":"currency","currency":"JPY","currencyDisplay":"name","currencySign":"accounting"}
+rangeparts 84738378.7756 44192491196	s/integer:84|s/group:,|s/integer:738|s/group:,|s/integer:379|c/literal:-|e/integer:44|e/group:,|e/integer:192|e/group:,|e/integer:491|e/group:,|e/integer:196|c/literal: |c/currency:yenes japoneses
+rangeparts 0 -4	s/integer:0|c/literal:-|e/minusSign:-|e/integer:4|c/literal: |c/currency:yenes japoneses
+rangeparts 626781.2 0.5	s/integer:626|s/group:,|s/integer:781|c/literal:-|e/integer:1|c/literal: |c/currency:yenes japoneses
+rangeparts 9681142 12316n	s/integer:9|s/group:,|s/integer:681|s/group:,|s/integer:142|c/literal:-|e/integer:12|e/group:,|e/integer:316|c/literal: |c/currency:yenes japoneses
+rangeparts "754742496083119105624716516.85439095846686961" 61.570076378	s/integer:754|s/group:,|s/integer:742|s/group:,|s/integer:496|s/group:,|s/integer:083|s/group:,|s/integer:119|s/group:,|s/integer:105|s/group:,|s/integer:624|s/group:,|s/integer:716|s/group:,|s/integer:517|c/literal:-|e/integer:62|c/literal: |c/currency:yenes japoneses
+rangeparts 63786.7863 888950294314213	s/integer:63|s/group:,|s/integer:787|c/literal:-|e/integer:888|e/group:,|e/integer:950|e/group:,|e/integer:294|e/group:,|e/integer:314|e/group:,|e/integer:213|c/literal: |c/currency:yenes japoneses
+@number	es	{}
+resolved	{"locale":"es","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+781352.8	781.352,8
+17	17
+7	7
+-9	-9
+9242.781	9242,781
+0	0
+@number	es-PE	{"style":"currency","currency":"INR","currencyDisplay":"narrowSymbol","useGrouping":"auto"}
+"-558.502585301"	-₹ 558.50
+0.0002632497187993	₹ 0.00
+0.2	₹ 0.20
+482489.7	₹ 482,489.70
+988175	₹ 988,175.00
+1	₹ 1.00
+@number	es	{"style":"currency","currency":"COP","numberingSystem":"mymrshan"}
+resolved	{"locale":"es","numberingSystem":"mymrshan","style":"currency","currency":"COP","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+rangeparts -2 26172.9	s/minusSign:-|s/integer:႒|s/literal: |s/currency:COP|c/literal: - |e/integer:႒႖|e/group:.|e/integer:႑႗႓|e/literal: |e/currency:COP
+rangeparts -4 -4	c/approximatelySign:~|c/minusSign:-|c/integer:႔|c/literal: |c/currency:COP
+rangeparts -19 -18.994129301325057	c/approximatelySign:~|c/minusSign:-|c/integer:႑႙|c/literal: |c/currency:COP
+rangeparts 68962763031191.96 629958735042	s/integer:႖႘|s/group:.|s/integer:႙႖႒|s/group:.|s/integer:႗႖႓|s/group:.|s/integer:႐႓႑|s/group:.|s/integer:႑႙႒|c/literal:-|e/integer:႖႒႙|e/group:.|e/integer:႙႕႘|e/group:.|e/integer:႗႓႕|e/group:.|e/integer:႐႔႒|c/literal: |c/currency:COP
+rangeparts 892960.2 892960.2018999946	c/approximatelySign:~|c/integer:႘႙႒|c/group:.|c/integer:႙႖႐|c/literal: |c/currency:COP
+rangeparts -966695378028326092144n 8738.987587221	s/minusSign:-|s/integer:႙႖႖|s/group:.|s/integer:႖႙႕|s/group:.|s/integer:႓႗႘|s/group:.|s/integer:႐႒႘|s/group:.|s/integer:႓႒႖|s/group:.|s/integer:႐႙႒|s/group:.|s/integer:႑႔႔|s/literal: |s/currency:COP|c/literal: - |e/integer:႘႗႓႙|e/literal: |e/currency:COP
+@number	es-CO	{}
+0.000427460337201	0
+-18	-18
+86	86
+69759980	69.759.980
+744.0726	744,073
+438612.3	438.612,3
+@number	en-IN	{"style":"currency","currency":"ARS","currencyDisplay":"symbol","currencySign":"accounting","signDisplay":"never","minimumIntegerDigits":5}
+resolved	{"locale":"en-IN","numberingSystem":"latn","style":"currency","currency":"ARS","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":5,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"never","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+"-6962786870259903095374262e-29"	ARS 00,000.00
+-5	ARS 00,005.00
+0	ARS 00,000.00
+354643478826237.1	ARS 35,46,43,47,88,26,237.10
+9454102	ARS 94,54,102.00
+4741.485	ARS 04,741.49
+@number	de-AT	{"style":"unit","unit":"hour-per-mile-scandinavian","unitDisplay":"short","notation":"standard","maximumFractionDigits":3,"roundingIncrement":2,"minimumFractionDigits":3}
+resolved	{"locale":"de-AT","numberingSystem":"latn","style":"unit","unit":"hour-per-mile-scandinavian","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":3,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":2,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+4	4,000 Std./smi
+-4	-4,000 Std./smi
+0.01650793026027	0,016 Std./smi
+14	14,000 Std./smi
+520862416	520 862 416,000 Std./smi
+8676559	8 676 559,000 Std./smi
+@number	es-MX	{"notation":"compact","compactDisplay":"long"}
+range 20 0.00008241337710833357	20-0.000082
+range 57863075501494n 44769	58 billones - 45 mil
+range 59220000 59220000	~59 millones
+range 936.5114 11	937-11
+range 0.99 0.99	~0.99
+range -3 9634452697154n	-3 - 9.6 billones
+@number	en-GB	{"notation":"compact","compactDisplay":"long"}
+rangeparts 1451.259 1451.2667077090118	c/approximatelySign:~|c/integer:1|c/decimal:.|c/fraction:5|c/literal: |c/compact:thousand
+rangeparts 5694.992 5694.993521377351	c/approximatelySign:~|c/integer:5|c/decimal:.|c/fraction:7|c/literal: |c/compact:thousand
+rangeparts -0.00092601049990872 -0.00021194911282959323	s/minusSign:-|s/integer:0|s/decimal:.|s/fraction:00093|c/literal: – |e/minusSign:-|e/integer:0|e/decimal:.|e/fraction:00021
+rangeparts -18 -18	c/approximatelySign:~|c/minusSign:-|c/integer:18
+rangeparts 8 8.00534000331866	c/approximatelySign:~|c/integer:8
+rangeparts -Infinity -Infinity	c/approximatelySign:~|c/minusSign:-|c/infinity:∞
+@number	en	{"style":"unit","unit":"nanosecond","unitDisplay":"narrow","signDisplay":"always","maximumFractionDigits":1,"minimumSignificantDigits":2,"trailingZeroDisplay":"stripIfInteger"}
+resolved	{"locale":"en","numberingSystem":"latn","style":"unit","unit":"nanosecond","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumSignificantDigits":2,"maximumSignificantDigits":21,"useGrouping":"auto","notation":"standard","signDisplay":"always","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"stripIfInteger"}
+12	+12ns
+"5144584858705020491.6431138749132140168"	+5,144,584,858,705,020,491.64ns
+0.0000984141	+0.0000984141ns
+1000000000	+1,000,000,000ns
+1	+1ns
+72337360650166930770331n	+72,337,360,650,166,930,770,300ns
+@number	it	{"style":"decimal"}
+15474.38	15.474,38
+-15	-15
+Infinity	∞
+0.000007624519058492612	0
+-37583450433650000	-37.583.450.433.650.000
+2446.27	2446,27
+@number	es-CO	{"style":"currency","currency":"SRD","useGrouping":false,"numberingSystem":"mathbold"}
+parts 9993655	currency:SRD|literal: |integer:𝟗𝟗𝟗𝟑𝟔𝟓𝟓|decimal:,|fraction:𝟎𝟎
+parts 653.5726	currency:SRD|literal: |integer:𝟔𝟓𝟑|decimal:,|fraction:𝟓𝟕
+parts 83827753565614000	currency:SRD|literal: |integer:𝟖𝟑𝟖𝟐𝟕𝟕𝟓𝟑𝟓𝟔𝟓𝟔𝟏𝟒𝟎𝟎𝟎|decimal:,|fraction:𝟎𝟎
+parts -3	minusSign:-|currency:SRD|literal: |integer:𝟑|decimal:,|fraction:𝟎𝟎
+parts 0.00724831219	currency:SRD|literal: |integer:𝟎|decimal:,|fraction:𝟎𝟏
+parts -1	minusSign:-|currency:SRD|literal: |integer:𝟏|decimal:,|fraction:𝟎𝟎
+@number	en-AU	{"style":"currency","currency":"PLN","currencyDisplay":"narrowSymbol","notation":"standard","useGrouping":false,"maximumFractionDigits":6}
+resolved	{"locale":"en-AU","numberingSystem":"latn","style":"currency","currency":"PLN","currencyDisplay":"narrowSymbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":6,"useGrouping":false,"notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts -7060918716	minusSign:-|currency:zł|literal: |integer:7060918716|decimal:.|fraction:00
+parts -9306701479088756n	minusSign:-|currency:zł|literal: |integer:9306701479088756|decimal:.|fraction:00
+parts -100000	minusSign:-|currency:zł|literal: |integer:100000|decimal:.|fraction:00
+parts 0.000760143040852024	currency:zł|literal: |integer:0|decimal:.|fraction:00076
+parts -6.9126729077729	minusSign:-|currency:zł|literal: |integer:6|decimal:.|fraction:912673
+parts 2000000	currency:zł|literal: |integer:2000000|decimal:.|fraction:00
+@number	es-US	{"style":"percent","notation":"compact","compactDisplay":"long","signDisplay":"negative"}
+15	1.5 mil%
+-158034260996413563212700399681n	-15,803,426,099,641,356,321 billones%
+-12	-1.2 mil%
+609.533	61 mil%
+-15	-1.5 mil%
+31026n	3.1 millones%
+@number	fr-CA	{"style":"percent","notation":"compact"}
+resolved	{"locale":"fr-CA","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+632.152906827	63 k %
+-21005083929270384	-2 100 508 T %
+"-33.1115596638250"	-3,3 k %
+1000000	100 M %
+8225078259417971141844285407642165084n	822 507 825 941 797 114 184 428 541 T %
+524998012697	52 T %
+@number	en	{"style":"percent","notation":"scientific","numberingSystem":"sinh"}
+parts 8986.351	integer:෯|exponentSeparator:E|exponentInteger:෫|percentSign:%
+parts "+34709822241953490088803.117420e14"	integer:෩|exponentSeparator:E|exponentInteger:෩෮|percentSign:%
+parts 4805.926	integer:෫|exponentSeparator:E|exponentInteger:෫|percentSign:%
+parts 0	integer:෦|exponentSeparator:E|exponentInteger:෦|percentSign:%
+parts 10	integer:෧|exponentSeparator:E|exponentInteger:෩|percentSign:%
+parts -0.003420432401758944	minusSign:-|integer:෩|exponentSeparator:E|exponentMinusSign:-|exponentInteger:෧|percentSign:%
+@number	es-CL	{"style":"currency","currency":"PEN","currencyDisplay":"code","currencySign":"accounting","signDisplay":"exceptZero"}
+"+17484534339461790351307.25007460610471985"	PEN+17.484.534.339.461.790.351.307,25
+0.20831382248618158	PEN+0,21
+81196.4	PEN+81.196,40
+3	PEN+3,00
+6984.418	PEN+6.984,42
+"6994776877.018323505343856468594903e22"	PEN+69.947.768.770.183.235.053.438.564.685.949,03
+@number	en-AU	{"style":"unit","unit":"kilobyte","unitDisplay":"long","useGrouping":"always","numberingSystem":"ahom"}
+resolved	{"locale":"en-AU","numberingSystem":"ahom","style":"unit","unit":"kilobyte","unitDisplay":"long","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"always","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+329956.5	𑜳𑜲𑜹,𑜹𑜵𑜶.𑜵 kilobytes
+999999	𑜹𑜹𑜹,𑜹𑜹𑜹 kilobytes
+"62052927492965402609201.264608549401058"	𑜶𑜲,𑜰𑜵𑜲,𑜹𑜲𑜷,𑜴𑜹𑜲,𑜹𑜶𑜵,𑜴𑜰𑜲,𑜶𑜰𑜹,𑜲𑜰𑜱.𑜲𑜶𑜵 kilobytes
+57.843493624637	𑜵𑜷.𑜸𑜴𑜳 kilobytes
+13	𑜱𑜳 kilobytes
+-423792111298	-𑜴𑜲𑜳,𑜷𑜹𑜲,𑜱𑜱𑜱,𑜲𑜹𑜸 kilobytes
+@number	en-GB	{"style":"percent","notation":"standard","signDisplay":"auto","numberingSystem":"lepc"}
+-681411115255696257574n	-᱆᱈,᱁᱄᱁,᱁᱁᱁,᱅᱂᱅,᱅᱆᱉,᱆᱂᱅,᱇᱅᱇,᱄᱀᱀%
+16	᱁,᱆᱀᱀%
+0	᱀%
+56384.6	᱅,᱆᱃᱈,᱄᱆᱀%
+0	᱀%
+82009.66	᱈,᱂᱀᱀,᱉᱆᱆%
+@number	fr-CH	{"style":"unit","unit":"meter","unitDisplay":"narrow","signDisplay":"negative"}
+1809747273.29	1'809'747'273,29m
+"3029095039521605196503473078.809326837273"	3'029'095'039'521'605'196'503'473'078,809m
+0.4479682677714	0,448m
+979225.2	979'225,2m
+13	13m
+1000	1'000m
+@number	en-CA	{"style":"currency","currency":"CUP","currencyDisplay":"name"}
+0.00002268	0.00 Cuban pesos
+-31031649650253224	-31,031,649,650,253,224.00 Cuban pesos
+800000000000000000	800,000,000,000,000,000.00 Cuban pesos
+2.5	2.50 Cuban pesos
+202342943751481	202,342,943,751,481.00 Cuban pesos
+0	0.00 Cuban pesos
+@number	es-MX	{"style":"decimal","notation":"scientific","useGrouping":"min2","minimumIntegerDigits":4,"roundingMode":"expand"}
+10	0001E1
+983268940650000000	0009.833E17
+11000000	0001.1E7
+6488.8	0006.489E3
+918336871442289.1	0009.184E14
+-97219875108	-0009.722E10
+@number	es-AR	{"style":"currency","currency":"XYZ","currencyDisplay":"name","notation":"standard"}
+resolved	{"locale":"es-AR","numberingSystem":"latn","style":"currency","currency":"XYZ","currencyDisplay":"name","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+range Infinity Infinity	~∞ XYZ
+range 5029656143302 5029656143302	~5.029.656.143.302,00 XYZ
+range 10 10.009111234052137	10,00-10,01 XYZ
+range 1 -90829213113021330	1,00--90.829.213.113.021.330,00 XYZ
+range 237874 237874.004468277	~237.874,00 XYZ
+range 17.0149 17.0149	~17,01 XYZ
+@number	es-AR	{"style":"unit","unit":"megabyte","unitDisplay":"long","notation":"compact","compactDisplay":"long","useGrouping":"always"}
+range 1490497583114265n 1490497583114265	~1.490 billones megabytes
+range 877900000000 -3	878 mil millones - -3 megabytes
+range -4.4012136246883386e-7 -4.4012136246883386e-7	~-0,00000044 megabytes
+range 0 0.007524130847944377	0-0,0075 megabytes
+range 391613.7225 452420000	392 mil - 452 millones megabytes
+range 6 6	~6 megabytes
+@number	de	{"style":"unit","unit":"millimeter-per-megabyte","unitDisplay":"narrow","signDisplay":"never"}
+resolved	{"locale":"de","numberingSystem":"latn","style":"unit","unit":"millimeter-per-megabyte","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"never","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+2830000000000	2.830.000.000.000 mm/MB
+3110234829202510632895440602269836n	3.110.234.829.202.510.632.895.440.602.269.836 mm/MB
+475319.7	475.319,7 mm/MB
+9289.31	9.289,31 mm/MB
+0.00000951308995	0 mm/MB
+2654257042189642674452593372579993144n	2.654.257.042.189.642.674.452.593.372.579.993.144 mm/MB
+@number	en-US	{"style":"unit","unit":"mile-scandinavian-per-centimeter","unitDisplay":"narrow","notation":"compact","compactDisplay":"short","signDisplay":"exceptZero"}
+resolved	{"locale":"en-US","numberingSystem":"latn","style":"unit","unit":"mile-scandinavian-per-centimeter","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"exceptZero","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+rangeparts 4 4	c/approximatelySign:~|c/plusSign:+|c/integer:4|c/unit:smi/cm
+rangeparts 52.9 52.9	c/approximatelySign:~|c/plusSign:+|c/integer:53|c/unit:smi/cm
+rangeparts 4 4	c/approximatelySign:~|c/plusSign:+|c/integer:4|c/unit:smi/cm
+rangeparts 71604620169089 71604620169089	c/approximatelySign:~|c/plusSign:+|c/integer:72|c/compact:T|c/unit:smi/cm
+rangeparts -0.00792105 -3257.23576	s/minusSign:-|s/integer:0|s/decimal:.|s/fraction:0079|c/literal: – |e/minusSign:-|e/integer:3|e/decimal:.|e/fraction:3|e/compact:K|c/unit:smi/cm
+rangeparts -729 22482560.6735829	s/minusSign:-|s/integer:729|c/literal: – |e/plusSign:+|e/integer:22|e/compact:M|c/unit:smi/cm
+@number	fr	{"style":"unit","unit":"microsecond-per-gram","unitDisplay":"short","signDisplay":"exceptZero"}
+205703.2	+205 703,2 μs/g
+54000	+54 000 μs/g
+0	0 μs/g
+-0	0 μs/g
+17	+17 μs/g
+536886862839	+536 886 862 839 μs/g
+@number	en-US	{"signDisplay":"never"}
+range 2.5 33.2651	2.5–33.265
+range -13 -65.61	13–65.61
+range -613.82 -613.82	~613.82
+range 3699 7	3,699–7
+range -9 -9	~9
+range 1e-7 1e-7	~0
+@number	pt-PT	{"style":"currency","currency":"KGS","currencyDisplay":"narrowSymbol","notation":"compact","signDisplay":"auto"}
+parts 0.5	integer:0|decimal:,|fraction:5|literal: |currency:⃀
+parts -0.794141892548	minusSign:-|integer:0|decimal:,|fraction:79|literal: |currency:⃀
+parts Infinity	infinity:∞|literal: |currency:⃀
+parts 588369087239.5721	integer:588|literal: |compact:mM|literal: |currency:⃀
+parts 9999.5	integer:10|literal: |compact:mil|literal: |currency:⃀
+parts 17331	integer:17|literal: |compact:mil|literal: |currency:⃀
+@number	en-CA	{"style":"currency","currency":"CLP","currencyDisplay":"code","useGrouping":false,"signDisplay":"never"}
+parts 3594502	currency:CLP|literal: |integer:3594502
+parts 13	currency:CLP|literal: |integer:13
+parts -0.0028513949644467917	currency:CLP|literal: |integer:0
+parts 1583871610000000	currency:CLP|literal: |integer:1583871610000000
+parts -20	currency:CLP|literal: |integer:20
+parts 36235563.39206	currency:CLP|literal: |integer:36235563
+@number	de-CH	{"style":"unit","unit":"microsecond-per-second","unitDisplay":"short","useGrouping":"auto","signDisplay":"exceptZero"}
+"-99287075297841366107016143552.665592695988080572480238"	-99'287'075'297'841'366'107'016'143'552.666 μs/s
+-Infinity	-∞ μs/s
+3675135000000000	+3'675'135'000'000'000 μs/s
+0.00058946	+0.001 μs/s
+1e21	+1'000'000'000'000'000'000'000 μs/s
+NaN	NaN μs/s
+@number	en-GB	{"style":"percent"}
+resolved	{"locale":"en-GB","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+294648.8	29,464,880%
+-17	-1,700%
+62250843446.7	6,225,084,344,670%
+14	1,400%
+-0	-0%
+-15529266296062300448134737298804852n	-1,552,926,629,606,230,044,813,473,729,880,485,200%
+@number	fr	{"style":"currency","currency":"PTE","currencyDisplay":"name","currencySign":"accounting","useGrouping":"min2","signDisplay":"negative","numberingSystem":"sund"}
+7776540	᮷ ᮷᮷᮶ ᮵᮴᮰,᮰᮰ escudos portugais
+54830	᮵᮴ ᮸᮳᮰,᮰᮰ escudos portugais
+13	᮱᮳,᮰᮰ escudos portugais
+300000000000000	᮳᮰᮰ ᮰᮰᮰ ᮰᮰᮰ ᮰᮰᮰ ᮰᮰᮰,᮰᮰ escudos portugais
+-20	-᮲᮰,᮰᮰ escudos portugais
+914	᮹᮱᮴,᮰᮰ escudos portugais
+@number	en-IN	{"style":"currency","currency":"PEN","notation":"scientific","trailingZeroDisplay":"auto","roundingIncrement":2}
+error	!RangeError: maximumFractionDigits value is out of range.
+@number	en-CA	{"style":"percent","notation":"scientific","useGrouping":"auto"}
+resolved	{"locale":"en-CA","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"scientific","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+37888483.3537	4E9%
+600000000000000	6E16%
+596.7445	6E4%
+0.35798224273439	4E1%
+999.95	1E5%
+-9000000000000000	-9E17%
+@number	de	{}
+resolved	{"locale":"de","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+-1	-1
+-6	-6
+298.0396	298,04
+-68729268749218714858419817116230n	-68.729.268.749.218.714.858.419.817.116.230
+2000000	2.000.000
+1000	1.000
+@number	en-IN	{"style":"currency","currency":"MXN","currencySign":"accounting","minimumIntegerDigits":4,"maximumFractionDigits":2,"roundingIncrement":50,"minimumFractionDigits":2}
+parts 1361734	currency:MX$|integer:1|group:,|integer:361|group:,|integer:734|decimal:.|fraction:00
+parts 50000	currency:MX$|integer:50|group:,|integer:000|decimal:.|fraction:00
+parts -15	literal:(|currency:MX$|integer:0|group:,|integer:015|decimal:.|fraction:00|literal:)
+parts -18	literal:(|currency:MX$|integer:0|group:,|integer:018|decimal:.|fraction:00|literal:)
+parts -86900000000000	literal:(|currency:MX$|integer:86|group:,|integer:900|group:,|integer:000|group:,|integer:000|group:,|integer:000|decimal:.|fraction:00|literal:)
+parts 0	currency:MX$|integer:0|group:,|integer:000|decimal:.|fraction:00
+@number	es	{"style":"currency","currency":"CHF","currencySign":"accounting"}
+rangeparts -8 -7.993449164764131	c/minusSign:-|s/integer:8|s/decimal:,|s/fraction:00|c/literal:-|e/integer:7|e/decimal:,|e/fraction:99|c/literal: |c/currency:CHF
+rangeparts 100.3145 -6	s/integer:100|s/decimal:,|s/fraction:31|s/literal: |s/currency:CHF|c/literal: - |e/minusSign:-|e/integer:6|e/decimal:,|e/fraction:00|e/literal: |e/currency:CHF
+rangeparts 451.3279 -4039150260000000	s/integer:451|s/decimal:,|s/fraction:33|s/literal: |s/currency:CHF|c/literal: - |e/minusSign:-|e/integer:4|e/group:.|e/integer:039|e/group:.|e/integer:150|e/group:.|e/integer:260|e/group:.|e/integer:000|e/group:.|e/integer:000|e/decimal:,|e/fraction:00|e/literal: |e/currency:CHF
+rangeparts 6480.083 6480.083	c/approximatelySign:~|c/integer:6480|c/decimal:,|c/fraction:08|c/literal: |c/currency:CHF
+rangeparts -6 2110000	s/minusSign:-|s/integer:6|s/decimal:,|s/fraction:00|s/literal: |s/currency:CHF|c/literal: - |e/integer:2|e/group:.|e/integer:110|e/group:.|e/integer:000|e/decimal:,|e/fraction:00|e/literal: |e/currency:CHF
+rangeparts 69621122910000 563489332273870500	s/integer:69|s/group:.|s/integer:621|s/group:.|s/integer:122|s/group:.|s/integer:910|s/group:.|s/integer:000|s/decimal:,|s/fraction:00|c/literal:-|e/integer:563|e/group:.|e/integer:489|e/group:.|e/integer:332|e/group:.|e/integer:273|e/group:.|e/integer:870|e/group:.|e/integer:500|e/decimal:,|e/fraction:00|c/literal: |c/currency:CHF
+@number	fr	{"style":"currency","currency":"PLN","currencyDisplay":"code","notation":"compact","numberingSystem":"sinh","maximumFractionDigits":3}
+248434487634	෨෪෮,෪෩෪ Md PLN
+-9	-෯ PLN
+-199507000000	-෧෯෯,෫෦෭ Md PLN
+939.0577	෯෩෯,෦෫෮ PLN
+14548320000000000	෧෪ ෫෪෮,෩෨ Bn PLN
+-15	-෧෫ PLN
+@number	es-PE	{"style":"unit","unit":"nanosecond","notation":"compact","compactDisplay":"long"}
+parts 2400344	integer:2|decimal:.|fraction:4|literal: |compact:millones|literal: |unit:ns
+parts 7210.622	integer:7|decimal:.|fraction:2|literal: |compact:mil|literal: |unit:ns
+parts 1e21	integer:1|group:,|integer:000|group:,|integer:000|group:,|integer:000|literal: |compact:billones|literal: |unit:ns
+parts 599.632	integer:600|literal: |unit:ns
+parts 35460878001.769	integer:35|literal: |compact:mil millones|literal: |unit:ns
+parts -74152441335708569819725734565989724n	minusSign:-|integer:74|group:,|integer:152|group:,|integer:441|group:,|integer:335|group:,|integer:708|group:,|integer:569|group:,|integer:819|group:,|integer:726|literal: |compact:billones|literal: |unit:ns
+@number	it	{"style":"unit","unit":"acre","unitDisplay":"narrow","minimumIntegerDigits":4}
+646477443589349727829377548474n	646.477.443.589.349.727.829.377.548.474ac
+0	0000ac
+0.05113425292093943	0000,051ac
+710563164.96392	710.563.164,964ac
+-8	-0008ac
+5535.653	5535,653ac
+@number	fr	{"signDisplay":"always"}
+resolved	{"locale":"fr","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"always","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+range 1017092660000000 -41.308075435	+1 017 092 660 000 000 – -41,308
+range 2265348 2265348	≃+2 265 348
+range -21.7192006884 -21.7192006884	≃-21,719
+range 9187958281060456530591634216n 9187958281060456530591634216n	≃+9 187 958 281 060 456 530 591 634 216
+range 11 35885.112845	+11 – +35 885,113
+range 0.0007 0.0007	≃+0,001
+@number	de	{"style":"percent","notation":"engineering"}
+933221.6	93E6 %
+930387248320000000	93E18 %
+94105689594382	9E15 %
+0.0000350571861371	4E-3 %
+1e21	100E21 %
+-57096.07093	-6E6 %
+@number	en-CA	{"maximumFractionDigits":1,"minimumFractionDigits":0,"roundingPriority":"lessPrecision"}
+resolved	{"locale":"en-CA","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":21,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"lessPrecision","trailingZeroDisplay":"auto"}
+54250187676840231805325759818270n	54,250,187,676,840,231,805,300,000,000,000
+1e-7	0
+-1	-1
+-5	-5
+6591.796	6,591.8
+121847390829	121,847,390,829
+@number	en-US	{"style":"currency","currency":"XYZ","currencyDisplay":"code"}
+range 12 9999.5	XYZ 12.00–9,999.50
+range NaN -4	!RangeError: Invalid start : NaN
+range 87745.6 17485.1	XYZ 87,745.60–17,485.10
+range -207047.09 -207047.09	~-XYZ 207,047.09
+range 2592.582 -1770000000000	XYZ 2,592.58 – -XYZ 1,770,000,000,000.00
+range -960 -960	~-XYZ 960.00
+@number	es-MX	{"style":"currency","currency":"COP","currencySign":"accounting"}
+2154966345797351051528295323109781n	COP 2,154,966,345,797,351,051,528,295,323,109,781
+-0.000465879802626215	-COP 0
+-0.0454	-COP 0
+771.365	COP 771
+512848090000000000	COP 512,848,090,000,000,000
+-10	-COP 10
+@number	es-US	{"style":"decimal","useGrouping":"auto","signDisplay":"negative","roundingMode":"ceil"}
+57900000000000000	57,900,000,000,000,000
+-Infinity	-∞
+-20	-20
+1352011645320000	1,352,011,645,320,000
+-8	-8
+-0.31	-0.31
+@number	en-GB	{}
+9999.5	9,999.5
+945961.2	945,961.2
+85601882164927	85,601,882,164,927
+534.7699	534.77
+7.1838924e-7	0
+90400000000000	90,400,000,000,000
+@number	fr	{"style":"currency","currency":"EUR","currencyDisplay":"symbol","currencySign":"accounting","notation":"engineering"}
+parts 0.005	integer:5|exponentSeparator:E|exponentMinusSign:-|exponentInteger:3|literal: |currency:€
+parts 0	integer:0|exponentSeparator:E|exponentInteger:0|literal: |currency:€
+parts 818081177066219	integer:818|decimal:,|fraction:081|exponentSeparator:E|exponentInteger:12|literal: |currency:€
+parts 4	integer:4|exponentSeparator:E|exponentInteger:0|literal: |currency:€
+parts 20	integer:20|exponentSeparator:E|exponentInteger:0|literal: |currency:€
+parts 12.8287	integer:12|decimal:,|fraction:829|exponentSeparator:E|exponentInteger:0|literal: |currency:€
+@number	fr	{"style":"percent","notation":"standard","useGrouping":false}
+range 8 -0.000461831777186	800 % – -0 %
+range 922211898348n -68883	92221189834800 % – -6888300 %
+range 78.106188817 78.106188817	≃7811 %
+range -0.00005592815977518639 0.0007001901528517192	-0 % – 0 %
+range -6.8611705922618776e-9 0.0029747162555011325	-0 % – 0 %
+range 0 0.000095131	≃0 %
+@number	es-US	{"style":"unit","unit":"minute","unitDisplay":"narrow","roundingIncrement":2}
+error	!RangeError: maximumFractionDigits value is out of range.
+@number	en-IN	{"style":"unit","unit":"terabyte","unitDisplay":"long","notation":"compact","compactDisplay":"long","roundingPriority":"lessPrecision"}
+resolved	{"locale":"en-IN","numberingSystem":"latn","style":"unit","unit":"terabyte","unitDisplay":"long","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"minimumSignificantDigits":1,"maximumSignificantDigits":21,"useGrouping":"min2","notation":"compact","compactDisplay":"long","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"lessPrecision","trailingZeroDisplay":"auto"}
+89312.8	89.313 thousand terabytes
+902.2838	902.284 terabytes
+-837	-837 terabytes
+84659.54	84.66 thousand terabytes
+196.234	196.234 terabytes
+2177885606328	2.178 lakh crore terabytes
+@number	es-AR	{"style":"unit","unit":"milliliter-per-kilobyte","unitDisplay":"narrow","minimumFractionDigits":1,"trailingZeroDisplay":"auto"}
+parts 0.268879268598968	integer:0|decimal:,|fraction:269|unit:ml/kB
+parts 0.99	integer:0|decimal:,|fraction:99|unit:ml/kB
+parts -95149330000000000	minusSign:-|integer:95|group:.|integer:149|group:.|integer:330|group:.|integer:000|group:.|integer:000|group:.|integer:000|decimal:,|fraction:0|unit:ml/kB
+parts 9028.891	integer:9|group:.|integer:028|decimal:,|fraction:891|unit:ml/kB
+parts -2	minusSign:-|integer:2|decimal:,|fraction:0|unit:ml/kB
+parts 0	integer:0|decimal:,|fraction:0|unit:ml/kB
+@number	es-CO	{"style":"currency","currency":"GBP","currencySign":"accounting","notation":"compact"}
+range -4893 -4893	~-GBP 4,9 K
+range 1000 0.00173481378	GBP 1 K - GBP 0,0017
+range Infinity 903308.6	GBP ∞ - GBP 903 k
+range 0.5 0.5051902190574974	GBP 0,5-0,51
+range 9 9	~GBP 9
+range 20 20	~GBP 20
+@number	en-IN	{"style":"unit","unit":"minute-per-month","unitDisplay":"long","notation":"engineering"}
+rangeparts 18339289590000000 -8	s/integer:18|s/decimal:.|s/fraction:339|s/exponentSeparator:E|s/exponentInteger:15|c/literal: – |e/minusSign:-|e/integer:8|e/exponentSeparator:E|e/exponentInteger:0|c/literal: |c/unit:minutes per month
+rangeparts 5 5	c/approximatelySign:~|c/integer:5|c/exponentSeparator:E|c/exponentInteger:0|c/literal: |c/unit:minutes per month
+rangeparts -2.0596 -2.0500159365326427	s/minusSign:-|s/integer:2|s/decimal:.|s/fraction:06|s/exponentSeparator:E|s/exponentInteger:0|c/literal: – |e/minusSign:-|e/integer:2|e/decimal:.|e/fraction:05|e/exponentSeparator:E|e/exponentInteger:0|c/literal: |c/unit:minutes per month
+rangeparts -5977771282349198 -5977771282349198	c/approximatelySign:~|c/minusSign:-|c/integer:5|c/decimal:.|c/fraction:978|c/exponentSeparator:E|c/exponentInteger:15|c/literal: |c/unit:minutes per month
+rangeparts 6.1861991457 6.1861991457	c/approximatelySign:~|c/integer:6|c/decimal:.|c/fraction:186|c/exponentSeparator:E|c/exponentInteger:0|c/literal: |c/unit:minutes per month
+rangeparts 1 -14	s/integer:1|s/exponentSeparator:E|s/exponentInteger:0|c/literal: – |e/minusSign:-|e/integer:14|e/exponentSeparator:E|e/exponentInteger:0|c/literal: |c/unit:minutes per month
+@number	en-CA	{"style":"unit","unit":"inch-per-fahrenheit","unitDisplay":"narrow","maximumSignificantDigits":2}
+31134342322n	31,000,000,000″/°F
+-907	-910″/°F
+2593576.761475	2,600,000″/°F
+-600000000000000	-600,000,000,000,000″/°F
+-8.5507	-8.6″/°F
+68520.32	69,000″/°F
+@number	en-GB	{"notation":"scientific"}
+resolved	{"locale":"en-GB","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"scientific","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+5e-324	5E-324
+93.222978934519	9.322E1
+"-91964463875609082767.76900718034255063"	-9.196E19
+-18	-1.8E1
+871000000000000	8.71E14
+86001.64	8.6E4
+@number	es-ES	{"style":"currency","currency":"BRL","currencyDisplay":"code","notation":"compact"}
+rangeparts 1181867925121536120259983354776463237n 1.1818679251215361e+36	c/approximatelySign:~|c/integer:1|c/group:.|c/integer:181|c/group:.|c/integer:867|c/group:.|c/integer:925|c/group:.|c/integer:121|c/group:.|c/integer:536|c/group:.|c/integer:120|c/group:.|c/integer:259|c/group:.|c/integer:983|c/literal: |c/compact:B|c/literal: |c/currency:BRL
+rangeparts -16 -15.997387563042924	c/approximatelySign:~|c/minusSign:-|c/integer:16|c/literal: |c/currency:BRL
+rangeparts 249176 249176.00457464607	c/approximatelySign:~|c/integer:249|c/literal: |c/compact:mil|c/literal: |c/currency:BRL
+rangeparts 9 9	c/approximatelySign:~|c/integer:9|c/literal: |c/currency:BRL
+rangeparts 4 4	c/approximatelySign:~|c/integer:4|c/literal: |c/currency:BRL
+rangeparts 13 -Infinity	s/integer:13|s/literal: |s/currency:BRL|c/literal: - |e/minusSign:-|e/infinity:∞|e/literal: |e/currency:BRL
+@number	es-MX	{}
+-600000000000	-600,000,000,000
+0	0
+7	7
+6915.676	6,915.676
+19	19
+43024443491254000	43,024,443,491,254,000
+@number	es-CO	{"style":"currency","currency":"GBP","currencyDisplay":"symbol","notation":"standard"}
+resolved	{"locale":"es-CO","numberingSystem":"latn","style":"currency","currency":"GBP","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+21533.78	GBP 21.533,78
+"86442438023868.6470"	GBP 86.442.438.023.868,65
+"7337133480453334549"	GBP 7.337.133.480.453.334.549,00
+676685999048	GBP 676.685.999.048,00
+0.5	GBP 0,50
+174.3471	GBP 174,35
+@number	es-CO	{"style":"unit","unit":"celsius","unitDisplay":"narrow","notation":"engineering"}
+86.2051769563	86,205E0°C
+-45299485927800	-45,299E12°C
+243257.9	243,258E3°C
+-89823610000000	-89,824E12°C
+-20	-20E0°C
+870365956.400985	870,366E6°C
+@number	pt-BR	{"style":"currency","currency":"CDF","notation":"engineering","signDisplay":"auto"}
+resolved	{"locale":"pt-BR","numberingSystem":"latn","style":"currency","currency":"CDF","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"engineering","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+804	CDF 804E0
+679332372596000000	CDF 679,332E15
+-1.5049e-7	-CDF 150,49E-9
+5	CDF 5E0
+113.1602	CDF 113,16E0
+12	CDF 12E0
+@number	de	{"style":"currency","currency":"GBP","currencyDisplay":"code","useGrouping":"auto"}
+330635.23528	330.635,24 GBP
+NaN	NaN GBP
+-18	-18,00 GBP
+-1	-1,00 GBP
+724305769.676482	724.305.769,68 GBP
+-17	-17,00 GBP
+@number	es-ES	{"style":"currency","currency":"CRC","currencyDisplay":"narrowSymbol","notation":"standard","numberingSystem":"hmng"}
+740.7445	𖭗𖭔𖭐,𖭗𖭔 ₡
+6441	𖭖𖭔𖭔𖭑,𖭐𖭐 ₡
+"+357453"	𖭓𖭕𖭗.𖭔𖭕𖭓,𖭐𖭐 ₡
+89181059.1	𖭘𖭙.𖭑𖭘𖭑.𖭐𖭕𖭙,𖭑𖭐 ₡
+0.005	𖭐,𖭐𖭑 ₡
+-11	-𖭑𖭑,𖭐𖭐 ₡
+@number	fr-CH	{"style":"unit","unit":"nanosecond","unitDisplay":"long"}
+63570.7	63'570,7 nanosecondes
+"26131538642234541.145915685292928874"	26'131'538'642'234'541,146 nanosecondes
+0.005	0,005 nanoseconde
+0	0 nanoseconde
+1596056412400	1'596'056'412'400 nanosecondes
+282217	282'217 nanosecondes
+@number	en-US	{"style":"currency","currency":"HKD"}
+parts -0.61186706	minusSign:-|currency:HK$|integer:0|decimal:.|fraction:61
+parts -7	minusSign:-|currency:HK$|integer:7|decimal:.|fraction:00
+parts Infinity	currency:HK$|infinity:∞
+parts 54522603978.98467	currency:HK$|integer:54|group:,|integer:522|group:,|integer:603|group:,|integer:978|decimal:.|fraction:98
+parts 7380000	currency:HK$|integer:7|group:,|integer:380|group:,|integer:000|decimal:.|fraction:00
+parts 24196.00881110895	currency:HK$|integer:24|group:,|integer:196|decimal:.|fraction:01
+@number	pt	{"signDisplay":"exceptZero"}
+range 1 1	~+1
+range 90986.06 90986.06	~+90.986,06
+range 3526209380000000 3526209380000000	~+3.526.209.380.000.000
+range 6772611 6772611	~+6.772.611
+range -11 10	-11 – +10
+range 0.00816623918 0.00816623918	~+0,008
+@number	es	{"style":"unit","unit":"fahrenheit","unitDisplay":"long","maximumSignificantDigits":5,"roundingMode":"halfEven","roundingPriority":"lessPrecision"}
+rangeparts 762000.2 69279.38	s/integer:762|s/group:.|s/integer:000|c/literal:-|e/integer:69|e/group:.|e/integer:279|c/literal: |c/unit:grados Fahrenheit
+rangeparts -0.0010609518 0.005465078218542254	s/minusSign:-|s/integer:0|s/decimal:,|s/fraction:001|c/literal: - |e/integer:0|e/decimal:,|e/fraction:005|c/literal: |c/unit:grados Fahrenheit
+rangeparts 9.851185114 NaN	!RangeError: Invalid end : NaN
+rangeparts -51288342254000 -1	s/minusSign:-|s/integer:51|s/group:.|s/integer:288|s/group:.|s/integer:000|s/group:.|s/integer:000|s/group:.|s/integer:000|c/literal: - |e/minusSign:-|e/integer:1|c/literal: |c/unit:grados Fahrenheit
+rangeparts 898.24 898.2459199400209	s/integer:898|s/decimal:,|s/fraction:24|c/literal:-|e/integer:898|e/decimal:,|e/fraction:25|c/literal: |c/unit:grados Fahrenheit
+rangeparts 155511157346559900168880927438n 155511157346559900168880927438n	c/approximatelySign:~|c/integer:155|c/group:.|c/integer:510|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/literal: |c/unit:grados Fahrenheit
+@number	fr-CH	{"style":"currency","currency":"PEN","currencyDisplay":"narrowSymbol","notation":"compact","compactDisplay":"short","signDisplay":"exceptZero"}
+994155616.666191	+994 M PEN
+-10	-10 PEN
+9303827.8329	+9.3 M PEN
+38000	+38 k PEN
+6516.521	+6.5 k PEN
+0.0078955113	+0.0079 PEN
+@number	pt-PT	{"style":"percent","notation":"compact","compactDisplay":"short","signDisplay":"never","maximumFractionDigits":4}
+range 4403973.9047962325 "7924.85265893247484352"	440,3974 M - 792,4853 mil%
+range 2735000000000 -11	273,5 Bi - 1,1 mil%
+range 917.698278 -17	91,7698 - 1,7 mil%
+range 760046.2 275.6473	76,0046 M - 27,5647 mil%
+range 4120533 4120533.0015386473	~412,0533 M%
+range 6776.238 6776.2424533355415	677,6238 - 677,6242 mil%
+@number	es-MX	{"style":"currency","currency":"GBP","currencyDisplay":"narrowSymbol","currencySign":"accounting","useGrouping":"auto","minimumFractionDigits":0,"roundingMode":"ceil"}
+resolved	{"locale":"es-MX","numberingSystem":"latn","style":"currency","currency":"GBP","currencyDisplay":"narrowSymbol","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"ceil","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0	£0
+"-752021"	-£752,021
+3348.762	£3,348.77
+47535.49	£47,535.49
+373.0597	£373.06
+0.000014391284	£0.01
+@number	pt-BR	{"style":"currency","currency":"JPY","currencyDisplay":"symbol","notation":"compact","compactDisplay":"short"}
+range -0.00000376777 228.695	-JP¥ 0,0000038 – JP¥ 229
+range 942.0874 6.2601442459e-7	JP¥ 942–0,00000063
+range 948.2786 948.2786	~JP¥ 948
+range 1.5 1.5	~JP¥ 1,5
+range 137347832180302625801526892931170694n 773.8256	JP¥ 137.347.832.180.302.625.801.527 tri – JP¥ 774
+range 69167000 69167000	~JP¥ 69 mi
+@number	en-IN	{"style":"unit","unit":"hour","unitDisplay":"short","notation":"scientific","useGrouping":false,"signDisplay":"exceptZero"}
+647123.850345	+6.471E5 hrs
+980000000000000000	+9.8E17 hrs
+"+3720278835620506267.6335899135338486625861968"	+3.72E18 hrs
+9021.976	+9.022E3 hrs
+5789.716	+5.79E3 hrs
+0.04383043242980261	+4.383E-2 hrs
+@number	pt-BR	{}
+parts 0.000042871729	integer:0
+parts 897529018846459	integer:897|group:.|integer:529|group:.|integer:018|group:.|integer:846|group:.|integer:459
+parts 859.51127	integer:859|decimal:,|fraction:511
+parts 273336921.245	integer:273|group:.|integer:336|group:.|integer:921|decimal:,|fraction:245
+parts 24256.1856457	integer:24|group:.|integer:256|decimal:,|fraction:186
+parts "+874750692e5"	integer:87|group:.|integer:475|group:.|integer:069|group:.|integer:200|group:.|integer:000
+@number	fr-CH	{"style":"currency","currency":"BRL","notation":"standard","signDisplay":"auto","maximumFractionDigits":3,"roundingMode":"expand"}
+4134.384	4'134.384 R$
+6168.546	6'168.546 R$
+7918542750305.927	7'918'542'750'305.927 R$
+11040	11'040.00 R$
+6847595	6'847'595.00 R$
+87067381133230359182214281310n	87'067'381'133'230'359'182'214'281'310.00 R$
+@number	es	{"useGrouping":false}
+4	4
+-7540957	-7540957
+912554.6	912554,6
+-591.87	-591,87
+219000000	219000000
+1e21	1000000000000000000000
+@number	en-IN	{"style":"currency","currency":"CLP","currencyDisplay":"narrowSymbol","notation":"scientific"}
+4451.67049	$4.452E3
+-15	-$1.5E1
+-2	-$2E0
+-13	-$1.3E1
+7363244	$7.363E6
+51256	$5.126E4
+@number	de-AT	{"style":"currency","currency":"FKP","currencyDisplay":"name","signDisplay":"never"}
+rangeparts 0.000311267359101 7010.459	s/integer:0|s/decimal:,|s/fraction:00|c/literal:–|e/integer:7|e/group:.|e/integer:010|e/decimal:,|e/fraction:46|c/literal: |c/currency:Falkland-Pfund
+rangeparts -2 7683918933544020545269802125762193778n	s/integer:2|s/decimal:,|s/fraction:00|c/literal:–|e/integer:7|e/group:.|e/integer:683|e/group:.|e/integer:918|e/group:.|e/integer:933|e/group:.|e/integer:544|e/group:.|e/integer:020|e/group:.|e/integer:545|e/group:.|e/integer:269|e/group:.|e/integer:802|e/group:.|e/integer:125|e/group:.|e/integer:762|e/group:.|e/integer:193|e/group:.|e/integer:778|e/decimal:,|e/fraction:00|c/literal: |c/currency:Falkland-Pfund
+rangeparts 0 -0.00012416	s/integer:0|s/decimal:,|s/fraction:00|c/literal:–|e/integer:0|e/decimal:,|e/fraction:00|c/literal: |c/currency:Falkland-Pfund
+rangeparts -8 -19	s/integer:8|s/decimal:,|s/fraction:00|c/literal:–|e/integer:19|e/decimal:,|e/fraction:00|c/literal: |c/currency:Falkland-Pfund
+rangeparts 0 -19	s/integer:0|s/decimal:,|s/fraction:00|c/literal:–|e/integer:19|e/decimal:,|e/fraction:00|c/literal: |c/currency:Falkland-Pfund
+rangeparts "+714560227690520656.332165" 7978397567496	s/integer:714|s/group:.|s/integer:560|s/group:.|s/integer:227|s/group:.|s/integer:690|s/group:.|s/integer:520|s/group:.|s/integer:656|s/decimal:,|s/fraction:33|c/literal:–|e/integer:7|e/group:.|e/integer:978|e/group:.|e/integer:397|e/group:.|e/integer:567|e/group:.|e/integer:496|e/decimal:,|e/fraction:00|c/literal: |c/currency:Falkland-Pfund
+@number	en-GB	{"style":"unit","unit":"terabit-per-pound","unitDisplay":"short"}
+range "8367610742965910205" "8367610742965910205"	~8,367,610,742,965,910,205 Tb/lb
+range -78112872553 -78112872552.99619	-78,112,872,553 – -78,112,872,552.996 Tb/lb
+range 920173 4	920,173–4 Tb/lb
+range 8798957 920715.2	8,798,957–920,715.2 Tb/lb
+range 5684263.622698376 64194.11	5,684,263.623–64,194.11 Tb/lb
+range -2 -2	~-2 Tb/lb
+@number	de-AT	{"style":"percent","notation":"standard"}
+0.0000062928915	0 %
+-6	-600 %
+0.94607225	95 %
+97312076447	9 731 207 644 700 %
+584.487	58 449 %
+81n	8 100 %
+@number	en-GB	{"style":"currency","currency":"COP","currencyDisplay":"code"}
+-16	-COP 16
+305.5094	COP 306
+5948.604	COP 5,949
+584232.9	COP 584,233
+412611875	COP 412,611,875
+56899.34	COP 56,899
+@number	it	{"style":"unit","unit":"millimeter"}
+rangeparts 0 0.07970951076183491	s/integer:0|c/literal:-|e/integer:0|e/decimal:,|e/fraction:08|c/literal: |c/unit:mm
+rangeparts 5 5	c/approximatelySign:~|c/integer:5|c/literal: |c/unit:mm
+rangeparts 9499754 9499754	c/approximatelySign:~|c/integer:9|c/group:.|c/integer:499|c/group:.|c/integer:754|c/literal: |c/unit:mm
+rangeparts 9303.85 -492346444286544897n	s/integer:9303|s/decimal:,|s/fraction:85|c/literal:-|e/minusSign:-|e/integer:492|e/group:.|e/integer:346|e/group:.|e/integer:444|e/group:.|e/integer:286|e/group:.|e/integer:544|e/group:.|e/integer:897|c/literal: |c/unit:mm
+rangeparts -50304189831816154820513507864648349n 471347.2	s/minusSign:-|s/integer:50|s/group:.|s/integer:304|s/group:.|s/integer:189|s/group:.|s/integer:831|s/group:.|s/integer:816|s/group:.|s/integer:154|s/group:.|s/integer:820|s/group:.|s/integer:513|s/group:.|s/integer:507|s/group:.|s/integer:864|s/group:.|s/integer:648|s/group:.|s/integer:349|c/literal: - |e/integer:471|e/group:.|e/integer:347|e/decimal:,|e/fraction:2|c/literal: |c/unit:mm
+rangeparts 16 4888.39	s/integer:16|c/literal:-|e/integer:4888|e/decimal:,|e/fraction:39|c/literal: |c/unit:mm
+@number	pt-PT	{"style":"unit","unit":"byte","useGrouping":"always","trailingZeroDisplay":"stripIfInteger"}
+resolved	{"locale":"pt-PT","numberingSystem":"latn","style":"unit","unit":"byte","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"always","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"stripIfInteger"}
+range "-51287.3412696" -51287.33795990004	-51 287,341 - -51 287,338 byte
+range 8788891 1437402398707	8 788 891 - 1 437 402 398 707 byte
+range 491.0685 491.0685	~491,069 byte
+range 41913196 41913196	~41 913 196 byte
+range -6565610000000000 -6565610000000000	~-6 565 610 000 000 000 byte
+range 702757.9 702757.9	~702 757,9 byte
+@number	en-AU	{"style":"percent"}
+256000000000000	25,600,000,000,000,000%
+70426.7	7,042,670%
+6648638	664,863,800%
+-9968195048092	-996,819,504,809,200%
+-5.414720204283231	-541%
+7	700%
+@number	es-CO	{"style":"percent","maximumFractionDigits":0,"roundingMode":"halfCeil"}
+parts 612047	integer:61|group:.|integer:204|group:.|integer:700|percentSign:%
+parts 850.607	integer:85|group:.|integer:061|percentSign:%
+parts 213191.8	integer:21|group:.|integer:319|group:.|integer:180|percentSign:%
+parts 13	integer:1|group:.|integer:300|percentSign:%
+parts 2.5	integer:250|percentSign:%
+parts 4647591134n	integer:464|group:.|integer:759|group:.|integer:113|group:.|integer:400|percentSign:%
+@number	en-IN	{"style":"currency","currency":"CLP"}
+resolved	{"locale":"en-IN","numberingSystem":"latn","style":"currency","currency":"CLP","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts 2146.793	currency:CLP|literal: |integer:2|group:,|integer:147
+parts 0	currency:CLP|literal: |integer:0
+parts 0.0244628	currency:CLP|literal: |integer:0
+parts 7537575455985491	currency:CLP|literal: |integer:7|group:,|integer:53|group:,|integer:75|group:,|integer:75|group:,|integer:45|group:,|integer:59|group:,|integer:85|group:,|integer:491
+parts 479.53704	currency:CLP|literal: |integer:480
+parts 27.31887140995658	currency:CLP|literal: |integer:27
+@number	es-PE	{"style":"currency","currency":"CLP","currencySign":"accounting","signDisplay":"always","minimumIntegerDigits":4,"maximumFractionDigits":1,"minimumFractionDigits":1,"minimumSignificantDigits":4,"roundingMode":"trunc"}
+-18	-CLP 0,018.00
+43350	+CLP 43,350
+586.7147	+CLP 0,586.7147
+5535.999	+CLP 5,535.999
+9.465	+CLP 0,009.465
+21144307.18331	+CLP 21,144,307.18331
+@number	fr	{"style":"decimal","notation":"scientific"}
+6	6E0
+769280000000	7,693E11
+8	8E0
+1e21	1E21
+0	0E0
+2014121299682952234786n	2,014E21
+@number	fr-CH	{"style":"percent","useGrouping":"auto"}
+resolved	{"locale":"fr-CH","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+6751.159	675'116%
+-29864391070567405854163n	-2'986'439'107'056'740'585'416'300%
+-16	-1'600%
+"0118520829277007062333.6"	11'852'082'927'700'706'233'360%
+-1	-100%
+74998n	7'499'800%
+@number	es-MX	{"style":"percent","notation":"compact","compactDisplay":"short","minimumSignificantDigits":1,"roundingMode":"trunc"}
+-8	-800%
+1240.122	124.0122 k%
+33578.85	3.357885 M%
+"51038274585261246441864829050.33273476465485"	5,103,827,458,526,124,644.18 B%
+400000	40 M%
+"425650e17"	4,256,500,000,000 B%
+@number	es	{"style":"unit","unit":"terabyte-per-kilogram","unitDisplay":"short","signDisplay":"always","maximumFractionDigits":6,"minimumFractionDigits":3,"trailingZeroDisplay":"auto"}
+rangeparts -10 -1575.0016713	s/minusSign:-|s/integer:10|s/decimal:,|s/fraction:000|c/literal: - |e/minusSign:-|e/integer:1575|e/decimal:,|e/fraction:001671|c/literal: |c/unit:TB/kg
+rangeparts 0 0	c/approximatelySign:~|c/plusSign:+|c/integer:0|c/decimal:,|c/fraction:000|c/literal: |c/unit:TB/kg
+rangeparts 7622324n 7684712.126332442	s/plusSign:+|s/integer:7|s/group:.|s/integer:622|s/group:.|s/integer:324|s/decimal:,|s/fraction:000|c/literal: - |e/plusSign:+|e/integer:7|e/group:.|e/integer:684|e/group:.|e/integer:712|e/decimal:,|e/fraction:126332|c/literal: |c/unit:TB/kg
+rangeparts 9670.206 9670.206	c/approximatelySign:~|c/plusSign:+|c/integer:9670|c/decimal:,|c/fraction:206|c/literal: |c/unit:TB/kg
+rangeparts -20 13	s/minusSign:-|s/integer:20|s/decimal:,|s/fraction:000|c/literal: - |e/plusSign:+|e/integer:13|e/decimal:,|e/fraction:000|c/literal: |c/unit:TB/kg
+rangeparts 7 7	c/approximatelySign:~|c/plusSign:+|c/integer:7|c/decimal:,|c/fraction:000|c/literal: |c/unit:TB/kg
+@number	es-PE	{"style":"percent"}
+7	700%
+0.5	50%
+-20	-2,000%
+4610575351504159	461,057,535,150,415,900%
+1	100%
+87163.38	8,716,338%
+@number	fr-CH	{"style":"percent","notation":"engineering","maximumFractionDigits":0,"maximumSignificantDigits":3}
+2000000	200E6%
+-263596623	-26,4E9%
+-423533893643016228534134904884461812n	-42,4E36%
+763405.4	76,3E6%
+-0.0011162942495	-112E-3%
+-214.5834	-21,5E3%
+@number	es-AR	{"style":"percent","signDisplay":"negative","maximumSignificantDigits":2}
+resolved	{"locale":"es-AR","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"negative","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts 7	integer:700|percentSign:%
+parts 6.303385406809e-7	integer:0|decimal:,|fraction:000063|percentSign:%
+parts 7139938	integer:710|group:.|integer:000|group:.|integer:000|percentSign:%
+parts 53340000000000000	integer:5|group:.|integer:300|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000|percentSign:%
+parts 15	integer:1|group:.|integer:500|percentSign:%
+parts 56061.74	integer:5|group:.|integer:600|group:.|integer:000|percentSign:%
+@number	es-PE	{"style":"currency","currency":"PLN","currencyDisplay":"symbol","notation":"engineering"}
+resolved	{"locale":"es-PE","numberingSystem":"latn","style":"currency","currency":"PLN","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"engineering","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+range "+8369.51964898649580" -973841229.67	PLN 8.37E3 - -PLN 973.841E6
+range -3780895672222600 Infinity	-PLN 3.781E15 - PLN ∞
+range 9776556 9776556.008461758	~PLN 9.777E6
+range -490 -490	~-PLN 490E0
+range 14 14	~PLN 14E0
+range -0.6669 -0.6669	~-PLN 666.9E-3
+@number	de-CH	{"style":"currency","currency":"CLP","currencyDisplay":"symbol","notation":"compact"}
+parts -731857688639.96	minusSign:-|currency:CLP|literal: |integer:732|literal: |compact:Mrd.
+parts -608370000000000000	minusSign:-|currency:CLP|literal: |integer:608|group:'|integer:370|literal: |compact:Bio.
+parts 65940466641017993n	currency:CLP|literal: |integer:65|group:'|integer:940|literal: |compact:Bio.
+parts 721.365	currency:CLP|literal: |integer:721
+parts 121.5728	currency:CLP|literal: |integer:122
+parts 1.5	currency:CLP|literal: |integer:1|decimal:.|fraction:5
+@number	pt-BR	{"style":"percent","notation":"compact","compactDisplay":"short"}
+range 430159.9 5e-324	43 mi – 0,0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005%
+range 6859.597 0.000002346365181632	686 mil – 0,00023%
+range 0 0	~0%
+range 56000000000 30600.11	5,6 tri – 3,1 mi%
+range 2577960928001600 "43095059.0195578954"	257.796 tri – 4,3 bi%
+range 0.007636355254 32100000000000000	0,76–3.210.000 tri%
+@number	de	{"style":"percent","notation":"compact","numberingSystem":"limb","maximumFractionDigits":6,"maximumSignificantDigits":8}
+resolved	{"locale":"de","numberingSystem":"limb","style":"percent","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":8,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+-Infinity	-∞ %
+-98.2952649341742	-᥏᥎᥈᥏,᥋᥈᥌᥋ %
+9	᥏᥆᥆ %
+12	᥇᥈᥆᥆ %
+-Infinity	-∞ %
+1369.603915	᥇᥉᥌.᥏᥌᥆,᥉᥏ %
+@number	en-US	{"style":"decimal","minimumSignificantDigits":3}
+parts -9768046977040000	minusSign:-|integer:9|group:,|integer:768|group:,|integer:046|group:,|integer:977|group:,|integer:040|group:,|integer:000
+parts 8	integer:8|decimal:.|fraction:00
+parts 0	integer:0|decimal:.|fraction:00
+parts 957949.8	integer:957|group:,|integer:949|decimal:.|fraction:8
+parts 7	integer:7|decimal:.|fraction:00
+parts 535608.5	integer:535|group:,|integer:608|decimal:.|fraction:5
+@number	pt-BR	{"style":"currency","currency":"BYN"}
+range 55781653718 55781653718	~BYN 55.781.653.718,00
+range 0.0875901843433 12986371n	BYN 0,09–12.986.371,00
+range 0.99 0.9910585179851721	~BYN 0,99
+range -3132084089.4 -95826212221.5	-BYN 3.132.084.089,40–95.826.212.221,50
+range 10 10	~BYN 10,00
+range 11 11	~BYN 11,00
+@number	es	{"style":"unit","unit":"megabyte","unitDisplay":"long","maximumFractionDigits":4,"minimumFractionDigits":2}
+388541433	388.541.433,00 megabytes
+9824949255	9.824.949.255,00 megabytes
+-9516889832400000	-9.516.889.832.400.000,00 megabytes
+-1	-1,00 megabyte
+-711.1722570853666	-711,1723 megabytes
+-3061178572	-3.061.178.572,00 megabytes
+@number	en-AU	{"style":"unit","unit":"megabyte","unitDisplay":"short","notation":"compact","compactDisplay":"short","useGrouping":"auto","signDisplay":"exceptZero"}
+-19	-19 MB
+7	+7 MB
+30000000	+30M MB
+4602061	+4.6M MB
+11	+11 MB
+30000000000000	+30T MB
+@number	en-AU	{"style":"unit","unit":"byte","minimumFractionDigits":0}
+parts 12	integer:12|literal: |unit:byte
+parts "-53055979e3"	minusSign:-|integer:53|group:,|integer:055|group:,|integer:979|group:,|integer:000|literal: |unit:byte
+parts 0.007	integer:0|decimal:.|fraction:007|literal: |unit:byte
+parts 0.4272211486711953	integer:0|decimal:.|fraction:427|literal: |unit:byte
+parts 1	integer:1|literal: |unit:byte
+parts 2832930439	integer:2|group:,|integer:832|group:,|integer:930|group:,|integer:439|literal: |unit:byte
+@number	fr-CA	{"notation":"engineering","useGrouping":"min2","signDisplay":"always","roundingMode":"trunc"}
+parts 0.0095	plusSign:+|integer:9|decimal:,|fraction:5|exponentSeparator:E|exponentMinusSign:-|exponentInteger:3
+parts 294.4	plusSign:+|integer:294|decimal:,|fraction:4|exponentSeparator:E|exponentInteger:0
+parts 6325500000000	plusSign:+|integer:6|decimal:,|fraction:325|exponentSeparator:E|exponentInteger:12
+parts 400.169	plusSign:+|integer:400|decimal:,|fraction:169|exponentSeparator:E|exponentInteger:0
+parts 0	plusSign:+|integer:0|exponentSeparator:E|exponentInteger:0
+parts 1612358318622944	plusSign:+|integer:1|decimal:,|fraction:612|exponentSeparator:E|exponentInteger:15
+@number	it	{"style":"unit","unit":"meter-per-millisecond","unitDisplay":"short","notation":"compact","signDisplay":"always"}
+0	+0 m/ms
+7431.919	+7,4K m/ms
+0.8519009	+0,85 m/ms
+64769.22	+65K m/ms
+14	+14 m/ms
+559930.6	+560K m/ms
+@number	de	{"numberingSystem":"onao"}
+rangeparts -9 -9	c/approximatelySign:≈|c/minusSign:-|c/integer:𞗺
+rangeparts 0.12 0.12058830298499867	s/integer:𞗱|s/decimal:,|s/fraction:𞗲𞗳|c/literal:–|e/integer:𞗱|e/decimal:,|e/fraction:𞗲𞗳𞗲
+rangeparts 5 5	c/approximatelySign:≈|c/integer:𞗶
+rangeparts 6 781.9182	s/integer:𞗷|c/literal:–|e/integer:𞗸𞗹𞗲|e/decimal:,|e/fraction:𞗺𞗲𞗹
+rangeparts 502660.2 0.5	s/integer:𞗶𞗱𞗳|s/group:.|s/integer:𞗷𞗷𞗱|s/decimal:,|s/fraction:𞗳|c/literal:–|e/integer:𞗱|e/decimal:,|e/fraction:𞗶
+rangeparts 81757637000000000 81757637000000000	c/approximatelySign:≈|c/integer:𞗹𞗲|c/group:.|c/integer:𞗸𞗶𞗸|c/group:.|c/integer:𞗷𞗴𞗸|c/group:.|c/integer:𞗱𞗱𞗱|c/group:.|c/integer:𞗱𞗱𞗱|c/group:.|c/integer:𞗱𞗱𞗱
+@number	pt-PT	{"notation":"compact"}
+resolved	{"locale":"pt-PT","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+7300000000000000	7300 Bi
+93546.48	94 mil
+-66435.5752145	-66 mil
+0	0
+7669.421	7,7 mil
+79443.75	79 mil
+@number	it	{"style":"currency","currency":"USD","notation":"compact","compactDisplay":"short","signDisplay":"always","maximumFractionDigits":4}
+7649600000	+7,6496 Mld USD
+"-124534989.37982446135"	-124,535 Mln USD
+5	+5 USD
+4	+4 USD
+"792072684717191563843.6485089144658"	+792.072.684,7172 Bln USD
+41902.19	+41,9022K USD
+@number	fr	{"notation":"compact","compactDisplay":"short","maximumSignificantDigits":4}
+rangeparts 15 "604783771120053.72017801692948"	s/integer:15|c/literal:–|e/integer:604|e/decimal:,|e/fraction:8|e/literal: |e/compact:Bn
+rangeparts -Infinity -534740000000	s/minusSign:-|s/infinity:∞|c/literal: – |e/minusSign:-|e/integer:534|e/decimal:,|e/fraction:7|e/literal: |e/compact:Md
+rangeparts 0 0.005048863150582885	s/integer:0|c/literal:–|e/integer:0|e/decimal:,|e/fraction:005049
+rangeparts "919795592699509484236.3684" 380281.72974	s/integer:919|s/group: |s/integer:800|s/group: |s/integer:000|s/literal: |s/compact:Bn|c/literal: – |e/integer:380|e/decimal:,|e/fraction:3|e/literal: |e/compact:k
+rangeparts 9796 9796.008950512285	c/approximatelySign:≃|c/integer:9|c/decimal:,|c/fraction:796|c/literal: |c/compact:k
+rangeparts 494.6679 4304891886025	s/integer:494|s/decimal:,|s/fraction:7|c/literal:–|e/integer:4|e/decimal:,|e/fraction:305|e/literal: |e/compact:Bn
+@number	en-GB	{"style":"currency","currency":"CDF"}
+parts 0	currency:CDF|literal: |integer:0|decimal:.|fraction:00
+parts 48020560933	currency:CDF|literal: |integer:48|group:,|integer:020|group:,|integer:560|group:,|integer:933|decimal:.|fraction:00
+parts -78223945	minusSign:-|currency:CDF|literal: |integer:78|group:,|integer:223|group:,|integer:945|decimal:.|fraction:00
+parts 241.9966	currency:CDF|literal: |integer:242|decimal:.|fraction:00
+parts 256545927	currency:CDF|literal: |integer:256|group:,|integer:545|group:,|integer:927|decimal:.|fraction:00
+parts -188468093276n	minusSign:-|currency:CDF|literal: |integer:188|group:,|integer:468|group:,|integer:093|group:,|integer:276|decimal:.|fraction:00
+@number	en-AU	{"maximumFractionDigits":4,"roundingIncrement":50,"minimumFractionDigits":4}
+3000000000000	3,000,000,000,000.0000
+"+8841455290238389237.068546407064"	8,841,455,290,238,389,237.0700
+5028999125.797723	5,028,999,125.8000
+127588685503031	127,588,685,503,031.0000
+14834669874	14,834,669,874.0000
+-0	-0.0000
+@number	pt-BR	{"style":"unit","unit":"inch","unitDisplay":"narrow"}
+"1868650873846672.8101358e3"	1.868.650.873.846.672.810,136″
+3	3″
+-3803870	-3.803.870″
+93129325674.3623	93.129.325.674,362″
+22000	22.000″
+99000000000000	99.000.000.000.000″
+@number	en-AU	{"style":"percent","useGrouping":false}
+rangeparts 0 NaN	!RangeError: Invalid end : NaN
+rangeparts 0.5 -69500000	s/integer:50|s/percentSign:%|c/literal: – |e/minusSign:-|e/integer:6950000000|e/percentSign:%
+rangeparts 700000000000000000 673961000	s/integer:70000000000000000000|s/percentSign:%|c/literal: – |e/integer:67396100000|e/percentSign:%
+rangeparts 28779.12 4357393	s/integer:2877912|s/percentSign:%|c/literal: – |e/integer:435739300|e/percentSign:%
+rangeparts 51054.46 51054.46	c/approximatelySign:~|c/integer:5105446|c/percentSign:%
+rangeparts 99474311576000 99474311576000.02	s/integer:9947431157600000|s/percentSign:%|c/literal: – |e/integer:9947431157600002|e/percentSign:%
+@number	es-ES	{}
+parts 0	integer:0
+parts 260062186817714849689351n	integer:260|group:.|integer:062|group:.|integer:186|group:.|integer:817|group:.|integer:714|group:.|integer:849|group:.|integer:689|group:.|integer:351
+parts 852191723930610603652218354980n	integer:852|group:.|integer:191|group:.|integer:723|group:.|integer:930|group:.|integer:610|group:.|integer:603|group:.|integer:652|group:.|integer:218|group:.|integer:354|group:.|integer:980
+parts 397902343102918	integer:397|group:.|integer:902|group:.|integer:343|group:.|integer:102|group:.|integer:918
+parts 25.9801619787	integer:25|decimal:,|fraction:98
+parts 93081.7	integer:93|group:.|integer:081|decimal:,|fraction:7
+@number	de-AT	{"style":"currency","currency":"KWD","notation":"compact","signDisplay":"auto"}
+parts 987785237155n	integer:988|literal: |compact:Mrd.|literal: |currency:KWD
+parts 2362175000000	integer:2|decimal:,|fraction:4|literal: |compact:Bio.|literal: |currency:KWD
+parts -467	minusSign:-|currency:KWD|literal: |integer:467
+parts 1533.865	currency:KWD|literal: |integer:1534
+parts -403092055405.8	minusSign:-|integer:403|literal: |compact:Mrd.|literal: |currency:KWD
+parts 58506.48	currency:KWD|literal: |integer:58|group:.|integer:506
+@number	es-CO	{"style":"currency","currency":"KWD","currencyDisplay":"narrowSymbol","trailingZeroDisplay":"stripIfInteger"}
+resolved	{"locale":"es-CO","numberingSystem":"latn","style":"currency","currency":"KWD","currencyDisplay":"narrowSymbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":3,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"stripIfInteger"}
+parts 5812021	currency:KWD|literal: |integer:5|group:.|integer:812|group:.|integer:021
+parts 338147.8	currency:KWD|literal: |integer:338|group:.|integer:147|decimal:,|fraction:800
+parts 5660281	currency:KWD|literal: |integer:5|group:.|integer:660|group:.|integer:281
+parts "+7397690546365167987506.202662599540414"	currency:KWD|literal: |integer:7|group:.|integer:397|group:.|integer:690|group:.|integer:546|group:.|integer:365|group:.|integer:167|group:.|integer:987|group:.|integer:506|decimal:,|fraction:203
+parts 3116377.8709	currency:KWD|literal: |integer:3|group:.|integer:116|group:.|integer:377|decimal:,|fraction:871
+parts 0.003537454000582	currency:KWD|literal: |integer:0|decimal:,|fraction:004
+@number	es-419	{"style":"currency","currency":"QAR","currencyDisplay":"symbol","notation":"compact","useGrouping":"auto"}
+710.4565	QAR 710
+-130733630700	-QAR 131 mil M
+0.0000098158994	QAR 0.0000098
+1000	QAR 1 K
+6721	QAR 6.7 K
+-7	-QAR 7
+@number	es-CO	{}
+resolved	{"locale":"es-CO","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+208346.1	208.346,1
+-987531.9734033783	-987.531,973
+1507376812022003922n	1.507.376.812.022.003.922
+41499558229n	41.499.558.229
+64.4821489	64,482
+989.6753	989,675
+@number	es	{"style":"unit","unit":"gigabit-per-gigabyte","unitDisplay":"long","useGrouping":"min2","signDisplay":"exceptZero"}
+78073648800000000	+78.073.648.800.000.000 gigabits por gigabyte
+38941.98	+38.941,98 gigabits por gigabyte
+-0.6564854	-0,656 gigabits por gigabyte
+4	+4 gigabits por gigabyte
+20	+20 gigabits por gigabyte
+0.0049659	+0,005 gigabits por gigabyte
+@number	en-AU	{"style":"currency","currency":"ARS","currencyDisplay":"name","currencySign":"accounting","notation":"compact","compactDisplay":"short","signDisplay":"negative"}
+870588	871K Argentine pesos
+12	12 Argentine pesos
+-5	-5 Argentine pesos
+2.5	2.5 Argentine pesos
+11	11 Argentine pesos
+0.000022018008061967098	0.000022 Argentine pesos
+@number	es-MX	{"style":"unit","unit":"milliliter-per-acre","unitDisplay":"short","maximumFractionDigits":4}
+resolved	{"locale":"es-MX","numberingSystem":"latn","style":"unit","unit":"milliliter-per-acre","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":4,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+"-0243715178151680289"	-243,715,178,151,680,289 ml/ac
+Infinity	∞ ml/ac
+421.9637	421.9637 ml/ac
+3107480	3,107,480 ml/ac
+200000000000	200,000,000,000 ml/ac
+5773000000	5,773,000,000 ml/ac
+@number	es-US	{"style":"currency","currency":"JPY","currencyDisplay":"name","notation":"standard"}
+rangeparts 1 60366.7	s/integer:1|c/literal:-|e/integer:60|e/group:,|e/integer:367|c/literal: |c/currency:yenes japoneses
+rangeparts 0 "+107694902587815278117411515880.6781562275853305984"	s/integer:0|c/literal:-|e/integer:107|e/group:,|e/integer:694|e/group:,|e/integer:902|e/group:,|e/integer:587|e/group:,|e/integer:815|e/group:,|e/integer:278|e/group:,|e/integer:117|e/group:,|e/integer:411|e/group:,|e/integer:515|e/group:,|e/integer:881|c/literal: |c/currency:yenes japoneses
+rangeparts 2000000000 2000000000.00111	c/approximatelySign:~|c/integer:2|c/group:,|c/integer:000|c/group:,|c/integer:000|c/group:,|c/integer:000|c/literal: |c/currency:yenes japoneses
+rangeparts 0.00004 4	s/integer:0|c/literal:-|e/integer:4|c/literal: |c/currency:yenes japoneses
+rangeparts 97297244774.96805 NaN	!RangeError: Invalid end : NaN
+rangeparts 592190928579226500 592190928579226500	c/approximatelySign:~|c/integer:592|c/group:,|c/integer:190|c/group:,|c/integer:928|c/group:,|c/integer:579|c/group:,|c/integer:226|c/group:,|c/integer:500|c/literal: |c/currency:yenes japoneses
+@number	es-CL	{"style":"currency","currency":"CAD","currencyDisplay":"symbol","currencySign":"accounting","notation":"standard","maximumSignificantDigits":3}
+resolved	{"locale":"es-CL","numberingSystem":"latn","style":"currency","currency":"CAD","currencyDisplay":"symbol","currencySign":"accounting","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts 7684428414618239396412876453204n	currency:CAD|literal: |integer:7|group:.|integer:680|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000
+parts 37718392042.895	currency:CAD|literal: |integer:37|group:.|integer:700|group:.|integer:000|group:.|integer:000
+parts 9	currency:CAD|literal: |integer:9
+parts 83739.59142	currency:CAD|literal: |integer:83|group:.|integer:700
+parts 36095.73327881	currency:CAD|literal: |integer:36|group:.|integer:100
+parts 4675.899	currency:CAD|literal: |integer:4|group:.|integer:680
+@number	es-ES	{"style":"currency","currency":"CHF","currencyDisplay":"name"}
+parts 6136.252	integer:6136|decimal:,|fraction:25|literal: |currency:francos suizos
+parts 1000000	integer:1|group:.|integer:000|group:.|integer:000|decimal:,|fraction:00|literal: |currency:francos suizos
+parts 0	integer:0|decimal:,|fraction:00|literal: |currency:francos suizos
+parts "-3050524620846840938781743.603"	minusSign:-|integer:3|group:.|integer:050|group:.|integer:524|group:.|integer:620|group:.|integer:846|group:.|integer:840|group:.|integer:938|group:.|integer:781|group:.|integer:743|decimal:,|fraction:60|literal: |currency:francos suizos
+parts Infinity	infinity:∞|literal: |currency:francos suizos
+parts 0.0008274734071882	integer:0|decimal:,|fraction:00|literal: |currency:francos suizos
+@number	it	{"style":"unit","unit":"mile-per-millimeter","unitDisplay":"narrow","notation":"engineering","useGrouping":false}
+86447449100	86,447E9mi/mm
+4.17837784662e-7	417,838E-9mi/mm
+9	9E0mi/mm
+0.0000027135496490526735	2,714E-6mi/mm
+0	0E0mi/mm
+8600000000	8,6E9mi/mm
+@number	es-ES	{"signDisplay":"always","maximumFractionDigits":6,"minimumFractionDigits":4,"maximumSignificantDigits":6}
+rangeparts 86545420000000 0.0472	s/plusSign:+|s/integer:86|s/group:.|s/integer:545|s/group:.|s/integer:400|s/group:.|s/integer:000|s/group:.|s/integer:000|c/literal: - |e/plusSign:+|e/integer:0|e/decimal:,|e/fraction:0472
+rangeparts -18 19270784855082.8	s/minusSign:-|s/integer:18|c/literal: - |e/plusSign:+|e/integer:19|e/group:.|e/integer:270|e/group:.|e/integer:800|e/group:.|e/integer:000|e/group:.|e/integer:000
+rangeparts -7.194 -7.194	c/approximatelySign:~|c/minusSign:-|c/integer:7|c/decimal:,|c/fraction:194
+rangeparts 2 922.5253	s/plusSign:+|s/integer:2|c/literal: - |e/plusSign:+|e/integer:922|e/decimal:,|e/fraction:525
+rangeparts 5630.211 5630.211	c/approximatelySign:~|c/plusSign:+|c/integer:5630|c/decimal:,|c/fraction:21
+rangeparts 555893.9904110216 987772.3	s/plusSign:+|s/integer:555|s/group:.|s/integer:894|c/literal: - |e/plusSign:+|e/integer:987|e/group:.|e/integer:772
+@number	es-419	{"style":"unit","unit":"fahrenheit-per-gallon","unitDisplay":"long","signDisplay":"exceptZero"}
+range 431.8337 431.8351938238597	+431.834 - +431.835 grados Fahrenheit por galón
+range 1192585874190100 1192585874190100	~+1,192,585,874,190,100 grados Fahrenheit por galón
+range -0.0542208 0.005	-0.054 - +0.005 grados Fahrenheit por galón
+range -8 -7.997662906695635	-8 - -7.998 grados Fahrenheit por galón
+range 17 0.000002084	+17 - 0 grados Fahrenheit por galón
+range -532757000891150 -532757000891150	~-532,757,000,891,150 grados Fahrenheit por galón
+@number	de	{}
+-20	-20
+-6856580000	-6.856.580.000
+5.5353408454	5,535
+-134887710533.7	-134.887.710.533,7
+110700000	110.700.000
+0.5	0,5
+@number	es-CO	{"style":"currency","currency":"COP","currencySign":"accounting","notation":"compact","compactDisplay":"long"}
+parts -590.3558597700425	minusSign:-|currency:$|literal: |integer:590
+parts 12	currency:$|literal: |integer:12
+parts 8453.663	currency:$|integer:8|decimal:,|fraction:5|literal: |compact:K
+parts 0.564107225	currency:$|literal: |integer:0|decimal:,|fraction:56
+parts 644616.4	currency:$|integer:645|literal: |compact:k
+parts -21000000000000000	minusSign:-|currency:$|integer:21|group:.|integer:000|literal: |compact:B
+@number	en-US	{"notation":"compact"}
+range 19 19.00408957617132	~19
+range 4140749.818951684 4140749.818951684	~4.1M
+range -18 0.087310088573844	-18 – 0.087
+range 800 -5551310	800–-5.6M
+range 967925.1 4093700000	968K – 4.1B
+range -14 34305742774781.844	-14 – 34T
+@number	en-GB	{"style":"percent","notation":"standard","useGrouping":false,"signDisplay":"negative","maximumFractionDigits":0,"roundingMode":"expand"}
+resolved	{"locale":"en-GB","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":false,"notation":"standard","signDisplay":"negative","roundingIncrement":1,"roundingMode":"expand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+rangeparts 6304.043 "-906478001375941085776.21221414009638818253708"	s/integer:630405|s/percentSign:%|c/literal: – |e/minusSign:-|e/integer:90647800137594108577622|e/percentSign:%
+rangeparts 3604938.643635015 4796160	s/integer:360493865|s/percentSign:%|c/literal: – |e/integer:479616000|e/percentSign:%
+rangeparts 85987.03 85987.03923884509	s/integer:8598703|s/percentSign:%|c/literal: – |e/integer:8598704|e/percentSign:%
+rangeparts 2779.16 2779.16	c/approximatelySign:~|c/integer:277916|c/percentSign:%
+rangeparts 93630000000 93630000000	c/approximatelySign:~|c/integer:9363000000000|c/percentSign:%
+rangeparts 16 16	c/approximatelySign:~|c/integer:1600|c/percentSign:%
+@number	en-CA	{"style":"unit","unit":"day-per-fahrenheit","notation":"compact","compactDisplay":"long","signDisplay":"auto"}
+resolved	{"locale":"en-CA","numberingSystem":"latn","style":"unit","unit":"day-per-fahrenheit","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"long","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+range 939108012000000000 551.1209	939,108 trillion – 551 days/°F
+range 1 901554466013256.5	1–902 trillion days/°F
+range -Infinity -7n	-∞ – -7 days/°F
+range -470318600 -470318600	~-470 million days/°F
+range 380000000 0.000004012103264743	380 million – 0.000004 days/°F
+range 35797760 35797760.006759934	~36 million days/°F
+@number	en	{"numberingSystem":"arabext","maximumSignificantDigits":3,"roundingMode":"halfFloor"}
+resolved	{"locale":"en","numberingSystem":"arabext","style":"decimal","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfFloor","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+7708885258882927529762014562258118355290n	۷٬۷۱۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰
+265.755306	۲۶۶
+-341667.25872	‎-‎۳۴۲٬۰۰۰
+2263555097571641	۲٬۲۶۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰
+-5625223233742369846081947893899095799n	‎-‎۵٬۶۳۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰
+56469883	۵۶٬۵۰۰٬۰۰۰
+@number	en-AU	{}
+resolved	{"locale":"en-AU","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts 9.928829823208e-8	integer:0
+parts -940000	minusSign:-|integer:940|group:,|integer:000
+parts "6771"	integer:6|group:,|integer:771
+parts "9564703792524090466299558075"	integer:9|group:,|integer:564|group:,|integer:703|group:,|integer:792|group:,|integer:524|group:,|integer:090|group:,|integer:466|group:,|integer:299|group:,|integer:558|group:,|integer:075
+parts 881.1012	integer:881|decimal:.|fraction:101
+parts 92130.38	integer:92|group:,|integer:130|decimal:.|fraction:38
+@number	es-ES	{"style":"currency","currency":"ANG","currencyDisplay":"narrowSymbol","currencySign":"accounting","signDisplay":"always","minimumIntegerDigits":5}
+resolved	{"locale":"es-ES","numberingSystem":"latn","style":"currency","currency":"ANG","currencyDisplay":"narrowSymbol","currencySign":"accounting","minimumIntegerDigits":5,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"always","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+99552.71	+99.552,71 ANG
+NaN	+NaN ANG
+7848.84	+07.848,84 ANG
+972143760000000000	+972.143.760.000.000.000,00 ANG
+-13	-00.013,00 ANG
+5840436	+5.840.436,00 ANG
+@number	es-US	{"style":"unit","unit":"week","unitDisplay":"long","signDisplay":"negative","maximumSignificantDigits":4}
+resolved	{"locale":"es-US","numberingSystem":"latn","style":"unit","unit":"week","unitDisplay":"long","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":4,"useGrouping":"auto","notation":"standard","signDisplay":"negative","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts 10	integer:10|literal: |unit:semanas
+parts 1620238	integer:1|group:,|integer:620|group:,|integer:000|literal: |unit:semanas
+parts 6870895	integer:6|group:,|integer:871|group:,|integer:000|literal: |unit:semanas
+parts 0.884192995	integer:0|decimal:.|fraction:8842|literal: |unit:semanas
+parts "40256270233723560.141"	integer:40|group:,|integer:260|group:,|integer:000|group:,|integer:000|group:,|integer:000|group:,|integer:000|literal: |unit:semanas
+parts 8330000000000	integer:8|group:,|integer:330|group:,|integer:000|group:,|integer:000|group:,|integer:000|literal: |unit:semanas
+@number	es-MX	{"maximumFractionDigits":3,"minimumFractionDigits":3}
+range 856978.4 444891.4	856,978.400-444,891.400
+range 0.005 0.011917589416809862	0.005-0.012
+range 407.4616 407.4616	~407.462
+range 4350861370 81765.61	4,350,861,370.000-81,765.610
+range 57.5785 9483107544514	57.579-9,483,107,544,514.000
+range 2.73218090834009e-8 2.73218090834009e-8	~0.000
+@number	es	{"notation":"compact","compactDisplay":"long","useGrouping":false}
+411.4552	411
+6504235610155	6,5 billones
+248.2172	248
+-94041131948775668934n	-94041132 billones
+875004.5	875 mil
+-2	-2
+@number	it	{"notation":"compact"}
+parts 0	integer:0
+parts 950191559002591500	integer:950|group:.|integer:192|literal: |compact:Bln
+parts 0.000004633689368	integer:0|decimal:,|fraction:0000046
+parts 747087960583.33	integer:747|literal: |compact:Mld
+parts "1674831216643159390077363191.916816139146575814452"	integer:1|group:.|integer:674|group:.|integer:831|group:.|integer:216|group:.|integer:643|group:.|integer:159|literal: |compact:Bln
+parts -1022088221	minusSign:-|integer:1|literal: |compact:Mld
+@number	de-AT	{"style":"currency","currency":"INR","notation":"compact"}
+resolved	{"locale":"de-AT","numberingSystem":"latn","style":"currency","currency":"INR","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+8	₹ 8
+72.141116	₹ 72
+12	₹ 12
+9600	₹ 9600
+9999.5	₹ 10.000
+9499.754	₹ 9500
+@number	en-AU	{"style":"currency","currency":"VUV","notation":"engineering","signDisplay":"auto","roundingMode":"halfCeil","roundingPriority":"lessPrecision"}
+range 9 9.00005548111153	~VUV 9e0
+range 6677.424 6677.424	~VUV 6.677e3
+range 3.617985e-7 0.009967317333009613	VUV 361.799e-9 – 9.967e-3
+range Infinity -962310	VUV∞ – -VUV 962.31e3
+range 264.3384 16	VUV 264.338e0 – 16e0
+range 92002882757548368453590161205330n -916109082000000	VUV 92.003e30 – -VUV 916.109e12
+@number	es	{"style":"percent"}
+17	1700 %
+88000	8.800.000 %
+19	1900 %
+97601000000000	9.760.100.000.000.000 %
+1000000000	100.000.000.000 %
+1000000	100.000.000 %
+@number	en-GB	{"style":"percent"}
+resolved	{"locale":"en-GB","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+616900000000000000	61,690,000,000,000,000,000%
+275593.9	27,559,390%
+-0.0004	-0%
+2371410	237,141,000%
+6	600%
+"7840957071319412"	784,095,707,131,941,200%
+@number	es	{"style":"unit","unit":"petabyte","unitDisplay":"long","notation":"compact","compactDisplay":"short"}
+resolved	{"locale":"es","numberingSystem":"latn","style":"unit","unit":"petabyte","unitDisplay":"long","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+-3	-3 petabytes
+2693977240000000	2694 B petabytes
+-68.74154353	-69 petabytes
+13111761457917n	13 B petabytes
+1096177782545018309379n	1.096.177.783 B petabytes
+9452790306033136	9453 B petabytes
+@number	es-ES	{"style":"percent","signDisplay":"always"}
+rangeparts 7339 2068247650	c/plusSign:+|s/integer:733|s/group:.|s/integer:900|c/literal:-|e/integer:206|e/group:.|e/integer:824|e/group:.|e/integer:765|e/group:.|e/integer:000|c/literal: |c/percentSign:%
+rangeparts 0 -9	s/plusSign:+|s/integer:0|s/literal: |s/percentSign:%|c/literal: - |e/minusSign:-|e/integer:900|e/literal: |e/percentSign:%
+rangeparts -13 0.00002680548921347633	s/minusSign:-|s/integer:1300|s/literal: |s/percentSign:%|c/literal: - |e/plusSign:+|e/integer:0|e/literal: |e/percentSign:%
+rangeparts -9 2	s/minusSign:-|s/integer:900|s/literal: |s/percentSign:%|c/literal: - |e/plusSign:+|e/integer:200|e/literal: |e/percentSign:%
+rangeparts "820844416640753676040322681.631779734" 4540890.7	c/plusSign:+|s/integer:82|s/group:.|s/integer:084|s/group:.|s/integer:441|s/group:.|s/integer:664|s/group:.|s/integer:075|s/group:.|s/integer:367|s/group:.|s/integer:604|s/group:.|s/integer:032|s/group:.|s/integer:268|s/group:.|s/integer:163|c/literal:-|e/integer:454|e/group:.|e/integer:089|e/group:.|e/integer:070|c/literal: |c/percentSign:%
+rangeparts 1e-7 1e-7	c/approximatelySign:~|c/plusSign:+|c/integer:0|c/literal: |c/percentSign:%
+@number	es-PE	{"signDisplay":"negative"}
+range 7566.108 7566.108	~7,566.108
+range 93569113.830025 93569113.83211553	93,569,113.83-93,569,113.832
+range -11739729574987.22 -11739729574987.22	~-11,739,729,574,987.22
+range -14000000000000000 -14000000000000000	~-14,000,000,000,000,000
+range 1 0	1-0
+range 77348538386594 77348538386594.02	77,348,538,386,594-77,348,538,386,594.02
+@number	it	{}
+resolved	{"locale":"it","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+range -4 "4736595016563148676.613128912572966242905227"	-4 - 4.736.595.016.563.148.676,613
+range 971599988000000 971599988000000	~971.599.988.000.000
+range 0.039880382497 8689224	0,04-8.689.224
+range 999342.862699 -2	999.342,863--2
+range -0.00052325143 -0.00052325143	~-0,001
+range 685300.7 685300.7	~685.300,7
+@number	en-US	{"style":"currency","currency":"CLP","notation":"compact","useGrouping":"min2"}
+"323770655710378380.093394786721211"	CLP 323,771T
+87925400694000	CLP 88T
+5568025279	CLP 5.6B
+96467.19305452312	CLP 96K
+664800	CLP 665K
+-0	-CLP 0
+@number	pt-PT	{"style":"unit","unit":"minute"}
+362937117174130	362 937 117 174 130 min
+8146737	8 146 737 min
+18410000000	18 410 000 000 min
+-0.0000089488145582	-0 min
+"-2073058855424950486567.4632236130560037610204796"	-2 073 058 855 424 950 486 567,463 min
+66.9359	66,936 min
+@number	it	{"style":"unit","unit":"gallon","unitDisplay":"short"}
+resolved	{"locale":"it","numberingSystem":"latn","style":"unit","unit":"gallon","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+454130238494175200	454.130.238.494.175.200 gal
+88242716845.8	88.242.716.845,8 gal
+0	0 gal
+1.005	1,005 gal
+13	13 gal
+0.000039949091	0 gal
+@number	en-IN	{"style":"unit","unit":"celsius","unitDisplay":"narrow","notation":"scientific"}
+9	9E0°C
+1896.863	1.897E3°C
+1.8137e-7	1.814E-7°C
+Infinity	∞°C
+85006613	8.501E7°C
+23734.45	2.373E4°C
+@number	es-AR	{"style":"percent","notation":"compact","compactDisplay":"long","useGrouping":"auto"}
+rangeparts "0104735815863236918493871" 201000000	s/integer:10|s/group:.|s/integer:473|s/group:.|s/integer:581|s/group:.|s/integer:586|s/group:.|s/integer:324|s/literal: |s/compact:billones|c/literal: - |e/integer:20|e/literal: |e/compact:mil millones|c/unit:%
+rangeparts 5418271551887441 -6000	s/integer:541|s/group:.|s/integer:827|s/literal: |s/compact:billones|c/literal: - |e/minusSign:-|e/integer:600|e/literal: |e/compact:mil|c/unit:%
+rangeparts 9 2	s/integer:900|c/literal:-|e/integer:200|c/unit:%
+rangeparts 75427542192834 75427542192834	c/approximatelySign:~|c/integer:7543|c/literal: |c/compact:billones|c/unit:%
+rangeparts 7830620000000 7830620000000	c/approximatelySign:~|c/integer:783|c/literal: |c/compact:billones|c/unit:%
+rangeparts 794524277107191039237430104n 720625.426025521	s/integer:79|s/group:.|s/integer:452|s/group:.|s/integer:427|s/group:.|s/integer:710|s/group:.|s/integer:719|s/group:.|s/integer:104|s/literal: |s/compact:billones|c/literal: - |e/integer:72|e/literal: |e/compact:millones|c/unit:%
+@number	en-AU	{"style":"currency","currency":"GBP","currencyDisplay":"name","currencySign":"accounting","notation":"compact"}
+resolved	{"locale":"en-AU","numberingSystem":"latn","style":"currency","currency":"GBP","currencyDisplay":"name","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+238196.8	238K British pounds
+25	25 British pounds
+-46.911	-47 British pounds
+-Infinity	-∞ British pounds
+5	5 British pounds
+7	7 British pounds
+@number	es-CO	{}
+resolved	{"locale":"es-CO","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+rangeparts 426.6692 426.6692	c/approximatelySign:~|c/integer:426|c/decimal:,|c/fraction:669
+rangeparts 146433573.22659 146433573.22659	c/approximatelySign:~|c/integer:146|c/group:.|c/integer:433|c/group:.|c/integer:573|c/decimal:,|c/fraction:227
+rangeparts -166556384723000 -166556384723000	c/approximatelySign:~|c/minusSign:-|c/integer:166|c/group:.|c/integer:556|c/group:.|c/integer:384|c/group:.|c/integer:723|c/group:.|c/integer:000
+rangeparts -964917600000000000 48470.7538891	s/minusSign:-|s/integer:964|s/group:.|s/integer:917|s/group:.|s/integer:600|s/group:.|s/integer:000|s/group:.|s/integer:000|s/group:.|s/integer:000|c/literal: - |e/integer:48|e/group:.|e/integer:470|e/decimal:,|e/fraction:754
+rangeparts 1.7976931348623157e308 1.7976931348623157e+308	c/approximatelySign:~|c/integer:179|c/group:.|c/integer:769|c/group:.|c/integer:313|c/group:.|c/integer:486|c/group:.|c/integer:231|c/group:.|c/integer:570|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000|c/group:.|c/integer:000
+rangeparts 0.5670599456718 0.5670599456718	c/approximatelySign:~|c/integer:0|c/decimal:,|c/fraction:567
+@number	es-US	{"style":"percent","notation":"engineering","useGrouping":"always"}
+11443.83	1E6%
+-7	-700E0%
+-8.32999088024e-7	-83E-6%
+287862	29E6%
+387582	39E6%
+71336.07	7E6%
+@number	en-US	{"style":"unit","unit":"liter-per-megabyte","unitDisplay":"long","notation":"standard"}
+893.4714	893.471 liters per megabyte
+-73384.37256124	-73,384.373 liters per megabyte
+-72621.22740585687	-72,621.227 liters per megabyte
+4935233	4,935,233 liters per megabyte
+999.95	999.95 liters per megabyte
+0.0000305874073179	0 liters per megabyte
+@number	es-PE	{"style":"currency","currency":"PHP","currencyDisplay":"symbol","currencySign":"accounting","notation":"compact","compactDisplay":"short","maximumFractionDigits":1}
+resolved	{"locale":"es-PE","numberingSystem":"latn","style":"currency","currency":"PHP","currencyDisplay":"symbol","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":1,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+range 89025.3 89025.3	~PHP 89 K
+range 11 -2025.33	PHP 11 - -PHP 2 K
+range 856062600 27688452563931	PHP 856.1 M - PHP 27.7 B
+range 86.0059 86.0114399132599	~PHP 86
+range -12 -11.994832609969205	~-PHP 12
+range 8 NaN	!RangeError: Invalid end : NaN
+@number	en-AU	{"notation":"compact"}
+36514.5	37K
+33112.12	33K
+4571452263257.667	4.6T
+0	0
+7218011.8841705	7.2M
+NaN	NaN
+@number	pt-PT	{"style":"currency","currency":"PTE","currencyDisplay":"code","minimumIntegerDigits":4}
+6	0006$00 PTE
+12883492725023934112703211924672585581n	12,883,492,725,023,934,112,703,211,924,672,585,581$00 PTE
+-0.000003949082275279	-0000$00 PTE
+62872.93393	62,872$93 PTE
+Infinity	∞ PTE
+-11	-0011$00 PTE
+@number	en-AU	{"style":"unit","unit":"kilobyte-per-week","notation":"compact","compactDisplay":"short","useGrouping":"always","signDisplay":"always"}
+resolved	{"locale":"en-AU","numberingSystem":"latn","style":"unit","unit":"kilobyte-per-week","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"always","notation":"compact","compactDisplay":"short","signDisplay":"always","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+rangeparts 4262933 4262933	c/approximatelySign:~|c/plusSign:+|c/integer:4|c/decimal:.|c/fraction:3|c/compact:M|c/literal: |c/unit:kB/w
+rangeparts 28628880707888284 1191.76	s/plusSign:+|s/integer:28|s/group:,|s/integer:629|s/compact:T|c/literal: – |e/plusSign:+|e/integer:1|e/decimal:.|e/fraction:2|e/compact:K|c/literal: |c/unit:kB/w
+rangeparts 20000 1000	c/plusSign:+|s/integer:20|c/literal:–|e/integer:1|c/compact:K|c/literal: |c/unit:kB/w
+rangeparts 10 10	c/approximatelySign:~|c/plusSign:+|c/integer:10|c/literal: |c/unit:kB/w
+rangeparts -2421583203334.15 -2421583203334.15	c/approximatelySign:~|c/minusSign:-|c/integer:2|c/decimal:.|c/fraction:4|c/compact:T|c/literal: |c/unit:kB/w
+rangeparts -17 -17	c/approximatelySign:~|c/minusSign:-|c/integer:17|c/literal: |c/unit:kB/w
+@number	es	{"style":"currency","currency":"IQD","currencyDisplay":"symbol","currencySign":"accounting"}
+resolved	{"locale":"es","numberingSystem":"latn","style":"currency","currency":"IQD","currencyDisplay":"symbol","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+1	1 IQD
+6.36	6 IQD
+0.0000059	0 IQD
+-14	-14 IQD
+820000000	820.000.000 IQD
+-2.48e-7	-0 IQD
+@number	pt-BR	{"style":"currency","currency":"INR","currencyDisplay":"code","maximumFractionDigits":4,"maximumSignificantDigits":2,"minimumSignificantDigits":2}
+resolved	{"locale":"pt-BR","numberingSystem":"latn","style":"currency","currency":"INR","currencyDisplay":"code","currencySign":"standard","minimumIntegerDigits":1,"minimumSignificantDigits":2,"maximumSignificantDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+37315646617846830	INR 37.000.000.000.000.000
+9240465	INR 9.200.000
+5.5571600725129e-7	INR 0,00000056
+-13	-INR 13
+516020361870	INR 520.000.000.000
+0	INR 0,0
+@number	es-US	{"style":"unit","unit":"milliliter-per-kilobyte","unitDisplay":"narrow","maximumFractionDigits":6,"minimumFractionDigits":3,"minimumSignificantDigits":3,"roundingMode":"floor"}
+resolved	{"locale":"es-US","numberingSystem":"latn","style":"unit","unit":"milliliter-per-kilobyte","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumSignificantDigits":3,"maximumSignificantDigits":21,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"floor","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+984.891	984.891ml/kB
+-447.383246	-447.383246ml/kB
+2	2.00ml/kB
+-244078208370309422746091101003299n	-244,078,208,370,309,422,747,000,000,000,000ml/kB
+41521.78	41,521.78ml/kB
+695	695ml/kB
+@number	en-IN	{"style":"currency","currency":"MVR","currencyDisplay":"narrowSymbol"}
+parts -353174166158888n	minusSign:-|currency:MVR|literal: |integer:35|group:,|integer:31|group:,|integer:74|group:,|integer:16|group:,|integer:61|group:,|integer:58|group:,|integer:888|decimal:.|fraction:00
+parts 15584.45	currency:MVR|literal: |integer:15|group:,|integer:584|decimal:.|fraction:45
+parts 872377460129362.5	currency:MVR|literal: |integer:87|group:,|integer:23|group:,|integer:77|group:,|integer:46|group:,|integer:01|group:,|integer:29|group:,|integer:362|decimal:.|fraction:50
+parts 40187.573931	currency:MVR|literal: |integer:40|group:,|integer:187|decimal:.|fraction:57
+parts -542000000000000	minusSign:-|currency:MVR|literal: |integer:54|group:,|integer:20|group:,|integer:00|group:,|integer:00|group:,|integer:00|group:,|integer:00|group:,|integer:000|decimal:.|fraction:00
+parts 268283018770n	currency:MVR|literal: |integer:2|group:,|integer:68|group:,|integer:28|group:,|integer:30|group:,|integer:18|group:,|integer:770|decimal:.|fraction:00
+@number	en	{"style":"currency","currency":"KWD","useGrouping":"always","signDisplay":"negative","minimumSignificantDigits":2}
+resolved	{"locale":"en","numberingSystem":"latn","style":"currency","currency":"KWD","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumSignificantDigits":2,"maximumSignificantDigits":21,"useGrouping":"always","notation":"standard","signDisplay":"negative","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+914300.7	KWD 914,300.7
+66579.41	KWD 66,579.41
+125.0285	KWD 125.0285
+27332.9	KWD 27,332.9
+Infinity	KWD∞
+85955500000000000	KWD 85,955,500,000,000,000
+@number	en-IN	{"style":"currency","currency":"CHF","currencySign":"accounting","useGrouping":"min2","signDisplay":"always","numberingSystem":"arabext"}
+resolved	{"locale":"en-IN","numberingSystem":"arabext","style":"currency","currency":"CHF","currencyDisplay":"symbol","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"min2","notation":"standard","signDisplay":"always","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+-649895784819141	(CHF ۶۴۹٬۸۹۵٬۷۸۴٬۸۱۹٬۱۴۱٫۰۰)
+0.002404928	‎+‎CHF ۰٫۰۰
+0	‎+‎CHF ۰٫۰۰
+-0.0053463699855703	(CHF ۰٫۰۱)
+1e21	‎+‎CHF ۱٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰٫۰۰
+-75	(CHF ۷۵٫۰۰)
+@number	en-CA	{}
+resolved	{"locale":"en-CA","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+3722564	3,722,564
+26925055500827765524207333328n	26,925,055,500,827,765,524,207,333,328
+9.119e-8	0
+2684	2,684
+273809672815	273,809,672,815
+1.400257533164	1.4
+@number	en-CA	{"style":"unit","unit":"kilogram-per-kilogram","unitDisplay":"narrow","notation":"compact","compactDisplay":"long","signDisplay":"exceptZero"}
+resolved	{"locale":"en-CA","numberingSystem":"latn","style":"unit","unit":"kilogram-per-kilogram","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"long","signDisplay":"exceptZero","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+rangeparts 45.78 45.78533098509444	c/approximatelySign:~|c/plusSign:+|c/integer:46|c/unit:kg/kg
+rangeparts -152802745160000 -152802745160000	c/approximatelySign:~|c/minusSign:-|c/integer:153|c/literal: |c/compact:trillion|c/unit:kg/kg
+rangeparts -44848971846388490 718785.4	s/minusSign:-|s/integer:44|s/group:,|s/integer:849|s/literal: |s/compact:trillion|c/literal: – |e/plusSign:+|e/integer:719|e/literal: |e/compact:thousand|c/unit:kg/kg
+rangeparts -33436.70038943 -33436.70038943	c/approximatelySign:~|c/minusSign:-|c/integer:33|c/literal: |c/compact:thousand|c/unit:kg/kg
+rangeparts -459375.1467711 -459375.1433334298	c/approximatelySign:~|c/minusSign:-|c/integer:459|c/literal: |c/compact:thousand|c/unit:kg/kg
+rangeparts 20 20.00067901180023	c/approximatelySign:~|c/plusSign:+|c/integer:20|c/unit:kg/kg
+@number	en-US	{"notation":"compact","compactDisplay":"long","minimumIntegerDigits":1,"maximumFractionDigits":3,"minimumFractionDigits":1,"minimumSignificantDigits":3}
+parts 93438540223658720	integer:93|group:,|integer:438|decimal:.|fraction:54022365872|literal: |compact:trillion
+parts "+2421574029925828810"	integer:2|group:,|integer:421|group:,|integer:574|decimal:.|fraction:02992582881|literal: |compact:trillion
+parts "+1.5762617905"	integer:1|decimal:.|fraction:5762617905
+parts -7	minusSign:-|integer:7|decimal:.|fraction:00
+parts 3594703842140340753215487585n	integer:3|group:,|integer:594|group:,|integer:703|group:,|integer:842|group:,|integer:140|group:,|integer:340|decimal:.|fraction:75322|literal: |compact:trillion
+parts 6646200000000	integer:6|decimal:.|fraction:6462|literal: |compact:trillion
+@number	fr	{"notation":"scientific","useGrouping":"min2","numberingSystem":"olck"}
+214309	᱒,᱑᱔᱓E᱕
+5e-324	᱕E-᱓᱒᱔
+44861.43	᱔,᱔᱘᱖E᱔
+6277054	᱖,᱒᱗᱗E᱖
+-4	-᱔E᱐
+2052.082	᱒,᱐᱕᱒E᱓
+@number	en	{"style":"currency","currency":"AWG","currencyDisplay":"name","currencySign":"accounting"}
+1260.085681728348	1,260.09 Aruban florin
+11076.27	11,076.27 Aruban florin
+914977340000000000	914,977,340,000,000,000.00 Aruban florin
+284847.2	284,847.20 Aruban florin
+-56778034.278	-56,778,034.28 Aruban florin
+14	14.00 Aruban florin
+@number	es-US	{"style":"currency","currency":"MXN","notation":"scientific","useGrouping":false}
+resolved	{"locale":"es-US","numberingSystem":"latn","style":"currency","currency":"MXN","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":false,"notation":"scientific","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0.5	MXN 5E-1
+997984	MXN 9.98E5
+16	MXN 1.6E1
+-14	-MXN 1.4E1
+1110.866588159	MXN 1.111E3
+0.0000029352585	MXN 2.935E-6
+@number	it	{"style":"unit","unit":"yard-per-petabyte","unitDisplay":"long","signDisplay":"auto"}
+rangeparts 119.529 15927015678859	s/integer:119|s/decimal:,|s/fraction:529|c/literal:-|e/integer:15|e/group:.|e/integer:927|e/group:.|e/integer:015|e/group:.|e/integer:678|e/group:.|e/integer:859|c/literal: |c/unit:iarde al petabyte
+rangeparts 1.005 1.0117791162647842	s/integer:1|s/decimal:,|s/fraction:005|c/literal:-|e/integer:1|e/decimal:,|e/fraction:012|c/literal: |c/unit:iarde al petabyte
+rangeparts 505209482900000 0	s/integer:505|s/group:.|s/integer:209|s/group:.|s/integer:482|s/group:.|s/integer:900|s/group:.|s/integer:000|c/literal:-|e/integer:0|c/literal: |c/unit:iarde al petabyte
+rangeparts 34527491870000000 34527491870000000	c/approximatelySign:~|c/integer:34|c/group:.|c/integer:527|c/group:.|c/integer:491|c/group:.|c/integer:870|c/group:.|c/integer:000|c/group:.|c/integer:000|c/literal: |c/unit:iarde al petabyte
+rangeparts "-6190.0777051863484" "-6190.0777051863484"	c/approximatelySign:~|c/minusSign:-|c/integer:6190|c/decimal:,|c/fraction:078|c/literal: |c/unit:iarde al petabyte
+rangeparts -Infinity -98498335385500000	s/minusSign:-|s/infinity:∞|c/literal: - |e/minusSign:-|e/integer:98|e/group:.|e/integer:498|e/group:.|e/integer:335|e/group:.|e/integer:385|e/group:.|e/integer:500|e/group:.|e/integer:000|c/literal: |c/unit:iarde al petabyte
+@number	es	{"style":"unit","unit":"inch","unitDisplay":"long","useGrouping":false}
+resolved	{"locale":"es","numberingSystem":"latn","style":"unit","unit":"inch","unitDisplay":"long","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":false,"notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+6666732000000	6666732000000 pulgadas
+0.872773	0,873 pulgadas
+0	0 pulgadas
+70233053625733690547397710n	70233053625733690547397710 pulgadas
+83000000	83000000 pulgadas
+2012344243181634694534364182090755928n	2012344243181634694534364182090755928 pulgadas
+@number	it	{"style":"unit","unit":"second","unitDisplay":"short","notation":"compact","compactDisplay":"long"}
+-0.065	-0,065 s
+-671484795	-671 milioni s
+4	4 s
+-376.950026389	-377 s
+721123123n	721 milioni s
+0	0 s
+@number	pt-BR	{"style":"currency","currency":"INR","currencyDisplay":"code","signDisplay":"auto","numberingSystem":"bali"}
+resolved	{"locale":"pt-BR","numberingSystem":"bali","style":"currency","currency":"INR","currencyDisplay":"code","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+936.037	INR ᭙᭓᭖,᭐᭔
+113452	INR ᭑᭑᭓.᭔᭕᭒,᭐᭐
+500	INR ᭕᭐᭐,᭐᭐
+770444.2	INR ᭗᭗᭐.᭔᭔᭔,᭒᭐
+0	INR ᭐,᭐᭐
+9.8e-7	INR ᭐,᭐᭐
+@number	es-US	{"style":"percent","notation":"compact","compactDisplay":"long","signDisplay":"exceptZero","trailingZeroDisplay":"auto","roundingIncrement":2}
+error	!TypeError: RoundingType is not fractionDigits
+@number	en-GB	{"notation":"compact","compactDisplay":"long"}
+range "+89882988435044442036449587.6874769211162516" "+89882988435044442036449587.6874769211162516"	~89,882,988,435,044 trillion
+range 5e-324 0.0012973912915496056	0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005–0.0013
+range 13 0.99	13–0.99
+range NaN -701648672533935414005934545231569758695n	!RangeError: Invalid start : NaN
+range 6.9715e-7 6.9715e-7	~0.0000007
+range -13 -13	~-13
+@number	es-US	{"style":"currency","currency":"CLP","currencySign":"accounting","notation":"standard"}
+parts "-350669899322e2"	minusSign:-|currency:CLP|literal: |integer:35|group:,|integer:066|group:,|integer:989|group:,|integer:932|group:,|integer:200
+parts -0	minusSign:-|currency:CLP|literal: |integer:0
+parts 19	currency:CLP|literal: |integer:19
+parts 37.1482933	currency:CLP|literal: |integer:37
+parts NaN	currency:CLP|nan:NaN
+parts -Infinity	minusSign:-|currency:CLP|infinity:∞
+@number	it	{"style":"unit","unit":"percent","unitDisplay":"narrow","notation":"engineering"}
+-470460863536817	-470,461E12%
+6.52244894878511e-7	652,245E-9%
+71938925568698803668429462786015526651n	71,939E36%
+-Infinity	-∞%
+-1	-1E0%
+19	19E0%
+@number	en-IN	{"notation":"standard","minimumIntegerDigits":5,"maximumFractionDigits":4,"roundingMode":"expand"}
+resolved	{"locale":"en-IN","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":5,"minimumFractionDigits":0,"maximumFractionDigits":4,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"expand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+6942.765	06,942.765
+"-30873408497325953381577791"	-3,08,73,40,84,97,32,59,53,38,15,77,791
+612686.3	6,12,686.3
+7076279777025	70,76,27,97,77,025
+0.7548	00,000.7548
+4649535997771050859n	46,49,53,59,97,77,10,50,859
+@number	es-AR	{"maximumSignificantDigits":2}
+parts -5.13918304e-7	minusSign:-|integer:0|decimal:,|fraction:00000051
+parts 0.0627716855223854	integer:0|decimal:,|fraction:063
+parts 59000000000000	integer:59|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000
+parts 3	integer:3
+parts "-966271.804"	minusSign:-|integer:970|group:.|integer:000
+parts 4964466549454	integer:5|group:.|integer:000|group:.|integer:000|group:.|integer:000|group:.|integer:000
+@number	de-AT	{"notation":"standard","roundingPriority":"lessPrecision"}
+resolved	{"locale":"de-AT","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"minimumSignificantDigits":1,"maximumSignificantDigits":21,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"lessPrecision","trailingZeroDisplay":"auto"}
+1e-7	0
+-4430000000000	-4 430 000 000 000
+5356.4656438	5 356,466
+328203481536719052139n	328 203 481 536 719 052 139
+9371544.788	9 371 544,788
+389892045747590459n	389 892 045 747 590 459
+@number	es-MX	{"notation":"compact","compactDisplay":"short","useGrouping":"always","signDisplay":"always"}
+7827.344	+7.8 k
+-0.000639848	-0.00064
+Infinity	+∞
+-0.000016303445419922	-0.000016
+6	+6
+65462946116415205974n	+65,462,946 B
+@number	fr-CH	{"style":"decimal","signDisplay":"never","minimumFractionDigits":6}
+range 377806334984124n 377806334984124n	≃377'806'334'984'124,000000
+range 254889815 254889815.00851178	254'889'815,000000–254'889'815,008512
+range 3016880 144821881	3'016'880,000000–144'821'881,000000
+range 84370.62 0.00486495658556	84'370,620000–0,004865
+range 71000000000 2	71'000'000'000,000000–2,000000
+range 978462.6909965872 3.718036794450541	978'462,690997–3,718037
+@number	pt	{"style":"currency","currency":"INR","currencySign":"accounting","signDisplay":"auto"}
+resolved	{"locale":"pt","numberingSystem":"latn","style":"currency","currency":"INR","currencyDisplay":"symbol","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0	₹ 0,00
+"37328966642e8"	₹ 3.732.896.664.200.000.000,00
+-256572227987251584844903956871n	-₹ 256.572.227.987.251.584.844.903.956.871,00
+5	₹ 5,00
+164913286093.46356	₹ 164.913.286.093,46
+-16	-₹ 16,00
+@number	de-CH	{}
+parts -493236051.64278364	minusSign:-|integer:493|group:'|integer:236|group:'|integer:051|decimal:.|fraction:643
+parts 5770262	integer:5|group:'|integer:770|group:'|integer:262
+parts 472989.3	integer:472|group:'|integer:989|decimal:.|fraction:3
+parts 400000000000000	integer:400|group:'|integer:000|group:'|integer:000|group:'|integer:000|group:'|integer:000
+parts 1.6	integer:1|decimal:.|fraction:6
+parts NaN	nan:NaN
+@number	en-IN	{"style":"unit","unit":"pound","minimumFractionDigits":0}
+rangeparts 318.36 225036.5	s/integer:318|s/decimal:.|s/fraction:36|c/literal:–|e/integer:2|e/group:,|e/integer:25|e/group:,|e/integer:036|e/decimal:.|e/fraction:5|c/literal: |c/unit:lb
+rangeparts 39099971.4752 39099971.4752	c/approximatelySign:~|c/integer:3|c/group:,|c/integer:90|c/group:,|c/integer:99|c/group:,|c/integer:971|c/decimal:.|c/fraction:475|c/literal: |c/unit:lb
+rangeparts 1703695639513908 -1	s/integer:1|s/group:,|s/integer:70|s/group:,|s/integer:36|s/group:,|s/integer:95|s/group:,|s/integer:63|s/group:,|s/integer:95|s/group:,|s/integer:13|s/group:,|s/integer:908|c/literal:–|e/minusSign:-|e/integer:1|c/literal: |c/unit:lb
+rangeparts 588345988916 -0.0000486220595807	s/integer:5|s/group:,|s/integer:88|s/group:,|s/integer:34|s/group:,|s/integer:59|s/group:,|s/integer:88|s/group:,|s/integer:916|c/literal:–|e/minusSign:-|e/integer:0|c/literal: |c/unit:lb
+rangeparts 418084 418084	c/approximatelySign:~|c/integer:4|c/group:,|c/integer:18|c/group:,|c/integer:084|c/literal: |c/unit:lb
+rangeparts 0.00000901 4699n	s/integer:0|c/literal:–|e/integer:4|e/group:,|e/integer:699|c/literal: |c/unit:lb
+@number	pt	{"style":"unit","unit":"kilometer","unitDisplay":"long"}
+range 8 8	~8 quilômetros
+range "360245664323034949548081.1741721295e-18" "360245664323034949548081.1741721295e-18"	~360.245,664 quilômetros
+range 575.6162 575.6162	~575,616 quilômetros
+range 541275.2 541275.2	~541.275,2 quilômetros
+range 2 78906996080000000	2–78.906.996.080.000.000 quilômetros
+range 591.1168 591.1168	~591,117 quilômetros
+@number	de	{"style":"currency","currency":"EUR","currencyDisplay":"code","notation":"compact","compactDisplay":"long"}
+resolved	{"locale":"de","numberingSystem":"latn","style":"currency","currency":"EUR","currencyDisplay":"code","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"long","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+parts -609	minusSign:-|integer:609|literal: |currency:EUR
+parts NaN	nan:NaN|literal: |currency:EUR
+parts 2318588	integer:2|decimal:,|fraction:3|literal: |compact:Mio.|literal: |currency:EUR
+parts 1000000	integer:1|literal: |compact:Mio.|literal: |currency:EUR
+parts 3510633	integer:3|decimal:,|fraction:5|literal: |compact:Mio.|literal: |currency:EUR
+parts 0.0000421805085478159	integer:0|decimal:,|fraction:000042|literal: |currency:EUR
+@number	es-CL	{"style":"currency","currency":"CHF","currencySign":"accounting","signDisplay":"always"}
+13	CHF+13,00
+1987	CHF+1.987,00
+0.99	CHF+0,99
+691744.9	CHF+691.744,90
+-45490593926485.95	CHF-45.490.593.926.485,95
+-19	CHF-19,00
+@number	de-CH	{"style":"unit","unit":"mile-scandinavian","unitDisplay":"narrow","notation":"compact","compactDisplay":"short"}
+range 4421.754 4421.754	≈4422smi
+range 7023.356 7023.356	≈7023smi
+range 13800000000000000 13800000000000000	≈13'800 Bio.smi
+range 6.4827423 135	6.5–135smi
+range 2000000 -20	2 Mio. – -20smi
+range 52.7278 52.7278	≈53smi
+@number	es	{"style":"currency","currency":"CRC","currencyDisplay":"name","currencySign":"accounting","roundingPriority":"morePrecision"}
+parts -67000000000	minusSign:-|integer:67|group:.|integer:000|group:.|integer:000|group:.|integer:000|literal: |currency:colones costarricenses
+parts 6	integer:6|literal: |currency:colones costarricenses
+parts 0.073849223626594	integer:0|decimal:,|fraction:073849223626594|literal: |currency:colones costarricenses
+parts 9.4675630725171	integer:9|decimal:,|fraction:4675630725171|literal: |currency:colones costarricenses
+parts 4	integer:4|literal: |currency:colones costarricenses
+parts 507.9295	integer:507|decimal:,|fraction:9295|literal: |currency:colones costarricenses
+@number	es-MX	{}
+resolved	{"locale":"es-MX","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts 5080.924	integer:5|group:,|integer:080|decimal:.|fraction:924
+parts 760444155027835505891394587977n	integer:760|group:,|integer:444|group:,|integer:155|group:,|integer:027|group:,|integer:835|group:,|integer:505|group:,|integer:891|group:,|integer:394|group:,|integer:587|group:,|integer:977
+parts 1738.015	integer:1|group:,|integer:738|decimal:.|fraction:015
+parts 269008632.7340975	integer:269|group:,|integer:008|group:,|integer:632|decimal:.|fraction:734
+parts 0.00035	integer:0
+parts -690724.54	minusSign:-|integer:690|group:,|integer:724|decimal:.|fraction:54
+@number	en-US	{"notation":"engineering"}
+1e-7	100E-9
+0.00000427538752538269	4.275E-6
+2000000	2E6
+30177.059343858724	30.177E3
+7	7E0
+284444.5	284.445E3
+@number	en-IN	{"numberingSystem":"osma","maximumFractionDigits":2,"minimumFractionDigits":0,"maximumSignificantDigits":3}
+291621.5	𐒢,𐒩𐒢,𐒠𐒠𐒠
+92939000	𐒩,𐒢𐒩,𐒠𐒠,𐒠𐒠𐒠
+0.00003724133954479857	𐒠.𐒠𐒠𐒠𐒠𐒣𐒧𐒢
+1064700566570	𐒡𐒠,𐒦𐒠,𐒠𐒠,𐒠𐒠,𐒠𐒠,𐒠𐒠𐒠
+1000	𐒡,𐒠𐒠𐒠
+3629623	𐒣𐒦,𐒣𐒠,𐒠𐒠𐒠
+@number	de-AT	{"style":"unit","unit":"fluid-ounce-per-centimeter"}
+range -10 -686780653	-10 – -686 780 653 fl oz/cm
+range 790627.8 790627.8048174832	790 627,8–790 627,805 fl oz/cm
+range 41315.74 41315.74117924413	41 315,74–41 315,741 fl oz/cm
+range -6 6949202	-6 – 6 949 202 fl oz/cm
+range 96101.78 96101.78	≈96 101,78 fl oz/cm
+range -203515077787040 -203515077787040	≈-203 515 077 787 040 fl oz/cm
+@number	de-AT	{"style":"percent","notation":"engineering"}
+40	4E3 %
+NaN	NaN %
+5551.379	555E3 %
+0	0E0 %
+-12	-1E3 %
+0	0E0 %
+@number	es	{"style":"unit","unit":"inch","useGrouping":"min2"}
+resolved	{"locale":"es","numberingSystem":"latn","style":"unit","unit":"inch","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"min2","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts 7409123	integer:7|group:.|integer:409|group:.|integer:123|literal: |unit:in
+parts 911.4596	integer:911|decimal:,|fraction:46|literal: |unit:in
+parts "48458244166235037540546657082.054003990278074297299"	integer:48|group:.|integer:458|group:.|integer:244|group:.|integer:166|group:.|integer:235|group:.|integer:037|group:.|integer:540|group:.|integer:546|group:.|integer:657|group:.|integer:082|decimal:,|fraction:054|literal: |unit:in
+parts 22252739420872988n	integer:22|group:.|integer:252|group:.|integer:739|group:.|integer:420|group:.|integer:872|group:.|integer:988|literal: |unit:in
+parts 793323.837	integer:793|group:.|integer:323|decimal:,|fraction:837|literal: |unit:in
+parts 6084300000	integer:6|group:.|integer:084|group:.|integer:300|group:.|integer:000|literal: |unit:in
+@number	fr	{"style":"currency","currency":"JPY","currencySign":"accounting"}
+61243.54	61 244 JPY
+6.73	7 JPY
+6	6 JPY
+-2	(2 JPY)
+30209.55	30 210 JPY
+-19	(19 JPY)
+@number	pt	{"style":"unit","unit":"foot","unitDisplay":"short","notation":"engineering"}
+rangeparts 49828.6 -6	s/integer:49|s/decimal:,|s/fraction:829|s/exponentSeparator:E|s/exponentInteger:3|c/literal: – |e/minusSign:-|e/integer:6|e/exponentSeparator:E|e/exponentInteger:0|c/literal: |c/unit:ft
+rangeparts 1 1	c/approximatelySign:~|c/integer:1|c/exponentSeparator:E|c/exponentInteger:0|c/literal: |c/unit:ft
+rangeparts 8802000000000 7742.623	s/integer:8|s/decimal:,|s/fraction:802|s/exponentSeparator:E|s/exponentInteger:12|c/literal: – |e/integer:7|e/decimal:,|e/fraction:743|e/exponentSeparator:E|e/exponentInteger:3|c/literal: |c/unit:ft
+rangeparts 85488.1 85488.1	c/approximatelySign:~|c/integer:85|c/decimal:,|c/fraction:488|c/exponentSeparator:E|c/exponentInteger:3|c/literal: |c/unit:ft
+rangeparts 194 -9.060708600322545e-7	s/integer:194|s/exponentSeparator:E|s/exponentInteger:0|c/literal: – |e/minusSign:-|e/integer:906|e/decimal:,|e/fraction:071|e/exponentSeparator:E|e/exponentMinusSign:-|e/exponentInteger:9|c/literal: |c/unit:ft
+rangeparts 68918086959109140 1.6262782537799e-7	s/integer:68|s/decimal:,|s/fraction:918|s/exponentSeparator:E|s/exponentInteger:15|c/literal: – |e/integer:162|e/decimal:,|e/fraction:628|e/exponentSeparator:E|e/exponentMinusSign:-|e/exponentInteger:9|c/literal: |c/unit:ft
+@number	es-MX	{"signDisplay":"exceptZero"}
+-15	-15
+0	0
+351755.5	+351,755.5
+2337621	+2,337,621
+38000000000000000	+38,000,000,000,000,000
+0.336441341491	+0.336
+@number	fr-CA	{"style":"currency","currency":"CHF","currencyDisplay":"name"}
+resolved	{"locale":"fr-CA","numberingSystem":"latn","style":"currency","currency":"CHF","currencyDisplay":"name","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts -15	minusSign:-|integer:15|decimal:,|fraction:00|literal: |currency:francs suisses
+parts -20	minusSign:-|integer:20|decimal:,|fraction:00|literal: |currency:francs suisses
+parts -13	minusSign:-|integer:13|decimal:,|fraction:00|literal: |currency:francs suisses
+parts 364701.8	integer:364|group: |integer:701|decimal:,|fraction:80|literal: |currency:francs suisses
+parts -742660908	minusSign:-|integer:742|group: |integer:660|group: |integer:908|decimal:,|fraction:00|literal: |currency:francs suisses
+parts 76105.39	integer:76|group: |integer:105|decimal:,|fraction:39|literal: |currency:francs suisses
+@number	pt-BR	{"style":"currency","currency":"CZK","currencyDisplay":"name"}
+parts 0.17202341	integer:0|decimal:,|fraction:17|literal: |currency:Coroa tcheca
+parts 49347517984	integer:49|group:.|integer:347|group:.|integer:517|group:.|integer:984|decimal:,|fraction:00|literal: |currency:Coroas tchecas
+parts 0.000003185504	integer:0|decimal:,|fraction:00|literal: |currency:Coroa tcheca
+parts -6387785769395212762125n	minusSign:-|integer:6|group:.|integer:387|group:.|integer:785|group:.|integer:769|group:.|integer:395|group:.|integer:212|group:.|integer:762|group:.|integer:125|decimal:,|fraction:00|literal: |currency:Coroas tchecas
+parts 264136.6	integer:264|group:.|integer:136|decimal:,|fraction:60|literal: |currency:Coroas tchecas
+parts NaN	nan:NaN|literal: |currency:Coroas tchecas
+@number	pt-PT	{"style":"percent","signDisplay":"never"}
+-9	900%
+20	2000%
+2000000	200 000 000%
+7828816486657000	782 881 648 665 700 000%
+-19	1900%
+5196.947	519 695%
+@number	en-GB	{"roundingMode":"expand"}
+rangeparts 0.007312234 0.009516565741409161	s/integer:0|s/decimal:.|s/fraction:008|c/literal:–|e/integer:0|e/decimal:.|e/fraction:01
+rangeparts 692629464062142 692629464062142	c/approximatelySign:~|c/integer:692|c/group:,|c/integer:629|c/group:,|c/integer:464|c/group:,|c/integer:062|c/group:,|c/integer:142
+rangeparts "+813767014138371538027083458412" 13000	s/integer:813|s/group:,|s/integer:767|s/group:,|s/integer:014|s/group:,|s/integer:138|s/group:,|s/integer:371|s/group:,|s/integer:538|s/group:,|s/integer:027|s/group:,|s/integer:083|s/group:,|s/integer:458|s/group:,|s/integer:412|c/literal:–|e/integer:13|e/group:,|e/integer:000
+rangeparts 289.9571 "+5862932193422631762865"	s/integer:289|s/decimal:.|s/fraction:958|c/literal:–|e/integer:5|e/group:,|e/integer:862|e/group:,|e/integer:932|e/group:,|e/integer:193|e/group:,|e/integer:422|e/group:,|e/integer:631|e/group:,|e/integer:762|e/group:,|e/integer:865
+rangeparts 70000000000000 -39261108587	s/integer:70|s/group:,|s/integer:000|s/group:,|s/integer:000|s/group:,|s/integer:000|s/group:,|s/integer:000|c/literal:–|e/minusSign:-|e/integer:39|e/group:,|e/integer:261|e/group:,|e/integer:108|e/group:,|e/integer:587
+rangeparts 125.97 21014.88	s/integer:125|s/decimal:.|s/fraction:97|c/literal:–|e/integer:21|e/group:,|e/integer:014|e/decimal:.|e/fraction:88
+@number	fr-CH	{"style":"currency","currency":"JPY","signDisplay":"negative"}
+parts 66332356603622	integer:66|group:'|integer:332|group:'|integer:356|group:'|integer:603|group:'|integer:622|literal: |currency:JPY
+parts 687900.3	integer:687|group:'|integer:900|literal: |currency:JPY
+parts 91263403594755768991521079156452n	integer:91|group:'|integer:263|group:'|integer:403|group:'|integer:594|group:'|integer:755|group:'|integer:768|group:'|integer:991|group:'|integer:521|group:'|integer:079|group:'|integer:156|group:'|integer:452|literal: |currency:JPY
+parts 13	integer:13|literal: |currency:JPY
+parts 39264380	integer:39|group:'|integer:264|group:'|integer:380|literal: |currency:JPY
+parts -6	minusSign:-|integer:6|literal: |currency:JPY
+@number	es-CO	{"style":"currency","currency":"ARS","currencyDisplay":"symbol","notation":"compact","compactDisplay":"short","useGrouping":false}
+parts 188122.755074	currency:ARS|literal: |integer:188|literal: |compact:k
+parts 19	currency:ARS|literal: |integer:19
+parts 893.952	currency:ARS|literal: |integer:894
+parts 0	currency:ARS|literal: |integer:0
+parts 97125.14	currency:ARS|literal: |integer:97|literal: |compact:k
+parts -11	minusSign:-|currency:ARS|literal: |integer:11
+@number	es	{"useGrouping":false,"signDisplay":"never","numberingSystem":"cham"}
+resolved	{"locale":"es","numberingSystem":"cham","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":false,"notation":"standard","signDisplay":"never","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+-9.1885e-7	꩐
+300	꩓꩐꩐
+2782517	꩒꩗꩘꩒꩕꩑꩗
+-0.00579	꩐,꩐꩐꩖
+-0	꩐
+0.00001	꩐
+@number	en-US	{"style":"currency","currency":"MUR","currencyDisplay":"code","notation":"engineering","signDisplay":"exceptZero"}
+-3	-MUR 3E0
+-8	-MUR 8E0
+-0.2557962555766462	-MUR 255.796E-3
+888473721030000000	+MUR 888.474E15
+7889106	+MUR 7.889E6
+3818.583	+MUR 3.819E3
+@number	en-CA	{"style":"currency","currency":"AWG","currencyDisplay":"name","maximumSignificantDigits":4,"minimumSignificantDigits":4,"roundingMode":"halfTrunc"}
+NaN	NaN Aruban florin
+0.03944416525	0.03944 Aruban florin
+3142.51144988903	3,143 Aruban florin
+-43804959225658215714n	-43,800,000,000,000,000,000 Aruban florin
+5595	5,595 Aruban florin
+5e-324	0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005000 Aruban florin
+@number	es-MX	{"signDisplay":"exceptZero"}
+resolved	{"locale":"es-MX","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"exceptZero","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+66977328711832437521254267565127986n	+66,977,328,711,832,437,521,254,267,565,127,986
+-Infinity	-∞
+6910000000	+6,910,000,000
+-12	-12
+10	+10
+0	0
+@number	es	{"style":"currency","currency":"INR","currencyDisplay":"code","currencySign":"accounting"}
+resolved	{"locale":"es","numberingSystem":"latn","style":"currency","currency":"INR","currencyDisplay":"code","currencySign":"accounting","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+range -14 -14	~-14,00 INR
+range 19 19	~19,00 INR
+range 909300277204 909300277204	~909.300.277.204,00 INR
+range 18 18.006577951795254	18,00-18,01 INR
+range 17 804.8268	17,00-804,83 INR
+range 8.794900528e-7 8.794900528e-7	~0,00 INR
+@number	es-ES	{"style":"currency","currency":"ARS","signDisplay":"negative"}
+0	0,00 ARS
+75152.06	75.152,06 ARS
+7193.157	7193,16 ARS
+-46218.51	-46.218,51 ARS
+18	18,00 ARS
+-4614257224613617900714228748868520011000n	-4.614.257.224.613.617.900.714.228.748.868.520.011.000,00 ARS
+@number	en-GB	{"style":"unit","unit":"month","unitDisplay":"short"}
+110000	110,000 mths
+3	3 mths
+-13	-13 mths
+680655.5	680,655.5 mths
+-4	-4 mths
+1e-7	0 mths
+@number	en-AU	{"style":"unit","unit":"stone"}
+-39859.79945540144	-39,859.799 st
+0	0 st
+-10	-10 st
+0	0 st
+-8596.41033236	-8,596.41 st
+-828990000000000	-828,990,000,000,000 st
+@number	en-AU	{"notation":"standard","maximumSignificantDigits":5,"roundingMode":"halfEven","trailingZeroDisplay":"stripIfInteger"}
+resolved	{"locale":"en-AU","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumSignificantDigits":1,"maximumSignificantDigits":5,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfEven","roundingPriority":"auto","trailingZeroDisplay":"stripIfInteger"}
+-0.000072799	-0.000072799
+28718.49	28,718
+-7842.4876432633	-7,842.5
+165.0505	165.05
+2547200	2,547,200
+352483879836457	352,480,000,000,000
+@number	es-MX	{}
+18	18
+-0	-0
+2577.195	2,577.195
+314232	314,232
+15	15
+1991	1,991
+@number	de-CH	{"style":"currency","currency":"PEN","currencyDisplay":"name","currencySign":"accounting","notation":"compact"}
+963.6163	964 Peruanische Sol
+-322894194123855700	-322'894 Bio. Peruanische Sol
+17	17 Peruanische Sol
+802365104229	802 Mrd. Peruanische Sol
+273361881156656300	273'362 Bio. Peruanische Sol
+17	17 Peruanische Sol
+@number	de-CH	{"style":"currency","currency":"KHR","currencyDisplay":"code","useGrouping":"always","maximumFractionDigits":4,"minimumFractionDigits":3,"roundingMode":"halfEven","roundingPriority":"auto"}
+937893.8	KHR 937'893.800
+1678n	KHR 1'678.000
+26237694305416520	KHR 26'237'694'305'416'520.000
+-882	KHR-882.000
+-Infinity	KHR-∞
+0.1997823249895	KHR 0.1998
+@number	es	{"style":"unit","unit":"kilobit","notation":"compact","useGrouping":"min2","signDisplay":"auto"}
+resolved	{"locale":"es","numberingSystem":"latn","style":"unit","unit":"kilobit","unitDisplay":"short","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+20.354093860583	20 kb
+0	0 kb
+0.00003	0,00003 kb
+8699806272162	8,7 B kb
+2.2032	2,2 kb
+-7920000	-7,9 M kb
+@number	fr-CA	{"style":"unit","unit":"megabyte-per-kilobit","unitDisplay":"long","notation":"compact","compactDisplay":"short","useGrouping":"always"}
+-2	-2 mégaoctets par kilobit
+0.2404636599	0,24 mégaoctet par kilobit
+2000000	2 M mégaoctets par kilobit
+1000000000	1 G mégaoctets par kilobit
+7590057400	7,6 G mégaoctets par kilobit
+15697.7	16 k mégaoctets par kilobit
+@number	en	{"notation":"compact","compactDisplay":"long","signDisplay":"negative","minimumIntegerDigits":1,"minimumSignificantDigits":2}
+resolved	{"locale":"en","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumSignificantDigits":2,"maximumSignificantDigits":21,"useGrouping":"min2","notation":"compact","compactDisplay":"long","signDisplay":"negative","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+88764.83	88.76483 thousand
+20475475014.95	20.47547501495 billion
+407449.3	407.4493 thousand
+50000000	50 million
+-9	-9.0
+10469.26	10.46926 thousand
+@number	es-US	{"style":"unit","unit":"minute-per-megabyte","unitDisplay":"narrow","numberingSystem":"mymrshan","roundingMode":"halfFloor"}
+rangeparts 0 0	c/approximatelySign:~|c/integer:႐|c/unit:min/MB
+rangeparts 971728549964805000 971728549964805000	c/approximatelySign:~|c/integer:႙႗႑|c/group:,|c/integer:႗႒႘|c/group:,|c/integer:႕႔႙|c/group:,|c/integer:႙႖႔|c/group:,|c/integer:႘႐႕|c/group:,|c/integer:႐႐႐|c/unit:min/MB
+rangeparts 351.1419 363048079	s/integer:႓႕႑|s/decimal:.|s/fraction:႑႔႒|c/literal:-|e/integer:႓႖႓|e/group:,|e/integer:႐႔႘|e/group:,|e/integer:႐႗႙|c/unit:min/MB
+rangeparts 4872000 4872000.006959451	s/integer:႔|s/group:,|s/integer:႘႗႒|s/group:,|s/integer:႐႐႐|c/literal:-|e/integer:႔|e/group:,|e/integer:႘႗႒|e/group:,|e/integer:႐႐႐|e/decimal:.|e/fraction:႐႐႗|c/unit:min/MB
+rangeparts 92.5247 92.5247	c/approximatelySign:~|c/integer:႙႒|c/decimal:.|c/fraction:႕႒႕|c/unit:min/MB
+rangeparts 1000000 1000000	c/approximatelySign:~|c/integer:႑|c/group:,|c/integer:႐႐႐|c/group:,|c/integer:႐႐႐|c/unit:min/MB
+@number	en-US	{"useGrouping":"always"}
+resolved	{"locale":"en-US","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"always","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+"678414099655868.741309928102720544112"	678,414,099,655,868.741
+6554893	6,554,893
+"46263264145370625127802549.75e25"	462,632,641,453,706,251,278,025,497,500,000,000,000,000,000,000,000
+11826081958675002622n	11,826,081,958,675,002,622
+10	10
+5705081631630	5,705,081,631,630
+@number	fr	{"notation":"scientific"}
+resolved	{"locale":"fr","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"scientific","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+rangeparts 704254.8 -48912451	s/integer:7|s/decimal:,|s/fraction:043|s/exponentSeparator:E|s/exponentInteger:5|c/literal: – |e/minusSign:-|e/integer:4|e/decimal:,|e/fraction:891|e/exponentSeparator:E|e/exponentInteger:7
+rangeparts 5086721238 5086721238.005312	c/approximatelySign:≃|c/integer:5|c/decimal:,|c/fraction:087|c/exponentSeparator:E|c/exponentInteger:9
+rangeparts -4000 -4000	c/approximatelySign:≃|c/minusSign:-|c/integer:4|c/exponentSeparator:E|c/exponentInteger:3
+rangeparts 990.1587505761934 737990741.4627	s/integer:9|s/decimal:,|s/fraction:902|s/exponentSeparator:E|s/exponentInteger:2|c/literal: – |e/integer:7|e/decimal:,|e/fraction:38|e/exponentSeparator:E|e/exponentInteger:8
+rangeparts 6 6.003576694008038	s/integer:6|s/exponentSeparator:E|s/exponentInteger:0|c/literal: – |e/integer:6|e/decimal:,|e/fraction:004|e/exponentSeparator:E|e/exponentInteger:0
+rangeparts 550235224313707.8 550235224313707.8	c/approximatelySign:≃|c/integer:5|c/decimal:,|c/fraction:502|c/exponentSeparator:E|c/exponentInteger:14
+@number	en-CA	{"signDisplay":"auto","maximumFractionDigits":2,"roundingIncrement":250,"minimumFractionDigits":2}
+range 98520800 98520800	~98,520,800.00
+range -Infinity -Infinity	~-∞
+range 0.00019768526396319 18	0.00–17.50
+range 593006.1 593006.1	~593,005.00
+range 66.093787 66.09522949472355	~65.00
+range -0.00006971483 0.008019207338276508	-0.00 – 0.00
+@number	es-CL	{"style":"unit","unit":"centimeter","unitDisplay":"narrow","trailingZeroDisplay":"auto"}
+resolved	{"locale":"es-CL","numberingSystem":"latn","style":"unit","unit":"centimeter","unitDisplay":"narrow","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+760210000000000	760.210.000.000.000cm
+3264364	3.264.364cm
+68743687433000	68.743.687.433.000cm
+20	20cm
+700000000000000	700.000.000.000.000cm
+3	3cm
+@number	es	{"minimumFractionDigits":2,"minimumSignificantDigits":3}
+0.005	0,00500
+21393049000000	21.393.049.000.000
+-217663380908900000	-217.663.380.908.900.000
+-13	-13,0
+91.266	91,266
+91000000	91.000.000
+@number	fr	{"signDisplay":"always"}
+14382.87	+14 382,87
+-53300000000000	-53 300 000 000 000
+0	+0
+18	+18
+752652.8	+752 652,8
+0.00004143613	+0
+@number	fr	{"notation":"engineering"}
+parts 1	integer:1|exponentSeparator:E|exponentInteger:0
+parts 100.3141	integer:100|decimal:,|fraction:314|exponentSeparator:E|exponentInteger:0
+parts -72827185946505	minusSign:-|integer:72|decimal:,|fraction:827|exponentSeparator:E|exponentInteger:12
+parts "80783309023193.597380"	integer:80|decimal:,|fraction:783|exponentSeparator:E|exponentInteger:12
+parts -5820000000	minusSign:-|integer:5|decimal:,|fraction:82|exponentSeparator:E|exponentInteger:9
+parts 17	integer:17|exponentSeparator:E|exponentInteger:0
+@number	it	{"style":"currency","currency":"ARS","notation":"compact","compactDisplay":"short"}
+10000000000000	10 Bln ARS
+5	5 ARS
+-358578.1872688353	-359K ARS
+10	10 ARS
+60653217.517	61 Mln ARS
+-984795177n	-985 Mln ARS
+@number	en-AU	{"style":"unit","unit":"terabyte-per-acre","unitDisplay":"narrow","maximumSignificantDigits":2,"roundingPriority":"morePrecision"}
+17	17TB/ac
+9298.698	9,298.698TB/ac
+18	18TB/ac
+-13	-13TB/ac
+7684838018439237739630269880027632n	7,684,838,018,439,237,739,630,269,880,027,632TB/ac
+17.2046189	17.205TB/ac
+@number	en-CA	{}
+resolved	{"locale":"en-CA","numberingSystem":"latn","style":"decimal","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+14	14
+-10	-10
+45554116711443	45,554,116,711,443
+-843575160	-843,575,160
+953088.7	953,088.7
+2458.684	2,458.684
+@number	de-CH	{"style":"decimal","notation":"standard"}
+range 6294149 6294149	≈6'294'149
+range -73.45339787786321 371.6191	-73.453 – 371.619
+range 0 -16	0–-16
+range 67029 67029.00009587161	≈67'029
+range 59923075205450n 59923075205450n	≈59'923'075'205'450
+range 13 -11422000	13–-11'422'000
+@number	de	{"style":"percent","notation":"compact","compactDisplay":"short"}
+resolved	{"locale":"de","numberingSystem":"latn","style":"percent","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":0,"minimumSignificantDigits":1,"maximumSignificantDigits":2,"useGrouping":"min2","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"morePrecision","trailingZeroDisplay":"auto"}
+24	2400 %
+714309.7771624553	71 Mio. %
+-761000000000000000	-76.100.000 Bio. %
+97836911.4168	9,8 Mrd. %
+77540022	7,8 Mrd. %
+8	800 %
+@number	es-419	{"signDisplay":"exceptZero"}
+1.7976931348623157e308	+179,769,313,486,231,570,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000
+-3.51	-3.51
+-Infinity	-∞
+NaN	NaN
+0	0
+41.9535361	+41.954
+@number	en	{"style":"currency","currency":"COP","notation":"compact","compactDisplay":"long","useGrouping":"min2"}
+parts 10	currency:COP|literal: |integer:10
+parts 666922.1599969933	currency:COP|literal: |integer:667|compact:K
+parts 71478033	currency:COP|literal: |integer:71|compact:M
+parts -4	minusSign:-|currency:COP|literal: |integer:4
+parts 887.270335998997	currency:COP|literal: |integer:887
+parts "-7966586212232588.17849"	minusSign:-|currency:COP|literal: |integer:7967|compact:T
+@number	pt-PT	{"signDisplay":"exceptZero","maximumFractionDigits":1,"roundingPriority":"morePrecision"}
+range 5448740976697893039102129644n 5448740976697893039102129644n	~+5 448 740 976 697 893 039 102 129 644
+range 0.0001463151587 0.007357176262704942	+0,0001463151587 - +0,007357176262704942
+range -785300 96421.81	-785 300 - +96 421,81
+range 92075.01 92075.01639921617	+92 075,01 - +92 075,01639921617
+range 89985400000000000 89985400000000000	~+89 985 400 000 000 000
+range 210258.7 -800423679155291n	+210 258,7 - -800 423 679 155 291
+@number	de	{"style":"unit","unit":"stone-per-millimeter","unitDisplay":"long","useGrouping":false,"minimumIntegerDigits":2}
+470675.2	470675,2 Stones pro Millimeter
+0.021321837	00,021 Stones pro Millimeter
+4905860000000	4905860000000 Stones pro Millimeter
+9	09 Stones pro Millimeter
+13521.97	13521,97 Stones pro Millimeter
+0	00 Stones pro Millimeter
+@number	es-PE	{"style":"currency","currency":"GBP","currencyDisplay":"narrowSymbol","currencySign":"accounting","notation":"compact"}
+6	£ 6
+-9141	-£ 9.1 K
+0.000415173361922	£ 0.00042
+7091942020884352	£ 7092 B
+505.1297	£ 505
+405.1444	£ 405
+@number	fr-CH	{"style":"currency","currency":"NAD","notation":"standard","signDisplay":"auto"}
+resolved	{"locale":"fr-CH","numberingSystem":"latn","style":"currency","currency":"NAD","currencyDisplay":"symbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":2,"maximumFractionDigits":2,"useGrouping":"auto","notation":"standard","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+parts "34119622"	integer:34|group:'|integer:119|group:'|integer:622|decimal:.|fraction:00|literal: |currency:$NA
+parts -3427	minusSign:-|integer:3|group:'|integer:427|decimal:.|fraction:00|literal: |currency:$NA
+parts 3	integer:3|decimal:.|fraction:00|literal: |currency:$NA
+parts 867562.4	integer:867|group:'|integer:562|decimal:.|fraction:40|literal: |currency:$NA
+parts 6426.387	integer:6|group:'|integer:426|decimal:.|fraction:39|literal: |currency:$NA
+parts 69139.17	integer:69|group:'|integer:139|decimal:.|fraction:17|literal: |currency:$NA
+@number	pt	{"style":"unit","unit":"megabyte-per-foot","notation":"scientific","signDisplay":"auto"}
+parts -1914583469	minusSign:-|integer:1|decimal:,|fraction:915|exponentSeparator:E|exponentInteger:9|literal: |unit:MB/ft
+parts 20	integer:2|exponentSeparator:E|exponentInteger:1|literal: |unit:MB/ft
+parts 250254953095332608387466n	integer:2|decimal:,|fraction:503|exponentSeparator:E|exponentInteger:23|literal: |unit:MB/ft
+parts -647905855113495.4	minusSign:-|integer:6|decimal:,|fraction:479|exponentSeparator:E|exponentInteger:14|literal: |unit:MB/ft
+parts -919503425154155891184665499391172830n	minusSign:-|integer:9|decimal:,|fraction:195|exponentSeparator:E|exponentInteger:35|literal: |unit:MB/ft
+parts -193.5447438	minusSign:-|integer:1|decimal:,|fraction:935|exponentSeparator:E|exponentInteger:2|literal: |unit:MB/ft
+@number	es	{"style":"percent","signDisplay":"always"}
+3.078618e-7	+0 %
+-10	-1000 %
+"+608.0811"	+60.808 %
+7185249n	+718.524.900 %
+24	+2400 %
+1000000000	+100.000.000.000 %
+@number	pt	{"style":"currency","currency":"FJD","currencyDisplay":"symbol"}
+rangeparts -694000000 0	s/minusSign:-|s/currency:FJD|s/literal: |s/integer:694|s/group:.|s/integer:000|s/group:.|s/integer:000|s/decimal:,|s/fraction:00|c/literal: – |e/currency:FJD|e/literal: |e/integer:0|e/decimal:,|e/fraction:00
+rangeparts 13 -3	s/currency:FJD|s/literal: |s/integer:13|s/decimal:,|s/fraction:00|c/literal: – |e/minusSign:-|e/currency:FJD|e/literal: |e/integer:3|e/decimal:,|e/fraction:00
+rangeparts 869000 2307743600000	c/currency:FJD|c/literal: |s/integer:869|s/group:.|s/integer:000|s/decimal:,|s/fraction:00|c/literal:–|e/integer:2|e/group:.|e/integer:307|e/group:.|e/integer:743|e/group:.|e/integer:600|e/group:.|e/integer:000|e/decimal:,|e/fraction:00
+rangeparts 837.8982 -0.000005343545673551	s/currency:FJD|s/literal: |s/integer:837|s/decimal:,|s/fraction:90|c/literal: – |e/minusSign:-|e/currency:FJD|e/literal: |e/integer:0|e/decimal:,|e/fraction:00
+rangeparts -9 -8.99698995473839	c/approximatelySign:~|c/minusSign:-|c/currency:FJD|c/literal: |c/integer:9|c/decimal:,|c/fraction:00
+rangeparts 16 16	c/approximatelySign:~|c/currency:FJD|c/literal: |c/integer:16|c/decimal:,|c/fraction:00
+@number	es-419	{"style":"currency","currency":"JPY","currencyDisplay":"narrowSymbol","notation":"engineering","useGrouping":false}
+resolved	{"locale":"es-419","numberingSystem":"latn","style":"currency","currency":"JPY","currencyDisplay":"narrowSymbol","currencySign":"standard","minimumIntegerDigits":1,"minimumFractionDigits":0,"maximumFractionDigits":3,"useGrouping":false,"notation":"engineering","signDisplay":"auto","roundingIncrement":1,"roundingMode":"halfExpand","roundingPriority":"auto","trailingZeroDisplay":"auto"}
+0	¥0E0
+-Infinity	-¥∞
+698114941687968000	¥698.115E15
+11	¥11E0
+-0.02296	-¥22.96E-3
+-18	-¥18E0
+@number	pt-PT	{"style":"unit","unit":"foot-per-month","unitDisplay":"short","signDisplay":"negative","minimumFractionDigits":4}
+33040.91	33 040,9100 ft/mês
+-0.0009097367344405	-0,0009 ft/mês
+-9	-9,0000 ft/mês
+288678285367	288 678 285 367,0000 ft/mês
+7	7,0000 ft/mês
+2288.877	2288,8770 ft/mês
+@number	fr-CA	{"style":"currency","currency":"AFN","currencyDisplay":"narrowSymbol","notation":"standard","useGrouping":"always","maximumSignificantDigits":4,"roundingMode":"trunc"}
+rangeparts 0 -91390000000000000	s/integer:0|s/literal: |s/currency:؋|c/literal: – |e/minusSign:-|e/integer:91|e/group: |e/integer:390|e/group: |e/integer:000|e/group: |e/integer:000|e/group: |e/integer:000|e/group: |e/integer:000|e/literal: |e/currency:؋
+rangeparts 60.9358 -1	s/integer:60|s/decimal:,|s/fraction:93|s/literal: |s/currency:؋|c/literal: – |e/minusSign:-|e/integer:1|e/literal: |e/currency:؋
+rangeparts 42034305663768541680023303n 42034305663768541680023303n	c/approximatelySign:≈|c/integer:42|c/group: |c/integer:030|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/literal: |c/currency:؋
+rangeparts 0.99 0.99	c/approximatelySign:≈|c/integer:0|c/decimal:,|c/fraction:99|c/literal: |c/currency:؋
+rangeparts "-4470518441536112956259440.1225603" -4.470518441536113e+24	c/approximatelySign:≈|c/minusSign:-|c/integer:4|c/group: |c/integer:470|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/group: |c/integer:000|c/literal: |c/currency:؋
+rangeparts 78915.26 -8700000000000000	s/integer:78|s/group: |s/integer:910|s/literal: |s/currency:؋|c/literal: – |e/minusSign:-|e/integer:8|e/group: |e/integer:700|e/group: |e/integer:000|e/group: |e/integer:000|e/group: |e/integer:000|e/group: |e/integer:000|e/literal: |e/currency:؋
+@number	fr-CH	{"style":"unit","unit":"minute-per-terabyte","unitDisplay":"long","useGrouping":false,"signDisplay":"auto"}
+parts 131196730821n	integer:131196730821|literal: |unit:minutes par téraoctet
+parts -5.8015375e-7	minusSign:-|integer:0|literal: |unit:minute par téraoctet
+parts 0.0006358262017904488	integer:0|decimal:,|fraction:001|literal: |unit:minute par téraoctet
+parts 1961095205009	integer:1961095205009|literal: |unit:minutes par téraoctet
+parts -0.000087666910648	minusSign:-|integer:0|literal: |unit:minute par téraoctet
+parts 84115.94	integer:84115|decimal:,|fraction:94|literal: |unit:minutes par téraoctet
+@number	es-AR	{"style":"percent"}
+95	9.500%
+55796.95158832891	5.579.695%
+3162366	316.236.600%
+"+66892955386105326706856084.512879890484685485604"	6.689.295.538.610.532.670.685.608.451%
+-19	-1.900%
+32976780	3.297.678.000%
+@number	en-GB	{"style":"currency","currency":"CHF","currencySign":"accounting","notation":"compact","signDisplay":"never"}
+-0.0226723012388247	CHF 0.023
+-10649848081612400	CHF 10,650tn
+38321.54	CHF 38k
+16	CHF 16
+37145410190550000	CHF 37,145tn
+9922.993	CHF 9.9k
+@number	pt-PT	{"style":"unit","unit":"gigabit","unitDisplay":"narrow","notation":"standard","useGrouping":"auto","maximumSignificantDigits":8,"minimumSignificantDigits":2}
+range 7404 0	7404 - 0,0 Gb
+range 53 0	53 - 0,0 Gb
+range Infinity Infinity	~∞ Gb
+range 7484896 7484896	~7 484 896 Gb
+range 890969 525983488n	890 969 - 525 983 490 Gb
+range -16 NaN	!RangeError: Invalid end : NaN
+@number	es-CO	{"style":"unit","unit":"kilobyte-per-acre","unitDisplay":"short","notation":"engineering","signDisplay":"always"}
+381292842480000000	+381,293E15 kB/ac
+-5	-5E0 kB/ac
+861491.01	+861,491E3 kB/ac
+3686.965	+3,687E3 kB/ac
+"+625310738551995807441751.0"	+625,311E21 kB/ac
+4896.107	+4,896E3 kB/ac
+@number	pt-PT	{"notation":"standard","useGrouping":false,"signDisplay":"auto"}
+0.0000051856	0
+1e-7	0
+1	1
+0	0
+305000000000	305000000000
+"10318611028121773043717"	10318611028121773043717
+@number	es-MX	{"style":"unit","unit":"kilogram-per-minute","notation":"compact","compactDisplay":"short","signDisplay":"auto","roundingIncrement":25,"minimumFractionDigits":3,"maximumFractionDigits":3}
+7612490616942325	7612.500 B kg/min
+-4	-4.000 kg/min
+7449.703	7.450 k kg/min
+-74.6	-74.600 kg/min
+79529.3	79.525 k kg/min
+1.7976931348623157e308	179,769,313,486,231,600,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000.000 B kg/min

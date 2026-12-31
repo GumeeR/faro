@@ -1,0 +1,52 @@
+new Array(4294967295) 4294967295
+length = 4294967295 4294967295
+new Array(4294967296) ! RangeError Invalid array length
+length = 4294967296 ! RangeError Invalid array length
+new Array(-1) ! RangeError Invalid array length
+length = -1 ! RangeError Invalid array length
+new Array(1.5) ! RangeError Invalid array length
+length = 1.5 ! RangeError Invalid array length
+new Array(NaN) ! RangeError Invalid array length
+length = NaN ! RangeError Invalid array length
+new Array(3) 1
+length = 3 3
+new Array(null) 1
+length = null 0
+new Array(undefined) 1
+length = undefined ! RangeError Invalid array length
+new Array(9007199254740992) ! RangeError Invalid array length
+length = 9007199254740992 ! RangeError Invalid array length
+push en el límite RangeError,Invalid array length,4294967295,x,y
+índice máximo 4294967295,4294967294,4294967295
+índice 2 ** 32 1
+indexOf 400000
+lastIndexOf 5
+forEach 2
+map fin!
+filter [ 'cinco', 'fin' ]
+reduce cincofin
+some true
+slice [ 'fin' ]
+includes undefined true
+flat 2
+spread 400001
+sort 1,2,300001,2
+reverse 1,2
+splice [ 'cinco' ]
+borrar por longitud 3,0
+concat 700000,1,b,2
+parecido enorme 3
+push parecido ! TypeError Pushing 1 elements on an array-like of length 9007199254740991 is disallowed, as the total surpasses 2**53-1
+pop parecido u,9007199254740990
+length negativa 0
+length NaN 0
+splice parecido ! TypeError Invalid array length
+join de vacíos 0
+propagar 1
+apply NaN
+entries 3
+copyWithin 1,3,200000
+freeze true
+Object.keys 7,4000000000
+for in 7,4000000000
+delete 3,false,[1,null,3]

@@ -1,0 +1,62 @@
+["es",null] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["en",null] {"locale":"en","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na ñu nz ss ß zoe Zoë -1 -1 -1 1
+["de",{"numeric":true}] {"locale":"de","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":true,"caseFirst":"false"}
+ - 1 a 1 a9 a10 ana Ana ANA aná ch co-op coop cz na ñu nz ss ß zoe Zoë -1 -1 -1 -1
+["es",{"sensitivity":"base"}] {"locale":"es","usage":"sort","sensitivity":"base","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 Ana ana ANA aná ch co-op coop cz na nz ñu ß ss Zoë zoe 0 0 -1 1
+["fr",{"sensitivity":"accent"}] {"locale":"fr","usage":"sort","sensitivity":"accent","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 Ana ana ANA aná ch co-op coop cz na ñu nz ss ß zoe Zoë -1 0 -1 1
+["it",{"sensitivity":"case"}] {"locale":"it","usage":"sort","sensitivity":"case","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana aná Ana ANA ch co-op coop cz na ñu nz ß ss zoe Zoë 0 -1 0 1
+["es",{"ignorePunctuation":true}] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":true,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es",{"caseFirst":"upper"}] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"upper"}
+ - 1 a 1 a10 a9 ANA Ana ana aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 1 -1 1
+["es",{"usage":"search"}] {"locale":"es","usage":"search","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es-u-kn",null] {"locale":"es-u-kn","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":true,"caseFirst":"false"}
+ - 1 a 1 a9 a10 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 -1
+["es-u-kn-true",null] {"locale":"es-u-kn","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":true,"caseFirst":"false"}
+ - 1 a 1 a9 a10 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 -1
+["es-u-kn-false",null] {"locale":"es-u-kn-false","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es-u-kn-xxx",null] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es-u-kf",null] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es-u-kf-upper",null] {"locale":"es-u-kf-upper","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"upper"}
+ - 1 a 1 a10 a9 ANA Ana ana aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 1 -1 1
+["es-u-kf-xxx",null] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es-u-kn-kf-lower",null] {"locale":"es-u-kf-lower-kn","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":true,"caseFirst":"lower"}
+ - 1 a 1 a9 a10 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 -1
+["es-u-kn",{"numeric":false}] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es-u-kn",{"numeric":true}] {"locale":"es-u-kn","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":true,"caseFirst":"false"}
+ - 1 a 1 a9 a10 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 -1
+["es-u-kf-upper",{"caseFirst":"lower"}] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"lower"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es-u-kf-upper",{"caseFirst":"upper"}] {"locale":"es-u-kf-upper","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"upper"}
+ - 1 a 1 a10 a9 ANA Ana ana aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 1 -1 1
+["es-CO-u-nu-arab",null] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+[null,null] {"locale":"es-CO","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+["es",{"numeric":"false"}] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":true,"caseFirst":"false"}
+ - 1 a 1 a9 a10 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 -1
+["es",{}] {"locale":"es","usage":"sort","sensitivity":"variant","ignorePunctuation":false,"collation":"default","numeric":false,"caseFirst":"false"}
+ - 1 a 1 a10 a9 ana Ana ANA aná ch co-op coop cz na nz ñu ss ß zoe Zoë -1 -1 -1 1
+true 2 true false false
+c.compare() → 0
+c.compare('undefined') → 0
+c.compare(1, 2) → -1
+c.compare('a', Symbol()) → TypeError: Cannot convert a Symbol value to a string
+c.compare({ toString() { throw new Error('a'); } }, Symbol()) → Error: a
+c.compare.call(null, 'b', 'a') → 1
+new c.compare() → TypeError: c.compare is not a constructor
+Intl.Collator.prototype.compare → TypeError: Method get Intl.Collator.prototype.compare called on incompatible receiver #<Collator>
+Intl.Collator.prototype.resolvedOptions.call({}) → TypeError: Method Intl.Collator.prototype.resolvedOptions called on incompatible receiver #<Object>
+C('es', { sensitivity: 'x' }) → RangeError: Value x out of range for Intl.Collator options property sensitivity
+C('es', { ignorePunctuation: 'x' }).resolvedOptions().ignorePunctuation → true

@@ -1,0 +1,11 @@
+— of como nombre
+[1, 2, 1, 2] ReferenceError
+— get y set como propiedades y métodos
+{get: "g", set: "s"} 3 {get: 5, set: 6} gg 9
+— nombres raros para un accesor
+1 2 3 4 5
+— static dentro de una clase
+método estático static campo get instancia set campo static 1 AsyncFunction
+método
+— static fuera de una clase
+1 SyntaxError

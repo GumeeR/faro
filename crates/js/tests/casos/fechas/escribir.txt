@@ -1,0 +1,460 @@
+0
+   toString Wed Dec 31 1969 19:00:00 GMT-0500 (hora estándar de Colombia)
+   toDateString Wed Dec 31 1969
+   toTimeString 19:00:00 GMT-0500 (hora estándar de Colombia)
+   toUTCString Thu, 01 Jan 1970 00:00:00 GMT
+   toISOString 1970-01-01T00:00:00.000Z
+   toJSON 1970-01-01T00:00:00.000Z
+   toLocaleString 31/12/1969, 7:00:00 p. m.
+   toLocaleDateString 31/12/1969
+   toLocaleTimeString 7:00:00 p. m.
+   1969 11 31 3 19 0 0 0 69 300
+   1970 0 1 4 0 0 0 0
+-1
+   toString Wed Dec 31 1969 18:59:59 GMT-0500 (hora estándar de Colombia)
+   toDateString Wed Dec 31 1969
+   toTimeString 18:59:59 GMT-0500 (hora estándar de Colombia)
+   toUTCString Wed, 31 Dec 1969 23:59:59 GMT
+   toISOString 1969-12-31T23:59:59.999Z
+   toJSON 1969-12-31T23:59:59.999Z
+   toLocaleString 31/12/1969, 6:59:59 p. m.
+   toLocaleDateString 31/12/1969
+   toLocaleTimeString 6:59:59 p. m.
+   1969 11 31 3 18 59 59 999 69 300
+   1969 11 31 3 23 59 59 999
+1704456549078
+   toString Fri Jan 05 2024 07:09:09 GMT-0500 (hora estándar de Colombia)
+   toDateString Fri Jan 05 2024
+   toTimeString 07:09:09 GMT-0500 (hora estándar de Colombia)
+   toUTCString Fri, 05 Jan 2024 12:09:09 GMT
+   toISOString 2024-01-05T12:09:09.078Z
+   toJSON 2024-01-05T12:09:09.078Z
+   toLocaleString 5/1/2024, 7:09:09 a. m.
+   toLocaleDateString 5/1/2024
+   toLocaleTimeString 7:09:09 a. m.
+   2024 0 5 5 7 9 9 78 124 300
+   2024 0 5 5 12 9 9 78
+951782399999
+   toString Mon Feb 28 2000 18:59:59 GMT-0500 (hora estándar de Colombia)
+   toDateString Mon Feb 28 2000
+   toTimeString 18:59:59 GMT-0500 (hora estándar de Colombia)
+   toUTCString Mon, 28 Feb 2000 23:59:59 GMT
+   toISOString 2000-02-28T23:59:59.999Z
+   toJSON 2000-02-28T23:59:59.999Z
+   toLocaleString 28/2/2000, 6:59:59 p. m.
+   toLocaleDateString 28/2/2000
+   toLocaleTimeString 6:59:59 p. m.
+   2000 1 28 1 18 59 59 999 100 300
+   2000 1 28 1 23 59 59 999
+951782400000
+   toString Mon Feb 28 2000 19:00:00 GMT-0500 (hora estándar de Colombia)
+   toDateString Mon Feb 28 2000
+   toTimeString 19:00:00 GMT-0500 (hora estándar de Colombia)
+   toUTCString Tue, 29 Feb 2000 00:00:00 GMT
+   toISOString 2000-02-29T00:00:00.000Z
+   toJSON 2000-02-29T00:00:00.000Z
+   toLocaleString 28/2/2000, 7:00:00 p. m.
+   toLocaleDateString 28/2/2000
+   toLocaleTimeString 7:00:00 p. m.
+   2000 1 28 1 19 0 0 0 100 300
+   2000 1 29 2 0 0 0 0
+-8639961879232992
+   toString Tue Jul 04 -271820 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Tue Jul 04 -271820
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Tue, 04 Jul -271820 05:06:07 GMT
+   toISOString -271820-07-04T05:06:07.008Z
+   toJSON -271820-07-04T05:06:07.008Z
+   toLocaleString 4/7/271821, 12:09:51 a. m.
+   toLocaleDateString 4/7/271821
+   toLocaleTimeString 12:09:51 a. m.
+   -271820 6 4 2 0 9 51 8 -273720 296
+   -271820 6 4 2 5 6 7 8
+-377720736832992
+   toString Tue Jul 04 -10000 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Tue Jul 04 -10000
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Tue, 04 Jul -10000 05:06:07 GMT
+   toISOString -010000-07-04T05:06:07.008Z
+   toJSON -010000-07-04T05:06:07.008Z
+   toLocaleString 4/7/10001, 12:09:51 a. m.
+   toLocaleDateString 4/7/10001
+   toLocaleTimeString 12:09:51 a. m.
+   -10000 6 4 2 0 9 51 8 -11900 296
+   -10000 6 4 2 5 6 7 8
+-377689200832992
+   toString Wed Jul 04 -9999 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Wed Jul 04 -9999
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Wed, 04 Jul -9999 05:06:07 GMT
+   toISOString -009999-07-04T05:06:07.008Z
+   toJSON -009999-07-04T05:06:07.008Z
+   toLocaleString 4/7/10000, 12:09:51 a. m.
+   toLocaleDateString 4/7/10000
+   toLocaleTimeString 12:09:51 a. m.
+   -9999 6 4 3 0 9 51 8 -11899 296
+   -9999 6 4 3 5 6 7 8
+-93708212032992
+   toString Fri Jul 04 -1000 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Fri Jul 04 -1000
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Fri, 04 Jul -1000 05:06:07 GMT
+   toISOString -001000-07-04T05:06:07.008Z
+   toJSON -001000-07-04T05:06:07.008Z
+   toLocaleString 4/7/1001, 12:09:51 a. m.
+   toLocaleDateString 4/7/1001
+   toLocaleTimeString 12:09:51 a. m.
+   -1000 6 4 5 0 9 51 8 -2900 296
+   -1000 6 4 5 5 6 7 8
+-65306976832992
+   toString Wed Jul 04 -0100 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Wed Jul 04 -0100
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Wed, 04 Jul -0100 05:06:07 GMT
+   toISOString -000100-07-04T05:06:07.008Z
+   toJSON -000100-07-04T05:06:07.008Z
+   toLocaleString 4/7/101, 12:09:51 a. m.
+   toLocaleDateString 4/7/101
+   toLocaleTimeString 12:09:51 a. m.
+   -100 6 4 3 0 9 51 8 -2000 296
+   -100 6 4 3 5 6 7 8
+-62182839232992
+   toString Sun Jul 04 -0001 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Sun Jul 04 -0001
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Sun, 04 Jul -0001 05:06:07 GMT
+   toISOString -000001-07-04T05:06:07.008Z
+   toJSON -000001-07-04T05:06:07.008Z
+   toLocaleString 4/7/2, 12:09:51 a. m.
+   toLocaleDateString 4/7/2
+   toLocaleTimeString 12:09:51 a. m.
+   -1 6 4 0 0 9 51 8 -1901 296
+   -1 6 4 0 5 6 7 8
+-62151216832992
+   toString Tue Jul 04 0000 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Tue Jul 04 0000
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Tue, 04 Jul 0000 05:06:07 GMT
+   toISOString 0000-07-04T05:06:07.008Z
+   toJSON 0000-07-04T05:06:07.008Z
+   toLocaleString 4/7/1, 12:09:51 a. m.
+   toLocaleDateString 4/7/1
+   toLocaleTimeString 12:09:51 a. m.
+   0 6 4 2 0 9 51 8 -1900 296
+   0 6 4 2 5 6 7 8
+-62119680832992
+   toString Wed Jul 04 0001 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Wed Jul 04 0001
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Wed, 04 Jul 0001 05:06:07 GMT
+   toISOString 0001-07-04T05:06:07.008Z
+   toJSON 0001-07-04T05:06:07.008Z
+   toLocaleString 4/7/1, 12:09:51 a. m.
+   toLocaleDateString 4/7/1
+   toLocaleTimeString 12:09:51 a. m.
+   1 6 4 3 0 9 51 8 -1899 296
+   1 6 4 3 5 6 7 8
+-59027079232992
+   toString Sat Jul 04 0099 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Sat Jul 04 0099
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Sat, 04 Jul 0099 05:06:07 GMT
+   toISOString 0099-07-04T05:06:07.008Z
+   toJSON 0099-07-04T05:06:07.008Z
+   toLocaleString 4/7/99, 12:09:51 a. m.
+   toLocaleDateString 4/7/99
+   toLocaleTimeString 12:09:51 a. m.
+   99 6 4 6 0 9 51 8 -1801 296
+   99 6 4 6 5 6 7 8
+-58995543232992
+   toString Sun Jul 04 0100 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Sun Jul 04 0100
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Sun, 04 Jul 0100 05:06:07 GMT
+   toISOString 0100-07-04T05:06:07.008Z
+   toJSON 0100-07-04T05:06:07.008Z
+   toLocaleString 4/7/100, 12:09:51 a. m.
+   toLocaleDateString 4/7/100
+   toLocaleTimeString 12:09:51 a. m.
+   100 6 4 0 0 9 51 8 -1800 296
+   100 6 4 0 5 6 7 8
+-30625844032992
+   toString Thu Jul 04 0999 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Thu Jul 04 0999
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Thu, 04 Jul 0999 05:06:07 GMT
+   toISOString 0999-07-04T05:06:07.008Z
+   toJSON 0999-07-04T05:06:07.008Z
+   toLocaleString 4/7/999, 12:09:51 a. m.
+   toLocaleDateString 4/7/999
+   toLocaleTimeString 12:09:51 a. m.
+   999 6 4 4 0 9 51 8 -901 296
+   999 6 4 4 5 6 7 8
+-30594308032992
+   toString Fri Jul 04 1000 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Fri Jul 04 1000
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Fri, 04 Jul 1000 05:06:07 GMT
+   toISOString 1000-07-04T05:06:07.008Z
+   toJSON 1000-07-04T05:06:07.008Z
+   toLocaleString 4/7/1000, 12:09:51 a. m.
+   toLocaleDateString 4/7/1000
+   toLocaleTimeString 12:09:51 a. m.
+   1000 6 4 5 0 9 51 8 -900 296
+   1000 6 4 5 5 6 7 8
+-12228173632992
+   toString Sun Jul 04 1582 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Sun Jul 04 1582
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Sun, 04 Jul 1582 05:06:07 GMT
+   toISOString 1582-07-04T05:06:07.008Z
+   toJSON 1582-07-04T05:06:07.008Z
+   toLocaleString 4/7/1582, 12:09:51 a. m.
+   toLocaleDateString 4/7/1582
+   toLocaleTimeString 12:09:51 a. m.
+   1582 6 4 0 0 9 51 8 -318 296
+   1582 6 4 0 5 6 7 8
+-5348746432992
+   toString Fri Jul 04 1800 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Fri Jul 04 1800
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Fri, 04 Jul 1800 05:06:07 GMT
+   toISOString 1800-07-04T05:06:07.008Z
+   toJSON 1800-07-04T05:06:07.008Z
+   toLocaleString 4/7/1800, 12:09:51 a. m.
+   toLocaleDateString 4/7/1800
+   toLocaleTimeString 12:09:51 a. m.
+   1800 6 4 5 0 9 51 8 -100 296
+   1800 6 4 5 5 6 7 8
+-2729530432992
+   toString Wed Jul 04 1883 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Wed Jul 04 1883
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Wed, 04 Jul 1883 05:06:07 GMT
+   toISOString 1883-07-04T05:06:07.008Z
+   toJSON 1883-07-04T05:06:07.008Z
+   toLocaleString 4/7/1883, 12:09:51 a. m.
+   toLocaleDateString 4/7/1883
+   toLocaleTimeString 12:09:51 a. m.
+   1883 6 4 3 0 9 51 8 -17 296
+   1883 6 4 3 5 6 7 8
+-2697908032992
+   toString Fri Jul 04 1884 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Fri Jul 04 1884
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Fri, 04 Jul 1884 05:06:07 GMT
+   toISOString 1884-07-04T05:06:07.008Z
+   toJSON 1884-07-04T05:06:07.008Z
+   toLocaleString 4/7/1884, 12:09:51 a. m.
+   toLocaleDateString 4/7/1884
+   toLocaleTimeString 12:09:51 a. m.
+   1884 6 4 5 0 9 51 8 -16 296
+   1884 6 4 5 5 6 7 8
+-2224608832992
+   toString Tue Jul 04 1899 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Tue Jul 04 1899
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Tue, 04 Jul 1899 05:06:07 GMT
+   toISOString 1899-07-04T05:06:07.008Z
+   toJSON 1899-07-04T05:06:07.008Z
+   toLocaleString 4/7/1899, 12:09:51 a. m.
+   toLocaleDateString 4/7/1899
+   toLocaleTimeString 12:09:51 a. m.
+   1899 6 4 2 0 9 51 8 -1 296
+   1899 6 4 2 5 6 7 8
+-1751309632992
+   toString Sat Jul 04 1914 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toDateString Sat Jul 04 1914
+   toTimeString 00:09:51 GMT-0456 (hora estándar de Colombia)
+   toUTCString Sat, 04 Jul 1914 05:06:07 GMT
+   toISOString 1914-07-04T05:06:07.008Z
+   toJSON 1914-07-04T05:06:07.008Z
+   toLocaleString 4/7/1914, 12:09:51 a. m.
+   toLocaleDateString 4/7/1914
+   toLocaleTimeString 12:09:51 a. m.
+   1914 6 4 6 0 9 51 8 14 296
+   1914 6 4 6 5 6 7 8
+-15620032992
+   toString Fri Jul 04 1969 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toDateString Fri Jul 04 1969
+   toTimeString 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toUTCString Fri, 04 Jul 1969 05:06:07 GMT
+   toISOString 1969-07-04T05:06:07.008Z
+   toJSON 1969-07-04T05:06:07.008Z
+   toLocaleString 4/7/1969, 12:06:07 a. m.
+   toLocaleDateString 4/7/1969
+   toLocaleTimeString 12:06:07 a. m.
+   1969 6 4 5 0 6 7 8 69 300
+   1969 6 4 5 5 6 7 8
+710226367008
+   toString Sat Jul 04 1992 01:06:07 GMT-0400 (hora de verano de Colombia)
+   toDateString Sat Jul 04 1992
+   toTimeString 01:06:07 GMT-0400 (hora de verano de Colombia)
+   toUTCString Sat, 04 Jul 1992 05:06:07 GMT
+   toISOString 1992-07-04T05:06:07.008Z
+   toJSON 1992-07-04T05:06:07.008Z
+   toLocaleString 4/7/1992, 1:06:07 a. m.
+   toLocaleDateString 4/7/1992
+   toLocaleTimeString 1:06:07 a. m.
+   1992 6 4 6 1 6 7 8 92 240
+   1992 6 4 6 5 6 7 8
+741762367008
+   toString Sun Jul 04 1993 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toDateString Sun Jul 04 1993
+   toTimeString 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toUTCString Sun, 04 Jul 1993 05:06:07 GMT
+   toISOString 1993-07-04T05:06:07.008Z
+   toJSON 1993-07-04T05:06:07.008Z
+   toLocaleString 4/7/1993, 12:06:07 a. m.
+   toLocaleDateString 4/7/1993
+   toLocaleTimeString 12:06:07 a. m.
+   1993 6 4 0 0 6 7 8 93 300
+   1993 6 4 0 5 6 7 8
+2130296767008
+   toString Sat Jul 04 2037 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toDateString Sat Jul 04 2037
+   toTimeString 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toUTCString Sat, 04 Jul 2037 05:06:07 GMT
+   toISOString 2037-07-04T05:06:07.008Z
+   toJSON 2037-07-04T05:06:07.008Z
+   toLocaleString 4/7/2037, 12:06:07 a. m.
+   toLocaleDateString 4/7/2037
+   toLocaleTimeString 12:06:07 a. m.
+   2037 6 4 6 0 6 7 8 137 300
+   2037 6 4 6 5 6 7 8
+2161832767008
+   toString Sun Jul 04 2038 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toDateString Sun Jul 04 2038
+   toTimeString 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toUTCString Sun, 04 Jul 2038 05:06:07 GMT
+   toISOString 2038-07-04T05:06:07.008Z
+   toJSON 2038-07-04T05:06:07.008Z
+   toLocaleString 4/7/2038, 12:06:07 a. m.
+   toLocaleDateString 4/7/2038
+   toLocaleTimeString 12:06:07 a. m.
+   2038 6 4 0 0 6 7 8 138 300
+   2038 6 4 0 5 6 7 8
+253386680767008
+   toString Sun Jul 04 9999 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toDateString Sun Jul 04 9999
+   toTimeString 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toUTCString Sun, 04 Jul 9999 05:06:07 GMT
+   toISOString 9999-07-04T05:06:07.008Z
+   toJSON 9999-07-04T05:06:07.008Z
+   toLocaleString 4/7/9999, 12:06:07 a. m.
+   toLocaleDateString 4/7/9999
+   toLocaleTimeString 12:06:07 a. m.
+   9999 6 4 0 0 6 7 8 8099 300
+   9999 6 4 0 5 6 7 8
+253418303167008
+   toString Tue Jul 04 10000 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toDateString Tue Jul 04 10000
+   toTimeString 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toUTCString Tue, 04 Jul 10000 05:06:07 GMT
+   toISOString +010000-07-04T05:06:07.008Z
+   toJSON +010000-07-04T05:06:07.008Z
+   toLocaleString 4/7/10000, 12:06:07 a. m.
+   toLocaleDateString 4/7/10000
+   toLocaleTimeString 12:06:07 a. m.
+   10000 6 4 2 0 6 7 8 8100 300
+   10000 6 4 2 5 6 7 8
+8639962261567008
+   toString Wed Jul 04 275759 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toDateString Wed Jul 04 275759
+   toTimeString 00:06:07 GMT-0500 (hora estándar de Colombia)
+   toUTCString Wed, 04 Jul 275759 05:06:07 GMT
+   toISOString +275759-07-04T05:06:07.008Z
+   toJSON +275759-07-04T05:06:07.008Z
+   toLocaleString 4/7/275759, 12:06:07 a. m.
+   toLocaleDateString 4/7/275759
+   toLocaleTimeString 12:06:07 a. m.
+   275759 6 4 3 0 6 7 8 273859 300
+   275759 6 4 3 5 6 7 8
+8640000000000000
+   toString Fri Sep 12 275760 19:00:00 GMT-0500 (hora estándar de Colombia)
+   toDateString Fri Sep 12 275760
+   toTimeString 19:00:00 GMT-0500 (hora estándar de Colombia)
+   toUTCString Sat, 13 Sep 275760 00:00:00 GMT
+   toISOString +275760-09-13T00:00:00.000Z
+   toJSON +275760-09-13T00:00:00.000Z
+   toLocaleString 12/9/275760, 7:00:00 p. m.
+   toLocaleDateString 12/9/275760
+   toLocaleTimeString 7:00:00 p. m.
+   275760 8 12 5 19 0 0 0 273860 300
+   275760 8 13 6 0 0 0 0
+-8640000000000000
+   toString Mon Apr 19 -271821 19:03:44 GMT-0456 (hora estándar de Colombia)
+   toDateString Mon Apr 19 -271821
+   toTimeString 19:03:44 GMT-0456 (hora estándar de Colombia)
+   toUTCString Tue, 20 Apr -271821 00:00:00 GMT
+   toISOString -271821-04-20T00:00:00.000Z
+   toJSON -271821-04-20T00:00:00.000Z
+   toLocaleString 19/4/271822, 7:03:44 p. m.
+   toLocaleDateString 19/4/271822
+   toLocaleTimeString 7:03:44 p. m.
+   -271821 3 19 1 19 3 44 0 -273721 296
+   -271821 3 20 2 0 0 0 0
+toString Invalid Date
+toDateString Invalid Date
+toTimeString Invalid Date
+toISOString RangeError: Invalid time value
+toUTCString Invalid Date
+toGMTString Invalid Date
+getDate NaN
+getDay NaN
+getFullYear NaN
+getHours NaN
+getMilliseconds NaN
+getMinutes NaN
+getMonth NaN
+getSeconds NaN
+getTime NaN
+getTimezoneOffset NaN
+getUTCDate NaN
+getUTCDay NaN
+getUTCFullYear NaN
+getUTCHours NaN
+getUTCMilliseconds NaN
+getUTCMinutes NaN
+getUTCMonth NaN
+getUTCSeconds NaN
+valueOf NaN
+getYear NaN
+toJSON null
+toLocaleString Invalid Date
+toLocaleDateString Invalid Date
+toLocaleTimeString Invalid Date
+TypeError: toISOString is not a function
+TypeError: toISOString is not a function
+TypeError: Cannot convert undefined or null to object
+TypeError: toISOString is not a function
+null
+null
+sí
+[ false, 0 ]
+{"a":"1970-01-01T00:00:00.000Z","b":[null],"c":{"toJSON":null}}
+Wed Dec 31 1969 19:00:00 GMT-0500 (hora estándar de Colombia)1
+4
+[
+  true,
+  false,
+  true,
+  5,
+  'Wed Dec 31 1969 19:00:00 GMT-0500 (hora estándar de Colombia)',
+  10
+]
+5
+Wed Dec 31 1969 19:00:00 GMT-0500 (hora estándar de Colombia)
+Wed Dec 31 1969 19:00:00 GMT-0500 (hora estándar de Colombia)
+TypeError: Invalid hint: Number
+TypeError: Invalid hint: 
+TypeError: Invalid hint: undefined
+TypeError: Invalid hint: null
+TypeError: Invalid hint: 5
+TypeError: Invalid hint: #<Object>
+TypeError: Invalid hint: Symbol(s)
+TypeError: Invalid hint: [object String]
+texto
+7
+TypeError: Cannot convert object to primitive value
+TypeError: Method Date.prototype [ @@toPrimitive ] called on incompatible receiver x

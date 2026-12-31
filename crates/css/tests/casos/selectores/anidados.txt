@@ -1,0 +1,68 @@
+## `padre ⟶ hijo`: el hijo se escribe dentro del bloque del padre.
+.lista ⟶ li
+.lista ⟶ > li
+.lista ⟶ & > li
+.lista ⟶ &
+.lista ⟶ + ol
+.lista ⟶ ~ ol
+.lista ⟶ & + ol
+.lista ⟶ &.lista
+.lista ⟶ &.caja
+.lista ⟶ .caja &
+.lista ⟶ .caja > &
+.lista ⟶ .caja & li
+.lista ⟶ & & li
+.lista ⟶ :is(&) > li
+.lista ⟶ :not(&)
+.lista ⟶ :is(.caja, &)
+.lista ⟶ li, ol
+.lista ⟶ > li, + ol
+.lista ⟶ & li, .a
+.lista ⟶ .par &, li
+.lista ⟶ &:first-child
+.lista ⟶ li:first-child
+.lista ⟶ &::before
+.lista ⟶ ::before
+.lista ⟶ li::before
+.lista ⟶ :hover
+.lista ⟶ &:not(.x)
+.lista ⟶ :has(li)
+.lista ⟶ &:has(li)
+.lista ⟶ :has(&)
+.caja ⟶ :has(> &)
+.lista ⟶ li&
+.lista ⟶ &li
+.lista ⟶ .lista&
+.lista ⟶ > > li
+.lista ⟶ > li,
+.lista ⟶ 
+.lista ⟶ foo:bar
+.lista ⟶ ||  li
+.a, .b ⟶ i
+.a, .b ⟶ & i
+.a, #titulo ⟶ &
+.a, #titulo ⟶ em
+.a::before ⟶ &
+.a::before ⟶ i
+.a::before, .b ⟶ &
+.a ⟶ & .b &
+ul > li ⟶ &.sel
+ul > li ⟶ .caja &
+ul > li ⟶ span
+ul li ⟶ + &
+.hondo .hondo ⟶ & p
+.hondo .hondo ⟶ > p
+.hondo .hondo ⟶ &.fin
+.hondo .hondo ⟶ .hondo &
+.hondo ⟶ & & & p
+.hondo ⟶ & > & > &
+.hondo ⟶ > & > &
+.hondo ⟶ :scope &
+:is(.a, .nada) ⟶ &
+p ⟶ .a&
+p ⟶ div&
+p ⟶ .a
+p ⟶ *
+p ⟶ * &
+p ⟶ &:nth-child(1 of &)
+p ⟶ &:nth-child(1 of .a)

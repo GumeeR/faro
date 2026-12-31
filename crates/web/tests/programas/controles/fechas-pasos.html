@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<body>
+<script>
+// min, max y step de las fechas: la validación y stepUp/stepDown.
+const de = (tipo, valor, attrs = {}) => { const e = document.createElement('input'); e.type = tipo; for (const k in attrs) e.setAttribute(k, attrs[k]); e.value = valor; return e; };
+const fallos = (e) => { const v = e.validity, out = []; for (const k in v) if (k !== 'valid' && v[k]) out.push(k); return (v.valid ? 'vale' : 'no vale') + (out.length ? ' ' + out.join() : ''); };
+
+prueba('por debajo y por encima', () => {
+  for (const [t, v, a] of [['date', '2024-03-05', { min: '2024-03-05', max: '2024-03-05' }], ['date', '2024-03-04', { min: '2024-03-05' }], ['date', '2024-03-06', { max: '2024-03-05' }], ['date', '2024-03-06', { max: 'mal' }], ['date', '', { min: '2024-03-05' }], ['date', '2024-03-07', { min: '2024-03-10', max: '2024-03-05' }], ['time', '10:00', { min: '09:00', max: '11:00' }], ['time', '08:59', { min: '09:00', max: '11:00' }], ['time', '11:01', { min: '09:00', max: '11:00' }], ['month', '2024-03', { min: '2024-04' }], ['month', '2024-05', { max: '2024-04' }], ['week', '2024-W07', { min: '2024-W08' }], ['week', '2024-W09', { max: '2024-W08' }], ['datetime-local', '2024-03-05T10:00', { min: '2024-03-05T10:01' }], ['datetime-local', '2024-03-05T10:00', { max: '2024-03-05T09:59' }]]) log(t, v, a, fallos(de(t, v, a)));
+});
+prueba('una hora que da la vuelta a la medianoche', () => {
+  for (const v of ['21:00', '22:00', '23:30', '00:00', '05:59', '06:00', '06:01', '12:00']) log(v, fallos(de('time', v, { min: '22:00', max: '06:00' })));
+});
+prueba('fuera de paso', () => {
+  for (const [t, v, a] of [['date', '2024-03-05', { step: '7' }], ['date', '2024-03-05', { step: '7', min: '2024-03-01' }], ['date', '2024-03-08', { step: '7', min: '2024-03-01' }], ['date', '2024-03-05', { step: '0' }], ['date', '2024-03-05', { step: '-3' }], ['date', '2024-03-05', { step: 'any' }], ['date', '2024-03-05', { step: '1.5' }], ['date', '2024-03-05', { step: '0.2' }], ['time', '10:07', { step: '900' }], ['time', '10:15', { step: '900' }], ['time', '10:07:03', {}], ['time', '10:07:03', { step: '1' }], ['time', '10:07:03.5', { step: '1' }], ['time', '10:07:03.5', { step: '0.5' }], ['time', '10:07', { step: '900', min: '10:07' }], ['time', '10:07', { step: '0.0001' }], ['month', '2024-03', { step: '2' }], ['month', '2024-03', { step: '2', min: '2024-01' }], ['week', '2024-W07', { step: '2' }], ['week', '2024-W08', { step: '2' }], ['datetime-local', '2024-03-05T10:07', { step: '3600' }], ['datetime-local', '2024-03-05T10:00', { step: '3600' }], ['datetime-local', '2024-03-05T10:00:01', {}]]) log(t, v, a, fallos(de(t, v, a)));
+  const e = document.createElement('input'); e.type = 'date'; e.setAttribute('value', '2024-03-05'); e.step = '7'; log('la base puede ser el atributo value:', fallos(e)); e.value = '2024-03-12'; log(fallos(e)); e.value = '2024-03-13'; log(fallos(e));
+});
+const sube = (t, v, a, n, baja) => { const e = de(t, v, a); return lanza(() => { baja ? e.stepDown(n) : e.stepUp(n); return e.value; }); };
+prueba('stepUp y stepDown', () => {
+  for (const [t, v, a, n] of [['date', '2024-02-28', {}, 1], ['date', '2024-02-28', {}, 3], ['date', '2024-03-05', { step: '7' }, 1], ['date', '2024-03-05', { max: '2024-03-06' }, 5], ['date', '2024-03-05', { min: '2024-03-04' }, 1], ['date', '', {}, 1], ['date', '2024-03-05', { step: 'any' }, 1], ['date', '2024-03-05', {}, 0], ['date', '2024-03-05', {}, -2], ['date', '275760-09-13', {}, 1], ['date', '0001-01-01', {}, 1], ['time', '10:00', {}, 1], ['time', '23:59', {}, 1], ['time', '00:00', {}, 1], ['time', '10:07', { step: '900' }, 1], ['time', '10:07:03', { step: '1' }, 1], ['time', '10:07:03', { step: '0.25' }, 1], ['time', '10:07', { step: '900' }, 2], ['time', '23:00', { min: '22:00', max: '06:00' }, 60], ['month', '2024-12', {}, 1], ['month', '2024-03', { step: '5' }, 1], ['week', '2020-W53', {}, 1], ['week', '2024-W07', { step: '2' }, 1], ['datetime-local', '2024-12-31T23:59', {}, 1], ['datetime-local', '2024-03-05T10:07', { step: '3600' }, 1], ['date', '2024-03-05', { min: '2024-04-01' }, 1], ['date', '2024-03-05', { max: '2024-02-01' }, 1], ['date', '2024-03-05', { min: '2024-04-01', max: '2024-01-01' }, 1]]) log(t, v, a, n, 'sube', sube(t, v, a, n), 'baja', sube(t, v, a, n, true));
+});
+prueba('números y otros tipos', () => {
+  for (const [t, v, a, n] of [['number', '1', {}, 1], ['number', '', {}, 1], ['number', '1.5', {}, 1], ['number', '1.5', { step: '0.1' }, 3], ['number', '5', { step: '3' }, 1], ['number', '5', { step: '3', min: '1' }, 1], ['number', '5', { min: '10' }, 1], ['number', '5', { max: '2' }, 1], ['number', '5', { max: '7', step: '3' }, 1], ['number', '5', { step: 'any' }, 1], ['number', '0.1', { step: '0.1' }, 2], ['number', '1e20', {}, 1], ['range', '50', {}, 1], ['range', '99', { step: '7' }, 1], ['range', '0', {}, 1], ['range', '50', { step: 'any' }, 1], ['text', 'x', {}, 1], ['color', '#000000', {}, 1], ['checkbox', 'x', {}, 1]]) log(t, v, a, n, 'sube', sube(t, v, a, n), 'baja', sube(t, v, a, n, true));
+});
+prueba('obligatorio, solo lectura y desactivado', () => {
+  const e = de('date', ''); e.required = true; log(fallos(e), e.checkValidity(), e.willValidate);
+  e.readOnly = true; log(fallos(e), e.checkValidity(), e.willValidate); e.readOnly = false; e.disabled = true; log(fallos(e), e.checkValidity(), e.willValidate);
+  e.disabled = false; e.value = '2024-01-01'; log(fallos(e), e.checkValidity());
+  const mal = de('date', '2024-03-04', { min: '2024-03-05', max: '2024-03-10', step: '3' }), sucesos = []; mal.addEventListener('invalid', (s) => sucesos.push(s.type + s.cancelable + s.bubbles)); log(mal.checkValidity(), sucesos);
+});
+prueba('pseudoclases', () => {
+  const que = (e) => ['valid', 'invalid', 'in-range', 'out-of-range', 'required', 'optional', 'read-only', 'read-write', 'placeholder-shown'].filter((p) => e.matches(':' + p)).join();
+  for (const e of [de('date', ''), de('date', '2024-01-01', { min: '2024-02-01' }), de('date', '2024-03-01', { min: '2024-02-01' }), de('time', '10:00', { max: '09:00' }), de('date', '', { required: '', placeholder: 'x' }), de('number', '5', { max: '3' }), de('range', '5', { max: '3' }), de('date', '2024-01-01', { readonly: '' }), de('week', '2024-W01')]) log(que(e));
+});
+</script>

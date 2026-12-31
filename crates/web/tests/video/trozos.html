@@ -1,0 +1,45 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="registro.js"></script><script src="clips.js"></script><body><script>
+const once = (e, name) => new Promise((yes) => e.addEventListener(name, yes, { once: true }));
+const pause = (ms) => new Promise((yes) => setTimeout(yes, ms));
+/** Espera a que pase algo, sin depender de qué suceso llegue antes. */
+const until = async (f) => { while (!f()) await pause(5); };
+const attempt = async (name, f) => { try { log(name, await f()); } catch (e) { log(name, e.name, e.code ?? ''); } };
+const spans = (r) => Array.from(r, (_, i) => i) && [...Array(r.length).keys()].map((i) => `${r.start(i).toFixed(2)}–${r.end(i).toFixed(2)}`).join(' ') || 'nada';
+const add = async (b, bytes) => { b.appendBuffer(bytes); await once(b, 'updateend'); };
+const V = 'video/mp4; codecs="avc1.42E01E"', A = 'audio/mp4; codecs="mp4a.40.2"';
+prueba('todo', async () => {
+  for (const t of [V, A, 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"', 'video/webm; codecs="vp9"', 'audio/webm; codecs="opus"', 'video/mp4; codecs="av01.0.05M.08"', 'video/mp4', 'video/webm', 'video/mp4; codecs="nada"', '']) log(t, MediaSource.isTypeSupported(t));
+  const [v1, v2, a1] = ['v1', 'v2', 'a1'].map((n) => parts(clip(n))); log('trozos', v1.length, v2.length, a1.length > 3);
+  const m = new MediaSource(), v = document.createElement('video'); v.muted = true; document.body.append(v);
+  for (const n of ['sourceopen', 'sourceended', 'sourceclose']) m.addEventListener(n, () => log(n, m.readyState, v.readyState > 0));
+  log(m.readyState, m.duration, m.sourceBuffers.length); await attempt('cerrada', () => m.addSourceBuffer(V));
+  const url = URL.createObjectURL(m); log(url.startsWith('blob:')); v.src = url; await once(m, 'sourceopen'); log(m.readyState, m.duration);
+  await attempt('tipo malo', () => m.addSourceBuffer('video/mp4; codecs="nada"'));
+  const b = m.addSourceBuffer(V), s = m.addSourceBuffer(A); log(m.sourceBuffers.length, m.sourceBuffers[0] === b, m.activeSourceBuffers.length, b.mode, b.updating, b.appendWindowEnd, spans(b.buffered));
+  for (const n of ['updatestart', 'update', 'updateend', 'error', 'abort']) b.addEventListener(n, () => log(' ', n, b.updating));
+  b.appendBuffer(v1[0]); log(b.updating); await attempt('dos a la vez', () => b.appendBuffer(v1[1])); await once(b, 'updateend');
+  log('solo imagen', v.readyState, m.activeSourceBuffers.length); await add(s, a1[0]); await once(v, 'loadedmetadata'); log('las dos', v.videoWidth, v.readyState, m.activeSourceBuffers.length);
+  await add(b, v1[1]); log(spans(b.buffered), spans(v.buffered)); for (const p of a1.slice(1)) await add(s, p);
+  await until(() => v.readyState >= 2); log('con datos', spans(v.buffered));
+  await until(() => v.readyState >= 3); v.play(); await until(() => v.currentTime > 0.2 && v.readyState < 3); log('se acaba', v.paused, v.readyState);
+  // Lo siguiente, en grande.
+  await add(b, v2[0]); await add(b, v2[2]); await add(b, v2[3]); log(spans(b.buffered)); 
+  v.pause(); await add(b, v2[5]); log(spans(b.buffered)); v.currentTime = 1; await once(v, 'seeked'); log('salta', v.readyState > 2, v.videoWidth);
+  b.remove(0, 0.4); await once(b, 'updateend'); log(spans(b.buffered));
+  await attempt('por debajo', () => { m.duration = 1.9; }); m.duration = 3; log(m.duration, v.duration); await attempt('duración', () => { m.duration = -1; });
+  await add(b, v2[4]); log(spans(b.buffered));
+  m.endOfStream(); log(m.readyState); await once(m, 'sourceended'); log(v.duration.toFixed(2), spans(v.buffered));
+  v.currentTime = 1.7; v.play(); await once(v, 'ended'); log('fin', v.currentTime.toFixed(2));
+  b.timestampOffset = 2; await add(b, v1[0]); await add(b, v1[1]); log('sigue', m.readyState, spans(b.buffered), m.duration.toFixed(2));
+  b.appendWindowEnd = 3; b.timestampOffset = 2.5; await add(b, v1[1]); log(spans(b.buffered)); b.abort(); log(b.appendWindowEnd, b.updating);
+  m.removeSourceBuffer(s); log(m.sourceBuffers.length); await attempt('quitado', () => s.buffered); await attempt('ajeno', () => m.removeSourceBuffer(s));
+  await add(b, new Uint8Array(100).fill(7)); await pause(20); log('roto', v.error?.code, m.readyState);
+  v.removeAttribute('src'); v.load(); await pause(20); log(m.readyState, m.sourceBuffers.length, v.readyState);
+});
+prueba('webm en secuencia', async () => {
+  const m = new MediaSource(), v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(m); await once(m, 'sourceopen');
+  const b = m.addSourceBuffer('video/webm; codecs="vp9"'); b.mode = 'sequence';
+  const all = clip('w1'); b.appendBuffer(all.buffer); await once(b, 'updateend'); log(spans(b.buffered), b.timestampOffset.toFixed(2), m.duration.toFixed(2));
+  if (v.readyState < 2) await once(v, 'loadeddata'); log(v.videoWidth, v.videoHeight);
+});
+</script>

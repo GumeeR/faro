@@ -1,0 +1,44 @@
+5 -100 undefined undefined -3 5 -3 3n
+2 4 4 -1 -1 -1 4 2 2 -1 0 -1 -1 -1
+-1 true 2 2 3 3 true 4 true false false false false
+-1 true 0 1 0
+0 2 -1 true false false 0 -1
+5,-3,8,0,8,-100 5-3808-100 5 - -3 - 8 - 0 - 8 - -100 1.5,NaN,0,0,Infinity 3|-1|3  5null-3null8null0null8null-100 5,-3,8,0,8,-100 1.5,NaN,0,0,Infinity 5,-3,8,0,8,-100 1e+21,1e-7,0.1
+Int16Array(6) [ 7, 7, 7, 7, 7, 7 ] Int16Array(6) [ 5, -3, 7, 7, 7, 7 ] Int16Array(6) [ 5, -3, 8, 0, 7, 7 ] Int16Array(6) [ 5, 7, 7, 0, 8, -100 ] Int16Array(6) [ 5, -3, 8, 0, 8, -100 ] Int16Array(6) [ 5, 9, 9, 9, 9, -100 ] Int16Array(6) [ 0, 0, 0, 0, 0, 0 ] Float32Array(5) [ NaN, NaN, NaN, NaN, NaN ] BigInt64Array(3) [ 3n, 5n, 5n ] Uint32Array(5) [
+  4294967295,
+  4294967295,
+  4294967295,
+  4294967295,
+  4294967295
+] Float64Array(3) [ 1.5, 1.5, 1.5 ] Uint8ClampedArray(2) [ 255, 255 ]
+Int16Array(6) [ -100, 8, 0, 8, -3, 5 ] Float32Array(5) [ Infinity, 0, -0, NaN, 1.5 ] BigInt64Array(3) [ 3n, -1n, 3n ] Uint8Array(3) [ 3, 2, 1 ] Int16Array(6) [ -100, 8, 0, 8, -3, 5 ] Uint8Array(0) []
+Int16Array(6) [ 8, 0, 8, -100, 8, -100 ] Int16Array(6) [ 5, -3, 5, -3, 8, 0 ] Int16Array(6) [ 5, 0, 8, 0, 8, -100 ] Int16Array(6) [ 5, -3, 8, 0, 5, -3 ] Int16Array(6) [ 8, -100, 8, 0, 8, -100 ] Int16Array(6) [ 5, -3, 8, -3, 8, -100 ] Int16Array(6) [ 5, -3, 8, 0, 8, -100 ] BigInt64Array(3) [ 3n, 3n, -1n ]
+Int16Array(6) [ 5, -3, 8, 0, 8, -100 ] Int16Array(5) [ -3, 8, 0, 8, -100 ] Int16Array(2) [ 8, -100 ] Int16Array(2) [ -3, 8 ] Int16Array(0) [] Int16Array(6) [ 5, -3, 8, 0, 8, -100 ] Int16Array(6) [ 5, -3, 8, 0, 8, -100 ] Int16Array(2) [ -3, 8 ]
+Int16Array(6) [ 5, 77, 8, 0, 8, -100 ] Int16Array(3) [ 77, 8, 0 ] 2 true Int16Array(2) [ 8, 0 ] 4 Int16Array(1) [ 0 ] Int16Array(0) [] Int16Array(0) [] Int16Array(3) [ 77, 8, 0 ] Int16Array(6) [ 5, 77, 8, 0, 8, -100 ]
+Int16Array(6) [ 1, -3, 8, 0, 8, -100 ] Int16Array(6) [ 5, -3, 8, 0, 8, 4464 ] RangeError: Invalid typed array index Int16Array(6) [ 5, -3, 8, 0, 8, -100 ] BigInt64Array(3) [ 3n, 9n, 3n ] TypeError: Cannot convert 1 to a BigInt
+true false true false true false
+8 2 8 4 undefined -1 -1
+Int16Array(6) [ 5000, -3000, 8000, 0, 8000, 31072 ] Int16Array(6) [ 0, 1, 2, 3, 4, 5 ] Int16Array(3) [ 5, 8, 8 ] Int16Array(0) [] BigInt64Array(3) [ 6n, -2n, 6n ] TypeError: Cannot convert 1 to a BigInt TypeError: Cannot convert a BigInt value to a number Float32Array(1) [ NaN ] Float32Array(5) [
+  1.600000023841858,
+  NaN,
+  0.10000000149011612,
+  0.10000000149011612,
+  Infinity
+]
+-82 x5-3808-100 -100,8,0,8,-3,5 TypeError: Reduce of empty array with no initial value 5 TypeError: Reduce of empty array with no initial value 5n
+5 0 6 this
+-3 1 6 this
+undefined [ 0, 1, 2, 3, 4, 5 ] [ 5, -3, 8, 0, 8, -100 ] [ [ 0, 5 ], [ 1, -3 ], [ 2, 8 ], [ 3, 0 ], [ 4, 8 ], [ 5, -100 ] ] [ [ 0, 3n ], [ 1, -1n ], [ 2, 3n ] ]
+true true { value: 5, done: false } [object Int16Array] [object Array Iterator]
+1
+2
+{ value: 0, done: false } { value: 0, done: false }
+{ value: 3, done: false } { value: 4, done: false } { value: undefined, done: true } { value: undefined, done: true }
+1 2 [ 3, 4 ] 9
+9 Hi Hi
+TypeError: undefined is not a function TypeError: undefined is not a function TypeError: undefined is not a function TypeError: undefined is not a function
+TypeError: null is not a function TypeError: object null is not a function TypeError: object null is not a function TypeError: object null is not a function
+TypeError: 1 is not a function TypeError: number 1 is not a function TypeError: number 1 is not a function TypeError: number 1 is not a function
+TypeError: #<Object> is not a function TypeError: object is not a function TypeError: object is not a function TypeError: object is not a function
+TypeError: x is not a function TypeError: string "x" is not a function TypeError: string "x" is not a function TypeError: string "x" is not a function
+true true false false false

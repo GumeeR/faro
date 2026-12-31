@@ -1,0 +1,863 @@
+[font-family]
+"initial"
+"Revert", "default"
+"serif", "math", "ui-serif"
+"-a", "1a", "a.b", "ñ"
+""
+Arial
+arial
+"Arial"
+'Arial'
+Arial, sans-serif
+"Times New Roman", Times, serif
+Times New Roman
+Times  New   Roman
+Font 1
+1Font
+"Font 1", serif
+serif
+Serif
+SANS-SERIF
+monospace
+monospace, monospace
+"monospace"
+system-ui
+-apple-system
+-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto
+BlinkMacSystemFont
+ui-monospace
+ui-sans-serif
+emoji
+math
+fangsong
+cursive, fantasy
+generic(fangsong)
+default
+initial, serif
+inherit
+Arial, inherit
+inherit foo
+Arial,
+,Arial
+Arial / serif
+"a\"b"
+'a"b'
+"a'b"
+"with space"
+"nospace"
+"-x"
+a-b
+é
+"é"
+"ma\6eo"
+-webkit-body
+-webkit-pictograph
+foo bar, "baz"
+Arial!
+#foo
+"" 
+"a,b"
+[font-size]
+16px
+0
+-1px
+medium
+xx-small
+x-small
+small
+large
+x-large
+xx-large
+xxx-large
+-webkit-xxx-large
+smaller
+larger
+120%
+50%
+1.5em
+2ex
+2ch
+1rem
+1lh
+1cap
+calc(1em + 2px)
+calc(100% + 2px)
+calc(10% + 1em)
+min(1em, 12px)
+clamp(1rem, 2vw, 3rem)
+2vw
+math
+auto
+10
+1e6px
+10000px
+calc(-1px)
+20000px
+[font-size-adjust]
+none
+0.5
+from-font
+ex-height 0.5
+cap-height 0.7
+ch-width from-font
+ic-width 1
+0
+-1
+1px
+[font-style]
+normal
+italic
+oblique
+oblique 10deg
+oblique 0deg
+oblique 14deg
+oblique 90deg
+oblique 91deg
+oblique -90deg
+oblique -91deg
+oblique calc(10deg + 5deg)
+italic 10deg
+bold
+slanted
+oblique 0.1turn
+left
+[font-weight]
+normal
+bold
+bolder
+lighter
+100
+400
+700
+900
+1
+1000
+0
+1001
+350
+350.5
+calc(100 + 200)
+calc(2000)
+bold 700
+heavy
+-100
+[font-stretch]
+normal
+ultra-condensed
+extra-condensed
+condensed
+semi-condensed
+semi-expanded
+expanded
+extra-expanded
+ultra-expanded
+50%
+100%
+112.5%
+0%
+-10%
+1000%
+wide
+calc(50% + 25%)
+[font]
+16px Arial
+16px/1.5 Arial
+16px / 20px Arial
+16px/normal Arial
+bold 16px Arial
+italic bold 16px/2 Arial, sans-serif
+bold italic 16px serif
+normal 16px serif
+normal normal normal normal 16px serif
+normal normal normal normal normal 16px serif
+small-caps bold 16px serif
+condensed 16px serif
+italic small-caps bold condensed 16px/2 cursive
+75% serif
+medium serif
+larger serif
+1em/1 "Foo Bar"
+16px
+Arial
+Arial 16px
+caption
+icon
+menu
+message-box
+small-caption
+status-bar
+-webkit-control
+-webkit-mini-control
+-webkit-small-control
+700 16px/1.2 a, b
+350 16px a
+oblique 10deg 16px a
+50% 16px a
+16px/-1 a
+16px/ a
+16px a b c
+bold bold 16px a
+italic italic 16px a
+normal
+inherit
+16px inherit
+caption 16px
+12px/14px sans-serif
+all-small-caps 16px serif
+0 a
+0/0 a
+-1px a
+calc(1em + 1px) a
+16px serif!important
+oblique 16px a
+1000 16px a
+1001 16px a
+ultra-expanded 16px a
+[font-variant-caps]
+normal
+small-caps
+all-small-caps
+petite-caps
+all-petite-caps
+unicase
+titling-caps
+none
+[font-variant-ligatures]
+normal
+none
+common-ligatures
+no-common-ligatures
+common-ligatures discretionary-ligatures
+no-contextual historical-ligatures
+common-ligatures no-common-ligatures
+common-ligatures common-ligatures
+none common-ligatures
+no-historical-ligatures no-discretionary-ligatures contextual
+[font-variant-numeric]
+normal
+lining-nums
+oldstyle-nums
+tabular-nums
+proportional-nums
+diagonal-fractions
+stacked-fractions
+ordinal
+slashed-zero
+slashed-zero tabular-nums lining-nums
+ordinal slashed-zero oldstyle-nums proportional-nums stacked-fractions
+lining-nums oldstyle-nums
+tabular-nums tabular-nums
+none
+[font-variant-east-asian]
+normal
+jis78
+jis83
+jis90
+jis04
+simplified
+traditional
+full-width
+proportional-width
+ruby
+ruby jis78 full-width
+jis78 jis83
+[font-variant-position]
+normal
+sub
+super
+none
+[font-variant-emoji]
+normal
+text
+emoji
+unicode
+none
+[font-variant-alternates]
+normal
+historical-forms
+stylistic(foo)
+styleset(foo, bar)
+historical-forms swash(x) ornaments(y) annotation(z) character-variant(a, b)
+stylistic(foo) stylistic(bar)
+none
+[font-variant]
+normal
+none
+small-caps
+small-caps tabular-nums
+lining-nums no-common-ligatures
+common-ligatures small-caps oldstyle-nums jis78 sub
+small-caps small-caps
+super
+emoji
+small-caps none
+ruby slashed-zero
+[font-feature-settings -webkit-font-feature-settings]
+normal
+"liga"
+"liga" 1
+"liga" 0
+"liga" on
+"liga" off
+"liga" ON
+"liga" 2, "kern"
+"smcp", "swsh" 2
+"liga" -1
+"lig"
+"ligaa"
+liga
+"liga" 1.5
+"liga" , 
+"kern","liga" 0
+"a\62 cd"
+"dlig" 1, "dlig" 0
+"liga" calc(1 + 1)
+[font-variation-settings]
+normal
+"wght" 700
+"wght"
+"wght" 700, "wdth" 50.5
+"wgh" 1
+"wght" -5
+"wght" 1, "wght" 2
+"wght" calc(1 + 1)
+[font-kerning]
+auto
+normal
+none
+[font-optical-sizing]
+auto
+none
+normal
+[font-synthesis]
+none
+weight
+style
+small-caps
+weight style
+style weight small-caps
+weight weight
+none weight
+position
+[font-synthesis-weight font-synthesis-style font-synthesis-small-caps]
+auto
+none
+oblique-only
+[font-palette]
+normal
+light
+dark
+--foo
+foo
+palette-mix(in lch, normal, dark)
+[font-language-override]
+normal
+"ENG"
+"ENGLX"
+ENG
+[line-height]
+normal
+none
+1.2em
+-1px
+inherit
+[color]
+inherit
+initial
+[letter-spacing word-spacing]
+normal
+0
+1px
+-1px
+1em
+10%
+0.05em
+calc(1px + 1%)
+auto
+[text-align]
+-webkit-match-parent
+match-parent
+-internal-center
+left
+right
+center
+justify
+start
+end
+match-parent
+-webkit-center
+-webkit-left
+-webkit-auto
+justify-all
+"."
+[text-align-last]
+auto
+left
+right
+center
+justify
+start
+end
+match-parent
+[text-indent]
+0
+10px
+10%
+-5px
+10px hanging
+each-line 10px
+10px hanging each-line
+hanging
+auto
+[text-transform]
+none
+capitalize
+uppercase
+lowercase
+full-width
+full-size-kana
+uppercase full-width
+math-auto
+capitalize uppercase
+[text-decoration]
+none
+underline
+overline
+line-through
+blink
+underline overline
+overline underline
+underline red
+red underline
+underline dotted
+underline dotted red
+underline 2px
+underline dotted red 2px
+underline from-font
+underline auto
+solid
+red
+2px
+none red
+underline none
+underline underline
+underline overline line-through wavy blue 10%
+currentcolor
+spelling-error
+grammar-error
+inherit
+underline solid currentcolor auto
+[text-decoration-line -webkit-text-decoration-line]
+none
+underline
+underline overline
+line-through underline overline
+overline line-through underline blink
+underline none
+spelling-error
+[text-decoration-style]
+solid
+double
+dotted
+dashed
+wavy
+none
+[text-decoration-color]
+red
+currentcolor
+transparent
+[text-decoration-thickness]
+auto
+from-font
+2px
+10%
+-1px
+calc(1px + 1em)
+[text-decoration-skip-ink]
+auto
+none
+all
+[text-underline-offset]
+auto
+2px
+-2px
+10%
+from-font
+0.1em
+[text-underline-position]
+auto
+under
+from-font
+left
+right
+under left
+right under
+from-font left
+left right
+auto under
+[text-emphasis -webkit-text-emphasis]
+none
+filled
+open
+dot
+filled dot
+dot filled
+open sesame red
+red
+"x"
+"xy" red
+red "x"
+circle
+triangle filled
+double-circle open blue
+"" 
+filled open
+[text-emphasis-style]
+none
+filled
+open
+dot
+open circle
+"x"
+"xy"
+"👍"
+[text-emphasis-position]
+over
+under
+over right
+under left
+left over
+right
+over under
+auto
+[text-shadow]
+none
+1px 1px
+1px 1px 2px
+1px 1px 2px red
+red 1px 1px 2px
+red 1px 1px
+1px 1px red
+1px 1px, 2px 2px 3px blue
+1px
+1px 1px 2px 3px
+1px 1px -1px
+inset 1px 1px
+0 0 1em
+1px red 1px
+none, 1px 1px
+1px 1px currentcolor
+calc(1px + 1em) 0 rgba(0,0,0,.5)
+[text-overflow]
+clip
+ellipsis
+"..."
+""
+ellipsis clip
+fade
+[text-wrap]
+wrap
+nowrap
+balance
+pretty
+stable
+auto
+wrap balance
+nowrap pretty
+balance nowrap
+balance pretty
+wrap auto
+avoid-orphans
+[text-wrap-mode]
+wrap
+nowrap
+[text-wrap-style]
+auto
+balance
+pretty
+stable
+[white-space]
+normal
+nowrap
+pre
+pre-wrap
+pre-line
+break-spaces
+collapse
+preserve
+preserve-breaks
+preserve nowrap
+nowrap preserve
+wrap
+collapse wrap
+preserve wrap
+break-spaces nowrap
+preserve-spaces
+discard
+normal nowrap
+preserve preserve
+-moz-pre-wrap
+-webkit-nowrap
+[white-space-collapse]
+collapse
+preserve
+preserve-breaks
+preserve-spaces
+break-spaces
+discard
+[tab-size]
+0
+4
+8
+4.5
+-1
+10px
+1em
+10%
+calc(1 + 2)
+auto
+[hyphens -webkit-hyphens]
+none
+manual
+auto
+all
+[hyphenate-character -webkit-hyphenate-character]
+auto
+"-"
+""
+"abc"
+abc
+[hyphenate-limit-chars]
+auto
+5
+5 2
+5 2 3
+auto 2
+5 auto auto
+5 2 3 4
+1.5
+0
+-1
+[word-break]
+normal
+break-all
+keep-all
+break-word
+auto-phrase
+manual
+[overflow-wrap word-wrap]
+normal
+break-word
+anywhere
+none
+[line-break -webkit-line-break]
+auto
+loose
+normal
+strict
+anywhere
+after-white-space
+[text-justify]
+auto
+none
+inter-word
+inter-character
+distribute
+[text-orientation -webkit-text-orientation]
+mixed
+upright
+sideways
+sideways-right
+vertical-right
+[text-combine-upright -webkit-text-combine]
+none
+all
+digits 2
+horizontal
+[text-rendering]
+auto
+optimizeSpeed
+optimizelegibility
+geometricPrecision
+[text-size-adjust -webkit-text-size-adjust]
+auto
+none
+100%
+50%
+-10%
+calc(50% + 50%)
+[text-spacing-trim]
+normal
+space-all
+trim-start
+space-first
+auto
+[text-autospace]
+normal
+no-autospace
+auto
+ideograph-alpha
+ideograph-alpha ideograph-numeric
+punctuation
+[text-box-trim]
+none
+trim-start
+trim-end
+trim-both
+[text-box-edge]
+auto
+text
+cap alphabetic
+cap
+ex text
+text alphabetic
+alphabetic
+[text-box]
+normal
+trim-both
+trim-both cap alphabetic
+cap alphabetic
+cap alphabetic trim-start
+auto
+none
+trim-start text
+[vertical-align]
+baseline
+sub
+super
+text-top
+text-bottom
+middle
+top
+bottom
+10px
+-10%
+calc(1px + 10%)
+-webkit-baseline-middle
+auto
+center
+[direction]
+ltr
+rtl
+auto
+[unicode-bidi]
+normal
+embed
+isolate
+bidi-override
+isolate-override
+plaintext
+-webkit-isolate
+-webkit-plaintext
+[writing-mode -webkit-writing-mode]
+horizontal-tb
+vertical-rl
+vertical-lr
+sideways-rl
+sideways-lr
+lr
+rl-tb
+tb
+tb-rl
+[quotes]
+auto
+none
+"a" "b"
+"a" "b" "c" "d"
+"a"
+"a" "b" "c"
+"«" "»"
+a b
+"" ""
+[-webkit-text-fill-color -webkit-text-stroke-color]
+red
+currentcolor
+[-webkit-text-stroke-width]
+0
+1px
+thin
+medium
+-1px
+[-webkit-text-stroke]
+1px red
+red 1px
+1px
+red
+medium
+1px 2px
+[-webkit-text-security]
+none
+disc
+circle
+square
+[-webkit-font-smoothing]
+auto
+none
+antialiased
+subpixel-antialiased
+[-webkit-line-clamp]
+none
+1
+3
+0
+-1
+1.5
+50%
+[-webkit-locale]
+auto
+"es"
+es
+""
+[orphans widows]
+2
+1
+0
+-1
+auto
+1.5
+[ruby-position]
+over
+under
+alternate
+inter-character
+[ruby-align]
+space-around
+start
+center
+space-between
+[initial-letter]
+normal
+3
+3 2
+1.5
+3 drop
+3 raise
+0
+0.5
+-1
+[font-family]
+--bar
+"--b", "-b", "a-b", "a1", "é", "a.b"
+a --b
+[font]
+CAPTION
+Status-Bar
+[font-family]
+serif foo
+foo serif
+Arial, sans-serif sans-serif
+system-ui \31 , b
+ui-serif foo
+-webkit-body foo
+foo initial
+[font]
+italic bold 16px/2 cursive cursive
+[hyphenate-limit-chars]
+5 auto auto
+5 2 auto
+5 2 2
+5 2
+auto 2 2
+5 auto 2
+[font-family]
+blinkmacsystemfont, BlinkMacSystemFont

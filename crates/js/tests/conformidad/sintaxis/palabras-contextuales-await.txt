@@ -1,0 +1,30 @@
+— identificador fuera de funciones asíncronas y módulos
+1 2 4 5 6
+— dentro de una asíncrona es un operador
+async function f() { var await } SyntaxError
+async function f(await) {} SyntaxError
+async function f() { await } SyntaxError
+async function f() { await 1 } no lanza: "undefined"
+async (await) => 1 SyntaxError
+async function f() { function g(await) {} } no lanza: "undefined"
+async function f() { () => { var await } } no lanza: "undefined"
+async function await() {} no lanza: "undefined"
+(async function await() {}) SyntaxError
+function f() { await 1 } SyntaxError
+async function f(a = await 1) {} SyntaxError
+async (a = await 1) => 1 SyntaxError
+— en un bloque estático no puede usarse
+class A { static { await } } SyntaxError
+class A { static { var await } } SyntaxError
+class A { static { (function await() {}) } } no lanza: "undefined"
+class A { static { () => await } } no lanza: "undefined"
+class A { static { ({ await: 1 }) } } no lanza: "undefined"
+— es unario: -await x, await x ** 2
+-await 1 no lanza: "function"
+await 1 ** 2 SyntaxError
+(await 1) ** 2 no lanza: "function"
+await await 1 no lanza: "function"
+!await 1 no lanza: "function"
+await
+1 no lanza: "function"
+await -1 no lanza: "function"

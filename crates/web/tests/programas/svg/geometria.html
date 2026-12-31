@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Dónde está y cuánto mide cada parte de un dibujo</title><script src="../registro.js"></script>
+<style>body{margin:0}svg{display:block}</style>
+<svg id=s width=200 height=100 viewBox="0 0 50 25" style="margin-left:10px;border:2px solid"><g id=g transform="translate(3,4) rotate(90)"><path id=p transform="scale(2)" d="M0 0L9 0"/><rect id=r x=1 y=2 width=3 height=4 /></g><circle id=c cx=40 cy=12 r=8 /><defs><rect id=d width=6 height=6 /></defs><use id=u href="#d" x=20 y=2 /><rect id=n style="display:none" width=5 height=5 /></svg>
+<svg id=t width=100 height=50 style="transform:scale(2);transform-origin:0 0;pointer-events:none"><rect id=q x=10 y=5 width=20 height=10 style="pointer-events:auto"/><rect id=v x=50 y=5 width=20 height=10 fill=none stroke=red stroke-width=4 /></svg>
+<script>
+const f = (n) => Math.round(n * 100) / 100, caja = (e) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(f).join(' ') + ' · ' + e.getClientRects().length; };
+const m = (x) => ['a', 'b', 'c', 'd', 'e', 'f'].map((k) => f(x[k])).join(' '), bb = (e) => { const b = e.getBBox(); return [b.x, b.y, b.width, b.height].map(f).join(' '); };
+prueba('en la ventana', () => { for (const e of [p, r, g, c, u, n, s, q]) log(e.id, caja(e)); });
+prueba('en sus coordenadas', () => { for (const e of [p, r, g, c, u, n]) log(e.id, bb(e)); });
+prueba('matrices', () => { for (const e of [s, g, p, r, q]) log(e.id, m(e.getCTM()), '|', m(e.getScreenCTM())); });
+prueba('ida y vuelta con el ratón', () => { const o = s.createSVGPoint(); o.x = 60; o.y = 40; const i = o.matrixTransform(r.getScreenCTM().inverse()); log(f(i.x), f(i.y)); });
+prueba('lo que hay debajo', () => { for (const [x, y] of [[172, 50], [100, 20], [5, 5], [60, 80], [40, 124], [110, 124], [125, 130], [190, 190]]) { const e = document.elementFromPoint(x, y); log(x, y, e?.id || e?.localName); } });
+prueba('longitudes', () => { log(r.getTotalLength(), p.getTotalLength(), Math.abs(c.getTotalLength() - 50) < 0.5); const o = r.getPointAtLength(4); log(o.x, o.y); });
+prueba('fuera del documento', () => {
+  const k = document.createElementNS('http://www.w3.org/2000/svg', 'path'); log(k.getTotalLength(), lanza(() => k.getPointAtLength(0)));
+  k.setAttribute('d', 'M0 0L3 4H10V0'); log(k.getTotalLength(), [0, 2.5, 5, 6, 99, -1].map((d) => { const o = k.getPointAtLength(d); return f(o.x) + ',' + f(o.y); }));
+});
+prueba('dentro y encima', () => { const o = s.createSVGPoint(); for (const [x, y] of [[2, 3], [1, 2.2], [9, 9]]) { o.x = x; o.y = y; log(r.isPointInFill(o), r.isPointInStroke(o)); } });
+</script>

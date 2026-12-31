@@ -1,0 +1,6 @@
+[currency]
+BIF	FBu|||francs burundais|franc burundais
+[place]
+clock	H
+plural	fr
+region	BI

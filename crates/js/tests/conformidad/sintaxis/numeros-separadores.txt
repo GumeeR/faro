@@ -1,0 +1,22 @@
+— el guion bajo separa cifras en todas las bases
+1000000 10.01 10000000000 65535 165 63 0.12 12n
+— sitios donde no puede ir
+1__0 SyntaxError
+1_ SyntaxError
+1_.5 SyntaxError
+1._5 SyntaxError
+1_e5 SyntaxError
+1e_5 SyntaxError
+1e5_ SyntaxError
+0_1 SyntaxError
+0x_1 SyntaxError
+0x1_ SyntaxError
+0b_1 SyntaxError
+08_1 SyntaxError
+01_0 SyntaxError
+1_n SyntaxError
+0_n SyntaxError
+— _1 es un identificador
+nombre
+— no valen al convertir cadenas
+NaN 1 1 SyntaxError

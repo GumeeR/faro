@@ -1,0 +1,10 @@
+# Diferencias aceptadas de `pseudoelementos.tsv`.
+::first-line text-decoration-inset	*	propiedad que Faro no tiene
+::first-letter text-decoration-inset	*	propiedad que Faro no tiene
+::selection text-decoration-inset	*	propiedad que Faro no tiene
+::first-letter initial-letter	*	propiedad que Faro no tiene
+::first-letter corner-top-left-shape	*	propiedad que Faro no tiene
+::marker animation-timeline	*	propiedad que Faro no tiene
+::marker animation-range-start	*	propiedad que Faro no tiene
+::first-letter padding-inline-start	*	Chromium admite `padding-left` pero no su forma lógica, que para Faro es la misma propiedad
+::marker -webkit-text-combine	*	Chromium admite `text-combine-upright` pero no su nombre antiguo, que para Faro es la misma propiedad

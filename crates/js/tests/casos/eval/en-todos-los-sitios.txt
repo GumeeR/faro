@@ -1,0 +1,48 @@
+en una función 3object
+en una flecha 2
+declara en la función [ 2, 2 ]
+declara en una flecha number
+no sale del estricto undefined
+ni del suyo propio undefined
+let y class son suyos [ 1, 'undefined', 'undefined' ]
+tapa y destapa [ 'global', 'local', 'global' ]
+choca con un let ! SyntaxError: Identifier 'z' has already been declared
+choca con un let de fuera del bloque ! SyntaxError: Identifier 'z' has already been declared
+no choca con un parámetro 2
+cambia una variable capturada 5
+crea un cierre [ 2, 3 ]
+new.target true
+new.target fuera ! SyntaxError: new.target expression is not allowed here
+super en un método de arriba
+super en una función ! SyntaxError: 'super' keyword unexpected here
+super() B { a: 1, b: 2 }
+super() en una flecha true
+en un campo ! SyntaxError: 'arguments' is not allowed in class field initializer or static initialization block
+arguments en un campo ! SyntaxError: 'arguments' is not allowed in class field initializer or static initialization block
+nombre privado [ 'secreto', false ]
+nombre privado fuera ! SyntaxError: Private field '#p' must be declared in an enclosing class
+en un generador [ 1, 2 ]
+yield dentro ! SyntaxError: Unexpected number
+return dentro ! SyntaxError: Illegal return statement
+break dentro ! SyntaxError: Illegal break statement
+await como nombre 3
+en un valor por defecto 8
+en un bloque 7
+en un bucle [ 0, 1, 2 ]
+en un catch 2
+en un with 5
+dentro de otro 6
+sin texto [ true, undefined, 5, 'object' ]
+con propagación [ 'local', 'local' ]
+con otro nombre es indirecto [ 'global', 'local', 'global', 'global', 'local', 'global' ]
+un eval que no es eval falso x
+valor de las sentencias [
+  1,  undefined, undefined,
+  2,  3,         4,
+  5,  7,         8,
+  9,  1,         1,
+  1,  undefined, 11,
+  12, 13
+]
+mal escrito ! SyntaxError: Unexpected identifier 'b'
+la traza true

@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<link rel=stylesheet href="data:text/css,p{color:rgb(1,2,3)}" onload="seen('fija')" onerror="seen('fija mal')">
+<script>
+const all = [], seen = (x) => { all.push(x); if (all.length === 7) { log(all.sort()); log(getComputedStyle(p).color, getComputedStyle(p).marginLeft); done(); } }, done = registro.espera();
+const add = (tag, name, o) => { const e = document.createElement(tag); Object.assign(e, o); e.onload = () => seen(name); e.onerror = () => seen(name + ' mal'); document.head.append(e); return e; };
+add('link', 'nueva', { rel: 'stylesheet', href: 'data:text/css,b{color:red}' });
+add('link', 'no existe', { rel: 'stylesheet', href: 'file:///no/existe.css' });
+add('style', 'estilo', { textContent: 'i{color:red}' });
+add('style', 'estilo vacío', { textContent: '' });
+const later = add('link', '', { rel: 'preload', as: 'style', href: 'data:text/css,p{margin-left:7px}' });
+later.onload = () => { seen('adelantada'); later.onload = () => seen('y usada'); later.rel = 'stylesheet'; };
+</script><p id=p>x

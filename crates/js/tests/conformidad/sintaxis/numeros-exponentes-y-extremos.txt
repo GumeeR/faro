@@ -1,0 +1,10 @@
+— exponentes
+1000 1000 1000 0.001 150 1 0 1e+21 1e-7
+— desbordamientos
+1e+308 Infinity -Infinity 1.7976931348623157e+308 Infinity 5e-324 0 5e-324 0
+— más cifras de las que caben
+12345678901234567000 0.12345678901234568 9007199254740992 9007199254740992 1e+23
+— justo a mitad de camino entre dos dobles
+true true true false
+— menos cero solo sale del operador
+-0 0 -0 -0 -0 -Infinity

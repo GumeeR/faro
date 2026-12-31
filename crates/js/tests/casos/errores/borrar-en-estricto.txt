@@ -1,0 +1,17 @@
+delete d[a] → false
+{ 'use strict'; return delete d[a]; } → TypeError: Cannot delete property '0' of [object String]
+{ class C { [delete d[a]]() { } } return Object.getOwnPropertyNames(C.prototype); } → TypeError: Cannot delete property '0' of [object String]
+{ class C extends (delete d[a], Object) { } } → TypeError: Cannot delete property '0' of [object String]
+{ class C { static x = delete d[a]; } } → TypeError: Cannot delete property '0' of [object String]
+{ class C { static { delete d[a]; } } } → TypeError: Cannot delete property '0' of [object String]
+{ 'use strict'; return delete d.length; } → TypeError: Cannot delete property 'length' of [object String]
+{ 'use strict'; return delete d[5]; } → true
+{ 'use strict'; delete [].length; } → TypeError: Cannot delete property 'length' of [object Array]
+{ 'use strict'; delete Object.prototype; } → TypeError: Cannot delete property 'prototype' of function Object() { [native code] }
+{ 'use strict'; delete Object.freeze([1])[0]; } → TypeError: Cannot delete property '0' of [object Array]
+{ 'use strict'; delete Object.freeze({ x: 1 }).x; } → TypeError: Cannot delete property 'x' of #<Object>
+{ 'use strict'; delete (function () { }).prototype; } → TypeError: Cannot delete property 'prototype' of function () { }
+{ class C { [(undeclared = 1, 'x')]() { } } } → ReferenceError: undeclared is not defined
+{ class C extends (undeclared2 = 1, Object) { } } → ReferenceError: undeclared2 is not defined
+{ class C { [(function () { return this; })()]() { } } return Object.getOwnPropertyNames(C.prototype); } → [ 'constructor', 'undefined' ]
+{ class C { [(() => { return typeof this; })()]() { } } return Object.getOwnPropertyNames(C.prototype); } → [ 'constructor', 'object' ]

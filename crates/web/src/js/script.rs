@@ -1,0 +1,590 @@
+//! Los `<script>`: cuándo se ejecuta cada uno (HTML §4.12.1) y cómo avanza la carga del documento.
+
+use faro_base::hash::{HashMap, HashSet};
+use std::collections::VecDeque;
+use std::rc::Rc;
+
+use faro_dom::{Document, NodeId, names};
+use faro_html::{Parser, Step};
+use faro_js::{ConsoleLevel, Context, JsResult, Module, Script, Value};
+use faro_url::Url;
+
+use super::mutation::settle_parsed;
+use super::target::Target;
+use super::world::{Waiting, World, world};
+use super::{event, exception};
+use crate::network::Outcome;
+
+/// En qué punto de la carga está el documento.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(crate) enum ReadyState {
+    Loading,
+    Interactive,
+    Complete,
+}
+
+/// El código de un `<script>`.
+enum Code {
+    /// Aún no ha llegado.
+    Waiting,
+    Text {
+        text: String,
+        url: String,
+    },
+    Module(Module),
+    /// No ha podido ser: se avisa con `error`.
+    Failed(Option<Value>),
+}
+
+/// Cuándo hay que ejecutar un guion.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum When {
+    /// En cuanto llegue, sea cuando sea.
+    Soon,
+    /// Cuando acabe de leerse el documento, en orden.
+    Deferred,
+    /// El documento no sigue hasta entonces.
+    Blocking,
+    /// Los que crea otro guion con `async = false`: en orden entre ellos.
+    Ordered,
+}
+
+struct Pending {
+    code: Code,
+    when: When,
+    is_external: bool,
+}
+
+/// Lo que dice `<script type="importmap">`.
+#[derive(Default)]
+pub(crate) struct ImportMap {
+    /// De más largo a más corto, que es como hay que probarlos.
+    entries: Vec<(String, String)>,
+}
+
+impl ImportMap {
+    fn add(&mut self, entries: impl IntoIterator<Item = (String, String)>) {
+        for (key, value) in entries {
+            if !self.entries.iter().any(|(known, _)| *known == key) {
+                self.entries.push((key, value));
+            }
+        }
+        self.entries.sort_by_key(|(key, _)| std::cmp::Reverse(key.len()));
+    }
+
+    /// La dirección a la que se refiere un `import`.
+    pub fn resolve(&self, specifier: &str, base: &Url) -> Option<String> {
+        let is_path = ["/", "./", "../"].iter().any(|start| specifier.starts_with(start));
+        let url = if is_path { base.join(specifier).ok() } else { Url::parse(specifier).ok() };
+        let full = url.map(|url| url.href());
+        for name in [Some(specifier), full.as_deref()].into_iter().flatten() {
+            for (key, target) in &self.entries {
+                if key == name {
+                    return Some(target.clone());
+                }
+                if let Some(rest) = name.strip_prefix(key.as_str()).filter(|_| key.ends_with('/')) {
+                    return Url::parse(target).ok()?.join(rest).ok().map(|url| url.href());
+                }
+            }
+        }
+        full
+    }
+}
+
+pub(crate) struct Loader {
+    parser: Option<Parser>,
+    scripts: HashMap<NodeId, Pending>,
+    deferred: VecDeque<NodeId>,
+    ordered: VecDeque<NodeId>,
+    /// El guion que detiene el documento, y si es de los escritos con `document.write` por otro.
+    blocking: Option<NodeId>,
+    pub imports: ImportMap,
+    pub state: ReadyState,
+    /// Los guiones en marcha, unos dentro de otros: `document.currentScript`.
+    running: Vec<Option<NodeId>>,
+    is_pumping: bool,
+    has_loaded: bool,
+    /// Lo ha abierto un guion con `document.open`: no se acaba hasta que llame a `close`.
+    is_open: bool,
+}
+
+impl Loader {
+    /// `text` es el documento entero. Sin él, ya está leído.
+    pub fn new(document: &Document, text: Option<String>, options: faro_html::Options) -> Loader {
+        let parser = text.map(|text| {
+            let mut parser = Parser::new(document.root(), options);
+            parser.feed(text);
+            parser.close();
+            parser
+        });
+        Loader {
+            parser,
+            scripts: HashMap::default(),
+            deferred: VecDeque::new(),
+            ordered: VecDeque::new(),
+            blocking: None,
+            imports: ImportMap::default(),
+            state: ReadyState::Loading,
+            running: Vec::new(),
+            is_pumping: false,
+            has_loaded: false,
+            is_open: false,
+        }
+    }
+
+    /// Los nodos que el analizador tiene a medias.
+    pub fn retained(&self) -> HashSet<NodeId> {
+        let parser = self.parser.iter().flat_map(Parser::retained);
+        parser.chain(self.scripts.keys().copied()).chain(self.running.iter().copied().flatten()).collect()
+    }
+
+    pub fn current_script(&self) -> Option<NodeId> {
+        self.running.last().copied().flatten()
+    }
+
+    pub fn is_done(&self) -> bool {
+        self.has_loaded
+    }
+}
+
+pub(super) fn is_script(document: &Document, node: NodeId) -> bool {
+    document.is_html(node, &names::SCRIPT) || document.element(node).is_some_and(|e| e.is_svg(&names::SCRIPT))
+}
+
+#[derive(PartialEq, Eq)]
+enum Kind {
+    Classic,
+    Module,
+    ImportMap,
+}
+
+fn kind(document: &Document, node: NodeId) -> Option<Kind> {
+    let kind = document.attr(node, &names::TYPE).map(|t| t.trim().to_ascii_lowercase());
+    match kind.as_deref() {
+        None | Some("") => Some(Kind::Classic),
+        Some("module") => Some(Kind::Module),
+        Some("importmap") => Some(Kind::ImportMap),
+        Some(
+            "text/javascript"
+            | "application/javascript"
+            | "application/x-javascript"
+            | "text/ecmascript"
+            | "application/ecmascript"
+            | "text/jscript"
+            | "text/x-javascript"
+            | "text/livescript"
+            | "text/javascript1.0"
+            | "text/javascript1.1"
+            | "text/javascript1.2"
+            | "text/javascript1.3"
+            | "text/javascript1.4"
+            | "text/javascript1.5"
+            | "text/x-ecmascript"
+            | "application/x-ecmascript",
+        ) => Some(Kind::Classic),
+        _ => None,
+    }
+}
+
+/// Un `<script>` que ha puesto otro guion acaba de entrar en el documento.
+pub(super) fn inserted(ctx: &mut Context, node: NodeId) {
+    prepare(ctx, node, false);
+}
+
+/// Mira qué hay que hacer con un `<script>`: pedirlo, ejecutarlo ya o dejarlo para luego.
+fn prepare(ctx: &mut Context, node: NodeId, is_parsed: bool) {
+    let world = world(ctx);
+    if !world.place.is_scripting {
+        return;
+    }
+    let has = |name: &str| world.read(|d| d.get_attribute(node, name).is_some());
+    let (kind, src, text) = world.read(|d| {
+        let src = d
+            .attr(node, &names::SRC)
+            .or_else(|| d.get_attribute(node, "href").filter(|_| !d.is_html(node, &names::SCRIPT)));
+        (kind(d, node), src.map(|s| s.trim().to_owned()), d.text_content(node).unwrap_or_default())
+    });
+    if src.is_none() && text.is_empty() {
+        return;
+    }
+    let Some(kind) = kind else { return };
+    if kind == Kind::Classic && has("nomodule") {
+        return;
+    }
+    world.write(|d| d.set_already_started(node, true));
+    if kind == Kind::ImportMap {
+        let base = world.core.borrow().base().href();
+        let args = [Value::from(text), base.into()];
+        if let Some(Value::Object(list)) = world.run(ctx, |ctx| world.hook(ctx, "importMap", &args)) {
+            let entries = world.run(ctx, |ctx| {
+                let mut entries = Vec::new();
+                for pair in ctx.list_from_iterable(&list.clone().into())? {
+                    let pair = ctx.list_from_iterable(&pair)?;
+                    if let [key, value] = &pair[..] {
+                        entries.push((key.to_std_string(ctx)?, value.to_std_string(ctx)?));
+                    }
+                }
+                Ok(entries)
+            });
+            world.loader.borrow_mut().imports.add(entries.unwrap_or_default());
+        }
+        return;
+    }
+    // Los que crea un guion son `async` salvo que diga lo contrario, y eso lo apunta la parte de JavaScript.
+    let is_async = has("async") || (!is_parsed && !world.is_ordered_script(node));
+    let when = match (&kind, &src) {
+        (Kind::Module, _) | (_, Some(_)) if is_async => When::Soon,
+        (_, Some(_)) if !is_parsed => When::Ordered,
+        (Kind::Module, _) => When::Deferred,
+        (_, Some(_)) if has("defer") => When::Deferred,
+        _ => When::Blocking,
+    };
+    let page = world.core.borrow().base();
+    let Some(src) = src else {
+        let url = page.href();
+        if kind == Kind::Module {
+            add(&world, node, Pending { code: Code::Waiting, when, is_external: false });
+            ctx.load_module_source(&url, &text, 1, move |ctx, module| module_arrived(ctx, node, module));
+            return;
+        }
+        let waits = is_parsed && world.core.borrow().has_blocking_sheets();
+        let code = Code::Text { text, url };
+        if waits {
+            add(&world, node, Pending { code, when: When::Blocking, is_external: false });
+        } else {
+            execute(ctx, node, Pending { code, when: When::Blocking, is_external: false });
+        }
+        return;
+    };
+    let url = if src.is_empty() { None } else { page.join(&src).ok() };
+    let Some(url) = url else {
+        world.queue(move |ctx| {
+            fire(ctx, node, "error");
+            Ok(())
+        });
+        return;
+    };
+    add(&world, node, Pending { code: Code::Waiting, when, is_external: true });
+    if kind == Kind::Module {
+        ctx.load_module(&url.href(), move |ctx, module| module_arrived(ctx, node, module));
+    } else {
+        world.request_script(url, Waiting::Script(node));
+    }
+}
+
+fn add(world: &World, node: NodeId, pending: Pending) {
+    let mut loader = world.loader.borrow_mut();
+    match pending.when {
+        When::Deferred => loader.deferred.push_back(node),
+        When::Ordered => loader.ordered.push_back(node),
+        When::Blocking => loader.blocking = Some(node),
+        When::Soon => {}
+    }
+    loader.scripts.insert(node, pending);
+}
+
+fn set_code(world: &World, node: NodeId, code: Code) {
+    if let Some(pending) = world.loader.borrow_mut().scripts.get_mut(&node) {
+        pending.code = code;
+    }
+}
+
+/// Ha llegado el archivo de un guion.
+pub(super) fn arrived(ctx: &mut Context, node: NodeId, outcome: Outcome) {
+    let world = world(ctx);
+    let code = match outcome {
+        Ok(answer) if answer.is_ok() => {
+            let charset = world.read(|d| d.get_attribute(node, "charset").map(str::to_owned));
+            Code::Text { text: crate::sheets::decode_as(&answer, charset.as_deref()), url: answer.url.href() }
+        }
+        _ => Code::Failed(None),
+    };
+    set_code(&world, node, code);
+    pump(ctx);
+}
+
+fn module_arrived(ctx: &mut Context, node: NodeId, module: JsResult<Module>) {
+    let code = match module {
+        Ok(module) => Code::Module(module),
+        Err(error) => Code::Failed(Some(error)),
+    };
+    let world = world(ctx);
+    set_code(&world, node, code);
+    // Puede llegar en el momento, desde dentro de otro guion.
+    world.queue(|ctx| {
+        pump(ctx);
+        Ok(())
+    });
+}
+
+fn fire(ctx: &mut Context, node: NodeId, kind: &str) {
+    let object = world(ctx).object(ctx, node);
+    event::dispatch_simple(ctx, &object, kind, false, false);
+}
+
+/// Ejecuta un guion que ya tiene su código.
+fn execute(ctx: &mut Context, node: NodeId, pending: Pending) {
+    let world = world(ctx);
+    let is_external = pending.is_external;
+    match pending.code {
+        Code::Waiting => {}
+        Code::Failed(error) => {
+            if let Some(error) = error {
+                super::world::report(ctx, &world, &error);
+            } else {
+                let src = world.read(|d| d.attr(node, &names::SRC).unwrap_or("").to_owned());
+                world.log(ConsoleLevel::Error, format!("No se ha podido cargar el guion {src}"));
+            }
+            fire(ctx, node, "error");
+        }
+        Code::Text { text, url } => {
+            let is_in_shadow = world.read(|d| d.containing_shadow_root(node).is_some());
+            world.loader.borrow_mut().running.push((!is_in_shadow).then_some(node));
+            world.run(ctx, |ctx| ctx.run_script(&Script { source: &text, name: &url, first_line: 1 }).map(drop));
+            world.loader.borrow_mut().running.pop();
+            if is_external {
+                fire(ctx, node, "load");
+            }
+        }
+        Code::Module(module) => {
+            world.loader.borrow_mut().running.push(None);
+            let result = world.run(ctx, |ctx| Ok(module.evaluate(ctx)));
+            world.loader.borrow_mut().running.pop();
+            // Lo que falle dentro lo cuenta la propia promesa, que nadie atiende.
+            drop(result);
+            if is_external {
+                fire(ctx, node, "load");
+            }
+        }
+    }
+}
+
+/// Saca un guion si ya se puede ejecutar.
+fn take_ready(world: &World, node: NodeId) -> Option<Pending> {
+    let mut loader = world.loader.borrow_mut();
+    let is_ready = loader.scripts.get(&node).is_some_and(|p| !matches!(p.code, Code::Waiting));
+    if is_ready { loader.scripts.remove(&node) } else { None }
+}
+
+/// Hace avanzar la carga todo lo que se pueda sin esperar.
+pub(crate) fn pump(ctx: &mut Context) {
+    let world = world(ctx);
+    if std::mem::replace(&mut world.loader.borrow_mut().is_pumping, true) {
+        return;
+    }
+    while advance(ctx, &world) {}
+    world.loader.borrow_mut().is_pumping = false;
+}
+
+/// Da un paso. Devuelve si puede haber otro.
+fn advance(ctx: &mut Context, world: &Rc<World>) -> bool {
+    // Los que no tienen que esperar a nadie.
+    let soon = {
+        let loader = world.loader.borrow();
+        let ready = |(node, p): (&NodeId, &Pending)| {
+            (p.when == When::Soon && !matches!(p.code, Code::Waiting)).then_some(*node)
+        };
+        loader.scripts.iter().filter_map(ready).min_by_key(|n| n.index())
+    };
+    if let Some(node) = soon {
+        if let Some(pending) = take_ready(world, node) {
+            execute(ctx, node, pending);
+        }
+        return true;
+    }
+    let ordered = world.loader.borrow().ordered.front().copied();
+    if let Some(node) = ordered
+        && let Some(pending) = take_ready(world, node)
+    {
+        world.loader.borrow_mut().ordered.pop_front();
+        execute(ctx, node, pending);
+        return true;
+    }
+    if world.loader.borrow().state == ReadyState::Loading {
+        return advance_parser(ctx, world);
+    }
+    advance_ending(ctx, world)
+}
+
+fn advance_parser(ctx: &mut Context, world: &Rc<World>) -> bool {
+    let blocking = world.loader.borrow().blocking;
+    if let Some(node) = blocking {
+        // Un guion puede preguntar por los estilos, así que espera a las hojas que tiene delante.
+        if world.core.borrow().has_blocking_sheets() {
+            return false;
+        }
+        let Some(pending) = take_ready(world, node) else { return false };
+        world.loader.borrow_mut().blocking = None;
+        within_parser(ctx, world, |ctx| execute(ctx, node, pending));
+        return true;
+    }
+    match step(ctx, world) {
+        Some(Step::Script(node)) => {
+            within_parser(ctx, world, |ctx| prepare(ctx, node, true));
+            true
+        }
+        // Un guion lo ha abierto y aún puede escribir más.
+        Some(Step::Waiting) if world.loader.borrow().is_open => false,
+        _ => {
+            world.loader.borrow_mut().parser = None;
+            set_state(ctx, world, ReadyState::Interactive);
+            true
+        }
+    }
+}
+
+/// Un paso del analizador, con los cambios que haya hecho ya atendidos.
+fn step(ctx: &mut Context, world: &Rc<World>) -> Option<Step> {
+    let mut parser = world.loader.borrow_mut().parser.take()?;
+    let step = world.write(|d| parser.step(d));
+    world.loader.borrow_mut().parser = Some(parser);
+    settle_parsed(ctx);
+    world.core.borrow_mut().sync_sheets();
+    Some(step)
+}
+
+/// Ejecuta algo mientras el analizador espera: lo que se escriba entonces va en ese punto del documento.
+fn within_parser(ctx: &mut Context, world: &Rc<World>, work: impl FnOnce(&mut Context)) {
+    if let Some(parser) = &mut world.loader.borrow_mut().parser {
+        parser.begin_script();
+    }
+    work(ctx);
+    if let Some(parser) = &mut world.loader.borrow_mut().parser {
+        parser.end_script();
+    }
+}
+
+/// `document.write`
+pub(super) fn write(ctx: &mut Context, text: &str) -> JsResult<()> {
+    let world = world(ctx);
+    // Cuando ya no se está leyendo nada, escribir empieza un documento nuevo.
+    if world.loader.borrow().parser.is_none() {
+        open(ctx);
+    }
+    let is_open = {
+        let mut loader = world.loader.borrow_mut();
+        let is_running = !loader.running.is_empty() || loader.is_open;
+        match &mut loader.parser {
+            Some(parser) if is_running => {
+                parser.write(text);
+                true
+            }
+            _ => false,
+        }
+    };
+    if !is_open {
+        return Err(exception(
+            ctx,
+            "InvalidStateError",
+            "Failed to execute 'write' on 'Document': It isn't possible to write into a document from an asynchronously-loaded external script unless it is explicitly opened.",
+        ));
+    }
+    while let Some(Step::Script(node)) = step(ctx, &world) {
+        within_parser(ctx, &world, |ctx| prepare(ctx, node, true));
+        if world.loader.borrow().blocking.is_some() {
+            break;
+        }
+    }
+    Ok(())
+}
+
+/// `document.open`: tira lo que haya y se queda esperando a que se escriba otro documento.
+pub(super) fn open(ctx: &mut Context) {
+    let world = world(ctx);
+    // Mientras se está leyendo no hace nada.
+    if world.loader.borrow().parser.is_some() || !world.place.frame.is_alive.get() {
+        return;
+    }
+    // Lo que estuviera apuntado en la ventana y en el documento era del que se va.
+    for object in [Some(ctx.global()), world.known_object(world.root())].into_iter().flatten() {
+        if let Some(target) = object.data::<Target>() {
+            let old = (target.listeners.take(), target.handlers.take());
+            drop(old);
+        }
+    }
+    world.write(|d| {
+        let root = d.root();
+        drop(d.replace_children(root, None));
+        d.set_quirks(root, faro_dom::QuirksMode::NoQuirks);
+    });
+    super::mutation::settle(ctx);
+    let options = faro_html::Options {
+        scripting: world.place.is_scripting,
+        declarative_shadow_roots: true,
+        ..faro_html::Options::default()
+    };
+    let mut loader = world.loader.borrow_mut();
+    loader.parser = Some(Parser::new(world.root(), options));
+    loader.scripts.clear();
+    loader.deferred.clear();
+    loader.ordered.clear();
+    loader.blocking = None;
+    loader.state = ReadyState::Loading;
+    (loader.has_loaded, loader.is_open) = (false, true);
+    world.has_content_loaded.set(false);
+}
+
+/// `document.close`: ya está todo escrito.
+pub(super) fn close(ctx: &mut Context) {
+    let world = world(ctx);
+    {
+        let mut loader = world.loader.borrow_mut();
+        if !std::mem::take(&mut loader.is_open) {
+            return;
+        }
+        if let Some(parser) = &mut loader.parser {
+            parser.close();
+        }
+    }
+    pump(ctx);
+}
+
+fn set_state(ctx: &mut Context, world: &Rc<World>, state: ReadyState) {
+    world.loader.borrow_mut().state = state;
+    let root = world.root();
+    fire(ctx, root, "readystatechange");
+}
+
+/// Después de leer el documento: los aplazados, `DOMContentLoaded` y, cuando ha llegado todo, `load`.
+fn advance_ending(ctx: &mut Context, world: &Rc<World>) -> bool {
+    let next = world.loader.borrow().deferred.front().copied();
+    if let Some(node) = next {
+        if world.core.borrow().has_blocking_sheets() {
+            return false;
+        }
+        let Some(pending) = take_ready(world, node) else { return false };
+        world.loader.borrow_mut().deferred.pop_front();
+        execute(ctx, node, pending);
+        return true;
+    }
+    if !world.has_content_loaded.replace(true) {
+        let root = world.object(ctx, world.root());
+        event::dispatch_simple(ctx, &root, "DOMContentLoaded", true, false);
+        return true;
+    }
+    if world.loader.borrow().has_loaded || !world.loader.borrow().scripts.is_empty() {
+        return false;
+    }
+    // Las imágenes no se piden hasta saber cuáles hacen falta.
+    world.core.borrow_mut().update_layout();
+    let has_loading_frames = world.place.tree.has_loading_children(&world.place.frame);
+    if has_loading_frames || world.core.borrow().is_loading() || !world.tasks.borrow().is_empty() {
+        return false;
+    }
+    set_state(ctx, world, ReadyState::Complete);
+    world.loader.borrow_mut().has_loaded = true;
+    let global = ctx.global();
+    event::dispatch_simple(ctx, &global, "load", false, false);
+    world.run(ctx, |ctx| world.hook(ctx, "loaded", &[]));
+    super::frames::loaded(world);
+    false
+}
+
+/// El nombre que usa `document.readyState`.
+pub(super) fn state_name(state: ReadyState) -> &'static str {
+    match state {
+        ReadyState::Loading => "loading",
+        ReadyState::Interactive => "interactive",
+        ReadyState::Complete => "complete",
+    }
+}

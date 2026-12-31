@@ -1,0 +1,152 @@
+setDate no válida NaN a
+setDate cero -2592000000 a
+setDate nada NaN -2246400000 NaN -2678400000 -2073600000 
+setDate lejos NaN NaN NaN NaN 999481600000 999136000000 
+setDate cambia -2505600000 -2505600000 
+setDate anula -2505600000 -2505600000 
+setDate revive NaN 0 
+setDate bigint TypeError: Cannot convert a BigInt value to a number 
+setFullYear no válida -62132900624000 a,b,c
+setFullYear cero -62132832224000 a,b,c
+setFullYear nada NaN NaN NaN -62135597024000 -61914758624000 
+setFullYear lejos NaN NaN NaN NaN -62082368224000 -62208598624000 
+setFullYear cambia -62101037024000 -62101037024000 
+setFullYear anula -62104043024000 -62104043024000 
+setFullYear revive -62072525024000 -62072525024000 
+setFullYear falla Error: a medias 0 
+setFullYear bigint TypeError: Cannot convert a BigInt value to a number 
+setHours no válida NaN a,b,c,d
+setHours cero -64738999 a,b,c,d
+setHours nada NaN NaN NaN -68400000 -43200000 
+setHours lejos 3600999928000000 -3599000072224000 NaN NaN 999935200000 999920800000 
+setHours cambia -61200000 -61200000 
+setHours anula -61200000 -61200000 
+setHours revive NaN 0 
+setHours falla Error: a medias 0 
+setHours bigint TypeError: Cannot convert a BigInt value to a number 
+setMilliseconds no válida NaN a
+setMilliseconds cero 1 a
+setMilliseconds nada NaN 5 NaN 0 7 
+setMilliseconds lejos 1001000000000 999000000000 NaN NaN 1000000000002 999999999998 
+setMilliseconds cambia 2 2 
+setMilliseconds anula 2 2 
+setMilliseconds revive NaN 0 
+setMilliseconds bigint TypeError: Cannot convert a BigInt value to a number 
+setMinutes no válida NaN a,b,c
+setMinutes cero 61001 a,b,c
+setMinutes nada NaN NaN NaN 0 420000 
+setMinutes lejos 60999997240000 -59000002984000 NaN NaN 999997360000 999997120000 
+setMinutes cambia 120000 120000 
+setMinutes anula 120000 120000 
+setMinutes revive NaN 0 
+setMinutes falla Error: a medias 0 
+setMinutes bigint TypeError: Cannot convert a BigInt value to a number 
+setMonth no válida NaN a,b
+setMonth cero -28771200000 a,b
+setMonth nada NaN NaN NaN -28857600000 -10540800000 
+setMonth lejos NaN NaN NaN NaN 984102400000 973734400000 
+setMonth cambia -23760000000 -23760000000 
+setMonth anula -23760000000 -23760000000 
+setMonth revive NaN 0 
+setMonth falla Error: a medias 0 
+setMonth bigint TypeError: Cannot convert a BigInt value to a number 
+setSeconds no válida NaN a,b
+setSeconds cero 1001 a,b
+setSeconds nada NaN NaN NaN 0 7000 
+setSeconds lejos 1999999960000 -40000 NaN NaN 999999962000 999999958000 
+setSeconds cambia 2000 2000 
+setSeconds anula 2000 2000 
+setSeconds revive NaN 0 
+setSeconds falla Error: a medias 0 
+setSeconds bigint TypeError: Cannot convert a BigInt value to a number 
+setTime no válida 1 a
+setTime cero 1 a
+setTime nada NaN 5 NaN 0 7 
+setTime lejos 1000000000 -1000000000 NaN NaN 2 -2 
+setTime cambia 2 2 
+setTime anula 2 2 
+setTime revive 2 2 
+setTime bigint TypeError: Cannot convert a BigInt value to a number 
+setUTCDate no válida NaN a
+setUTCDate cero 0 a
+setUTCDate nada NaN 345600000 NaN -86400000 518400000 
+setUTCDate lejos NaN NaN NaN NaN 999395200000 999049600000 
+setUTCDate cambia 86400000 86400000 
+setUTCDate anula 86400000 86400000 
+setUTCDate revive NaN 0 
+setUTCDate bigint TypeError: Cannot convert a BigInt value to a number 
+setUTCFullYear no válida -62132918400000 a,b,c
+setUTCFullYear cero -62132918400000 a,b,c
+setUTCFullYear nada NaN NaN NaN -62167219200000 -61946294400000 
+setUTCFullYear lejos NaN NaN NaN NaN -62082368000000 -62208598400000 
+setUTCFullYear cambia -62101036800000 -62101036800000 
+setUTCFullYear anula -62104060800000 -62104060800000 
+setUTCFullYear revive -62104060800000 -62104060800000 
+setUTCFullYear falla Error: a medias 0 
+setUTCFullYear bigint TypeError: Cannot convert a BigInt value to a number 
+setUTCHours no válida NaN a,b,c,d
+setUTCHours cero 3661001 a,b,c,d
+setUTCHours nada NaN NaN NaN 0 25200000 
+setUTCHours lejos 3600999996400000 -3599000003600000 NaN NaN 1000003600000 999989200000 
+setUTCHours cambia 7200000 7200000 
+setUTCHours anula 7200000 7200000 
+setUTCHours revive NaN 0 
+setUTCHours falla Error: a medias 0 
+setUTCHours bigint TypeError: Cannot convert a BigInt value to a number 
+setUTCMilliseconds no válida NaN a
+setUTCMilliseconds cero 1 a
+setUTCMilliseconds nada NaN 5 NaN 0 7 
+setUTCMilliseconds lejos 1001000000000 999000000000 NaN NaN 1000000000002 999999999998 
+setUTCMilliseconds cambia 2 2 
+setUTCMilliseconds anula 2 2 
+setUTCMilliseconds revive NaN 0 
+setUTCMilliseconds bigint TypeError: Cannot convert a BigInt value to a number 
+setUTCMinutes no válida NaN a,b,c
+setUTCMinutes cero 61001 a,b,c
+setUTCMinutes nada NaN NaN NaN 0 420000 
+setUTCMinutes lejos 60999997240000 -59000002760000 NaN NaN 999997360000 999997120000 
+setUTCMinutes cambia 120000 120000 
+setUTCMinutes anula 120000 120000 
+setUTCMinutes revive NaN 0 
+setUTCMinutes falla Error: a medias 0 
+setUTCMinutes bigint TypeError: Cannot convert a BigInt value to a number 
+setUTCMonth no válida NaN a,b
+setUTCMonth cero 2678400000 a,b
+setUTCMonth nada NaN NaN NaN 0 18316800000 
+setUTCMonth lejos NaN NaN NaN NaN 984102400000 973734400000 
+setUTCMonth cambia 5097600000 5097600000 
+setUTCMonth anula 5097600000 5097600000 
+setUTCMonth revive NaN 0 
+setUTCMonth falla Error: a medias 0 
+setUTCMonth bigint TypeError: Cannot convert a BigInt value to a number 
+setUTCSeconds no válida NaN a,b
+setUTCSeconds cero 1001 a,b
+setUTCSeconds nada NaN NaN NaN 0 7000 
+setUTCSeconds lejos 1999999960000 -40000 NaN NaN 999999962000 999999958000 
+setUTCSeconds cambia 2000 2000 
+setUTCSeconds anula 2000 2000 
+setUTCSeconds revive NaN 0 
+setUTCSeconds falla Error: a medias 0 
+setUTCSeconds bigint TypeError: Cannot convert a BigInt value to a number 
+setYear no válida -2177435024000 a
+setYear cero -2145917024000 a
+setYear nada NaN -2019686624000 NaN -2177453024000 -1956614624000 
+setYear lejos NaN NaN NaN NaN -2124224224000 -62208598624000 
+setYear cambia -2142893024000 -2142893024000 
+setYear anula -2145899024000 -2145899024000 
+setYear revive -2114381024000 -2114381024000 
+setYear bigint TypeError: Cannot convert a BigInt value to a number 
+2024-03-02T05:00:00.000Z 2023-03-01T05:00:00.000Z 2023-02-28T05:00:00.000Z
+2023-03-01T00:00:00.000Z 2021-12-01T00:00:00.000Z 2021-11-30T23:00:00.000Z 2021-12-01T01:01:01.000Z
+0 1900 0 69
+1 1901 1 69
+50 1950 50 69
+99 1999 99 69
+100 100 100 69
+99.9 1999 99 69
+-1 -1 -1 69
+-0.5 1900 0 69
+NaN NaN NaN 69
+1970 1970 1970 69
+85 1985 85 69
+5 5

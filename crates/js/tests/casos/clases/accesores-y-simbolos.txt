@@ -1,0 +1,10 @@
+100 212 50 true false
+número
+true false
+[ 1, 2, 3, 4 ] 1..4 3 [object Range] [ 0, 1, 4 ] 4 4 Range { a: 1, b: 4 }
+[] 4 [ 'value' ] 4
+true
+2 2 2
+undefined 1
+vacío+ Both { _x: 'vacío+' }
+[ 'constructor:undefined:false:true:true', 'x:function:false:true:' ]

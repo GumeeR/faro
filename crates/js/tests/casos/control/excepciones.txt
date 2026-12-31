@@ -1,0 +1,44 @@
+0 7
+1 tipo
+2 pasa texto
+3 Cannot read properties of null (reading 'x')
+4 bien
+fuera dentro {
+  value: Error: dentro
+      at excepciones.js:20:15,
+  writable: true,
+  enumerable: false,
+  configurable: true
+}
+ReferenceError undeclared is not defined
+obj
+hondo 50
+desde forEach 2
+reviver
+sort
+trampa
+toString
+iterador
+get
+1
+5
+SyntaxError true
+propiedad de undefined: TypeError Cannot read properties of undefined (reading 'x')
+llamar a undefined: TypeError u is not a function
+no iterable: TypeError 5 is not iterable
+spread: TypeError Spread syntax requires ...iterable[Symbol.iterator] to be a function
+spread objeto: TypeError {} is not iterable
+in: TypeError Cannot use 'in' operator to search for 'a' in b
+new: TypeError 5 is not a constructor
+no definida: ReferenceError nope is not defined
+const: TypeError Assignment to constant variable.
+BigInt: TypeError Cannot mix BigInt and other types, use explicit conversions
+desestructurar null: TypeError Cannot destructure property 'a' of 'null' as it is null.
+desestructurar undefined: TypeError Cannot destructure property 'a' of 'undefined' as it is undefined.
+radix: RangeError toString() radix argument must be between 2 and 36
+array: RangeError Invalid array length
+repeat: RangeError Invalid count value: -1
+uri: URIError URI malformed
+json: SyntaxError Expected property name or '}' in JSON at position 1 (line 1 column 2)
+ciclo: TypeError Converting circular structure to JSON
+símbolo: TypeError Cannot convert a Symbol value to a number

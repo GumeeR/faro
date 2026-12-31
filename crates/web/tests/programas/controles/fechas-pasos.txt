@@ -1,0 +1,117 @@
+— por debajo y por encima
+date 2024-03-05 {min: "2024-03-05", max: "2024-03-05"} vale
+date 2024-03-04 {min: "2024-03-05"} no vale rangeUnderflow
+date 2024-03-06 {max: "2024-03-05"} no vale rangeOverflow
+date 2024-03-06 {max: "mal"} vale
+date  {min: "2024-03-05"} vale
+date 2024-03-07 {min: "2024-03-10", max: "2024-03-05"} no vale rangeUnderflow,rangeOverflow
+time 10:00 {min: "09:00", max: "11:00"} vale
+time 08:59 {min: "09:00", max: "11:00"} no vale rangeUnderflow
+time 11:01 {min: "09:00", max: "11:00"} no vale rangeOverflow
+month 2024-03 {min: "2024-04"} no vale rangeUnderflow
+month 2024-05 {max: "2024-04"} no vale rangeOverflow
+week 2024-W07 {min: "2024-W08"} no vale rangeUnderflow
+week 2024-W09 {max: "2024-W08"} no vale rangeOverflow
+datetime-local 2024-03-05T10:00 {min: "2024-03-05T10:01"} no vale rangeUnderflow
+datetime-local 2024-03-05T10:00 {max: "2024-03-05T09:59"} no vale rangeOverflow
+— una hora que da la vuelta a la medianoche
+21:00 no vale rangeUnderflow,rangeOverflow
+22:00 vale
+23:30 vale
+00:00 vale
+05:59 vale
+06:00 vale
+06:01 no vale rangeUnderflow,rangeOverflow
+12:00 no vale rangeUnderflow,rangeOverflow
+— fuera de paso
+date 2024-03-05 {step: "7"} no vale stepMismatch
+date 2024-03-05 {step: "7", min: "2024-03-01"} no vale stepMismatch
+date 2024-03-08 {step: "7", min: "2024-03-01"} vale
+date 2024-03-05 {step: "0"} vale
+date 2024-03-05 {step: "-3"} vale
+date 2024-03-05 {step: "any"} vale
+date 2024-03-05 {step: "1.5"} no vale stepMismatch
+date 2024-03-05 {step: "0.2"} vale
+time 10:07 {step: "900"} no vale stepMismatch
+time 10:15 {step: "900"} vale
+time 10:07:03 {} no vale stepMismatch
+time 10:07:03 {step: "1"} vale
+time 10:07:03.5 {step: "1"} no vale stepMismatch
+time 10:07:03.5 {step: "0.5"} vale
+time 10:07 {step: "900", min: "10:07"} vale
+time 10:07 {step: "0.0001"} vale
+month 2024-03 {step: "2"} vale
+month 2024-03 {step: "2", min: "2024-01"} vale
+week 2024-W07 {step: "2"} vale
+week 2024-W08 {step: "2"} no vale stepMismatch
+datetime-local 2024-03-05T10:07 {step: "3600"} no vale stepMismatch
+datetime-local 2024-03-05T10:00 {step: "3600"} vale
+datetime-local 2024-03-05T10:00:01 {} no vale stepMismatch
+la base puede ser el atributo value: vale
+vale
+no vale stepMismatch
+— stepUp y stepDown
+date 2024-02-28 {} 1 sube no lanza: "2024-02-29" baja no lanza: "2024-02-27"
+date 2024-02-28 {} 3 sube no lanza: "2024-03-02" baja no lanza: "2024-02-25"
+date 2024-03-05 {step: "7"} 1 sube no lanza: "2024-03-07" baja no lanza: "2024-02-29"
+date 2024-03-05 {max: "2024-03-06"} 5 sube no lanza: "2024-03-06" baja no lanza: "2024-02-29"
+date 2024-03-05 {min: "2024-03-04"} 1 sube no lanza: "2024-03-06" baja no lanza: "2024-03-04"
+date  {} 1 sube no lanza: "1970-01-02" baja no lanza: "1969-12-31"
+date 2024-03-05 {step: "any"} 1 sube InvalidStateError baja InvalidStateError
+date 2024-03-05 {} 0 sube no lanza: "2024-03-05" baja no lanza: "2024-03-05"
+date 2024-03-05 {} -2 sube no lanza: "2024-03-03" baja no lanza: "2024-03-07"
+date 275760-09-13 {} 1 sube no lanza: "275760-09-13" baja no lanza: "275760-09-12"
+date 0001-01-01 {} 1 sube no lanza: "0001-01-02" baja no lanza: "0001-01-01"
+time 10:00 {} 1 sube no lanza: "10:01" baja no lanza: "09:59"
+time 23:59 {} 1 sube no lanza: "23:59" baja no lanza: "23:58"
+time 00:00 {} 1 sube no lanza: "00:01" baja no lanza: "00:00"
+time 10:07 {step: "900"} 1 sube no lanza: "10:15" baja no lanza: "10:00"
+time 10:07:03 {step: "1"} 1 sube no lanza: "10:07:04" baja no lanza: "10:07:02"
+time 10:07:03 {step: "0.25"} 1 sube no lanza: "10:07:03.250" baja no lanza: "10:07:02.750"
+time 10:07 {step: "900"} 2 sube no lanza: "10:30" baja no lanza: "09:45"
+time 23:00 {min: "22:00", max: "06:00"} 60 sube no lanza: "23:00" baja no lanza: "23:00"
+month 2024-12 {} 1 sube no lanza: "2025-01" baja no lanza: "2024-11"
+month 2024-03 {step: "5"} 1 sube no lanza: "2024-08" baja no lanza: "2023-10"
+week 2020-W53 {} 1 sube no lanza: "2021-W01" baja no lanza: "2020-W52"
+week 2024-W07 {step: "2"} 1 sube no lanza: "2024-W09" baja no lanza: "2024-W05"
+datetime-local 2024-12-31T23:59 {} 1 sube no lanza: "2025-01-01T00:00" baja no lanza: "2024-12-31T23:58"
+datetime-local 2024-03-05T10:07 {step: "3600"} 1 sube no lanza: "2024-03-05T11:00" baja no lanza: "2024-03-05T10:00"
+date 2024-03-05 {min: "2024-04-01"} 1 sube no lanza: "2024-04-01" baja no lanza: "2024-03-05"
+date 2024-03-05 {max: "2024-02-01"} 1 sube no lanza: "2024-03-05" baja no lanza: "2024-02-01"
+date 2024-03-05 {min: "2024-04-01", max: "2024-01-01"} 1 sube no lanza: "2024-03-05" baja no lanza: "2024-03-05"
+— números y otros tipos
+number 1 {} 1 sube no lanza: "2" baja no lanza: "0"
+number  {} 1 sube no lanza: "1" baja no lanza: "-1"
+number 1.5 {} 1 sube no lanza: "2" baja no lanza: "1"
+number 1.5 {step: "0.1"} 3 sube no lanza: "1.8" baja no lanza: "1.2"
+number 5 {step: "3"} 1 sube no lanza: "6" baja no lanza: "3"
+number 5 {step: "3", min: "1"} 1 sube no lanza: "7" baja no lanza: "4"
+number 5 {min: "10"} 1 sube no lanza: "10" baja no lanza: "5"
+number 5 {max: "2"} 1 sube no lanza: "5" baja no lanza: "2"
+number 5 {max: "7", step: "3"} 1 sube no lanza: "6" baja no lanza: "3"
+number 5 {step: "any"} 1 sube InvalidStateError baja InvalidStateError
+number 0.1 {step: "0.1"} 2 sube no lanza: "0.3" baja no lanza: "-0.1"
+number 1e20 {} 1 sube no lanza: "1e+20" baja no lanza: "1e+20"
+range 50 {} 1 sube no lanza: "51" baja no lanza: "49"
+range 99 {step: "7"} 1 sube no lanza: "98" baja no lanza: "91"
+range 0 {} 1 sube no lanza: "1" baja no lanza: "0"
+range 50 {step: "any"} 1 sube InvalidStateError baja InvalidStateError
+text x {} 1 sube InvalidStateError baja InvalidStateError
+color #000000 {} 1 sube InvalidStateError baja InvalidStateError
+checkbox x {} 1 sube InvalidStateError baja InvalidStateError
+— obligatorio, solo lectura y desactivado
+no vale valueMissing false true
+vale true false
+vale true false
+vale true
+false ["invalidtruefalse"]
+— pseudoclases
+valid,in-range,optional,read-write
+invalid,out-of-range,optional,read-write
+valid,in-range,optional,read-write
+invalid,out-of-range,optional,read-write
+invalid,in-range,required,read-write
+invalid,out-of-range,optional,read-write
+valid,in-range,optional,read-only
+optional,read-only
+valid,optional,read-write

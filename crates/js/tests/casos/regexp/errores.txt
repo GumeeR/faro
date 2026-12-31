@@ -1,0 +1,173 @@
+replace Error: x
+    at lanza (errores.js:3:29)
+    at String.replace (<anonymous>)
+    at errores.js:4:27
+    at pila (errores.js:2:69)
+    at errores.js:4:1
+replace g Error: x
+    at lanza (errores.js:3:29)
+    at String.replace (<anonymous>)
+    at errores.js:5:29
+    at pila (errores.js:2:69)
+    at errores.js:5:1
+replaceAll Error: x
+    at lanza (errores.js:3:29)
+    at [Symbol.replace] (<anonymous>)
+    at String.replaceAll (<anonymous>)
+    at errores.js:6:30
+    at pila (errores.js:2:69)
+    at errores.js:6:1
+directo Error: x
+    at lanza (errores.js:3:29)
+    at [Symbol.replace] (<anonymous>)
+    at errores.js:7:42
+    at pila (errores.js:2:69)
+    at errores.js:7:1
+con propiedad Error: x
+    at lanza (errores.js:3:29)
+    at [Symbol.replace] (<anonymous>)
+    at String.replace (<anonymous>)
+    at errores.js:8:33
+    at pila (errores.js:2:69)
+    at errores.js:8:1
+exec propio match Error: x
+    at RegExp.lanza [as exec] (errores.js:3:29)
+    at [Symbol.match] (<anonymous>)
+    at String.match (<anonymous>)
+    at errores.js:9:111
+    at pila (errores.js:2:69)
+    at errores.js:9:70
+exec propio matchAll no lanza [ [ 'a', index: 0, input: 'a', groups: undefined ] ]
+exec propio replace Error: x
+    at RegExp.lanza [as exec] (errores.js:3:29)
+    at [Symbol.replace] (<anonymous>)
+    at String.replace (<anonymous>)
+    at errores.js:9:111
+    at pila (errores.js:2:69)
+    at errores.js:9:70
+exec propio search Error: x
+    at RegExp.lanza [as exec] (errores.js:3:29)
+    at [Symbol.search] (<anonymous>)
+    at String.search (<anonymous>)
+    at errores.js:9:111
+    at pila (errores.js:2:69)
+    at errores.js:9:70
+exec propio split no lanza []
+test Error: x
+    at RegExp.lanza [as exec] (errores.js:3:29)
+    at RegExp.test (<anonymous>)
+    at errores.js:10:56
+    at pila (errores.js:2:69)
+    at errores.js:10:1
+exec toString Error: x
+    at Object.lanza [as toString] (errores.js:3:29)
+    at RegExp.exec (<anonymous>)
+    at errores.js:11:33
+    at pila (errores.js:2:69)
+    at errores.js:11:1
+lastIndex Error: x
+    at Object.lanza [as valueOf] (errores.js:3:29)
+    at RegExp.exec (<anonymous>)
+    at errores.js:12:80
+    at pila (errores.js:2:69)
+    at errores.js:12:1
+match con texto SyntaxError: Invalid regular expression: /(/: Unterminated group
+    at String.match (<anonymous>)
+    at errores.js:13:35
+    at pila (errores.js:2:69)
+    at errores.js:13:1
+new SyntaxError: Invalid regular expression: /(/: Unterminated group
+    at new RegExp (<anonymous>)
+    at errores.js:14:19
+    at pila (errores.js:2:69)
+    at errores.js:14:1
+sin new SyntaxError: Invalid regular expression: /[/g: Unterminated character class
+    at RegExp (<anonymous>)
+    at errores.js:15:23
+    at pila (errores.js:2:69)
+    at errores.js:15:1
+marcas SyntaxError: Invalid flags supplied to RegExp constructor 'z'
+    at new RegExp (<anonymous>)
+    at errores.js:16:22
+    at pila (errores.js:2:69)
+    at errores.js:16:1
+compile SyntaxError: Invalid regular expression: /(/: Unterminated group
+    at RegExp.compile (<anonymous>)
+    at errores.js:17:27
+    at pila (errores.js:2:69)
+    at errores.js:17:1
+eval SyntaxError: Invalid regular expression: /(/: Unterminated group
+    at errores.js:18:20
+    at pila (errores.js:2:69)
+    at errores.js:18:1
+eval en función sin llamar SyntaxError: Invalid regular expression: /a**/g: Nothing to repeat
+    at errores.js:19:42
+    at pila (errores.js:2:69)
+    at errores.js:19:1
+eval, el primero SyntaxError: Invalid regular expression: /b{2,1}/u: numbers out of order in {} quantifier
+    at errores.js:20:32
+    at pila (errores.js:2:69)
+    at errores.js:20:1
+Function SyntaxError: Invalid regular expression: /(?<a>.)(?<a>.)/: Duplicate capture group name
+    at new Function (<anonymous>)
+    at errores.js:21:24
+    at pila (errores.js:2:69)
+    at errores.js:21:1
+marcas del literal SyntaxError: Invalid regular expression flags
+    at errores.js:22:34
+    at pila (errores.js:2:69)
+    at errores.js:22:1
+sin cerrar SyntaxError: Invalid regular expression: missing /
+    at errores.js:23:26
+    at pila (errores.js:2:69)
+    at errores.js:23:1
+no es una función TypeError: /a/g.nada is not a function
+    at errores.js:24:38
+    at pila (errores.js:2:69)
+    at errores.js:24:1
+no se puede llamar TypeError: /a/ is not a function
+    at errores.js:25:39
+    at pila (errores.js:2:69)
+    at errores.js:25:1
+no se puede recorrer TypeError: /a/ is not iterable
+    at errores.js:26:50
+    at pila (errores.js:2:69)
+    at errores.js:26:1
+propiedad de undefined TypeError: Cannot read properties of null (reading 'index')
+    at errores.js:27:51
+    at pila (errores.js:2:69)
+    at errores.js:27:1
+propiedad de undefined g TypeError: Cannot read properties of undefined (reading 'otra')
+    at errores.js:28:54
+    at pila (errores.js:2:69)
+    at errores.js:28:1
+solo lectura TypeError: Cannot set property source of [object Object] which has only a getter
+    at errores.js:29:55
+    at pila (errores.js:2:69)
+    at errores.js:29:1
+receptor TypeError: Method RegExp.prototype.exec called on incompatible receiver #<Object>
+    at Object.exec (<anonymous>)
+    at errores.js:30:46
+    at pila (errores.js:2:69)
+    at errores.js:30:1
+receptor toString TypeError: Method RegExp.prototype.toString called on incompatible receiver undefined
+    at toString (<anonymous>)
+    at errores.js:31:59
+    at pila (errores.js:2:69)
+    at errores.js:31:1
+receptor match TypeError: Method RegExp.prototype.@@match called on incompatible receiver a
+    at [Symbol.match] (<anonymous>)
+    at errores.js:32:61
+    at pila (errores.js:2:69)
+    at errores.js:32:1
+texto nulo TypeError: String.prototype.match called on null or undefined
+    at match (<anonymous>)
+    at errores.js:33:49
+    at pila (errores.js:2:69)
+    at errores.js:33:1
+demasiado grande SyntaxError: Invalid regular expression: /(((a{99999999999,1}/: numbers out of order in {} quantifier
+    at new RegExp (<anonymous>)
+    at errores.js:34:32
+    at pila (errores.js:2:69)
+    at errores.js:34:1
+muchas alternativas no lanza true

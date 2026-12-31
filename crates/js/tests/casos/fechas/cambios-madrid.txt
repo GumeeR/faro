@@ -1,0 +1,469 @@
+1900-12-31T23:59:59.999Z Mon Dec 31 1900 23:45:15 GMT-0014 (hora estándar de Europa central) 14 23
+1901-01-01T00:00:00.000Z Tue Jan 01 1901 00:00:00 GMT+0000 (hora estándar de Europa central) 0 0
+   -3 1900-12-31T21:44:44.000Z Mon Dec 31 1900 21:30:00 GMT-0014 (hora estándar de Europa central) 14 21 -2177440200000
+   -2 1900-12-31T22:44:44.000Z Mon Dec 31 1900 22:30:00 GMT-0014 (hora estándar de Europa central) 14 22 -2177443800000
+   -1 1900-12-31T23:44:44.000Z Mon Dec 31 1900 23:30:00 GMT-0014 (hora estándar de Europa central) 14 23 -2177447400000
+   0 1901-01-01T00:30:00.000Z Tue Jan 01 1901 00:30:00 GMT+0000 (hora estándar de Europa central) 0 0 -2177451000000
+   1 1901-01-01T01:30:00.000Z Tue Jan 01 1901 01:30:00 GMT+0000 (hora estándar de Europa central) 0 1 -2177447400000
+   2 1901-01-01T02:30:00.000Z Tue Jan 01 1901 02:30:00 GMT+0000 (hora estándar de Europa central) 0 2 -2177443800000
+   3 1901-01-01T03:30:00.000Z Tue Jan 01 1901 03:30:00 GMT+0000 (hora estándar de Europa central) 0 3 -2177440200000
+   1901-01-01T00:15:15.999Z Tue Jan 01 1901 00:15:15 GMT+0000 (hora estándar de Europa central) 0 0
+   1901-01-01T00:15:15.999Z Tue Jan 01 1901 00:15:15 GMT+0000 (hora estándar de Europa central) 0 0
+   1901-01-02T00:15:15.999Z Wed Jan 02 1901 00:15:15 GMT+0000 (hora estándar de Europa central) 0 0
+   1901-01-02T00:15:15.005Z Wed Jan 02 1901 00:15:15 GMT+0000 (hora estándar de Europa central) 0 0
+1926-04-17T22:59:59.999Z Sat Apr 17 1926 22:59:59 GMT+0000 (hora de verano de Europa central) 0 22
+1926-04-17T23:00:00.000Z Sun Apr 18 1926 00:00:00 GMT+0100 (hora de verano de Europa central) -60 0
+   -3 1926-04-17T21:30:00.000Z Sat Apr 17 1926 21:30:00 GMT+0000 (hora de verano de Europa central) 0 21 -1379280600000
+   -2 1926-04-17T22:30:00.000Z Sat Apr 17 1926 22:30:00 GMT+0000 (hora de verano de Europa central) 0 22 -1379284200000
+   -1 1926-04-17T23:30:00.000Z Sun Apr 18 1926 00:30:00 GMT+0100 (hora de verano de Europa central) -60 0 -1379287800000
+   0 1926-04-17T23:30:00.000Z Sun Apr 18 1926 00:30:00 GMT+0100 (hora de verano de Europa central) -60 0 -1379291400000
+   1 1926-04-18T00:30:00.000Z Sun Apr 18 1926 01:30:00 GMT+0100 (hora de verano de Europa central) -60 1 -1379287800000
+   2 1926-04-18T01:30:00.000Z Sun Apr 18 1926 02:30:00 GMT+0100 (hora de verano de Europa central) -60 2 -1379284200000
+   3 1926-04-18T02:30:00.000Z Sun Apr 18 1926 03:30:00 GMT+0100 (hora de verano de Europa central) -60 3 -1379280600000
+   1926-04-17T23:29:59.999Z Sun Apr 18 1926 00:29:59 GMT+0100 (hora de verano de Europa central) -60 0
+   1926-04-17T23:29:59.999Z Sun Apr 18 1926 00:29:59 GMT+0100 (hora de verano de Europa central) -60 0
+   1926-04-18T23:29:59.999Z Mon Apr 19 1926 00:29:59 GMT+0100 (hora de verano de Europa central) -60 0
+   1926-04-18T23:29:59.005Z Mon Apr 19 1926 00:29:59 GMT+0100 (hora de verano de Europa central) -60 0
+1929-10-05T23:59:59.999Z Sun Oct 06 1929 00:59:59 GMT+0100 (hora de verano de Europa central) -60 0
+1929-10-06T00:00:00.000Z Sun Oct 06 1929 00:00:00 GMT+0000 (hora de verano de Europa central) 0 0
+   -3 1929-10-05T20:30:00.000Z Sat Oct 05 1929 21:30:00 GMT+0100 (hora de verano de Europa central) -60 21 -1269808200000
+   -2 1929-10-05T21:30:00.000Z Sat Oct 05 1929 22:30:00 GMT+0100 (hora de verano de Europa central) -60 22 -1269811800000
+   -1 1929-10-05T22:30:00.000Z Sat Oct 05 1929 23:30:00 GMT+0100 (hora de verano de Europa central) -60 23 -1269815400000
+   0 1929-10-05T23:30:00.000Z Sun Oct 06 1929 00:30:00 GMT+0100 (hora de verano de Europa central) -60 0 -1269822600000
+   1 1929-10-06T01:30:00.000Z Sun Oct 06 1929 01:30:00 GMT+0000 (hora de verano de Europa central) 0 1 -1269815400000
+   2 1929-10-06T02:30:00.000Z Sun Oct 06 1929 02:30:00 GMT+0000 (hora de verano de Europa central) 0 2 -1269811800000
+   3 1929-10-06T03:30:00.000Z Sun Oct 06 1929 03:30:00 GMT+0000 (hora de verano de Europa central) 0 3 -1269808200000
+   1929-10-06T01:29:59.999Z Sun Oct 06 1929 01:29:59 GMT+0000 (hora de verano de Europa central) 0 1
+   1929-10-06T01:29:59.999Z Sun Oct 06 1929 01:29:59 GMT+0000 (hora de verano de Europa central) 0 1
+   1929-10-07T01:29:59.999Z Mon Oct 07 1929 01:29:59 GMT+0000 (hora de verano de Europa central) 0 1
+   1929-10-07T01:29:59.005Z Mon Oct 07 1929 01:29:59 GMT+0000 (hora de verano de Europa central) 0 1
+1940-03-16T22:59:59.999Z Sat Mar 16 1940 22:59:59 GMT+0000 (hora estándar de Europa central) 0 22
+1940-03-16T23:00:00.000Z Sun Mar 17 1940 00:00:00 GMT+0100 (hora estándar de Europa central) -60 0
+   -3 1940-03-16T21:30:00.000Z Sat Mar 16 1940 21:30:00 GMT+0000 (hora estándar de Europa central) 0 21 -940195800000
+   -2 1940-03-16T22:30:00.000Z Sat Mar 16 1940 22:30:00 GMT+0000 (hora estándar de Europa central) 0 22 -940199400000
+   -1 1940-03-16T23:30:00.000Z Sun Mar 17 1940 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 -940203000000
+   0 1940-03-16T23:30:00.000Z Sun Mar 17 1940 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 -940206600000
+   1 1940-03-17T00:30:00.000Z Sun Mar 17 1940 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 -940203000000
+   2 1940-03-17T01:30:00.000Z Sun Mar 17 1940 02:30:00 GMT+0100 (hora estándar de Europa central) -60 2 -940199400000
+   3 1940-03-17T02:30:00.000Z Sun Mar 17 1940 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 -940195800000
+   1940-03-16T23:29:59.999Z Sun Mar 17 1940 00:29:59 GMT+0100 (hora estándar de Europa central) -60 0
+   1940-03-16T23:29:59.999Z Sun Mar 17 1940 00:29:59 GMT+0100 (hora estándar de Europa central) -60 0
+   1940-03-17T23:29:59.999Z Mon Mar 18 1940 00:29:59 GMT+0100 (hora estándar de Europa central) -60 0
+   1940-03-17T23:29:59.005Z Mon Mar 18 1940 00:29:59 GMT+0100 (hora estándar de Europa central) -60 0
+1945-04-14T21:59:59.999Z Sat Apr 14 1945 22:59:59 GMT+0100 (hora de verano de Europa central) -60 22
+1945-04-14T22:00:00.000Z Sun Apr 15 1945 00:00:00 GMT+0200 (hora de verano de Europa central) -120 0
+   -3 1945-04-14T20:30:00.000Z Sat Apr 14 1945 21:30:00 GMT+0100 (hora de verano de Europa central) -60 21 -779927400000
+   -2 1945-04-14T21:30:00.000Z Sat Apr 14 1945 22:30:00 GMT+0100 (hora de verano de Europa central) -60 22 -779931000000
+   -1 1945-04-14T22:30:00.000Z Sun Apr 15 1945 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 -779934600000
+   0 1945-04-14T22:30:00.000Z Sun Apr 15 1945 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 -779938200000
+   1 1945-04-14T23:30:00.000Z Sun Apr 15 1945 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 -779934600000
+   2 1945-04-15T00:30:00.000Z Sun Apr 15 1945 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 -779931000000
+   3 1945-04-15T01:30:00.000Z Sun Apr 15 1945 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 -779927400000
+   1945-04-14T22:29:59.999Z Sun Apr 15 1945 00:29:59 GMT+0200 (hora de verano de Europa central) -120 0
+   1945-04-14T22:29:59.999Z Sun Apr 15 1945 00:29:59 GMT+0200 (hora de verano de Europa central) -120 0
+   1945-04-15T22:29:59.999Z Mon Apr 16 1945 00:29:59 GMT+0200 (hora de verano de Europa central) -120 0
+   1945-04-15T22:29:59.005Z Mon Apr 16 1945 00:29:59 GMT+0200 (hora de verano de Europa central) -120 0
+1974-10-05T22:59:59.999Z Sun Oct 06 1974 00:59:59 GMT+0200 (hora de verano de Europa central) -120 0
+1974-10-05T23:00:00.000Z Sun Oct 06 1974 00:00:00 GMT+0100 (hora estándar de Europa central) -60 0
+   -3 1974-10-05T19:30:00.000Z Sat Oct 05 1974 21:30:00 GMT+0200 (hora de verano de Europa central) -120 21 150258600000
+   -2 1974-10-05T20:30:00.000Z Sat Oct 05 1974 22:30:00 GMT+0200 (hora de verano de Europa central) -120 22 150255000000
+   -1 1974-10-05T21:30:00.000Z Sat Oct 05 1974 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 150251400000
+   0 1974-10-05T22:30:00.000Z Sun Oct 06 1974 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 150244200000
+   1 1974-10-06T00:30:00.000Z Sun Oct 06 1974 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 150251400000
+   2 1974-10-06T01:30:00.000Z Sun Oct 06 1974 02:30:00 GMT+0100 (hora estándar de Europa central) -60 2 150255000000
+   3 1974-10-06T02:30:00.000Z Sun Oct 06 1974 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 150258600000
+   1974-10-06T00:29:59.999Z Sun Oct 06 1974 01:29:59 GMT+0100 (hora estándar de Europa central) -60 1
+   1974-10-06T00:29:59.999Z Sun Oct 06 1974 01:29:59 GMT+0100 (hora estándar de Europa central) -60 1
+   1974-10-07T00:29:59.999Z Mon Oct 07 1974 01:29:59 GMT+0100 (hora estándar de Europa central) -60 1
+   1974-10-07T00:29:59.005Z Mon Oct 07 1974 01:29:59 GMT+0100 (hora estándar de Europa central) -60 1
+1978-04-02T00:59:59.999Z Sun Apr 02 1978 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+1978-04-02T01:00:00.000Z Sun Apr 02 1978 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 1978-04-01T23:30:00.000Z Sun Apr 02 1978 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 260328600000
+   -2 1978-04-02T00:30:00.000Z Sun Apr 02 1978 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 260328600000
+   -1 1978-04-02T01:30:00.000Z Sun Apr 02 1978 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 260325000000
+   0 1978-04-02T01:30:00.000Z Sun Apr 02 1978 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 260321400000
+   1 1978-04-02T02:30:00.000Z Sun Apr 02 1978 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 260325000000
+   2 1978-04-02T03:30:00.000Z Sun Apr 02 1978 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 260328600000
+   3 1978-04-02T04:30:00.000Z Sun Apr 02 1978 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 260328600000
+   1978-04-02T01:29:59.999Z Sun Apr 02 1978 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1978-04-02T01:29:59.999Z Sun Apr 02 1978 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1978-04-03T01:29:59.999Z Mon Apr 03 1978 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1978-04-03T01:29:59.005Z Mon Apr 03 1978 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+1981-09-27T00:59:59.999Z Sun Sep 27 1981 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+1981-09-27T01:00:00.000Z Sun Sep 27 1981 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 1981-09-26T21:30:00.000Z Sat Sep 26 1981 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 370405800000
+   -2 1981-09-26T22:30:00.000Z Sun Sep 27 1981 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 370398600000
+   -1 1981-09-26T23:30:00.000Z Sun Sep 27 1981 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 370395000000
+   0 1981-09-27T00:30:00.000Z Sun Sep 27 1981 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 370391400000
+   1 1981-09-27T02:30:00.000Z Sun Sep 27 1981 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 370395000000
+   2 1981-09-27T03:30:00.000Z Sun Sep 27 1981 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 370398600000
+   3 1981-09-27T04:30:00.000Z Sun Sep 27 1981 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 370405800000
+   1981-09-27T02:29:59.999Z Sun Sep 27 1981 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1981-09-27T02:29:59.999Z Sun Sep 27 1981 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1981-09-28T02:29:59.999Z Mon Sep 28 1981 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1981-09-28T02:29:59.005Z Mon Sep 28 1981 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+1985-03-31T00:59:59.999Z Sun Mar 31 1985 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+1985-03-31T01:00:00.000Z Sun Mar 31 1985 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 1985-03-30T23:30:00.000Z Sun Mar 31 1985 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 481080600000
+   -2 1985-03-31T00:30:00.000Z Sun Mar 31 1985 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 481080600000
+   -1 1985-03-31T01:30:00.000Z Sun Mar 31 1985 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 481077000000
+   0 1985-03-31T01:30:00.000Z Sun Mar 31 1985 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 481073400000
+   1 1985-03-31T02:30:00.000Z Sun Mar 31 1985 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 481077000000
+   2 1985-03-31T03:30:00.000Z Sun Mar 31 1985 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 481080600000
+   3 1985-03-31T04:30:00.000Z Sun Mar 31 1985 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 481080600000
+   1985-03-31T01:29:59.999Z Sun Mar 31 1985 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1985-03-31T01:29:59.999Z Sun Mar 31 1985 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1985-04-01T01:29:59.999Z Mon Apr 01 1985 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1985-04-01T01:29:59.005Z Mon Apr 01 1985 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+1988-09-25T00:59:59.999Z Sun Sep 25 1988 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+1988-09-25T01:00:00.000Z Sun Sep 25 1988 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 1988-09-24T21:30:00.000Z Sat Sep 24 1988 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 591157800000
+   -2 1988-09-24T22:30:00.000Z Sun Sep 25 1988 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 591150600000
+   -1 1988-09-24T23:30:00.000Z Sun Sep 25 1988 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 591147000000
+   0 1988-09-25T00:30:00.000Z Sun Sep 25 1988 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 591143400000
+   1 1988-09-25T02:30:00.000Z Sun Sep 25 1988 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 591147000000
+   2 1988-09-25T03:30:00.000Z Sun Sep 25 1988 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 591150600000
+   3 1988-09-25T04:30:00.000Z Sun Sep 25 1988 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 591157800000
+   1988-09-25T02:29:59.999Z Sun Sep 25 1988 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1988-09-25T02:29:59.999Z Sun Sep 25 1988 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1988-09-26T02:29:59.999Z Mon Sep 26 1988 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1988-09-26T02:29:59.005Z Mon Sep 26 1988 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+1992-03-29T00:59:59.999Z Sun Mar 29 1992 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+1992-03-29T01:00:00.000Z Sun Mar 29 1992 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 1992-03-28T23:30:00.000Z Sun Mar 29 1992 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 701832600000
+   -2 1992-03-29T00:30:00.000Z Sun Mar 29 1992 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 701832600000
+   -1 1992-03-29T01:30:00.000Z Sun Mar 29 1992 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 701829000000
+   0 1992-03-29T01:30:00.000Z Sun Mar 29 1992 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 701825400000
+   1 1992-03-29T02:30:00.000Z Sun Mar 29 1992 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 701829000000
+   2 1992-03-29T03:30:00.000Z Sun Mar 29 1992 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 701832600000
+   3 1992-03-29T04:30:00.000Z Sun Mar 29 1992 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 701832600000
+   1992-03-29T01:29:59.999Z Sun Mar 29 1992 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1992-03-29T01:29:59.999Z Sun Mar 29 1992 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1992-03-30T01:29:59.999Z Mon Mar 30 1992 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1992-03-30T01:29:59.005Z Mon Mar 30 1992 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+1995-09-24T00:59:59.999Z Sun Sep 24 1995 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+1995-09-24T01:00:00.000Z Sun Sep 24 1995 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 1995-09-23T21:30:00.000Z Sat Sep 23 1995 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 811909800000
+   -2 1995-09-23T22:30:00.000Z Sun Sep 24 1995 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 811902600000
+   -1 1995-09-23T23:30:00.000Z Sun Sep 24 1995 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 811899000000
+   0 1995-09-24T00:30:00.000Z Sun Sep 24 1995 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 811895400000
+   1 1995-09-24T02:30:00.000Z Sun Sep 24 1995 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 811899000000
+   2 1995-09-24T03:30:00.000Z Sun Sep 24 1995 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 811902600000
+   3 1995-09-24T04:30:00.000Z Sun Sep 24 1995 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 811909800000
+   1995-09-24T02:29:59.999Z Sun Sep 24 1995 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1995-09-24T02:29:59.999Z Sun Sep 24 1995 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1995-09-25T02:29:59.999Z Mon Sep 25 1995 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   1995-09-25T02:29:59.005Z Mon Sep 25 1995 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+1999-03-28T00:59:59.999Z Sun Mar 28 1999 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+1999-03-28T01:00:00.000Z Sun Mar 28 1999 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 1999-03-27T23:30:00.000Z Sun Mar 28 1999 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 922584600000
+   -2 1999-03-28T00:30:00.000Z Sun Mar 28 1999 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 922584600000
+   -1 1999-03-28T01:30:00.000Z Sun Mar 28 1999 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 922581000000
+   0 1999-03-28T01:30:00.000Z Sun Mar 28 1999 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 922577400000
+   1 1999-03-28T02:30:00.000Z Sun Mar 28 1999 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 922581000000
+   2 1999-03-28T03:30:00.000Z Sun Mar 28 1999 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 922584600000
+   3 1999-03-28T04:30:00.000Z Sun Mar 28 1999 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 922584600000
+   1999-03-28T01:29:59.999Z Sun Mar 28 1999 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1999-03-28T01:29:59.999Z Sun Mar 28 1999 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1999-03-29T01:29:59.999Z Mon Mar 29 1999 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   1999-03-29T01:29:59.005Z Mon Mar 29 1999 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2002-10-27T00:59:59.999Z Sun Oct 27 2002 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2002-10-27T01:00:00.000Z Sun Oct 27 2002 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2002-10-26T21:30:00.000Z Sat Oct 26 2002 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 1035685800000
+   -2 2002-10-26T22:30:00.000Z Sun Oct 27 2002 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 1035678600000
+   -1 2002-10-26T23:30:00.000Z Sun Oct 27 2002 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 1035675000000
+   0 2002-10-27T00:30:00.000Z Sun Oct 27 2002 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 1035671400000
+   1 2002-10-27T02:30:00.000Z Sun Oct 27 2002 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 1035675000000
+   2 2002-10-27T03:30:00.000Z Sun Oct 27 2002 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 1035678600000
+   3 2002-10-27T04:30:00.000Z Sun Oct 27 2002 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 1035685800000
+   2002-10-27T02:29:59.999Z Sun Oct 27 2002 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2002-10-27T02:29:59.999Z Sun Oct 27 2002 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2002-10-28T02:29:59.999Z Mon Oct 28 2002 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2002-10-28T02:29:59.005Z Mon Oct 28 2002 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2006-03-26T00:59:59.999Z Sun Mar 26 2006 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2006-03-26T01:00:00.000Z Sun Mar 26 2006 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2006-03-25T23:30:00.000Z Sun Mar 26 2006 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 1143336600000
+   -2 2006-03-26T00:30:00.000Z Sun Mar 26 2006 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 1143336600000
+   -1 2006-03-26T01:30:00.000Z Sun Mar 26 2006 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1143333000000
+   0 2006-03-26T01:30:00.000Z Sun Mar 26 2006 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1143329400000
+   1 2006-03-26T02:30:00.000Z Sun Mar 26 2006 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 1143333000000
+   2 2006-03-26T03:30:00.000Z Sun Mar 26 2006 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 1143336600000
+   3 2006-03-26T04:30:00.000Z Sun Mar 26 2006 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 1143336600000
+   2006-03-26T01:29:59.999Z Sun Mar 26 2006 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2006-03-26T01:29:59.999Z Sun Mar 26 2006 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2006-03-27T01:29:59.999Z Mon Mar 27 2006 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2006-03-27T01:29:59.005Z Mon Mar 27 2006 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2009-10-25T00:59:59.999Z Sun Oct 25 2009 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2009-10-25T01:00:00.000Z Sun Oct 25 2009 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2009-10-24T21:30:00.000Z Sat Oct 24 2009 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 1256437800000
+   -2 2009-10-24T22:30:00.000Z Sun Oct 25 2009 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 1256430600000
+   -1 2009-10-24T23:30:00.000Z Sun Oct 25 2009 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 1256427000000
+   0 2009-10-25T00:30:00.000Z Sun Oct 25 2009 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 1256423400000
+   1 2009-10-25T02:30:00.000Z Sun Oct 25 2009 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 1256427000000
+   2 2009-10-25T03:30:00.000Z Sun Oct 25 2009 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 1256430600000
+   3 2009-10-25T04:30:00.000Z Sun Oct 25 2009 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 1256437800000
+   2009-10-25T02:29:59.999Z Sun Oct 25 2009 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2009-10-25T02:29:59.999Z Sun Oct 25 2009 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2009-10-26T02:29:59.999Z Mon Oct 26 2009 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2009-10-26T02:29:59.005Z Mon Oct 26 2009 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2013-03-31T00:59:59.999Z Sun Mar 31 2013 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2013-03-31T01:00:00.000Z Sun Mar 31 2013 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2013-03-30T23:30:00.000Z Sun Mar 31 2013 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 1364693400000
+   -2 2013-03-31T00:30:00.000Z Sun Mar 31 2013 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 1364693400000
+   -1 2013-03-31T01:30:00.000Z Sun Mar 31 2013 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1364689800000
+   0 2013-03-31T01:30:00.000Z Sun Mar 31 2013 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1364686200000
+   1 2013-03-31T02:30:00.000Z Sun Mar 31 2013 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 1364689800000
+   2 2013-03-31T03:30:00.000Z Sun Mar 31 2013 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 1364693400000
+   3 2013-03-31T04:30:00.000Z Sun Mar 31 2013 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 1364693400000
+   2013-03-31T01:29:59.999Z Sun Mar 31 2013 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2013-03-31T01:29:59.999Z Sun Mar 31 2013 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2013-04-01T01:29:59.999Z Mon Apr 01 2013 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2013-04-01T01:29:59.005Z Mon Apr 01 2013 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2016-10-30T00:59:59.999Z Sun Oct 30 2016 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2016-10-30T01:00:00.000Z Sun Oct 30 2016 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2016-10-29T21:30:00.000Z Sat Oct 29 2016 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 1477794600000
+   -2 2016-10-29T22:30:00.000Z Sun Oct 30 2016 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 1477787400000
+   -1 2016-10-29T23:30:00.000Z Sun Oct 30 2016 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 1477783800000
+   0 2016-10-30T00:30:00.000Z Sun Oct 30 2016 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 1477780200000
+   1 2016-10-30T02:30:00.000Z Sun Oct 30 2016 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 1477783800000
+   2 2016-10-30T03:30:00.000Z Sun Oct 30 2016 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 1477787400000
+   3 2016-10-30T04:30:00.000Z Sun Oct 30 2016 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 1477794600000
+   2016-10-30T02:29:59.999Z Sun Oct 30 2016 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2016-10-30T02:29:59.999Z Sun Oct 30 2016 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2016-10-31T02:29:59.999Z Mon Oct 31 2016 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2016-10-31T02:29:59.005Z Mon Oct 31 2016 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2020-03-29T00:59:59.999Z Sun Mar 29 2020 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2020-03-29T01:00:00.000Z Sun Mar 29 2020 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2020-03-28T23:30:00.000Z Sun Mar 29 2020 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 1585445400000
+   -2 2020-03-29T00:30:00.000Z Sun Mar 29 2020 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 1585445400000
+   -1 2020-03-29T01:30:00.000Z Sun Mar 29 2020 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1585441800000
+   0 2020-03-29T01:30:00.000Z Sun Mar 29 2020 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1585438200000
+   1 2020-03-29T02:30:00.000Z Sun Mar 29 2020 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 1585441800000
+   2 2020-03-29T03:30:00.000Z Sun Mar 29 2020 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 1585445400000
+   3 2020-03-29T04:30:00.000Z Sun Mar 29 2020 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 1585445400000
+   2020-03-29T01:29:59.999Z Sun Mar 29 2020 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2020-03-29T01:29:59.999Z Sun Mar 29 2020 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2020-03-30T01:29:59.999Z Mon Mar 30 2020 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2020-03-30T01:29:59.005Z Mon Mar 30 2020 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2023-03-26T00:59:59.999Z Sun Mar 26 2023 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2023-03-26T01:00:00.000Z Sun Mar 26 2023 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2023-03-25T23:30:00.000Z Sun Mar 26 2023 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 1679794200000
+   -2 2023-03-26T00:30:00.000Z Sun Mar 26 2023 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 1679794200000
+   -1 2023-03-26T01:30:00.000Z Sun Mar 26 2023 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1679790600000
+   0 2023-03-26T01:30:00.000Z Sun Mar 26 2023 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1679787000000
+   1 2023-03-26T02:30:00.000Z Sun Mar 26 2023 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 1679790600000
+   2 2023-03-26T03:30:00.000Z Sun Mar 26 2023 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 1679794200000
+   3 2023-03-26T04:30:00.000Z Sun Mar 26 2023 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 1679794200000
+   2023-03-26T01:29:59.999Z Sun Mar 26 2023 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2023-03-26T01:29:59.999Z Sun Mar 26 2023 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2023-03-27T01:29:59.999Z Mon Mar 27 2023 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2023-03-27T01:29:59.005Z Mon Mar 27 2023 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2023-10-29T00:59:59.999Z Sun Oct 29 2023 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2023-10-29T01:00:00.000Z Sun Oct 29 2023 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2023-10-28T21:30:00.000Z Sat Oct 28 2023 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 1698546600000
+   -2 2023-10-28T22:30:00.000Z Sun Oct 29 2023 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 1698539400000
+   -1 2023-10-28T23:30:00.000Z Sun Oct 29 2023 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 1698535800000
+   0 2023-10-29T00:30:00.000Z Sun Oct 29 2023 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 1698532200000
+   1 2023-10-29T02:30:00.000Z Sun Oct 29 2023 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 1698535800000
+   2 2023-10-29T03:30:00.000Z Sun Oct 29 2023 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 1698539400000
+   3 2023-10-29T04:30:00.000Z Sun Oct 29 2023 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 1698546600000
+   2023-10-29T02:29:59.999Z Sun Oct 29 2023 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2023-10-29T02:29:59.999Z Sun Oct 29 2023 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2023-10-30T02:29:59.999Z Mon Oct 30 2023 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2023-10-30T02:29:59.005Z Mon Oct 30 2023 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2024-03-31T00:59:59.999Z Sun Mar 31 2024 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2024-03-31T01:00:00.000Z Sun Mar 31 2024 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2024-03-30T23:30:00.000Z Sun Mar 31 2024 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 1711848600000
+   -2 2024-03-31T00:30:00.000Z Sun Mar 31 2024 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 1711848600000
+   -1 2024-03-31T01:30:00.000Z Sun Mar 31 2024 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1711845000000
+   0 2024-03-31T01:30:00.000Z Sun Mar 31 2024 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1711841400000
+   1 2024-03-31T02:30:00.000Z Sun Mar 31 2024 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 1711845000000
+   2 2024-03-31T03:30:00.000Z Sun Mar 31 2024 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 1711848600000
+   3 2024-03-31T04:30:00.000Z Sun Mar 31 2024 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 1711848600000
+   2024-03-31T01:29:59.999Z Sun Mar 31 2024 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2024-03-31T01:29:59.999Z Sun Mar 31 2024 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2024-04-01T01:29:59.999Z Mon Apr 01 2024 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2024-04-01T01:29:59.005Z Mon Apr 01 2024 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2024-10-27T00:59:59.999Z Sun Oct 27 2024 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2024-10-27T01:00:00.000Z Sun Oct 27 2024 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2024-10-26T21:30:00.000Z Sat Oct 26 2024 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 1729996200000
+   -2 2024-10-26T22:30:00.000Z Sun Oct 27 2024 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 1729989000000
+   -1 2024-10-26T23:30:00.000Z Sun Oct 27 2024 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 1729985400000
+   0 2024-10-27T00:30:00.000Z Sun Oct 27 2024 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 1729981800000
+   1 2024-10-27T02:30:00.000Z Sun Oct 27 2024 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 1729985400000
+   2 2024-10-27T03:30:00.000Z Sun Oct 27 2024 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 1729989000000
+   3 2024-10-27T04:30:00.000Z Sun Oct 27 2024 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 1729996200000
+   2024-10-27T02:29:59.999Z Sun Oct 27 2024 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2024-10-27T02:29:59.999Z Sun Oct 27 2024 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2024-10-28T02:29:59.999Z Mon Oct 28 2024 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2024-10-28T02:29:59.005Z Mon Oct 28 2024 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2025-03-30T00:59:59.999Z Sun Mar 30 2025 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2025-03-30T01:00:00.000Z Sun Mar 30 2025 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2025-03-29T23:30:00.000Z Sun Mar 30 2025 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 1743298200000
+   -2 2025-03-30T00:30:00.000Z Sun Mar 30 2025 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 1743298200000
+   -1 2025-03-30T01:30:00.000Z Sun Mar 30 2025 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1743294600000
+   0 2025-03-30T01:30:00.000Z Sun Mar 30 2025 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1743291000000
+   1 2025-03-30T02:30:00.000Z Sun Mar 30 2025 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 1743294600000
+   2 2025-03-30T03:30:00.000Z Sun Mar 30 2025 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 1743298200000
+   3 2025-03-30T04:30:00.000Z Sun Mar 30 2025 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 1743298200000
+   2025-03-30T01:29:59.999Z Sun Mar 30 2025 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2025-03-30T01:29:59.999Z Sun Mar 30 2025 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2025-03-31T01:29:59.999Z Mon Mar 31 2025 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2025-03-31T01:29:59.005Z Mon Mar 31 2025 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2025-10-26T00:59:59.999Z Sun Oct 26 2025 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2025-10-26T01:00:00.000Z Sun Oct 26 2025 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2025-10-25T21:30:00.000Z Sat Oct 25 2025 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 1761445800000
+   -2 2025-10-25T22:30:00.000Z Sun Oct 26 2025 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 1761438600000
+   -1 2025-10-25T23:30:00.000Z Sun Oct 26 2025 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 1761435000000
+   0 2025-10-26T00:30:00.000Z Sun Oct 26 2025 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 1761431400000
+   1 2025-10-26T02:30:00.000Z Sun Oct 26 2025 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 1761435000000
+   2 2025-10-26T03:30:00.000Z Sun Oct 26 2025 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 1761438600000
+   3 2025-10-26T04:30:00.000Z Sun Oct 26 2025 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 1761445800000
+   2025-10-26T02:29:59.999Z Sun Oct 26 2025 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2025-10-26T02:29:59.999Z Sun Oct 26 2025 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2025-10-27T02:29:59.999Z Mon Oct 27 2025 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2025-10-27T02:29:59.005Z Mon Oct 27 2025 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2027-03-28T00:59:59.999Z Sun Mar 28 2027 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2027-03-28T01:00:00.000Z Sun Mar 28 2027 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2027-03-27T23:30:00.000Z Sun Mar 28 2027 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 1806197400000
+   -2 2027-03-28T00:30:00.000Z Sun Mar 28 2027 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 1806197400000
+   -1 2027-03-28T01:30:00.000Z Sun Mar 28 2027 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1806193800000
+   0 2027-03-28T01:30:00.000Z Sun Mar 28 2027 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 1806190200000
+   1 2027-03-28T02:30:00.000Z Sun Mar 28 2027 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 1806193800000
+   2 2027-03-28T03:30:00.000Z Sun Mar 28 2027 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 1806197400000
+   3 2027-03-28T04:30:00.000Z Sun Mar 28 2027 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 1806197400000
+   2027-03-28T01:29:59.999Z Sun Mar 28 2027 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2027-03-28T01:29:59.999Z Sun Mar 28 2027 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2027-03-29T01:29:59.999Z Mon Mar 29 2027 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2027-03-29T01:29:59.005Z Mon Mar 29 2027 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2030-10-27T00:59:59.999Z Sun Oct 27 2030 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2030-10-27T01:00:00.000Z Sun Oct 27 2030 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2030-10-26T21:30:00.000Z Sat Oct 26 2030 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 1919298600000
+   -2 2030-10-26T22:30:00.000Z Sun Oct 27 2030 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 1919291400000
+   -1 2030-10-26T23:30:00.000Z Sun Oct 27 2030 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 1919287800000
+   0 2030-10-27T00:30:00.000Z Sun Oct 27 2030 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 1919284200000
+   1 2030-10-27T02:30:00.000Z Sun Oct 27 2030 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 1919287800000
+   2 2030-10-27T03:30:00.000Z Sun Oct 27 2030 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 1919291400000
+   3 2030-10-27T04:30:00.000Z Sun Oct 27 2030 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 1919298600000
+   2030-10-27T02:29:59.999Z Sun Oct 27 2030 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2030-10-27T02:29:59.999Z Sun Oct 27 2030 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2030-10-28T02:29:59.999Z Mon Oct 28 2030 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2030-10-28T02:29:59.005Z Mon Oct 28 2030 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2034-03-26T00:59:59.999Z Sun Mar 26 2034 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2034-03-26T01:00:00.000Z Sun Mar 26 2034 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2034-03-25T23:30:00.000Z Sun Mar 26 2034 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 2026949400000
+   -2 2034-03-26T00:30:00.000Z Sun Mar 26 2034 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 2026949400000
+   -1 2034-03-26T01:30:00.000Z Sun Mar 26 2034 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2026945800000
+   0 2034-03-26T01:30:00.000Z Sun Mar 26 2034 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2026942200000
+   1 2034-03-26T02:30:00.000Z Sun Mar 26 2034 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 2026945800000
+   2 2034-03-26T03:30:00.000Z Sun Mar 26 2034 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 2026949400000
+   3 2034-03-26T04:30:00.000Z Sun Mar 26 2034 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 2026949400000
+   2034-03-26T01:29:59.999Z Sun Mar 26 2034 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2034-03-26T01:29:59.999Z Sun Mar 26 2034 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2034-03-27T01:29:59.999Z Mon Mar 27 2034 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2034-03-27T01:29:59.005Z Mon Mar 27 2034 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2036-03-30T00:59:59.999Z Sun Mar 30 2036 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2036-03-30T01:00:00.000Z Sun Mar 30 2036 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2036-03-29T23:30:00.000Z Sun Mar 30 2036 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 2090453400000
+   -2 2036-03-30T00:30:00.000Z Sun Mar 30 2036 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 2090453400000
+   -1 2036-03-30T01:30:00.000Z Sun Mar 30 2036 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2090449800000
+   0 2036-03-30T01:30:00.000Z Sun Mar 30 2036 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2090446200000
+   1 2036-03-30T02:30:00.000Z Sun Mar 30 2036 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 2090449800000
+   2 2036-03-30T03:30:00.000Z Sun Mar 30 2036 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 2090453400000
+   3 2036-03-30T04:30:00.000Z Sun Mar 30 2036 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 2090453400000
+   2036-03-30T01:29:59.999Z Sun Mar 30 2036 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2036-03-30T01:29:59.999Z Sun Mar 30 2036 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2036-03-31T01:29:59.999Z Mon Mar 31 2036 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2036-03-31T01:29:59.005Z Mon Mar 31 2036 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2036-10-26T00:59:59.999Z Sun Oct 26 2036 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2036-10-26T01:00:00.000Z Sun Oct 26 2036 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2036-10-25T21:30:00.000Z Sat Oct 25 2036 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 2108601000000
+   -2 2036-10-25T22:30:00.000Z Sun Oct 26 2036 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 2108593800000
+   -1 2036-10-25T23:30:00.000Z Sun Oct 26 2036 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 2108590200000
+   0 2036-10-26T00:30:00.000Z Sun Oct 26 2036 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 2108586600000
+   1 2036-10-26T02:30:00.000Z Sun Oct 26 2036 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 2108590200000
+   2 2036-10-26T03:30:00.000Z Sun Oct 26 2036 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 2108593800000
+   3 2036-10-26T04:30:00.000Z Sun Oct 26 2036 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 2108601000000
+   2036-10-26T02:29:59.999Z Sun Oct 26 2036 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2036-10-26T02:29:59.999Z Sun Oct 26 2036 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2036-10-27T02:29:59.999Z Mon Oct 27 2036 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2036-10-27T02:29:59.005Z Mon Oct 27 2036 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2037-03-29T00:59:59.999Z Sun Mar 29 2037 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2037-03-29T01:00:00.000Z Sun Mar 29 2037 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2037-03-28T23:30:00.000Z Sun Mar 29 2037 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 2121903000000
+   -2 2037-03-29T00:30:00.000Z Sun Mar 29 2037 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 2121903000000
+   -1 2037-03-29T01:30:00.000Z Sun Mar 29 2037 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2121899400000
+   0 2037-03-29T01:30:00.000Z Sun Mar 29 2037 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2121895800000
+   1 2037-03-29T02:30:00.000Z Sun Mar 29 2037 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 2121899400000
+   2 2037-03-29T03:30:00.000Z Sun Mar 29 2037 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 2121903000000
+   3 2037-03-29T04:30:00.000Z Sun Mar 29 2037 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 2121903000000
+   2037-03-29T01:29:59.999Z Sun Mar 29 2037 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2037-03-29T01:29:59.999Z Sun Mar 29 2037 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2037-03-30T01:29:59.999Z Mon Mar 30 2037 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2037-03-30T01:29:59.005Z Mon Mar 30 2037 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2037-10-25T00:59:59.999Z Sun Oct 25 2037 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2037-10-25T01:00:00.000Z Sun Oct 25 2037 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2037-10-24T21:30:00.000Z Sat Oct 24 2037 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 2140050600000
+   -2 2037-10-24T22:30:00.000Z Sun Oct 25 2037 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 2140043400000
+   -1 2037-10-24T23:30:00.000Z Sun Oct 25 2037 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 2140039800000
+   0 2037-10-25T00:30:00.000Z Sun Oct 25 2037 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 2140036200000
+   1 2037-10-25T02:30:00.000Z Sun Oct 25 2037 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 2140039800000
+   2 2037-10-25T03:30:00.000Z Sun Oct 25 2037 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 2140043400000
+   3 2037-10-25T04:30:00.000Z Sun Oct 25 2037 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 2140050600000
+   2037-10-25T02:29:59.999Z Sun Oct 25 2037 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2037-10-25T02:29:59.999Z Sun Oct 25 2037 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2037-10-26T02:29:59.999Z Mon Oct 26 2037 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2037-10-26T02:29:59.005Z Mon Oct 26 2037 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2038-03-28T00:59:59.999Z Sun Mar 28 2038 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2038-03-28T01:00:00.000Z Sun Mar 28 2038 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2038-03-27T23:30:00.000Z Sun Mar 28 2038 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 2153352600000
+   -2 2038-03-28T00:30:00.000Z Sun Mar 28 2038 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 2153352600000
+   -1 2038-03-28T01:30:00.000Z Sun Mar 28 2038 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2153349000000
+   0 2038-03-28T01:30:00.000Z Sun Mar 28 2038 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2153345400000
+   1 2038-03-28T02:30:00.000Z Sun Mar 28 2038 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 2153349000000
+   2 2038-03-28T03:30:00.000Z Sun Mar 28 2038 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 2153352600000
+   3 2038-03-28T04:30:00.000Z Sun Mar 28 2038 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 2153352600000
+   2038-03-28T01:29:59.999Z Sun Mar 28 2038 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2038-03-28T01:29:59.999Z Sun Mar 28 2038 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2038-03-29T01:29:59.999Z Mon Mar 29 2038 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2038-03-29T01:29:59.005Z Mon Mar 29 2038 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2038-10-31T00:59:59.999Z Sun Oct 31 2038 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2038-10-31T01:00:00.000Z Sun Oct 31 2038 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2038-10-30T21:30:00.000Z Sat Oct 30 2038 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 2172105000000
+   -2 2038-10-30T22:30:00.000Z Sun Oct 31 2038 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 2172097800000
+   -1 2038-10-30T23:30:00.000Z Sun Oct 31 2038 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 2172094200000
+   0 2038-10-31T00:30:00.000Z Sun Oct 31 2038 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 2172090600000
+   1 2038-10-31T02:30:00.000Z Sun Oct 31 2038 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 2172094200000
+   2 2038-10-31T03:30:00.000Z Sun Oct 31 2038 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 2172097800000
+   3 2038-10-31T04:30:00.000Z Sun Oct 31 2038 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 2172105000000
+   2038-10-31T02:29:59.999Z Sun Oct 31 2038 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2038-10-31T02:29:59.999Z Sun Oct 31 2038 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2038-11-01T02:29:59.999Z Mon Nov 01 2038 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2038-11-01T02:29:59.005Z Mon Nov 01 2038 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+2041-03-31T00:59:59.999Z Sun Mar 31 2041 01:59:59 GMT+0100 (hora estándar de Europa central) -60 1
+2041-03-31T01:00:00.000Z Sun Mar 31 2041 03:00:00 GMT+0200 (hora de verano de Europa central) -120 3
+   -3 2041-03-30T23:30:00.000Z Sun Mar 31 2041 00:30:00 GMT+0100 (hora estándar de Europa central) -60 0 2248306200000
+   -2 2041-03-31T00:30:00.000Z Sun Mar 31 2041 01:30:00 GMT+0100 (hora estándar de Europa central) -60 1 2248306200000
+   -1 2041-03-31T01:30:00.000Z Sun Mar 31 2041 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2248302600000
+   0 2041-03-31T01:30:00.000Z Sun Mar 31 2041 03:30:00 GMT+0200 (hora de verano de Europa central) -120 3 2248299000000
+   1 2041-03-31T02:30:00.000Z Sun Mar 31 2041 04:30:00 GMT+0200 (hora de verano de Europa central) -120 4 2248302600000
+   2 2041-03-31T03:30:00.000Z Sun Mar 31 2041 05:30:00 GMT+0200 (hora de verano de Europa central) -120 5 2248306200000
+   3 2041-03-31T04:30:00.000Z Sun Mar 31 2041 06:30:00 GMT+0200 (hora de verano de Europa central) -120 6 2248306200000
+   2041-03-31T01:29:59.999Z Sun Mar 31 2041 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2041-03-31T01:29:59.999Z Sun Mar 31 2041 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2041-04-01T01:29:59.999Z Mon Apr 01 2041 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+   2041-04-01T01:29:59.005Z Mon Apr 01 2041 03:29:59 GMT+0200 (hora de verano de Europa central) -120 3
+2044-10-30T00:59:59.999Z Sun Oct 30 2044 02:59:59 GMT+0200 (hora de verano de Europa central) -120 2
+2044-10-30T01:00:00.000Z Sun Oct 30 2044 02:00:00 GMT+0100 (hora estándar de Europa central) -60 2
+   -3 2044-10-29T21:30:00.000Z Sat Oct 29 2044 23:30:00 GMT+0200 (hora de verano de Europa central) -120 23 2361407400000
+   -2 2044-10-29T22:30:00.000Z Sun Oct 30 2044 00:30:00 GMT+0200 (hora de verano de Europa central) -120 0 2361400200000
+   -1 2044-10-29T23:30:00.000Z Sun Oct 30 2044 01:30:00 GMT+0200 (hora de verano de Europa central) -120 1 2361396600000
+   0 2044-10-30T00:30:00.000Z Sun Oct 30 2044 02:30:00 GMT+0200 (hora de verano de Europa central) -120 2 2361393000000
+   1 2044-10-30T02:30:00.000Z Sun Oct 30 2044 03:30:00 GMT+0100 (hora estándar de Europa central) -60 3 2361396600000
+   2 2044-10-30T03:30:00.000Z Sun Oct 30 2044 04:30:00 GMT+0100 (hora estándar de Europa central) -60 4 2361400200000
+   3 2044-10-30T04:30:00.000Z Sun Oct 30 2044 05:30:00 GMT+0100 (hora estándar de Europa central) -60 5 2361407400000
+   2044-10-30T02:29:59.999Z Sun Oct 30 2044 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2044-10-30T02:29:59.999Z Sun Oct 30 2044 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2044-10-31T02:29:59.999Z Mon Oct 31 2044 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+   2044-10-31T02:29:59.005Z Mon Oct 31 2044 03:29:59 GMT+0100 (hora estándar de Europa central) -60 3
+176

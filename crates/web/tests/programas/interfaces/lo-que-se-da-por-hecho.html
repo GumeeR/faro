@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Clases que las librerías miran al arrancar</title>
+<script src="../registro.js"></script>
+<svg><animate /><marker /><linearGradient /><filter><feBlend /><feFuncA /></filter><foreignObject /><clipPath /><stop /><title></title></svg><math></math><marquee></marquee>
+<script>
+const done = registro.espera(), t = (f) => { try { return String(f()); } catch (e) { return `${e.name}: ${e.message}`; } };
+const chain = (c) => { const out = []; for (; c && c !== Function.prototype; c = Object.getPrototypeOf(c)) out.push(c.name); return out.join('>'); };
+log('nodos', [...document.querySelectorAll('svg, svg *, math, marquee')].map((e) => chain(e.constructor)).join(' '));
+for (const c of [CDATASection, ProcessingInstruction, Text, Comment]) log(chain(c), t(() => Object.create(c.prototype) instanceof Node));
+const pi = document.createProcessingInstruction('a', 'b c');
+log('instrucción', pi.target, pi.data, pi.nodeName, pi.nodeType, String(pi), pi.ownerDocument === document);
+log(t(() => document.createProcessingInstruction('a', '?>')), t(() => document.createProcessingInstruction('1', 'x')), t(() => document.createCDATASection('x')));
+const xml = document.implementation.createDocument(null, 'x'), cdata = xml.createCDATASection('a<b');
+xml.documentElement.append(cdata);
+log('cdata', cdata.data, cdata.nodeName, cdata.nodeType, String(cdata), new XMLSerializer().serializeToString(xml), t(() => xml.createCDATASection(']]>')));
+log(chain(xml.constructor), chain(new DOMParser().parseFromString('<a/>', 'text/xml').constructor));
+log(String(document.implementation), t(() => new DOMImplementation()), Object.keys(document.implementation).length);
+log(String(screen), String(screen.orientation), screen.orientation.type, String(locationbar), menubar.visible, String(external));
+log(String(navigator.permissions), String(navigator.clipboard), String(navigator.plugins), String(navigator.mimeTypes), String(navigator.geolocation), String(navigator.mediaDevices), String(navigator.locks), String(navigator.userActivation), String(cookieStore), String(scheduler), String(trustedTypes));
+const q = new DOMQuad({ x: 1, y: 2 }, { x: 5, y: 1 }, { x: 6, y: 7 }, { x: 0, y: 6 });
+log(JSON.stringify(q.getBounds()), JSON.stringify(DOMQuad.fromRect({ x: 1, y: 1, width: 2, height: 3 }).p3));
+const policy = trustedTypes.createPolicy('mia', { createHTML: (s, n) => `<b>${s}${n}</b>` }), html = policy.createHTML('a', 1), div = document.createElement('div');
+div.innerHTML = html;
+log(String(html), Object.prototype.toString.call(html), JSON.stringify(html), div.firstChild.nodeName, trustedTypes.isHTML(html), trustedTypes.isHTML('a'), policy.name, trustedTypes.defaultPolicy, t(() => policy.createScript('x')), t(() => new TrustedHTML()), String(trustedTypes.emptyHTML) === '');
+const mark = performance.mark('m', { startTime: 5, detail: { a: 1 } }), other = performance.mark('n', { startTime: 9 }), measure = performance.measure('r', 'm', 'n');
+log(String(mark), mark.name, mark.entryType, mark.startTime, mark.duration, mark.detail.a, other.detail, measure.startTime, measure.duration, String(measure), t(() => performance.measure('x', 'nada')), performance.measure('s', { start: 2, duration: 3 }).duration);
+log(performance.getEntriesByType('mark').map((e) => e.name).join(), performance.getEntriesByName('m', 'measure').length, performance.getEntriesByType('navigation').length, chain(PerformanceNavigationTiming), mark instanceof PerformanceEntry);
+performance.clearMarks('m'); log(performance.getEntriesByType('mark').length, performance.timing.navigationStart > 1e12, String(performance.timing), performance.navigation.type);
+new PerformanceObserver((list, self) => { log('observado', list.getEntries().map((e) => e.name).join(), list instanceof PerformanceObserverEntryList); self.disconnect(); }).observe({ entryTypes: ['mark'] });
+performance.mark('uno'); performance.mark('dos');
+(async () => {
+  await new Promise((ok) => setTimeout(ok, 20));
+  const order = [];
+  await Promise.all([scheduler.postTask(() => order.push('fondo'), { priority: 'background' }), scheduler.postTask(() => order.push('normal')), scheduler.postTask(() => order.push('ya'), { priority: 'user-blocking' })]);
+  log('tareas', order.join());
+  const stop = new TaskController({ priority: 'background' }), late = scheduler.postTask(() => 1, { signal: stop.signal, delay: 1000 });
+  stop.signal.onprioritychange = (e) => log('prioridad', e.previousPriority, stop.signal.priority);
+  stop.setPriority('user-blocking'); stop.abort();
+  log(await late.catch((e) => e.name), chain(TaskSignal));
+  const locks = [];
+  const first = navigator.locks.request('a', async (l) => { locks.push(l.name + l.mode); await new Promise((ok) => setTimeout(ok, 10)); locks.push('fin'); return 7; });
+  const second = navigator.locks.request('a', () => { locks.push('segundo'); });
+  log('nadie', await navigator.locks.request('a', { ifAvailable: true }, (l) => l === null), await first, await second, locks.join());
+  const view = document.startViewTransition(() => { document.title = 'cambiado'; });
+  await view.updateCallbackDone; await view.finished;
+  log(String(view), document.title);
+  log(Notification.permission === 'denied' || Notification.permission === 'default', t(() => new Notification()));
+  done();
+})();
+</script>

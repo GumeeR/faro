@@ -1,0 +1,9 @@
+tdz ! ReferenceError: Cannot access 'b' before initialization
+ok 1
+closure 2
+hoist undefined
+hoist simple function
+var undefined
+var for 2
+eval var 3
+eval let 4

@@ -1,0 +1,11 @@
+[symbols]
+latn	.|'|-|+|%|E|∞|NaN|~
+[patterns]
+arab	||#,##0.00 ¤|#,##0.00 ¤
+latn	#,##0.###|#,##0%|¤ #,##0.00;¤-#,##0.00|¤ #,##0.00;¤-#,##0.00
+[calendar]
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d MMMM y|d MMMM y|d MMM y|dd.MM.yy|{1}, {0}|{1} {0}|{1} {0}|{1}, {0}|{1}, {0}
+[place]
+clock	H
+plural	it
+region	CH

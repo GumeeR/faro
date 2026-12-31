@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="bases.js"></script>
+<script>
+// Las claves y los trozos.
+const e = async (n, f) => { try { L(n, '=>', await f()); } catch (x) { L(n, '!!', x); } };
+prueba('claves', async () => {
+const cmp = (n, a, b) => e(n, () => indexedDB.cmp(a, b));
+await cmp('1', 1, 2); await cmp('date', new Date(0), 1); await cmp('str', 'a', new Date(5)); await cmp('buf', new Uint8Array(2), 'z'); await cmp('arr', [], new Uint8Array(2)); await cmp('-0', -0, 0); await cmp('NaN', NaN, 1); await cmp('undefined', undefined, 1); await cmp('null', null, 1); await cmp('obj', 1, {}); await cmp('hueco', [1,,2], 1); await cmp('dnan', new Date(NaN), 1); await cmp('bufs', new Uint8Array([1,2]), new Uint8Array([1,2,0]).buffer); await e('uno', () => indexedDB.cmp(1)); const cyc = []; cyc.push(cyc); await cmp('ciclo', cyc, 1); await cmp('bool', true, 1); await cmp('Inf', Infinity, -Infinity); await cmp('Number', new Number(3), 3); await cmp('bigint', 3n, 3);
+const R = (n, f) => e(n, () => { const r = f(); return [r.lower, r.upper, r.lowerOpen, r.upperOpen, r.toString()].map(String).join('|'); });
+await R('only', () => IDBKeyRange.only(3)); await R('onlyx', () => IDBKeyRange.only()); await R('only{}', () => IDBKeyRange.only({})); await R('lb', () => IDBKeyRange.lowerBound('a', true)); await R('ub', () => IDBKeyRange.upperBound([1])); await R('lbx', () => IDBKeyRange.lowerBound({})); await R('ubx', () => IDBKeyRange.upperBound(NaN)); await R('b', () => IDBKeyRange.bound(1, 2, true, false)); await R('b>', () => IDBKeyRange.bound(2, 1)); await R('b=', () => IDBKeyRange.bound(1, 1, true)); await R('bx', () => IDBKeyRange.bound(1, {})); await R('bx2', () => IDBKeyRange.bound({}, 1));
+await e('inc', () => [IDBKeyRange.bound(1, 3, true).includes(1), IDBKeyRange.bound(1, 3, true).includes(3), IDBKeyRange.lowerBound(1).includes('a')]); await e('incx', () => IDBKeyRange.only(1).includes({}));
+await e('incx0', () => IDBKeyRange.only(1).includes());
+await e('vce', () => { const v = new IDBVersionChangeEvent('a', { oldVersion: 3, newVersion: 4, bubbles: true }); return [v.oldVersion, v.newVersion, v.dataLoss, v.dataLossMessage, v.bubbles]; }); await e('vce0', () => { const v = new IDBVersionChangeEvent('a'); return [v.oldVersion, v.newVersion]; });
+});
+prueba('orden y vuelta', async () => {
+  const todas = [-Infinity, -1.5, -1e-300, 0, 5e-324, 1, 1e300, Infinity, new Date(-5), new Date(0), new Date(8.64e15), '', '\0', '\0\0', 'a', 'a\0', 'aa', 'b', '~', '\x7f', '\x80', 'ñ', '\u407e', '\u407f', '\ud800', '😀', '\uffff', new Uint8Array(), new Uint8Array([0]), new Uint8Array([0, 0]), new Uint8Array([0, 1]), new Uint8Array([1]), new Uint8Array([255]), [], [[]], [1], [1, 2], ['a'], [['a'], 1], [[], []]];
+  const mal = []; todas.forEach((a, i) => todas.forEach((b, j) => { const q = indexedDB.cmp(a, b); if (q !== Math.sign(i - j) && !(q === 0 && i === j)) mal.push([i, j, q]); })); L(mal);
+  const db = await nueva('faro-claves', (d) => d.createObjectStore('a')), x = db.transaction('a', 'readwrite'), a = x.objectStore('a'); [...todas].reverse().forEach((k, i) => a.put(i, k)); const k = await P(a.getAllKeys()); L(k.length, k.every((v, i) => indexedDB.cmp(v, todas[i]) === 0), k.map((v) => (v instanceof ArrayBuffer ? 'B' + new Uint8Array(v) : v))); db.close(); await borra('faro-claves');
+});
+prueba('objetos raros', async () => { const g = []; Object.defineProperty(g, 0, { enumerable: true, get() { L('se lee'); return 1; } }); t('getter', () => indexedDB.cmp(g, [1])); const tira = []; Object.defineProperty(tira, 0, { enumerable: true, get() { throw new RangeError('no'); } }); t('lanza', () => indexedDB.cmp(tira, [1])); const b = new ArrayBuffer(3), v = new Uint8Array(b); structuredClone(b, { transfer: [b] }); t('soltado', () => indexedDB.cmp(b, 1)); t('vista soltada', () => indexedDB.cmp(v, 1)); t('vista', () => indexedDB.cmp(new Uint16Array([1]), new Uint8Array([1, 0]))); t('DataView', () => indexedDB.cmp(new DataView(new ArrayBuffer(4), 1, 2), new Uint8Array(2))); t('una de otra clase', () => indexedDB.cmp(Object.create(Date.prototype), 1)); });
+</script>

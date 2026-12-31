@@ -1,0 +1,427 @@
+[symbols]
+arab	٫|٬|؜-|؜+|٪؜|اس
+arabext	٫|٬|‎-‎|‎+‎|٪|×۱۰^
+latn	.|,|-|+|%|E|∞|NaN|~
+[patterns]
+arab	||#,##0.00 ¤|#,##0.00 ¤
+latn	#,##0.###|#,##0%|¤ #,##0.00|¤ #,##0.00
+[range]
+latn	{0}–{1}
+[compact]
+short/currency	¤ 0K;=;=;¤ 0M;=;=;¤ 0G;=;=;¤ 0T;=;=
+short/decimal	0K;=;=;0M;=;=;0G;=;=;0T;=;=
+[number]
+currency-unit	{0} {1}
+minimum-grouping	1
+[currency]
+AFN	|؋
+AMD	|֏
+AOA	|Kz
+ARS	|$
+AUD	A$|$|AUD
+AZN	|₼
+BAM	|KM
+BBD	|$
+BDT	|৳
+BMD	|$
+BND	|$
+BOB	|Bs
+BRL	R$|R$|BRL
+BSD	|$
+BWP	|P
+BZD	|$
+CAD	CA$|$|CAD
+CHF	|Fr.|CHF
+CLP	|$
+CNY	CN¥|¥|CNY
+COP	|$
+CRC	|₡
+CUC	|$
+CUP	|$
+CZK	|Kč
+DKK	|kr
+DOP	|$
+EGP	|E£
+ESP	|₧
+EUR	€|€|EUR
+FJD	|$
+FKP	|£
+GBP	£|£|GBP
+GEL	|₾
+GHS	|GH₵
+GIP	|£
+GNF	|FG
+GTQ	|Q
+GYD	|$
+HKD	HK$|$|HKD
+HNL	|L
+HRK	|kn
+HUF	|Ft
+IDR	|Rp
+ILS	₪|₪|ILS
+INR	₹|₹|INR
+ISK	|kr
+JMD	|$
+JPY	JP¥|¥|JPY
+KGS	|⃀
+KHR	|៛
+KMF	|CF
+KPW	|₩
+KRW	₩|₩|KRW
+KYD	|$
+KZT	|₸
+LAK	|₭
+LBP	|L£
+LKR	|Rs
+LRD	|$
+LTL	|Lt
+LVL	|Ls
+MGA	|Ar
+MMK	|K
+MNT	|₮
+MUR	|Rs
+MXN	MX$|$|MXN
+MYR	|RM
+NAD	|$
+NGN	|₦
+NIO	|C$
+NOK	|kr
+NPR	|Rs
+NZD	NZ$|$|NZD
+PHP	₱|₱|PHP
+PKR	|Rs
+PLN	|zł
+PYG	|₲
+RON	|lei
+RUB	|₽
+RWF	|RF
+SBD	|$
+SEK	|kr
+SGD	|$
+SHP	|£
+SRD	|$
+SSP	|£
+STN	|Db
+SYP	|£
+THB	|฿
+TOP	|T$
+TRY	|₺
+TTD	|$
+TWD	NT$|$|TWD
+UAH	|₴
+USD	US$|$|USD
+UYU	|$
+VEF	|Bs
+VND	₫|₫|VND
+XAF	FCFA||XAF
+XCD	EC$|$|XCD
+XCG	Cg.||XCG
+XOF	F CFA||XOF
+XPF	CFPF||XPF
+XXX	¤||XXX
+ZAR	|R
+ZMW	|ZK
+[unit]
+acre/long	|{0} ac
+bit/long	|{0} bit
+byte/long	|{0} byte
+celsius/long	|{0}°C
+centimeter/long	{0}/cm|{0} cm
+day/long	{0}/d|{0} d
+degree/long	|{0}°
+fahrenheit/long	|{0}°F
+fluid-ounce/long	|{0} fl oz US
+foot/long	{0}/ft|{0} ft
+gallon/long	{0}/gal US|{0} gal US
+gigabit/long	|{0} Gb
+gigabyte/long	|{0} GB
+gram/long	{0}/g|{0} g
+hectare/long	|{0} ha
+hour/long	{0}/h|{0} h
+inch/long	{0}/in|{0} in
+kilobit/long	|{0} kb
+kilobyte/long	|{0} kB
+kilogram/long	{0}/kg|{0} kg
+kilometer-per-hour/long	|{0} km/h
+kilometer/long	{0}/km|{0} km
+liter-per-kilometer/long	|{0} L/km
+liter/long	{0}/l|{0} l
+megabit/long	|{0} Mb
+megabyte/long	|{0} MB
+meter-per-second/long	|{0} m/s
+meter/long	{0}/m|{0} m
+microsecond/long	|{0} μs
+mile-per-gallon/long	|{0} mpg US
+mile-per-hour/long	|{0} mi/h
+mile-scandinavian/long	|{0} smi
+mile/long	|{0} mi
+milliliter/long	|{0} mL
+millimeter/long	|{0} mm
+millisecond/long	|{0} ms
+minute/long	{0}/min|{0} min
+month/long	{0}/m|{0} m
+nanosecond/long	|{0} ns
+ounce/long	{0}/oz|{0} oz
+per/long	{0}/{1}
+percent/long	|{0}%
+petabyte/long	|{0} PB
+pound/long	{0}/lb|{0} lb
+second/long	{0}/s|{0} s
+stone/long	|{0} st
+terabit/long	|{0} Tb
+terabyte/long	|{0} TB
+week/long	{0}/w|{0} w
+yard/long	|{0} yd
+year/long	{0}/y|{0} y
+[calendar]
+ampm/abbreviated	AM|PM
+ampm/narrow	AM|PM
+ampm/wide	AM|PM
+day/format/abbreviated	Sun|Mon|Tue|Wed|Thu|Fri|Sat
+day/format/narrow	S|M|T|W|T|F|S
+day/format/wide	Sun|Mon|Tue|Wed|Thu|Fri|Sat
+day/stand-alone/abbreviated	Sun|Mon|Tue|Wed|Thu|Fri|Sat
+day/stand-alone/narrow	S|M|T|W|T|F|S
+day/stand-alone/wide	Sun|Mon|Tue|Wed|Thu|Fri|Sat
+era/abbreviated	BCE|CE
+era/narrow	BCE|CE
+era/wide	BCE|CE
+month/format/abbreviated	M01|M02|M03|M04|M05|M06|M07|M08|M09|M10|M11|M12
+month/format/narrow	1|2|3|4|5|6|7|8|9|10|11|12
+month/format/wide	M01|M02|M03|M04|M05|M06|M07|M08|M09|M10|M11|M12
+month/stand-alone/abbreviated	M01|M02|M03|M04|M05|M06|M07|M08|M09|M10|M11|M12
+month/stand-alone/narrow	1|2|3|4|5|6|7|8|9|10|11|12
+month/stand-alone/wide	M01|M02|M03|M04|M05|M06|M07|M08|M09|M10|M11|M12
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|y MMMM d, EEEE|y MMMM d|y MMM d|y-MM-dd|{1} {0}|{1} {0}|{1} {0}|{1} {0}|{1} {0}
+[append]
+Date-Timezone	{0} {1}
+Day	{0} ({2}: {1})
+Day-Of-Week	{1} {0}
+Era	{1} {0}
+Hour	{0} ({2}: {1})
+Minute	{0} ({2}: {1})
+Month	{0} ({2}: {1})
+Quarter	{0} ({2}: {1})
+Second	{0} ({2}: {1})
+Time-Day-Of-Week	{1} {0}
+Timezone	{0} {1}
+Week	{0} ({2}: {1})
+Year	{1} {0}
+[field]
+day/long	Day
+dayperiod/long	Dayperiod
+era/long	Era
+hour/long	Hour
+minute/long	Minute
+month/long	Month
+quarter/long	Quarter
+second/long	Second
+week/long	Week
+weekday/long	Day of the Week
+year/long	Year
+zone/long	Zone
+[interval]
+Bh	||||h B~ – ||h–h B
+Bhm	||||h:mm B~ – ||h:mm~–~ B||=
+Gy	G y~ – |G y–y
+GyM	G y-MM~ – |G y-MM – y-MM|=
+GyMEd	G y-MM-dd, E~ – |G y-MM-dd, E – y-MM-dd, E|=|=
+GyMMM	G y MMM~ – |G y MMM – y MMM|G y MMM–MMM
+GyMMMEd	G y MMM d, E~ – |G y MMM d, E – y MMM d, E|G y MMM d, E – MMM d, E|=
+GyMMMd	G y MMM d~ – |G y MMM d – y MMM d|G y MMM d – MMM d|G y MMM d–d
+GyMd	G y-MM-dd~ – |G y-MM-dd – y-MM-dd|=|=
+H	|||||||HH~–
+Hm	|||||||HH:mm~–|=
+Hmv	|||||||HH:mm~–~ v|=
+Hv	|||||||HH–HH v
+M	||MM~–
+MEd	||MM-dd, E~ – |=
+MMM	||LLL~–
+MMMEd	||MMM d, E~ – |=
+MMMMd	||MMMM d~ – |MMMM d–d
+MMMd	||MMM d~ – |MMM d–d
+Md	||MM-dd~ – |=
+d	|||d–d
+fallback	{0} – {1}
+h	|||||h a~ – |h–h a
+hm	|||||h:mm a~ – |h:mm~–~ a||=
+hmv	|||||h:mm a~ – ~ v|h:mm~–~ a v||=
+hv	|||||h a~ – ~ v|h–h a v
+y	|y–y
+yM	|y-MM~ – |=
+yMEd	|y-MM-dd, E~ – |=|=
+yMMM	|y MMM~ – |y MMM–MMM
+yMMMEd	|y MMM d, E~ – |y MMM d, E – MMM d, E|=
+yMMMM	|y MMMM~ – |y MMMM–MMMM
+yMMMd	|y MMM d~ – |y MMM d – MMM d|y MMM d–d
+yMd	|y-MM-dd~ – |=|=
+[relative]
+day/auto/long	|yesterday|today|tomorrow
+day/future/long	+{0} d
+day/past/long	-{0} d
+hour/auto/long	||this hour
+hour/future/long	+{0} h
+hour/past/long	-{0} h
+minute/auto/long	||this minute
+minute/future/long	+{0} min
+minute/past/long	-{0} min
+month/auto/long	|last month|this month|next month
+month/future/long	+{0} m
+month/past/long	-{0} m
+quarter/auto/long	|last quarter|this quarter|next quarter
+quarter/future/long	+{0} Q
+quarter/past/long	-{0} Q
+second/auto/long	||now
+second/future/long	+{0} s
+second/past/long	-{0} s
+week/auto/long	|last week|this week|next week
+week/future/long	+{0} w
+week/past/long	-{0} w
+year/auto/long	|last year|this year|next year
+year/future/long	+{0} y
+year/past/long	-{0} y
+[list]
+conjunction/long	{0}, {1}|{0}, {1}|{0}, {1}|{0}, {1}
+disjunction/long	{0} or {1}|{0}, {1}|{0}, {1}|{0}, or {1}
+unit/long	{0}, {1}|{0}, {1}|{0}, {1}|{0}, {1}
+[city]
+Africa/Asmera	Asmara
+Africa/El_Aaiun	El Aaiún
+Africa/Lome	Lomé
+Africa/Ndjamena	N’Djamena
+Africa/Sao_Tome	São Tomé
+America/Araguaina	Araguaína
+America/Argentina/Rio_Gallegos	Río Gallegos
+America/Argentina/Tucuman	Tucumán
+America/Asuncion	Asunción
+America/Bahia_Banderas	Bahía de Banderas
+America/Belem	Belém
+America/Bogota	Bogotá
+America/Cancun	Cancún
+America/Ciudad_Juarez	Ciudad Juárez
+America/Coral_Harbour	Atikokan
+America/Cordoba	Córdoba
+America/Cuiaba	Cuiabá
+America/Curacao	Curaçao
+America/Eirunepe	Eirunepé
+America/Godthab	Nuuk
+America/Indiana/Knox	Knox, Indiana
+America/Indiana/Marengo	Marengo, Indiana
+America/Indiana/Petersburg	Petersburg, Indiana
+America/Indiana/Tell_City	Tell City, Indiana
+America/Indiana/Vevay	Vevay, Indiana
+America/Indiana/Vincennes	Vincennes, Indiana
+America/Indiana/Winamac	Winamac, Indiana
+America/Kentucky/Monticello	Monticello, Kentucky
+America/Lower_Princes	Lower Prince’s Quarter
+America/Maceio	Maceió
+America/Mazatlan	Mazatlán
+America/Merida	Mérida
+America/Mexico_City	Ciudad de México
+America/Miquelon	Saint-Pierre
+America/Noronha	Fernando de Noronha
+America/North_Dakota/Beulah	Beulah, North Dakota
+America/North_Dakota/Center	Center, North Dakota
+America/North_Dakota/New_Salem	New Salem, North Dakota
+America/Santarem	Santarém
+America/Sao_Paulo	São Paulo
+America/Scoresbysund	Ittoqqortoormiit
+America/St_Barthelemy	St. Barthélemy
+America/St_Johns	St. John’s
+America/St_Kitts	St. Kitts
+America/St_Lucia	St. Lucia
+America/St_Thomas	St. Thomas
+America/St_Vincent	St. Vincent
+Antarctica/DumontDUrville	Dumont-d’Urville
+Antarctica/Syowa	Showa
+Asia/Calcutta	Kolkata
+Asia/Hovd	Khovd
+Asia/Katmandu	Kathmandu
+Asia/Macau	Macao
+Asia/Rangoon	Yangon
+Asia/Saigon	Ho Chi Minh
+Asia/Urumqi	Ürümqi
+Atlantic/Canary	Canarias
+Atlantic/Faeroe	Faroe
+Atlantic/St_Helena	St. Helena
+Europe/Busingen	Büsingen
+Europe/Chisinau	Chișinău
+Europe/Kiev	Kyiv
+Europe/Tirane	Tirana
+Indian/Comoro	Comores
+Indian/Mahe	Mahé
+Indian/Reunion	Réunion
+Pacific/Enderbury	Canton
+Pacific/Galapagos	Galápagos
+Pacific/Noumea	Nouméa
+Pacific/Ponape	Pohnpei
+Pacific/Truk	Chuuk
+Pacific/Wallis	Wallis & Futuna
+[zone]
+Etc/UTC	||||UTC
+[zone-pattern]
+dualOffsetFormat	{0}/{1}
+fallbackFormat	{1} ({0})
+gmtFormat	GMT{0}
+gmtUnknownFormat	GMT+?
+hourFormat	+HH:mm;-HH:mm
+regionFormat	{0}
+regionFormatDaylight	{0} (+1)
+regionFormatStandard	{0} (+0)
+[name-pattern]
+pattern	{0} ({1})
+separator	{0}, {1}
+[available]
+Bh	h B
+Bhm	h:mm B
+Bhms	h:mm:ss B
+E	ccc
+EBh	E h B
+EBhm	E h:mm B
+EBhms	E h:mm:ss B
+EHm	E HH:mm
+EHms	E HH:mm:ss
+Ed	d, E
+Eh	E h a
+Ehm	E h:mm a
+Ehms	E h:mm:ss a
+Gy	G y
+GyM	G y-MM
+GyMEd	G y-MM-dd, E
+GyMMM	G y MMM
+GyMMMEd	G y MMM d, E
+GyMMMM	G y MMMM
+GyMMMMEd	G y MMMM d, E
+GyMMMMd	G y MMMM d
+GyMMMd	G y MMM d
+GyMd	G y-MM-dd
+H	HH
+Hm	HH:mm
+Hms	HH:mm:ss
+Hmsv	HH:mm:ss v
+Hmv	HH:mm v
+Hv	HH v
+M	L
+MEd	MM-dd, E
+MMM	LLL
+MMMEd	MMM d, E
+MMMMEd	MMMM d, E
+MMMMd	MMMM d
+MMMd	MMM d
+Md	MM-dd
+d	d
+h	h a
+hm	h:mm a
+hms	h:mm:ss a
+hmsv	h:mm:ss a v
+hmv	h:mm a v
+hv	h a v
+ms	mm:ss
+y	y
+yM	y-MM
+yMEd	y-MM-dd, E
+yMMM	y MMM
+yMMMEd	y MMM d, E
+yMMMM	y MMMM
+yMMMd	y MMM d
+yMd	y-MM-dd

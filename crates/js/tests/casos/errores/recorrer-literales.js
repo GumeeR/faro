@@ -1,0 +1,65 @@
+// Recorrer expresiones de todo tipo que no se pueden recorrer.
+const check = f => {
+  const text = String(f).slice(6);
+  try {
+    console.log(text, '→', f());
+  } catch (e) {
+    console.log(text, '→', e.name + ':', e.message);
+  }
+};
+const o = {}, n = 5;
+let z;
+check(() => { const [a] = {}; });
+check(() => { const [a] = { x: 1 }; });
+check(() => { const [a] = ({ x: 1 }); });
+check(() => { let [a] = { x: 1, y: 2 }; });
+check(() => { var [a] = { x: 1 }; });
+check(() => { let a; [a] = { x: 1 }; });
+check(() => { let a; [a] = {}; });
+check(() => { const [a] = { m() { } }; });
+check(() => { const [a] = { x: 1, m() { return 1; } }; });
+check(() => { const [a] = { get x() { return 1; } }; });
+check(() => { const [a] = { x: () => 1 }; });
+check(() => { const [a] = { x: function () { } }; });
+check(() => { const [a] = { ...o }; });
+check(() => { const [a] = { [n]: 1 }; });
+check(() => { const [a] = { __proto__: null }; });
+check(() => { const [a] = { x: n }; });
+check(() => { const [a] = { x: o.x }; });
+check(() => { const [a] = { x: `${n}` }; });
+check(() => { const [a] = n; });
+check(() => { const [a] = o.x; });
+check(() => { const [a = 1, { b } = {}] = { x: 1 }; });
+check(() => { const [[a]] = [{}]; });
+check(() => { const [a = () => { }] = {}; });
+check(() => { const [a = 1] = { x: 1 }; });
+check(() => { const [a, b, ...c] = { x: 1 }; });
+check(() => { for (const x of {}) ; });
+check(() => { for (const x of { x: 1 }) ; });
+check(() => { [...{}]; });
+check(() => { [...{ x: 1 }]; });
+check(() => { Math.max(...{ x: 1 }); });
+check(() => { new Set({ x: 1 }); });
+check(() => { const [a] = class { }; });
+check(() => { const [a] = function () { }; });
+check(() => { const [a] = () => 1; });
+check(() => { const [a] = new Object(); });
+check(() => { const [a] = -n; });
+check(() => { const [a] = n + 1; });
+check(() => { const [a] = true; });
+check(() => { const [a] = 5; });
+check(() => { const [a, { b }] = { x: 1 }; });
+check(() => { const [a, { b: c = 2 } = 5] = { x: 1 }; });
+check(() => { const { x: [a] } = { x: { y: 1 } }; });
+check(() => { const { x: [a] = { y: 1 } } = {}; });
+check(() => { let a; [a, { b: z }] = { x: 1 }; });
+check(() => { const [{ b }, a] = { x: 1 }; });
+check(() => { const [{ b: [c] }] = { x: 1 }; });
+check(() => { const [a, [b]] = { x: 1 }; });
+check(() => { const [a, [b] = []] = {}; });
+check(() => { const [a = {}] = {}; });
+check(() => { const [a = []] = {}; });
+check(() => { const [, { 2: d, [1 / 3]: e = 'a', ...f } = 0.5] = {}; });
+check(() => { const [{ ...f }] = {}; });
+check(() => { const [{ [n]: f }] = {}; });
+check(() => { const [{ 2: f }] = {}; });

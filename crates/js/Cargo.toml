@@ -1,0 +1,30 @@
+[package]
+name = "faro-js"
+description = "Motor de JavaScript: bytecode, máquina virtual, recolector de basura y biblioteca estándar"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-base.workspace = true
+faro-intl.workspace = true
+faro-js-syntax.workspace = true
+faro-native.workspace = true
+faro-regex.workspace = true
+faro-unicode.workspace = true
+
+[dev-dependencies]
+faro-window.workspace = true
+
+# Todo es seguro salvo `src/vm/native`, que genera código máquina y lo ejecuta. Cada bloque `unsafe` explica por qué es correcto.
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+too_many_arguments = "allow"
+type_complexity = "allow"

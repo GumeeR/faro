@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" class="No-JS js" id="raiz">
+<head><meta charset="utf-8"><title>Árbol</title></head>
+<body class="a b" data-Tema="Claro">
+<h1 id="titulo" class="titulo grande">Título <em>uno</em><span></span></h1>
+<p class="a">Texto <b>negrita</b> <i class="b">cursiva</i><br></p>
+<p class="b c" lang="es-ES" title="hola mundo">Otro <a href="https://ejemplo.es/a.pdf" id="enlace1" rel="nofollow noopener">enlace</a> <a name="ancla">sin destino</a></p>
+<div id="lista" class="caja" data-n="1">
+  <ul class="lista">
+    <li class="impar">1</li>
+    <li class="par sel">2<span class="x">x</span></li>
+    <li class="impar">3</li>
+    <li class="par">4</li>
+    <li class="impar sel">5</li>
+    <li class="par">6</li>
+    <li class="impar">7</li>
+  </ul>
+  <ol start="3"><li>uno</li><!-- c --><li value="4">dos</li></ol>
+</div>
+<div id="Tipos" class="CAJA caja2"><p>a</p><span>b</span><p>c</p><span>d</span><p>e</p><em>f</em></div>
+<div class="vacios"><p></p><p> </p><p><!-- x --></p><p>
+</p><p><b></b></p></div>
+<form id="f" action="/x">
+  <fieldset id="fs" disabled><legend><input id="libre"></legend><input id="preso" type="text"><button id="b0">b</button></fieldset>
+  <input id="t1" type="text" value="v" required>
+  <input id="t2" type="TEXT" placeholder="escribe">
+  <input id="t3" type="email" value="no es correo">
+  <input id="t4" readonly value="x">
+  <input id="n1" type="number" min="1" max="5" value="9">
+  <input id="n2" type="number" min="1" max="5" value="3">
+  <input id="c1" type="checkbox" checked>
+  <input id="c2" type="checkbox" name="Zeta">
+  <input id="r1" type="radio" name="r">
+  <input id="r2" type="radio" name="q" checked disabled>
+  <select id="s1"><option id="o1">1</option><option id="o2" selected>2</option></select>
+  <select id="s2" required><option value="">nada</option></select>
+  <textarea id="ta" required></textarea>
+  <progress id="pr"></progress><progress id="pr2" value=".5"></progress>
+  <button id="enviar" type="submit">Enviar</button>
+  <label for="t1">Etiqueta</label>
+</form>
+<section dir="rtl" id="rtl"><p>עברית</p><div dir="ltr"><p>ltr</p></div><bdi>abc</bdi></section>
+<section lang="en"><p lang="en-GB">x</p><p lang="fr-CA">y</p><p lang="">z</p><p lang="de-Latn-DE-1996">w</p></section>
+<details id="d1" open><summary>S</summary><p>x</p></details>
+<details id="d2"><summary>S</summary></details>
+<mi-cosa id="cosa"><span slot="x">s</span></mi-cosa>
+<svg id="svg" viewBox="0 0 10 10"><g class="a"><linearGradient id="lg"></linearGradient><path d="M0 0" class="trazo a"></path><a xlink:href="#x"><text>t</text></a></g></svg>
+<math><mi id="mi">x</mi></math>
+<div class="hondo"><div class="hondo"><div class="hondo fin"><p class="a b c">fin</p></div></div></div>
+<div id="1num" class="1clase é ñandú" data-é="1" data-vacio="" data-lista="uno dos-tres cuatro">x</div>
+<p id="a.b:c" class="w-1/2 md:flex [x]">escapes</p>
+<img alt="x" src="a.png"><hr><video id="v" muted></video><iframe></iframe>
+</body></html>

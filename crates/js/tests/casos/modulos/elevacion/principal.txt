@@ -1,0 +1,9 @@
+primero
+segundo
+último
+usada
+function local
+undefined undefined undefined
+ReferenceError noDeclarada is not defined
+undefined undefined
+true

@@ -1,0 +1,8 @@
+[symbols]
+latn	.|,|-|+|%|E|∞|NaN|≃
+[currency]
+RWF	RF|FR||francs rwandais|franc rwandais
+[place]
+clock	H
+plural	fr
+region	RW

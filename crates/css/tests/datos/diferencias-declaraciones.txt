@@ -1,0 +1,99 @@
+# Declaraciones en las que Faro no contesta lo mismo que Chromium, y por qué.
+# propiedad<TAB>valor<TAB>motivo
+
+# Propiedades que Faro no tiene: se comprueba que `CSS.supports` diga que no.
+animation-timeline	*	animaciones ligadas al desplazamiento, sin implementar
+animation-range	*	animaciones ligadas al desplazamiento, sin implementar
+animation-range-start	*	animaciones ligadas al desplazamiento, sin implementar
+timeline-scope	*	animaciones ligadas al desplazamiento, sin implementar
+scroll-timeline	*	animaciones ligadas al desplazamiento, sin implementar
+view-timeline	*	animaciones ligadas al desplazamiento, sin implementar
+anchor-name	*	posición respecto a un ancla, sin implementar
+position-anchor	*	posición respecto a un ancla, sin implementar
+position-area	*	posición respecto a un ancla, sin implementar
+position-try-fallbacks	*	posición respecto a un ancla, sin implementar
+position-try-order	*	posición respecto a un ancla, sin implementar
+position-visibility	*	posición respecto a un ancla, sin implementar
+offset	*	movimiento por un trazado, sin implementar
+offset-anchor	*	movimiento por un trazado, sin implementar
+offset-distance	*	movimiento por un trazado, sin implementar
+offset-path	*	movimiento por un trazado, sin implementar
+offset-position	*	movimiento por un trazado, sin implementar
+offset-rotate	*	movimiento por un trazado, sin implementar
+corner-shape	*	esquinas que no son elipses, sin implementar
+corner-top-left-shape	*	esquinas que no son elipses, sin implementar
+view-transition-name	*	transiciones de vista, sin implementar
+view-transition-class	*	transiciones de vista, sin implementar
+reading-flow	*	orden de lectura distinto del visual, sin implementar
+reading-order	*	orden de lectura distinto del visual, sin implementar
+math-depth	*	propiedades de MathML, sin implementar
+math-shift	*	propiedades de MathML, sin implementar
+math-style	*	propiedades de MathML, sin implementar
+initial-letter	*	capitulares, sin implementar
+object-view-box	*	encuadre de imágenes, sin implementar
+text-decoration-inset	*	CSS Text Decoration 4, sin implementar
+column-wrap	*	filas de columnas (CSS Multicol 2), sin implementar
+column-height	*	filas de columnas (CSS Multicol 2), sin implementar
+scroll-marker-group	*	carruseles hechos con CSS, sin implementar
+scroll-initial-target	*	posición inicial de desplazamiento, sin implementar
+dynamic-range-limit	*	imágenes de alto rango dinámico, sin implementar
+overlay	*	solo la cambia el navegador con elementos en la capa superior
+size	*	es un descriptor de `@page` y no una propiedad
+-webkit-box-reflect	*	reflejos de WebKit, sin implementar
+
+# Valores que Faro no tiene.
+top	anchor(top)	posición respecto a un ancla, sin implementar
+top	anchor(--foo bottom, 10px)	posición respecto a un ancla, sin implementar
+inset-inline-start	anchor(top)	posición respecto a un ancla, sin implementar
+inset-inline-start	anchor(--foo bottom, 10px)	posición respecto a un ancla, sin implementar
+flex-wrap	balance	CSS Flexbox 2, sin implementar
+columns	100px 3 / 50px	filas de columnas (CSS Multicol 2), sin implementar
+font-size	math	tamaño que depende de `math-depth`, sin implementar
+font-palette	palette-mix(in lch, normal, dark)	mezcla de paletas de fuentes, sin implementar
+container-type	scroll-state	consultas sobre el estado del desplazamiento, sin implementar
+container-type	size scroll-state	consultas sobre el estado del desplazamiento, sin implementar
+container-type	inline-size scroll-state	consultas sobre el estado del desplazamiento, sin implementar
+
+# Se entienden, pero se leen con el nombre moderno: Chromium guarda estas como propiedades aparte.
+border-spacing	0	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	10px	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	10px 20px	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	1em 2px	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	10px 10px	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	0.1px	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	0.999px	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	1.5px	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	10.3px	Chromium la reparte en dos largas internas; aquí es una con dos valores
+border-spacing	calc(-2.7px)	Chromium la reparte en dos largas internas; aquí es una con dos valores
+-webkit-box-decoration-break	slice	se guarda como `box-decoration-break`
+-webkit-box-decoration-break	clone	se guarda como `box-decoration-break`
+-webkit-text-orientation	upright	se guarda como `text-orientation`
+-webkit-text-orientation	sideways	se guarda como `text-orientation`
+-webkit-text-orientation	sideways-right	se guarda como `text-orientation`
+-webkit-text-orientation	vertical-right	se guarda como `text-orientation`
+-webkit-text-combine	none	se guarda como `text-combine-upright`
+-webkit-text-combine	horizontal	se guarda como `text-combine-upright`
+-webkit-writing-mode	horizontal-tb	se guarda como `writing-mode`
+-webkit-writing-mode	vertical-rl	se guarda como `writing-mode`
+-webkit-writing-mode	vertical-lr	se guarda como `writing-mode`
+-webkit-border-image	none	se guarda como `border-image`
+-webkit-border-image	url(a.png) 30	se guarda como `border-image`
+-webkit-border-image	url(a.png) 30 round	se guarda como `border-image`
+-webkit-columns	100px 3 / 50px	filas de columnas (CSS Multicol 2), sin implementar
+-webkit-background-size	10px, 20px	Chromium escribe el ancho solo; aquí, `10px auto`, que es lo mismo
+-webkit-background-size	10px, auto	Chromium escribe el ancho solo; aquí, `10px auto`, que es lo mismo
+background-image	-webkit-gradient(linear, left top, left bottom, from(red), to(blue))	degradados de 2008: las webs que los usan ponen detrás los modernos
+background-image	-webkit-gradient(linear, 0 0, 0 100%, color-stop(0.5, red), color-stop(80%, blue), from(#fff), to(#000))	degradados de 2008
+background-image	-webkit-gradient(radial, center center, 0, center center, 100, from(red), to(blue))	degradados de 2008
+mask	alpha, luminance	`mask-image: initial, initial`, que es lo que enseña Chromium de las capas sin imagen, no es CSS
+mask	5px, 6px	`mask-image: initial, initial`, que es lo que enseña Chromium de las capas sin imagen, no es CSS
+mask	5px, url(b.png)	`mask-image: initial, initial`, que es lo que enseña Chromium de las capas sin imagen, no es CSS
+-webkit-mask	alpha, luminance	`mask-image: initial, initial`, que es lo que enseña Chromium de las capas sin imagen, no es CSS
+-webkit-mask	5px, 6px	`mask-image: initial, initial`, que es lo que enseña Chromium de las capas sin imagen, no es CSS
+-webkit-mask	5px, url(b.png)	`mask-image: initial, initial`, que es lo que enseña Chromium de las capas sin imagen, no es CSS
+
+# Con una variable no se sabe lo que valen hasta calcularlas. Chromium escribe la propiedad nueva vacía y se pierde lo que se puso.
+page-break-after	var(--foo)	se escribe con el nombre antiguo, que se puede volver a leer
+-webkit-column-break-after	var(--foo)	se escribe con el nombre antiguo, que se puede volver a leer
+appearance	base-select	una lista de opciones no se puede vestir por dentro, y hay que decirlo para que la página use la de siempre
+-webkit-appearance	base-select	una lista de opciones no se puede vestir por dentro, y hay que decirlo para que la página use la de siempre

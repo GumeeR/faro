@@ -1,0 +1,111 @@
+0 0 0 0 0 0 0 0
+-0 -0 -0 -0 -0 -0 -0 -0
+1 1 1 1 1 1 1 1
+-1 -1 -1 -1 -1 -1 -1 -1
+12 12 12 12 12 12 12 12
+999 999 999 999 999 999 999 999
+1000 1.000 1000 1,000 1 000 1.000 1,000 1,000
+1234 1.234 1234 1,234 1 234 1.234 1,234 1,234
+9999 9.999 9999 9,999 9 999 9.999 9,999 9,999
+12345 12.345 12.345 12,345 12 345 12.345 12,345 12,345
+-12345.678 -12.345,678 -12.345,678 -12,345.678 -12 345,678 -12.345,678 -12,345.678 -12,345.678
+0.1 0,1 0,1 0.1 0,1 0,1 0.1 0.1
+0.0005 0,001 0,001 0.001 0,001 0,001 0.001 0.001
+0.00049 0 0 0 0 0 0 0
+1.005 1,005 1,005 1.005 1,005 1,005 1.005 1.005
+2.5 2,5 2,5 2.5 2,5 2,5 2.5 2.5
+1000000 1.000.000 1.000.000 1,000,000 1 000 000 1.000.000 1,000,000 10,00,000
+1e+21 1.000.000.000.000.000.000.000 1.000.000.000.000.000.000.000 1,000,000,000,000,000,000,000 1 000 000 000 000 000 000 000 1.000.000.000.000.000.000.000 1,000,000,000,000,000,000,000 1,00,00,00,00,00,00,00,00,00,000
+1.5e+300 1.500.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 1.500.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 1,500,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 1 500 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 1.500.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 1,500,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 15,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,000
+5e-324 0 0 0 0 0 0 0
+NaN NaN NaN NaN NaN NaN NaN NaN
+Infinity ∞ ∞ ∞ ∞ ∞ ∞ ∞
+-Infinity -∞ -∞ -∞ -∞ -∞ -∞ -∞
+9007199254740991 9.007.199.254.740.991 9.007.199.254.740.991 9,007,199,254,740,991 9 007 199 254 740 991 9.007.199.254.740.991 9,007,199,254,740,991 9,00,71,99,25,47,40,991
+0.30000000000000004 0,3 0,3 0.3 0,3 0,3 0.3 0.3
+0n 0 0 0 0.00
+-5n -5 -5 -5 -5.00
+1234n 1.234 1234 1,234 1,234.00
+12345n 12.345 12.345 12,345 12,345.00
+123456789012345678901234567890n 123.456.789.012.345.678.901.234.567.890 123.456.789.012.345.678.901.234.567.890 123,456,789,012,345,678,901,234,567,890 123,456,789,012,345,678,901,234,567,890.00
+-10000000000000000000000000000000000000000n -10.000.000.000.000.000.000.000.000.000.000.000.000.000 -10.000.000.000.000.000.000.000.000.000.000.000.000.000 -10,000,000,000,000,000,000,000,000,000,000,000,000,000 -10,000,000,000,000,000,000,000,000,000,000,000,000,000.00
+{ style: 'currency', currency: 'COP' } $ 1.235 ; 1235 COP ; COP 1,235 | -$ 0 ; -0 COP ; -COP 0 | $ 98.765.432 ; 98.765.432 COP ; COP 98,765,432 | $ 0 ; 0 COP ; COP 0
+{ style: 'currency', currency: 'eur' } EUR 1.234,57 ; 1234,57 € ; €1,234.57 | -EUR 0,26 ; -0,26 € ; -€0.26 | EUR 98.765.432,00 ; 98.765.432,00 € ; €98,765,432.00 | EUR 0,00 ; 0,00 € ; €0.00
+{ style: 'currency', currency: 'USD', currencyDisplay: 'name' } 1.234,57 dólares estadounidenses ; 1234,57 dólares estadounidenses ; 1,234.57 US dollars | -0,26 dólares estadounidenses ; -0,26 dólares estadounidenses ; -0.26 US dollars | 98.765.432,00 dólares estadounidenses ; 98.765.432,00 dólares estadounidenses ; 98,765,432.00 US dollars | 0,00 dólares estadounidenses ; 0,00 dólares estadounidenses ; 0.00 US dollars
+{ style: 'currency', currency: 'JPY', currencyDisplay: 'code' } JPY 1.235 ; 1235 JPY ; JPY 1,235 | -JPY 0 ; -0 JPY ; -JPY 0 | JPY 98.765.432 ; 98.765.432 JPY ; JPY 98,765,432 | JPY 0 ; 0 JPY ; JPY 0
+{ style: 'percent' } 123.457% ; 123.457 % ; 123,457% | -26% ; -26 % ; -26% | 9.876.543.200% ; 9.876.543.200 % ; 9,876,543,200% | 0% ; 0 % ; 0%
+{ style: 'percent', maximumFractionDigits: 1 } 123.456,7% ; 123.456,7 % ; 123,456.7% | -25,6% ; -25,6 % ; -25.6% | 9.876.543.200% ; 9.876.543.200 % ; 9,876,543,200% | 0% ; 0 % ; 0%
+{ style: 'unit', unit: 'kilometer-per-hour' } 1.234,567 km/h ; 1234,567 km/h ; 1,234.567 km/h | -0,256 km/h ; -0,256 km/h ; -0.256 km/h | 98.765.432 km/h ; 98.765.432 km/h ; 98,765,432 km/h | 0 km/h ; 0 km/h ; 0 km/h
+{ style: 'unit', unit: 'liter', unitDisplay: 'long' } 1.234,567 litros ; 1234,567 litros ; 1,234.567 liters | -0,256 litros ; -0,256 litros ; -0.256 liters | 98.765.432 litros ; 98.765.432 litros ; 98,765,432 liters | 0 litros ; 0 litros ; 0 liters
+{ minimumFractionDigits: 2 } 1.234,567 ; 1234,567 ; 1,234.567 | -0,256 ; -0,256 ; -0.256 | 98.765.432,00 ; 98.765.432,00 ; 98,765,432.00 | 0,00 ; 0,00 ; 0.00
+{ maximumFractionDigits: 0 } 1.235 ; 1235 ; 1,235 | -0 ; -0 ; -0 | 98.765.432 ; 98.765.432 ; 98,765,432 | 0 ; 0 ; 0
+{ minimumIntegerDigits: 8 } 00.001.234,567 ; 00.001.234,567 ; 00,001,234.567 | -00.000.000,256 ; -00.000.000,256 ; -00,000,000.256 | 98.765.432 ; 98.765.432 ; 98,765,432 | 00.000.000 ; 00.000.000 ; 00,000,000
+{ maximumSignificantDigits: 3 } 1.230 ; 1230 ; 1,230 | -0,256 ; -0,256 ; -0.256 | 98.800.000 ; 98.800.000 ; 98,800,000 | 0 ; 0 ; 0
+{ minimumSignificantDigits: 9 } 1.234,56700 ; 1234,56700 ; 1,234.56700 | -0,256000000 ; -0,256000000 ; -0.256000000 | 98.765.432,0 ; 98.765.432,0 ; 98,765,432.0 | 0,00000000 ; 0,00000000 ; 0.00000000
+{ notation: 'compact' } 1,2 K ; 1,2 mil ; 1.2K | -0,26 ; -0,26 ; -0.26 | 99 M ; 99 M ; 99M | 0 ; 0 ; 0
+{ notation: 'compact', compactDisplay: 'long' } 1,2 mil ; 1,2 mil ; 1.2 thousand | -0,26 ; -0,26 ; -0.26 | 99 millones ; 99 millones ; 99 million | 0 ; 0 ; 0
+{ notation: 'scientific' } 1,235E3 ; 1,235E3 ; 1.235E3 | -2,56E-1 ; -2,56E-1 ; -2.56E-1 | 9,877E7 ; 9,877E7 ; 9.877E7 | 0E0 ; 0E0 ; 0E0
+{ notation: 'engineering' } 1,235E3 ; 1,235E3 ; 1.235E3 | -256E-3 ; -256E-3 ; -256E-3 | 98,765E6 ; 98,765E6 ; 98.765E6 | 0E0 ; 0E0 ; 0E0
+{ useGrouping: false } 1234,567 ; 1234,567 ; 1234.567 | -0,256 ; -0,256 ; -0.256 | 98765432 ; 98765432 ; 98765432 | 0 ; 0 ; 0
+{ useGrouping: true } 1.234,567 ; 1.234,567 ; 1,234.567 | -0,256 ; -0,256 ; -0.256 | 98.765.432 ; 98.765.432 ; 98,765,432 | 0 ; 0 ; 0
+{ useGrouping: 'min2' } 1234,567 ; 1234,567 ; 1234.567 | -0,256 ; -0,256 ; -0.256 | 98.765.432 ; 98.765.432 ; 98,765,432 | 0 ; 0 ; 0
+{ signDisplay: 'always' } +1.234,567 ; +1234,567 ; +1,234.567 | -0,256 ; -0,256 ; -0.256 | +98.765.432 ; +98.765.432 ; +98,765,432 | +0 ; +0 ; +0
+{ signDisplay: 'exceptZero' } +1.234,567 ; +1234,567 ; +1,234.567 | -0,256 ; -0,256 ; -0.256 | +98.765.432 ; +98.765.432 ; +98,765,432 | 0 ; 0 ; 0
+{ roundingMode: 'floor', maximumFractionDigits: 1 } 1.234,5 ; 1234,5 ; 1,234.5 | -0,3 ; -0,3 ; -0.3 | 98.765.432 ; 98.765.432 ; 98,765,432 | 0 ; 0 ; 0
+{
+  roundingIncrement: 50,
+  maximumFractionDigits: 2,
+  minimumFractionDigits: 2
+} 1.234,50 ; 1234,50 ; 1,234.50 | -0,50 ; -0,50 ; -0.50 | 98.765.432,00 ; 98.765.432,00 ; 98,765,432.00 | 0,00 ; 0,00 ; 0.00
+{ trailingZeroDisplay: 'stripIfInteger', minimumFractionDigits: 2 } 1.234,567 ; 1234,567 ; 1,234.567 | -0,256 ; -0,256 ; -0.256 | 98.765.432 ; 98.765.432 ; 98,765,432 | 0 ; 0 ; 0
+{ numberingSystem: 'arab' } ١٬٢٣٤٫٥٦٧ ; ١٢٣٤٫٥٦٧ ; ١٬٢٣٤٫٥٦٧ | ؜-٠٫٢٥٦ ; ؜-٠٫٢٥٦ ; ؜-٠٫٢٥٦ | ٩٨٬٧٦٥٬٤٣٢ ; ٩٨٬٧٦٥٬٤٣٢ ; ٩٨٬٧٦٥٬٤٣٢ | ٠ ; ٠ ; ٠
+style TypeError: Currency code is required with currency style.
+style RangeError: Value a out of range for Number.prototype.toLocaleString options property style
+style,currency RangeError: Invalid currency code : x
+style TypeError: Invalid unit argument for Number.prototype.toLocaleString() ''
+style,unit RangeError: Invalid unit argument for Number.prototype.toLocaleString() 'legua'
+useGrouping RangeError: Value a out of range for Number.prototype.toLocaleString options property useGrouping
+minimumFractionDigits RangeError: minimumFractionDigits value is out of range.
+minimumFractionDigits RangeError: minimumFractionDigits value is out of range.
+minimumFractionDigits,maximumFractionDigits RangeError: maximumFractionDigits value is out of range.
+maximumSignificantDigits RangeError: maximumSignificantDigits value is out of range.
+roundingIncrement RangeError: roundingIncrement value is out of range.
+notation RangeError: Value x out of range for Number.prototype.toLocaleString options property notation
+numberingSystem RangeError: Invalid numberingSystem : ?
+ TypeError: Number.prototype.toLocaleString called on null or undefined
+5 5
+texto 5
+style Error: mío
+currency TypeError: Cannot convert a Symbol value to a string
+minimumFractionDigits TypeError: Cannot convert a BigInt value to a number
+ 1234 12345
+true 1234 12.345
+false 1234 12.345
+true 1.234 12.345
+false 1234 12345
+0 1234 12345
+1 RangeError: Value 1 out of range for Number.prototype.toLocaleString options property useGrouping
+null 1234 12345
+undefined 1234 12.345
+always 1.234 12.345
+auto 1234 12.345
+min2 1234 12.345
+localeMatcher,numberingSystem,style,currency,currencyDisplay,currencySign,unit,unitDisplay,notation,minimumIntegerDigits,minimumFractionDigits,maximumFractionDigits,minimumSignificantDigits,maximumSignificantDigits,roundingIncrement,roundingMode,roundingPriority,trailingZeroDisplay,compactDisplay,useGrouping,signDisplay
+Number.prototype.toLocaleString.call('a') → TypeError: Number.prototype.toLocaleString requires that 'this' be a Number
+BigInt.prototype.toLocaleString.call(5) → TypeError: BigInt.prototype.toLocaleString requires that 'this' be a BigInt
+(5).toLocaleString('es-') → RangeError: Invalid language tag: es-
+(5).toLocaleString(null) → TypeError: Cannot convert undefined or null to object
+(5n).toLocaleString('es', { style: 'a' }) → RangeError: Value a out of range for BigInt.prototype.toLocaleString options property style
+[] 2:undefined,undefined,2:undefined,undefined
+[ undefined ] 2:undefined,undefined,2:undefined,undefined
+[ 'es' ] 2:string,undefined,2:string,undefined
+[ 'es', {} ] 2:string,object,2:string,object
+[ undefined, {} ] 2:undefined,object,2:undefined,object
+[ 'es', undefined ] 2:string,undefined,2:string,undefined
+[ null ] 2:object,undefined,2:object,undefined
+[ 'es', {}, 1 ] 2:string,object,2:string,object
+1.234,5,6.789,1,,,5,a,true,[object Object]  
+1,5,,2,5
+1.5 1,5 1.5 1.5
+1.5 1,5 1.5 1.5
+1.5 1,5 1.5 1.5

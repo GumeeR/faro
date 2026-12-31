@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<body>
+<script>
+// Qué valores admite cada tipo de fecha y cómo se escriben al volver a leerlos.
+const de = (tipo, attrs = {}) => { const e = document.createElement('input'); e.type = tipo; for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const queda = (tipo, lista) => { const e = de(tipo); for (const v of lista) { e.value = v; log(JSON.stringify(v), '→', JSON.stringify(e.value)); } };
+
+prueba('date', () => queda('date', ['2024-02-29', '2023-02-29', '2024-2-9', '2024-02-9', '0001-01-01', '0000-12-31', '275760-09-13', '275760-09-14', '275761-01-01', '12024-01-05', '02024-01-05', ' 2024-01-01', '2024-01-01 ', '2024-13-01', '2024-00-10', '2024-01-32', '2024/01/01', '-2024-01-01', '+2024-01-01', '2024-01-01T10:00', 'ayer', '1582-10-10', '1900-02-29', '2000-02-29']));
+prueba('time', () => queda('time', ['14:05', '24:00', '23:59', '23:60', '9:05', '09:5', '09:05:07', '09:05:60', '09:05:00', '09:05:07.1', '09:05:07.12', '09:05:07.123', '09:05:07.1234', '09:05:07.', '09:05:00.000', '09:05:00.500', '09:05:07.010', '09:05 ', ' 09:05', '09.05', '', '00:00']));
+prueba('datetime-local', () => queda('datetime-local', ['2024-03-05T14:05', '2024-03-05 14:05', '2024-03-05t14:05', '2024-03-05T14:05Z', '2024-03-05T14:05:09', '2024-03-05T14:05:00', '2024-03-05T14:05:09.5', '2024-03-05T14:05:09.120', '2024-03-05T14:05:09.1234', '2024-03-05', '2024-03-05T24:00', '275760-09-13T00:00', '275760-09-13T00:01', '0001-01-01T00:00', '12024-03-05T14:05', '2024-03-05  14:05', '2024-02-30T10:00']));
+prueba('month', () => queda('month', ['2024-03', '2024-3', '2024-13', '2024-00', '0001-01', '0000-12', '275760-09', '275760-10', '12024-03', '2024-03-01', '2024']));
+prueba('week', () => queda('week', ['2024-W07', '2024-W7', '2024-W00', '2024-W52', '2024-W53', '2020-W53', '2015-W53', '2026-W53', '2024-w07', '0001-W01', '275760-W37', '275760-W38', '2024-07', '2024-W07-1']));
+
+prueba('el atributo también se arregla, y defaultValue no', () => {
+  const e = de('date', { value: 'mal' }); log(e.value === '', e.defaultValue, e.getAttribute('value'));
+  e.setAttribute('value', '2024-01-02'); log(e.value);
+  e.value = '2024-05-06'; e.setAttribute('value', '2020-01-01'); log(e.value, e.defaultValue);
+  e.value = 'x'; log(JSON.stringify(e.value));
+});
+prueba('cambiar de tipo vuelve a arreglar el valor', () => {
+  const e = de('text'); e.value = '2024-03-05'; e.type = 'date'; log(e.value); e.type = 'month'; log(JSON.stringify(e.value));
+  e.type = 'text'; e.value = '14:05'; e.type = 'time'; log(e.value); e.type = 'text'; log(e.value);
+  e.value = 'hola'; e.type = 'number'; log(JSON.stringify(e.value)); e.type = 'text'; log(JSON.stringify(e.value));
+});
+prueba('valueAsNumber al leer', () => {
+  for (const [t, v] of [['date', '2024-02-29'], ['date', '1969-12-31'], ['date', ''], ['date', '0001-01-01'], ['time', '14:05'], ['time', '00:00:01.5'], ['datetime-local', '2024-03-05T14:05'], ['month', '1970-01'], ['month', '2024-03'], ['month', '1969-12'], ['week', '2024-W07'], ['week', '1970-W01'], ['number', '2.5'], ['range', '7'], ['text', '5'], ['color', '#112233']]) { const e = de(t); e.value = v; log(t, v, e.valueAsNumber); }
+});
+prueba('valueAsDate al leer', () => {
+  for (const [t, v] of [['date', '2024-02-29'], ['date', ''], ['time', '14:05'], ['month', '2024-03'], ['week', '2024-W07'], ['datetime-local', '2024-03-05T14:05'], ['number', '5'], ['text', 'x']]) { const e = de(t); e.value = v; log(t, v, e.valueAsDate); }
+});
+prueba('valueAsNumber al escribir', () => {
+  for (const [t, n] of [['date', 0], ['date', 86400000 * 1.5], ['date', -1], ['date', NaN], ['date', Infinity], ['date', 8.64e15], ['date', 8.64e15 + 1e9], ['date', -1e15], ['time', 3600000], ['time', 86400000 + 60000], ['time', -60000], ['time', 1500], ['time', 1.7], ['datetime-local', 1709647509120], ['datetime-local', 1709647500000], ['month', 650], ['month', -1], ['month', 1.9], ['month', 1e9], ['week', 0], ['week', 1e12], ['number', 2.5], ['number', NaN], ['range', 1000], ['text', 5], ['color', 1]]) { const e = de(t); log(t, n, lanza(() => { e.valueAsNumber = n; return e.value; })); }
+});
+prueba('valueAsDate al escribir', () => {
+  const dia = new Date(Date.UTC(2024, 1, 29, 14, 5, 9, 120));
+  for (const t of ['date', 'time', 'month', 'week', 'datetime-local', 'number', 'text']) { const e = de(t); log(t, lanza(() => { e.valueAsDate = dia; return e.value; })); log(t, lanza(() => { e.valueAsDate = null; return e.value; })); log(t, lanza(() => { e.valueAsDate = new Date(NaN); return e.value; })); }
+  const e = de('date'); log(lanza(() => { e.valueAsDate = 'hola'; }), lanza(() => { e.valueAsDate = 5; }), lanza(() => { e.valueAsDate = undefined; return e.value; }));
+});
+</script>

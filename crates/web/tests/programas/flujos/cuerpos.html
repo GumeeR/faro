@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script>
+// Los cuerpos de `Request` y `Response` y los `Blob` son flujos.
+const texto = (s) => new Response(s).text(), t = (x) => new TextEncoder().encode(x);
+const intenta = async (f) => { try { log(await f()); } catch (e) { log(e.name, e.message); } };
+prueba('un cuerpo solo se lee una vez', async () => { for (const m of ['text', 'json', 'arrayBuffer', 'blob', 'bytes', 'formData']) { const r = new Response('{}'); log(r.bodyUsed); await r.text(); log(r.bodyUsed); await intenta(() => r[m]()); } });
+prueba('con alguien leyendo', async () => { const r = new Response('ab'), l = r.body.getReader(); log(r.bodyUsed); await intenta(() => r.text()); await intenta(() => r.clone()); const x = await l.read(); log(x.value, r.bodyUsed); l.releaseLock(); await intenta(() => r.text()); await intenta(() => r.clone()); });
+prueba('de un flujo', async () => { const s = new ReadableStream({ start(c) { c.enqueue(t('añ')); c.enqueue(t('o')); c.close(); } }), r = new Response(s, { headers: { 'content-type': 'x/y' } }); log(r.body === s, r.bodyUsed); log(await r.text(), r.bodyUsed); await intenta(() => new Response(s)); });
+prueba('de un flujo que no da octetos', async () => { await intenta(() => texto(new ReadableStream({ start(c) { c.enqueue('x'); c.close(); } }))); await intenta(() => texto(new ReadableStream({ start(c) { c.error(new RangeError('k')); } }))); const s = new ReadableStream(); s.getReader(); await intenta(() => new Response(s)); });
+prueba('clone', async () => { const r = new Response('abc'), c = r.clone(); log(await r.text(), await c.text()); const s = new Response(new ReadableStream({ start(k) { k.enqueue(t('z')); k.close(); } })), d = s.clone(); log(await s.text(), await d.text()); });
+prueba('sin cuerpo', async () => { log(new Response().body, await new Response().text(), new Response('').body !== null); await intenta(() => new Response('a', { status: 204 })); log(new Response(null, { status: 204 }).status); });
+prueba('Request', async () => { const q = new Request('http://a.test/', { method: 'POST', body: 'zz' }), p = new Request(q); log(q.bodyUsed, p.bodyUsed, p.duplex); await intenta(() => new Request(q)); await intenta(() => q.clone()); log(await p.text()); await intenta(() => new Request('http://a.test/', { method: 'POST', body: new ReadableStream() })); });
+prueba('Blob.stream', async () => { const b = new Blob(['hola ', t('ñu')]), a = []; for await (const x of b.stream()) a.push(...x); log(a, b.stream() === b.stream()); log(await b.stream().getReader({ mode: 'byob' }).read(new Uint8Array(3))); log(await new Blob([]).stream().getReader().read()); log(await texto(new Blob(['x'.repeat(200000)]).stream()) === 'x'.repeat(200000)); });
+prueba('fetch', async () => { const r = await fetch('data:text/plain,hola%20a%20todos'), a = []; for await (const x of r.body.pipeThrough(new TextDecoderStream())) a.push(x); log(a.join(''), r.bodyUsed); });
+</script>

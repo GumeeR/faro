@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Los elementos propios de dentro de una plantilla no se ponen en marcha hasta que salen</title>
+<script src="../registro.js"></script>
+<body>
+<script>
+let said = [];
+const say = (...x) => said.push(x.join(' '));
+const tell = (what) => { log(what + ':', said.join(' | ')); said = []; };
+class Cosa extends HTMLElement {
+  static observedAttributes = ['a'];
+  constructor() { super(); say('nace'); }
+  connectedCallback() { say('entra', this.getAttribute('a')); }
+  attributeChangedCallback(n, o, v) { say(n, o, v); }
+}
+customElements.define('una-cosa', Cosa);
+const t = document.createElement('template');
+t.innerHTML = '<div><una-cosa a="[[x]]"></una-cosa></div>';
+tell('innerHTML de una plantilla');
+const inner = t.content.querySelector('una-cosa');
+log(inner instanceof Cosa, inner.ownerDocument === document, inner.ownerDocument.defaultView);
+inner.setAttribute('a', 'z'); inner.removeAttribute('a');
+tell('cambios dentro');
+const copy = t.content.cloneNode(true); tell('cloneNode');
+const made = document.importNode(t.content, true); tell('importNode');
+document.body.append(made); tell('al documento');
+document.body.append(copy); tell('la copia al documento');
+const other = document.implementation.createHTMLDocument('');
+other.body.innerHTML = '<una-cosa a="1"></una-cosa>'; tell('en otro documento');
+const fragment = document.createRange().createContextualFragment('<una-cosa a="2"></una-cosa>'); tell('createContextualFragment');
+document.body.append(fragment); tell('y al documento');
+const div = document.createElement('div'); div.innerHTML = '<una-cosa a="3"></una-cosa><template><una-cosa a="4"></una-cosa></template>'; tell('innerHTML suelto');
+document.body.append(div); tell('suelto al documento');
+const deep = document.createElement('template'); deep.innerHTML = '<template><una-cosa a="5"></una-cosa></template>';
+document.importNode(deep.content, true); tell('una plantilla dentro de otra');
+document.write('<template><una-cosa a="6"></una-cosa></template>'); tell('document.write');
+</script>
+<template><una-cosa a="7"></una-cosa></template>
+<script>tell('la que trae la página');</script>

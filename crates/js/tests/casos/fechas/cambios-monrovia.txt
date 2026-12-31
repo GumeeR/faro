@@ -1,0 +1,14 @@
+1919-03-01T00:43:07.999Z Fri Feb 28 1919 23:59:59 GMT-0043 (hora del meridiano de Greenwich) 43 23
+1919-03-01T00:43:08.000Z Fri Feb 28 1919 23:58:38 GMT-0044 (hora del meridiano de Greenwich) 44 23
+   -3 1919-02-28T21:13:08.000Z Fri Feb 28 1919 20:30:00 GMT-0043 (hora del meridiano de Greenwich) 43 20 -1604432812000
+   -2 1919-02-28T22:13:08.000Z Fri Feb 28 1919 21:30:00 GMT-0043 (hora del meridiano de Greenwich) 43 21 -1604436412000
+   -1 1919-02-28T23:13:08.000Z Fri Feb 28 1919 22:30:00 GMT-0043 (hora del meridiano de Greenwich) 43 22 -1604440012000
+   0 1919-03-01T00:13:08.000Z Fri Feb 28 1919 23:30:00 GMT-0043 (hora del meridiano de Greenwich) 43 23 -1604443612000
+   1 1919-03-01T01:14:30.000Z Sat Mar 01 1919 00:30:00 GMT-0044 (hora del meridiano de Greenwich) 44 0 -1604440012000
+   2 1919-03-01T02:14:30.000Z Sat Mar 01 1919 01:30:00 GMT-0044 (hora del meridiano de Greenwich) 44 1 -1604436412000
+   3 1919-03-01T03:14:30.000Z Sat Mar 01 1919 02:30:00 GMT-0044 (hora del meridiano de Greenwich) 44 2 -1604432812000
+   1919-03-01T01:14:29.999Z Sat Mar 01 1919 00:29:59 GMT-0044 (hora del meridiano de Greenwich) 44 0
+   1919-03-01T01:14:29.999Z Sat Mar 01 1919 00:29:59 GMT-0044 (hora del meridiano de Greenwich) 44 0
+   1919-03-02T01:14:29.999Z Sun Mar 02 1919 00:29:59 GMT-0044 (hora del meridiano de Greenwich) 44 0
+   1919-03-02T01:14:29.005Z Sun Mar 02 1919 00:29:59 GMT-0044 (hora del meridiano de Greenwich) 44 0
+2

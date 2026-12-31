@@ -1,0 +1,29 @@
+1,3,propia,q,p
+0
+1
+z
+a,c
+a
+b
+u
+v
+[ 'm', 'n' ]
+x y
+z w
+3
+a,b
+ac
+bc
+5
+ownKeys
+proto
+gopd b
+b
+gopd a
+a
+gopd c
+proto
+string 0
+string 1
+string extra
+x

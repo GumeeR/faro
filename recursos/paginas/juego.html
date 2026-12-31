@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz de arribada</title>
+<meta name="description" content="Un juego: guía a los barcos entre las rocas con el haz de tu faro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307202e'/%3E%3Cpath d='M16 27 2 6l12-4z' fill='%23ffe08a'/%3E%3Ccircle cx='16' cy='27' r='4' fill='%23fff4d0'/%3E%3Cpath d='M20 12l8-1-3 6z' fill='%23ff6b52'/%3E%3C/svg%3E">
+<style>
+  :root { --fondo: #040c13; --texto: #dbe9ec; --tenue: #7f9ca6; --luz: #ffe08a; color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto); font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .mesa { width: min(100% - 32px, (100vh - 146px) * 1.6, 1280px); margin: 0 auto; }
+
+  .marcador { display: flex; align-items: center; gap: 30px; min-height: 74px; padding: 8px 2px; }
+  h1 { margin: 0 auto 0 0; font: italic 28px/1 Georgia, serif; color: var(--luz); }
+  .dato { text-align: right; }
+  .dato b { display: block; font-size: 24px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .dato span { font-size: 13px; color: var(--tenue); }
+  .fichas { display: flex; justify-content: flex-end; gap: 5px; height: 25px; align-items: center; }
+  .fichas i { width: 21px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 13'%3E%3Cpath d='M0 6h21l-4 7H4zM9 0h2v5l6 0z' fill='%23dbe9ec'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .fichas.bengalas i { width: 17px; height: 17px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M8.5 0l1.7 5.3L15 2.5l-2.8 4.8L17 8.5l-4.8 1.2 2.8 4.8-4.8-2.8L8.5 17l-1.2-5.3L2 14.5l2.8-4.8L0 8.5l4.8-1.2L2 2.5l5.3 2.8z' fill='%23ffe08a'/%3E%3C/svg%3E"); }
+  .fichas i.gastada { opacity: .2; }
+
+  .pantalla { position: relative; border-radius: 10px; overflow: hidden; background: #061722; box-shadow: 0 0 0 1px #143142, 0 24px 60px rgba(0, 0, 0, .5); }
+  canvas { display: block; width: 100%; aspect-ratio: 960 / 600; touch-action: none; cursor: crosshair; }
+
+  .cartel { position: absolute; left: 4%; bottom: 7%; width: min(368px, 92%); padding: 22px 24px 24px; border-radius: 9px; background: rgba(4, 16, 25, .9); box-shadow: 0 0 0 1px rgba(255, 224, 138, .28); }
+  .cartel[hidden] { display: none; }
+  .cartel h2 { margin: 0 0 8px; font: italic 27px/1.1 Georgia, serif; color: var(--luz); }
+  .cartel p { margin: 0 0 11px; }
+  .cartel ul { margin: 0 0 17px; padding: 0; list-style: none; font-size: 14.5px; color: #b4c9cf; }
+  .cartel li { display: grid; grid-template-columns: 104px 1fr; padding: 4px 0; border-top: 1px solid rgba(127, 156, 166, .22); }
+  .cartel li b { font-weight: 600; color: var(--texto); }
+  button { padding: 10px 22px; border: 0; border-radius: 6px; background: var(--luz); color: #241b02; font: 700 16px "Helvetica Neue", Helvetica, Arial, sans-serif; cursor: pointer; }
+  button:hover { background: #fff0bd; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .pie { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; padding: 14px 2px 24px; font-size: 14px; color: var(--tenue); }
+  .pie a { color: #b4c9cf; }
+  .tactil { display: none; }
+
+  @media (max-width: 640px) {
+    .mesa { width: 100%; }
+    .marcador { flex-wrap: wrap; gap: 6px 20px; padding: 12px 14px; }
+    h1 { width: 100%; font-size: 24px; }
+    .dato { text-align: left; }
+    .dato b { font-size: 20px; }
+    .fichas { justify-content: flex-start; }
+    .pantalla { border-radius: 0; box-shadow: none; }
+    canvas { aspect-ratio: 600 / 860; }
+    .cartel { left: 4%; top: 4%; bottom: auto; padding: 17px 18px 18px; font-size: 15px; }
+    .cartel ul { font-size: 14px; }
+    .pie { padding: 14px 14px 26px; }
+    .tactil { display: block; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="mesa">
+  <header class="marcador">
+    <h1>Luz de arribada</h1>
+    <div class="dato"><b id="puntos">0</b><span>puntos</span></div>
+    <div class="dato"><b id="racha">×1</b><span>racha</span></div>
+    <div class="dato"><b id="noche">1</b><span>noche</span></div>
+    <div class="dato"><div class="fichas" id="vidas" role="img" aria-label="3 barcos de margen"><i></i><i></i><i></i></div><span>margen</span></div>
+    <div class="dato"><div class="fichas bengalas" id="bengalas" role="img" aria-label="2 bengalas"><i></i><i></i><i></i></div><span>bengalas</span></div>
+  </header>
+
+  <div class="pantalla">
+    <canvas id="mar" width="960" height="600" role="img" aria-label="Una bahía de noche, vista desde arriba, con rocas, barcos y un faro"></canvas>
+    <section class="cartel" id="cartel">
+      <h2 id="titulo">Que lleguen todos</h2>
+      <p id="texto">Los barcos navegan a ciegas. Mientras tu luz los toca, ven las rocas y ponen rumbo a su puerto: los de farol rojo, a la izquierda; los de farol verde, a la derecha.</p>
+      <ul id="mandos">
+        <li><b>Ratón o ← →</b><span>girar el haz</span></li>
+        <li><b>Clic o espacio</b><span>bengala: alumbra toda la bahía</span></li>
+        <li><b>P</b><span>pausa</span></li>
+      </ul>
+      <button type="button" id="empezar">Encender el faro</button>
+    </section>
+  </div>
+  <footer class="pie">
+    <button type="button" class="tactil" id="tirar">Lanzar una bengala</button>
+    <span>Tres naufragios y se acaba la guardia. Cada tres barcos seguidos a puerto, la racha sube.</span>
+    <a href="inicio.html">Portada de Faro</a>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const TAU = Math.PI * 2, PASO = 1 / 60;
+  const $ = (id) => document.getElementById(id);
+  const lienzo = $('mar'), c = lienzo.getContext('2d');
+
+  // ============================================================ azar con semilla: la misma partida para las mismas manos
+  let semilla = 0;
+  const azar = () => {
+    semilla = (semilla + 0x6d2b79f5) | 0;
+    let t = Math.imul(semilla ^ (semilla >>> 15), 1 | semilla);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const entre = (a, b) => a + azar() * (b - a);
+  const giroCorto = (a) => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; };
+  const limitar = (v, a, b) => (v < a ? a : v > b ? b : v);
+
+  // ============================================================ el mundo
+  const TIPOS = {
+    pesquero: { v: 33, giro: 1.5, r: 9, puntos: 10, largo: 24, ancho: 10 },
+    velero: { v: 43, giro: 2, r: 8, puntos: 20, largo: 22, ancho: 8 },
+    mercante: { v: 25, giro: 0.8, r: 14, puntos: 30, largo: 44, ancho: 14 },
+  };
+  const ANCHO_HAZ = 0.17;
+  let W = 960, H = 600, ALCANCE = 700, lampara, islote, puertos;
+  const medir = () => {
+    [W, H] = innerWidth <= 640 ? [600, 860] : [960, 600];
+    ALCANCE = Math.hypot(W / 2, H * 0.8) + 20;
+    lampara = { x: W / 2, y: H * 0.77 };
+    islote = { x: W / 2, y: H * 0.77 + 62, r: 44 };
+    puertos = { rojo: { x: W * 0.085, y: H * 0.89, color: [255, 107, 82] }, verde: { x: W * 0.915, y: H * 0.89, color: [84, 226, 150] } };
+  };
+
+  const e = {};
+  const reiniciar = () => {
+    semilla = 1882;
+    Object.assign(e, { t: 0, noche: 0, puntos: 0, seguidos: 0, vidas: 3, bengalas: 2, salvados: 0, barcos: [], rocas: [], restos: [], textos: [], nieblas: [], destello: 0, haz: -2.2, hazAntes: -2.2, impulso: 0, porSalir: 0, proximo: 0, tregua: 0 });
+    otraNoche();
+  };
+  const multiplicador = () => Math.min(5, 1 + Math.floor(e.seguidos / 3));
+
+  function otraNoche() {
+    e.noche++;
+    e.rocas = [];
+    const cuantas = Math.min(13, 4 + e.noche);
+    for (let intento = 0; e.rocas.length < cuantas && intento < 900; intento++) {
+      const roca = { x: entre(0.09, 0.91) * W, y: entre(0.2, 0.7) * H, r: entre(15, 27) };
+      const libre = (o, d) => Math.hypot(o.x - roca.x, o.y - roca.y) > d;
+      if (!e.rocas.every((o) => libre(o, 112)) || !libre(lampara, 118) || !libre(puertos.rojo, 125) || !libre(puertos.verde, 125)) continue;
+      const puntas = 7 + Math.floor(azar() * 3);
+      roca.forma = Array.from({ length: puntas }, (_, i) => [i / puntas * TAU + entre(-0.2, 0.2), entre(0.78, 1.12)]);
+      e.rocas.push(roca);
+    }
+    e.nieblas = Array.from({ length: Math.min(3, Math.max(0, e.noche - 2)) }, () => ({ x: entre(0, W), y: entre(0.2, 0.6) * H, r: entre(75, 115), v: entre(7, 13) }));
+    e.porSalir = 4 + e.noche * 2;
+    e.proximo = 0.4;
+    e.tregua = 2.6;
+    if (e.noche > 1) e.bengalas = Math.min(3, e.bengalas + 1);
+    pintarFondos();
+  }
+
+  function botar() {
+    const d = azar(), tipo = d < 0.5 ? 'pesquero' : d < 0.8 || e.noche < 2 ? 'velero' : 'mercante';
+    const lado = azar();
+    const b = { tipo, ...TIPOS[tipo], destino: azar() < 0.5 ? 'rojo' : 'verde', luz: 0, guia: 0, fase: azar() * TAU, estela: [], marca: 0, peligro: false };
+    if (lado < 0.7) { b.x = entre(0.1, 0.9) * W; b.y = -24; } else { b.x = lado < 0.85 ? -24 : W + 24; b.y = entre(0.08, 0.3) * H; }
+    // Muchos salen derechos hacia una roca, más cada noche: para eso estás tú.
+    const meta = azar() < Math.min(0.7, 0.4 + e.noche * 0.06) && e.rocas.length ? e.rocas[Math.floor(azar() * e.rocas.length)] : { x: entre(0.2, 0.8) * W, y: H * 0.8 };
+    b.rumbo = Math.atan2(meta.y - b.y, meta.x - b.x);
+    b.v *= Math.min(1.6, 0.8 + e.noche * 0.08);
+    b.xa = b.x; b.ya = b.y; b.ra = b.rumbo;
+    e.barcos.push(b);
+  }
+
+  // Con luz, el timonel tantea rumbos en abanico y toma el libre que menos lo aparta de su puerto.
+  function rumboSeguro(b) {
+    const p = puertos[b.destino], falta = Math.hypot(p.x - b.x, p.y - b.y), vista = Math.min(falta, 80 + 70 / b.giro);
+    const directo = Math.atan2(p.y - b.y, p.x - b.x), obstaculos = e.rocas.concat(islote);
+    let mejor = b.rumbo, menor = Infinity;
+    for (let i = -17; i <= 17; i++) {
+      const a = directo + i * 0.18, cos = Math.cos(a), sen = Math.sin(a);
+      let libre = vista;
+      for (const o of obstaculos) {
+        const ox = o.x - b.x, oy = o.y - b.y, r = o.r + b.r + 7, avance = ox * cos + oy * sen, d2 = ox * ox + oy * oy;
+        if (avance <= 0) continue;
+        const hueco = r * r - (d2 - avance * avance);
+        if (hueco > 0) libre = Math.min(libre, Math.max(0, avance - Math.sqrt(hueco)));
+      }
+      const coste = Math.abs(i) * 0.18 + Math.abs(giroCorto(a - b.rumbo)) * 0.4 + (1 - libre / vista) * 6;
+      if (coste < menor) { menor = coste; mejor = a; }
+    }
+    return mejor;
+  }
+
+  const alumbrado = (b) => {
+    if (e.destello > 0) return true;
+    const dx = b.x - lampara.x, dy = b.y - lampara.y, d = Math.hypot(dx, dy);
+    if (d > ALCANCE || Math.abs(giroCorto(Math.atan2(dy, dx) - e.haz)) > ANCHO_HAZ + b.r / Math.max(40, d)) return false;
+    return d < 190 || !e.nieblas.some((n) => Math.hypot(n.x - b.x, (n.y - b.y) * 1.5) < n.r);
+  };
+
+  // ============================================================ un paso de la simulación (siempre dura lo mismo)
+  const teclas = new Set();
+  let puntero = null;
+  function avanzar() {
+    e.t += PASO;
+    e.hazAntes = e.haz;
+    const mano = (teclas.has('ArrowRight') || teclas.has('d') ? 1 : 0) - (teclas.has('ArrowLeft') || teclas.has('a') ? 1 : 0);
+    if (mano) { puntero = null; e.impulso = limitar(e.impulso + mano * 11 * PASO, -2.9, 2.9); }
+    else e.impulso *= 0.82;
+    if (puntero) e.haz += limitar(giroCorto(Math.atan2(puntero.y - lampara.y, puntero.x - lampara.x) - e.haz), -4.4 * PASO, 4.4 * PASO);
+    else e.haz += e.impulso * PASO;
+    e.destello = Math.max(0, e.destello - PASO);
+    e.tregua = Math.max(0, e.tregua - PASO);
+
+    if (e.porSalir > 0 && !e.tregua && (e.proximo -= PASO) <= 0) {
+      botar();
+      e.porSalir--;
+      e.proximo = Math.max(1.6, 6.6 - e.noche * 0.62) * entre(0.8, 1.2);
+    }
+    for (const n of e.nieblas) { n.x += n.v * PASO; if (n.x - n.r > W) n.x = -n.r; }
+
+    for (const b of e.barcos) {
+      b.xa = b.x; b.ya = b.y; b.ra = b.rumbo;
+      const si = alumbrado(b);
+      b.luz += ((si ? 1 : 0) - b.luz) * 0.12;
+      b.guia = si ? Math.max(0.6, 2.3 - e.noche * 0.25) : Math.max(0, b.guia - PASO);
+      if (b.guia > 0) b.rumbo += limitar(giroCorto(rumboSeguro(b) - b.rumbo), -b.giro * PASO, b.giro * PASO);
+      else b.rumbo += Math.sin(e.t * 0.7 + b.fase) * (b.tipo === 'velero' ? 0.17 : 0.08) * PASO;
+      const cos = Math.cos(b.rumbo), sen = Math.sin(b.rumbo);
+      b.x += cos * b.v * PASO;
+      b.y += sen * b.v * PASO;
+      if ((b.marca += PASO) > 0.16) { b.marca = 0; b.estela.push(b.x - cos * b.largo / 2, b.y - sen * b.largo / 2); if (b.estela.length > 28) b.estela.splice(0, 2); }
+
+      b.peligro = false;
+      for (const o of e.rocas.concat(islote)) {
+        const ox = o.x - b.x, oy = o.y - b.y, d = Math.hypot(ox, oy);
+        if (d < o.r * 0.92 + b.r * 0.7) { hundir(b); break; }
+        const avance = limitar(ox * cos + oy * sen, 0, b.v * 2.6);
+        if (Math.hypot(ox - cos * avance, oy - sen * avance) < o.r + b.r * 0.8) b.peligro = true;
+      }
+      if (b.fuera) continue;
+      const p = puertos[b.destino];
+      if (Math.hypot(p.x - b.x, p.y - b.y) < 34) arribar(b, p);
+      else if (b.x < -70 || b.x > W + 70 || b.y > H + 50 || b.y < -90) { b.fuera = true; e.seguidos = 0; decir(limitar(b.x, 60, W - 60), limitar(b.y, 40, H - 30), 'se perdió', '#9db4bc'); }
+    }
+    e.barcos = e.barcos.filter((b) => !b.fuera);
+    e.restos = e.restos.filter((r) => (r.t += PASO) < 1.8);
+    e.textos = e.textos.filter((t) => (t.t += PASO) < 1.5);
+    if (!e.porSalir && !e.barcos.length && e.vidas > 0) otraNoche();
+  }
+  const decir = (x, y, texto, color) => e.textos.push({ x, y, texto, color, t: 0 });
+  function arribar(b, p) {
+    b.fuera = true;
+    e.salvados++;
+    e.seguidos++;
+    const m = multiplicador(), suma = b.puntos * m;
+    e.puntos += suma;
+    decir(limitar(p.x, 70, W - 70), p.y - 34, m > 1 ? `+${b.puntos} ×${m}` : `+${suma}`, '#ffe08a');
+  }
+  function hundir(b) {
+    b.fuera = true;
+    e.vidas--;
+    e.seguidos = 0;
+    e.restos.push({ x: b.x, y: b.y, t: 0 });
+    decir(b.x, b.y - 26, 'naufragio', '#ff8d78');
+    if (e.vidas <= 0) terminar();
+  }
+  function bengala() {
+    if (fase !== 'jugando' || !e.bengalas || e.destello > 0) return;
+    e.bengalas--;
+    e.destello = 1.7;
+  }
+
+  // ============================================================ dibujo
+  let oscura, clara, k = 1;
+  const capa = () => { const l = document.createElement('canvas'); l.width = lienzo.width; l.height = lienzo.height; const x = l.getContext('2d'); x.scale(k, k); return [l, x]; };
+  const mezcla = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+  const tinta = ([r, g, b], a) => `rgba(${r},${g},${b},${a})`;
+  const poligono = (x, roca, f) => {
+    x.beginPath();
+    roca.forma.forEach(([a, r], i) => x[i ? 'lineTo' : 'moveTo'](roca.x + Math.cos(a) * r * roca.r * f, roca.y + Math.sin(a) * r * roca.r * f));
+    x.closePath();
+  };
+
+  // El mar se pinta dos veces, a oscuras y alumbrado; el haz deja ver la segunda a través de la primera.
+  function pintarFondos() {
+    const guardada = semilla;
+    semilla = 77;
+    const olas = Array.from({ length: Math.round(W * H / 2300) }, () => [azar() * W, azar() * H, 5 + azar() * 9]);
+    semilla = guardada;
+    [oscura, clara] = [false, true].map((luz) => {
+      const [l, x] = capa();
+      const g = x.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, luz ? '#1a5a70' : '#05141f');
+      g.addColorStop(1, luz ? '#2f8193' : '#0a2838');
+      x.fillStyle = g;
+      x.fillRect(0, 0, W, H);
+      x.lineWidth = 1.3;
+      x.lineCap = 'round';
+      x.strokeStyle = luz ? 'rgba(214,244,244,.42)' : 'rgba(96,150,170,.2)';
+      x.beginPath();
+      for (const [ox, oy, l2] of olas) { x.moveTo(ox, oy); x.quadraticCurveTo(ox + l2 / 2, oy - 4, ox + l2, oy); x.quadraticCurveTo(ox + l2 * 1.5, oy + 4, ox + l2 * 2, oy); }
+      x.stroke();
+      for (const r of e.rocas) {
+        x.fillStyle = luz ? 'rgba(232,250,248,.5)' : 'rgba(110,160,178,.13)';
+        poligono(x, r, 1.34); x.fill();
+        x.fillStyle = luz ? 'rgba(232,250,248,.75)' : 'rgba(110,160,178,.16)';
+        poligono(x, r, 1.17); x.fill();
+        x.fillStyle = luz ? '#4d5d63' : '#0c1c27';
+        poligono(x, r, 1); x.fill();
+        x.fillStyle = luz ? '#8b9a9b' : '#13293680';
+        x.beginPath();
+        x.moveTo(r.x + r.r * 0.16, r.y + r.r * 0.22);
+        r.forma.slice(0, 5).forEach(([a, f]) => x.lineTo(r.x + Math.cos(a + Math.PI * 0.95) * f * r.r * 0.86, r.y + Math.sin(a + Math.PI * 0.95) * f * r.r * 0.86));
+        x.closePath(); x.fill();
+      }
+      costa(x, luz);
+      return l;
+    });
+  }
+  function costa(x, luz) {
+    for (const lado of [1, -1]) {
+      x.save();
+      if (lado < 0) { x.translate(W, 0); x.scale(-1, 1); }
+      const u = W * 0.01, y0 = H * 0.8;
+      x.fillStyle = luz ? 'rgba(232,250,248,.5)' : 'rgba(110,160,178,.13)';
+      x.beginPath(); x.moveTo(0, y0 - 12); x.quadraticCurveTo(u * 7, y0 + 4, u * 6, H * 0.94); x.quadraticCurveTo(u * 20, H * 0.94, u * 26, H); x.lineTo(0, H); x.fill();
+      x.fillStyle = luz ? '#3f5a48' : '#0a1a20';
+      x.beginPath(); x.moveTo(0, y0); x.quadraticCurveTo(u * 5.4, y0 + 14, u * 4.6, H * 0.955); x.quadraticCurveTo(u * 18, H * 0.955, u * 23, H); x.lineTo(0, H); x.fill();
+      x.strokeStyle = luz ? '#b6a27c' : '#1a2c33';
+      x.lineWidth = 6;
+      x.beginPath(); x.moveTo(u * 4, H * 0.945); x.lineTo(u * 7.6, H * 0.905); x.stroke();
+      x.fillStyle = '#ffd98a';
+      for (const [a, b] of [[1, 0.86], [2.3, 0.9], [1.2, 0.93], [3, 0.96], [6, 0.975], [9.5, 0.985], [4.6, 0.988]]) x.fillRect(u * a, H * b, 3.4, 3.4);
+      x.restore();
+    }
+  }
+  const sector = (x, a, medio, radio) => { x.beginPath(); x.moveTo(lampara.x, lampara.y); x.arc(lampara.x, lampara.y, radio, a - medio, a + medio); x.closePath(); };
+  const halo = (x, y, r, color, a) => {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, tinta(color, a));
+    g.addColorStop(1, tinta(color, 0));
+    c.fillStyle = g;
+    c.fillRect(x - r, y - r, r * 2, r * 2);
+  };
+
+  function dibujarBarco(b, f) {
+    const x = b.xa + (b.x - b.xa) * f, y = b.ya + (b.y - b.ya) * f, L = b.largo, A = b.ancho, p = puertos[b.destino].color;
+    c.strokeStyle = `rgba(214,240,244,${0.1 + b.luz * 0.35})`;
+    c.lineWidth = 1.5;
+    c.beginPath();
+    for (let i = 0; i < b.estela.length; i += 2) c[i ? 'lineTo' : 'moveTo'](b.estela[i], b.estela[i + 1]);
+    c.stroke();
+    c.save();
+    c.translate(x, y);
+    c.rotate(b.ra + (b.rumbo - b.ra) * f);
+    c.fillStyle = mezcla([34, 56, 68], [246, 241, 228], b.luz);
+    c.beginPath();
+    c.moveTo(L * 0.54, 0);
+    c.quadraticCurveTo(L * 0.2, -A * 0.62, -L * 0.42, -A * 0.46);
+    c.quadraticCurveTo(-L * 0.52, 0, -L * 0.42, A * 0.46);
+    c.quadraticCurveTo(L * 0.2, A * 0.62, L * 0.54, 0);
+    c.fill();
+    c.fillStyle = mezcla([22, 40, 50], p, b.luz);
+    if (b.tipo === 'velero') {
+      c.beginPath(); c.moveTo(L * 0.34, 0); c.quadraticCurveTo(0, -A * 1.25, -L * 0.3, -A * 0.75); c.lineTo(-L * 0.12, 0); c.fill();
+    } else if (b.tipo === 'mercante') {
+      for (let i = 0; i < 3; i++) c.fillRect(L * (0.2 - i * 0.18), -A * 0.3, L * 0.14, A * 0.6);
+      c.fillStyle = mezcla([22, 40, 50], [90, 104, 112], b.luz);
+      c.fillRect(-L * 0.38, -A * 0.34, L * 0.12, A * 0.68);
+    } else c.fillRect(-L * 0.24, -A * 0.28, L * 0.24, A * 0.56);
+    c.restore();
+    c.globalCompositeOperation = 'lighter';
+    halo(x, y, 17, p, 0.55);
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = tinta(p, 1);
+    c.beginPath(); c.arc(x, y, 2.4, 0, TAU); c.fill();
+    if (b.peligro && b.luz < 0.5 && Math.sin(e.t * 11) > -0.35) {
+      c.strokeStyle = '#ffb3a3';
+      c.lineWidth = 1.8;
+      c.beginPath(); c.arc(x, y, b.r + 12, 0, TAU); c.stroke();
+    }
+  }
+  function dibujarFaro() {
+    const { x, y } = lampara;
+    c.globalCompositeOperation = 'lighter';
+    halo(x, y, 66, [255, 226, 150], 0.6);
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = 'rgba(180,220,226,.28)';
+    c.beginPath(); c.ellipse(x, y + 63, 58, 25, 0, 0, TAU); c.fill();
+    c.fillStyle = '#1a2f3a';
+    c.beginPath(); c.ellipse(x, y + 60, 48, 19, 0, 0, TAU); c.fill();
+    c.fillStyle = '#28434f';
+    c.beginPath(); c.ellipse(x - 5, y + 56, 34, 12, 0, 0, TAU); c.fill();
+    const g = c.createLinearGradient(x - 14, 0, x + 14, 0);
+    g.addColorStop(0, '#fff3da'); g.addColorStop(1, '#8d8f8d');
+    const cuerpo = (y1, y2) => { const m = (v) => 7.5 + (v - 10) / 46 * 5; c.beginPath(); c.moveTo(x - m(y1), y + y1); c.lineTo(x + m(y1), y + y1); c.lineTo(x + m(y2), y + y2); c.lineTo(x - m(y2), y + y2); c.fill(); };
+    c.fillStyle = g; cuerpo(10, 56);
+    c.fillStyle = '#c4432e'; cuerpo(19, 29); cuerpo(39, 49);
+    c.fillStyle = '#0d1f2a'; c.fillRect(x - 11, y + 7, 22, 4);
+    c.fillStyle = '#fff6d6'; c.fillRect(x - 6, y - 6, 12, 13);
+    c.fillStyle = '#a8351f'; c.beginPath(); c.arc(x, y - 6, 8.5, Math.PI, TAU); c.fill();
+    c.globalCompositeOperation = 'lighter';
+    halo(x, y, 24, [255, 236, 180], 0.9);
+    c.globalCompositeOperation = 'source-over';
+  }
+
+  function dibujar(f) {
+    const a = e.hazAntes + giroCorto(e.haz - e.hazAntes) * f;
+    c.setTransform(k, 0, 0, k, 0, 0);
+    c.drawImage(oscura, 0, 0, W, H);
+    for (const [medio, alfa] of [[ANCHO_HAZ, 0.5], [ANCHO_HAZ * 0.8, 0.45], [ANCHO_HAZ * 0.5, 0.35]]) {
+      c.save();
+      sector(c, a, medio, ALCANCE);
+      c.clip();
+      c.globalAlpha = alfa;
+      c.drawImage(clara, 0, 0, W, H);
+      c.restore();
+    }
+    if (e.destello > 0) { c.globalAlpha = Math.min(1, e.destello) * 0.85; c.drawImage(clara, 0, 0, W, H); c.globalAlpha = 1; }
+
+    c.globalCompositeOperation = 'lighter';
+    const g = c.createRadialGradient(lampara.x, lampara.y, 6, lampara.x, lampara.y, ALCANCE);
+    g.addColorStop(0, 'rgba(255,222,160,.8)');
+    g.addColorStop(0.18, 'rgba(255,176,96,.42)');
+    g.addColorStop(0.6, 'rgba(255,160,84,.2)');
+    g.addColorStop(1, 'rgba(255,160,84,.03)');
+    c.fillStyle = g;
+    sector(c, a, ANCHO_HAZ, ALCANCE); c.fill();
+    sector(c, a, ANCHO_HAZ * 0.55, ALCANCE); c.fill();
+    for (const p of Object.values(puertos)) halo(p.x, p.y, 46, p.color, 0.5 + 0.18 * Math.sin(e.t * 2.4 + p.x));
+    c.globalCompositeOperation = 'source-over';
+    for (const p of Object.values(puertos)) { c.fillStyle = tinta(p.color, 1); c.beginPath(); c.arc(p.x, p.y, 5, 0, TAU); c.fill(); }
+
+    for (const b of e.barcos) dibujarBarco(b, f);
+    for (const n of e.nieblas) {
+      c.save();
+      c.translate(n.x, n.y);
+      c.scale(1, 0.66);
+      const h = c.createRadialGradient(0, 0, n.r * 0.2, 0, 0, n.r * 1.15);
+      h.addColorStop(0, 'rgba(150,172,182,.5)'); h.addColorStop(0.7, 'rgba(150,172,182,.3)'); h.addColorStop(1, 'rgba(150,172,182,0)');
+      c.fillStyle = h;
+      c.beginPath(); c.arc(0, 0, n.r * 1.15, 0, TAU); c.fill();
+      c.restore();
+    }
+    dibujarFaro();
+    for (const r of e.restos) {
+      const q = r.t / 1.8;
+      c.strokeStyle = `rgba(255,190,170,${0.8 * (1 - q)})`;
+      c.lineWidth = 2;
+      for (const d of [0, 0.25]) if (q > d) { c.beginPath(); c.arc(r.x, r.y, 6 + (q - d) * 58, 0, TAU); c.stroke(); }
+      c.fillStyle = `rgba(222,200,160,${1 - q})`;
+      for (let i = 0; i < 5; i++) { c.save(); c.translate(r.x + Math.cos(i * 1.3) * q * 26, r.y + Math.sin(i * 1.3) * q * 26); c.rotate(i + q * 2); c.fillRect(-6, -1.5, 12, 3); c.restore(); }
+    }
+    c.textAlign = 'center';
+    c.textBaseline = 'alphabetic';
+    c.font = '700 17px "Helvetica Neue", Helvetica, Arial, sans-serif';
+    for (const t of e.textos) { c.globalAlpha = Math.min(1, (1.5 - t.t) * 2); c.fillStyle = t.color; c.fillText(t.texto, t.x, t.y - t.t * 20); }
+    c.globalAlpha = 1;
+    if (e.tregua > 0 && fase === 'jugando') {
+      c.globalAlpha = Math.min(1, e.tregua * 1.4, (2.6 - e.tregua) * 3);
+      c.fillStyle = '#fff4d0';
+      c.font = 'italic 46px Georgia, serif';
+      c.fillText(`Noche ${e.noche}`, W / 2, H * 0.3);
+      c.font = '17px "Helvetica Neue", Helvetica, Arial, sans-serif';
+      c.fillText(e.noche === 3 ? `${e.porSalir} barcos, y entra niebla` : `${e.porSalir} barcos por llegar`, W / 2, H * 0.3 + 32);
+      c.globalAlpha = 1;
+    }
+  }
+
+  // ============================================================ marcador y fases
+  const previo = {};
+  const poner = (id, v) => { if (previo[id] !== v) { previo[id] = v; $(id).textContent = v; } };
+  function marcar() {
+    poner('puntos', String(e.puntos));
+    poner('racha', '×' + multiplicador());
+    poner('noche', String(e.noche));
+    for (const [id, n, rotulo] of [['vidas', Math.max(0, e.vidas), 'barcos de margen'], ['bengalas', e.bengalas, 'bengalas']]) {
+      if (previo[id] === n) continue;
+      previo[id] = n;
+      [...$(id).children].forEach((i, j) => i.classList.toggle('gastada', j >= n));
+      $(id).setAttribute('aria-label', `${n} ${rotulo}`);
+    }
+  }
+  const RECORD = 'faro.arribada';
+  const record = (v) => { try { if (v !== undefined) localStorage.setItem(RECORD, String(v)); return Number(localStorage.getItem(RECORD)) || 0; } catch { return 0; } };
+
+  let fase = 'portada';
+  const mostrar = (titulo, texto, boton, conMandos) => {
+    $('titulo').textContent = titulo;
+    $('texto').textContent = texto;
+    $('mandos').hidden = !conMandos;
+    $('empezar').textContent = boton;
+    $('cartel').hidden = false;
+  };
+  function empezar() {
+    if (fase !== 'pausa') { reiniciar(); acumulado = 0; }
+    fase = 'jugando';
+    $('cartel').hidden = true;
+    antes = null;
+    marcar();
+    requestAnimationFrame(bucle);
+  }
+  function pausar() {
+    if (fase !== 'jugando') return;
+    fase = 'pausa';
+    teclas.clear();
+    mostrar('En pausa', 'La bahía espera, pero no toda la noche.', 'Seguir', true);
+  }
+  function terminar() {
+    fase = 'fin';
+    const mejor = record(), nuevo = e.puntos > mejor;
+    if (nuevo) record(e.puntos);
+    const barcos = e.salvados === 1 ? 'Un barco llegó' : `${e.salvados || 'Ningún'} ${e.salvados ? 'barcos llegaron' : 'barco llegó'}`;
+    mostrar('Fin de la guardia', `${barcos} a puerto y hay ${e.puntos} puntos en el diario. ${nuevo ? 'Es tu mejor noche.' : `Tu mejor noche: ${mejor}.`}`, 'Otra guardia', false);
+    setTimeout(() => $('empezar').focus({ preventScroll: true }), 400);
+  }
+
+  // Bucle con paso fijo: se simula a sesenta pasos por segundo pinte la pantalla a lo que pinte.
+  let antes = null, acumulado = 0;
+  function bucle(ahora) {
+    if (antes !== null) acumulado += Math.min(0.2, (ahora - antes) / 1000);
+    antes = ahora;
+    while (acumulado >= PASO && fase === 'jugando') { avanzar(); acumulado -= PASO; }
+    dibujar(limitar(acumulado / PASO, 0, 1));
+    marcar();
+    if (fase === 'jugando') requestAnimationFrame(bucle);
+  }
+
+  // ============================================================ mandos
+  const enMundo = (ev) => { const r = lienzo.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * W, y: (ev.clientY - r.top) / r.height * H }; };
+  lienzo.addEventListener('pointermove', (ev) => { puntero = enMundo(ev); });
+  lienzo.addEventListener('pointerdown', (ev) => { puntero = enMundo(ev); if (ev.pointerType === 'mouse') bengala(); });
+  $('empezar').addEventListener('click', empezar);
+  $('tirar').addEventListener('click', bengala);
+  addEventListener('keydown', (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const tecla = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
+    if (tecla === 'p' || tecla === 'Escape') { if (fase === 'jugando') pausar(); else if (fase === 'pausa') empezar(); return; }
+    if (fase !== 'jugando') return;
+    if (tecla === ' ') { ev.preventDefault(); if (!ev.repeat) bengala(); return; }
+    if (/^(Arrow(Left|Right)|[ad])$/.test(tecla)) { ev.preventDefault(); teclas.add(tecla); }
+  });
+  addEventListener('keyup', (ev) => teclas.delete(ev.key.length === 1 ? ev.key.toLowerCase() : ev.key));
+  addEventListener('blur', pausar);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });
+
+  function ajustar() {
+    const [w0, h0] = [W, H];
+    medir();
+    const ancho = lienzo.clientWidth || W;
+    k = ancho * Math.min(2, window.devicePixelRatio || 1) / W;
+    lienzo.width = Math.round(W * k);
+    lienzo.height = Math.round(H * k);
+    return w0 !== W || h0 !== H;
+  }
+  // La portada es una escena preparada, siempre la misma.
+  function portada() {
+    fase = 'portada';
+    reiniciar();
+    const posar = (tipo, x, y, rumbo, destino, luz, peligro) => {
+      const b = { tipo, ...TIPOS[tipo], destino, luz, peligro, x: x * W, y: y * H, rumbo, estela: [] };
+      for (let i = 13; i >= 0; i--) { const a = rumbo - i * 0.035 * (luz ? 1.6 : 0.2), d = b.largo / 2 + i * 7; b.estela.push(b.x - Math.cos(a) * d, b.y - Math.sin(a) * d); }
+      b.xa = b.x; b.ya = b.y; b.ra = rumbo;
+      e.barcos.push(b);
+    };
+    const alto = W < H, diana = e.rocas.filter((r) => r.x > W * 0.55).sort((a, b) => a.y - b.y)[0];
+    e.haz = e.hazAntes = Math.atan2(diana.y - lampara.y, diana.x - lampara.x) - 0.03;
+    const lejos = (d) => [(lampara.x + Math.cos(e.haz) * d) / W, (lampara.y + Math.sin(e.haz) * d) / H];
+    posar('velero', ...lejos(Math.hypot(diana.y - lampara.y, diana.x - lampara.x) + 92), 0.9, 'verde', 1);
+    posar('pesquero', ...lejos(alto ? 120 : 175), 0.35, 'verde', 1);
+    posar('mercante', 0.4, 0.13, 1.9, 'rojo', 0);
+    posar('pesquero', 0.93, alto ? 0.24 : 0.3, 2.5, 'verde', 0, true);
+    posar('velero', 0.12, 0.3, 0.7, 'rojo', 0);
+    e.t = 0.1;
+    dibujar(1);
+    marcar();
+  }
+  let espera = 0;
+  addEventListener('resize', () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      const otra = ajustar();
+      if (otra || fase === 'portada') { portada(); mostrar('Que lleguen todos', $('texto').textContent, 'Encender el faro', true); } else { pintarFondos(); dibujar(1); }
+    }, 100);
+  });
+
+  ajustar();
+  portada();
+
+  // Para las pruebas: avanza la partida sin esperar al reloj y resume su estado.
+  window.juego = {
+    empezar, bengala, estado: e,
+    apuntar(x, y) { puntero = { x, y }; },
+    avanzar(pasos, conDibujo = true) { for (let i = 0; i < pasos && fase === 'jugando'; i++) avanzar(); if (conDibujo) { dibujar(1); marcar(); } return { fase, noche: e.noche, puntos: e.puntos, vidas: e.vidas, salvados: e.salvados, barcos: e.barcos.length }; },
+  };
+})();
+</script>
+</body>
+</html>

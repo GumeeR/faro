@@ -1,0 +1,64 @@
+//! Cuánto se ha desplazado cada caja con barra.
+
+use faro_base::hash::HashMap;
+use std::sync::{Mutex, MutexGuard, PoisonError};
+
+use faro_base::{Lu, Point};
+use faro_dom::{NodeId, NodeMap};
+
+use crate::tree::BoxId;
+
+/// Cuánto se ha desplazado cada caja con barra.
+///
+/// Va por nodo y no por caja para sobrevivir a la siguiente maquetación. El de la ventana va con el nodo del documento.
+#[derive(Clone, Debug, Default)]
+pub struct ScrollOffsets {
+    offsets: NodeMap<Point<Lu>>,
+    stuck: StuckCache,
+}
+
+impl ScrollOffsets {
+    /// El desplazamiento guardado de un nodo, sin comprobar si todavía es posible.
+    pub fn get(&self, node: NodeId) -> Point<Lu> {
+        self.offsets.get(node).copied().unwrap_or_default()
+    }
+
+    /// Guarda el desplazamiento de un nodo.
+    pub fn set(&mut self, node: NodeId, offset: Point<Lu>) {
+        self.stuck = StuckCache::default();
+        if offset == Point::default() {
+            self.offsets.remove(node);
+        } else {
+            self.offsets.insert(node, offset);
+        }
+    }
+
+    /// Lo que ya se sabe de las cajas `sticky` de un árbol con estos desplazamientos.
+    pub(crate) fn stuck(&self, tree: u64) -> MutexGuard<'_, Stuck> {
+        // Si alguien falló con esto en la mano, lo apuntado hasta entonces sigue siendo cierto.
+        let mut stuck = self.stuck.0.lock().unwrap_or_else(PoisonError::into_inner);
+        if stuck.tree != tree {
+            *stuck = Stuck { tree, offsets: HashMap::default() };
+        }
+        stuck
+    }
+}
+
+/// Cuánto se mueve cada caja `sticky` por la que ya se ha preguntado. Depende de las que la contienen, y al pintar o al buscar qué hay bajo el
+/// ratón se pregunta por todas: sin apuntarlo, con unos cientos anidadas no se acababa.
+#[derive(Debug, Default)]
+pub(crate) struct Stuck {
+    /// El árbol del que son: ver [`LayoutTree::serial`](crate::LayoutTree).
+    tree: u64,
+    pub offsets: HashMap<BoxId, Point<Lu>>,
+}
+
+#[derive(Debug, Default)]
+struct StuckCache(Mutex<Stuck>);
+
+impl Clone for StuckCache {
+    /// La copia empieza sin saber nada.
+    fn clone(&self) -> StuckCache {
+        StuckCache::default()
+    }
+}

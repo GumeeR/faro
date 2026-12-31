@@ -1,0 +1,34 @@
+indexOf ["la"] 0
+indexOf ["la",1] 16
+indexOf ["la",-5] 0
+indexOf ["zz"] -1
+indexOf [""] 0
+indexOf ["",100] 25
+indexOf ["la","3"] 16
+lastIndexOf ["la"] 23
+lastIndexOf ["la",20] 16
+lastIndexOf ["la",0] 0
+lastIndexOf ["la",-1] 0
+lastIndexOf [""] 25
+lastIndexOf ["",3] 3
+lastIndexOf ["la",null] 23
+includes ["azul"] true
+includes ["azul",9] false
+includes [""] true
+startsWith ["la"] true
+startsWith ["casa",3] true
+startsWith ["",99] true
+endsWith ["abuela"] true
+endsWith ["azul",12] true
+endsWith [""] true
+at [0] l
+at [-1] a
+at [99] undefined
+charAt [3] c
+charAt [-1] 
+charCodeAt [3] 99
+charCodeAt [99] NaN
+codePointAt [3] 99
+codePointAt [99] undefined
+0 true 1 0 0 0 1 4 2 0 -1
+100000 99998 99998 1 false 15000

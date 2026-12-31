@@ -1,0 +1,34 @@
+all sí [ 'a', 'b', 'c' ]
+all vacío sí []
+all falla no mal
+all texto sí [ 'a', 'b' ]
+all no iterable no TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+all sin nada no TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+allSettled sí [
+  { status: 'fulfilled', value: 1 },
+  { status: 'rejected', reason: 'x' },
+  { status: 'fulfilled', value: 3 }
+]
+race sí rápida
+race falla no rápida
+any sí bien
+any falla no [ 'All promises were rejected', [ 'x', 'y' ] ]
+any vacío no [ 'All promises were rejected', [] ]
+all con thenable sí [ 't' ]
+all con iterador que falla no iter
+cerrado
+resolve que lanza no resolve
+true true
+de subclase sí [ 1 ]
+[
+  [ 'sí', [ 1, 2 ] ],
+  [ 'sí', 7 ],
+  [ 'sí', 7 ],
+  [ 'sí', [ [Object] ] ],
+  [ 'sí', 9 ],
+  [ 'sí', 9 ]
+]
+TypeError Promise resolve or reject function is not callable
+TypeError undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+[ 1, 2 ] msg c AggregateError [] true AggregateError: msg
+1000 999 true

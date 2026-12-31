@@ -1,0 +1,34 @@
+true
+objeto true true
+dos true true
+array true true
+cierre true true
+cierre en objeto true true
+Map true true
+clave de Map true true
+Set true true
+valor de WeakMap true true
+WeakMap en su clave true true
+dos WeakMap true true
+Proxy true true
+bind true true
+acceso true true
+clase true true
+instancia true true
+generador true true
+generador sin empezar true true
+promesa pendiente true true
+función asíncrona parada true true
+resolver dentro true true
+promesa cumplida true true
+iterador true true
+ayudante de iterador true true
+error true true
+arguments true true
+prototipo true true
+eval true true
+símbolo true true
+envuelto true true
+largo true true
+registro true true
+referencia true true

@@ -1,0 +1,15 @@
+var let = 1; ({ let }) { let: 1 }
+var let = 1; ({ let: let }) { let: 1 }
+({ let }) { let: 1 }
+var o = { let: 1 }; o.let 1
+var { let } = { let: 5 }; let 5
+({ let } = { let: 6 }); let 6
+({ yield: 1 }) { yield: 1 }
+var yield = 3; ({ yield }) { yield: 3 }
+({ await }) ReferenceError await is not defined
+var await = 2; ({ await }) { await: 2 }
+({ static: 1, implements: 2 }) { static: 1, implements: 2 }
+var static = 4; ({ static }) { static: 4 }
+({ if }) SyntaxError Unexpected token 'if'
+({ enum }) SyntaxError Unexpected reserved word
+"use strict"; ({ let }) SyntaxError Unexpected strict mode reserved word

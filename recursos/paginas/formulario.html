@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impreso F-12</title>
+<meta name="description" content="Todos los controles de formulario, con validación y acuse de recibo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' fill='%23fffdf9' stroke='%23a93f17' stroke-width='2'/%3E%3Cpath d='M8 8h16v5H8z' fill='%23a93f17'/%3E%3Cpath d='M8 18h16M8 23h10' stroke='%23a93f17' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root { --mesa: #37484d; --papel: #fffdf9; --imprenta: #a93f17; --velo: #fcefe6; --letra: #6e2a10; --boli: #1b2f6b; --mal: #b00020; color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 20px 60px; background: var(--mesa); color: var(--letra); font: 14px/1.4 Helvetica, Arial, sans-serif; }
+  .papel { max-width: 940px; margin: 0 auto; padding: 38px 44px 46px; background: var(--papel); box-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 22px 60px rgba(0, 0, 0, .35); }
+
+  /* ------------------------------------------------ membrete */
+  .membrete { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 0 18px; align-items: center; margin-bottom: 20px; }
+  .membrete svg { display: block; width: 74px; height: 74px; }
+  .membrete p { margin: 0; }
+  h1 { margin: 2px 0 0; font-size: 30px; line-height: 1.08; letter-spacing: -.02em; color: var(--imprenta); }
+  .clave { border: 2px solid var(--imprenta); text-align: center; color: var(--imprenta); }
+  .clave b { display: block; padding: 3px 18px 0; font-size: 36px; line-height: 1.1; }
+  .clave span { display: block; padding: 0 10px 4px; font-size: 12px; }
+  .barras { height: 28px; margin: 0 8px 7px; background: repeating-linear-gradient(90deg, var(--imprenta) 0 2px, transparent 2px 3px, var(--imprenta) 3px 4px, transparent 4px 7px, var(--imprenta) 7px 10px, transparent 10px 12px, var(--imprenta) 12px 13px, transparent 13px 16px); }
+  .aviso { margin: 0 0 18px; padding: 9px 13px; background: var(--velo); }
+
+  /* ------------------------------------------------ casillas numeradas */
+  fieldset { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); min-width: 0; margin: 0 0 20px; padding: 0 1px 1px 0; border: 0; }
+  legend { display: block; width: calc(100% + 1px); margin: 0; padding: 6px 12px 7px; background: var(--imprenta); color: #fff; font-size: 16px; font-weight: 700; }
+  .casilla { position: relative; grid-column: span 6; min-width: 0; margin: 0 -1px -1px 0; padding: 5px 11px 9px; border: 1px solid var(--imprenta); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .casilla:focus-within { z-index: 1; background: #fffbe0; outline: 2.5px solid var(--imprenta); outline-offset: -1px; }
+  .rotulo { display: flex; gap: 7px; font-size: 13px; line-height: 1.35; }
+  .n { flex: none; min-width: 19px; height: 17px; margin: 0 0 0 -11px; padding: 0 4px; background: var(--velo); border-right: 1px solid var(--imprenta); border-bottom: 1px solid var(--imprenta); font-size: 11px; line-height: 16px; text-align: center; transform: translateY(-5px); }
+  .obligatorio::after { content: " *"; color: var(--mal); font-weight: 700; }
+  .casilla small { display: block; font-size: 12px; opacity: .85; }
+  .error { margin: 3px 0 0; color: var(--mal); font-size: 13px; font-weight: 700; }
+  .error:empty { display: none; }
+  .con-error { background: #fdeceb; box-shadow: inset 4px 0 0 var(--mal); }
+
+  /* lo que escribe quien rellena va con otra tinta y otra letra */
+  .casilla :is(input, select, textarea) { max-width: 100%; color: var(--boli); font: 16px/1.4 "Courier New", Courier, monospace; font-weight: 700; }
+  .casilla :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select:not([multiple])) { width: 100%; min-height: 30px; padding: 2px 0; border: 0; border-bottom: 1.5px dotted #d49a80; border-radius: 0; background: transparent; }
+  .casilla :is(input, select, textarea):focus { outline: 0; }
+  .casilla ::placeholder { color: #a8816f; opacity: 1; font-weight: 400; }
+  .casilla textarea { display: block; width: 100%; min-height: 106px; padding: 0; border: 0; line-height: 26px; background: repeating-linear-gradient(transparent 0 24.5px, #e6b8a3 24.5px 26px) local; resize: vertical; }
+  .casilla select[multiple] { width: 100%; height: 106px; margin-top: 3px; padding: 2px; border: 1px solid #d49a80; background: transparent; }
+  .casilla input[type="range"] { display: block; width: 100%; margin: 8px 0 0; accent-color: var(--imprenta); }
+  .casilla input[type="color"] { width: 62px; height: 30px; padding: 2px; border: 1px solid #d49a80; background: #fff; vertical-align: middle; }
+  .casilla input[type="file"] { display: block; margin-top: 6px; font: 13px Helvetica, Arial, sans-serif; }
+  .casilla input[type="file"]::file-selector-button { margin-right: 10px; padding: 6px 12px; border: 1px solid var(--imprenta); background: var(--velo); color: var(--letra); font: inherit; }
+  .marcas { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 5px 14px; margin-top: 5px; }
+  .marcas label { display: grid; grid-template-columns: 19px 1fr; gap: 0 8px; align-items: start; font-size: 14.5px; }
+  .casilla :is([type="checkbox"], [type="radio"]) { appearance: none; display: grid; place-items: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--imprenta); background: #fff; }
+  .casilla [type="radio"] { border-radius: 50%; }
+  .casilla [type="checkbox"]:checked::before { content: ""; width: 14px; height: 14px; background: linear-gradient(45deg, transparent 44%, var(--boli) 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, var(--boli) 44% 56%, transparent 56%); }
+  .casilla [type="radio"]:checked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--boli); }
+  .casilla :is([type="checkbox"], [type="radio"]):focus-visible { outline: 2.5px solid var(--boli); outline-offset: 2px; }
+  .linea { display: flex; justify-content: space-between; gap: 10px; }
+  output { color: var(--boli); font: 700 16px "Courier New", Courier, monospace; }
+  .ver { position: absolute; right: 8px; bottom: 10px; padding: 3px 7px; border: 0; background: var(--velo); color: var(--letra); font: inherit; font-size: 12.5px; cursor: pointer; }
+
+  /* ------------------------------------------------ pie del impreso */
+  .presentar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; }
+  .presentar progress { display: block; width: 100%; height: 12px; margin-top: 5px; accent-color: var(--imprenta); }
+  .botones { display: flex; flex-wrap: wrap; gap: 9px; }
+  .botones button { min-height: 42px; padding: 0 17px; border: 1.5px solid var(--imprenta); background: var(--papel); color: var(--letra); font: 700 15px Helvetica, Arial, sans-serif; cursor: pointer; }
+  .botones button:hover { background: var(--velo); }
+  .botones [type="submit"] { background: var(--imprenta); color: #fff; }
+  .botones [type="submit"]:hover { background: #8a3110; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--boli); outline-offset: 2px; }
+  .resumen { margin: 0 0 18px; padding: 13px 17px 15px; border: 2px solid var(--mal); color: var(--mal); }
+  .resumen[hidden] { display: none; }
+  .resumen h2 { margin: 0 0 5px; font-size: 17px; }
+  .resumen ul { margin: 0; padding-left: 20px; }
+  .resumen a { color: inherit; }
+
+  /* ------------------------------------------------ acuse de recibo */
+  dialog { width: min(560px, calc(100vw - 28px)); max-height: calc(100vh - 40px); padding: 26px 30px 28px; border: 0; background: #fff6b8; color: #4b3c06; box-shadow: 0 24px 80px rgba(0, 0, 0, .55); font: 14px/1.45 "Courier New", Courier, monospace; }
+  dialog::backdrop { background: rgba(20, 30, 33, .72); }
+  dialog h2 { margin: 0 0 4px; font: 700 23px/1.1 Helvetica, Arial, sans-serif; }
+  dialog dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 3px 14px; margin: 16px 0 20px; }
+  dialog dt { opacity: .8; }
+  dialog dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+  .sello { position: absolute; top: 20px; right: 22px; padding: 5px 11px; border: 3px double #1f4fa3; color: #1f4fa3; font: 700 15px/1.25 Helvetica, Arial, sans-serif; text-align: center; transform: rotate(7deg); mix-blend-mode: multiply; }
+  dialog button { padding: 9px 18px; border: 0; background: #4b3c06; color: #fff6b8; font: 700 15px Helvetica, Arial, sans-serif; cursor: pointer; }
+  .muestra { display: inline-block; width: 1em; height: 1em; margin-right: .4em; border: 1px solid; vertical-align: -.12em; }
+
+  /* ------------------------------------------------ anexo: los controles tal cual */
+  .anexo { max-width: 940px; margin: 28px auto 0; padding: 26px 44px 34px; background: #fff; color: #000; font: 16px/1.4 "Times New Roman", Times, serif; }
+  .anexo h2 { margin: 0 0 6px; font-size: 24px; }
+  .anexo p { margin: 0 0 14px; }
+  .anexo .marco { overflow-x: auto; }
+  .anexo table { border-collapse: collapse; width: 100%; }
+  .anexo th, .anexo td { padding: 6px 14px 6px 0; border-top: 1px solid #ccc; text-align: left; vertical-align: middle; }
+  .anexo thead th { border: 0; }
+  .fin { max-width: 940px; margin: 18px auto 0; color: #cfdadd; }
+  .fin a { color: #fff; }
+
+  @media (max-width: 760px) {
+    body { padding: 0 0 36px; }
+    .papel { padding: 22px 16px 30px; }
+    .membrete { grid-template-columns: 52px minmax(0, 1fr); gap: 0 12px; }
+    .membrete svg { width: 52px; height: 52px; }
+    h1 { font-size: 24px; }
+    .clave { grid-column: 1 / -1; display: flex; align-items: center; margin-top: 14px; }
+    .clave b { padding: 2px 12px; font-size: 24px; } .clave span { padding: 0 10px 0 0; } .barras { flex: 1; height: 20px; margin: 0 10px 0 2px; }
+    .casilla { grid-column: 1 / -1; }
+    .casilla.media { grid-column: span 6; }
+    .presentar { grid-template-columns: minmax(0, 1fr); }
+    .anexo { padding: 22px 16px 26px; }
+    .fin { padding: 0 16px; }
+    dialog { padding: 20px 18px 22px; }
+    dialog dl { grid-template-columns: minmax(0, 1fr); gap: 0; } dialog dd { margin-bottom: 7px; }
+    .sello { position: static; display: inline-block; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<form class="papel" id="impreso" novalidate>
+  <header class="membrete">
+    <svg viewBox="0 0 74 74" fill="none" stroke="#a93f17" stroke-width="2" aria-hidden="true">
+      <circle cx="37" cy="37" r="35.5"/><circle cx="37" cy="37" r="31" stroke-width="1"/>
+      <path d="M32 56l2-26h6l2 26zM31 30h12M33 30v-7h8v7M32 23l5-5 5 5z" fill="#fcefe6"/><path d="M33 39l8-1M32 48l10-1" stroke-width="4"/>
+      <path d="M30 26l-15-5M30 28H14M44 26l15-5M44 28h16" stroke-width="1.6"/><path d="M13 58q4-4 8 0t8 0 8 0 8 0 8 0 8 0" stroke-width="1.6"/>
+    </svg>
+    <div><p>Servicio de Faros Habitados</p><h1>Solicitud de estancia en un faro</h1></div>
+    <div class="clave"><b>F-12</b><div class="barras"></div><span>temporada de 2027</span></div>
+  </header>
+  <p class="aviso">Rellene con letra clara. Las casillas con asterisco son obligatorias. Es un impreso de demostración: nada de lo que escriba sale de esta página.</p>
+  <div class="resumen" id="resumen" role="alert" tabindex="-1" hidden><h2></h2><ul></ul></div>
+  <input type="hidden" name="modelo" value="F-12">
+
+  <fieldset>
+    <legend>A. Quién viene</legend>
+    <div class="casilla c8"><label class="rotulo" for="nombre"><span class="n">1</span><span class="obligatorio">Nombre y apellidos</span></label><input id="nombre" name="nombre" type="text" required minlength="3" maxlength="80" autocomplete="name" data-falta="Escriba su nombre y apellidos." data-mal="El nombre es demasiado corto."></div>
+    <div class="casilla c4"><label class="rotulo" for="apodo"><span class="n">2</span>Cómo le llaman</label><input id="apodo" name="apodo" type="text" maxlength="30" autocomplete="nickname"></div>
+    <div class="casilla c5"><label class="rotulo" for="correo"><span class="n">3</span><span class="obligatorio">Correo</span></label><input id="correo" name="correo" type="email" required autocomplete="email" placeholder="nombre@casa.example" data-falta="Escriba una dirección de correo." data-mal="Falta algo en la dirección: debe parecerse a nombre@casa.example."></div>
+    <div class="casilla c3 media"><label class="rotulo" for="telefono"><span class="n">4</span>Teléfono</label><input id="telefono" name="telefono" type="tel" pattern="[0-9 +]{9,16}" autocomplete="tel" placeholder="600 000 000" data-mal="Use solo cifras, espacios y el signo más."></div>
+    <div class="casilla c4 media"><label class="rotulo" for="web"><span class="n">5</span>Página web</label><input id="web" name="web" type="url" placeholder="https://" data-mal="La dirección debe empezar por https://."></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>B. Dónde y cuándo</legend>
+    <div class="casilla c5"><label class="rotulo" for="faro"><span class="n">6</span><span class="obligatorio">Faro que solicita</span></label>
+      <select id="faro" name="faro" required data-falta="Elija un faro.">
+        <option value="">Elija uno</option>
+        <optgroup label="En tierra firme"><option>Punta Centella</option><option>Cabo Sorna</option><option>La Hoz</option></optgroup>
+        <optgroup label="En una isla"><option>Islote Mudo</option><option>Peña Cuervo</option><option disabled>Farallón (en obras)</option></optgroup>
+      </select></div>
+    <div class="casilla c4 media"><label class="rotulo" for="llegada"><span class="n">7</span><span class="obligatorio">Día de llegada</span></label><input id="llegada" name="llegada" type="date" required min="2027-03-01" max="2027-10-31" data-falta="Elija un día de llegada." data-mal="La temporada va del 1 de marzo al 31 de octubre de 2027."></div>
+    <div class="casilla c3 media"><label class="rotulo" for="noches"><span class="n">8</span><span class="obligatorio">Noches</span></label><input id="noches" name="noches" type="number" required min="1" max="14" value="3" data-falta="Escriba cuántas noches." data-mal="Entre 1 y 14 noches."></div>
+    <div class="casilla c3"><label class="rotulo" for="barca"><span class="n">9</span>Hora de la barca</label><input id="barca" name="barca" type="time" min="07:00" max="20:00" step="900" value="10:30" data-mal="Hay barca cada cuarto de hora, de 7:00 a 20:00."></div>
+    <div class="casilla c5"><label class="rotulo" for="llamada"><span class="n">10</span>Cuándo le llamamos</label><input id="llamada" name="llamada" type="datetime-local"></div>
+    <div class="casilla c4"><label class="rotulo" for="mes"><span class="n">11</span>Si no hay sitio, otro mes</label><input id="mes" name="mes" type="month" min="2027-03" max="2027-10" data-mal="Elija un mes de la temporada."></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>C. Cómo quiere estar</legend>
+    <div class="casilla c5"><div class="linea"><label class="rotulo" for="personas"><span class="n">12</span>Personas</label><output for="personas" id="v-personas">2</output></div>
+      <input id="personas" name="personas" type="range" min="1" max="6" value="2" list="plazas"><datalist id="plazas"><option value="1"><option value="2"><option value="3"><option value="4"><option value="5"><option value="6"></datalist></div>
+    <div class="casilla c7" role="radiogroup" aria-labelledby="r-cuarto"><div class="rotulo" id="r-cuarto"><span class="n">13</span><span class="obligatorio">Habitación</span></div>
+      <div class="marcas">
+        <label><input type="radio" name="cuarto" value="Mar" required data-falta="Elija una habitación."> <span>Al mar</span></label>
+        <label><input type="radio" name="cuarto" value="Tierra"> <span>A tierra</span></label>
+        <label><input type="radio" name="cuarto" value="Linterna"> <span>En la linterna<small>dos personas</small></span></label>
+      </div></div>
+    <div class="casilla c5"><label class="rotulo" for="sabe"><span class="n">14</span>Qué sabe hacer (varias, si las hay)</label>
+      <select id="sabe" name="sabe" multiple><option>Cocinar</option><option>Hacer nudos</option><option>Tocar la guitarra</option><option>Contar historias</option><option>Estar en silencio</option></select></div>
+    <div class="casilla c7" role="group" aria-labelledby="r-pide"><div class="rotulo" id="r-pide"><span class="n">15</span>Necesitará</div>
+      <div class="marcas">
+        <label><input type="checkbox" name="pide" value="Mantas" checked> <span>Más mantas</span></label>
+        <label><input type="checkbox" name="pide" value="Leña"> <span>Leña</span></label>
+        <label><input type="checkbox" name="pide" value="Velas"> <span>Velas</span></label>
+        <label><input type="checkbox" name="pide" value="Tapones"> <span>Tapones para la sirena</span></label>
+      </div></div>
+    <div class="casilla c4 media"><label class="rotulo" for="manta"><span class="n">16</span>Color de la manta</label><input id="manta" name="manta" type="color" value="#c8553d"></div>
+    <div class="casilla c4 media"><label class="rotulo" for="cena"><span class="n">17</span>Cena de bienvenida</label><input id="cena" name="cena" type="text" list="cenas" placeholder="Escriba o elija"><datalist id="cenas"><option value="Sopa de pescado"><option value="Tortilla"><option value="Lentejas"></datalist></div>
+    <div class="casilla c4"><label class="rotulo" for="seña"><span class="n">18</span>Contraseña para la llave</label><input id="seña" name="seña" type="password" minlength="6" autocomplete="new-password" data-mal="Al menos seis letras. Invéntela, no use una suya."><button type="button" class="ver" aria-pressed="false">Ver</button></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>D. Motivos y firma</legend>
+    <div class="casilla c8"><div class="linea"><label class="rotulo" for="motivo"><span class="n">19</span><span class="obligatorio">Por qué quiere venir</span></label><small><span id="van">0</span> de 300</small></div>
+      <textarea id="motivo" name="motivo" rows="4" required minlength="30" maxlength="300" data-falta="Cuente en un par de frases por qué quiere venir." data-mal="Un poco más: al menos treinta letras."></textarea></div>
+    <div class="casilla c4"><label class="rotulo" for="equipaje"><span class="n">20</span>Foto del equipaje</label><input id="equipaje" name="equipaje" type="file" accept="image/*"><small>Un bulto por persona.</small></div>
+    <div class="casilla c12"><div class="marcas"><label style="grid-column: 1 / -1"><input type="checkbox" id="normas" name="normas" value="Sí" required data-falta="Tiene que aceptar las normas de la casa."> <span class="obligatorio">He leído las normas de la casa: no se toca la óptica y se friega lo que se ensucia.</span></label></div></div>
+  </fieldset>
+
+  <div class="presentar">
+    <label>Impreso relleno: <output id="cuenta">0 de 0</output> obligatorias<progress id="avance" max="7" value="0"></progress></label>
+    <div class="botones"><button type="submit">Presentar</button><button type="button" id="ejemplo">Rellenar un ejemplo</button><button type="reset">Borrar</button></div>
+  </div>
+</form>
+
+<dialog id="acuse" aria-labelledby="t-acuse"><div class="sello">REGISTRO<br>de entrada</div><h2 id="t-acuse">Acuse de recibo</h2><div id="numero"></div><dl></dl><form method="dialog"><button>Cerrar</button></form></dialog>
+
+<section class="anexo">
+  <h2>Anexo. Los mismos controles, sin vestir</h2>
+  <p>Así los pinta el navegador cuando la página no dice nada. Sirve para comparar.</p>
+  <div class="marco"><table>
+    <thead><tr><th>Control</th><th>Normal</th><th>Desactivado</th></tr></thead>
+    <tbody>
+      <tr><th>Texto</th><td><input value="Faro"></td><td><input value="Faro" disabled></td></tr>
+      <tr><th>Con ejemplo</th><td><input placeholder="Escriba aquí"></td><td><input placeholder="Escriba aquí" disabled></td></tr>
+      <tr><th>Solo lectura</th><td><input value="No se cambia" readonly></td><td></td></tr>
+      <tr><th>Contraseña</th><td><input type="password" value="centella"></td><td><input type="password" value="centella" disabled></td></tr>
+      <tr><th>Búsqueda</th><td><input type="search" value="niebla"></td><td><input type="search" value="niebla" disabled></td></tr>
+      <tr><th>Número</th><td><input type="number" value="12"></td><td><input type="number" value="12" disabled></td></tr>
+      <tr><th>Fecha y hora</th><td><input type="date" value="2027-05-14"> <input type="time" value="10:30"></td><td><input type="date" value="2027-05-14" disabled></td></tr>
+      <tr><th>Semana</th><td><input type="week" value="2027-W19"></td><td><input type="week" value="2027-W19" disabled></td></tr>
+      <tr><th>Deslizador</th><td><input type="range" value="70"></td><td><input type="range" value="70" disabled></td></tr>
+      <tr><th>Color</th><td><input type="color" value="#a93f17"></td><td><input type="color" value="#a93f17" disabled></td></tr>
+      <tr><th>Casillas</th><td><label><input type="checkbox" checked> Sí</label> <label><input type="checkbox"> No</label> <label><input type="checkbox" id="medias"> A medias</label></td><td><input type="checkbox" checked disabled> <input type="checkbox" disabled></td></tr>
+      <tr><th>Opciones</th><td><label><input type="radio" name="x" checked> Norte</label> <label><input type="radio" name="x"> Sur</label></td><td><input type="radio" checked disabled> <input type="radio" disabled></td></tr>
+      <tr><th>Lista</th><td><select><option>Cabo Sorna</option><option>La Hoz</option></select></td><td><select disabled><option>Cabo Sorna</option></select></td></tr>
+      <tr><th>Lista abierta</th><td><select size="3"><option>Uno</option><option selected>Dos</option><option>Tres</option></select></td><td><select size="3" disabled><option>Uno</option><option selected>Dos</option><option>Tres</option></select></td></tr>
+      <tr><th>Área de texto</th><td><textarea rows="2">Dos líneas
+de texto</textarea></td><td><textarea rows="2" disabled>Dos líneas
+de texto</textarea></td></tr>
+      <tr><th>Botones</th><td><button type="button">Botón</button> <input type="button" value="Botón"> <input type="submit" value="Enviar" formmethod="dialog" form="nada"></td><td><button type="button" disabled>Botón</button></td></tr>
+      <tr><th>Archivo</th><td><input type="file" aria-label="Archivo"></td><td><input type="file" disabled aria-label="Archivo"></td></tr>
+      <tr><th>Avance y medida</th><td><progress max="10" value="6"></progress> <meter min="0" max="10" low="3" high="7" optimum="9" value="8"></meter></td><td><meter min="0" max="10" low="3" high="7" optimum="9" value="5"></meter> <meter min="0" max="10" low="3" high="7" optimum="9" value="2"></meter></td></tr>
+      <tr><th>Grupo</th><td colspan="2"><fieldset style="all: revert"><legend style="all: revert">Con su leyenda</legend>Un marco con el título metido en el borde.</fieldset></td></tr>
+    </tbody>
+  </table></div>
+</section>
+<p class="fin">El Servicio de Faros Habitados no existe. Es una página de muestra de <a href="inicio.html">Faro</a>.</p>
+
+<script>
+(function () {
+  'use strict';
+  const f = document.getElementById('impreso'), $ = (id) => document.getElementById(id);
+  const resumen = $('resumen'), acuse = $('acuse');
+  $('medias').indeterminate = true;
+
+  // ------------------------------------------------ reglas que HTML no sabe decir
+  function reglasPropias() {
+    const dia = f.llegada.value && new Date(f.llegada.value + 'T12:00:00').getDay();
+    f.llegada.setCustomValidity(dia === 1 ? 'Los lunes no sale la barca.' : '');
+    const linterna = f.querySelector('[name="cuarto"][value="Linterna"]');
+    linterna.setCustomValidity(linterna.checked && f.personas.valueAsNumber > 2 ? 'En la linterna solo caben dos personas.' : '');
+  }
+  function mensaje(c) {
+    const v = c.validity;
+    if (v.valid) return '';
+    if (v.customError) return c.validationMessage;
+    return v.valueMissing ? c.dataset.falta || 'Falta esta casilla.' : c.dataset.mal || 'Revise esta casilla.';
+  }
+
+  // ------------------------------------------------ mensajes junto a cada casilla
+  const revisadas = new Set();
+  const controles = () => [...f.elements].filter((c) => c.willValidate && c.name);
+  function errorDe(nombre) {
+    for (const c of controles()) if (c.name === nombre && !c.validity.valid) return { control: f.querySelector(`[name="${nombre}"]`), texto: mensaje(c) };
+    return null;
+  }
+  function pintar(nombre) {
+    const primero = f.querySelector(`[name="${nombre}"]`), casilla = primero.closest('.casilla'), malo = errorDe(nombre);
+    let p = casilla.querySelector('.error');
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'error';
+      p.id = 'e-' + nombre;
+      casilla.append(p);
+    }
+    p.textContent = malo ? malo.texto : '';
+    casilla.classList.toggle('con-error', !!malo);
+    for (const c of f.querySelectorAll(`[name="${nombre}"]`)) {
+      if (malo) { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', p.id); } else { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); }
+    }
+  }
+  function avance() {
+    const obligatorios = [...new Set([...f.querySelectorAll('[required]')].map((c) => c.name))];
+    const hechos = obligatorios.filter((n) => !controles().some((c) => c.name === n && c.validity.valueMissing)).length;
+    $('avance').max = obligatorios.length;
+    $('avance').value = hechos;
+    $('cuenta').textContent = `${hechos} de ${obligatorios.length}`;
+    $('v-personas').textContent = f.personas.value;
+    $('van').textContent = String(f.motivo.value.length);
+  }
+
+  f.addEventListener('input', () => { reglasPropias(); avance(); for (const n of revisadas) pintar(n); });
+  f.addEventListener('focusout', (ev) => {
+    const c = ev.target;
+    // Al salir de una casilla se avisa de lo mal escrito; de lo que falta, solo al presentar.
+    if (c.willValidate && c.name && c.value && !c.validity.valid) { revisadas.add(c.name); pintar(c.name); }
+  });
+  f.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    reglasPropias();
+    const nombres = [...new Set(controles().map((c) => c.name))];
+    nombres.forEach((n) => { revisadas.add(n); pintar(n); });
+    const malos = nombres.map(errorDe).filter(Boolean);
+    resumen.hidden = !malos.length;
+    if (malos.length) {
+      resumen.querySelector('h2').textContent = malos.length === 1 ? 'Hay una casilla por corregir' : `Hay ${malos.length} casillas por corregir`;
+      resumen.querySelector('ul').replaceChildren(...malos.map(({ control, texto }) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + (control.id || control.name);
+        a.textContent = texto;
+        a.addEventListener('click', (e) => { e.preventDefault(); control.focus(); });
+        li.append(a);
+        return li;
+      }));
+      resumen.focus();
+      return;
+    }
+    registrar(new FormData(f));
+  });
+  f.addEventListener('reset', () => setTimeout(() => {
+    revisadas.clear();
+    for (const c of f.querySelectorAll('.con-error')) c.classList.remove('con-error');
+    for (const p of f.querySelectorAll('.error')) p.textContent = '';
+    for (const c of f.querySelectorAll('[aria-invalid]')) { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); }
+    resumen.hidden = true;
+    reglasPropias();
+    avance();
+  }));
+
+  // ------------------------------------------------ acuse: se lee el formulario entero con FormData
+  const ROTULOS = { nombre: 'Nombre', apodo: 'Le llaman', correo: 'Correo', telefono: 'Teléfono', web: 'Página web', faro: 'Faro', llegada: 'Llegada', noches: 'Noches', barca: 'Barca', llamada: 'Llamada', mes: 'Otro mes', personas: 'Personas', cuarto: 'Habitación', sabe: 'Sabe', pide: 'Necesitará', manta: 'Manta', cena: 'Cena', seña: 'Contraseña', motivo: 'Motivo', equipaje: 'Equipaje', normas: 'Normas' };
+  const MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+  function legible(nombre, valores) {
+    const v = valores[0];
+    if (v instanceof File) return v.name ? `${v.name} (${Math.ceil(v.size / 1024)} KB)` : '';
+    if (nombre === 'seña') return '•'.repeat(v.length);
+    if (nombre === 'llegada' && v) { const [a, m, d] = v.split('-').map(Number); return `${d} de ${MESES[m - 1]} de ${a}`; }
+    if (nombre === 'mes' && v) { const [a, m] = v.split('-').map(Number); return `${MESES[m - 1]} de ${a}`; }
+    return valores.join(', ').replace('T', nombre === 'llamada' ? ' a las ' : 'T');
+  }
+  function registrar(datos) {
+    let huella = 2166136261;
+    const dl = acuse.querySelector('dl');
+    dl.replaceChildren();
+    for (const nombre of new Set(datos.keys())) {
+      const texto = legible(nombre, datos.getAll(nombre));
+      for (const letra of nombre + texto) huella = Math.imul(huella ^ letra.codePointAt(0), 16777619);
+      if (!texto || !ROTULOS[nombre]) continue;
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = ROTULOS[nombre];
+      if (nombre === 'manta') { const m = document.createElement('span'); m.className = 'muestra'; m.style.background = texto; dd.append(m); }
+      dd.append(texto);
+      dl.append(dt, dd);
+    }
+    $('numero').textContent = 'Número ' + (huella >>> 0).toString(36).toUpperCase().padStart(7, '0').replace(/^(...)/, '$1-');
+    acuse.showModal();
+  }
+
+  // ------------------------------------------------ ayudas
+  f.querySelector('.ver').addEventListener('click', (ev) => {
+    const ver = f.seña.type === 'password';
+    f.seña.type = ver ? 'text' : 'password';
+    ev.target.textContent = ver ? 'Tapar' : 'Ver';
+    ev.target.setAttribute('aria-pressed', String(ver));
+  });
+  $('ejemplo').addEventListener('click', () => {
+    const datos = { nombre: 'Marina Solís Bravo', apodo: 'Mari', correo: 'marina@casa.example', telefono: '600 000 012', web: 'https://marina.example', faro: 'Islote Mudo', llegada: '2027-05-14', noches: '4', barca: '11:15', llamada: '2027-04-02T18:00', mes: '2027-06', personas: '2', cuarto: 'Linterna', manta: '#2f6f8f', cena: 'Sopa de pescado', seña: 'gaviota', motivo: 'Llevo años viendo ese faro desde la otra orilla y quiero saber qué se ve desde él.' };
+    for (const [nombre, valor] of Object.entries(datos)) f.elements[nombre].value = valor;
+    for (const o of f.sabe.options) o.selected = ['Hacer nudos', 'Estar en silencio'].includes(o.value);
+    for (const c of f.querySelectorAll('[name="pide"]')) c.checked = c.value !== 'Tapones';
+    f.normas.checked = true;
+    f.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  avance();
+})();
+</script>
+</body>
+</html>

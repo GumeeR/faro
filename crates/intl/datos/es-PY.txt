@@ -1,0 +1,57 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|~
+[patterns]
+latn	#,##0.###|#,##0%|¤ #,##0.00;¤ -#,##0.00|¤ #,##0.00;¤ -#,##0.00
+[currency]
+PYG	Gs.|₲||guaraníes paraguayos|guaraní paraguayo
+[unit]
+day/narrow	{0}/día|{0}dd.|{0}d.
+day/short	{0}/día|{0} días|{0} día
+month/short	{0}/mes|{0} meses|{0} mes
+second/narrow	{0}/seg.|{0}s
+second/short	{0}/seg.|{0} seg.
+year/long	{0}/año|{0} años|{0} año
+year/narrow	{0}/año|{0}aa.|{0}a.
+year/short	
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+month/format/abbreviated	ene.|feb.|mar.|abr.|may.|jun.|jul.|ago.|sept.|oct.|nov.|dic.
+period/stand-alone/narrow	m.
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d MMM y|d/M/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+second/short	seg.
+[interval]
+Md	||d/M~ 'al' |=
+h	|||||h a~ 'a' |h 'a' h a
+hm	|||||h:mm a~ 'a' |h:mm~ 'a' ~ a||=
+yMMM	|MMM 'de' y~ 'a' |MMM ~'a' ~y
+yMMMM	|MMMM 'de' y~ 'a' |MMMM '~a' ~de' y
+yMMMd	|d 'de' MMM 'de' y~ – |d 'de' MMM '~al' ~de' y|d – d 'de' MMM 'de' y
+yMd	|d/M/y~ 'al' |=|=
+[relative]
+second/future/short	dentro de {0} seg.
+second/past/short	hace {0} seg.
+[list]
+unit/short	
+[language]
+bho	bhojpuri
+eu	euskera
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+tn	setswana
+wo	wolof
+zgh	tamazight marroquí estándar
+[region]
+BA	Bosnia y Herzegovina
+TL	Timor-Leste
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[place]
+clock	H
+plural	es
+region	PY

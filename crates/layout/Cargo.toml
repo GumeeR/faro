@@ -1,0 +1,22 @@
+[package]
+name = "faro-layout"
+description = "Maquetación: bloques, líneas, flotantes, posicionados, flex, grid y tablas"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-base.workspace = true
+faro-unicode.workspace = true
+faro-dom.workspace = true
+faro-css.workspace = true
+faro-style.workspace = true
+faro-font.workspace = true
+
+[dev-dependencies]
+faro-html.workspace = true
+
+[lints]
+workspace = true

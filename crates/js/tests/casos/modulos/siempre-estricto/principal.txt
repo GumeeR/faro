@@ -1,0 +1,23 @@
+undefined undefined undefined undefined true false
+variable sin declarar ! ReferenceError: undeclared is not defined
+escribir en un import ! TypeError: Assignment to constant variable.
+escribir en el espacio de nombres ! TypeError: Cannot assign to property 'arrow' of [object Module]
+borrar del espacio de nombres ! TypeError: Cannot delete property 'arrow' of [object Module]
+borrar lo que no está true
+definir en el espacio de nombres [Module: null prototype] {
+  arrow: [Function: arrow],
+  context: [Function: context],
+  default: [Function: default],
+  method: [Function: context]
+}
+definir otra cosa ! TypeError: Cannot redefine property: arrow
+congelar ! TypeError: Cannot redefine property: arrow
+sellar true
+this de una función undefined
+arguments no se enlaza 1
+borrar una propiedad fija ! TypeError: Cannot delete property 'a' of #<Object>
+false false false number 2 function
+undefined number 5 undefined
+true true
+object true null string
+true undefined undefined undefined

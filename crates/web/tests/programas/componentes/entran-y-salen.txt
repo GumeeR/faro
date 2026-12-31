@@ -1,0 +1,14 @@
+parser: ctor con:true
+upgrade: ctor con
+innerHTML: ctor con:true
+create: ctor
+append: con:true
+move: dis con:true
+frag: ctor
+fragin: con:true
+tmpl: 
+clone: ctor con:true
+import: ctor con:true
+adj: ctor con:true
+late: C
+replace: dis dis dis dis dis dis C

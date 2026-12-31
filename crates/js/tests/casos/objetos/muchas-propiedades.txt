@@ -1,0 +1,33 @@
+3000 [ 'k0', 'k1919', 'k838', 'k2757' ] k1081 2395 true undefined
+2000 false 716 k838
+[ 'k0', 'k3', 'k6' ] [ 'vuelve', 'vuelve', 'vuelve' ] 2003
+false calculada undefined 2003
+number false true false
+[
+  '0',                '9',
+  '10',               '4294967294',
+  'b',                'a',
+  '-1',               '01',
+  '1.5',              ' 1',
+  '4294967295',       '4294967296',
+  '9007199254740991', '1e3',
+  '',                 'Infinity',
+  'NaN',              '-0'
+]
+[ '0', '9', '10', '4294967294', 'b' ] {"0":1,"9":"otra vez","10":2,"4294967294":10,"b":1,"a":"cambiada","-1":2,"01":2,"1.5":3," 1":2,"4294967295":10,"4294967296":10,"9007199254740991":16,"1e3":3,"":0,"Infinity":8,"NaN":3,"-0":2}
+[ '0', '34000', '35000' ] 100 1 undefined
+{ '0': 0 }
+{
+  el: 4,
+  perro: 1,
+  y: 2,
+  gato: 1,
+  'ratón': 1,
+  constructor: 1,
+  toString: 1,
+  valueOf: 1
+} 8
+[Object: null prototype] { constructor: 2, ['__proto__']: 2, x: 1 } true null
+[ true, true, true ]
+0 199 198 19701
+3000 500 undefined true

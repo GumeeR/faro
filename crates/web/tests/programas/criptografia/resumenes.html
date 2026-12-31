@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="claves.js"></script>
+<script>
+// Los objetos, los números al azar y los resúmenes.
+prueba('objetos', async () => {
+await e('new Crypto', () => new Crypto()); await e('new Subtle', () => new SubtleCrypto()); await e('new Key', () => new CryptoKey());
+await e('desc', () => { const d = Object.getOwnPropertyDescriptor(self, 'crypto'); return [!!d.get, String(d.set), d.enumerable, d.configurable, isSecureContext]; });
+});
+prueba('digest', async () => {
+await e('gRV none', () => crypto.getRandomValues()); await e('gRV float', () => crypto.getRandomValues(new Float32Array(1))); await e('gRV big', () => crypto.getRandomValues(new Uint8Array(65537))); await e('gRV []', () => crypto.getRandomValues([])); await e('gRV dv', () => crypto.getRandomValues(new DataView(new ArrayBuffer(2)))); await e('gRV illegal', () => Crypto.prototype.getRandomValues.call({}, U(1))); await e('illegal', () => SubtleCrypto.prototype.digest.call({}, 'SHA-1', U(1))); await e('illegal t', () => Object.getOwnPropertyDescriptor(CryptoKey.prototype, 'type').get.call({}));
+for (const a of ['SHA-1', 'sha-256', { name: 'SHA-384' }, 'MD5', '', null, undefined, 5, {}, { name: 5 }, 'AES-GCM', 'SHA-512', 'SHA3-256']) await e('digest ' + JSON.stringify(a), async () => h(await s.digest(a, U(3))).slice(0, 16));
+});
+prueba('al azar', () => { const a = crypto.getRandomValues(new Uint32Array(8)); log(a.length, new Set(a).size > 1, crypto.getRandomValues(new BigInt64Array(2)).length, crypto.getRandomValues(U(0)).length); const u = crypto.randomUUID(); log(/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(u), u === crypto.randomUUID()); });
+prueba('un resumen corto se tiene en el acto', async () => { const l = []; const a = s.digest('SHA-1', U(3)).then(() => l.push('resumen')); Promise.resolve().then(() => l.push('microtarea')); setTimeout(() => l.push('temporizador')); await a; await new Promise((r) => setTimeout(r, 20)); log(l); });
+</script>

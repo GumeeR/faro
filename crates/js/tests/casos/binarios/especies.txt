@@ -1,0 +1,118 @@
+otra map Uint16Array(4) [ 1, 2, 3, 4 ] 1,2,3,4
+otra filter Uint16Array(3) [ 2, 3, 4 ] 1,2,3,4
+otra slice Uint16Array(2) [ 2, 3 ] 1,2,3,4
+otra subarray RangeError: start offset of Uint16Array should be a multiple of 2 1,2,3,4
+flotante map Float32Array(4) [ 1, 2, 3, 4 ] 1,2,3,4
+flotante filter Float32Array(3) [ 2, 3, 4 ] 1,2,3,4
+flotante slice Float32Array(2) [ 2, 3 ] 1,2,3,4
+flotante subarray RangeError: start offset of Float32Array should be a multiple of 4 1,2,3,4
+nada map Uint8Array(4) [ 1, 2, 3, 4 ] 1,2,3,4
+nada filter Uint8Array(3) [ 2, 3, 4 ] 1,2,3,4
+nada slice Uint8Array(2) [ 2, 3 ] 1,2,3,4
+nada subarray Uint8Array(2) [ 2, 3 ] 1,2,3,4
+nulo map Uint8Array(4) [ 1, 2, 3, 4 ] 1,2,3,4
+nulo filter Uint8Array(3) [ 2, 3, 4 ] 1,2,3,4
+nulo slice Uint8Array(2) [ 2, 3 ] 1,2,3,4
+nulo subarray Uint8Array(2) [ 2, 3 ] 1,2,3,4
+objeto map TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+objeto filter TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+objeto slice TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+objeto subarray TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+numero map TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+numero filter TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+numero slice TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+numero subarray TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+flecha map TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+flecha filter TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+flecha slice TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+flecha subarray TypeError: object.constructor[Symbol.species] is not a constructor 1,2,3,4
+array map TypeError: Method %TypedArray%.prototype.map called on incompatible receiver [object Array] 1,2,3,4
+array filter TypeError: Method %TypedArray%.prototype.filter called on incompatible receiver [object Array] 1,2,3,4
+array slice TypeError: Method %TypedArray%.prototype.slice called on incompatible receiver [object Array] 1,2,3,4
+array subarray TypeError: Method %TypedArray%.prototype.subarray called on incompatible receiver [object Array] 1,2,3,4
+plano map TypeError: Method %TypedArray%.prototype.map called on incompatible receiver [object Number] 1,2,3,4
+plano filter TypeError: Method %TypedArray%.prototype.filter called on incompatible receiver [object Number] 1,2,3,4
+plano slice TypeError: Method %TypedArray%.prototype.slice called on incompatible receiver [object Number] 1,2,3,4
+plano subarray TypeError: Method %TypedArray%.prototype.subarray called on incompatible receiver #<ArrayBuffer> 1,2,3,4
+bigint map TypeError: Cannot convert 1 to a BigInt 1,2,3,4
+bigint filter TypeError: Cannot convert 2 to a BigInt 1,2,3,4
+bigint slice TypeError: Cannot mix BigInt and other types, use explicit conversions 1,2,3,4
+bigint subarray RangeError: start offset of BigInt64Array should be a multiple of 8 1,2,3,4
+corta map TypeError: Derived TypedArray constructor created an array which was too small 1,2,3,4
+corta filter TypeError: Derived TypedArray constructor created an array which was too small 1,2,3,4
+corta slice TypeError: Derived TypedArray constructor created an array which was too small 1,2,3,4
+corta subarray corta(0) [Uint8Array] [] 1,2,3,4
+larga map larga(7) [Uint8Array] [
+  1, 2, 3, 4,
+  0, 0, 0
+] 1,2,3,4
+larga filter larga(6) [Uint8Array] [ 2, 3, 4, 0, 0, 0 ] 1,2,3,4
+larga slice larga(5) [Uint8Array] [ 2, 3, 0, 0, 0 ] 1,2,3,4
+larga subarray larga(9) [Uint8Array] [
+  0, 0, 0, 0, 0,
+  0, 0, 0, 0
+] 1,2,3,4
+separada map TypeError: Cannot perform %TypedArray%.prototype.map on a detached or out-of-bounds ArrayBuffer 1,2,3,4
+separada filter TypeError: Cannot perform %TypedArray%.prototype.filter on a detached or out-of-bounds ArrayBuffer 1,2,3,4
+separada slice TypeError: Cannot perform %TypedArray%.prototype.slice on a detached or out-of-bounds ArrayBuffer 1,2,3,4
+separada subarray TypeError: Cannot perform %TypedArray%.prototype.subarray on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.join on a detached or out-of-bounds ArrayBuffer
+misma map Uint8Array(4) [
+  9,
+  8,
+  7,
+  6,
+  constructor: { Symbol(Symbol.species): [Function: misma] }
+] 9,8,7,6
+misma filter Uint8Array(4) [
+  9,
+  8,
+  7,
+  6,
+  constructor: { Symbol(Symbol.species): [Function: misma] }
+] 9,8,7,6
+misma slice Uint8Array(4) [
+  8,
+  7,
+  7,
+  6,
+  constructor: { Symbol(Symbol.species): [Function: misma] }
+] 8,7,7,6
+misma subarray Uint8Array(4) [
+  9,
+  8,
+  7,
+  6,
+  constructor: { Symbol(Symbol.species): [Function: misma] }
+] 9,8,7,6
+lanza map RangeError: especie 1,2,3,4
+lanza filter RangeError: especie 1,2,3,4
+lanza slice RangeError: especie 1,2,3,4
+lanza subarray RangeError: especie 1,2,3,4
+Array species 3 species 2 species 2 species ArrayBuffer/1/2 species ArrayBuffer/1/1 2 1
+ArrayBuffer/1 species ArrayBuffer/2/ species ArrayBuffer/2/1 species ArrayBuffer/2/
+TypeError: The .constructor property is not an object TypeError: The .constructor property is not an object TypeError: The .constructor property is not an object Uint8Array(2) [ 0, 0 ]
+TypeError: The .constructor property is not an object TypeError: The .constructor property is not an object TypeError: The .constructor property is not an object Uint8Array(2) [ 0, 0 ]
+TypeError: The .constructor property is not an object TypeError: The .constructor property is not an object TypeError: The .constructor property is not an object Uint8Array(2) [ 0, 0 ]
+Uint8Array(2) [ 0, 0 ] Uint8Array(2) [ 5, 5 ]
+true true get [Symbol.species]
+Uint8Array(6) [ 2, 3, 4, 0, 0, 0 ] Uint8Array(4) [
+  1,
+  2,
+  3,
+  4,
+  constructor: { Symbol(Symbol.species): [Function: [Symbol.species]] }
+]
+TypeError: Cannot perform %TypedArray%.prototype.slice on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.slice on a detached or out-of-bounds ArrayBuffer
+corta TypeError: Derived ArrayBuffer constructor created a buffer which was too small
+larga ArrayBuffer { [Uint8Contents]: <02 03 00 00>, [byteLength]: 4 }
+otra TypeError: Method ArrayBuffer.prototype.slice called on incompatible receiver #<Object>
+compartida TypeError: Method ArrayBuffer.prototype.slice called on incompatible receiver #<SharedArrayBuffer>
+misma TypeError: ArrayBuffer subclass returned this from species constructor
+separada TypeError: Cannot perform ArrayBuffer.prototype.slice on a detached ArrayBuffer
+separa TypeError: Cannot perform ArrayBuffer.prototype.slice on a detached ArrayBuffer
+nada ArrayBuffer { [Uint8Contents]: <02 03>, [byteLength]: 2 }
+BigInt64Array(2) [ 4607182418800017408n, 4611686018427387904n ] TypeError: Cannot mix BigInt and other types, use explicit conversions BigInt64Array(0) [] BigInt64Array(0) [] TypeError: Cannot convert 1 to a BigInt
+Float64Array(2) [ 5e-324, 1e-323 ] TypeError: Cannot mix BigInt and other types, use explicit conversions Float64Array(0) [] Float64Array(0) [] TypeError: Cannot convert a BigInt value to a number
+TypeError: The .constructor property is not an object
+TypeError: The .constructor property is not an object
+TypeError: The .constructor property is not an object

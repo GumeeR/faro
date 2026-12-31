@@ -1,0 +1,9 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|≃
+[currency]
+FRF	|||francs français|franc français
+LUF	F
+[place]
+clock	H
+plural	fr
+region	LU

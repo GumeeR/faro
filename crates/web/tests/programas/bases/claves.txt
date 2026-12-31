@@ -1,0 +1,49 @@
+— claves
+1 => -1
+date => 1
+str => 1
+buf => 1
+arr => 1
+-0 => 0
+NaN !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+undefined !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+null !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+obj !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+hueco !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+dnan !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+bufs => -1
+uno !! TypeError: Failed to execute 'cmp' on 'IDBFactory': 2 arguments required, but only 1 present.
+ciclo !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+bool !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+Inf => 1
+Number !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+bigint !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.
+only => 3|3|false|false|[object IDBKeyRange]
+onlyx !! TypeError: Failed to execute 'only' on 'IDBKeyRange': 1 argument required, but only 0 present.
+only{} !! DataError: Failed to execute 'only' on 'IDBKeyRange': The parameter is not a valid key.
+lb => a|undefined|true|true|[object IDBKeyRange]
+ub => undefined|1|true|false|[object IDBKeyRange]
+lbx !! DataError: Failed to execute 'lowerBound' on 'IDBKeyRange': The parameter is not a valid key.
+ubx !! DataError: Failed to execute 'upperBound' on 'IDBKeyRange': The parameter is not a valid key.
+b => 1|2|true|false|[object IDBKeyRange]
+b> !! DataError: Failed to execute 'bound' on 'IDBKeyRange': The lower key is greater than the upper key.
+b= !! DataError: Failed to execute 'bound' on 'IDBKeyRange': The lower key and upper key are equal and one of the bounds is open.
+bx !! DataError: Failed to execute 'bound' on 'IDBKeyRange': The parameter is not a valid key.
+bx2 !! DataError: Failed to execute 'bound' on 'IDBKeyRange': The parameter is not a valid key.
+inc => [false, true, true]
+incx !! DataError: Failed to execute 'includes' on 'IDBKeyRange': The parameter is not a valid key.
+incx0 !! TypeError: Failed to execute 'includes' on 'IDBKeyRange': 1 argument required, but only 0 present.
+vce => [3, 4, "none", "", false]
+vce0 => [0, null]
+— orden y vuelta
+[[34, 35, 1], [34, 36, 1], [34, 37, 1], [35, 34, -1], [36, 34, -1], [37, 34, -1], [38, 39, 1], [39, 38, -1]]
+40 false [-Infinity, -1.5, -1e-300, 0, 5e-324, 1, 1e+300, Infinity, Date(-5), Date(0), Date(8640000000000000), "", "\u0000", "\u0000\u0000", "a", "a\u0000", "aa", "b", "~", "", "", "ñ", "䁾", "䁿", "\ud800", "😀", "￿", "B", "B0", "B0,0", "B0,1", "B1", "B255", [], [1], [1, 2], ["a"], [[]], [[], []], [["a"], 1]]
+— objetos raros
+se lee
+getter => 0
+lanza !! RangeError: no
+soltado !! DataError: Failed to execute 'cmp' on 'IDBFactory': The ArrayBuffer is detached.
+vista soltada !! DataError: Failed to execute 'cmp' on 'IDBFactory': The viewed ArrayBuffer is detached.
+vista => 0
+DataView => 0
+una de otra clase !! DataError: Failed to execute 'cmp' on 'IDBFactory': The parameter is not a valid key.

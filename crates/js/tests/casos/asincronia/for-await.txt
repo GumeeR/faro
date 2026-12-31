@@ -1,0 +1,26 @@
+[ 1, 2, 3 ]
+return síncrono
+ok
+cierra
+valor rechazado
+número: v is not async iterable
+null: Cannot read properties of null (reading 'Symbol(Symbol.asyncIterator)')
+objeto: v is not async iterable
+asyncIterator malo: v is not async iterable
+no da objeto: Result of the Symbol.asyncIterator method is not an object
+next malo: undefined is not a function
+resultado malo: Iterator result 5 is not an object
+resultado rechazado: rn
+asyncIterator null del síncrono
+return asíncrono
+return asíncrono
+return asíncrono
+TypeError Iterator result 5 is not an object
+cuerpo
+[ 1, 2 ]
+1 2
+e
+{ p: 'p' }
+1
+async
+ababab

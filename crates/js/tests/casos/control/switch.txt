@@ -1,0 +1,23 @@
+1 uno,dos
+2 dos
+3 tres
+1 texto
+NaN def,tres
+null null
+undefined def,tres
+4 def,tres
+3,1,2,3,sí
+solo,d
+1,1
+1
+condición
+laborable fin de semana undefined
+1
+3
+a undefined b
+h
+cero
+adf?ghijka??
+símbolo
+bigint
+Cannot access 'x' before initialization

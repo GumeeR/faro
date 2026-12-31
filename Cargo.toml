@@ -1,0 +1,57 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/faro"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+# No hay ni una dependencia externa: todas las crates de esta lista viven en `crates/`.
+[workspace.dependencies]
+faro-base = { path = "crates/base" }
+faro-unicode = { path = "crates/unicode" }
+faro-intl = { path = "crates/intl" }
+faro-compress = { path = "crates/compress" }
+faro-image = { path = "crates/image" }
+faro-crypto = { path = "crates/crypto" }
+faro-tls = { path = "crates/tls" }
+faro-url = { path = "crates/url" }
+faro-http = { path = "crates/http" }
+faro-font = { path = "crates/font" }
+faro-gfx = { path = "crates/gfx" }
+faro-media = { path = "crates/media" }
+faro-codec = { path = "crates/codec" }
+faro-regex = { path = "crates/regex" }
+faro-js-syntax = { path = "crates/js-syntax" }
+faro-native = { path = "crates/native" }
+faro-js = { path = "crates/js" }
+faro-dom = { path = "crates/dom" }
+faro-html = { path = "crates/html" }
+faro-css = { path = "crates/css" }
+faro-style = { path = "crates/style" }
+faro-layout = { path = "crates/layout" }
+faro-svg = { path = "crates/svg" }
+faro-paint = { path = "crates/paint" }
+faro-web = { path = "crates/web" }
+faro-window = { path = "crates/window" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+# Los intérpretes, los decodificadores y el rasterizador son lentos sin optimizar. Con este nivel las pruebas
+# tardan segundos y se conservan los `debug_assert!` y la detección de desbordamientos.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.release]
+debug = "line-tables-only"

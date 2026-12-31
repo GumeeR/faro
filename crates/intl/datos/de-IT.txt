@@ -1,0 +1,10 @@
+[calendar]
+month/format/abbreviated	Jän.|Feb.|März|Apr.|Mai|Juni|Juli|Aug.|Sep.|Okt.|Nov.|Dez.
+month/format/wide	Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember
+month/stand-alone/abbreviated	Jän|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez
+month/stand-alone/wide	Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember
+[place]
+clock	H
+plural	en
+region	IT
+week	2|4

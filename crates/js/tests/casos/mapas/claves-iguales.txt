@@ -1,0 +1,23 @@
+number 0 false 2
+number NaN false 2
+string 0 false 1
+bigint 0 false 2
+bigint 1 false 1
+number 1 false 2
+boolean true false 1
+string true false 1
+object null false 1
+undefined undefined false 1
+string null false 1
+string  false 1
+symbol Symbol(Symbol.iterator) false 1
+number 9007199254740992 false 1
+bigint 9007199254740992 false 1
+15 true true 2 undefined
+encontrado encontrado encontrado encontrado
+1 2 3 4
+grande undefined undefined
+5 true false true false false
+true true true true false
+6
+[ 3, 1, 2 ] misp

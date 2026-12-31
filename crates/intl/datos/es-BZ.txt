@@ -1,0 +1,8 @@
+[currency]
+BZD	$|$||dólares beliceños|dólar beliceño
+[calendar]
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d MMM y|d/M/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[place]
+clock	H
+plural	es
+region	BZ

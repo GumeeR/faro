@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Sucesos sobre las partes de un dibujo</title><script src="../registro.js"></script>
+<style>body{margin:0}#r:hover{fill:red}</style>
+<svg id=s width=200 height=100><g id=g><rect id=r width=50 height=50 /><circle id=c cx=100 cy=25 r=20 fill=none stroke=red stroke-width=6 /></g><text id=t x=10 y=80 font-size=20>hola</text><rect id=o x=140 width=40 height=40 opacity=0 /><rect id=i x=140 y=50 width=40 height=40 visibility=hidden /></svg>
+<script>
+const en = (x, y) => document.elementsFromPoint(x, y).map((e) => e.id || e.localName).join(' ');
+prueba('de delante hacia atrás', () => { for (const [x, y] of [[10, 10], [100, 25], [100, 6], [20, 74], [150, 20], [150, 60], [199, 99], [199, 120]]) log(x, y, '→', en(x, y)); });
+</script>

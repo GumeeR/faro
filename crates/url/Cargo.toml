@@ -1,0 +1,17 @@
+[package]
+name = "faro-url"
+description = "URL según el estándar de WHATWG"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-unicode.workspace = true
+
+[dev-dependencies]
+faro-base.workspace = true
+
+[lints]
+workspace = true

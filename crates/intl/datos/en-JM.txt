@@ -1,0 +1,6 @@
+[currency]
+JMD	$|$|Jamaican Dollar|Jamaican dollars|Jamaican dollar
+[place]
+clock	h
+plural	en
+region	JM

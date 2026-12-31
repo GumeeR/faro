@@ -1,0 +1,10 @@
+[calendar]
+styles	H 'h' mm 'min' ss 's' zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE d MMMM y|d MMMM y|d MMM y|d/MM/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1} {0}
+[language]
+gu	gujarati
+[region]
+GS	Îles Géorgie du Sud et Sandwich du Sud
+[place]
+clock	H
+plural	fr
+region	BE

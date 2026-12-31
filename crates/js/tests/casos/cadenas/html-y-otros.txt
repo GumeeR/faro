@@ -1,0 +1,13 @@
+<a name="a&quot;b">x</a> <big>x</big> <blink>x</blink> <b>x</b> <tt>x</tt> <font color="red">x</font> <font size="7">x</font> <i>x</i> <a href="u">x</a> <small>x</small> <strike>x</strike> <sub>x</sub> <sup>x</sup>
+a%F1%u65E5%20+/@*_-. 日ñ%zz%u12  AA%
+a%20b%26c%3D%C3%B1%2F%E6%97%A5%3F%F0%9F%98%80%23!'()*~ http://x.y/a%20b?c=%C3%B1&d=%5B1%5D#%C3%A9%2520 😀 ñ A%2F%3F%23ñ  a+b
+URIError URI malformed
+URIError URI malformed
+URIError URI malformed
+URIError URI malformed
+URIError URI malformed
+URIError URI malformed
+URIError URI malformed
+URIError URI malformed
+length,constructor,anchor,at,big,blink,bold,charAt,charCodeAt,codePointAt,concat,endsWith,fontcolor,fontsize,fixed,includes,indexOf,isWellFormed,italics,lastIndexOf,link,match,matchAll,padEnd,padStart,repeat,replace,replaceAll,search,slice,small,split,strike,sub,substr,substring,sup,startsWith,toString,toWellFormed,trim,trimStart,trimLeft,trimEnd,trimRight,toLocaleLowerCase,toLocaleUpperCase,toLowerCase,toUpperCase,valueOf
+charAt1,slice2,replace2,padEnd1,at1,concat1,split2,codePointAt1

@@ -1,0 +1,33 @@
+# Diferencias con Chromium cuando la página pone una declaración en todos los elementos, y por qué.
+# declaraciones<TAB>elemento<TAB>motivo
+
+# Una imagen que no ha llegado se cambia por su texto, y entonces no le valen ni su tamaño ni su proporción: es cosa de quien maqueta.
+*	img[src=a.png][alt=x]	la imagen no existe
+*	img < picture	la imagen no existe
+*	img[sizes=auto]	la imagen no existe
+*	img[sizes=AUTO, 10px][loading=lazy]	la imagen no existe
+*	img[sizes=autos]	la imagen no existe
+
+# Chromium decide que no se dibuje sin decirlo en el estilo.
+*	noscript	aquí lo dice la hoja, como en la norma
+
+# La viñeta de dentro de la línea se separa del texto al maquetar.
+margin-inline-end: auto	summary < details::marker	lo pone la maquetación
+margin-inline-end: auto	summary < details[open=]::marker	lo pone la maquetación
+
+# Un marco aislado (`<fencedframe>`) solo existe en Chromium.
+object-fit: cover	fencedframe	sin implementar
+object-position: left	fencedframe	sin implementar
+
+# En Chromium `line-break` y `-webkit-line-break` son la misma, y la segunda admite una palabra más.
+^ line-break	*	va en `-webkit-line-break`
+
+# Lo que hay dentro sí hereda que se puede editar, y él mismo no tiene ningún texto.
+^ -webkit-user-modify	details::details-content	no se ve en ningún sitio
+^ -webkit-user-modify	details[open=]::details-content	no se ve en ningún sitio
+
+# Un campo es una caja entera, y en Chromium también: lo de dentro no se entera de que el estilo diga `ruby`.
+display: ruby	input[placeholder=x] < form::placeholder	se dibuja igual
+display: ruby	textarea[placeholder=x][readonly=] < form::placeholder	se dibuja igual
+display: ruby-text	input[placeholder=x] < form::placeholder	se dibuja igual
+display: ruby-text	textarea[placeholder=x][readonly=] < form::placeholder	se dibuja igual

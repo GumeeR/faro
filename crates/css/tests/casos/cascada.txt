@@ -1,0 +1,678 @@
+## Casos de cascada sobre `selectores/arbol.html`. Cada uno empieza por `# nombre` y lleva una hoja. Una línea `> selector: propiedad…`
+## pregunta lo que vale esa propiedad en el primer elemento que casa, `! selector: declaraciones` le pone un atributo `style` y
+## `~ selector: atributo=valor… => declaraciones` le pone atributos que son estilo y dice a qué declaraciones equivalen.
+## La página no se dibuja, para que Chromium conteste con lo calculado y no con lo que mide, salvo que haya una línea `+ a la vista`.
+
+# gana la última con la misma especificidad
+p { color: red } p { color: green }
+> p: color
+# gana la especificidad
+#titulo { color: red } h1.titulo.grande { color: green } h1 { color: blue }
+> h1: color
+# importante gana a la especificidad y al estilo en línea
+h1 { color: red !important } #titulo { color: green }
+! h1: color: blue
+> h1: color
+# importante en línea
+h1#titulo.titulo { color: red !important }
+! h1: color: blue !important
+> h1: color
+# :is pesa como el mayor y :where nada
+:is(#nada, h1) { color: red } h1.titulo.grande { color: green } :where(#titulo) { font-weight: 100 } h1 { font-weight: 200 }
+> h1: color font-weight
+# :not y :has pesan como su argumento
+h1:not(#nada) { color: red } h1.titulo { color: green } ul:has(li.sel) { color: blue } ul.lista { color: gray }
+> h1: color
+> ul.lista: color
+# abreviada y larga en orden
+p { margin-left: 1px; margin: 2px } p.a { margin: 3px; margin-left: 4px }
+> p.a: margin-left margin-right
+> p.b: margin-left margin-right
+# lógica y física: la última
+p { margin-left: 1px; margin-inline-start: 2px } div { margin-inline-start: 3px; margin-left: 4px }
+> p: margin-left margin-inline-start
+> div: margin-left margin-inline-start
+# lógica y física en otra dirección
+section { margin-left: 1px; margin-inline-start: 2px; padding-inline-end: 5px; border-inline-start: 3px solid red }
+[dir=rtl] { direction: rtl }
+> #rtl: margin-left margin-right padding-left padding-right border-right-width border-left-width
+# la dirección que manda es la propia, aunque se declare después
+p { padding-inline-start: 7px; direction: rtl; writing-mode: vertical-lr }
+> p: padding-left padding-right padding-top padding-bottom padding-inline-start
+# lógica con más especificidad
+p.a { margin-inline-start: 2px } p { margin-left: 9px !important }
+> p.a: margin-left
+# capas: la última gana
+@layer uno { h1 { color: red } } @layer dos { h1 { color: green } }
+> h1: color
+# capas: el orden se fija al nombrarlas
+@layer dos, uno; @layer uno { h1 { color: red } } @layer dos { #titulo { color: green } }
+> h1: color
+# sin capa gana a todas
+h1 { color: blue } @layer uno { #titulo.titulo { color: red } }
+> h1: color
+# capas con importante, al revés
+@layer uno { h1 { color: red !important } } @layer dos { h1 { color: green !important } } h1 { color: blue !important }
+> h1: color
+# capas anidadas
+@layer a { @layer b { h1 { color: red } } h1 { color: green } @layer c { h1 { color: blue } } }
+> h1: color
+# capas anidadas con importante
+@layer a { @layer b { h1 { color: red !important } } h1 { color: green !important } @layer c { h1 { color: blue !important } } }
+> h1: color
+# capa anidada reabierta con punto
+@layer a.b { h1 { color: red } } @layer a { @layer c { h1 { color: green } } } @layer a.b { h1 { color: blue } }
+> h1: color
+# capas anónimas distintas
+@layer { h1 { color: red } } @layer { h1 { color: green } } @layer { p { color: blue } }
+> h1: color
+> p: color
+# capa y estilo en línea
+@layer a { h1 { color: red !important } }
+! h1: color: blue; font-weight: 300
+> h1: color font-weight
+# revert-layer
+@layer a { h1 { color: red } } @layer b { h1 { color: green } h1.titulo { color: revert-layer } }
+> h1: color
+# revert-layer salta su capa entera
+@layer a { h1 { color: red } } @layer b { h1 { color: green } } h1 { color: blue } h1.titulo { color: revert-layer }
+> h1: color
+# revert-layer en línea
+h1 { color: red } h1.titulo { color: green }
+! h1: color: revert-layer
+> h1: color
+# revert-layer importante
+@layer a { h1 { color: red !important } h1.titulo { color: revert-layer !important } } @layer b { h1 { color: green } }
+> h1: color
+# revert vuelve a la hoja del navegador
+h1 { font-size: 10px; font-weight: 100; color: red } h1.titulo { font-size: revert; font-weight: revert; color: revert }
+> h1: font-size font-weight color
+# revert importante
+h1 { display: inline } h1.titulo { display: revert !important }
+> h1: display
+# initial, unset, inherit
+div { color: red; margin-top: 5px } p { color: blue; margin-top: 7px } p.a { color: initial; margin-top: initial }
+.hondo p { color: unset; margin-top: unset } .vacios p { color: inherit; margin-top: inherit }
+> p.a: color margin-top
+> .hondo p: color margin-top
+> .vacios p: color margin-top
+# all
+p { color: red; margin: 1px; direction: rtl; --x: 1; font-size: 30px } p.a { all: initial } .hondo p { all: unset } .vacios p { all: revert }
+> p.a: color margin-top direction --x font-size display
+> .hondo p: color margin-top direction --x font-size display
+> .vacios p: color margin-top direction --x font-size display
+# all y lo que viene detrás
+p { all: initial; color: red } p.a { color: green; all: inherit }
+> p: color display
+> p.b: color display
+# all en línea
+p { color: red !important; margin-top: 3px }
+! p: all: initial; margin-left: 4px
+> p: color margin-top margin-left display
+# all: revert-layer
+@layer a { h1 { color: red; margin-top: 1px } } h1 { color: green; all: revert-layer; margin-top: 2px }
+> h1: color margin-top
+# variables que se heredan
+html { --a: 1px } body { --b: calc(var(--a) + 1px) } p { width: var(--b); height: calc(var(--a) * 3) }
+> p: width height --a --b
+# una variable sin definir hace que la propiedad se calcule como unset
+p { color: red; margin-top: 5px } p { color: var(--no); margin-top: var(--no) } body { color: green }
+> p: color margin-top
+# y no vuelve a la declaración anterior
+p { width: 5px; width: var(--no, nada) }
+> p: width
+# alternativa
+p { width: var(--no, 5px); height: var(--no, var(--tampoco, 6px)); color: var(--no,) }
+> p: width height color
+# ciclos
+p { --a: var(--b); --b: var(--a); --c: var(--a, 3px); width: var(--a, 4px); height: var(--c, 5px) }
+> p: --a --b --c width height
+# ciclo consigo misma
+p { --a: 1 var(--a); width: var(--a, 4px) }
+> p: --a width
+# variable con espacios y vacía
+p { --a: ; --b:  x  y ; --c: initial; --d: inherit; width: 5px var(--a); height: var(--c, 7px) } body { --d: z }
+> p: --a --b --c --d width height
+# variables en abreviadas
+p { --m: 1px 2px; margin: var(--m) 3px; border: var(--b, 2px solid) red; font: var(--f, italic 20px/2) serif }
+> p: margin-top margin-right margin-bottom margin-left border-top-width border-top-color font-style font-size line-height font-family
+# una abreviada con una variable mala se anula entera
+p { margin: 5px } p { margin: var(--no) 3px; padding: 4px; padding: var(--no) }
+> p: margin-top margin-left padding-top
+# importante en variables
+p { --a: 1px !important; width: var(--a) } p.a { --a: 2px; width: var(--a) }
+> p.a: --a width
+# variable en una hoja importante
+p { --a: 1px; width: var(--a) !important } p.a { width: 3px; --a: 4px }
+> p.a: width
+# revert-layer en variables
+@layer a { p { --a: 1px } } p { --a: 2px; width: var(--a) } p.a { --a: revert-layer }
+> p.a: --a width
+# @property con longitud
+@property --l { syntax: "<length>"; inherits: false; initial-value: 3px } body { --l: 2em; font-size: 10px } p { width: var(--l) }
+> body: --l
+> p: --l width
+# @property heredada y calculada en el padre
+@property --l { syntax: "<length>"; inherits: true; initial-value: 3px } body { --l: 2em; font-size: 10px } p { font-size: 30px; width: var(--l) }
+> body: --l
+> p: --l width
+# sin registrar se calcula en el hijo
+body { --l: 2em; font-size: 10px } p { font-size: 30px; width: var(--l) }
+> p: --l width
+# @property con un valor que no encaja
+@property --l { syntax: "<length>"; inherits: true; initial-value: 3px } body { --l: 5px } p { --l: red; width: var(--l) } h1 { --l: 50%; width: var(--l) }
+> p: --l width
+> h1: --l width
+# @property de color, lista y palabras
+@property --c { syntax: "<color>"; inherits: false; initial-value: red } @property --p { syntax: "<length>+ | auto"; inherits: false; initial-value: auto }
+@property --n { syntax: "<number>"; inherits: false; initial-value: 0 } @property --k { syntax: "a | b"; inherits: false; initial-value: a }
+p { --c: rgb(0 0 255 / 50%); --p: 1em calc(2px * 3); --n: calc(1 + 2); --k: b } h1 { --c: nada; --p: 1em red; --n: 1px; --k: c }
+> p: --c --p --n --k
+> h1: --c --p --n --k
+# @property con un valor inicial, que ya está calculado
+@property --a { syntax: "<length>"; inherits: false; initial-value: 1in } @property --b { syntax: "<color>"; inherits: true; initial-value: red }
+@property --c { syntax: "*"; inherits: false; initial-value:  a   b  } @property --d { syntax: "<length>#"; inherits: true; initial-value: 1in,2cm }
+p { --e: var(--a) var(--c); width: var(--a); color: var(--b) }
+> html: --a --b --c --d
+> p.a: --a --b --c --d --e width color
+> p.a i: --a --b --c --d --e
+# @property que no se hereda
+@property --n { syntax: "<number>"; inherits: false; initial-value: 1 } @property --m { syntax: "*"; inherits: false }
+p { --n: 5; --m: x; order: var(--n) } b { order: var(--n); --o: var(--m, nada) } i { --n: inherit; order: var(--n) } #enlace1 { --n: inherit; --m: inherit; order: var(--n) }
+> p.a: --n --m order
+> p.a b: --n --m --o order
+> p.a i: --n --m order
+> #enlace1: --n --m order
+# @property en ciclo con el tamaño de letra
+@property --l { syntax: "<length>"; inherits: false; initial-value: 7px } p { --l: 2em; font-size: var(--l) }
+> p: font-size --l
+# @property mal escritas
+@property --a { syntax: "<length>"; inherits: true } @property --b { syntax: "*"; inherits: false } @property --c { inherits: true; initial-value: 1px }
+@property --d { syntax: "<nada>"; inherits: false; initial-value: 1px } body { --a: x; --b: y; --c: z; --d: w }
+> p: --a --b --c --d
+# anidamiento
+.lista { color: red; & li { color: green } > li.sel { color: blue } }
+> .lista: color
+> .lista li: color
+> .lista li.sel: color
+# anidamiento: la lista del padre pesa como la mayor
+#nada, .lista { & li { color: red } } .lista li.sel { color: green }
+> .lista li.sel: color
+# declaraciones detrás de una regla anidada
+.lista { color: red; & { color: green } color: blue }
+> .lista: color
+# anidamiento con @media
+p { color: red; @media (min-width: 1px) { color: green; &.a { color: blue } } @media (max-width: 1px) { color: gray } }
+> p.a: color
+> p.b: color
+# & fuera de una regla
+& { color: red } & > body { font-weight: 300 }
+> html: color
+> body: font-weight
+# @media, @supports
+@media print { p { color: red } } @media screen and (width >= 800px) { p { color: green } } @supports (nada: 1) { p { color: blue } } @supports (display: grid) { p { font-weight: 300 } }
+> p: color font-weight
+# @container por ancho
++ a la vista
+#lista { container-type: inline-size; width: 300px } .lista { container: c / inline-size; width: 200px }
+@container (width > 250px) { li { color: red } } @container (width <= 200px) { li { font-weight: 300 } } @container c (min-width: 200px) { li { font-style: italic } }
+@container otra (width > 0px) { li { color: blue } }
+> .lista li: color font-weight font-style
+> ol li: color font-weight font-style
+# unidades de contenedor
++ a la vista
+#lista { container-type: inline-size; width: 300px } .lista li { width: 10cqw; height: 10cqi } p { width: 10cqw }
+> .lista li: width height
+> p: width
+# @container de estilo
++ a la vista
+#lista { --tema: noche } @container style(--tema: noche) { li { color: red } } @container style(--tema: dia) { li { font-weight: 300 } } @container style(--tema) and (not style(--otra)) { li { font-style: italic } }
+> li: color font-weight font-style
+# @container anidados y un elemento no se pregunta a sí mismo
++ a la vista
+#lista { container-type: inline-size; width: 300px; @container (width > 100px) { color: red } } @container (width > 100px) { @container (width < 400px) { li { color: green } } }
+> #lista: color
+> li: color
+# @scope
+@scope (.lista) { li { color: green } :scope { font-weight: 300 } } li { font-style: italic }
+> .lista li: color font-style
+> .lista: font-weight
+> ol li: color
+# @scope con límite
+@scope (.hondo) to (.fin) { div { color: green } p { color: red } }
+> .hondo .hondo: color
+> .fin: color
+> .hondo p: color
+# @scope: gana el más cercano
+@scope (#lista) { li { color: red } } @scope (.lista) { li { color: green } } @scope (body) { li { color: blue } }
+> .lista li: color
+> ol li: color
+# @scope: la especificidad antes que la cercanía
+@scope (body) { li.sel { color: red } } @scope (.lista) { li { color: green } }
+> .lista li.sel: color
+# @scope con declaraciones sueltas
+@scope (.lista) { color: green; font-weight: 300 } .lista { color: red }
+> .lista: color font-weight
+# @scope: los selectores cuelgan de la raíz del ámbito
+@scope (.hondo) { .hondo { color: red } .fin p { font-weight: 300 } body p { font-style: italic } }
+@scope (#lista) { .caja { color: green } :scope.caja { font-weight: 300 } :is(:scope, li) { font-style: italic } div { color: blue } }
+> .hondo: color
+> .hondo .hondo: color
+> .hondo p: font-weight font-style
+> #lista: color font-weight font-style
+> li: font-style
+# @scope: límites
+@scope (#lista) to (#lista .lista) { li { color: red } } @scope (#lista) to (:scope > .lista) { li { font-weight: 300 } } @scope (#lista) to (> ol) { li { font-style: italic } }
+@scope (.hondo) to (:scope) { p { color: green } }
+> .lista li: color font-weight font-style
+> ol li: color font-weight font-style
+> .hondo p: color
+# @scope anidados
+@scope (#lista) { @scope (.lista) { li { color: red } } @scope (.caja) { li { color: green } } @scope (:scope) { li { font-weight: 300 } } }
+.lista { @scope (.sel) { span { color: blue } } @scope (&) { li { font-style: italic } } }
+> .lista li: color font-weight font-style
+> .lista span: color
+# @scope con reglas anidadas y sueltas en @media
+@scope (.lista) { li { & { color: red } &.sel { font-weight: 300 } span { color: green } } @media (width > 1px) { font-style: italic } }
+> .lista li: color
+> .lista li.sel: color font-weight
+> .lista span: color
+> .lista: font-style
+# tamaños de letra encadenados
+body { font-size: 20px } p { font-size: 1.5em; width: 2em; text-indent: 1rem } p.b { font-size: 50%; line-height: 2em } h1 { font-size: larger } h1 em { font-size: smaller } html { font-size: 12px }
+> p: font-size width text-indent
+> p.b: font-size line-height
+> h1: font-size
+> h1 em: font-size
+# rem en la raíz
+html { font-size: 2rem; width: 2rem } p { width: 1rem }
+> html: font-size width
+> p: width
+# monospace y su tamaño
+body { font-family: serif } p { font-family: monospace } p.b { font-family: monospace, serif } h1 { font-family: monospace; font-size: 1em } h1 em { font-family: serif }
+> p: font-size
+> p.b: font-size
+> h1: font-size
+> h1 em: font-size
+# monospace heredado
+body { font-family: monospace; font-size: 20px } p { font-family: serif } p.b { font-size: medium } h1 { font-family: serif; font-size: medium }
+> p: font-size
+> p.b: font-size
+> h1: font-size
+# monospace con tamaños relativos
+body { font-family: serif; font-size: 20px } p { font-family: monospace; font-size: larger } h1 { font: 1em monospace } h1 em { font: 1em serif } li { font-size: 2rem; font-family: monospace } .hondo { font-size: medium } .hondo p { font-size: 200%; font-family: monospace }
+> p: font-size
+> h1: font-size
+> h1 em: font-size
+> li: font-size
+> .hondo p: font-size
+# alto de línea: el número se hereda y el porcentaje no
+body { line-height: 2; font-size: 10px } p { font-size: 20px } #lista { line-height: 200% } li { font-size: 30px } h1 { line-height: normal; font-size: 10px }
+> p: line-height
+> li: line-height
+> h1: line-height
+# lh y rlh
+html { line-height: 30px } p { line-height: 20px; width: 2lh; height: 2rlh } p.b { line-height: 2lh; width: 1lh }
+> p: width height
+> p.b: line-height width
+# currentcolor se hereda como palabra
+body { color: red; border: 1px solid currentcolor; outline-color: currentcolor } p { color: green; border: inherit; outline-color: inherit }
+> p: border-top-color outline-color
+# color: currentcolor es el del padre
+body { color: red } p { color: currentcolor; background-color: color-mix(in srgb, currentcolor 50%, blue) } p.b { color: color-mix(in srgb, currentcolor 50%, blue) }
+> p: color background-color
+> p.b: color
+# ventana
+p { width: 10vw; height: 10vh; margin-top: 1vmin; margin-left: 1vmax; padding-top: 1dvh; padding-left: 1svi }
+> p: width height margin-top margin-left padding-top padding-left
+# esquema de color
+#lista { color-scheme: dark; color: light-dark(red, blue); background-color: Canvas } p { color-scheme: light; color: light-dark(red, blue); background-color: Canvas } html { color-scheme: light dark } h1 { color: light-dark(red, blue) }
+> #lista: color background-color
+> p: color background-color
+> h1: color
+# caja según el padre
+#lista { display: flex } #Tipos { display: grid } p { display: inline-flex } #Tipos span { display: inline } #Tipos em { display: inline-table; float: left }
+> .lista: display
+> #Tipos span: display
+> #Tipos p: display
+> #Tipos em: display float
+# caja por posición
+h1 { display: inline; position: absolute; float: left } p { display: inline-block; float: left } p.b { display: contents; position: fixed } #lista { display: table-cell; position: fixed }
+> h1: display float
+> p: display
+> p.b: display
+> #lista: display
+# desborde
+p { overflow-x: scroll } h1 { overflow: visible hidden } #lista { overflow: clip visible } .lista { overflow: clip auto }
+> p: overflow-x overflow-y
+> h1: overflow-x overflow-y
+> #lista: overflow-x overflow-y
+> .lista: overflow-x overflow-y
+# pseudoelementos
+p::before { content: "a"; color: red; width: 50% } p { color: green; font-size: 20px } p.b::before { content: none } p::after { color: red } h1::before { content: ""; display: flex; font-size: 2em; margin-left: 1em }
+> p::before: content color width font-size display
+> p::after: content
+> h1::before: content display font-size margin-left
+> li::marker: color
+# pseudoelementos y capas
+@layer a { p::before { content: "a" !important; color: red } } p::before { content: "b"; color: green }
+> p::before: content color
+# anchos de borde sin estilo
+p { border: 5px; outline: 5px red } p.b { border: 5px none red; border-top-style: solid; border-left: thick double }
+> p: border-top-width outline-width
+> p.b: border-top-width border-right-width border-left-width
+# negrita relativa
+body { font-weight: 300 } p { font-weight: bolder } p b { font-weight: lighter } h1 { font-weight: 1000 } h1 em { font-weight: lighter }
+> p: font-weight
+> p b: font-weight
+> h1 em: font-weight
+# valores no válidos no pisan
+p { color: red; color: nada; width: 5px; width: -5px; width: 5; font: 10px; margin: 1px 2px 3px 4px 5px } p { color: green !importante }
+> p: color width font-size margin-top
+# selector no válido tira la regla entera
+p, :nada { color: red } p:is(:nada, .a) { color: green } p { font-weight: 300 }
+> p: color font-weight
+# atributos
+[data-n="1"] { color: red } p[class~="b"] { color: green } [lang|=es] p { font-weight: 300 } a[href$=".PDF" i] { color: blue }
+> #lista: color
+> p.b: color
+> p: font-weight
+> #enlace1: color
+# attr()
+[data-n] { width: attr(data-n px); height: attr(data-n type(<length>), 7px); z-index: attr(data-n type(<integer>)); color: attr(data-n type(<color>), red) }
+> #lista: width height z-index color
+# posición entre hermanos
+li { width: calc(sibling-index() * 10px); height: calc(sibling-count() * 1px); &:nth-child(2 of .sel) { color: red } &:nth-last-child(-n+2) { font-weight: 300 } }
+> .lista li.sel: width height color
+> .lista li:nth-child(5): width color
+> .lista li:last-child: width font-weight
+# text-align y dirección
+#rtl { text-align: start } #rtl p { text-align: -webkit-match-parent } section { text-align: end } section p { text-align: -webkit-match-parent }
+> #rtl p: text-align
+> section[lang]: text-align
+> section[lang] p: text-align
+# subrayado y sus partes
+p { text-decoration: underline red; text-decoration-color: green } p.b { text-decoration-line: overline; text-decoration: none 3px }
+> p: text-decoration-line text-decoration-color
+> p.b: text-decoration-line text-decoration-thickness
+# if()
+p { --modo: noche; color: if(style(--modo: noche): red; else: blue); width: if(media(width > 5000px): 1px; supports(display: grid): 2px; else: 3px) } p.b { --modo: dia }
+> p: color width
+> p.b: color width
+# fotogramas de una hoja no cambian el estilo
+@keyframes k { from { color: red } to { color: blue } } p { color: green }
+> p: color
+# @starting-style no cuenta al terminar
+@starting-style { p { color: red } } p { color: green; @starting-style { color: blue } }
+> p: color
+# justify-items heredado
+#Tipos { justify-items: legacy center; display: grid }
+> #Tipos p: justify-items
+# escritura vertical
+#lista { writing-mode: vertical-rl } .lista { margin-block: 1px 2px; inline-size: 10px } .lista li { display: inline; writing-mode: horizontal-tb }
+> .lista: margin-top margin-right margin-left width height writing-mode
+> .lista li: display
+# cursiva y anchos con nombre
+p { font-style: oblique 20deg; font-stretch: condensed; font-size: x-large } p.b { font: small-caps bold ultra-expanded 12px/1.5 serif }
+> p: font-style font-stretch font-size
+> p.b: font-variant-caps font-weight font-stretch line-height
+# atributos que son estilo: cualquier regla de la página les gana, y ellos a las del navegador
+~ body: text=red bgcolor=blue => color: red; background-color: blue
+:where(body) { color: green } body { margin-top: 3px }
+> body: color background-color margin-top
+# atributos que son estilo y capas
+~ body: text=red bgcolor=blue => color: red; background-color: blue
+@layer a { :where(body) { color: green; background-color: revert-layer } }
+> body: color background-color
+# revert-layer se detiene en los atributos que son estilo y revert no
+~ body: text=red bgcolor=blue => color: red; background-color: blue
+html { color: rgb(1, 2, 3) } body { color: revert-layer; background-color: revert }
+> body: color background-color
+# revert en línea sobre atributos que son estilo
+~ body: text=red bgcolor=blue => color: red; background-color: blue
+html { color: rgb(1, 2, 3) }
+! body: color: revert; background-color: revert-layer
+> body: color background-color
+# atributos que son estilo y declaraciones importantes
+~ body: text=red bgcolor=blue => color: red; background-color: blue
+html { color: rgb(1, 2, 3) } body { color: revert-layer !important; background-color: revert !important }
+> body: color background-color
+# all y los atributos que son estilo
+~ body: text=red bgcolor=blue => color: red; background-color: blue
+html { color: rgb(1, 2, 3) } body { all: revert-layer } p { all: inherit }
+> body: color background-color
+> p.a: color background-color
+# atributos de presentación de SVG
+~ path: fill=red stroke-width=5 opacity=.5 => fill: red; stroke-width: 5; opacity: .5
+svg { fill: blue; stroke-width: 3px } * { opacity: 1 }
+> path: fill stroke-width opacity
+# el color inicial depende del esquema
+html { color-scheme: dark } h1 { color: initial } p { color-scheme: light; color: initial } #lista { all: initial }
+> html: color
+> body: color
+> h1: color
+> p.a: color
+> #lista: color
+# el color inicial con la raíz de otro color
+html { color-scheme: dark; color: red } h1 { color: initial } p { color: unset } #lista { all: initial; color-scheme: dark }
+> html: color
+> h1: color
+> p.a: color
+> #lista: color
+# la raíz oscura que hereda no tiene de quién
+html { color-scheme: dark; color: inherit }
+> html: color
+# la raíz oscura que vuelve a la hoja del navegador
+html { color-scheme: dark; color: revert }
+> html: color
+# la raíz oscura desde cero
+html { all: initial; color-scheme: dark }
+> html: color
+# un trozo oscuro de una página clara no cambia de color solo
+#lista { color-scheme: dark } .lista { color: initial } ol { color: var(--nada); color-scheme: light }
+> #lista: color
+> .lista: color
+> .lista li: color
+> ol: color
+# a fuerza de porcentajes la letra no baja de seis píxeles
+p { font-size: .3em; width: 1em } p b { font-size: 50%; width: 1em } p i { font-size: 400%; width: 1em }
+h1 { font-size: smaller; width: 1em } h1 em { font-size: .2lh; width: 1em }
+> p.a: font-size width
+> p.a b: font-size width
+> p.a i: font-size width
+> h1: font-size width
+> h1 em: font-size width
+# un tamaño pequeño escrito a propósito se respeta
+p { font-size: 5px } p b { font-size: 50% } p i { font-size: 0 } h1 { font-size: .2rem } h1 em { font-size: .5em } ul { font-size: calc(.3em) } li { font-size: max(.1em, 1px) }
+> p.a: font-size
+> p.a b: font-size
+> p.a i: font-size
+> h1: font-size
+> h1 em: font-size
+> ul: font-size
+> li: font-size
+# al pasar a monospace cambia lo que no se fijó
+p { font-family: monospace; font-size: 110% } p b { font-family: serif } h1 { font-family: monospace; font-size: calc(110%) } h1 em { font-family: serif; font-size: larger }
+ul { font-family: monospace; font-size: 1.1rem } li { font-family: serif; font-size: calc(1.1em) } ol { font-family: monospace; font-size: 1vw } ol li { font-family: serif }
+#Tipos { font-family: monospace; font-size: 1.5ic } #Tipos p { font-family: monospace, serif }
+> p.a: font-size
+> p.a b: font-size
+> h1: font-size
+> h1 em: font-size
+> ul: font-size
+> ul li: font-size
+> ol: font-size
+> ol li: font-size
+> #Tipos: font-size
+> #Tipos p: font-size
+## En una página sin dibujar, Chromium no sabe lo que se hereda de un resaltado a otro.
+
+# un resaltado del que nadie habla
++ a la vista
+p { color: purple; text-shadow: 1px 1px red; text-decoration: underline; fill: lime; stroke: blue }
+> p.a::selection: color background-color text-shadow text-decoration fill stroke stroke-width text-underline-offset font-size display
+> p.a b::selection: color background-color text-shadow text-decoration fill stroke stroke-width text-underline-offset
+# lo seleccionado hereda de lo seleccionado en el padre
++ a la vista
+.a::selection { color: red; background-color: lime; text-shadow: 1px 1px blue; text-decoration: underline 3px; fill: red; stroke: blue }
+p.a b::selection { stroke-width: 4px; text-underline-offset: 2px }
+> body::selection: color background-color text-shadow text-decoration fill stroke stroke-width text-underline-offset
+> p.a b::selection: color background-color text-shadow text-decoration fill stroke stroke-width text-underline-offset
+> p.a i::selection: color background-color text-shadow text-decoration fill stroke stroke-width text-underline-offset
+> p.b::selection: color background-color text-shadow text-decoration fill stroke stroke-width text-underline-offset
+# lo seleccionado del hijo pisa lo del padre
++ a la vista
+p::selection { color: red; background-color: lime } b::selection { color: blue }
+> p.a b::selection: color background-color
+> p.a i::selection: color background-color
+# un fondo en el padre no cambia el color del texto del hijo
++ a la vista
+p { color: purple } p b { color: orange } p i { color: teal } p::selection { background: lime }
+> p.a::selection: color background-color
+> p.a b::selection: color background-color
+> p.a i::selection: color background-color
+# currentcolor en el fondo es el color que tenga ahí lo seleccionado
++ a la vista
+p { color: purple } p b { color: orange } p::selection { background-color: currentcolor } p i::selection { color: red }
+> p.a::selection: color background-color
+> p.a b::selection: color background-color
+> p.a i::selection: color background-color
+# currentcolor en el texto lo deja como está
++ a la vista
+p { color: purple } p b { color: orange } p i { color: teal } p::selection { color: red } p b::selection { color: currentcolor }
+> p.a b::selection: color
+> p.a i::selection: color
+# currentcolor por una variable
++ a la vista
+p { color: purple } p b { color: orange; --c: currentcolor } p::selection { color: red } p b::selection { color: var(--c) }
+> p.a b::selection: color
+> p.a i::selection: color
+# palabras globales en lo seleccionado
++ a la vista
+p { color: purple; background-color: yellow } p::selection { color: red; background-color: lime }
+p b::selection { color: inherit; background-color: unset; text-shadow: initial } p i::selection { color: initial; background-color: revert }
+> p.a b::selection: color background-color text-shadow
+> p.a i::selection: color background-color
+# una variable mala en lo seleccionado
++ a la vista
+p { color: purple } p b { color: orange } p::selection { color: red; background-color: lime }
+p b::selection { color: var(--nada); background-color: var(--nada) }
+> p.a b::selection: color background-color
+# las variables de lo seleccionado son las de su elemento
++ a la vista
+p { --c: red; --d: 1em; font-size: 10px } p b { --c: lime; --d: 2em; font-size: 30px }
+p::selection { color: var(--c); text-shadow: var(--d) 0 blue; stroke-width: 1em } p i::selection { background-color: var(--c); text-shadow: var(--d) 0 red }
+> p.a::selection: color text-shadow stroke-width
+> p.a b::selection: color text-shadow stroke-width
+> p.a i::selection: color background-color text-shadow stroke-width
+# una variable puesta en lo seleccionado
++ a la vista
+p { --c: red } p b { --c: lime } p::selection { --c: blue; color: var(--c) } p b::selection { background-color: var(--c) }
+> p.a::selection: color
+> p.a b::selection: color background-color
+# lo seleccionado no cambia la letra
++ a la vista
+p::selection { font-size: 40px; font-weight: 900; opacity: .5; display: none; letter-spacing: 3px }
+> p.a::selection: font-size font-weight opacity display letter-spacing
+# all en lo seleccionado
++ a la vista
+p { color: purple } p::selection { color: red; background-color: lime } p b::selection { all: initial } p i::selection { all: inherit; background-color: blue }
+> p.a b::selection: color background-color
+> p.a i::selection: color background-color
+# importante y capas en lo seleccionado
++ a la vista
+p::selection { color: red !important } p b::selection { color: lime }
+@layer x { p i::selection { color: gray; background-color: gray } } p i::selection { color: revert-layer; background-color: blue }
+> p.a b::selection: color
+> p.a i::selection: color background-color
+# lo seleccionado en un trozo oscuro
++ a la vista
+p { color-scheme: light } p b { color-scheme: dark } p::selection { color: light-dark(red, lime); background-color: Canvas }
+p i { color-scheme: dark } p i::selection { color: light-dark(red, lime); background-color: Canvas }
+> p.a b::selection: color background-color
+> p.a i::selection: color background-color
+# el color inicial de lo seleccionado en un trozo oscuro
++ a la vista
+p b { color-scheme: dark } p b::selection { color: initial }
+> p.a b::selection: color
+> p.a i::selection: color
+# otros resaltados
++ a la vista
+p::target-text { color: red; background-color: lime } p::selection { color: blue }
+> p.a::target-text: color background-color
+> p.a b::target-text: color background-color
+> p.a b::selection: color background-color
+# un trozo de línea escrito en otra dirección es una caja aparte, menos el generado
+p b { writing-mode: vertical-rl } p::before { content: "a"; writing-mode: vertical-rl } p::after { content: "a"; writing-mode: vertical-rl; display: block }
+> p.a b: display writing-mode
+> p.a::before: display writing-mode
+> p.a::after: display writing-mode
+# al copiar un tamaño que nadie ha fijado, la familia manda
+p { font: inherit; font-family: monospace } p.b { font-size: initial } p b { font: inherit; font-family: serif } h1 { font-family: monospace; font-size: unset }
+> p.a: font-size font-family
+> p.b: font-size
+> p.a b: font-size font-family
+> h1: font-size
+# alinear como el padre, y sin padre
+* { text-align: match-parent } #rtl { direction: rtl } ol { text-align: end }
+> html: text-align
+> #rtl: text-align
+> ol li: text-align
+# lo que se agranda no se ve en lo calculado, salvo en las líneas, que miden píxeles enteros de la pantalla
+body { zoom: 1.5; font-size: 20px; line-height: 27px; letter-spacing: 1.3px } h1 { border: 1px solid; outline: 5px solid; outline-offset: 3px; column-rule: 2.5px solid; width: 10em; height: 5vw; padding: 1rem 3% 1em }
+h1 em { zoom: 130%; border: 3px solid; width: inherit; line-height: 2lh; font-size: 1.1em } h1 span { zoom: normal; border: thin solid; font: inherit; text-indent: 2rlh }
+> h1: zoom font-size line-height letter-spacing border-top-width outline-width outline-offset column-rule-width width height padding-top padding-left padding-bottom
+> h1 em: zoom font-size line-height letter-spacing border-top-width width
+> h1 span: zoom font-size line-height letter-spacing border-top-width text-indent
+# la raíz agrandada, y lo que se mide con ella
+html { zoom: 2; font-size: 10px; border: 1.3px solid } body { font-size: 2rem; border: inherit; zoom: inherit } p { width: 3rem; border: 1.3px solid; font-size: smaller } p::before { content: "a"; zoom: .4; border: 1px solid; width: 1em }
+> html: border-top-width font-size
+> body: border-top-width font-size zoom
+> p: width border-top-width font-size
+> p::before: width border-top-width font-size zoom
+# lo que mide un contenedor agrandado
++ a la vista
+#lista { zoom: 2; container-type: inline-size; width: 100px } .lista { zoom: 1.5; width: 10cqw } .lista li { height: 10cqw; font-size: 10px }
+@container (width > 100px) { .lista li { color: red } } @container (width <= 100px) { .lista li { color: green } } @container (width = 100px) { .lista li { font-size: 5cqw } }
+> .lista: width
+> .lista li: height color font-size
+# dentro de un dibujo no se agranda cada figura
+body { zoom: 1.5 } svg { border: 1px solid; width: 10px } svg * { border: 1px solid; zoom: 2; stroke-width: 1em }
+> svg: border-top-width width zoom
+> svg g: border-top-width zoom stroke-width
+> svg path: border-top-width zoom stroke-width
+# transformaciones y formas agrandadas
+p { zoom: 2; transform: translate(10px, 1em) matrix(1, 0, 0, 1, 3, 4); clip-path: path("M0 0L10 10z"); box-shadow: 1px 1em red; background: linear-gradient(red 10px, blue 2em) 3px 4px / 10px 20%; grid-template-columns: [a] 10px repeat(2, 1em) }
+> p: transform clip-path box-shadow background-image background-position background-size grid-template-columns
+# agrandar con una variable, con prioridad y de rebote
+p { --z: 1.5; zoom: var(--z); border: 1px solid; width: 1em; outline: 3px solid } p.b { all: unset; border: 1px solid; zoom: 1.5 } p b { border: inherit; outline: inherit; zoom: 1.3 } h1 { zoom: 1.5 !important; zoom: 3; border: 1px solid; width: 7px } h1 em { all: inherit }
+> p.a: border-top-width outline-width width zoom
+> p.b: border-top-width zoom
+> p.a b: border-top-width outline-width zoom
+> h1: border-top-width zoom
+> h1 em: border-top-width zoom width
+# las líneas de grosor inicial también miden píxeles enteros al agrandarlas
+p { border-style: solid; zoom: 1.5 } p.b { zoom: .5 } h1 { zoom: 1.1; border: medium solid; outline-style: solid; outline-offset: -3px } h1 em { border: inherit } h1 span { outline: inherit; zoom: 2 }
+> p.a: border-top-width outline-width column-rule-width
+> p.b: border-top-width
+> h1: border-top-width outline-width outline-offset
+> h1 em: border-top-width
+> h1 span: outline-width outline-offset
+# listas de distinto largo en los fondos y en las máscaras: las cortas se repiten
+h1 { background-position-x: right; background-position-y: 50%, 0% } p.a { background-position-x: right, 1px, 2px; background-position-y: 50%, 0% } p.b { background-image: none, url(#a); background-position-x: 1px, 2px, 3px } ul.lista { background-image: none, url(#a), url(#b); background-repeat: no-repeat, repeat-x; background-size: 1px, 2px 3px } p b { background-clip: text, content-box; background-origin: padding-box, content-box; background-color: red } html { mask-image: none, url(#a); mask-repeat: no-repeat; mask-clip: border-box, no-clip, content-box } body { mask-image: none, url(#a), url(#b); mask-repeat: no-repeat, repeat-x; mask-origin: content-box } h1 em { mask-image: none, none, none; -webkit-mask-position-x: right, 1px; -webkit-mask-position-y: 50% }
+> h1: background-position background-position-x background-position-y background
+> p.a: background-position background-position-x background-position-y background
+> p.b: background-position background background-repeat
+> ul.lista: background-position background background-repeat background-size
+> p b: background background-clip
+> html: mask mask-repeat mask-clip mask-mode
+> body: mask mask-repeat mask-origin mask-size mask-position
+> h1 em: mask mask-position -webkit-mask-position-x -webkit-mask-position-y mask-composite
+# listas de distinto largo en transiciones y animaciones
+h1 { transition-property: left, right, top; transition-duration: 1s, 2s; transition-delay: 3s } p.a { transition-property: left; transition-duration: 1s, 2s; transition-delay: 3s } p.b { animation-name: a, b, c; animation-duration: 1s, 2s; animation-delay: 3s; animation-fill-mode: both } ul.lista { animation-name: a; animation-duration: 1s, 2s; animation-delay: 3s; animation-fill-mode: both } p b { transition-property: none; transition-duration: 1s, 2s } html { animation-duration: 1s, 2s }
+> h1: transition transition-duration transition-delay
+> p.a: transition transition-duration
+> p.b: animation animation-duration animation-delay
+> ul.lista: animation animation-duration
+> p b: transition transition-duration
+> html: animation animation-duration

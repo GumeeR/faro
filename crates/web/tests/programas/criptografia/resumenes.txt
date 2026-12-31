@@ -1,0 +1,32 @@
+— objetos
+new Crypto !! TypeError Failed to construct 'Crypto': Illegal constructor
+new Subtle !! TypeError Failed to construct 'SubtleCrypto': Illegal constructor
+new Key !! TypeError Failed to construct 'CryptoKey': Illegal constructor
+desc => [true, "undefined", true, true, true]
+— digest
+gRV none !! TypeError Failed to execute 'getRandomValues' on 'Crypto': 1 argument required, but only 0 present.
+gRV float !! TypeMismatchError Failed to execute 'getRandomValues' on 'Crypto': The provided ArrayBufferView is of type 'Float32', which is not an integer array type.
+gRV big !! QuotaExceededError Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536).
+gRV [] !! TypeError Failed to execute 'getRandomValues' on 'Crypto': parameter 1 is not of type 'ArrayBufferView'.
+gRV dv !! TypeMismatchError Failed to execute 'getRandomValues' on 'Crypto': The provided ArrayBufferView is of type 'DataView', which is not an integer array type.
+gRV illegal !! TypeError Illegal invocation
+illegal !! TypeError Failed to execute 'digest' on 'SubtleCrypto': Illegal invocation
+illegal t !! TypeError Illegal invocation
+digest "SHA-1" => 29e2dcfbb16f63bb
+digest "sha-256" => 709e80c88487a241
+digest {"name":"SHA-384"} => cd6bd1dcfebeffe9
+digest "MD5" !! NotSupportedError Failed to execute 'digest' on 'SubtleCrypto': Algorithm: Unrecognized name
+digest "" !! NotSupportedError Failed to execute 'digest' on 'SubtleCrypto': Algorithm: Unrecognized name
+digest null !! NotSupportedError Failed to execute 'digest' on 'SubtleCrypto': Algorithm: Unrecognized name
+digest undefined !! NotSupportedError Failed to execute 'digest' on 'SubtleCrypto': Algorithm: Unrecognized name
+digest 5 !! NotSupportedError Failed to execute 'digest' on 'SubtleCrypto': Algorithm: Unrecognized name
+digest {} !! TypeError Failed to execute 'digest' on 'SubtleCrypto': Algorithm: name: Missing or not a string
+digest {"name":5} !! NotSupportedError Failed to execute 'digest' on 'SubtleCrypto': Algorithm: Unrecognized name
+digest "AES-GCM" !! NotSupportedError Failed to execute 'digest' on 'SubtleCrypto': AES-GCM: Unsupported operation: digest
+digest "SHA-512" => 6d518f8b31d1882f
+digest "SHA3-256" !! NotSupportedError Failed to execute 'digest' on 'SubtleCrypto': Algorithm: Unrecognized name
+— al azar
+8 true 2 0
+true false
+— un resumen corto se tiene en el acto
+["resumen", "microtarea", "temporizador"]

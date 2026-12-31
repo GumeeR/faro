@@ -1,0 +1,39 @@
+identificador: TypeError n is not iterable
+literal: TypeError 5 is not iterable
+null: TypeError nul is not iterable
+undefined: TypeError u is not iterable
+miembro: TypeError o.x is not iterable
+llamada: TypeError o.f is not a function or its return value is not iterable
+objeto: TypeError {} is not iterable
+propagado en array: TypeError n is not iterable
+propagado al final: TypeError Spread syntax requires ...iterable[Symbol.iterator] to be a function
+propagado en medio: TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+patrón: TypeError n is not iterable
+patrón con null: TypeError nul is not iterable
+patrón en parámetro: TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+yield* número: TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+yield* null: TypeError object null is not iterable (cannot read property Symbol(Symbol.iterator))
+yield* undefined: TypeError undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+yield* objeto: TypeError object is not iterable (cannot read property Symbol(Symbol.iterator))
+for await número: TypeError n is not async iterable
+for await null: TypeError Cannot read properties of null (reading 'Symbol(Symbol.asyncIterator)')
+for await undefined: TypeError Cannot read properties of undefined (reading 'Symbol(Symbol.asyncIterator)')
+for await miembro: TypeError o.x is not async iterable
+for await llamada: TypeError o.f(...) is not a function or its return value is not async iterable
+for await objeto: TypeError {} is not async iterable
+asyncIterator no función: TypeError noCallable is not async iterable
+asyncIterator da un número: TypeError Result of the Symbol.asyncIterator method is not an object
+yield* asíncrono null: TypeError Cannot read properties of null (reading 'Symbol(Symbol.asyncIterator)')
+fromAsync null: TypeError Cannot read properties of null (reading 'Symbol(Symbol.asyncIterator)')
+fromAsync no función: TypeError Array.fromAsync requires that the property of the first argument, items[Symbol.asyncIterator], when exists, be a function
+fromAsync síncrono no función: TypeError Array.fromAsync requires that the property of the first argument, items[Symbol.iterator], when exists, be a function
+new Map: TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+new Map con pares malos: TypeError Iterator value 1 is not an entry object
+new Set: TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+new Set iterador malo: TypeError Result of the Symbol.iterator method is not an object
+Promise.all: TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+Object.fromEntries: TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+Array.from: TypeError %Array%.from requires that the property of the first argument, items[Symbol.iterator], when exists, be a function
+Iterator.from: TypeError Iterator.from called on non-object
+yield como fuente: TypeError (intermediate value) is not iterable
+await como fuente: TypeError (intermediate value) is not iterable

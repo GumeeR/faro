@@ -1,0 +1,28 @@
+leer fuera1
+tapada ReferenceError: Cannot access 'x' before initialization
+typeof ReferenceError: Cannot access 'x' before initialization
+asignar ReferenceError: Cannot access 'x' before initialization
+const ReferenceError: Cannot access 'c' before initialization
+clase ReferenceError: Cannot access 'C' before initialization
+sí misma ReferenceError: Cannot access 'z' before initialization
+extends ReferenceError: Cannot access 'D' before initialization
+clave ReferenceError: Cannot access 'E' before initialization
+campo estático F
+por función ReferenceError: Cannot access 'late' before initialization
+ya iniciada 1
+parámetro ReferenceError: Cannot access 'b' before initialization
+parámetro al revés 3
+parámetro consigo ReferenceError: Cannot access 'a' before initialization
+for ReferenceError: Cannot access 'i' before initialization
+for of ReferenceError: Cannot access 'x' before initialization
+switch ReferenceError: Cannot access 's' before initialization
+compuesta ReferenceError: Cannot access 'x' before initialization
+incremento ReferenceError: Cannot access 'x' before initialization
+desestructurar ReferenceError: Cannot access 'q' before initialization
+sin valor undefined
+bucle undefinedundefinedundefined
+catch ReferenceError: Cannot access 'e2' before initialization
+const dos veces TypeError: Assignment to constant variable.
+const en for TypeError: Assignment to constant variable.
+const con ??= 1
+const con ||= TypeError: Assignment to constant variable.

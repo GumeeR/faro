@@ -1,0 +1,43 @@
+Mío: texto
+    at here (capturar-la-traza.js:3:70)
+    at capturar-la-traza.js:4:19
+[ 'name', 'message' ] object
+Error
+    at user (capturar-la-traza.js:7:26)
+    at capturar-la-traza.js:8:19
+Error
+Error: propio
+    at thrower (capturar-la-traza.js:13:29)
+    at capturar-la-traza.js:14:19
+Named: n
+    at new Named (capturar-la-traza.js:15:83)
+    at capturar-la-traza.js:16:19
+TypeError invalid_argument
+TypeError invalid_argument
+TypeError invalid_argument
+TypeError invalid_argument
+TypeError Cannot define property stack, object is not extensible
+puesta a mano true
+undefined false
+Error: padre false
+del hijo
+function 2 10 true
+{} {"code":1}
+{}
+AggregateError: ag RangeError: ca
+TypeError: Cannot read properties of null (reading 'x')
+    at capturar-la-traza.js:45:12
+ReferenceError: undefinedVariable is not defined
+    at capturar-la-traza.js:47:7
+TypeError: Reduce of empty array with no initial value
+    at Array.reduce (<anonymous>)
+    at new <anonymous> (capturar-la-traza.js:48:39)
+    at capturar-la-traza.js:48:7
+SyntaxError: Unexpected end of input
+    at capturar-la-traza.js:49:7
+SyntaxError: Unexpected token '}'
+    at new Function (<anonymous>)
+    at capturar-la-traza.js:50:7
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at capturar-la-traza.js:51:12

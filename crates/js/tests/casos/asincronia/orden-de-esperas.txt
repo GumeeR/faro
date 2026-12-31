@@ -1,0 +1,40 @@
+7
+[ 1, 2, 3, 4 ]
+{ a: 1, b: 2, c: 3 }
+x-y
+v1,2
+sí nulo o y
+{ x: 6, arr: [ 1, 9 ], k: 'nuevo' }
+3
+[ 1, 2 ]
+string true -3 undefined true undefined
+defecto { b: 2, c: 3 }
+1 8
+2
+doble
+i 0
+i 1
+i 2
+u u
+v v
+5
+6
+n 2
+n 1
+n 0
+3
+dos
+tres
+lanzado en catch
+en finally
+antes de volver
+return
+1 1
+2 1
+estático privado get
+super privado
+true 2,4
+[ 2, 'a', 'b' ]
+flecha
+this
+fin

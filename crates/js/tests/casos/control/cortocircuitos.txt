@@ -1,0 +1,31 @@
+object null: [ 'nuevo', 'nuevo', null ] | get a A set a=nuevo get b B set b=nuevo get c
+undefined undefined: [ 'nuevo', 'nuevo', undefined ] | get a A set a=nuevo get b B set b=nuevo get c
+number 0: [ 0, 'nuevo', 0 ] | get a get b B set b=nuevo get c
+string : [ '', 'nuevo', '' ] | get a get b B set b=nuevo get c
+number NaN: [ NaN, 'nuevo', NaN ] | get a get b B set b=nuevo get c
+boolean false: [ false, 'nuevo', false ] | get a get b B set b=nuevo get c
+string x: [ 'x', 'x', 'nuevo' ] | get a get b get c C set c=nuevo
+number 1: [ 1, 1, 'nuevo' ] | get a get b get c C set c=nuevo
+bigint 0: [ 0n, 'nuevo', 0n ] | get a get b B set b=nuevo get c
+objeto una vez: 5 | objeto valor
+clave una vez: 5 | objeto clave valor
+constante que no se asigna: [ 1, 1 ] | 
+constante que sí: Assignment to constant variable. | 
+sobre null: Cannot read properties of null (reading 'x') | 
+congelado sin estricto: nada | 
+congelado estricto: Cannot assign to read only property 'x' of object '#<Object>' | 
+congelado que no escribe: nada | 
+nombres: [ 'f', 'g', 'h' ] | 
+precedencia: [ 'a', 'b', 2, 2, false, 1 ] | 
+valor, no booleano: [ '', '', null, {}, undefined, 'c' ] | 
+?.: [ true, undefined, undefined, undefined, true, undefined ] | 
+los paréntesis cortan la cadena: Cannot read properties of undefined (reading 'y') | 
+delete: [ true, false, true, true ] | 
+números y puntos: [ 0.5, 0.5 ] | 
+llamadas con this: [ true, true, true, true, true ] | 
+en plantillas y argumentos: [ 'undefined', 7, [ 1, 2 ] ] | 
+se para donde toca: [ undefined, 3 ] | 
+después del primero ya no protege: Cannot read properties of undefined (reading 'd') | 
+ni con las llamadas: o.a?.f.nope is not a function | 
+con BigInt, símbolos y documentos falsos: [ 0n, 'Symbol.iterator', '', 0, 'false' ] | 
+en condiciones: 3 | entra vuelta vuelta

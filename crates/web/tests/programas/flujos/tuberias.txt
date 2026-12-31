@@ -1,0 +1,34 @@
+— todo y close
+true true
+undefined w1 w2 w3 close false false
+— preventClose
+w1 w2 close
+— la fuente falla
+fuente
+w1 abort Error false
+fuente
+w1 false
+— el destino falla
+destino
+cancel destino false
+destino
+ false
+— el destino ya estaba cerrado
+TypeError Destination stream closed
+close cancel TypeError
+— señal
+basta
+abort "basta" cancel "basta"
+AbortError signal is aborted without reason
+abort AbortError cancel AbortError
+x
+""
+— respeta la presión
+3
+— pipeThrough en cadena
+[4, 8, 12]
+true
+— un error cruza la cadena
+enmedio
+— orden
+wa 1 2 3 4 5 1 close 2 3 4 5 hecho 6 7 8

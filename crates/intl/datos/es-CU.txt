@@ -1,0 +1,7 @@
+[currency]
+CUP	$|$||pesos cubanos|peso cubano
+USD	US$|$||dólares estadounidenses|dólar estadounidense
+[place]
+clock	h
+plural	es
+region	CU

@@ -1,0 +1,24 @@
+# Diferencias con la hoja de Chromium, y por qué.
+# propiedad<TAB>elemento<TAB>motivo
+
+# Faro no maqueta fórmulas: se leen seguidas, como en un navegador sin MathML.
+*	math	MathML
+*	mrow < math	MathML
+*	mi < mrow < math	MathML
+*	mo < mrow < math	MathML
+*	mfrac < mrow < math	MathML
+*	mn < mfrac < mrow < math	MathML
+*	math[display=block]	MathML
+*	mi < math[display=block]	MathML
+
+# Chromium decide que no se dibuje sin decirlo en el estilo.
+display	noscript	aquí lo dice la hoja, como en la norma
+
+# La viñeta de dentro de la línea se separa del texto al maquetar.
+margin-right	summary < details::marker	lo pone la maquetación
+margin-inline-end	summary < details::marker	lo pone la maquetación
+margin-inline-end	summary < details[open=]::marker	lo pone la maquetación
+margin-right	summary < details[open=]::marker	lo pone la maquetación
+
+# En Chromium las dos comparten el sitio donde se guardan.
+line-break	*	va en `-webkit-line-break`

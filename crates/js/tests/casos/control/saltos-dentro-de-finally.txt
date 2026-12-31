@@ -1,0 +1,26 @@
+return con finally: devuelve try | try finally
+finally sustituye el return: devuelve finally | try finally
+finally tapa un throw: devuelve finally | finally
+throw en finally: lanza de finally | try
+tres niveles: devuelve 1 | 1 2 3 4
+break tapa un throw: devuelve sigue | sigue
+continue tapa un return: devuelve no | 
+break a otra etiqueta: devuelve fin | 11 f f 21 f
+etiqueta en un bloque: devuelve después | f después
+break desde catch: devuelve fin | 1 f1 f2
+return desde catch con finally: devuelve catch a | catch a finally
+throw desde catch con finally: devuelve ab | f1 ab f2
+el valor del return se guarda antes: devuelve 1 | 
+pero el objeto es el mismo: devuelve 2 | 2
+switch dentro de try dentro de bucle: devuelve dos | f0 uno tras switch f1 dos f2
+for-of cierra después del finally: devuelve cuerpo | cuerpo finally return()
+for-of dentro de finally: devuelve fin | c 1 3
+finally que llama a otra función con finally: devuelve c | fg g
+anidados con saltos distintos: devuelve a0b0a1eb1a2b2 | 
+generador: devuelve 0,desde finally 0,1,desde finally 1,salió, | f0 f1
+try sin nada: devuelve nada | 
+muchos seguidos: devuelve 96071 | 
+variables de bloque capturadas: devuelve [[0,1],0,[1,2],1,[2,5],2] | 
+catch sin variable y con el mismo nombre fuera: devuelve fuera | 
+return en catch de un throw en finally: devuelve 2 | 
+goto fingido: devuelve uno | dos uno

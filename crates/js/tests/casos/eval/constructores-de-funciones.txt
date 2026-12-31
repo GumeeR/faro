@@ -1,0 +1,56 @@
+básica 3
+sin new 5
+sin nada function anonymous(
+) {
+
+}
+texto function anonymous(a, b,c = 1
+) {
+return a
+}
+parámetros en uno 2
+no ve lo local global
+this true
+estricta undefined
+name y length anonymous,2
+comentario en parámetros 3
+cerrar antes ! SyntaxError: Arg string terminates parameters early
+cuerpo con comentario al final 7
+<!-- true
+parámetro que no lo es ! SyntaxError: Unexpected number
+super ! SyntaxError: 'super' keyword unexpected here
+new.target true
+prototype 3
+objetos como argumentos 8
+símbolo ! TypeError: Cannot convert a Symbol value to a string
+orden de conversión 1,2
+duplicados 2
+duplicados en estricto ! SyntaxError: Duplicate parameter name not allowed in this context
+use strict con parámetros raros ! SyntaxError: Illegal 'use strict' directive in function with non-simple parameter list
+yield 1
+await 1
+generadora 2,1,0
+generadora: texto function* anonymous(a
+) {
+yield a
+}
+generadora: yield en parámetros ! SyntaxError: Yield expression not allowed in formal parameter
+asíncrona: texto async function anonymous(
+) {
+await 1
+}
+asíncrona: await en parámetros ! SyntaxError: Illegal await-expression in formal parameters of async function
+generadora asíncrona: texto async function* anonymous(
+) {
+yield await 1
+}
+constructores AsyncFunction,GeneratorFunction,AsyncGeneratorFunction,1,true
+no globales undefined,undefined
+subclase hola 1
+prototipo de newTarget true
+error dentro at eval (eval at <anonymous> (constructores-de-funciones.js:58:33), <anonymous>:3:6)
+línea del error at eval (eval at <anonymous> (constructores-de-funciones.js:60:9), <anonymous>:5:7)
+Function.prototype function,,true,0
+new Function.prototype ! TypeError: Function.prototype is not a constructor
+asíncrona 42
+generadora asíncrona 1,2

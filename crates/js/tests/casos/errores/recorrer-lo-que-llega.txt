@@ -1,0 +1,12 @@
+0 (intermediate value) is not iterable
+1 (intermediate value) is not iterable
+2 (intermediate value) is not iterable
+3 (intermediate value) is not a function
+4 Cannot read properties of undefined (reading 'x')
+5 (intermediate value) is not iterable
+6 Cannot destructure property 'q' of '(intermediate value)' as it is undefined.
+(intermediate value) is not iterable
+(intermediate value) is not a function
+(intermediate value) is not iterable
+Cannot destructure property 'a' of '(intermediate value)' as it is null.
+Cannot read properties of undefined (reading 'x')

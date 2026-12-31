@@ -1,0 +1,9 @@
+[patterns]
+arab	|#,##0%|#,##0.00 ¤|#,##0.00 ¤
+latn	#,##0.###|#,##0 %|¤#,##0.00|¤#,##0.00
+[currency]
+XAF	FCFA|||francos CFA de África Central|franco CFA de África Central
+[place]
+clock	H
+plural	es
+region	GQ

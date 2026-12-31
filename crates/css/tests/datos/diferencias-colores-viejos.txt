@@ -1,0 +1,2 @@
+# Diferencias aceptadas de `colores-viejos.tsv`.
+"\u000bred"	Chromium quita también el tabulador vertical, que para la norma no es un espacio

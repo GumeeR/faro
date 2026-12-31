@@ -1,0 +1,52 @@
+— simétrico
+enc gcm => fa3d5b7a2f0d3640dc76f058a5d5894c7a32e0b847
+enc gcm no iv !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': AeadParams: iv: Missing required property
+enc gcm iv0 !! OperationError 
+enc gcm iv1 => 0e3926716a8eeb0f4d669e09cdec7fa0c7f9bfc5e3
+enc gcm tag 33 !! OperationError The tag length is invalid: Must be 32, 64, 96, 104, 112, 120, or 128 bits
+enc gcm tag 32 => fa3d5b7a2f0d3640dc
+enc gcm tag 300 !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': AeadParams: tagLength: Outside of numeric range
+enc gcm aad => fa3d5b7a2f24be6d1d1e83aa586ab64c93c584a198
+enc gcm aad bad !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': AeadParams: additionalData: Not a BufferSource
+enc gcm iv bad !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': AeadParams: iv: Not a BufferSource
+enc gcm data bad !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': The provided value is not of type '(ArrayBuffer or ArrayBufferView)'.
+enc wrong key !! InvalidAccessError key.algorithm does not match that of operation
+enc no key !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': parameter 2 is not of type 'CryptoKey'.
+enc usage !! InvalidAccessError key.usages does not permit this operation
+enc kw !! NotSupportedError Failed to execute 'encrypt' on 'SubtleCrypto': AES-KW: Unsupported operation: encrypt
+enc hmac !! NotSupportedError Failed to execute 'encrypt' on 'SubtleCrypto': HMAC: Unsupported operation: encrypt
+enc cbc => 7d9a0d56b4c6d24d1366c6b89a0c0112
+enc cbc iv !! OperationError The "iv" has an unexpected length -- must be 16 bytes
+enc ctr => bfa7a6f37c
+enc ctr 0 !! OperationError The "length" member must be >= 1 and <= 128
+enc ctr 129 !! OperationError The "length" member must be >= 1 and <= 128
+enc ctr c !! OperationError The "counter" has an unexpected length -- must be 16 bytes
+enc ctr big !! DataError The input is too large for the counter length.
+enc ctr nol !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': AesCtrParams: length: Missing required property
+enc ctr 256 !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': AesCtrParams: length: Outside of numeric range
+dec bad !! OperationError 
+dec short !! OperationError The provided data is too small
+dec cbc !! OperationError 
+dec cbc 0 !! OperationError 
+dec cbc 16 !! OperationError 
+wrap kw => a6854fe987bc7afd97b3df2b9eaee136e8d9c780d5423e72
+wrap kw jwk !! DataError The AES-KW input data length is invalid: not a multiple of 8 bytes
+wrap gcm jwk => {"alg":"A128CBC","ext":true,"k":"AQEBAQEBAQEBAQEBAQEBAQ","key_ops":["encrypt","decrypt","wrapKey","unwrapKey"],"kty":"oct"}
+wrap no usage !! InvalidAccessError key.usages does not permit this operation
+wrap ne !! InvalidAccessError key is not extractable
+— RSA-OAEP
+de Node => hola
+sin etiqueta !! OperationError 
+ida y vuelta => 0303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303
+no cabe !! OperationError 
+basura !! OperationError 
+corto !! OperationError 
+etiqueta mala !! TypeError Failed to execute 'encrypt' on 'SubtleCrypto': RsaOaepParams: label: Not a BufferSource
+envolver => secret false {"name":"AES-GCM","length":128} [encrypt]
+— varios bloques
+AES-GCM 16 d18ba2662434d4eb717dac431d430c6e0f5653c9 true
+AES-CBC 16 0d493ff0e9b78fc4753211022d0bd9697fd5c724 true
+AES-CTR 16 262f3df1fbcb6cd9589bad3433322f8a3b9eb080 true
+AES-GCM 32 d071f8a8a101ca6963c6a420ca4be8aee51ab738 true
+AES-CBC 32 c0ee771b1dc0db7c83b9f1e3795f0a9cea6977fd true
+AES-CTR 32 8f20ef10bbe704fbd71d41392d6fba6f4b744276 true

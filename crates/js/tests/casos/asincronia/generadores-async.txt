@@ -1,0 +1,43 @@
+recibe A
+fin
+{ value: 1, done: false } { value: 2, done: false } { value: 3, done: true } { value: undefined, done: true }
+recibe x
+fin
+[
+  { value: 1, done: false },
+  { value: 2, done: false },
+  { value: 3, done: true },
+  { value: undefined, done: true }
+]
+{ value: 'r', done: true } { value: undefined, done: true }
+recibe undefined
+fin
+{ value: 'rp', done: true } { value: undefined, done: true }
+t
+{ value: undefined, done: true }
+recibe undefined
+fin
+sale dentro
+antes 0,usa 0,después 0,antes 1,usa 1,después 1,antes 2,usa 2,después 2
+rechazada
+[ 1, 2, 'i', 'ret', 0, 1 ]
+return R
+{ value: 'R', done: true }
+cerrado
+cerrado
+sale
+cerrado
+cuerpo
+[object AsyncGenerator] true undefined [ 'constructor', 'next', 'return', 'throw' ]
+TypeError Method [AsyncGenerator].prototype.next called on incompatible receiver #<Object>
+[ 0, { value: 'z', done: true }, { value: undefined, done: true } ]
+{ value: 'promesa', done: true }
+{ value: 'cE', done: false } { value: undefined, done: true }
+desenvuelto
+k
+1
+2
+s
+101
+esperado
+15

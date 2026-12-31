@@ -1,0 +1,5 @@
+[place]
+clock	H
+plural	it
+region	CH
+week	2|4

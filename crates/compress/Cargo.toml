@@ -1,0 +1,16 @@
+[package]
+name = "faro-compress"
+description = "Descompresores DEFLATE, zlib, gzip y Brotli, y un compresor DEFLATE"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+faro-base.workspace = true
+
+[lints]
+workspace = true

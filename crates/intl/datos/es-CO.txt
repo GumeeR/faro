@@ -1,0 +1,93 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|~
+[patterns]
+latn	#,##0.###|#,##0%|¤ #,##0.00|¤ #,##0.00
+[currency]
+COP	$|$||pesos colombianos|peso colombiano
+USD	US$|$||dólares estadounidenses|dólar estadounidense
+[unit]
+day/narrow	
+day/short	{0}/día|{0} días|{0} día
+hour/narrow	
+millisecond/narrow	
+minute/narrow	
+month/long	{0}/mes|{0} meses|{0} mes
+month/narrow	{0}/m.|{0} meses|{0} mes
+month/short	
+second/narrow	
+week/long	{0}/sem.|{0} semanas|{0} semana
+week/narrow	
+year/narrow	
+year/short	{0}/año|{0} a.
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+day-periods	222222222222555555557777|x
+day/format/narrow	D|L|M|m|J|V|S
+day/stand-alone/narrow	d|l|m|m|j|v|s
+month/stand-alone/abbreviated	ene.|feb.|mar.|abr.|may.|jun.|jul.|ago.|sept.|oct.|nov.|dic.
+period/format/abbreviated	m.|de la madrugada|de la mañana|||de la tarde||de la noche
+period/stand-alone/abbreviated	m.|madrugada|mañana|||tarde||noche
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d/MM/y|d/MM/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	a. m./p. m.
+[interval]
+H	|||||||HH~ 'a' 
+Hm	|||||||HH:mm~ 'a' |=
+Hmv	|||||||HH:mm ~'a' ~v|=
+Hv	|||||||HH ~'a' ~v
+M	||M 'a' M
+MEd	||E d/MM~ 'al' |E d/MM~ 'a' 
+MMM	||MMM~ 'a' 
+MMMEd	||E d 'de' MMM~ 'al' |E d '~al' ~de' MMM
+MMMd	||d 'de' MMM~ 'al' |d '~a' ~de' MMM
+Md	||d/MM~ 'al' |d/MM~ 'a' 
+d	|||d 'a' d
+fallback	{0} al {1}
+h	|||||h a~ 'a' |h 'a' h a
+hm	|||||h:mm a~ 'a' |h:mm~ 'a' ~ a||=
+hmv	|||||h:mm a ~'a' ~v|h:mm~ 'a' ~ a v||=
+hv	|||||h a ~'a' ~v|h 'a' h a v
+y	|y 'a' y
+yM	|MM/y~ 'al' |MM/y~ 'a' 
+yMEd	|E d/MM/y~ 'al' |=|E d/MM/y~ 'a' 
+yMMM	|MMM 'de' y~ 'a' |MMM '~a' ~de' y
+yMMMEd	|E d 'de' MMM 'de' y~ 'al' |E d 'de' MMM '~al' ~de' y|E d '~al' ~de' MMM 'de' y
+yMMMM	|MMMM 'de' y~ 'a' |MMMM '~a' ~de' y
+yMMMd	|d 'de' MMM 'de' y~ 'al' |d 'de' MMM '~al' ~de' y|d '~a' ~de' MMM 'de' y
+yMd	|d/MM/y~ 'al' |=|d/MM/y~ 'a' 
+[metazone]
+Colombia	hora __de Colombia|estándar |de verano |COT|COT|COST
+[language]
+bho	bhojpuri
+eu	euskera
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+tn	setswana
+wo	wolof
+zgh	tamazight marroquí estándar
+[region]
+BA	Bosnia y Herzegovina
+TL	Timor-Leste
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[available]
+GyMMM	MMM 'de' y G
+GyMMMEd	E, d MMM 'de' y G
+H	H
+Hm	H:mm
+Hms	H:mm:ss
+MMMEd	E, d 'de' MMM
+MMMd	d 'de' MMM
+MMMdd	d 'de' MMM
+yMEd	EEE, d/M/y
+yMMM	MMM 'de' y
+yMMMd	d 'de' MMM 'de' y
+[place]
+clock	h
+plural	es
+region	CO

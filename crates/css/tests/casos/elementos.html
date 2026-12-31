@@ -1,0 +1,47 @@
+<!-- Los elementos de HTML en los sitios en los que cambian de aspecto. Los que no aparecen aquí se crean sueltos en `css_elementos.mjs`. -->
+<div><h1>1</h1><h2>2</h2><h3>3</h3><h4>4</h4><h5>5</h5><h6>6</h6></div>
+<section><h1>1</h1><article><h1>2</h1><h2>3</h2><nav><h1>4</h1><aside><h1>5</h1><hgroup><h1>6</h1></hgroup></aside></nav></article></section>
+<ul><li>1<ul><li>2<ul><li>3<ul><li>4</li></ul><ol><li>4</li></ol></li></ul></li></ul></li><li><ol><li>2</li></ol></li></ul>
+<ol><li>1<ol><li>2<ol><li>3</li></ol><ul><li>3</li></ul></li></ol></li><li><ul><li>2</li></ul><menu><li>2</li></menu><dir><li>2</li></dir></li></ol>
+<menu><li>1</li><li><menu><li>2<menu><li>3</li></menu></li></menu><ul><li>2</li></ul><dir><li>2</li></dir></li></menu>
+<dir><li>1</li><li><dir><li>2<dir><li>3</li></dir></li></dir><ol><li>2</li></ol><dl><dt>a</dt><dd>b</dd></dl></li></dir>
+<dl><dt>a</dt><dd>b<dl><dt>c</dt><dd>d</dd></dl><ul><li>x</li></ul></dd><div><dt>e</dt><dd>f</dd></div></dl>
+<table><caption>c</caption><colgroup><col><col></colgroup><thead><tr><th>a</th><td>b</td></tr></thead><tbody><tr><td>c</td><td><table><tr><td>x</td></tr></table></td></tr></tbody><tfoot><tr><td>d</td></tr></tfoot></table>
+<table><form><input type="hidden"><tr><form></form><input type="hidden"><td>a</td></tr><tbody><form></form></tbody></table>
+<p>a <a href="#x">b</a> <a>c</a> <q>d <q>e</q></q> <sub>f</sub><sup>g</sup> <small>h <small>i</small></small> <big>j</big> <code>k <kbd>l</kbd></code> <samp>m</samp> <tt>n</tt> <var>o</var></p>
+<pre>a <code>b</code><b>c</b></pre><listing>a</listing><xmp>b</xmp>
+<ruby>a<rp>(</rp><rt>b</rt><rp>)</rp><rtc>c<rt>d</rt></rtc></ruby><ruby><div>x</div><rt><div>y</div></rt></ruby>
+<b><b>a</b><strong>b</strong></b><strong><b>c</b></strong><i><em>d</em></i>
+<blockquote>a<blockquote>b</blockquote></blockquote><figure>a<figcaption>b</figcaption></figure><center>a<table><tr><td>x</td></tr></table><div>b</div></center>
+<fieldset><legend>a</legend><legend>b</legend><fieldset disabled><legend><input></legend><input><button>x</button></fieldset></fieldset>
+<form><input><input type="text"><input type="TEXT" disabled><input type="text" readonly><input type="search"><input type="tel"><input type="url"><input type="email"><input type="password">
+<input type="number"><input type="range"><input type="color"><input type="checkbox"><input type="checkbox" checked disabled><input type="radio"><input type="radio" checked>
+<input type="file"><input type="submit"><input type="reset"><input type="button"><input type="button" disabled><input type="image"><input type="hidden">
+<input type="date"><input type="time"><input type="datetime-local"><input type="month"><input type="week"><input type="nada">
+<input placeholder="x"><textarea></textarea><textarea disabled></textarea><textarea placeholder="x" readonly></textarea>
+<button>a</button><button type="submit">b</button><button type="reset">c</button><button disabled>d</button>
+<select><option>a</option><optgroup label="x"><option>b</option><option disabled>c</option></optgroup><hr></select><select size="4"><option>a</option><optgroup disabled><option>b</option></optgroup></select><select multiple><option selected>a</option></select><select disabled><option>a</option></select><select size="1"><option>a</option></select>
+<select><button>a<selectedcontent></selectedcontent></button><option><b>x</b> y</option><optgroup><legend>c</legend><option>d</option></optgroup><div>e<option>f</option></div><hr></select><select><option>a</option><button>b</button></select><select multiple><div><option>g</option></div><optgroup><legend>h</legend><option>i</option></optgroup><hr></select>
+<label>a<input></label><output>b</output><meter></meter><progress></progress><datalist><option>a</option></datalist></form>
+<details><summary>a</summary>b</details><details open><summary>a</summary><summary>b</summary><p>c</p></details><summary>suelto</summary><div><summary>b</summary></div>
+<dialog class="modal">a</dialog><div popover="manual" class="visible">b</div>
+<dialog>a</dialog><dialog open>b</dialog><div popover>c</div><div popover="manual">d</div><dialog popover>e</dialog><p hidden>f</p><p hidden="until-found">g</p><span hidden="">h</span>
+<img><img src="a.png" alt="x"><video></video><video controls></video><audio></audio><audio controls></audio><iframe></iframe><embed><object></object><canvas></canvas><picture><source><img></picture>
+<bdo>a</bdo><bdo dir="rtl">b</bdo><bdi>c</bdi><bdi dir="rtl">d</bdi><div dir="rtl">e<p>f</p></div><span dir="ltr">g</span><div dir="auto">h</div><textarea dir="auto"></textarea><input dir="rtl"><pre dir="auto">x</pre>
+<ul dir="rtl"><li>a</li></ul><table dir="rtl"><tr><td>a</td><th>b</th></tr></table><p dir="LTR">x</p><p dir="nada">y</p>
+<marquee>a</marquee><nobr>a</nobr><font>b</font><noscript>c</noscript><template>d</template><slot>e</slot><x-cosa>f</x-cosa><div inert>g<button>h</button></div><div contenteditable>i<p>j</p></div>
+<svg><g><text>a<tspan>b</tspan></text><foreignObject><div>c</div><p>d</p></foreignObject><style></style><defs><marker></marker><symbol></symbol><clipPath></clipPath></defs><svg></svg><image></image><a href="#x">e</a></g></svg>
+<math><mrow><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math><math display="block"><mi>y</mi></math>
+<div contenteditable>a<a href="#x">b</a><a href="#x" contenteditable="false">c</a></div><center hidden><table hidden></table><textarea hidden></textarea></center>
+<input type="file" disabled><input type="image" disabled><div dir="rtl"><input type="date"><input type="time" disabled></div><div style="writing-mode: vertical-rl"><option>a</option><input type="color"><input type="search"><input type="time"></div>
+<input type="text" style="appearance: none"><input type="search" style="appearance: none"><input type="number" style="appearance: none"><input type="range" style="appearance: none"><input type="color" style="appearance: none"><input type="checkbox" style="appearance: none"><input type="radio" style="appearance: none"><input type="file" style="appearance: none"><input type="submit" style="appearance: none"><input type="image" style="appearance: none"><input type="date" style="appearance: none"><input type="hidden" style="appearance: none"><input type="checkbox" checked disabled style="appearance: none"><button style="appearance: none">a</button><button disabled style="appearance: none">b</button><textarea style="appearance: none"></textarea><select style="appearance: none"><option>c</option></select><select multiple style="appearance: none"><option>d</option></select><meter style="appearance: none"></meter><progress style="appearance: none"></progress>
+<div style="font-family: sans-serif">a<textarea style="font: inherit; font-family: monospace"></textarea><button style="font: inherit; line-height: 2">b<code style="font-size: inherit">c</code></button><tt style="font-size: unset">d</tt><kbd>e<b style="font-size: initial">f</b></kbd></div>
+<embed hidden><embed hidden="until-found"><img sizes="auto"><img sizes="AUTO, 10px" loading="lazy"><img sizes="autos"><marquee hidden="until-found">a</marquee>
+<p contenteditable="plaintext-only">a<marquee>b</marquee></p><p contenteditable="false">c</p><p contenteditable="nada">d</p><div contenteditable="TRUE">e<p contenteditable="nada">f</p><p contenteditable="false">g</p></div>
+<option disabled>a</option><optgroup disabled><option>b</option><div>c</div></optgroup><select><optgroup disabled><option>d</option></optgroup><pre>e</pre></select><select multiple style="writing-mode: vertical-rl"></select><input type="range" disabled><input type="color" disabled>
+<ruby>a<b>b<p>c</p><i><p>d</p></i></b><b style="display: inline-block"><p>e</p></b><rt><p style="float: left">f</p><i><li style="list-style: none">g<p>h</p></li></i></rt></ruby>
+<li>a<ol><li>b</li></ol><dl><dd><li>c</li></dd></dl><span><menu>d</menu></span></li>
+<code style="font-size: small">a<span style="font-family: serif">b</span></code><kbd style="font-size: x-small">c</kbd><tt style="font-size: xxx-large">d</tt><p style="font-size: small">e<samp>f</samp></p>
+<div style="font-family: monospace">a<code>b</code><pre>c</pre></div><div style="font-size: 30px; line-height: 2; color: green; text-align: center; text-indent: 5px; white-space: nowrap; text-transform: uppercase; letter-spacing: 1px; word-spacing: 2px; cursor: pointer; visibility: hidden"><table><tr><td>a</td><th>b</th></tr></table><button>c</button><input><select><option>x</option></select><textarea></textarea><ul><li>d</li></ul><fieldset><legend>e</legend></fieldset><h1>f</h1><pre>g</pre><code>h</code><hr><rt>i</rt><dialog open>j</dialog><div popover>k</div></div>
+<div style="writing-mode: vertical-rl"><p>a</p><ul><li>b</li></ul><table><tr><td>c</td></tr></table><h1>d</h1><blockquote>e</blockquote><hr><fieldset></fieldset><button>f</button><input></div>
+<div style="color-scheme: dark"><a href="#x">a</a><button>b</button><input><textarea></textarea><select></select><fieldset></fieldset><hr><mark>c</mark><dialog open>d</dialog><table><tr><td>e</td></tr></table><div popover>f</div><input type="checkbox"><button disabled>g</button><option>h</option><input disabled></div>

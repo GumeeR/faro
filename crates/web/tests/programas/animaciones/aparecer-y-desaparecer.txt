@@ -1,0 +1,22 @@
+— aparece desde su estilo de salida
+0 block ["opacity"]
+0.25
+— desaparece al final
+block ["display"]
+block
+none []
+— sin estilo de salida no hay transición
+1 []
+— un elemento nuevo
+["height"] 20px
+60px
+— se apaga y luego se va
+block ["display", "opacity"]
+block 0.5 inline
+none 0
+— se arrepiente a mitad
+block ["opacity"] 0.5
+— dentro de lo que desaparece
+idle []
+running 1
+0.25 ["k", undefined]

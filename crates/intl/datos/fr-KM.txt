@@ -1,0 +1,6 @@
+[currency]
+KMF	CF|FC||francs comoriens|franc comorien
+[place]
+clock	H
+plural	fr
+region	KM

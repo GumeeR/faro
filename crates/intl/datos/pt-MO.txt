@@ -1,0 +1,14 @@
+[currency]
+MOP	MOP$|||patacas macaenses|pataca macaense
+[calendar]
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|dd/MM/y|dd/MM/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[metazone]
+Azores	Hora __dos Açores|padrão |de verão 
+Europe_Central	Hora __da Europa Central|padrão |de verão 
+Europe_Eastern	Hora __da Europa Oriental|padrão |de verão 
+Europe_Western	Hora __da Europa Ocidental|padrão |de verão 
+[place]
+clock	h
+plural	it
+region	MO
+week	1|1

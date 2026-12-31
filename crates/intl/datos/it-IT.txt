@@ -1,0 +1,4 @@
+[place]
+clock	H
+plural	it
+region	IT

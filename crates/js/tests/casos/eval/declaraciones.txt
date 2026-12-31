@@ -1,0 +1,46 @@
+var 1
+var se puede borrar true,undefined
+la declarada no false,number
+función 2
+let se queda dentro undefined
+tapa la de fuera dentrofuera
+condicional eval,fuera,eval
+closure que lo ve después 1,2
+parámetro 9,9
+var sobre let ! SyntaxError: Identifier 'a' has already been declared
+var sobre let de un bloque ! SyntaxError: Identifier 'a' has already been declared
+var sobre let de fuera 3
+var sobre catch 2
+var sobre catch con patrón ! SyntaxError: Identifier 'e' has already been declared
+función en bloque function
+función en if function
+estricto undefined
+dentro de estricto undefined
+estricto dentro no contagia true
+cambia una de fuera 12
+tdz ! ReferenceError: Cannot access 'early' before initialization
+const ! TypeError: Assignment to constant variable.
+anidado 6
+anidado que declara 7
+en parámetros number,5
+en parámetros no llega al cuerpo undefined
+en flecha con parámetros 1
+arguments en parámetros undefined
+en función con parámetro arguments undefined
+en bucle 0,1,2
+crea clausuras 2,2
+clase 5
+nombre privado 6
+nombre privado que no hay ! SyntaxError: Private field '#y' must be declared in an enclosing class
+with 2,undefined,3
+generador 1,2
+typeof undefined,number
+llamar a lo que declara true
+100 veces 9900
+this mío
+flecha mío
+home AB
+getter 3
+redefine undefined 5
+función con el mismo nombre que un parámetro function
+nombre de función con nombre number

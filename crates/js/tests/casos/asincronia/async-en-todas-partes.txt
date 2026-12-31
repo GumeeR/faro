@@ -1,0 +1,18 @@
+[ 'a', 'b', 'c' ] { clave: 'v', z: 1 }
+literales: a, pide b, llega b, c, pide clave, llega clave, v, pide resto, llega resto
+xyz pq [ '1', '2' ]
+operaciones: x, pide y, llega y, z, p, pide q, llega q, pide f, llega f, 1, pide 2, llega 2
+6 valor 11
+asignaciones: pide 5, llega 5, pide k, llega k, pide valor, llega valor, lee g, pide arg, llega arg
+defecto a defecto c rama otro 0 7
+patrones y ramas: pide defecto a, llega defecto a, pide defecto c, llega defecto c, pide sí, llega sí, pide rama, llega rama, pide nulo, llega nulo, pide otro, llega otro, pide falso, llega falso, pide objeto, llega objeto
+bucles: pide inicio, llega inicio, pide límite, llega límite, pide paso, llega paso, pide límite, llega límite, pide paso, llega paso, pide límite, llega límite, pide while, llega while, pide while, llega while, pide while, llega while, pide do, llega do, pide do, llega do, pide e1, llega e1, pide e2, string, object, pide f1, pide f3, llega e2, llega f1, vuelta f1, vuelta f2, llega f3, vuelta f3, pide objeto, llega objeto, k1, k2
+control: pide par, llega par, pide par, llega par, pide caso, llega caso, pide uno, llega uno, pide dos, llega dos, sí, pide dentro, llega dentro
+F
+try: pide error, llega error, pide en catch, llega en catch, en catchE, pide segundo, llega segundo, pide en finally, llega en finally, en finally, pide devuelto, llega devuelto, pide último, llega último
+1 inicial true number true -5 triple
+clases y unarios: pide método, llega método, pide campo, llega campo, inicial, pide K, llega K, pide typeof, llega typeof, pide no, llega no, pide menos, llega menos, pide triple, llega triple
+300 [ 2, 4, 6 ] tv
+final: pide etiqueta, llega etiqueta, pide v, llega v
+false true 2
+sueltos: pide nada, llega nada, pide lista, llega lista, pide borrar, llega borrar, pide en, llega en, pide objeto, llega objeto, pide izq, llega izq, pide der, llega der

@@ -1,0 +1,36 @@
+ident number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+lit number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+nulo object null is not iterable (cannot read property Symbol(Symbol.iterator))
+indef undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+miembro yield* (intermediate value) is not iterable
+llamada yield* (intermediate value) is not iterable
+objeto object is not iterable (cannot read property Symbol(Symbol.iterator))
+malo object is not iterable (cannot read property Symbol(Symbol.iterator))
+malo2 Result of the Symbol.iterator method is not an object
+async ident undefined is not a function
+async lit undefined is not a function
+async nulo Cannot read properties of null (reading 'Symbol(Symbol.asyncIterator)')
+async indef Cannot read properties of undefined (reading 'Symbol(Symbol.asyncIterator)')
+async miembro yield* (intermediate value) is not async iterable
+async llamada yield* (intermediate value) is not async iterable
+async objeto undefined is not a function
+async malo number 5 is not a function
+async malo2 Result of the Symbol.asyncIterator method is not an object
+async malo3 number 5 is not a function
+for await ident n is not async iterable
+for await lit 5 is not async iterable
+for await nulo Cannot read properties of null (reading 'Symbol(Symbol.asyncIterator)')
+for await indef Cannot read properties of undefined (reading 'Symbol(Symbol.asyncIterator)')
+for await miembro o.x is not async iterable
+for await llamada o.f(...) is not a function or its return value is not async iterable
+for await llamada2 f(...) is not a function or its return value is not async iterable
+for await objeto {} is not async iterable
+for await malo bad is not async iterable
+for await malo2 Result of the Symbol.asyncIterator method is not an object
+for await malo3 bad3 is not async iterable
+[]
+fromAsync Cannot read properties of null (reading 'Symbol(Symbol.asyncIterator)')
+fromAsync Cannot read properties of undefined (reading 'Symbol(Symbol.asyncIterator)')
+[]
+fromAsync Array.fromAsync requires that the property of the first argument, items[Symbol.asyncIterator], when exists, be a function
+fromAsync Array.fromAsync requires that the property of the first argument, items[Symbol.iterator], when exists, be a function

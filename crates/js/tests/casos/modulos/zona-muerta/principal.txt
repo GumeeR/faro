@@ -1,0 +1,29 @@
+ReferenceError: Cannot access 'later' before initialization
+ReferenceError: Cannot access 'Late' before initialization
+early de a
+undefined
+ReferenceError: Cannot access 'alias' before initialization
+ReferenceError: Cannot access 'value' before initialization
+ReferenceError: Cannot access 'later' before initialization
+ReferenceError: Cannot access 'Late' before initialization
+ReferenceError: Cannot access 'default' before initialization
+undefined
+ReferenceError: Cannot access 'later' before initialization
+true
+ReferenceError: Cannot access 'Late' before initialization
+false
+8
+[
+  'later de a',
+  'function',
+  'early de a',
+  'hoisted de a',
+  'later de a',
+  'later de a!',
+  [
+    'Late',  'alias',
+    'b',     'default',
+    'early', 'hoisted',
+    'later'
+  ]
+]

@@ -1,0 +1,337 @@
+función
+    at plain (trazas.js:6:26)
+    at show (trazas.js:4:9)
+    at trazas.js:24:1
+flecha
+    at plain (trazas.js:6:26)
+    at arrow (trazas.js:7:21)
+    at trazas.js:25:22
+    at show (trazas.js:4:9)
+    at trazas.js:25:1
+método
+    at plain (trazas.js:6:26)
+    at Object.method (trazas.js:9:14)
+    at trazas.js:26:24
+    at show (trazas.js:4:9)
+    at trazas.js:26:1
+get
+    at plain (trazas.js:6:26)
+    at get getter (trazas.js:9:48)
+    at trazas.js:27:21
+    at show (trazas.js:4:9)
+    at trazas.js:27:1
+set
+    at plain (trazas.js:6:26)
+    at set setter (trazas.js:9:76)
+    at trazas.js:28:30
+    at show (trazas.js:4:9)
+    at trazas.js:28:1
+calculado
+    at plain (trazas.js:6:26)
+    at Object.calculado (trazas.js:9:111)
+    at trazas.js:29:27
+    at show (trazas.js:4:9)
+    at trazas.js:29:1
+símbolo
+    at plain (trazas.js:6:26)
+    at [sim] (trazas.js:9:143)
+    at trazas.js:30:60
+    at show (trazas.js:4:9)
+    at trazas.js:30:1
+campo
+    at plain (trazas.js:6:26)
+    at Object.field (trazas.js:9:176)
+    at trazas.js:31:23
+    at show (trazas.js:4:9)
+    at trazas.js:31:1
+flecha en objeto
+    at plain (trazas.js:6:26)
+    at Object.arrow (trazas.js:9:201)
+    at trazas.js:32:34
+    at show (trazas.js:4:9)
+    at trazas.js:32:1
+generadora
+    at plain (trazas.js:6:26)
+    at Object.generator (trazas.js:9:260)
+    at generator.next (<anonymous>)
+    at trazas.js:33:40
+    at show (trazas.js:4:9)
+    at trazas.js:33:1
+constructor
+    at plain (trazas.js:6:26)
+    at new A (trazas.js:11:27)
+    at trazas.js:34:27
+    at show (trazas.js:4:9)
+    at trazas.js:34:1
+super
+    at plain (trazas.js:6:26)
+    at new A (trazas.js:11:27)
+    at new B (trazas.js:12:37)
+    at trazas.js:35:21
+    at show (trazas.js:4:9)
+    at trazas.js:35:1
+estático
+    at plain (trazas.js:6:26)
+    at C.s (trazas.js:14:16)
+    at trazas.js:36:26
+    at show (trazas.js:4:9)
+    at trazas.js:36:1
+en prototipo
+    at plain (trazas.js:6:26)
+    at Object.m (trazas.js:15:9)
+    at trazas.js:37:40
+    at show (trazas.js:4:9)
+    at trazas.js:37:1
+campo de clase
+    at plain (trazas.js:6:26)
+    at <instance_members_initializer> (trazas.js:20:7)
+    at new C (trazas.js:13:1)
+    at trazas.js:38:30
+    at show (trazas.js:4:9)
+    at trazas.js:38:1
+get estático
+    at plain (trazas.js:6:26)
+    at get sg (trazas.js:17:28)
+    at trazas.js:39:30
+    at show (trazas.js:4:9)
+    at trazas.js:39:1
+en bloque estático
+    at plain (trazas.js:6:26)
+    at D.m (trazas.js:22:49)
+    at trazas.js:40:36
+    at show (trazas.js:4:9)
+    at trazas.js:40:1
+método de instancia
+    at plain (trazas.js:6:26)
+    at D.n (trazas.js:22:100)
+    at trazas.js:41:43
+    at show (trazas.js:4:9)
+    at trazas.js:41:1
+sin receptor
+    at plain (trazas.js:6:26)
+    at method (trazas.js:9:14)
+    at trazas.js:42:41
+    at show (trazas.js:4:9)
+    at trazas.js:42:1
+otro receptor
+    at plain (trazas.js:6:26)
+    at Object.method (trazas.js:9:14)
+    at trazas.js:43:38
+    at show (trazas.js:4:9)
+    at trazas.js:43:1
+receptor primitivo
+    at plain (trazas.js:6:26)
+    at Number.method (trazas.js:9:14)
+    at trazas.js:44:43
+    at show (trazas.js:4:9)
+    at trazas.js:44:1
+receptor null
+    at plain (trazas.js:6:26)
+    at method (trazas.js:9:14)
+    at trazas.js:45:38
+    at show (trazas.js:4:9)
+    at trazas.js:45:1
+en un array
+    at plain (trazas.js:6:26)
+    at Array.method (trazas.js:9:14)
+    at trazas.js:46:40
+    at show (trazas.js:4:9)
+    at trazas.js:46:1
+alias
+    at plain (trazas.js:6:26)
+    at Object.method [as otro] (trazas.js:9:14)
+    at trazas.js:47:55
+    at show (trazas.js:4:9)
+    at trazas.js:47:1
+ligada
+    at plain (trazas.js:6:26)
+    at trazas.js:48:38
+    at show (trazas.js:4:9)
+    at trazas.js:48:1
+ligada con nombre
+    at plain (trazas.js:6:26)
+    at Object.method (trazas.js:9:14)
+    at trazas.js:49:49
+    at show (trazas.js:4:9)
+    at trazas.js:49:1
+map
+    at plain (trazas.js:6:26)
+    at Array.map (<anonymous>)
+    at trazas.js:50:23
+    at show (trazas.js:4:9)
+    at trazas.js:50:1
+map con función propia
+    at plain (trazas.js:6:26)
+    at trazas.js:51:51
+    at Array.map (<anonymous>)
+    at trazas.js:51:42
+    at show (trazas.js:4:9)
+    at trazas.js:51:1
+sort
+    at plain (trazas.js:6:26)
+    at trazas.js:52:38
+    at Array.sort (<anonymous>)
+    at trazas.js:52:27
+    at show (trazas.js:4:9)
+    at trazas.js:52:1
+forEach
+    at plain (trazas.js:6:26)
+    at each (trazas.js:53:67)
+    at Map.forEach (<anonymous>)
+    at trazas.js:53:41
+    at show (trazas.js:4:9)
+    at trazas.js:53:1
+replace
+    at plain (trazas.js:6:26)
+    at trazas.js:54:46
+    at String.replace (<anonymous>)
+    at trazas.js:54:27
+    at show (trazas.js:4:9)
+    at trazas.js:54:1
+toString
+    at plain (trazas.js:6:26)
+    at Object.toString (trazas.js:55:29)
+    at trazas.js:56:28
+    at show (trazas.js:4:9)
+    at trazas.js:56:1
+valueOf
+    at plain (trazas.js:6:26)
+    at Object.valueOf (trazas.js:57:45)
+    at trazas.js:57:23
+    at show (trazas.js:4:9)
+    at trazas.js:57:1
+toPrimitive
+    at plain (trazas.js:6:26)
+    at [Symbol.toPrimitive] (trazas.js:58:62)
+    at trazas.js:58:27
+    at show (trazas.js:4:9)
+    at trazas.js:58:1
+iterador
+    at plain (trazas.js:6:26)
+    at [Symbol.iterator] (trazas.js:59:59)
+    at trazas.js:59:28
+    at show (trazas.js:4:9)
+    at trazas.js:59:1
+next
+    at plain (trazas.js:6:26)
+    at Object.next (trazas.js:60:70)
+    at trazas.js:60:24
+    at show (trazas.js:4:9)
+    at trazas.js:60:1
+proxy
+    at plain (trazas.js:6:26)
+    at Object.get (trazas.js:61:52)
+    at trazas.js:61:66
+    at show (trazas.js:4:9)
+    at trazas.js:61:1
+apply
+    at plain (trazas.js:6:26)
+    at trazas.js:62:27
+    at show (trazas.js:4:9)
+    at trazas.js:62:1
+Reflect.construct
+    at plain (trazas.js:6:26)
+    at new A (trazas.js:11:27)
+    at trazas.js:63:41
+    at show (trazas.js:4:9)
+    at trazas.js:63:1
+JSON
+    at plain (trazas.js:6:26)
+    at Object.toJSON (trazas.js:64:48)
+    at JSON.stringify (<anonymous>)
+    at trazas.js:64:25
+    at show (trazas.js:4:9)
+    at trazas.js:64:1
+Array.from
+    at plain (trazas.js:6:26)
+    at trazas.js:65:48
+    at Array.from (<anonymous>)
+    at trazas.js:65:32
+    at show (trazas.js:4:9)
+    at trazas.js:65:1
+anónima
+    at plain (trazas.js:6:26)
+    at trazas.js:66:38
+    at trazas.js:66:49
+    at show (trazas.js:4:9)
+    at trazas.js:66:1
+anónima en una variable
+    at plain (trazas.js:6:26)
+    at named (trazas.js:67:69)
+    at trazas.js:67:81
+    at show (trazas.js:4:9)
+    at trazas.js:67:1
+inmediata
+    at plain (trazas.js:6:26)
+    at trazas.js:68:34
+    at trazas.js:68:45
+    at show (trazas.js:4:9)
+    at trazas.js:68:1
+por defecto
+    at plain (trazas.js:6:26)
+    at trazas.js:69:33
+    at trazas.js:69:47
+    at show (trazas.js:4:9)
+    at trazas.js:69:1
+eval
+    at plain (trazas.js:6:26)
+    at eval (eval at <anonymous> (trazas.js:70:20), <anonymous>:1:1)
+    at trazas.js:70:20
+    at show (trazas.js:4:9)
+    at trazas.js:70:1
+eval con función
+    at plain (trazas.js:6:26)
+    at dentro (eval at <anonymous> (trazas.js:71:32), <anonymous>:1:22)
+    at eval (eval at <anonymous> (trazas.js:71:32), <anonymous>:1:33)
+    at trazas.js:71:32
+    at show (trazas.js:4:9)
+    at trazas.js:71:1
+new Function
+    at plain (trazas.js:6:26)
+    at eval (eval at <anonymous> (trazas.js:72:28), <anonymous>:3:1)
+    at trazas.js:72:52
+    at show (trazas.js:4:9)
+    at trazas.js:72:1
+recursiva
+    at plain (trazas.js:6:26)
+    at down (trazas.js:73:72)
+    at down (trazas.js:73:54)
+    at down (trazas.js:73:54)
+    at down (trazas.js:73:54)
+    at down (trazas.js:73:54)
+    at down (trazas.js:73:54)
+    at down (trazas.js:73:54)
+    at down (trazas.js:73:54)
+    at down (trazas.js:73:54)
+límite 3
+    at plain (trazas.js:6:26)
+    at down (trazas.js:75:71)
+    at down (trazas.js:75:53)
+límite 0
+    
+undefined true
+de vuelta
+    at plain (trazas.js:6:26)
+    at show (trazas.js:4:9)
+    at trazas.js:81:1
+asíncrona
+    at plain (trazas.js:6:26)
+    at Object.asynchronous (trazas.js:9:233)
+    at trazas.js:82:3
+ejecutor
+    at plain (trazas.js:6:26)
+    at trazas.js:93:19
+    at new Promise (<anonymous>)
+    at trazas.js:93:1
+then
+    at plain (trazas.js:6:26)
+then con nombre
+    at plain (trazas.js:6:26)
+    at named (trazas.js:92:43)
+flecha asíncrona
+    at f (trazas.js:88:42)
+    at async trazas.js:89:3
+asíncronas anidadas
+    at plain (trazas.js:6:26)
+    at inner (trazas.js:85:47)
+    at async outer (trazas.js:85:3)

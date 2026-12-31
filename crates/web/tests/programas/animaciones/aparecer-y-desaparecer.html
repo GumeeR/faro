@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<!-- `@starting-style`, `display` con `allow-discrete` y lo que pasa al dejar de dibujarse. -->
+<style>
+#a { display: none; opacity: 1; transition: opacity 1s linear, display 1s linear allow-discrete }
+#a.on { display: block } @starting-style { #a.on { opacity: 0 } }
+#b { transition: width 1s linear; width: 100px; height: 1px; @starting-style { width: 0 } }
+#c { transition: opacity 1s linear; opacity: 0; display: none } #c.on { display: block; opacity: 1 }
+.nuevo { transition: height 1s linear; height: 100px; width: 1px } @starting-style { .nuevo { height: 20px } }
+#d { opacity: 1; transition: opacity 1s linear, display 1s linear; transition-behavior: allow-discrete } #d.off { display: none; opacity: 0 }
+@keyframes k { to { opacity: 0 } }
+</style>
+<div id=a>x<i id=dentro>y</i></div><div id=c></div><div id=d><i id=e>z</i></div>
+<script>
+const css = (e, p) => getComputedStyle(e).getPropertyValue(p), list = (e) => e.getAnimations().map((x) => x.transitionProperty ?? x.animationName).sort(), at = (e, t) => e.getAnimations().forEach((x) => { x.pause(); x.currentTime = t; });
+prueba('aparece desde su estilo de salida', () => { css(a, 'opacity'); a.className = 'on'; log(css(a, 'opacity'), css(a, 'display'), list(a)); at(a, 250); log(css(a, 'opacity')); });
+prueba('desaparece al final', () => { a.getAnimations().forEach((x) => x.finish()); css(a, 'opacity'); a.className = ''; log(css(a, 'display'), list(a)); at(a, 500); log(css(a, 'display')); a.getAnimations().forEach((x) => x.finish()); log(css(a, 'display'), list(a)); });
+prueba('sin estilo de salida no hay transición', () => { css(c, 'opacity'); c.className = 'on'; log(css(c, 'opacity'), list(c)); });
+prueba('un elemento nuevo', () => { const n = document.createElement('div'); n.className = 'nuevo'; document.body.append(n); log(list(n), css(n, 'height')); at(n, 500); log(css(n, 'height')); });
+prueba('se apaga y luego se va', () => { css(d, 'opacity'); d.className = 'off'; log(css(d, 'display'), list(d)); at(d, 500); log(css(d, 'display'), css(d, 'opacity'), css(e, 'display')); d.getAnimations().forEach((x) => x.finish()); log(css(d, 'display'), css(d, 'opacity')); });
+prueba('se arrepiente a mitad', () => { d.className = ''; css(d, 'opacity'); d.getAnimations().forEach((x) => x.finish()); css(d, 'opacity'); d.className = 'off'; css(d, 'opacity'); at(d, 500); d.className = ''; log(css(d, 'display'), list(d), css(d, 'opacity')); });
+prueba('dentro de lo que desaparece', () => { d.getAnimations().forEach((x) => x.finish()); css(d, 'opacity'); e.style.animation = 'k 1s paused'; css(e, 'opacity'); const [x] = e.getAnimations(); d.style.transition = 'none'; d.style.display = 'none'; css(e, 'opacity'); log(x.playState, list(e)); const y = e.animate({ opacity: [0, .5] }, 1000); log(y.playState, e.getAnimations().length); y.pause(); y.currentTime = 500; d.style.display = ''; log(css(e, 'opacity'), list(e)); });
+</script>

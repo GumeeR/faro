@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang=es><meta charset="utf-8"><title>XPath</title><script src="../registro.js"></script>
+<body><div id=d class="uno dos"><p id=a>Hola <b>mundo</b></p><p id=b title=x>  dos   palabras </p><!--c--><ul id=u><li id=i1>1<li id=i2 class=k>2<li id=i3>3</ul><svg><g id=g></g></svg></div>
+<script>
+const nom = (n) => (n.nodeType === 1 ? '#' + (n.id || n.localName) : n.nodeType === 2 ? '@' + n.name : n.nodeType === 9 ? 'documento' : n.nodeType === 8 ? '<!>' : JSON.stringify(n.data));
+const x = (e, en = document) => { let r; try { r = document.evaluate(e, en, null, 0); } catch (f) { return f.name; } if (r.resultType === 1) return r.numberValue; if (r.resultType === 2) return JSON.stringify(r.stringValue); if (r.resultType === 3) return r.booleanValue; r = document.evaluate(e, en, null, 5); const o = []; for (let n; (n = r.iterateNext()); ) o.push(nom(n)); return o.join(' ') || '∅'; };
+const van = (...l) => { for (const e of l) log(e, '→', String(x(e))); };
+prueba('caminos', () => van('/', '/html/body/div', '//li', '//LI', '//div/p', '//ul/li[2]', '//li[last()]', '//li[position()<3]', '//p[@title]', '//p/@title', '//@title/..', '//*[@id="i2"]', '//li[.="3"]', '//div//b/text()', '//comment()', 'id("a u")', '//g', '//ul/node()'));
+prueba('ejes', () => van('//li[@id="i2"]/following-sibling::*', '//li[@id="i2"]/preceding-sibling::li', '//b/ancestor::*', '//b/ancestor-or-self::*[1]', '//ul/preceding::p[1]', '//b/following::li', '//ul/child::li', '//ul/descendant-or-self::ul', '//li[1]/parent::ul', '//b/self::i', '(//li)[2]', '//li[@id="i3"]/preceding-sibling::*[1]'));
+prueba('funciones', () => van('count(//li)', 'string(//b)', 'concat("a", 1, true())', 'contains(//div/@class, "dos")', 'starts-with("hola","ho")', 'normalize-space(//p[2])', 'substring("12345", 2, 3)', 'substring("12345", 1.5, 2.6)', 'substring-before("a-b","-")', 'substring-after("a-b","-")', 'translate("bar","abc","AB")', 'string-length("ñandú")', 'sum(//li)', 'name(//ul)', 'local-name(//svg)', 'not(//zz)', 'round(2.5)', 'round(-2.5)', 'floor(-1.5)', 'boolean("")', 'number("x")', 'number(" 12 ")', 'lang("es")'));
+prueba('operaciones', () => van('1 + 2 * 3', '7 mod 3', '-7 mod 3', '7 div 2', '1 div 0', '//li = 2', '//li != 2', '//li > 2', '1 < 2 and 2 < 1', '1 or 0', '"a" = "a"', '//b | //p', '- - 3', '2 * count(//li)', '//li[@class="k" or .="3"]', '//li[not(@class)]', '//*[contains(concat(" ", @class, " "), " uno ")]', '//p[b]', '//li[3 - 1]'));
+prueba('mal escritas', () => van('', '//', '//li[', 'zz()', 'count()', '"a', '//li]', 'x:y', '1 +', '//li[1]]', 'foo::li'));
+prueba('resultados', () => {
+  const r = document.evaluate('//li', document, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE); log(r.snapshotLength, nom(r.snapshotItem(1)), r.snapshotItem(9)); log(nom(document.evaluate('li', u, null, 9).singleNodeValue)); log(document.evaluate('//li', document, null, 2).stringValue, document.evaluate('//li', document, null, 1).numberValue, document.evaluate('//zz', document, null, 3).booleanValue);
+  log(lanza(() => document.evaluate('1', document, null, 6)), lanza(() => r.stringValue), lanza(() => r.iterateNext())); const e = new XPathEvaluator().createExpression('count(*)'); log(e.evaluate(u).numberValue);
+  log(document.evaluate('//s:g', document, (p) => (p === 's' ? 'http://www.w3.org/2000/svg' : null), 9).singleNodeValue.id);
+});
+</script>

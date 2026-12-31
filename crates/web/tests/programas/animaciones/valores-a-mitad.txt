@@ -1,0 +1,204 @@
+— opacidad con ritmo ease
+0 0
+100 0.0947963
+250 0.408511
+500 0.802403
+900 0.994316
+999 0.999999
+1000 1
+2000 1
+— ritmos
+linear
+100 10px
+300 30px
+500 50px
+850 85px
+ease-in
+100 1.70266px
+300 12.9577px
+500 31.5357px
+850 76.4131px
+ease-out
+100 16.0572px
+300 44.5186px
+500 68.4643px
+850 96.3423px
+ease-in-out
+100 1.97225px
+300 18.7396px
+500 50px
+850 95.479px
+cubic-bezier(.1, 1.7, .9, -.5)
+100 55.6294px
+300 67.8115px
+500 57.5px
+850 46.8292px
+steps(4)
+100 0px
+300 25px
+500 50px
+850 75px
+steps(4, start)
+100 25px
+300 50px
+500 75px
+850 100px
+steps(3, jump-none)
+100 0px
+300 0px
+500 50px
+850 100px
+steps(3, jump-both)
+100 25px
+300 25px
+500 50px
+850 75px
+step-end
+100 0px
+300 0px
+500 0px
+850 0px
+linear(0, .8 30%, .2 60%, 1)
+100 26.6667px
+300 80px
+500 40px
+850 70px
+— retardo y relleno
+none
+0 0.25
+499 0.25
+500 0
+750 0.25
+1499 0.999
+1500 0.25
+3000 0.25
+forwards
+0 0.25
+499 0.25
+500 0
+750 0.25
+1499 0.999
+1500 1
+3000 1
+backwards
+0 0
+499 0
+500 0
+750 0.25
+1499 0.999
+1500 0.25
+3000 0.25
+both
+0 0
+499 0
+500 0
+750 0.25
+1499 0.999
+1500 1
+3000 1
+— retardo negativo
+0 0.4
+100 0.5
+599 0.999
+600 1
+— repeticiones y sentidos
+normal
+0 0
+250 0.25
+1000 0
+1250 0.25
+2250 0.25
+2500 0.5
+9000 0.5
+reverse
+0 1
+250 0.75
+1000 1
+1250 0.75
+2250 0.75
+2500 0.5
+9000 0.5
+alternate
+0 0
+250 0.25
+1000 1
+1250 0.75
+2250 0.25
+2500 0.5
+9000 0.5
+alternate-reverse
+0 1
+250 0.75
+1000 0
+1250 0.25
+2250 0.75
+2500 0.5
+9000 0.5
+— cero repeticiones y cero segundos
+0 0
+500 0
+0 1
+500 1
+0 1
+500 1
+0 1
+1 1
+— sin principio ni final
+0 50px rgb(200, 0, 0)
+250 125px rgb(100, 0, 128)
+500 200px rgb(0, 0, 255)
+750 125px rgb(100, 0, 128)
+— giro entero
+0 matrix(1, 0, 0, 1, 0, 0)
+125 matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)
+250 matrix(0, 1, -1, 0, 0, 0)
+500 matrix(-1, 0, 0, -1, 0, 0)
+1125 matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)
+— listas de transformaciones distintas
+0 matrix(1, 0, 0, 1, 10, 0)
+200 matrix(1.5, 0, 0, 1.5, 30, 0)
+400 matrix(2, 0, 0, 2, 50, 0)
+700 matrix(1.5, 0, 0, 1.5, 25, 0)
+999 matrix(1.00167, 0, 0, 1.00167, 0.0833333, 0)
+— em dentro de los fotogramas
+0 12px
+500 66px
+999 119.891px
+— variables registradas y sin registrar
+0 0 40px
+250 2.5 55px
+500 5 70px
+750 7.5 85px
+— lo que cambia de golpe
+0 inline-block left
+499 inline-block left
+500 flex right
+999 flex right
+— visibility
+0 hidden
+1 visible
+500 visible
+1000 visible
+— sombras
+0 rgb(255, 0, 0) 0px 0px 0px 0px
+250 rgb(191, 0, 64) 2.5px 5px 7.5px 1px
+500 rgb(128, 0, 128) 5px 10px 15px 2px
+— abreviadas
+500 10px 20px 20px
+— dos a la vez, y manda la última
+250 0.875 25px
+500 0.75 50px
+999 0.5005 99.9px
+1500 0.25 0px
+— sumas
+replace
+0 10px
+500 30px
+add
+0 10px
+500 35px
+accumulate
+0 10px
+500 35px
+— la composición, después de la abreviada
+60px

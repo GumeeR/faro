@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Dos componentes, uno dentro de otro</title></head>
+<body class="cuerpo">
+<div id="fuera" class="a"><b class="c">fuera</b></div>
+<x-caja id="caja" class="a grande" title="una caja" part="ajena">
+  <template shadowrootmode="open">
+    <div id="marco" class="a" part="marco">
+      <slot id="hueco-titulo" name="titulo"></slot>
+      <p id="texto" class="c" part="texto resaltado">dentro</p>
+      <slot id="hueco"><em id="reserva" class="c">nadie</em></slot>
+      <x-hoja id="hoja" class="a" part="hoja" exportparts="fondo: fondo-de-hoja">
+        <template shadowrootmode="open">
+          <section id="fondo" class="a" part="fondo"><slot id="hueco-fondo"></slot></section>
+          <i id="pie" class="c">pie</i>
+        </template>
+        <span id="regalo" class="c">pasa de una sombra a otra</span>
+        <slot id="reenvio" name="reenviado"></slot>
+      </x-hoja>
+    </div>
+    <hr id="raya" class="a">
+  </template>
+  <h2 id="titulo" slot="titulo" class="c">titulo</h2>
+  <u id="suelto" class="a c">suelto</u>
+  <s id="perdido" slot="no-existe" class="c">perdido</s>
+  <q id="viajero" slot="reenviado" class="c">viajero</q>
+</x-caja>
+<x-caja id="vacia" class="a"></x-caja>
+</body></html>

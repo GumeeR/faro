@@ -1,0 +1,41 @@
+{ [n ? 1 : 2](); } → TypeError: [(intermediate value)(intermediate value)(intermediate value)] is not a function
+{ [(n ? 1 : 2)](); } → TypeError: [(intermediate value)(intermediate value)(intermediate value)] is not a function
+{ [(1 ? 1 : 2)](); } → TypeError: [(intermediate value)(intermediate value)(intermediate value)] is not a function
+{ [(n ? 'x' : n)](); } → TypeError: [(intermediate value)(intermediate value)(intermediate value)] is not a function
+{ [(n && 1)](); } → TypeError: [(n && 1)] is not a function
+{ [(n ? 1 : 2), 3](); } → TypeError: [(intermediate value)(intermediate value)(intermediate value),3] is not a function
+{ [[(n ? 1 : 2)]](); } → TypeError: [[(intermediate value)(intermediate value)(intermediate value)]] is not a function
+{ const { x: [a] } = [(n ? 1 : 2)]; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '[(intermediate value)(intermediate value)(intermediate value)]' as it is undefined.
+{ [('a' ? n : 2)](); } → TypeError: [(intermediate value)(intermediate value)(intermediate value)] is not a function
+{ [('a' ? 1 : 2)](); } → TypeError: [(intermediate value)(intermediate value)(intermediate value)] is not a function
+{ [(null ? [1] : { x: 1 })](); } → TypeError: [(intermediate value)(intermediate value)(intermediate value)] is not a function
+{ [() => 1](); } → TypeError: [(intermediate value)] is not a function
+{ [(() => 1)](); } → TypeError: [(intermediate value)] is not a function
+{ [function () { }](); } → TypeError: [(intermediate value)] is not a function
+{ [class { }](); } → TypeError: [(intermediate value)] is not a function
+{ [class { x = 1; }](); } → TypeError: [(intermediate value)] is not a function
+{ [class { static x = 1; }](); } → TypeError: [(intermediate value)] is not a function
+{ [class { static { } }](); } → TypeError: [(intermediate value)] is not a function
+{ [class extends Object { }](); } → TypeError: [(intermediate value)] is not a function
+{ [class { [n]() { } }](); } → TypeError: [(intermediate value)] is not a function
+{ [class { m() { } }](); } → TypeError: [(intermediate value)] is not a function
+{ [class { x() { } y() { } }](); } → TypeError: [(intermediate value)(intermediate value)] is not a function
+{ [class { x = 1; y = 2; }](); } → TypeError: [(intermediate value)] is not a function
+{ [class { #x = 1; #m() { } }](); } → TypeError: [(intermediate value)(intermediate value)] is not a function
+{ [class { static x = 1; static y() { } }](); } → TypeError: [(intermediate value)] is not a function
+{ (class extends Object { m() { } })(); } → TypeError: Class constructors cannot be invoked without 'new'
+{ (class { m() { } }).x(); } → TypeError: (intermediate value).x is not a function
+{ (class extends n { }); } → TypeError: Class extends value 5 is not a constructor or null
+{ (class { constructor() { } m() { } }).x(); } → TypeError: (intermediate value).x is not a function
+{ (class A { m() { } }).x(); } → TypeError: (intermediate value).x is not a function
+{ (n != 5)(); } → TypeError: (!(n == 5)) is not a function
+{ (n !== 5)(); } → TypeError: (!(n === 5)) is not a function
+{ (!(n !== 5))(); } → TypeError: (!(!(n === 5))) is not a function
+{ (n == 5)(); } → TypeError: (n == 5) is not a function
+{ (n != 5 != 6)(); } → TypeError: (!((!(n == 5)) == 6)) is not a function
+{ (n instanceof Object)(); } → TypeError: (n instanceof Object) is not a function
+{ (!(n instanceof Object))(); } → TypeError: (!(n instanceof Object)) is not a function
+{ [n != 5](); } → TypeError: [(!(n == 5))] is not a function
+{ (n != 5).x(); } → TypeError: (!(n == 5)).x is not a function
+{ (n + (n != 5))(); } → TypeError: (n + (!(n == 5))) is not a function
+{ (n + (n == 5))(); } → TypeError: (n + (n == 5)) is not a function

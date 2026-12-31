@@ -1,0 +1,26 @@
+— un punto detrás de un entero es decimal
+5 0.5 50 5 1 1.0 2 1.00 1.0
+— 1.toFixed() es error
+1.toFixed() SyntaxError
+1.e3 no lanza: 1000
+1.e SyntaxError
+1e SyntaxError
+1e+ SyntaxError
+1.5.5 SyntaxError
+1..2 SyntaxError
+..5 SyntaxError
+. SyntaxError
+1.a SyntaxError
+— nada puede ir pegado detrás de un número
+3in [] SyntaxError
+3 in [] no lanza: false
+3instanceof Object SyntaxError
+3a SyntaxError
+0b1a SyntaxError
+1n2 SyntaxError
+1.0n SyntaxError
+3$ SyntaxError
+3\u0061 SyntaxError
+3.in SyntaxError
+— acceso con corchetes
+undefined 1 ff

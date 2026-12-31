@@ -1,0 +1,96 @@
+leer => 1 
+    get(a, proxy)
+leer un acceso => true 
+    get(b, proxy)
+leer lo que no hay => undefined 
+    get(zzz, proxy)
+escribir => 2 
+    set(a, 2, proxy); getOwnPropertyDescriptor(a); defineProperty(a, {"value":2})
+escribir algo nuevo => a,b,c 
+    set(c, 3, proxy); getOwnPropertyDescriptor(c); defineProperty(c, {"value":3,"writable":true,"enumerable":true,"configurable":true})
+in => true 
+    has(a)
+delete => true 
+    deleteProperty(c)
+Object.keys => a,b 
+    ownKeys(); getOwnPropertyDescriptor(a); getOwnPropertyDescriptor(b)
+Object.entries => a,2|b,true 
+    ownKeys(); getOwnPropertyDescriptor(a); get(a, proxy); getOwnPropertyDescriptor(b); get(b, proxy)
+getOwnPropertyNames => a,b 
+    ownKeys()
+hasOwn => true 
+    getOwnPropertyDescriptor(a)
+hasOwnProperty => true 
+    getOwnPropertyDescriptor(a)
+propertyIsEnumerable => true 
+    getOwnPropertyDescriptor(a)
+defineProperty => true 
+    defineProperty(d, {"value":1,"configurable":true})
+getOwnPropertyDescriptor => {"value":1,"writable":false,"enumerable":false,"configurable":true} 
+    getOwnPropertyDescriptor(d)
+getOwnPropertyDescriptors => 3 
+    ownKeys(); getOwnPropertyDescriptor(a); getOwnPropertyDescriptor(b); getOwnPropertyDescriptor(d); getOwnPropertyDescriptor(Symbol(s))
+getPrototypeOf => true 
+    getPrototypeOf()
+__proto__ => true 
+    get(__proto__, proxy); getPrototypeOf()
+setPrototypeOf => true 
+    setPrototypeOf({})
+instanceof => true 
+    getPrototypeOf()
+isPrototypeOf => true 
+    getPrototypeOf()
+isExtensible => true 
+    isExtensible()
+isFrozen => false 
+    isExtensible()
+isSealed => false 
+    isExtensible()
+spread => a,b 
+    ownKeys(); getOwnPropertyDescriptor(a); get(a, proxy); getOwnPropertyDescriptor(b); get(b, proxy); getOwnPropertyDescriptor(d); getOwnPropertyDescriptor(Symbol(s)); get(Symbol(s), proxy)
+assign desde => a,b 
+    ownKeys(); getOwnPropertyDescriptor(a); get(a, proxy); getOwnPropertyDescriptor(b); get(b, proxy); getOwnPropertyDescriptor(d); getOwnPropertyDescriptor(Symbol(s)); get(Symbol(s), proxy)
+assign hacia => true 
+    set(a, 5, proxy); getOwnPropertyDescriptor(a); defineProperty(a, {"value":5}); set(e, 6, proxy); getOwnPropertyDescriptor(e); defineProperty(e, {"value":6,"writable":true,"enumerable":true,"configurable":true})
+desestructurar => 5b,e 
+    get(a, proxy); ownKeys(); getOwnPropertyDescriptor(b); get(b, proxy); getOwnPropertyDescriptor(d); getOwnPropertyDescriptor(e); get(e, proxy); getOwnPropertyDescriptor(Symbol(s)); get(Symbol(s), proxy)
+for in => a,b,e 
+    ownKeys(); getPrototypeOf(); getOwnPropertyDescriptor(a); getOwnPropertyDescriptor(b); getOwnPropertyDescriptor(d); getOwnPropertyDescriptor(e)
+JSON.stringify => {"a":5,"b":true,"e":6} 
+    get(toJSON, proxy); ownKeys(); getOwnPropertyDescriptor(a); getOwnPropertyDescriptor(b); getOwnPropertyDescriptor(d); getOwnPropertyDescriptor(e); get(a, proxy); get(b, proxy); get(e, proxy)
+toString => [object Object] 
+    get(Symbol(Symbol.toPrimitive), proxy); get(toString, proxy); get(Symbol(Symbol.toStringTag), proxy)
+Object.prototype.toString => [object Object] 
+    get(Symbol(Symbol.toStringTag), proxy)
+valueOf => [object Object]1 
+    get(Symbol(Symbol.toPrimitive), proxy); get(valueOf, proxy); get(toString, proxy); get(Symbol(Symbol.toStringTag), proxy)
+++ => 5 
+    get(a, proxy); set(a, 6, proxy); getOwnPropertyDescriptor(a); defineProperty(a, {"value":6})
++= => 16 
+    get(a, proxy); set(a, 16, proxy); getOwnPropertyDescriptor(a); defineProperty(a, {"value":16})
+??= => 1 
+    get(nuevo, proxy); set(nuevo, 1, proxy); getOwnPropertyDescriptor(nuevo); defineProperty(nuevo, {"value":1,"writable":true,"enumerable":true,"configurable":true})
+&&= => 7 
+    get(a, proxy); set(a, 7, proxy); getOwnPropertyDescriptor(a); defineProperty(a, {"value":7})
+||= => 7 
+    get(a, proxy)
+with => 7 
+    has(a); get(Symbol(Symbol.unscopables), proxy); get(a, proxy)
+typeof en with => undefined 
+    has(noExiste)
+escribir en with => 9 
+    has(a); get(Symbol(Symbol.unscopables), proxy); set(a, 9, proxy); getOwnPropertyDescriptor(a); defineProperty(a, {"value":9}); get(a, proxy)
+optional chaining => 9 
+    get(a, proxy)
+lookupGetter => function 
+    getOwnPropertyDescriptor(b)
+defineGetter => undefined 
+    defineProperty(g, {"enumerable":true,"configurable":true})
+groupBy => x 
+    
+freeze => true 
+    preventExtensions(); ownKeys(); getOwnPropertyDescriptor(a); defineProperty(a, {"writable":false,"configurable":false}); getOwnPropertyDescriptor(b); defineProperty(b, {"configurable":false}); getOwnPropertyDescriptor(d); defineProperty(d, {"writable":false,"configurable":false}); getOwnPropertyDescriptor(e); defineProperty(e, {"writable":false,"configurable":false}); getOwnPropertyDescriptor(nuevo); defineProperty(nuevo, {"writable":false,"configurable":false}); getOwnPropertyDescriptor(g); defineProperty(g, {"configurable":false}); getOwnPropertyDescriptor(Symbol(s)); defineProperty(Symbol(s), {"writable":false,"configurable":false})
+escribir congelado => TypeError: 'set' on proxy: trap returned falsish for property 'a' 
+    set(a, 1, proxy)
+preventExtensions => true 
+    preventExtensions()

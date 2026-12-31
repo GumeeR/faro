@@ -1,0 +1,40 @@
+// A qué línea y columna señalan los errores de un iterador que no cumple, y los de las llamadas a métodos con nombre reservado.
+const broken = result => ({ [Symbol.iterator]: () => result, [Symbol.asyncIterator]: () => result });
+const where = e => {
+  const line = e.stack.split('\n').find(line => line.includes('.js:'));
+  return line.slice(line.lastIndexOf('.js:') + 4).replace(')', '');
+};
+const reserved = { new: () => new Error('x'), catch: () => new Error('x'), delete: 5 };
+console.log(where(new Error('aquí')), where(reserved.new()), where(reserved.catch()), where(reserved.catch  ()));
+const attempt = f => { try { f(); console.log('no falla'); } catch (e) { console.log(where(e), e.message); } };
+attempt(() => { reserved.delete(); });
+attempt(() => { reserved.delete.x.y(); });
+attempt(() => { reserved.finally(1).x; });
+attempt(() => { for (const x of broken({})) ; });
+attempt(() => { for (const x of broken({ next: 5 })) ; });
+attempt(() => { for (const x of broken({ next: () => 5 })) ; });
+attempt(() => { for (const { a } of broken({ next: () => 5 })) ; });
+attempt(() => { const o = {}; for (o.x of broken({ next: () => 5 })) ; });
+attempt(() => { const [a] = broken({}); });
+attempt(() => { const [a] = broken({ next: () => 5 }); });
+attempt(() => { const [[a]] = broken({ next: () => 5 }); });
+attempt(() => { const o = {}; [o.x] = broken({ next: () => 5 }); });
+const attemptAsync = async f => { try { await f(); console.log('no falla'); } catch (e) { console.log(where(e), e.message); } };
+const endless = extra => broken({ next: async () => ({ done: false }), ...extra });
+(async () => {
+  await attemptAsync(async () => { for await (const x of broken({})) ; });
+  await attemptAsync(async () => { for await (const x of broken({ next: 5 })) ; });
+  await attemptAsync(async () => { for await (const x of broken({ next: () => 5 })) ; });
+  await attemptAsync(async () => { for await (const x of broken({ next: async () => 5 })) ; });
+  await attemptAsync(async () => { for await (const x of 5) ; });
+  await attemptAsync(async () => { for await (const x of { [Symbol.iterator]: () => ({}) }) ; });
+  await attemptAsync(async () => { for await (const x of { [Symbol.iterator]: () => ({ next: () => 5 }) }) ; });
+  await attemptAsync(async () => { for await (const x of endless({ return: 5 })) break; });
+  await attemptAsync(async () => { for await (const x of endless({ return: () => 5 })) break; });
+  await attemptAsync(async () => { for (const x of broken({ next: () => ({ done: false }), return: 5 })) break; });
+  await attemptAsync(async () => { for (const x of broken({ next: () => ({ done: false }), return: () => 5 })) break; });
+  await attemptAsync(async () => { async function* g() { yield* broken({}); } for await (const x of g()) ; });
+  await attemptAsync(async () => { async function* g() { yield* broken({ next: () => 5 }); } for await (const x of g()) ; });
+  await attemptAsync(async () => { function* g() { yield* broken({}); } for (const x of g()) ; });
+  await attemptAsync(async () => { function* g() { yield* broken({ next: () => 5 }); } for (const x of g()) ; });
+})();

@@ -1,0 +1,22 @@
+1 undefined undefined undefined function 4
+{ value: 1, writable: true, enumerable: true, configurable: false } { value: 4, writable: true, enumerable: true, configurable: true }
+10
+2 propiedad
+sí
+false true undefined 10
+true true true
+ReferenceError missing is not defined
+undefined
+ReferenceError undeclared is not defined
+undefined NaN Infinity
+TypeError Cannot assign to read only property 'undefined' of object '#<Object>'
+leído
+puesto 7
+puesto leído!
+1 undefined true undefined
+f
+1
+SyntaxError Identifier 'v2' has already been declared
+SyntaxError Identifier 'l' has already been declared
+true true true false
+1 2

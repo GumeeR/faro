@@ -1,0 +1,23 @@
+[currency]
+NZD	$|$|New Zealand Dollar|New Zealand dollars|New Zealand dollar
+[interval]
+MEd	||E, d/MM~ – |=
+MMMEd	||E, d MMM~ – |E, d~ – ~ MMM
+Md	||d/MM~ – |=
+yMEd	|E, d/MM/y~ – |=|=
+yMd	|d/MM/y~ – |=|=
+[metazone]
+Australia_Central	Australian Central __Time|Standard |Daylight |ACT|ACST|ACDT
+Australia_CentralWestern	Australian Central Western __Time|Standard |Daylight |ACWT|ACWST|ACWDT
+Australia_Eastern	Australian Eastern __Time|Standard |Daylight |AET|AEST|AEDT
+Australia_Western	Australian Western __Time|Standard |Daylight |AWT|AWST|AWDT
+Chatham	Chatham __Time|Standard |Daylight |CHAT|CHAST|CHADT
+Lord_Howe	Lord Howe __Time|Standard |Daylight |LHT|LHST|LHDT
+New_Zealand	New Zealand __Time|Standard |Daylight |NZT|NZST|NZDT
+[available]
+Md	d/M
+yMd	d/MM/y
+[place]
+clock	h
+plural	en
+region	NZ

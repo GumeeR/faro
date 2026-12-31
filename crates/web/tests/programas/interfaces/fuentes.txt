@@ -1,0 +1,31 @@
+[object FontFaceSet] 2 loaded Hoja | normal | 300 700 | normal | U+0-FF | normal | normal | auto | normal | 100% | unloaded // De sobra | italic | normal | normal | U+0-10FFFF | normal | normal | auto | normal | 100% | unloaded function true
+Una | italic | 700 | normal | U+41-5A, U+61 | normal | normal | auto | normal | 100% | unloaded false [object FontFace]
+loaded error "Con espacios" unloaded
+mala SyntaxError error
+dos true loaded
+peor error
+peor SyntaxError error
+true true 3 true true true false
+cambia el ancho true 80
+4 unloaded false true false
+load 1 true loaded loading
+ready loaded
+loading: loadingdone:Una
+0 0 0
+load SyntaxError
+check SyntaxError
+hoja 1 Hoja | normal | 300 700 | normal | U+0-FF | normal | normal | auto | normal | 100% | loaded true true
+delete css bien false
+add css bien true
+true false false true
+Otra | italic | 400 | normal | U+41-5A, U+61 | normal | normal | auto | normal | 100% | loaded true
+peso SyntaxError
+sin nada TypeError
+uno TypeError
+mal descriptor bien error
+descriptor SyntaxError error
+Hojatruetrue De sobratruetrue Otratruetrue Dostruetrue  4 2
+2 false
+sin new TypeError
+new TypeError
+x true true true

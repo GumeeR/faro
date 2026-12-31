@@ -1,0 +1,21 @@
+— escapes incompletos o fuera de rango
+"\x" SyntaxError
+"\x4" SyntaxError
+"\xg1" SyntaxError
+"\u" SyntaxError
+"\u004" SyntaxError
+"\u{}" SyntaxError
+"\u{110000}" SyntaxError
+"\u{10FFFF}" no lanza: 2
+"\u{ 41}" SyntaxError
+"\u{41" SyntaxError
+"\u{4_1}" SyntaxError
+"\u{0000000041}" no lanza: 1
+— cadenas sin cerrar
+"abc SyntaxError
+'abc SyntaxError
+"abc' SyntaxError
+"abc\" SyntaxError
+`abc SyntaxError
+`${1 SyntaxError
+`${1} SyntaxError

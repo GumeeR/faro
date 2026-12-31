@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La prueba del faro</title>
+<meta name="description" content="Un dibujo hecho con las reglas más difíciles de CSS y cien comprobaciones de DOM y JavaScript.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316264f'/%3E%3Ccircle cx='11' cy='11' r='4.5' fill='%23ffd23f'/%3E%3Ccircle cx='21' cy='11' r='4.5' fill='%23ffd23f'/%3E%3Ccircle cx='11' cy='21' r='4.5' fill='%23ffd23f'/%3E%3Ccircle cx='21' cy='21' r='4.5' fill='%23ffd23f'/%3E%3C/svg%3E">
+<style>
+  :root { --rosa: #f8cdd2; --tinta: #16264f; --luz: #ffd23f; color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--rosa); color: var(--tinta); font: 16px/1.45 Verdana, "DejaVu Sans", Geneva, sans-serif; }
+  .pagina { max-width: 1184px; margin: 0 auto; padding: 34px 22px 40px; }
+  h1 { margin: 0; font-size: clamp(31px, 4.6vw, 52px); line-height: 1.02; letter-spacing: -.05em; }
+  .entrada { max-width: 45em; margin: 12px 0 26px; }
+  :focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+  .mesa { display: grid; grid-template-columns: 744px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .par { position: relative; display: grid; grid-template-columns: 360px 360px; gap: 0 24px; }
+  .par figure { margin: 0; }
+  .par figcaption { margin-top: 9px; font-size: 14px; }
+  .par img { display: block; width: 360px; height: 440px; }
+  .superpuestos #dibujo { isolation: isolate; }
+  .superpuestos .patron { position: absolute; left: 0; top: 0; mix-blend-mode: difference; }
+  .superpuestos .patron figcaption { visibility: hidden; }
+  .boton { margin-top: 12px; padding: 9px 17px 10px; border: 2px solid var(--tinta); border-radius: 99px; background: none; color: inherit; font: bold 14.5px Verdana, sans-serif; cursor: pointer; }
+  .boton:hover, .boton[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+
+  .marcador { height: 440px; padding: 17px 20px 0; border-radius: 12px; background: var(--tinta); color: #fff; }
+  .nota { display: flex; align-items: baseline; gap: 9px; margin: 0; line-height: 1; }
+  .nota output { min-width: 2.05em; font-size: 74px; font-weight: bold; letter-spacing: -.07em; color: var(--luz); }
+  .marcador table { width: 100%; margin-top: 9px; border-collapse: collapse; }
+  .marcador th { padding: 0 6px 0 0; text-align: left; font-size: 12.5px; font-weight: normal; white-space: nowrap; }
+  .marcador td { height: 26px; padding: 0; text-align: center; }
+  .marcador .cuenta { width: 24px; text-align: right; font-size: 12.5px; }
+  .marcador button { display: block; width: 14px; height: 14px; margin: 0 auto; padding: 0; border: 0; border-radius: 50%; background: #3c4d7f; cursor: help; }
+  .marcador .bien { background: var(--luz); box-shadow: 0 0 6px rgba(255, 210, 63, .7); }
+  .marcador .mal { border-radius: 0; background: linear-gradient(45deg, transparent 40%, #ff6b6b 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, #ff6b6b 40% 60%, transparent 60%); }
+  .marcador button:focus-visible { outline-color: #fff; }
+  #lee { height: 36px; margin: 7px 0 0; font-size: 12.5px; line-height: 18px; overflow: hidden; color: #c6d0ee; }
+  #banco { position: absolute; left: 0; top: 0; width: 400px; height: 0; overflow: hidden; visibility: hidden; }
+
+  h2 { margin: 46px 0 14px; font-size: 25px; letter-spacing: -.035em; line-height: 1.15; }
+  .guia { columns: 3 300px; column-gap: 34px; margin: 0; font-size: 14.5px; }
+  .guia div { break-inside: avoid; padding: 9px 0 10px; border-top: 1.5px solid var(--tinta); }
+  .guia dt { font-weight: bold; }
+  .guia dd { margin: 0; }
+  #fallos { margin: 0; padding-left: 22px; overflow-wrap: anywhere; }
+  .fin { margin: 34px 0 0; font-size: 14.5px; }
+  .fin a { color: inherit; }
+
+  @media (max-width: 1130px) {
+    .mesa { grid-template-columns: minmax(0, 744px); justify-content: center; }
+    .marcador { height: auto; padding-bottom: 14px; }
+  }
+  @media (max-width: 800px) {
+    .mesa { grid-template-columns: minmax(0, 1fr); }
+    .par { grid-template-columns: 360px; gap: 18px; justify-content: center; margin: 0 -22px; }
+    .par figcaption, .boton { margin-left: 22px; }
+    .superpuestos { position: relative; }
+    .superpuestos .patron { left: calc(50% - 180px); }
+    .marcador { padding: 15px 14px 12px; }
+  }
+
+  /* ================================================ El dibujo. Todo lo rojo está puesto para que no se vea nunca. */
+  #dibujo { position: relative; z-index: 0; width: 360px; height: 440px; overflow: hidden; background: red; font-size: 0; line-height: 0; }
+
+  /* Errores: regla desconocida con llaves dentro, valores imposibles, declaración sin nombre, lista con un selector inválido. */
+  @marea alta { #dibujo { background: red !important } .nube::after { content: "}" } }
+  #dibujo { background: #8fd0e8; background: 12 azul; fondo: red; : red; }
+  #dibujo, #dibujo::inventado { background: red !important }
+  <!-- .mar { background: red; } -->
+
+  /* Márgenes que se funden: entre hermanos, con el primer hijo, a través de un bloque vacío y con negativos. */
+  .torre { width: 160px; margin: 4px auto 20px; }
+  .pararrayos { width: 10px; height: 10px; margin: 10px auto 25px; border-radius: 50%; background: #1d3f7a; }
+  .nada { margin: 15px 0 -25px; }
+  .tejado { width: 0; margin: 10px auto 0; border: solid transparent; border-width: 0 40px 40px; border-bottom-color: #1d3f7a; }
+
+  /* Tres celdas sin tabla: el navegador tiene que inventar la fila y la tabla, que hereda la separación. */
+  .linterna { box-sizing: border-box; width: 60px; height: 50px; margin: 0 auto; padding: 5px 2px; border-spacing: 2px 0; background: #1d3f7a; }
+  .linterna i { display: table-cell; width: 16px; height: 40px; background: #ffd23f; }
+
+  /* Un nombre con escape, mínimos que ganan a máximos y flotantes con margen negativo. */
+  .balc\F3 n { width: 50%; min-width: 100px; max-width: 90px; height: 1px; min-height: 10px; max-height: 5px; margin: 0 auto; background: #1d3f7a; }
+  .balc\F3 n::before, .balc\F3 n::after { content: ""; float: left; width: 6px; height: 12px; margin-top: -12px; border: solid #1d3f7a; border-width: 0 4px; }
+  .balc\F3 n::after { float: right; }
+
+  /* Franjas: cada una la alcanza un selector distinto y la coloca un flotante, un clear o su margen absorbido. */
+  .franjas { position: relative; margin: 0; padding: 0; list-style: none; }
+  .franjas li { width: 70px; height: 0; margin: 0 auto; border: solid transparent; border-width: 0 6px 44px; border-bottom-color: red; }
+  .franjas > :first-child:not(:only-child) { border-bottom-color: #fff; }
+  .franjas > li:nth-child(2n):not(:nth-last-child(2)) { float: left; width: 82px; margin-left: 33px; border-bottom-color: #1d3f7a; }
+  .franjas > :first-child + li ~ [data-tono~="clara"]:not(:last-of-type) { clear: left; width: 94px; margin-top: 17px; border-bottom-color: #fff; }
+  .franjas > :nth-last-child(2) { float: right; width: 106px; margin-right: 21px; border-bottom-color: #1d3f7a; }
+  .franjas > :last-child { clear: both; width: 118px; margin-top: -30px; border-bottom-color: #fff; }
+
+  /* Contenido generado y centrado con márgenes automáticos en posición absoluta. */
+  .franjas li:nth-of-type(2)::before { content: ""; position: absolute; left: 0; right: 0; top: 56px; width: 12px; height: 20px; margin: 0 auto; border-radius: 6px 6px 0 0; background: #ffd23f; }
+  .franjas li:last-child::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 24px; height: 36px; margin-left: -12px; border-radius: 12px 12px 0 0; background: #1d3f7a; }
+
+  /* Márgenes negativos que ensanchan. */
+  .roca { height: 0; margin: 0 -90px 0 -40px; border: solid transparent; border-width: 0 40px 40px; border-bottom-color: #5b5670; }
+
+  /* Profundidad negativa: por encima del cielo y por debajo de la torre. El haz derecho está dentro de una caja que recorta, pero no es suyo. */
+  .trampa { position: absolute; z-index: -1; left: 165px; top: 125px; width: 30px; height: 210px; background: red; }
+  .haz { position: absolute; z-index: -1; top: 50px; border: solid transparent; border-width: 40px 0; }
+  .izquierdo { left: 0; border-left: 150px solid #fff3b0; }
+  .derecho { right: 0; border-right: 150px solid #fff3b0; }
+  .mudo { width: 0; height: 0; overflow: hidden; }
+
+  /* Relleno en porcentaje: siempre del ancho, también arriba. Una sola bola y tres sombras. */
+  .nube { position: absolute; top: 0; right: 10px; width: 90px; padding-top: 45%; }
+  .nube::after { content: ""; display: block; width: 24px; height: 24px; margin-left: 10px; border-radius: 50%; background: #fff; box-shadow: 20px -8px 0 4px #fff, 44px 0 0 #fff, 22px 4px 0 2px #fff; }
+
+  /* Rejilla con zonas por número de línea y un orden de pintado distinto del escrito. */
+  .casa { position: absolute; right: 50px; bottom: 100px; display: grid; width: 60px; height: 46px; grid-template: 18px 28px / 6px 1fr 1fr 6px; }
+  .tejadillo { grid-area: 1 / 1 / 2 / -1; border: solid transparent; border-width: 0 30px 18px; border-bottom-color: #1d3f7a; }
+  .pared { grid-area: 2 / 2 / 3 / 4; order: -1; background: #f4e3c1; }
+  .ventana { grid-area: 2 / 2; place-self: center; width: 10px; height: 10px; background: #1d3f7a; }
+  .puerta { grid-area: 2 / 3; place-self: end center; width: 10px; height: 18px; background: #1d3f7a; }
+
+  /* Ancho ajustado al contenido: si sale menor, las velas no caben en una fila. */
+  .barca { position: absolute; left: 8px; top: 316px; }
+  .barca * { display: block; float: left; }
+  .foque { margin: 12px 2px 0 6px; border: solid transparent; border-width: 26px 16px 0 0; border-right-color: #fff; }
+  .mastil { width: 2px; height: 42px; background: #1d3f7a; }
+  .mayor { margin: 4px 0 0 2px; border: solid transparent; border-width: 34px 0 0 18px; border-left-color: #fff; }
+  .casco { float: none; clear: both; width: 34px; height: 0; border: solid transparent; border-width: 14px 8px 0; border-top-color: #7a4a2b; }
+
+  /* Consultas de capacidades y de medios: solo una de las cuatro debe aplicarse. */
+  .mar { position: relative; height: 60px; margin: -20px 0 0; background: red; }
+  @supports (display: grid) and (not (color: humo)) { .mar { background: #1f6fa8; } }
+  @supports (display: rejilla) { .mar { background: red; } }
+  @media not all { .mar { background: red; } }
+  @media (min-width: 900em) and (max-width: 1px) { .mar { background: red; } }
+
+  /* Cajas en línea: arriba, abajo, a una distancia de la línea base, justificadas; y las últimas, con flex. */
+  .olas { position: relative; top: -10px; height: 10px; margin: 0; color: #1f6fa8; white-space: nowrap; }
+  .olas i { display: inline-block; width: 20px; height: 10px; border-radius: 10px 10px 0 0; background: currentColor; vertical-align: top; }
+  .olas i:nth-child(even) { height: 6px; vertical-align: bottom; }
+  .brillo { position: absolute; left: 0; top: 6px; width: 360px; height: 12px; margin: 0; text-align: center; }
+  .brillo::before { content: ""; display: inline-block; height: 12px; }
+  .brillo i { display: inline-block; width: 4px; height: 4px; margin: 0 6px; background: #8fd0e8; }
+  .brillo i:nth-child(4n + 1) { vertical-align: top; }
+  .brillo i:nth-child(2n) { vertical-align: 4px; }
+  .brillo i:nth-child(4n + 3) { vertical-align: bottom; }
+  .espuma i { background: #fff; }
+  .una { position: absolute; left: 20px; top: 28px; width: 320px; height: 4px; margin: 0; font-size: 1px; line-height: 4px; text-align: justify; text-align-last: justify; }
+  .una i { display: inline-block; width: 20px; height: 4px; vertical-align: top; }
+  .otra { position: absolute; left: 50px; right: 50px; top: 44px; display: flex; justify-content: space-between; margin: 0; }
+  .otra span { display: contents; }
+  .otra i { flex: 0 0 20px; height: 4px; }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <h1>La prueba del faro</h1>
+  <p class="entrada">El faro de la izquierda no es una imagen: son cajas colocadas con las reglas de CSS que más se prestan a equivocarse. Si el navegador cumple la norma, sale idéntico al patrón. Si ves rojo, o algo fuera de su sitio, falla.</p>
+
+  <div class="mesa">
+    <div>
+      <div class="par" id="par">
+        <figure>
+          <div id="dibujo" role="img" aria-label="Un faro de franjas blancas y azules sobre una roca, con su casa, una barca y una nube">
+            <span class="haz izquierdo"></span><span class="trampa"></span>
+            <div class="torre">
+              <div class="pararrayos"></div>
+              <div class="nada"></div>
+              <div class="tejado"></div>
+              <div class="linterna"><i></i> <i></i> <i></i></div>
+              <div class="balcón"></div>
+              <ul class="franjas"><li data-tono="clara"></li><li data-tono="oscura"></li><li data-tono="muy clara"></li><li data-tono="oscura"></li><li data-tono="clara"></li></ul>
+              <div class="roca"></div>
+            </div>
+            <div class="nube"></div>
+            <div class="casa"><b class="puerta"></b><b class="ventana"></b><b class="tejadillo"></b><b class="pared"></b></div>
+            <div class="barca"><b class="foque"></b><b class="mastil"></b><b class="mayor"></b><b class="casco"></b></div>
+            <div class="mar">
+              <p class="olas"><i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i></p>
+              <p class="brillo"><i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i> <i></i></p>
+              <p class="espuma una"><i></i> <i></i> <i></i> <i></i> <i></i> <i></i></p>
+              <p class="espuma otra"><i></i><span><i></i><i></i></span><i></i><i></i></p>
+            </div>
+            <div class="mudo"><span class="haz derecho"></span></div>
+          </div>
+          <figcaption>Lo que dibuja este navegador</figcaption>
+        </figure>
+        <figure class="patron"><img src="img/patron.png" width="360" height="440" alt="El mismo faro, en una imagen"><figcaption>El patrón</figcaption></figure>
+      </div>
+      <button type="button" class="boton" id="superponer" aria-pressed="false">Superponerlos</button>
+    </div>
+    <section class="marcador" aria-label="Cien comprobaciones de DOM y JavaScript">
+      <p class="nota"><output id="puntos">0</output> <span>de 100</span></p>
+      <table id="lamparas"></table>
+      <p id="lee">Cien comprobaciones de DOM y JavaScript, una por lámpara. Pasa por encima para saber cuál es.</p>
+    </section>
+  </div>
+  <p id="veredicto" role="status" hidden></p>
+
+  <section id="seccion-fallos" hidden><h2>Lo que ha fallado</h2><ul id="fallos"></ul></section>
+
+  <h2>Qué se rompe y por qué</h2>
+  <dl class="guia">
+    <div><dt>El cielo se pone rojo</dt><dd>Un error de sintaxis no se ha saltado entero: una regla desconocida, un valor imposible o una lista con un selector inválido.</dd></div>
+    <div><dt>El mar se pone rojo</dt><dd>Se ha aplicado un <code>@supports</code> o un <code>@media</code> que no debía.</dd></div>
+    <div><dt>El tejado baja y todo se descoloca</dt><dd>Los márgenes verticales se suman en vez de fundirse, o un bloque vacío no los deja pasar.</dd></div>
+    <div><dt>Los cristales se amontonan</dt><dd>Falta la tabla anónima alrededor de tres celdas sueltas, o no hereda <code>border-spacing</code>.</dd></div>
+    <div><dt>El balcón se queda corto</dt><dd>El máximo gana al mínimo, o no se entiende un nombre de clase con escape. Sin sus barandas, fallan los flotantes con margen negativo.</dd></div>
+    <div><dt>Una franja sale roja</dt><dd>No la alcanza su selector: <code>:not()</code>, <code>:nth-last-child()</code>, <code>~</code> o <code>[data-tono~=]</code>.</dd></div>
+    <div><dt>Las franjas no encajan</dt><dd>El espacio que añade <code>clear</code> no absorbe el margen, sea positivo o negativo.</dd></div>
+    <div><dt>Una barra roja cruza la torre</dt><dd>Lo que tiene <code>z-index</code> negativo se pinta por encima.</dd></div>
+    <div><dt>Falta el haz derecho</dt><dd>Se recorta con una caja que no es su contenedor.</dd></div>
+    <div><dt>Ventana y puerta descentradas</dt><dd>Contenido generado, márgenes automáticos o <code>bottom</code> en posición absoluta.</dd></div>
+    <div><dt>La nube cambia de altura</dt><dd>El relleno vertical en porcentaje se mide con el alto y no con el ancho.</dd></div>
+    <div><dt>La casa pierde puerta y ventana</dt><dd>La pared las tapa: <code>order</code> también cambia el orden de pintado.</dd></div>
+    <div><dt>La barca se desmonta</dt><dd>El ancho ajustado al contenido sale menor de lo debido.</dd></div>
+    <div><dt>El brillo del agua no hace zigzag</dt><dd><code>vertical-align</code> con <code>top</code>, <code>bottom</code> y una distancia.</dd></div>
+    <div><dt>La espuma se junta</dt><dd>Justificar una sola línea, <code>space-between</code> o <code>display: contents</code>.</dd></div>
+  </dl>
+  <p class="fin">Reto original de <a href="inicio.html">Faro</a>, en la tradición de las pruebas que se ponen los navegadores unos a otros.</p>
+</main>
+<div id="banco" aria-hidden="true"></div>
+<script>
+(function () {
+  'use strict';
+  const banco = document.getElementById('banco');
+
+  // ------------------------------------------------ utilidades
+  const ver = (v) => { try { return typeof v === 'bigint' ? v + 'n' : JSON.stringify(v, (k, x) => (typeof x === 'bigint' ? x + 'n' : x === undefined ? 'undefined' : Object.is(x, -0) ? '-0' : typeof x === 'number' && !Number.isFinite(x) ? String(x) : x)) ?? String(v); } catch (e) { return String(v); } };
+  const igual = (hay, debe) => { const a = ver(hay), b = ver(debe); if (a !== b) throw new Error(`sale ${a} y debería salir ${b}`); };
+  const falla = (tipo, f) => { try { f(); } catch (e) { if (e instanceof tipo || e.name === tipo) return true; throw new Error(`se esperaba otro error y llega ${e.name}`); } throw new Error('se esperaba un error y no llega'); };
+  const crea = (n) => document.createElement(n);
+  const html = (s) => { const d = crea('div'); d.innerHTML = s; return d; };
+  const monta = (s) => { const d = html(s); banco.append(d); return d; };
+  const calculado = (d, sel) => getComputedStyle(d.querySelector(sel));
+  const caja = (d, sel, ref = d) => { const a = d.querySelector(sel).getBoundingClientRect(), b = ref.getBoundingClientRect(); return [a.left - b.left, a.top - b.top, a.width, a.height].map((n) => Math.round(n * 10) / 10); };
+  const espera = (ms) => new Promise((si) => setTimeout(si, ms));
+
+  const GRUPOS = {
+    'Árbol': [
+      ['append mezcla nodos y textos', () => { const d = crea('div'), b = crea('b'); d.append('a', b, 'c'); igual([d.childNodes.length, d.firstChild.nodeType, b.nextSibling.data], [3, 3, 'c']); }],
+      ['before, after y replaceWith', () => { const d = html('<i>2</i>'), i = d.firstChild, u = crea('u'); i.before('1'); i.after('3'); u.textContent = 'x'; i.replaceWith(u); igual(d.innerHTML, '1<u>x</u>3'); }],
+      ['cloneNode copia hijos y atributos', () => { const a = html('<p class="x" data-n="1">uno <b>dos</b></p>').firstChild, b = a.cloneNode(true); igual([a.isEqualNode(b), a === b, b.parentNode, a.cloneNode().childNodes.length], [true, false, null, 0]); }],
+      ['un fragmento se vacía al insertarlo', () => { const f = document.createDocumentFragment(), d = crea('div'); f.append(crea('i'), crea('b')); d.appendChild(f); igual([f.childNodes.length, d.children.length], [0, 2]); }],
+      ['aparece el tbody que falta', () => { const t = crea('table'); t.innerHTML = '<tr><td>1<td>2<tr><td>3'; igual([t.tBodies.length, t.rows.length, t.innerHTML], [1, 2, '<tbody><tr><td>1</td><td>2</td></tr><tr><td>3</td></tr></tbody>']); }],
+      ['etiquetas mal cruzadas', () => igual(html('<p><b>uno<p>dos</b>tres').innerHTML, '<p><b>uno</b></p><p><b>dos</b>tres</p>')],
+      ['insertAdjacentHTML en sus cuatro sitios', () => { const d = html('<p>x</p>'), p = d.firstChild; ['beforebegin', 'afterbegin', 'beforeend', 'afterend'].forEach((s, i) => p.insertAdjacentHTML(s, `<i>${i}</i>`)); igual(d.innerHTML, '<i>0</i><p><i>1</i>x<i>2</i></p><i>3</i>'); }],
+      ['al escribir HTML se escapa lo justo', () => { const p = crea('p'); p.textContent = 'a<b & "c"\u00a0>'; p.title = '"&\u00a0'; igual(p.outerHTML, '<p title="&quot;&amp;&nbsp;">a&lt;b &amp; "c"&nbsp;&gt;</p>'); }],
+      ['classList y dataset', () => { const e = crea('i'); e.className = 'a b'; e.classList.add('c', 'a'); e.classList.toggle('b'); const no = e.classList.toggle('d', false); e.classList.replace('a', 'z'); e.setAttribute('data-mar-de-fondo', '1'); e.dataset.otroDato = 2; igual([e.className, no, e.dataset.marDeFondo, e.getAttribute('data-otro-dato')], ['z c', false, '1', '2']); }],
+      ['TreeWalker, splitText y normalize', () => { const d = html('uno<b>dos<i>tres</i></b>cuatro'), w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), t = []; while (w.nextNode()) t.push(w.currentNode.data); d.firstChild.splitText(1); const n = d.childNodes.length; d.normalize(); igual([t, n, d.childNodes.length], [['uno', 'dos', 'tres', 'cuatro'], 4, 3]); }],
+    ],
+    'Selectores': [
+      ['nth-child y nth-last-child', () => { const d = html('<li></li>'.repeat(9)), n = (s) => d.querySelectorAll(s).length; igual([n('li:nth-child(3n+1)'), n('li:nth-last-child(-n + 2)'), n('li:nth-child(n+3):nth-child(-n+6)'), n('li:nth-child(odd)')], [3, 2, 4, 5]); }],
+      ['atributos con todos los operadores', () => { const a = html('<a lang="es-MX" class="x by z" href="#k" data-t="ABC"></a>').firstChild; igual(['[lang|="es"][class~="by"][href^="#"]', '[data-t="abc" i]', '[data-t*="B"][data-t$="C"]', '[class~="b"]', '[lang="es"]'].map((s) => a.matches(s)), [true, true, true, false, false]); }],
+      ['hijo, hermano contiguo y hermanos', () => { const d = html('<div><p></p><span></span><b></b><i></i><em></em></div>'), n = (s) => d.querySelectorAll(s).length; igual([n('div > p + span ~ i'), n('p ~ *'), n('span + i'), n('div p')], [1, 4, 0, 1]); }],
+      [':not() e :is() con listas', () => { const d = html('<p class="a"><i></i></p><p class="b"><i></i></p><p><i></i></p>'), n = (s) => d.querySelectorAll(s).length; igual([n('p:not(.a, .b)'), n(':is(h1, .a, .b) > i'), n('p:not(:first-child):not(.b)')], [1, 2, 1]); }],
+      ['vacío, único y primero de su tipo', () => { const d = html('<div><p></p><p>x</p><span></span></div>'), n = (s) => d.querySelectorAll(s).length; igual([n('p:empty'), n('span:only-of-type'), n('p:last-of-type:empty'), n('div > :only-child'), n(':first-of-type')], [1, 1, 0, 0, 3]); }],
+      ['estados de formulario', () => { const d = html('<input type="checkbox" checked><input type="checkbox"><input disabled><input required><select><option>1<option selected>2</select>'), n = (s) => d.querySelectorAll(s).length; igual([n(':checked'), n('input:disabled'), n('input:enabled'), n(':required'), n('input:optional')], [2, 1, 3, 1, 3]); }],
+      ['closest y matches', () => { const d = html('<section class="s"><div><b></b></div></section>'), b = d.querySelector('b'); igual([b.closest('.s > div') === b.parentNode, b.closest('b') === b, b.closest('.no'), b.matches('section b')], [true, true, null, true]); }],
+      ['listas vivas y listas fijas', () => { const d = html('<i class="v"></i>'), viva = d.getElementsByClassName('v'), fija = d.querySelectorAll('.v'); d.append(d.firstChild.cloneNode()); igual([viva.length, fija.length], [2, 1]); }],
+      ['un selector inválido es un error', () => igual([falla('SyntaxError', () => document.querySelector('..mal')), falla(DOMException, () => crea('i').matches('p:nada-de-eso'))], [true, true])],
+      [':scope, :has() y CSS.escape', () => { const d = html('<ul><li><b></b></li><li><ul><li></li></ul></li></ul>'), u = d.firstChild; igual([u.querySelectorAll(':scope > li').length, u.querySelectorAll('li:has(> b)').length, CSS.escape('1a.b')], [2, 1, '\\31 a\\.b']); }],
+    ],
+    'Cascada': [
+      ['gana el selector más específico', () => { const d = monta('<style>.c21{color:rgb(1,1,1)}#i21{color:rgb(3,3,3)}x-a.c21.c21{color:rgb(4,4,4)}x-a{color:rgb(2,2,2)}</style><x-a class="c21" id="i21"></x-a><x-a class="c21"></x-a><x-a></x-a>'); igual([...d.querySelectorAll('x-a')].map((e) => getComputedStyle(e).color), ['rgb(3, 3, 3)', 'rgb(4, 4, 4)', 'rgb(2, 2, 2)']); }],
+      ['!important contra el atributo style', () => { const d = monta('<style>.c22{color:rgb(1,2,3)!important;top:1px}</style><i class="c22" style="color:red;top:2px"></i><u class="c22" style="color:rgb(9,9,9) ! important"></u>'); igual([calculado(d, 'i').color, calculado(d, 'i').top, calculado(d, 'u').color], ['rgb(1, 2, 3)', '2px', 'rgb(9, 9, 9)']); }],
+      [':where() no pesa e :is() pesa lo que su mayor', () => { const d = monta('<style>x-b{color:rgb(2,2,2)}:where(#i23.c23){color:rgb(1,1,1)}:is(#nada,.d23){color:rgb(3,3,3)}.d23.d23{color:rgb(4,4,4)}</style><x-b id="i23" class="c23"></x-b><x-c class="d23"></x-c>'); igual([calculado(d, 'x-b').color, calculado(d, 'x-c').color], ['rgb(2, 2, 2)', 'rgb(3, 3, 3)']); }],
+      ['inherit, initial, unset y currentColor', () => { const d = monta('<div style="color:rgb(7,8,9);padding:11px"><i style="padding:inherit;color:initial;border-left:2px solid currentColor"></i><u style="color:unset;padding:unset"></u></div>'), i = calculado(d, 'i'), u = calculado(d, 'u'); igual([i.paddingLeft, i.color, i.borderLeftColor, u.color, u.paddingLeft], ['11px', 'rgb(0, 0, 0)', 'rgb(0, 0, 0)', 'rgb(7, 8, 9)', '0px']); }],
+      ['variables con reserva y en círculo', () => { const d = monta('<div style="--a:3px;--b:calc(var(--a)*2);--c:var(--d);--d:var(--c);width:var(--b);height:var(--no25,7px);margin-left:var(--c,5px)"></div>'), c = calculado(d, 'div'); igual([c.width, c.height, c.marginLeft], ['6px', '7px', '5px']); }],
+      ['calc() con unidades mezcladas', () => { const d = monta('<div style="width:200px;font-size:10px"><p style="width:calc(50% - (2 * 3px + 1em) / 2)"></p></div>'); igual(calculado(d, 'p').width, '92px'); }],
+      ['clamp(), min() y max()', () => { const d = monta('<div style="width:200px;font-size:10px"><p style="width:clamp(10px,50%,80px);padding-left:min(50%,70px,5em);height:max(1px,2px*3)"></p></div>'), c = calculado(d, 'p'); igual([c.width, c.paddingLeft, c.height], ['80px', '50px', '6px']); }],
+      ['em encadenados y rem', () => { const d = monta('<div style="font-size:20px"><p style="font-size:1.5em;padding:2em;margin:0 1rem"></p></div>'), c = calculado(d, 'p'); igual([c.fontSize, c.paddingTop, c.marginLeft === getComputedStyle(document.documentElement).fontSize], ['30px', '60px', true]); }],
+      ['de un error se sale por el punto y coma', () => { const d = monta('<style>.c29{color:rgb(0,0,9);color:verde;;: ;col\\or:rgb(0,0,255);top:10px 20px;left:4px}.c29,..mal{left:9px}</style><i class="c29"></i>'), c = calculado(d, 'i'); igual([c.color, c.top, c.left], ['rgb(0, 0, 255)', 'auto', '4px']); }],
+      ['estilos desde JavaScript', () => { const e = crea('i'); e.style.setProperty('margin-top', '3px', 'important'); const p = e.style.getPropertyPriority('margin-top'); e.style.cssText = 'color: red; nada: 1; top: 2px'; const d = monta('<style>.c30{top:1px}</style>'), h = d.firstChild.sheet; igual([p, e.style.length, e.style.cssText, h.insertRule('.c30{left:1px}', 1), h.cssRules.length], ['important', 2, 'color: red; top: 2px;', 1, 2]); }],
+    ],
+    'Medidas': [
+      ['entre hermanos queda el margen mayor', () => { const d = monta('<p style="height:10px;margin:0 0 20px"></p><u style="display:block;height:10px;margin:30px 0 0"></u>'); igual(caja(d, 'u')[1], 40); }],
+      ['los márgenes atraviesan lo vacío', () => { const d = monta('<div style="overflow:hidden"><div style="margin-top:12px"><div style="margin-top:20px;height:5px"></div></div><div style="margin:8px 0 14px"></div><div style="height:5px;margin-top:-6px"></div></div>'); igual(d.firstChild.offsetHeight, 38); }],
+      ['flow-root encierra a sus flotantes', () => { const f = '<b style="float:left;width:10px;height:33px"></b>', d = monta(`<div style="display:flow-root">${f}</div><div>${f}</div>`); igual([d.children[0].offsetHeight, d.children[1].offsetHeight], [33, 0]); }],
+      ['ancho ajustado al contenido', () => { const c = '<div style="float:left;font-size:0"><i style="display:inline-block;width:30px;height:10px"></i> <i style="display:inline-block;width:40px;height:10px"></i></div>', d = monta(`<section style="width:200px;height:50px">${c}</section><section style="width:60px">${c}</section>`), [a, b] = d.querySelectorAll('div'); igual([a.offsetWidth, a.offsetHeight, b.offsetWidth, b.offsetHeight], [70, 10, 60, 20]); }],
+      ['celdas sin tabla, todas igual de altas', () => { const d = monta([10, 25, 5].map((h) => `<i style="display:table-cell;padding:0"><b style="display:block;width:20px;height:${h}px"></b></i>`).join('')); igual([...d.children].map((e) => [e.offsetLeft - d.offsetLeft, e.offsetHeight]), [[0, 25], [20, 25], [40, 25]]); }],
+      ['flex reparte lo que sobra', () => { const d = monta('<div style="display:flex;width:400px"><i style="flex:1"></i><b style="flex:2"></b><u style="flex:1"></u></div>'); igual([caja(d, 'i')[2], caja(d, 'b')[2], caja(d, 'u')[0]], [100, 200, 300]); }],
+      ['flex encoge en proporción a la base', () => { const d = monta('<div style="display:flex;width:200px"><i style="flex:0 1 300px"></i><b style="flex:0 1 100px"></b></div>'); igual([caja(d, 'i')[2], caja(d, 'b')[2]], [150, 50]); }],
+      ['rejilla con fracciones y huecos', () => { const d = monta('<div style="display:grid;width:400px;grid-template-columns:1fr 2fr 60px;gap:10px"><i style="grid-column:2/span 2;height:20px"></i><b style="height:5px"></b><u></u></div>'); igual([caja(d, 'i'), caja(d, 'b'), caja(d, 'u')[0]], [[116.7, 0, 283.3, 20], [0, 30, 106.7, 5], 116.7]); }],
+      ['posición absoluta: auto, porcentajes e inset', () => { const d = monta('<div style="position:relative;width:200px;height:100px"><i style="position:absolute;inset:10px 20px;margin:auto;width:50px;height:20px"></i><b style="position:absolute;left:10px;right:30px;top:25%;height:50%"></b></div>'); igual([caja(d, 'i'), caja(d, 'b')], [[75, 40, 50, 20], [10, 25, 160, 50]]); }],
+      ['relleno en %, box-sizing y aspect-ratio', () => { const d = monta('<div style="width:200px"><i style="display:block;width:50%;padding:10%;box-sizing:border-box"></i><b style="display:block;width:100px;aspect-ratio:5/2"></b></div>'); igual([caja(d, 'i').slice(2), caja(d, 'b').slice(2)], [[100, 40], [100, 40]]); }],
+    ],
+    'Sucesos': [
+      ['bajada, destino y subida', () => { const d = html('<div><p><b></b></p></div>'), r = [], pon = (e, n) => { e.addEventListener('x', () => r.push(n), false); e.addEventListener('x', () => r.push(n.toUpperCase()), true); }; pon(d.firstChild, 'a'); pon(d.querySelector('p'), 'b'); pon(d.querySelector('b'), 'c'); d.querySelector('b').dispatchEvent(new Event('x', { bubbles: true })); igual(r.join(''), 'ABCcba'); }],
+      ['stopPropagation y su versión inmediata', () => { const d = html('<b></b>'), b = d.firstChild, r = []; d.addEventListener('x', () => r.push('fuera')); b.addEventListener('x', (e) => { r.push(1); e.stopPropagation(); }); b.addEventListener('x', (e) => { r.push(2); e.stopImmediatePropagation(); }); b.addEventListener('x', () => r.push(3)); b.dispatchEvent(new Event('x', { bubbles: true })); igual(r, [1, 2]); }],
+      ['preventDefault solo si se puede', () => { const b = crea('b'); b.addEventListener('x', (e) => e.preventDefault()); igual([b.dispatchEvent(new Event('x', { cancelable: true })), b.dispatchEvent(new Event('x'))], [false, true]); }],
+      ['once y removeEventListener', () => { const b = crea('b'); let n = 0; const f = () => { n += 10; }; b.addEventListener('x', () => { n++; }, { once: true }); b.addEventListener('x', f); b.addEventListener('x', f); b.dispatchEvent(new Event('x')); b.removeEventListener('x', f); b.dispatchEvent(new Event('x')); igual(n, 11); }],
+      ['CustomEvent, target y currentTarget', () => { const d = html('<b></b>'); let r; d.addEventListener('aviso', (e) => { r = [e.detail.n, e.target.localName, e.currentTarget === d, e.eventPhase]; }); d.firstChild.dispatchEvent(new CustomEvent('aviso', { detail: { n: 5 }, bubbles: true })); igual(r, [5, 'b', true, 3]); }],
+      ['un objeto con handleEvent', () => { const o = { n: 0, handleEvent(e) { this.n += e.type.length; } }, b = crea('b'); b.addEventListener('cuatro', o); b.dispatchEvent(new Event('cuatro')); igual(o.n, 6); }],
+      ['pulsar una casilla y arrepentirse', () => { const d = monta('<input type="checkbox">'), c = d.firstChild, r = []; for (const t of ['click', 'input', 'change']) c.addEventListener(t, () => r.push(t + c.checked)); c.click(); c.addEventListener('click', (e) => e.preventDefault()); c.click(); igual([r, c.checked], [['clicktrue', 'inputtrue', 'changetrue', 'clickfalse'], true]); }],
+      ['la etiqueta activa su control', () => { const d = monta('<label><input type="radio" name="g48"><span></span></label><input type="radio" name="g48" checked>'); d.querySelector('span').click(); igual([...d.querySelectorAll('input')].map((e) => e.checked), [true, false]); }],
+      ['quitar oyentes con una señal', () => { const b = crea('b'), c = new AbortController(); let n = 0; b.addEventListener('x', () => { n++; }, { signal: c.signal }); b.dispatchEvent(new Event('x')); c.abort(); b.dispatchEvent(new Event('x')); igual(n, 1); }],
+      ['validación del formulario', () => { const d = monta('<form><input name="a" required><input name="b" type="email" value="no"></form>'), f = d.firstChild; let n = 0; f.addEventListener('invalid', (e) => { n++; e.preventDefault(); }, true); const antes = f.checkValidity(), v = [f.a.validity.valueMissing, f.b.validity.typeMismatch]; f.a.value = 'x'; f.b.value = 'a@b.example'; igual([antes, n, v, f.checkValidity()], [false, 2, [true, true], true]); }],
+    ],
+    'Lenguaje': [
+      ['cada vuelta del bucle tiene su variable', () => { const f = []; for (let i = 0; i < 3; i++) f.push(() => i); var g = []; for (var j = 0; j < 3; j++) g.push(() => j); igual([f.map((x) => x()), g.map((x) => x())], [[0, 1, 2], [3, 3, 3]]); }],
+      ['desestructuración con reservas', () => { let { a: { b = 2 } = {}, ...resto } = { c: 3, d: 4 }, [x, , y = x, ...z] = [1, 2, undefined, 5, 6]; [x, b] = [b, x]; igual([b, resto, x, y, z], [1, { c: 3, d: 4 }, 2, 1, [5, 6]]); }],
+      ['propagación y parámetros resto', () => { const f = (a, b = a * 2, ...c) => [a, b, c.length]; igual([f(1), f(...'xyz', 0, 0), { ...{ a: 1, b: 2 }, b: 3 }, Math.max(...new Set([4, 9, 2]))], [[1, 2, 0], ['x', 'y', 3], { a: 1, b: 3 }, 9]); }],
+      ['generadores: yield*, return y throw', () => { function* d() { const x = yield 'a'; yield x + 1; return 'fin'; } function* g() { try { const r = yield* d(); yield r; } catch (e) { yield 'c' + e; } finally { yield 'f'; } } const i = g(), r = [i.next().value, i.next(4).value, i.next().value, i.throw('!').value, i.next().value, i.next().done]; igual(r, ['a', 5, 'fin', 'c!', 'f', true]); }],
+      ['salir de un for…of cierra el iterador', () => { let cerrado = 0; const it = { [Symbol.iterator]: () => ({ n: 0, next() { return { value: this.n++, done: false }; }, return() { cerrado++; return {}; } }) }; for (const v of it) if (v === 2) break; const [a, b] = it; igual([cerrado, a, b], [2, 0, 1]); }],
+      ['plantillas etiquetadas', () => { const f = (s, ...v) => [s.raw[0], s.length, v, s]; const una = () => f`a\n${1}b${2}`; const [r, n, v, s] = una(); igual([r, n, v, s === una()[3], Object.isFrozen(s)], ['a\\n', 3, [1, 2], true, true]); }],
+      ['?. ?? ??= ||=', () => { const o = { a: { b: 0 }, f: null }; let n = 0; const sube = () => ++n; igual([o?.a?.b ?? 5, o.z?.y.x[sube()], o.f?.(), (o.a.b ||= 7), (o.a.b ??= sube()), n], [0, undefined, undefined, 7, 7, 0]); }],
+      ['saltos con etiqueta y switch', () => { const r = []; fuera: for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { if (j === 2) continue fuera; if (i === 2) break fuera; r.push(i * 10 + j); } switch (3) { case 1: r.push('a'); default: r.push('b'); case 2: r.push('c'); break; case 4: r.push('d'); } igual(r, [0, 1, 10, 11, 'b', 'c']); }],
+      ['zona muerta, const y modo estricto', () => { igual([falla(ReferenceError, () => { t; let t = 1; }), falla(TypeError, () => { const k = 1; k = 2; }), falla(TypeError, () => { Object.freeze([1]).push(2); }), falla(ReferenceError, () => { noDeclarada59 = 1; }), typeof noDeclarada59], [true, true, true, true, 'undefined']); }],
+      ['this según cómo se llama', () => { const o = { n: 1, f() { return this?.n; }, g: () => typeof this, h() { return [1].map(() => this.n)[0]; } }, { f } = o; igual([o.f(), f(), (0, o.f)(), f.call({ n: 2 }), o.g(), o.h()], [1, undefined, undefined, 2, 'undefined', 1]); }],
+    ],
+    'Objetos': [
+      ['campos privados y bloques estáticos', () => { class A { #x = 1; static n; static { A.n = 5; } static es(o) { return #x in o; } get x() { return this.#x; } set x(v) { this.#x = v * 2; } #m() { return 'p'; } m() { return this.#m(); } } const a = new A(); a.x = 4; igual([a.x, A.n, A.es(a), A.es({}), a.m(), Object.keys(a)], [8, 5, true, false, 'p', []]); }],
+      ['herencia, super y new.target', () => { class B { constructor() { this.q = new.target.name; } hola() { return 'b'; } static s() { return 's'; } } class C extends B { hola() { return super.hola() + 'c'; } static s() { return super.s() + 2; } } class L extends Array { ult() { return this.at(-1); } } const l = L.of(1, 2, 3).filter((x) => x < 3); igual([new C().q, new C().hola(), C.s(), l.ult(), l instanceof L, l.length], ['C', 'bc', 's2', 2, true, 2]); }],
+      ['Proxy intercepta', () => { const r = [], p = new Proxy({ a: 1 }, { get: (o, k) => (k in o ? o[k] : `¿${String(k)}?`), has: (o, k) => k.startsWith('v'), set(o, k, v) { r.push(k); o[k] = v + 1; return true; }, deleteProperty(o, k) { r.push('-' + k); return delete o[k]; } }); p.b = 1; delete p.a; igual([p.b, p.a, 'vela' in p, 'b' in p, r], [2, '¿a?', true, false, ['b', '-a']]); }],
+      ['el orden de las claves', () => { const s = Symbol('s'), o = { z: 1, 10: 1, [s]: 1, 2: 1, a: 1 }; igual([Object.keys(o), Reflect.ownKeys(o).length, Reflect.ownKeys(o).at(-1) === s], [['2', '10', 'z', 'a'], 5, true]); }],
+      ['símbolos que cambian conversiones', () => { const o = { [Symbol.toPrimitive]: (t) => (t === 'number' ? 42 : t === 'string' ? 'cuarenta' : 'def'), get [Symbol.toStringTag]() { return 'Faro'; } }; igual([+o, `${o}`, o + '', Object.prototype.toString.call(o)], [42, 'cuarenta', 'def', '[object Faro]']); }],
+      ['Map, Set y sus claves raras', () => { const m = new Map([[NaN, 1], [0, 2]]), s = new Set([3, 1, 3, 2]), r = []; m.set(-0, 3); for (const k of s) { r.push(k); if (k === 3) s.delete(1); if (k === 2 && r.length < 4) s.add(9); } igual([m.get(NaN), m.get(0), m.size, r], [1, 3, 2, [3, 2, 9]]); }],
+      ['WeakMap y WeakSet', () => { const k = {}, m = new WeakMap([[k, 1]]), s = new WeakSet([k]); igual([m.get(k), m.has({}), s.has(k), m.delete(k), m.has(k), falla(TypeError, () => m.set(1, 1))], [1, false, true, true, false, true]); }],
+      ['bind, call, apply, name y length', () => { function f(a, b, c = 0) { return [this.n, a, b, c]; } const g = f.bind({ n: 1 }, 2); igual([g(3), f.call({ n: 4 }, 5, 6), f.apply({ n: 7 }, [8, 9, 10]), f.length, g.length, g.name], [[1, 2, 3, 0], [4, 5, 6, 0], [7, 8, 9, 10], 2, 1, 'bound f']); }],
+      ['descriptores, accesores y congelar', () => { const o = {}; Object.defineProperty(o, 'k', { value: 1, configurable: true }); const d = Object.getOwnPropertyDescriptor(o, 'k'), v = { get doble() { return this.n * 2; }, n: 4 }, h = Object.create(v, { n: { value: 10 } }); igual([d.writable, d.enumerable, Object.keys(o), h.doble, falla(TypeError, () => { o.k = 2; }), Object.isFrozen(Object.freeze(o))], [false, false, [], 20, true, true]); }],
+      ['errores con causa y finally que manda', () => { class Mio extends Error { name = 'Mio'; } const f = () => { try { throw new Mio('m', { cause: 7 }); } catch (e) { return [e.name, e.message, e.cause, e instanceof Mio, String(e)]; } finally { f.paso = true; } }, g = () => { try { return 1; } finally { return 2; } }; igual([f(), f.paso, g()], [['Mio', 'm', 7, true, 'Mio: m'], true, 2]); }],
+    ],
+    'Texto y números': [
+      ['letras de más de una unidad', () => igual(['😀ñ'.length, [...'😀ñ'].length, '😀'.codePointAt(0), String.fromCodePoint(0x1F30A), 'n\u0303'.normalize('NFC') === 'ñ', 'ß'.toUpperCase()], [3, 2, 128512, '🌊', true, 'SS'])],
+      ['grupos con nombre, matchAll y replace', () => { const e = /(?<d>\d{2})\/(?<m>\d{2})/g, t = '14/05 y 02/11'; igual([[...t.matchAll(e)].map((m) => m.groups.m), t.replace(e, '$<m>-$<d>'), t.replace(e, (x, d, m) => +d + +m)], [['05', '11'], '05-14 y 11-02', '19 y 13']); }],
+      ['mirar atrás, y pegajoso y \\p{}', () => { const y = /a/y; y.lastIndex = 1; igual(['a1 €20 b3'.match(/(?<=€)\d+/)[0], y.test('ba'), y.lastIndex, y.test('ba'), 'Ñandú 7'.match(/\p{L}+/u)[0], /^.$/u.test('😀'), 'a\nb'.match(/^b$/m).index, /a.b/s.test('a\nb')], ['20', true, 2, false, 'Ñandú', true, 2, true]); }],
+      ['métodos de cadena', () => igual(['7'.padStart(3, '0'), 'abc'.at(-1), 'a-b-c'.replaceAll('-', '+'), 'a,b,c'.split(',', 2), '  x '.trimEnd(), 'abcd'.slice(-3, -1), 'abc'.substring(2, 0), 'aXbX'.lastIndexOf('X'), 'ab'.repeat(2)], ['007', 'c', 'a+b+c', ['a', 'b'], '  x', 'bc', 'ab', 3, 'abab'])],
+      ['números a texto', () => igual([(1.005).toFixed(2), (255).toString(2), (0.000001234).toString(), 1e21 + '', (1234.5678).toPrecision(6), 0.1 + 0.2, (-7.5).toFixed(0), (0.5).toString(16)], ['1.00', '11111111', '0.000001234', '1e+21', '1234.57', 0.30000000000000004, '-8', '0.8'])],
+      ['texto a números', () => igual([Number(' 12 '), parseInt('08px', 10), Number(''), Number('1_0'), parseFloat('3.5.1'), +'0x1f', 1_000, [1, 5, 10].map(parseInt)], [12, 8, 0, NaN, 3.5, 31, 1000, [1, NaN, 2]])],
+      ['Math y operaciones de bits', () => igual([Math.hypot(3, 4), Math.imul(0xffffffff, 5), Math.clz32(1), Math.sign(-3), Math.trunc(-4.7), Math.round(-2.5), Math.fround(5.5), -1 >>> 28, 1 << 33, ~~-7.9, 2 ** -1, -7 % 3], [5, -5, 31, -1, -4, -2, 5.5, 15, 2, -7, 0.5, -1])],
+      ['enteros grandes', () => igual([2n ** 64n, -7n / 2n, BigInt.asIntN(8, 255n), 10n > 9, typeof 1n, falla(TypeError, () => 1n + 1), BigInt('0xff')], [18446744073709551616n, -3n, -1n, true, 'bigint', true, 255n])],
+      ['fechas en tiempo universal', () => { const d = new Date(Date.UTC(2027, 1, 29, 23, 30)); igual([d.toISOString(), d.getUTCDay(), Date.parse('2027-03-01T00:30:00+01:00') === d.getTime(), new Date(NaN).getTime(), new Date(0).toJSON()], ['2027-03-01T23:30:00.000Z', 1, false, NaN, '1970-01-01T00:00:00.000Z']); }],
+      ['listas: ordenar, aplanar y buscar', () => { const a = ['b1', 'a1', 'b0', 'a0'].sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0)); igual([a, [10, 9, 1].sort(), [1, [2, [3, [4]]]].flat(2), [1, 2].flatMap((x) => [x, x * 2]), [5, 12, 8].findLast((x) => x > 6), Array.from({ length: 3 }, (_, i) => i * i), [1, 2, 3, 4, 5].copyWithin(0, 3), [, 1].includes(undefined), [3, 4].entries().next().value], [['a1', 'a0', 'b1', 'b0'], [1, 10, 9], [1, 2, 3, [4]], [1, 2, 2, 4], 8, [0, 1, 4], [4, 5, 3, 4, 5], true, [0, 3]]); }],
+    ],
+    'Asincronía': [
+      ['primero las promesas, después los relojes', async () => { const r = []; setTimeout(() => r.push('reloj'), 0); Promise.resolve().then(() => r.push('promesa')); r.push('ya'); await espera(15); igual(r, ['ya', 'promesa', 'reloj']); }],
+      ['all, allSettled, race y any', async () => { const p = (v, ms) => espera(ms).then(() => v), no = () => Promise.reject(new Error('no')); igual([await Promise.all([1, p(2, 4)]), (await Promise.allSettled([no(), 3])).map((x) => x.status), await Promise.race([p('l', 30), p('r', 1)]), await Promise.any([no(), p('a', 2)]), await Promise.any([no()]).catch((e) => e.errors.length)], [[1, 2], ['rejected', 'fulfilled'], 'r', 'a', 1]); }],
+      ['await con cualquier cosa que tenga then', async () => { const cosa = { then(si) { si(7); } }; let atrapado; try { await { then(_, no) { no('x'); } }; } catch (e) { atrapado = e; } igual([await cosa, await 3, atrapado], [7, 3, 'x']); }],
+      ['generadores asíncronos y for await', async () => { async function* g() { try { yield 1; await null; yield 2; yield 3; } finally { r.push('fin'); } } const r = []; for await (const v of g()) { r.push(v); if (v === 2) break; } for await (const v of [Promise.resolve('a'), 'b']) r.push(v); igual(r, [1, 2, 'fin', 'a', 'b']); }],
+      ['el orden de las microtareas', async () => { const r = []; const f = async () => { r.push(1); await null; r.push(4); }; queueMicrotask(() => r.push(3)); const p = f(); r.push(2); Promise.resolve().then(() => r.push(5)); await p; await null; igual(r, [1, 2, 3, 4, 5]); }],
+      ['cadenas con catch y finally', async () => { const r = []; const v = await Promise.reject(1).then(() => r.push('no')).catch((e) => { r.push(e); return 2; }).finally(() => { r.push('f'); return 9; }).then((x) => x * 10); igual([v, r], [20, [1, 'f']]); }],
+      ['relojes por orden y clearTimeout', async () => { const r = []; setTimeout(() => r.push('b'), 6); setTimeout(() => r.push('a'), 1); clearTimeout(setTimeout(() => r.push('no'), 2)); let n = 0; const i = setInterval(() => { if (++n === 3) clearInterval(i); }, 1); await espera(40); igual([r, n], [['a', 'b'], 3]); }],
+      ['requestAnimationFrame', async () => { if (document.hidden) await new Promise((si) => document.addEventListener('visibilitychange', si, { once: true })); const t = await Promise.all([1, 2].map(() => new Promise((si) => requestAnimationFrame(si)))); let mal = false; cancelAnimationFrame(requestAnimationFrame(() => { mal = true; })); const u = await new Promise((si) => requestAnimationFrame(si)); igual([typeof t[0], t[0] === t[1], u >= t[0], mal], ['number', true, true, false]); }],
+      ['MutationObserver avisa una vez', async () => { const d = crea('div'), r = []; const o = new MutationObserver((l) => r.push(l.map((x) => x.type))); o.observe(d, { childList: true, attributes: true, attributeOldValue: true }); d.append('x'); d.title = 'y'; r.push('después'); await null; o.disconnect(); d.title = 'z'; await null; igual(r, ['después', ['childList', 'attributes']]); }],
+      ['cancelar con AbortController', async () => { const c = new AbortController(), r = []; const tarea = new Promise((si, no) => c.signal.addEventListener('abort', () => no(c.signal.reason))); c.signal.addEventListener('abort', () => r.push('a')); c.abort('basta'); c.abort('otra'); igual([await tarea.catch((e) => e), r, c.signal.aborted, falla('AbortError', () => AbortSignal.abort().throwIfAborted())], ['basta', ['a'], true, true]); }],
+    ],
+    'Plataforma': [
+      ['JSON de ida y vuelta', () => { const o = { a: [1, undefined, () => 1], f: undefined, n: NaN, d: new Date(0), t: { toJSON: () => 'tj' }, u: '\u2028"' }, c = {}; c.c = c; igual([JSON.stringify(o), JSON.stringify({ a: 1, b: [2] }, null, 1), JSON.parse('{"x":[1,2]}', (k, v) => (typeof v === 'number' ? v * 2 : v)), JSON.stringify({ a: 1, b: 2 }, ['b']), falla(TypeError, () => JSON.stringify(c)), falla(SyntaxError, () => JSON.parse('{a:1}'))], ['{"a":[1,null,null],"n":null,"d":"1970-01-01T00:00:00.000Z","t":"tj","u":"\u2028\\""}', '{\n "a": 1,\n "b": [\n  2\n ]\n}', { x: [2, 4] }, '{"b":2}', true, true]); }],
+      ['URL y URLSearchParams', () => { const u = new URL('../b ñ?x=1&x=2#z', 'https://Faro.example:443/a/c/d'); u.searchParams.append('y', 'a b&'); igual([u.href, u.host, u.pathname, u.searchParams.getAll('x'), falla(TypeError, () => new URL('nada'))], ['https://faro.example/a/b%20%C3%B1?x=1&x=2&y=a+b%26#z', 'faro.example', '/a/b%20%C3%B1', ['1', '2'], true]); }],
+      ['UTF-8 de ida y vuelta', () => igual([[...new TextEncoder().encode('ñ€')], new TextDecoder().decode(new Uint8Array([240, 159, 140, 138])), new TextDecoder().decode(new Uint8Array([97, 255, 98])), encodeURIComponent('ñ/'), atob(btoa('faro'))], [[195, 177, 226, 130, 172], '🌊', 'a\ufffdb', '%C3%B1%2F', 'faro'])],
+      ['octetos, vistas y extremos', () => { const b = new ArrayBuffer(8), v = new DataView(b), u = new Uint8Array(b); v.setUint16(0, 258); v.setFloat32(4, 1.5, true); const c = Uint8ClampedArray.of(300, -5, 1.5, 2.5), s = u.subarray(1, 3); s[0] = 9; igual([[...u], v.getInt16(0), [...c], new Int8Array([200])[0], new Float32Array(2).BYTES_PER_ELEMENT], [[1, 9, 0, 0, 0, 0, 192, 63], 265, [255, 0, 2, 2], -56, 4]); }],
+      ['structuredClone', () => { const o = { m: new Map([[1, { a: 1 }]]), d: new Date(5), r: /x/gi, b: new Uint8Array([1, 2]) }; o.yo = o; const c = structuredClone(o); igual([c.m.get(1).a, c.m.get(1) === o.m.get(1), c.d.getTime(), String(c.r), c.yo === c, c.b.length, falla('DataCloneError', () => structuredClone(() => 1))], [1, false, 5, '/x/gi', true, 2, true]); }],
+      ['canvas: pintar y leer puntos', () => { const l = crea('canvas'); l.width = l.height = 20; const c = l.getContext('2d', { willReadFrequently: true }), p = (x, y) => [...c.getImageData(x, y, 1, 1).data]; c.fillStyle = '#102030'; c.fillRect(0, 0, 10, 10); c.fillStyle = 'rgb(0 255 0)'; c.beginPath(); c.rect(10, 10, 10, 10); c.rect(13, 13, 4, 4); c.fill('evenodd'); c.save(); c.translate(10, 0); c.fillStyle = 'blue'; c.fillRect(0, 0, 2, 2); c.restore(); igual([p(5, 5), p(11, 11), p(15, 15), p(11, 1), c.fillStyle], [[16, 32, 48, 255], [0, 255, 0, 255], [0, 0, 0, 0], [0, 0, 255, 255], '#00ff00']); }],
+      ['FormData recoge lo que toca', () => { const f = html('<form><input name="a" value="1"><input name="b" disabled value="2"><input type="checkbox" name="c"><input type="checkbox" name="c" checked><select name="d" multiple><option selected>x<option>y<option selected>z</select><textarea name="e">t</textarea><button name="f" value="no"></button></form>').firstChild; igual([...new FormData(f)], [['a', '1'], ['c', 'on'], ['d', 'x'], ['d', 'z'], ['e', 't']]); }],
+      ['localStorage guarda texto', () => { const k = 'faro.prueba'; localStorage.setItem(k, { a: 1 }); const a = localStorage.getItem(k), n = localStorage.length > 0; localStorage[k] = 5; const b = localStorage.getItem(k); localStorage.removeItem(k); igual([a, n, b, localStorage.getItem(k)], ['[object Object]', true, '5', null]); }],
+      ['DOMParser con XML y SVG', () => { const p = new DOMParser(), x = p.parseFromString('<a xmlns="urn:x"><b c="1"/><![CDATA[<]]></a>', 'application/xml'), s = html('<svg viewBox="0 0 1 1"><linearGradient/></svg>').firstChild; igual([x.documentElement.namespaceURI, x.querySelector('b').getAttribute('c'), x.documentElement.textContent, p.parseFromString('<a>', 'text/xml').querySelector('parsererror') !== null, s.namespaceURI, s.firstChild.nodeName], ['urn:x', '1', '<', true, 'http://www.w3.org/2000/svg', 'linearGradient']); }],
+      ['matchMedia y CSS.supports', () => igual([matchMedia('(min-width: 1px)').matches, matchMedia('(max-width: 1px)').matches, matchMedia('not all').matches, matchMedia('screen and (min-width: 1px), print').matches, CSS.supports('display', 'grid'), CSS.supports('(display: grid) and (not (color: humo))'), CSS.supports('width: 3 px')], [true, false, false, true, true, true, false])],
+    ],
+  };
+
+  // ------------------------------------------------ marcador
+  const panel = document.getElementById('lamparas'), puntos = document.getElementById('puntos'), lee = document.getElementById('lee'), fallos = document.getElementById('fallos');
+  const LISTAS = Object.entries(GRUPOS);
+  let bien = 0, hechas = 0, numero = 0;
+  const total = LISTAS.reduce((n, [, l]) => n + l.length, 0), pendientes = [];
+
+  function anotar(lampara, cuenta, nombre, error) {
+    hechas++;
+    lampara.className = error ? 'mal' : 'bien';
+    lampara.setAttribute('aria-label', `${nombre}: ${error ? 'falla' : 'bien'}`);
+    if (error) {
+      const li = crea('li'), b = crea('b');
+      b.textContent = nombre;
+      li.append(b, ` ${error.message}`);
+      fallos.append(li);
+    } else { bien++; cuenta.textContent = Number(cuenta.textContent) + 1; }
+    puntos.textContent = bien;
+    if (hechas === total) document.getElementById('veredicto').textContent = bien === total ? 'Las cien encendidas.' : `Se quedan a oscuras ${total - bien}. Están al final de la página.`;
+    document.getElementById('seccion-fallos').hidden = !fallos.children.length;
+  }
+  for (const [grupo, lista] of LISTAS) {
+    const tr = panel.insertRow(), th = crea('th'), cuenta = crea('td');
+    th.scope = 'row';
+    th.textContent = grupo;
+    tr.append(th);
+    cuenta.className = 'cuenta';
+    cuenta.textContent = '0';
+    for (const [nombre, prueba] of lista) {
+      const lampara = crea('button');
+      lampara.type = 'button';
+      lampara.dataset.que = `${++numero}. ${nombre}`;
+      tr.insertCell().append(lampara);
+      const fin = (error) => anotar(lampara, cuenta, nombre, error);
+      try {
+        const r = prueba();
+        if (r instanceof Promise) pendientes.push(Promise.race([r, espera(document.hidden ? 600000 : 3000).then(() => { throw new Error('no termina'); })]).then(() => fin(null), fin));
+        else fin(null);
+      } catch (e) { fin(e); }
+      banco.replaceChildren();
+    }
+    tr.append(cuenta);
+  }
+  for (const s of ['pointerover', 'focusin']) panel.addEventListener(s, (ev) => { if (ev.target.dataset.que) lee.textContent = ev.target.dataset.que; });
+
+  // ------------------------------------------------ superponer patrón y dibujo: donde coinciden, negro
+  const boton = document.getElementById('superponer');
+  boton.addEventListener('click', () => {
+    const si = document.getElementById('par').classList.toggle('superpuestos');
+    boton.setAttribute('aria-pressed', String(si));
+    boton.textContent = si ? 'Separarlos' : 'Superponerlos';
+  });
+
+  window.prueba = { total, terminar: () => Promise.all(pendientes).then(() => ({ bien, total, fallos: [...fallos.children].map((l) => l.textContent) })) };
+})();
+</script>
+</body>
+</html>

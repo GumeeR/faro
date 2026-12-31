@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="bases.js"></script>
+<script>
+// `caches`: respuestas guardadas.
+const e = async (n, f) => { try { L(n, "=>", await f()); } catch (x) { L(n, "!!", x); } };
+prueba("todo", async () => { const out = { push: L };
+await caches.delete('faro-c'); const R = (b, i) => new Response(b, i), U = 'https://a.test/x?q=1#f';
+const c = await caches.open('faro-c'); await e('has', () => caches.has('faro-c')); await e('keys', () => caches.keys().then((k) => k.includes('faro-c')));
+const r = R('hola', { status: 201, statusText: 'bien', headers: { a: 'b', 'content-type': 'text/x' } }); await e('put', () => c.put(U, r)); out.push(r.bodyUsed);
+const m = await c.match(U); out.push([m.status, m.statusText, m.url, m.type, m.redirected, [...m.headers].join(), await m.text(), m.ok].join('|'));
+await e('match sin', () => c.match('https://a.test/x')); await e('ign', () => c.match('https://a.test/x', { ignoreSearch: true })); await e('post', () => c.match(new Request(U, { method: 'POST' }))); await e('post ign', () => c.match(new Request(U, { method: 'POST' }), { ignoreMethod: true }));
+await e('put post', () => c.put(new Request(U, { method: 'POST' }), R('a'))); await e('put file', () => c.put('file:///a', R('a'))); await e('put 206', () => c.put(U, R('a', { status: 206 }))); await e('put vary', () => c.put(U, R('a', { headers: { vary: '*' } }))); await e('put usado', async () => { const x = R('a'); await x.text(); return c.put(U, x); }); await e('put nada', () => c.put(U)); await e('put mal', () => c.put(U, {})); await e('put bloqueado', async () => { const x = R('a'); x.body.getReader(); return c.put(U, x); }); await e('sin nada', () => c.put()); await e('match()', () => c.match());
+await e('vary', async () => { await c.put(new Request('https://a.test/v', { headers: { k: '1' } }), R('v1', { headers: { vary: 'k' } })); return [!!(await c.match('https://a.test/v')), !!(await c.match(new Request('https://a.test/v', { headers: { k: '1' } }))), !!(await c.match('https://a.test/v', { ignoreVary: true }))]; }); await c.put(new Request('https://a.test/v', { headers: { k: '2' } }), R('v2', { headers: { vary: 'k' } }));
+await e('keys', async () => (await c.keys()).map((k) => k.method + ' ' + k.url + ' ' + [...k.headers])); await c.put(U, R('otra')); await e('keys', async () => (await c.keys()).map((k) => k.url)); await e('keys v', async () => (await c.keys('https://a.test/v', { ignoreVary: true })).length); await e('all', async () => (await Promise.all((await c.matchAll()).map((x) => x.text())))); await e('all1', async () => (await c.matchAll('https://a.test/x', { ignoreSearch: true })).length);
+await e('caches.match', async () => (await caches.match(U)).text()); await e('cacheName', async () => typeof (await caches.match(U, { cacheName: 'nohay' }))); await e('del', () => c.delete('https://a.test/x')); await e('del', () => c.delete(U)); await e('del', () => c.delete(U));
+await e('del c', () => caches.delete('faro-c')); await e('del c', () => caches.delete('faro-c')); await e('tras', () => c.match(U)); await e('tras put', async () => { await c.put(U, R('z')); return !!(await c.match(U)); }); await e('has', () => caches.has('faro-c')); await e('open()', () => caches.open()); await e('frag', async () => { const d = await caches.open('faro-c'); await d.put(U, R(null)); const x = await d.match('https://a.test/x?q=1'); await caches.delete('faro-c'); return [x.body === null, x.bodyUsed, await x.text()]; });
+ await e('addAll', () => c.addAll([])); await e('add data', () => c.add('data:text/plain,a')); await e('addAll()', () => c.addAll()); await e('add post', () => c.add(new Request('https://a.test/', { method: 'POST' })));
+});
+</script>

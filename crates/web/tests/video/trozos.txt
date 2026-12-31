@@ -1,0 +1,87 @@
+— todo
+video/mp4; codecs="avc1.42E01E" true
+audio/mp4; codecs="mp4a.40.2" true
+video/mp4; codecs="avc1.42E01E, mp4a.40.2" true
+video/webm; codecs="vp9" true
+audio/webm; codecs="opus" true
+video/mp4; codecs="av01.0.05M.08" true
+video/mp4 false
+video/webm false
+video/mp4; codecs="nada" false
+ false
+trozos 6 6 true
+closed NaN 0
+cerrada InvalidStateError 11
+true
+sourceopen open false
+open NaN
+tipo malo NotSupportedError 9
+2 true 0 segments false Infinity nada
+true
+dos a la vez InvalidStateError 11
+  updatestart true
+  update false
+  updateend false
+solo imagen 0 1
+las dos 160 1 2
+  updatestart true
+  update false
+  updateend false
+0.08–0.48 nada
+con datos 0.08–0.48
+se acaba false 2
+  updatestart true
+  update false
+  updateend false
+  updatestart true
+  update false
+  updateend false
+  updatestart true
+  update false
+  updateend false
+0.08–1.28
+  updatestart true
+  update false
+  updateend false
+0.08–1.28 1.68–2.08
+salta true 320
+  updatestart true
+  update false
+  updateend false
+0.48–1.28 1.68–2.08
+por debajo InvalidStateError 11
+3 3
+duración TypeError 
+  updatestart true
+  update false
+  updateend false
+0.48–2.08
+ended
+sourceended ended true
+2.08 0.48–2.08
+fin 2.08
+sourceopen open true
+  updatestart true
+  update false
+  updateend false
+  updatestart true
+  update false
+  updateend false
+sigue open 0.48–2.48 2.48
+  updatestart true
+  update false
+  updateend false
+0.48–2.48 2.58–2.98
+Infinity false
+1
+quitado InvalidStateError 11
+ajeno NotFoundError 8
+  updatestart true
+  update false
+  updateend false
+roto undefined open
+sourceclose closed false
+closed 0 0
+— webm en secuencia
+0.00–2.00 0.00 2.00
+160 90

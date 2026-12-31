@@ -1,0 +1,208 @@
+[currency]
+AFN	|؋|Afghan Afghani|Afghan afghanis|Afghan afghani
+BDT	|৳|Bangladeshi Taka|Bangladeshi taka
+BMD	|$|Bermudian Dollar|Bermudian dollars|Bermudian dollar
+BYN	||Belarusian Rouble|Belarusian roubles|Belarusian rouble
+ETB	||Ethiopian Birr|Ethiopian birr
+JPY	JP¥|¥|Japanese Yen|Japanese yen
+LSL	||Lesotho Loti|Lesotho maloti|Lesotho loti
+MGA	|Ar|Malagasy Ariary|Malagasy ariary
+MVR	||Maldivian Rufiyaa|Maldivian rufiyaa
+RUB	|₽|Russian Rouble|Russian roubles|Russian rouble
+SHP	|£|St Helena Pound|St Helena pounds|St Helena pound
+SLL	||Sierra Leonean Leone (1964–2022)|Sierra Leonean leones (1964–2022)|Sierra Leonean leone (1964–2022)
+TRY	|₺|Turkish Lira|Turkish lira
+USD	US$|$|US Dollar|US dollars|US dollar
+VUV	||Vanuatu Vatu|Vanuatu vatu
+[unit]
+centimeter/long	{0} per centimetre|{0} centimetres|{0} centimetre
+fahrenheit/narrow	
+fluid-ounce/long	|{0} US fluid ounces|{0} US fluid ounce
+fluid-ounce/narrow	|{0}US fl oz
+fluid-ounce/short	|{0} US fl oz
+gallon/long	{0} per US gallon|{0} US gallons|{0} US gallon
+gallon/narrow	{0}/USgal|{0}USgal
+gallon/short	{0}/US gal|{0} US gal
+hour/short	{0}/h|{0} hrs|{0} hr
+kilometer-per-hour/long	|{0} kilometres per hour|{0} kilometre per hour
+kilometer/long	{0} per kilometre|{0} kilometres|{0} kilometre
+liter-per-kilometer/long	|{0} litres per kilometre|{0} litre per kilometre
+liter-per-kilometer/narrow	|{0}l/km
+liter-per-kilometer/short	|{0} l/km
+liter/long	{0} per litre|{0} litres|{0} litre
+liter/narrow	{0}/l|{0}l
+liter/short	{0}/l|{0} l
+meter-per-second/long	|{0} metres per second|{0} metre per second
+meter/long	{0} per metre|{0} metres|{0} metre
+mile-per-gallon/long	|{0} miles per US gallon|{0} mile per US gallon
+mile-per-gallon/narrow	|{0}mpgUS
+mile-per-gallon/short	|{0} mpg US
+mile-scandinavian/long	|{0} Scandinavian miles|{0} Scandinavian mile
+milliliter/long	|{0} millilitres|{0} millilitre
+milliliter/narrow	|{0}ml
+milliliter/short	|{0} ml
+millimeter/long	|{0} millimetres|{0} millimetre
+minute/short	{0}/min|{0} mins|{0} min
+percent/long	|{0} per cent
+pound/narrow	{0}/lb|{0}lb
+second/short	{0}/s|{0} secs|{0} sec
+stone/long	|{0} stone
+[calendar]
+ampm/abbreviated	am|pm
+ampm/wide	am|pm
+month/format/abbreviated	Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Oct|Nov|Dec
+month/stand-alone/abbreviated	Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Oct|Nov|Dec
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d MMMM y|d MMMM y|d MMM y|dd/MM/y|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	am/pm
+hour/narrow	
+hour/short	hr
+minute/narrow	
+minute/short	min
+month/narrow	
+month/short	mo
+quarter/narrow	
+quarter/short	qtr
+second/narrow	
+second/short	sec
+week/narrow	
+week/short	wk
+weekday/short	day of wk
+year/narrow	
+year/short	yr
+[interval]
+GyMEd	E, dd/MM/y G~ – |E, dd/MM/y~ – ~ G|=|=
+GyMMMEEEEd	EEEE d MMM y G~ – |EEEE d MMM y~ – ~ G|EEEE d MMM~ – ~ y G|=
+GyMMMEd	E, d MMM y G~ – |E, d MMM y~ – ~ G|E, d MMM~ – ~ y G|=
+GyMMMd	d MMM y G~ – |d MMM y~ – ~ G|d MMM~ – ~ y G|d – d MMM y G
+GyMd	dd/MM/y G~ – |dd/MM/y~ – ~ G|=|=
+H	|||||||HH~–
+Hm	|||||||HH:mm~–|=
+Hmv	|||||||HH:mm~–~ v|=
+Hv	|||||||HH–HH v
+MEd	||E dd/MM~ – |=
+MMMEd	||E d MMM~ – |E d~ – ~ MMM
+MMMMd	||d MMMM~ – |d – d MMMM
+MMMd	||d MMM~ – |d – d MMM
+Md	||dd/MM~ – |=
+d	|||d–d
+h	|||||h a~ – |h–h a
+hv	|||||h a~ – ~ v|h–h a v
+yM	|MM/y~ – |=
+yMEd	|E, dd/MM/y~ – |=|=
+yMMMEEEEd	|EEEE d MMM y~ – |EEEE d MMM~ – ~ y|EEEE d~ MMM – ~ MMM y
+yMMMEd	|E, d MMM y~ – |E, d MMM~ – ~ y|E, d~ – ~ MMM y
+yMMMMEEEEd	|EEEE d MMMM y~ – |EEEE d MMMM~ – ~ y|EEEE d~ MMMM – ~ MMMM y
+yMMMd	|d MMM y~ – |d MMM~ – ~ y|d–d MMM y
+yMd	|dd/MM/y~ – |=|=
+[relative]
+day/future/narrow	
+day/past/narrow	
+hour/future/narrow	
+hour/future/short	in {0} hr
+hour/past/narrow	
+hour/past/short	{0} hr ago
+minute/future/narrow	
+minute/future/short	in {0} min
+minute/past/narrow	
+minute/past/short	{0} min ago
+month/auto/short	|last mo|this mo|next mo
+month/future/narrow	
+month/future/short	in {0} mo
+month/past/narrow	
+month/past/short	{0} mo ago
+quarter/future/narrow	
+quarter/future/short	in {0} qtr
+quarter/past/narrow	
+quarter/past/short	{0} qtr ago
+second/future/narrow	
+second/future/short	in {0} sec
+second/past/narrow	
+second/past/short	{0} sec ago
+week/auto/short	|last wk|this wk|next wk
+week/future/narrow	
+week/future/short	in {0} wk
+week/past/narrow	
+week/past/short	{0} wk ago
+year/auto/short	|last yr|this yr|next yr
+year/future/narrow	
+year/future/short	in {0} yr
+year/past/narrow	
+year/past/short	{0} yr ago
+[list]
+conjunction/long	{0} and {1}|{0}, {1}|{0}, {1}|{0} and {1}
+conjunction/short	
+disjunction/long	{0} or {1}|{0}, {1}|{0}, {1}|{0} or {1}
+[city]
+America/St_Barthelemy	St Barthélemy
+America/St_Johns	St John’s
+America/St_Kitts	
+America/St_Lucia	
+America/St_Thomas	
+America/St_Vincent	
+Atlantic/St_Helena	
+[metazone]
+Alaska	Alaska __Time|Standard |Daylight 
+America_Central	Central __Time|Standard |Daylight 
+America_Eastern	Eastern __Time|Standard |Daylight 
+America_Mountain	Mountain __Time|Standard |Daylight 
+America_Pacific	Pacific __Time|Standard |Daylight 
+Atlantic	Atlantic __Time|Standard |Daylight 
+Hawaii	|Hawaii Time
+Hawaii_Aleutian	Hawaii-Aleutian __Time|Standard |Daylight 
+Pierre_Miquelon	St Pierre & Miquelon __Time|Standard |Daylight 
+[language]
+nds-NL	West Low German
+[region]
+BL	St Barthélemy
+KN	St Kitts & Nevis
+LC	St Lucia
+MF	St Martin
+PM	St Pierre & Miquelon
+SH	St Helena, Ascension & Tristan da Cunha
+UM	US Outlying Islands
+VC	St Vincent & the Grenadines
+VI	US Virgin Islands
+[region-short]
+SH	St Helena
+[available]
+Ed	E d
+GyMEd	E, dd/MM/y G
+GyMMMEEEEd	EEEE, d MMM y G
+GyMMMEd	E, d MMM y G
+GyMMMEddd	E, ddd MMM y G
+GyMMMMEd	E, d MMMM y G
+GyMMMMEddd	E, ddd MMMM y G
+GyMMMMd	d MMMM y G
+GyMMMMddd	ddd MMMM y G
+GyMMMd	d MMM y G
+GyMd	dd/MM/y G
+MEd	E, dd/MM
+MMMEEEEd	EEEE d MMM
+MMMEd	E, d MMM
+MMMEddd	E ddd MMM
+MMMMEEEEd	EEEE d MMMM
+MMMMEd	E d MMMM
+MMMMEddd	E ddd MMMM
+MMMMd	d MMMM
+MMMMddd	ddd MMMM
+MMMd	d MMM
+MMMddd	ddd MMM
+MMdd	dd/MM
+Md	dd/MM
+yM	MM/y
+yMEd	E, dd/MM/y
+yMMMEEEEd	EEEE, d MMM y
+yMMMEd	E, d MMM y
+yMMMEddd	E, ddd MMM y
+yMMMMEEEEd	EEEE, d MMMM y
+yMMMMEd	E, d MMMM y
+yMMMMd	d MMMM y
+yMMMd	d MMM y
+yMMMddd	ddd MMM y
+yMd	dd/MM/y
+yyMMMd	d MMM ’yy
+[place]
+clock	h
+plural	en
+region	001

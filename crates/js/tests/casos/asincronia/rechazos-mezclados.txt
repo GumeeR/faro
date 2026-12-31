@@ -1,0 +1,13 @@
+fin del guion
+sin capturar: RangeError: en una microtarea
+visto atendido a tiempo
+recogido nueve
+sin capturar: Error: uno
+sin capturar: dos
+sin capturar: TypeError: en una función asíncrona
+sin capturar: cinco
+sin capturar: tres
+sin capturar: seis
+sin capturar: ocho
+sin capturar: diez
+sin capturar: cuatro

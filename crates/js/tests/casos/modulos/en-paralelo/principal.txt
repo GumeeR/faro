@@ -1,0 +1,13 @@
+1 1 1 2 2 listo
+[ 'rejected', 'rejected' ] true true RangeError: fallo número 1 1
+[ 'síncrono', 'primero', 'segundo' ]
+2 toString
+listo function
+TypeError: Cannot convert a Symbol value to a string
+Error: desde toString
+Error
+listo listo
+TypeError: The second argument to import() must be an object
+TypeError: The second argument to import() must be an object
+TypeError: The 'with' option must be an object
+TypeError: Import attribute value must be a string

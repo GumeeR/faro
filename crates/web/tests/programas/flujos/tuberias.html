@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script>
+// `pipeTo` y `pipeThrough`.
+const pasos = () => { const fuera = []; const nota = (x) => fuera.push(x); nota.todo = () => fuera.join(' '); return nota; };
+const espera = async (n = 20) => { for (let i = 0; i < n; i++) await null; };
+const fuente = (...xs) => new ReadableStream({ start(c) { xs.forEach((x) => c.enqueue(x)); c.close(); } });
+const sin_fin = (nota) => new ReadableStream({ cancel(m) { nota('cancel ' + ver(m)); } });
+const sumidero = (nota) => new WritableStream({ write(v) { nota('w' + v); }, close() { nota('close'); }, abort(m) { nota('abort ' + ver(m)); } });
+prueba('todo y close', async () => { const n = pasos(), a = fuente(1, 2, 3), b = sumidero(n), p = a.pipeTo(b); log(a.locked, b.locked); log(await p, n.todo(), a.locked, b.locked); });
+prueba('preventClose', async () => { const n = pasos(), b = sumidero(n); await fuente(1).pipeTo(b, { preventClose: true }); await fuente(2).pipeTo(b); log(n.todo()); });
+prueba('la fuente falla', async () => { for (const preventAbort of [false, true]) { const n = pasos(), b = sumidero(n), a = new ReadableStream({ start(c) { c.enqueue(1); }, pull(c) { c.error(new Error('fuente')); } }); await a.pipeTo(b, { preventAbort }).catch((e) => log(e.message)); log(n.todo(), b.locked); } });
+prueba('el destino falla', async () => { for (const preventCancel of [false, true]) { const n = pasos(), a = new ReadableStream({ pull(c) { c.enqueue(1); }, cancel(m) { n('cancel ' + m.message); } }), b = new WritableStream({ write() { throw new Error('destino'); } }); await a.pipeTo(b, { preventCancel }).catch((e) => log(e.message)); log(n.todo(), a.locked); } });
+prueba('el destino ya estaba cerrado', async () => { const n = pasos(), b = sumidero(n); await b.close(); await sin_fin(n).pipeTo(b).catch((e) => log(e.name, e.message)); log(n.todo()); });
+prueba('señal', async () => {
+  const n = pasos(), k = new AbortController(), p = sin_fin(n).pipeTo(sumidero(n), { signal: k.signal }); await espera(); k.abort('basta'); await p.catch((e) => log(e)); log(n.todo());
+  const m = pasos(); await sin_fin(m).pipeTo(sumidero(m), { signal: AbortSignal.abort() }).catch((e) => log(e.name, e.message)); log(m.todo()); const o = pasos(); await sin_fin(o).pipeTo(sumidero(o), { signal: AbortSignal.abort('x'), preventAbort: true, preventCancel: true }).catch((e) => log(e)); log(ver(o.todo()));
+});
+prueba('respeta la presión', async () => { let n = 0; const a = new ReadableStream({ pull(c) { c.enqueue(++n); } }, { highWaterMark: 0 }), b = new WritableStream({ write() { return new Promise(() => {}); } }, { highWaterMark: 3 }); a.pipeTo(b); await espera(60); log(n); });
+prueba('pipeThrough en cadena', async () => { const doble = () => new TransformStream({ transform(v, c) { c.enqueue(v * 2); } }), r = []; for await (const x of fuente(1, 2, 3).pipeThrough(doble()).pipeThrough(doble())) r.push(x); log(r); const par = { readable: new ReadableStream(), writable: new WritableStream() }; log(fuente().pipeThrough(par) === par.readable); });
+prueba('un error cruza la cadena', async () => { const s = fuente(1).pipeThrough(new TransformStream({ transform() { throw new Error('enmedio'); } })).pipeThrough(new TransformStream()); await s.getReader().read().catch((e) => log(e.message)); });
+prueba('orden', async () => { const n = pasos(); let c; const a = new ReadableStream({ start(x) { c = x; } }); a.pipeTo(sumidero(n)).then(() => n('hecho')); await espera(); c.enqueue('a'); Promise.resolve().then(() => n('1')).then(() => n('2')).then(() => n('3')).then(() => n('4')).then(() => n('5')); await espera(); c.close(); Promise.resolve().then(() => n('1')).then(() => n('2')).then(() => n('3')).then(() => n('4')).then(() => n('5')).then(() => n('6')).then(() => n('7')).then(() => n('8')); await espera(); log(n.todo()); });
+</script>

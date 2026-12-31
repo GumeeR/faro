@@ -1,0 +1,46 @@
+— texto a octetos
+[Uint8Array [97, 195, 177], Uint8Array [240, 159, 152, 128, 120], Uint8Array [53], Uint8Array [110, 117, 108, 108]]
+[Uint8Array [98], Uint8Array [239, 191, 189]]
+[Uint8Array [239, 191, 189, 120]]
+utf-8
+TypeError Cannot convert a Symbol value to a string
+— octetos a texto
+["A", "€", "�"]
+["﻿a"]
+TypeError The encoded data is not valid.
+TypeError The encoded data is not valid.
+TypeError The provided value is not of type '(ArrayBuffer or ArrayBufferView)'.
+RangeError Failed to construct 'TextDecoderStream': The encoding label provided ('nada') is invalid.
+windows-1252 false false
+["ñ"]
+— ida y vuelta
+gzip true true
+deflate true true
+deflate-raw true true
+— lo que da para dos letras
+Uint8Array [31, 139, 8, 0, 0, 0, 0, 0, 0, 19, 115, 116, 4, 0, 189, 29, 96, 169, 2, 0, 0, 0]
+Uint8Array [120, 156, 115, 116, 4, 0, 0, 197, 0, 131]
+Uint8Array [115, 116, 4, 0]
+Uint8Array [31, 139, 8, 0, 0, 0, 0, 0, 0, 19, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+— datos malos
+TypeError The compressed data was not valid: incorrect header check.
+TypeError Compressed input was truncated.
+TypeError Junk found after end of compressed data.
+TypeError Junk found after end of compressed data.
+TypeError Junk found after end of compressed data.
+TypeError The compressed data was not valid: incorrect data check.
+TypeError Compressed input was truncated.
+— formatos y trozos
+TypeError Failed to construct 'CompressionStream': Unsupported compression format: 'x'
+TypeError Failed to construct 'DecompressionStream': Unsupported compression format: 'x'
+TypeError Failed to construct 'CompressionStream': Unsupported compression format: 'br'
+TypeError Failed to construct 'DecompressionStream': Unsupported compression format: 'br'
+TypeError Failed to construct 'CompressionStream': Unsupported compression format: 'GZIP'
+TypeError Failed to construct 'DecompressionStream': Unsupported compression format: 'GZIP'
+TypeError Failed to construct 'CompressionStream': 1 argument required, but only 0 present.
+TypeError The provided value is not of type '(ArrayBuffer or ArrayBufferView)'.
+TypeError The provided value is not of type '(ArrayBuffer or ArrayBufferView)'.
+— una bomba no llena la memoria de golpe
+41943040 true
+— con un Blob y Response
+texto

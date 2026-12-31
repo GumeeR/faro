@@ -1,0 +1,16 @@
+orden 0=1[] b=2{} 1={"b":2}[] a=[1,{"b":2}]{} c=3{} ={"a":[1,{"b":2}],"c":3}{}
+doblar {"a":[2,4],"b":6}
+borrar {"a":1,"c":[1,null,3]}
+la raíz [ '', 5 ]
+raíz undefined undefined
+que lanza ! RangeError: no
+no es función [[1],[1],[1]]
+añadir mientras se recorre {"a":1,"b":2,"z":9}
+borrar lo que viene a,1,b,,,[object Object]
+cambiar lo que viene {"a":2,"b":{"d":6,"e":[7]}}
+contexto a:{"source":"1.50"} b:{"source":"\"\\u0041\""} 0:{"source":"true"} 1:{"source":"null"} 2:{"source":"-0"} c:{} d:{} e:{"source":"12345678901234567890"} :{}
+contexto de algo cambiado a:{"source":"1"} b:{} :{}
+números grandes 9007199254740993n
+muchos 10001
+congelar true
+claves como texto string,string,string

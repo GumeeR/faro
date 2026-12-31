@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<!-- Cada animación se para en unos cuantos instantes y se mira cuánto vale lo que mueve. -->
+<style>
+@keyframes op { from { opacity: 0 } to { opacity: 1 } }
+@keyframes solo-final { to { margin-left: 100px } }
+@keyframes centro { 50% { width: 200px; background-color: rgb(0, 0, 255) } }
+@keyframes gira { to { transform: rotate(360deg) } }
+@keyframes mezcla { 0% { transform: translateX(10px) } 40% { transform: translateX(50px) scale(2); animation-timing-function: linear } 100% { transform: none } }
+@keyframes em { from { width: 1em } to { width: 10em } }
+@keyframes var { from { --n: 0; height: calc(var(--k) * 1px) } to { --n: 10; height: 100px } }
+@keyframes discreta { from { display: inline-block; text-align: left } to { display: flex; text-align: right } }
+@keyframes sombra { from { box-shadow: 0 0 0 red } to { box-shadow: 10px 20px 30px 4px blue } }
+@keyframes abreviada { from { margin: 0 10px } to { margin: 20px 30px 40px } }
+@keyframes suma { to { margin-left: 50px } }
+@keyframes vis { from { visibility: hidden } to { visibility: visible } }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 5 }
+div { width: 50px; height: 20px }
+</style>
+<div id=a></div>
+<script>
+const at = (css, times, props, base = '') => {
+  a.style.cssText = base; a.getAnimations().forEach((x) => x.cancel());
+  a.style.cssText = base + ';animation:' + css; a.style.animationPlayState = 'paused';
+  const all = a.getAnimations();
+  for (const t of times) { all.forEach((x) => { x.currentTime = t; }); const s = getComputedStyle(a); log(t, ...props.map((p) => s.getPropertyValue(p))); }
+  a.style.cssText = '';
+};
+prueba('opacidad con ritmo ease', () => at('op 1s', [0, 100, 250, 500, 900, 999, 1000, 2000], ['opacity']));
+prueba('ritmos', () => { for (const e of ['linear', 'ease-in', 'ease-out', 'ease-in-out', 'cubic-bezier(.1, 1.7, .9, -.5)', 'steps(4)', 'steps(4, start)', 'steps(3, jump-none)', 'steps(3, jump-both)', 'step-end', 'linear(0, .8 30%, .2 60%, 1)']) { log(e); at(`solo-final 1s ${e}`, [100, 300, 500, 850], ['margin-left']); } });
+prueba('retardo y relleno', () => { for (const f of ['none', 'forwards', 'backwards', 'both']) { log(f); at(`op 1s linear 500ms ${f}`, [0, 499, 500, 750, 1499, 1500, 3000], ['opacity'], 'opacity:.25'); } });
+prueba('retardo negativo', () => at('op 1s linear -400ms both', [0, 100, 599, 600], ['opacity']));
+prueba('repeticiones y sentidos', () => { for (const d of ['normal', 'reverse', 'alternate', 'alternate-reverse']) { log(d); at(`op 1s linear 2.5 both ${d}`, [0, 250, 1000, 1250, 2250, 2500, 9000], ['opacity']); } });
+prueba('cero repeticiones y cero segundos', () => { at('op 1s linear 0 both', [0, 500], ['opacity']); at('op 0s linear both', [0, 500], ['opacity']); at('op 0s linear infinite both', [0, 500], ['opacity']); at('op 0s linear 3 both alternate', [0, 1], ['opacity']); });
+prueba('sin principio ni final', () => at('centro 1s linear', [0, 250, 500, 750], ['width', 'background-color'], 'background-color:rgb(200,0,0)'));
+prueba('giro entero', () => at('gira 1s linear infinite', [0, 125, 250, 500, 1125], ['transform']));
+prueba('listas de transformaciones distintas', () => at('mezcla 1s linear', [0, 200, 400, 700, 999], ['transform']));
+prueba('em dentro de los fotogramas', () => at('em 1s linear', [0, 500, 999], ['width'], 'font-size:12px'));
+prueba('variables registradas y sin registrar', () => at('var 1s linear', [0, 250, 500, 750], ['--n', 'height'], '--k:40'));
+prueba('lo que cambia de golpe', () => at('discreta 1s linear', [0, 499, 500, 999], ['display', 'text-align']));
+prueba('visibility', () => at('vis 1s linear both', [0, 1, 500, 1000], ['visibility']));
+prueba('sombras', () => at('sombra 1s linear', [0, 250, 500], ['box-shadow']));
+prueba('abreviadas', () => at('abreviada 1s linear', [500], ['margin']));
+prueba('dos a la vez, y manda la última', () => at('op 1s linear, solo-final 1s linear, op 2s linear reverse', [250, 500, 999, 1500], ['opacity', 'margin-left']));
+prueba('sumas', () => { for (const c of ['replace', 'add', 'accumulate']) { log(c); at('suma 1s linear', [0, 500], ['margin-left'], `margin-left:10px;animation-composition:${c}`); a.style.cssText = ''; } });
+prueba('la composición, después de la abreviada', () => { a.style.cssText = 'margin-left:10px;animation:suma 1s linear, suma 1s linear;animation-composition:add;animation-play-state:paused'; a.getAnimations().forEach((x) => { x.currentTime = 500; }); log(getComputedStyle(a).marginLeft); a.style.cssText = ''; });
+</script>

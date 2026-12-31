@@ -1,0 +1,951 @@
+#data
+&amp;&lt;&gt;&quot;&apos;&nbsp;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&<>"' "
+
+#data
+&amp
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&"
+
+#data
+&amp&amp
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&&"
+
+#data
+&ampx
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&x"
+
+#data
+&amp=x
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&=x"
+
+#data
+&notit;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "¬it;"
+
+#data
+&notin;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "∉"
+
+#data
+&notin
+#document
+| <html>
+|   <head>
+|   <body>
+|     "¬in"
+
+#data
+&not;in
+#document
+| <html>
+|   <head>
+|   <body>
+|     "¬in"
+
+#data
+&noti
+#document
+| <html>
+|   <head>
+|   <body>
+|     "¬i"
+
+#data
+&no
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&no"
+
+#data
+&n
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&n"
+
+#data
+&nosuch;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&nosuch;"
+
+#data
+&AMP;&LT;&Lt;&lt;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&<≪<"
+
+#data
+&Aacute&aacute
+#document
+| <html>
+|   <head>
+|   <body>
+|     "Áá"
+
+#data
+&acE;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "∾̳"
+
+#data
+&NotEqualTilde;&nvlt;&fjlig;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "≂̸<⃒fj"
+
+#data
+&CounterClockwiseContourIntegral;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "∳"
+
+#data
+&CounterClockwiseContourIntegral
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&CounterClockwiseContourIntegral"
+
+#data
+&copy2024
+#document
+| <html>
+|   <head>
+|   <body>
+|     "©2024"
+
+#data
+&copy;2024
+#document
+| <html>
+|   <head>
+|   <body>
+|     "©2024"
+
+#data
+&copy&reg
+#document
+| <html>
+|   <head>
+|   <body>
+|     "©®"
+
+#data
+&ThickSpace;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "  "
+
+#data
+&zwnj;x
+#document
+| <html>
+|   <head>
+|   <body>
+|     "‌x"
+
+#data
+&;x
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&;x"
+
+#data
+&&amp;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&&"
+
+#data
+& amp;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "& amp;"
+
+#data
+&#65;&#x41;&#X41;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "AAA"
+
+#data
+&#65&#x41
+#document
+| <html>
+|   <head>
+|   <body>
+|     "AA"
+
+#data
+&#65a
+#document
+| <html>
+|   <head>
+|   <body>
+|     "Aa"
+
+#data
+&#x41g
+#document
+| <html>
+|   <head>
+|   <body>
+|     "Ag"
+
+#data
+&#x;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&#;"
+
+#data
+&#x
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&#x"
+
+#data
+&#0;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#x0;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#00;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#1;&#8;&#11;&#31;&#127;
+#document
+| <html>
+|   <head>
+|   <body>
+|     ""
+
+#data
+&#9;&#10;&#12;&#13;x
+#document
+| <html>
+|   <head>
+|   <body>
+|     "	
+x"
+
+#data
+&#128;&#129;&#130;&#x8a;&#x8d;&#x9f;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "€‚ŠŸ"
+
+#data
+&#x80;&#x81;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "€"
+
+#data
+&#55296;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#xD800;&#xDFFF;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "��"
+
+#data
+&#xD83D;&#xDE00;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "��"
+
+#data
+&#x1F600;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "😀"
+
+#data
+&#x10FFFF;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "􏿿"
+
+#data
+&#x110000;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#99999999999999999999;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#x000000000000000000041;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "A"
+
+#data
+&#4294967361;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#x100000041;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "�"
+
+#data
+&#xFFFE;&#xFFFF;&#xFDD0;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "￾￿﷐"
+
+#data
+<a b="&amp;">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&"
+
+#data
+<a b="&amp">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&"
+
+#data
+<a b="&ampx">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&ampx"
+
+#data
+<a b="&amp=">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&amp="
+
+#data
+<a b="&amp;=">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&="
+
+#data
+<a b="&copy=1&copy;=1&copy">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&copy=1©=1©"
+
+#data
+<a b=&copy>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="©"
+
+#data
+<a b=&copy=1>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&copy=1"
+
+#data
+<a b=&copy1>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&copy1"
+
+#data
+<a b='&notit;'>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&notit;"
+
+#data
+<a b="&notin;&not;&notx&not x">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="∉¬&notx¬ x"
+
+#data
+<a b="?a=b&c=d&lang=es&lt=x&gt">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="?a=b&c=d&lang=es&lt=x>"
+
+#data
+<a b="&#65">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="A"
+
+#data
+<a b="&#65a">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="Aa"
+
+#data
+<a b="&#x41 &#x">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="A &#x"
+
+#data
+<a b="&#x3C;p&#62;">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="<p>"
+
+#data
+<a b="&;&&#&">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="&;&&#&"
+
+#data
+<a b="&lt;p">&lt;p
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       b="<p"
+|       "<p"
+
+#data
+<a href="?x=1&sect=2&amp;para=3&times;">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       href="?x=1&sect=2&para=3×"
+
+#data
+<a &amp;=&amp;>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       &amp;="&"
+
+#data
+</&amp;>x
+#document
+| <!-- &amp; -->
+| <html>
+|   <head>
+|   <body>
+|     "x"
+
+#data
+<&amp;>x
+#document
+| <html>
+|   <head>
+|   <body>
+|     "<&>x"
+
+#data
+<title>&amp;&lt;b&gt;&ampx</title>
+#document
+| <html>
+|   <head>
+|     <title>
+|       "&<b>&x"
+|   <body>
+
+#data
+<textarea>&amp;&#65;</textarea>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <textarea>
+|       "&A"
+
+#data
+<style>&amp;</style>
+#document
+| <html>
+|   <head>
+|     <style>
+|       "&amp;"
+|   <body>
+
+#data
+<script>&amp;</script>
+#document
+| <html>
+|   <head>
+|     <script>
+|       "&amp;"
+|   <body>
+
+#data
+<xmp>&amp;</xmp>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <xmp>
+|       "&amp;"
+
+#data
+<iframe>&amp;</iframe>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <iframe>
+|       "&amp;"
+
+#data
+<plaintext>&amp;
+#document
+| <html>
+|   <head>
+|   <body>
+|     <plaintext>
+|       "&amp;"
+
+#data
+<!--&amp;-->
+#document
+| <!-- &amp; -->
+| <html>
+|   <head>
+|   <body>
+
+#data
+<svg>&amp;<style>&lt;</style>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "&"
+|       <svg style>
+|         "<"
+
+#data
+<svg><![CDATA[&amp;]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "&amp;"
+
+#data
+<!DOCTYPE &amp;>
+#document
+| <!DOCTYPE &amp;>
+| <html>
+|   <head>
+|   <body>
+
+#data
+<p>&nbsp;</p>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       " "
+
+#data
+<table>&amp;<tr>
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&"
+|     <table>
+|       <tbody>
+|         <tr>
+
+#data
+&frac12;&frac12 &frac1
+#document
+| <html>
+|   <head>
+|   <body>
+|     "½½ &frac1"
+
+#data
+&sup1;&sup12;&sup
+#document
+| <html>
+|   <head>
+|   <body>
+|     "¹¹2;&sup"
+
+#data
+&sum;&sum
+#document
+| <html>
+|   <head>
+|   <body>
+|     "∑&sum"
+
+#data
+&yen=&yen
+#document
+| <html>
+|   <head>
+|   <body>
+|     "¥=¥"
+
+#data
+&#x0D;&#x0A;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "
+"
+
+#data
+&Hat;&hat;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "^&hat;"
+
+#data
+&bne;&bnequiv;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "=⃥≡⃥"
+
+#data
+&rarrhk;&rarr;&rarr
+#document
+| <html>
+|   <head>
+|   <body>
+|     "↪→&rarr"
+
+#data
+&ltdot;&ltx
+#document
+| <html>
+|   <head>
+|   <body>
+|     "⋖<x"
+
+#data
+&gtdot;&gt.
+#document
+| <html>
+|   <head>
+|   <body>
+|     "⋗>."
+
+#data
+&angst;&Aring
+#document
+| <html>
+|   <head>
+|   <body>
+|     "ÅÅ"
+
+#data
+&fflig;&ffl
+#document
+| <html>
+|   <head>
+|   <body>
+|     "ﬀ&ffl"
+
+#data
+&#38;amp;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&amp;"
+
+#data
+&amp;#38;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&#38;"
+
+#data
+&amp;lt;
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&lt;"
+
+#data
+a&b
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a&b"
+
+#data
+a&b;c
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a&b;c"
+
+#data
+a& b
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a& b"
+
+#data
+a&
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a&"
+
+#data
+&#9;&#10;&#12;&#13;x
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     "x"
+
+#data
+&#x0D;&#x0A;
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+
+#data
+&#x;
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     "&#x;"
+
+#data
+a&#x;b
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a&#x;b"
+
+#data
+<b>&#x;
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|       "&#x;"
+
+#data
+<label href="?a&copy=1&notit;">
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <label>
+|       href="?a&copy=1&notit;"
+
+#data
+<a href="?x=1&sect=2&para=3&times;">
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       href="?x=1&sect=2&para=3×"

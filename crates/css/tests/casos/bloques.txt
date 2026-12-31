@@ -1,0 +1,736 @@
+## Cambios seguidos sobre un mismo bloque: lo que queda en `cssText` y lo que se lee de cada propiedad. El formato está en
+## `herramientas/css_dorar.mjs`.
+## Capas desparejas: la abreviada se escribe con lo que haya.
+background: url(a.png), url(b.png) red ¦ background-position-x: 5px
+background: url(a.png), url(b.png) red ¦ background-position: 5px
+background: url(a.png), url(b.png) red ¦ background-size: 5px
+background: url(a.png) red ¦ background-size: 5px, 6px
+background: url(a.png) red ¦ background-size: 5px, 6px ¦ background-position-x: 1px, 2px
+background: url(a.png) red ¦ background-size: 5px, 6px ¦ background-position-y: 1px, 2px
+background: url(a.png) red ¦ background-origin: content-box, content-box
+background: url(a.png) red ¦ background-origin: padding-box, padding-box
+background: url(a.png) red ¦ background-clip: border-box, border-box
+background: url(a.png), url(b.png) red ¦ background-origin: content-box
+background: url(a.png), url(b.png) red ¦ background-clip: border-box, content-box, text
+background: url(a.png), url(b.png) red ¦ background-image: none
+background: url(a.png) red ¦ background-image: url(c.png), none, url(d.png)
+background: url(a.png) red ¦ background-position-y: 5px, 6px, 7px
+background: url(a.png) red ¦ background-repeat: no-repeat, repeat-x
+background: url(a.png), url(b.png) red ¦ background-image: initial
+background: red ¦ background-position-y: bottom 10px
+background: red ¦ background-position-x: right 10px
+background-position-x: 1px, 2px ¦ background-position-y: 3px
+background-position-x: 1px ¦ background-position-y: 3px, 4px
+mask: url(a.png), url(b.png) ¦ mask-clip: no-clip
+mask: url(a.png) ¦ mask-clip: no-clip, no-clip
+mask: url(a.png) ¦ mask-origin: content-box, content-box
+mask: url(a.png), url(b.png) ¦ mask-composite: exclude
+mask: url(a.png) ¦ mask-position: 1px 2px, 3px 4px
+transition: opacity 1s, color 2s ¦ transition-delay: 1s
+transition: opacity 1s, color 2s ¦ transition-property: color
+transition: opacity 1s, color 2s ¦ transition-property: color, width, height
+transition: opacity 1s, color 2s ¦ transition-property: none
+transition: opacity 1s ¦ transition-behavior: normal, normal
+transition: opacity 1s ¦ transition-behavior: normal, allow-discrete
+transition: opacity 1s 1s, color 2s 2s ¦ transition-duration: 1s
+transition: opacity 1s -1s, color 2s -2s ¦ transition-duration: 0s
+animation: a 1s, b 2s ¦ animation-name: c
+animation: a 1s, b 2s ¦ animation-delay: 3s
+animation: a 1s ¦ animation-name: c, d, e
+animation: a 1s ¦ animation-fill-mode: both, none
+## Una larga en `initial` solo cabe en las abreviadas que dejan así lo que no se menciona.
+background: red ¦ background-size: initial
+background: url(a.png) red ¦ background-color: initial
+background-position: 1px 2px ¦ background-position-x: initial
+font: 16px Arial ¦ font-weight: initial
+font-variant: small-caps ¦ font-variant-ligatures: initial
+font-synthesis: weight ¦ font-synthesis-weight: initial
+margin: 1px ¦ margin-top: initial
+border: 1px solid ¦ border-top-color: initial
+border-radius: 1px ¦ border-top-left-radius: initial
+border-image: url(a.png) ¦ border-image-slice: initial
+flex: 1 ¦ flex-grow: initial
+flex-flow: column wrap ¦ flex-wrap: initial
+grid: 1px / 2px ¦ grid-auto-flow: initial
+grid-template: 1px / 2px ¦ grid-template-areas: initial
+list-style: none ¦ list-style-image: initial
+mask: url(a.png) ¦ mask-mode: initial
+outline: 1px solid ¦ outline-color: initial
+overflow: hidden ¦ overflow-x: initial
+place-items: center ¦ justify-items: initial
+column-rule: 1px solid red ¦ column-rule-color: initial
+container: a / size ¦ container-type: initial
+text-box: trim-both ¦ text-box-edge: initial
+text-decoration: underline ¦ text-decoration-color: initial
+text-emphasis: dot red ¦ text-emphasis-color: initial
+text-wrap: balance ¦ text-wrap-mode: initial
+transition: opacity 1s ¦ transition-delay: initial
+white-space: pre ¦ white-space-collapse: initial
+-webkit-text-stroke: 1px red ¦ -webkit-text-stroke-color: initial
+## La lógica y la física que pueden coincidir: la que se pone de nuevo tiene que quedar detrás.
+margin-left: 1px ¦ margin-inline-start: 2px ¦ margin-left: 3px
+margin-left: 1px ¦ margin-inline-start: 2px ¦ margin-left: 1px
+margin-left: 1px ¦ padding-inline-start: 2px ¦ margin-left: 3px
+margin-inline-start: 1px ¦ margin: 2px ¦ margin-inline-start: 3px
+width: 1px ¦ block-size: 2px ¦ width: 3px
+overflow-x: hidden ¦ overflow-block: clip ¦ overflow-x: auto
+border-color: red ¦ border-block-color: blue ¦ border-color: red
+border-top-left-radius: 1px ¦ border-end-end-radius: 2px ¦ border-top-left-radius: 1px
+! margin-left: 1px ¦ margin-inline-start: 2px ¦ margin-left: 3px
+## `all`.
+color: red ¦ all: initial
+! color: red ¦ all: initial
+color: red ¦ ! all: unset
+all: initial ¦ all: unset
+all: initial ¦ color: red ¦ all: unset
+direction: rtl ¦ --x: 1 ¦ all: initial ¦ unicode-bidi: embed
+## Al azar, con los valores de los demás bancos.
+grid-template: none / 1fr ¦ inset-block: 1px ¦ grid-template-rows: minmax(auto, 1fr) ¦ grid-template-areas: var( --foo )
+row-gap: 10% ¦ grid-row-gap: 10px ¦ row-gap: 10px ¦ quitar grid-gap
+inset-inline-start: auto ¦ scrollbar-width: none ¦ inset-inline: 1px 1px ¦ inset-inline-start: 50% ¦ inset-inline: 1px 1px ¦ block-size: 50%
+flex-direction: column ¦ -webkit-flex-flow: column wrap ¦ flex-flow: column wrap-reverse ¦ -webkit-flex-direction: column ¦ quitar -webkit-flex-direction
+text-wrap-style: auto ¦ text-wrap-style: stable ¦ text-wrap-style: balance ¦ ! text-wrap: nowrap ¦ quitar white-space
+quitar mask ¦ mask: alpha ¦ mask: url(#m) ¦ mask-composite: exclude ¦ ! -webkit-mask-composite: source-over ¦ quitar -webkit-mask
+flex-shrink: 1.5 ¦ flex-basis: fit-content
+text-box: trim-both cap alphabetic ¦ order: sign(10%) ¦ text-box-edge: cap alphabetic
+-webkit-print-color-adjust: exact ¦ quitar print-color-adjust
+text-emphasis-style: filled ¦ -webkit-text-emphasis: none ¦ ! shape-outside: margin-box ¦ text-emphasis: circle
+opacity: var(--foo) var(--bar) ¦ opacity: var(--foo,) ¦ opacity: calc(2) ¦ quitar opacity ¦ -webkit-opacity: 0.5 ¦ -webkit-opacity: 0.5 ¦ -webkit-opacity: 0.5
+inset-inline: -1px 2px ¦ inset-inline: auto 1px
+justify-self: left ¦ justify-self: normal ¦ quitar -webkit-align-self ¦ place-self: auto center ¦ -webkit-align-self: center
+backface-visibility: visible ¦ backface-visibility: hidden ¦ -webkit-backface-visibility: visible
+padding-inline-start: 0 ¦ padding-inline-start: 5px ¦ -webkit-padding-start: 10px ¦ padding-inline-start: 10% ¦ -webkit-padding-start: 0
+print-color-adjust: exact ¦ ! scroll-padding: revert-layer ¦ ! perspective-origin: 50% ¦ print-color-adjust: exact ¦ -webkit-print-color-adjust: economy
+! scroll-margin: 1px 1px 1px 1px ¦ scroll-margin-top: -10px ¦ ! scroll-margin: revert-layer ¦ font-variant-numeric: lining-nums ¦ scroll-margin-top: 0
+-webkit-padding-end: 0 ¦ padding-inline: 10% ¦ ! padding-inline: 1px 2px ¦ padding-inline: 0 ¦ -webkit-padding-end: 10px
+quitar align-content ¦ align-content: first baseline ¦ -webkit-justify-content: center ¦ place-content: first baseline
+align-content: stretch ¦ quitar place-content
+font-synthesis-weight: none ¦ font-synthesis: weight ¦ ! font-synthesis-weight: none ¦ font-synthesis-style: none
+border-inline-start: hidden ¦ border-inline-start: initial ¦ align-content: first baseline ¦ border-inline-start: none ¦ border-inline-style: solid
+quitar -webkit-flex-wrap ¦ flex-flow: wrap ¦ -webkit-flex-wrap: wrap
+-webkit-margin-start: auto ¦ -webkit-margin-start: 0
+-webkit-margin-end: 10px ¦ margin-inline-end: auto
+-webkit-border-top-left-radius: 10px 20px ¦ -webkit-border-top-left-radius: 1em 2em
+quitar print-color-adjust ¦ print-color-adjust: exact ¦ -webkit-print-color-adjust: economy
+border-radius: 10px ¦ quitar border-top-left-radius ¦ -webkit-border-radius: 1em ¦ quitar border-top-left-radius ¦ -webkit-border-top-left-radius: 10px 10%
+margin-inline: 1px 1px ¦ -webkit-margin-start: 10px ¦ -webkit-margin-start: 10px ¦ quitar margin-inline ¦ margin-inline: 1px 2px
+-webkit-mask: url(a.png) 10px 20px ¦ ! -webkit-mask: url(#m)
+! flex: 0 ¦ flex-grow: 0
+border-radius: 10px / 20px ¦ border-radius: 50% ¦ ! border-radius: calc(1px + 1%) ¦ container-name: normal ¦ quitar border-top-left-radius
+font-synthesis-small-caps: auto ¦ font-synthesis: style weight small-caps ¦ ! font-synthesis-style: none ¦ font-synthesis-small-caps: auto
+-webkit-user-select: none ¦ -webkit-user-select: auto
+! text-emphasis-color: #1234 ¦ text-emphasis-color: red ¦ text-emphasis: red "x" ¦ text-emphasis-color: red ¦ text-emphasis-color: color-mix(in srgb, currentcolor, red)
+-webkit-align-self: center ¦ -webkit-align-self: center ¦ ! place-self: center ¦ -webkit-align-self: center ¦ place-self: center ¦ align-self: self-start
+text-box-trim: trim-both ¦ flex-wrap: nowrap ¦ flex-flow: column ¦ -webkit-flex-flow: column wrap
+opacity: calc(10% / 5%) ¦ ! -webkit-opacity: 0.5 ¦ ! opacity: var( --foo ) ¦ opacity: 1px var(--foo) ¦ -webkit-opacity: 0.5
+border-radius: calc(1px + 1%) ¦ border-radius: 10px 20px / 10px 20px
+quitar white-space ¦ ! white-space: collapse wrap
+quitar background-position-y ¦ background-position-x: right ¦ quitar background-position ¦ quitar background
+-webkit-border-start: 1px solid red ¦ border-inline-style: solid ¦ border-inline-start: inherit ¦ border-inline-start: 1px solid red ¦ border-inline-style: solid
+transition-timing-function: steps(1) ¦ transition-delay: 200ms ¦ quitar transition-duration ¦ quitar transition-behavior
+border: initial ¦ border: medium none currentcolor ¦ border-top: red solid 1px ¦ border-style: groove ¦ border-top-style: double ¦ border: var( --foo )
+margin-inline: auto ¦ -webkit-margin-start: 10px ¦ -webkit-margin-start: auto ¦ ! -webkit-margin-start: 10px
+resize: vertical ¦ -webkit-box-shadow: inset 1px 1px ¦ -webkit-box-shadow: none ¦ -webkit-box-shadow: 1px 1px 1px -1px ¦ text-rendering: optimizeSpeed
+quitar place-content ¦ place-content: start end ¦ place-content: space-between
+! text-wrap-mode: nowrap ¦ text-wrap: wrap ¦ text-wrap: auto ¦ white-space: pre-line ¦ white-space: break-spaces
+! hyphenate-character: auto ¦ -webkit-hyphenate-character: "abc"
+-webkit-text-stroke-color: red ¦ quitar -webkit-text-stroke-color ¦ -webkit-text-stroke: red 1px
+perspective: none ¦ perspective: 0 ¦ -webkit-perspective: none ¦ background-position: 10px 20px ¦ quitar -webkit-perspective
+border-block-width: 1px thin ¦ -webkit-border-before: 1px solid red ¦ quitar border-block-width ¦ ! border-block-width: 1px thin
+border-top-color: light-dark(red, blue) ¦ border-top: thin dotted ¦ border-color: red blue green yellow ¦ border-color: currentcolor ¦ ! border-color: red blue
+align-items: center ¦ place-items: last baseline ¦ -webkit-align-items: center ¦ -webkit-align-items: center ¦ place-items: last baseline
+-webkit-flex: 1 ¦ flex-grow: 0.123456789 ¦ quitar -webkit-flex-grow
+align-self: end ¦ ! align-self: auto
+quitar -webkit-flex-wrap ¦ flex-flow: column nowrap
+! text-decoration: underline red ¦ text-decoration: underline 2px ¦ ! text-decoration-color: transparent
+box-shadow: inset 1px 1px red ¦ -webkit-box-shadow: 1em 1em ¦ ! box-shadow: 1px 1px red inset ¦ -webkit-box-shadow: inset red 1px 1px ¦ quitar -webkit-box-shadow
+background-clip: border-box, text ¦ background-clip: border-box, text ¦ background-clip: border-box, text ¦ background-clip: text ¦ ! background-clip: text
+flex-grow: calc(1px/1em) ¦ quitar flex-grow ¦ flex: 1 2 10%
+top: -10px ¦ inset: 1px 2px 3px ¦ top: -10px ¦ ! inset: 0 0 0 0 ¦ ! top: calc(50% - 1em)
+marker-mid: url(#m) ¦ marker-mid: none ¦ marker: url(#m) ¦ marker: url(#m) ¦ marker-start: none ¦ quitar marker-mid ¦ quitar marker-end ¦ marker-start: none
+border-top-left-radius: 0 ¦ quitar -webkit-border-radius ¦ border-top-left-radius: 50% ¦ -webkit-border-top-left-radius: 10px 20px
+flex-direction: column-reverse ¦ -webkit-flex-direction: column ¦ ! -webkit-flex-direction: column
+place-self: baseline ¦ place-self: auto center ¦ -webkit-align-self: center ¦ -webkit-align-self: center ¦ place-self: auto ¦ align-self: stretch
+-webkit-backface-visibility: visible ¦ -webkit-backface-visibility: visible ¦ quitar height
+quitar outline ¦ outline-style: groove ¦ outline-color: transparent
+contain-intrinsic-size: auto 10px auto 20px ¦ contain-intrinsic-width: auto 10px ¦ contain-intrinsic-size: 10px ¦ ! contain-intrinsic-width: none
+! margin: calc(1px + 1em) 2px ¦ margin: 1em 5% ¦ margin-top: foo(var(--foo)) ¦ margin: auto ¦ margin-top: VAR(--foo) ¦ ! margin: 1px
+fill-opacity: -1 ¦ print-color-adjust: exact ¦ print-color-adjust: economy
+flex-wrap: wrap-reverse ¦ flex-flow: wrap column
+fill-rule: evenodd ¦ quitar margin-inline ¦ font-synthesis-weight: none ¦ margin-inline: inherit
+scroll-padding-left: 10px ¦ ! scroll-padding: initial ¦ overflow-inline: visible ¦ scroll-padding: auto
+-webkit-margin-end: auto ¦ margin-inline-end: auto ¦ flex-shrink: 1.5 ¦ margin-inline: -1px 2px ¦ -webkit-margin-start: 10px
+margin-inline: auto 1px ¦ quitar -webkit-margin-end ¦ -webkit-margin-start: 10px ¦ margin-inline: 0 ¦ ! break-inside: avoid-page
+outline: 1px ¦ outline-style: outset ¦ outline-color: red ¦ outline-style: double ¦ outline-color: rgb(0 0 0 / 50%) ¦ outline-width: 0.999px ¦ outline-style: solid
+-webkit-border-before: 1px solid red ¦ ! border-block-width: 1px ¦ ! -webkit-border-before: 1px solid red ¦ ! border-block-width: 1px ¦ border-block: solid
+justify-content: space-around ¦ quitar place-content ¦ ! -webkit-justify-content: center ¦ -webkit-tap-highlight-color: rgb(0 0 0 / 50%)
+transform: translate(10px) ¦ -webkit-transform: rotate(0.5turn) ¦ transform: initial ¦ ! transform: scaleY(0)
+scroll-padding-left: 10px ¦ scroll-padding: 1px 2px ¦ quitar scroll-padding-left ¦ scroll-padding-left: 0
+margin: 1px ¦ margin-top: var(--foo,) ¦ margin-top: -0.1px ¦ margin: 1em 5% ¦ margin-top: revert-layer ¦ align-self: flex-end
+align-items: unsafe end ¦ place-items: first baseline center ¦ align-items: last baseline
+! box-sizing: border-box ¦ -webkit-box-sizing: border-box ¦ ! box-sizing: content-box
+inset-inline: 0 ¦ inset-inline-start: -10px ¦ quitar mask-position ¦ inset-inline-start: 50%
+! text-emphasis-color: CanvasText ¦ text-emphasis-style: open circle ¦ text-emphasis-style: open
+outline: thin dotted ¦ outline-style: groove ¦ outline-width: 2.99px ¦ outline: 0 none
+place-content: normal ¦ place-content: start end
+border-style: ridge ¦ quitar border-top-style ¦ border-top-width: calc(1px + 1em) ¦ border-top-color: transparent
+filter: drop-shadow(1px 2px 3px red) ¦ filter: grayscale(1) ¦ filter: blur(0)
+user-select: none ¦ ! user-select: all ¦ -webkit-user-select: all ¦ user-select: all ¦ -webkit-user-select: all
+-webkit-mask: url(a.png) border-box ¦ mask: inherit ¦ mask-clip: content-box ¦ mask-clip: fill-box
+flex-basis: fit-content ¦ place-content: center
+! overflow-x: clip ¦ overflow-y: auto
+mask: none ¦ quitar mask-origin ¦ -webkit-mask-position-x: 10px
+-webkit-align-content: center ¦ place-content: baseline ¦ ! break-before: recto ¦ justify-content: flex-end
+flex-wrap: wrap-reverse ¦ -webkit-flex-direction: column ¦ ! flex-wrap: wrap ¦ -webkit-flex-flow: column wrap
+align-self: unsafe center ¦ place-self: center
+border-inline-style: solid ¦ quitar border-inline-style ¦ -webkit-border-start: 1px solid red
+-webkit-opacity: 0.5 ¦ opacity: inherit!important
+background-position-y: bottom 20% ¦ quitar background-attachment ¦ ! -webkit-background-origin: padding-box ¦ background: none
+! margin-inline-end: calc(1em - 5px) ¦ -webkit-margin-end: auto
+padding-inline-start: calc(5% - 10px) ¦ quitar padding-inline ¦ ! padding-inline: 1px 1px ¦ padding-inline: inherit
+-webkit-flex: 1 ¦ flex-grow: 0 ¦ -webkit-flex-grow: 1 ¦ -webkit-flex: 1 ¦ -webkit-flex-grow: 1 ¦ flex-basis: 10px
+scroll-margin: 1px 2px 3px 2px ¦ scroll-margin: inherit ¦ scroll-margin-top: 0 ¦ scroll-margin: unset ¦ scroll-margin: initial
+border-width: 1px 2px ¦ border-style: solid dashed
+-webkit-mask: inherit ¦ mask: url(a.png) 10px 20px ¦ quitar mask-repeat ¦ quitar -webkit-mask-repeat ¦ mask-size: contain ¦ mask: exclude
+-webkit-opacity: 0.5 ¦ opacity: .5 ¦ ! -webkit-order: 1 ¦ quitar -webkit-opacity ¦ -webkit-opacity: 0.5 ¦ opacity: VAR(--foo)
+! border-inline-start: thin dotted ¦ border-inline-start: thin dotted ¦ -webkit-border-start: 1px solid red ¦ border-inline-style: solid none ¦ border-inline-start: 0
+-webkit-align-self: center ¦ place-self: auto ¦ -webkit-align-self: center ¦ place-self: auto ¦ align-self: flex-end
+padding-inline: 1px ¦ padding-inline: 0 ¦ padding-inline: 1px 1px ¦ -webkit-padding-end: 10px ¦ ! -webkit-padding-end: 0
+inline-size: min-content ¦ quitar inline-size ¦ quitar -webkit-logical-width
+font-synthesis-small-caps: none ¦ quitar font-synthesis-small-caps ¦ font-synthesis-weight: auto ¦ font-synthesis: weight ¦ font-synthesis-small-caps: none
+-webkit-user-modify: read-write-plaintext-only ¦ border-block-width: 1px ¦ ! -webkit-border-before: 1px solid red
+border-top-left-radius: 10px 10% ¦ quitar marker-mid
+container: foo / normal ¦ container-name: foo foo ¦ quitar container ¦ page: auto ¦ ! container: none / size
+transform: rotateZ(45deg) ¦ -webkit-perspective: 0.5 ¦ perspective: 0 ¦ perspective: 1em ¦ ! -webkit-perspective: 100px ¦ -webkit-perspective: calc(2 * 50)
+-webkit-align-items: center ¦ grid-row-gap: 10px ¦ place-items: normal ¦ ! place-items: safe center end ¦ place-items: baseline
+quitar -webkit-background-origin ¦ quitar background-origin ¦ -webkit-background-origin: padding-box ¦ -webkit-background-origin: content-box, border-box
+-webkit-hyphenate-character: "abc" ¦ ! hyphenate-character: ""
+flex-direction: column ¦ flex-flow: column wrap-reverse ¦ quitar flex-flow ¦ quitar -webkit-flex-direction ¦ -webkit-flex-direction: column ¦ flex-direction: row-reverse
+! mask-origin: stroke-box ¦ quitar mask-origin
+-webkit-mask-composite: source-in ¦ -webkit-mask-size: 10px ¦ ! -webkit-mask-position: 10px 20px
+margin-block: -1px 2px ¦ ! -webkit-margin-before: 10px ¦ -webkit-margin-before: 0 ¦ -webkit-margin-before: 0 ¦ -webkit-margin-before: 10px ¦ ! -webkit-margin-before: auto
+! -webkit-flex: 1 ¦ quitar flex-shrink ¦ flex: 1 auto ¦ flex-basis: min-content
+-webkit-mask-clip: border-box ¦ background-image: url(a.png) ¦ mask-mode: luminance ¦ -webkit-mask-composite: source-in ¦ quitar mask-repeat
+inset-inline-start: calc(50% - 1em) ¦ quitar inset-inline-start ¦ inset-inline-start: auto ¦ inset-inline: auto 1px ¦ inset-inline: 1px 1px ¦ quitar inset-inline-start
+! text-wrap-mode: wrap ¦ white-space-collapse: preserve-breaks ¦ ! text-wrap: nowrap pretty ¦ text-wrap-mode: wrap ¦ white-space: pre-wrap
+grid-template: 100px / 1fr ¦ grid-template-areas: {var(--foo)}
+! transition: normal normal ¦ ! -webkit-transition: opacity 1s 2s ¦ -webkit-transition: opacity 200ms ease-out,transform .2s ease
+flex-shrink: 1 ¦ ! flex-shrink: 1.5 ¦ flex-shrink: 1.5 ¦ flex: 0px ¦ -webkit-flex-grow: 1
+flex-direction: column-reverse ¦ -webkit-flex-flow: column wrap ¦ flex-flow: column wrap-reverse ¦ -webkit-flex-flow: column wrap
+! -webkit-filter: grayscale() ¦ quitar -webkit-filter
+content: close-quote ¦ ! flex-basis: stretch ¦ quitar -webkit-flex ¦ flex: 0 0 auto ¦ -webkit-flex-grow: 1
+quitar border-inline-start ¦ border-inline-start: initial ¦ -webkit-border-start: 1px solid red
+! border-inline-style: solid none ¦ -webkit-border-start: 1px solid red
+! inset-inline: 1px ¦ inset-inline: -1px 2px ¦ inset-inline-start: calc(50% - 1em) ¦ inset-inline-start: calc(50% - 1em) ¦ ! inset-inline: -1px 2px ¦ quitar inset-inline
+transition: linear ease 1s ¦ -webkit-transition: opacity 1s ease-in ¦ transition-property: --foo
+quitar -webkit-backface-visibility ¦ -webkit-font-smoothing: none ¦ ! backface-visibility: hidden ¦ backface-visibility: visible
+margin-block: -1px 2px ¦ margin-block: auto 1px ¦ -webkit-margin-before: 10px ¦ -webkit-margin-before: auto ¦ margin-block: 1px 2px
+! -webkit-padding-start: 0 ¦ -webkit-padding-start: 0
+place-content: start end ¦ -webkit-justify-content: center ¦ -webkit-justify-content: space-between ¦ -webkit-justify-content: center ¦ -webkit-justify-content: center
+appearance: checkbox ¦ quitar appearance ¦ appearance: textfield ¦ -webkit-appearance: meter
+quitar align-items ¦ justify-items: self-start
+padding-inline: 1px 1px ¦ padding-inline: 1px ¦ -webkit-padding-end: 0
+! margin-inline-end: -5px ¦ inset-inline: 1px 2px
+grid-gap: 10% ¦ ! min-height: 0 ¦ row-gap: normal
+quitar transition-duration ¦ ! transition-property: --foo ¦ transition-delay: -100ms ¦ -webkit-transition: --foo 1s
+border-color: transparent ¦ text-decoration: solid
+-webkit-mask-composite: source-over ¦ -webkit-mask-composite: source-in ¦ quitar -webkit-mask ¦ mask-composite: add ¦ -webkit-mask-composite: source-in
+-webkit-mask-composite: source-over ¦ quitar border-block-color ¦ quitar text-decoration-line ¦ quitar border-block-color
+-webkit-perspective: 0.5 ¦ -webkit-perspective: 0.5 ¦ -webkit-perspective: calc(-2 * 50) ¦ -webkit-perspective: mod(18, 5) ¦ ! perspective: 0.5px
+gap: 10% ¦ grid-gap: 10% ¦ ! row-gap: 10px
+-webkit-margin-start: 0 ¦ -webkit-margin-start: auto ¦ -webkit-margin-start: 0 ¦ margin-inline: auto ¦ margin-inline: auto
+flex-direction: column ¦ -webkit-flex-direction: column ¦ ! flex-flow: wrap
+-webkit-align-content: center ¦ align-content: unsafe end ¦ -webkit-justify-content: center
+! box-shadow: 1px 1px inset ¦ box-shadow: red 1px 1px
+-webkit-order: 1 ¦ -webkit-order: 1 ¦ -webkit-order: 1 ¦ -webkit-order: 1 ¦ order: calc(2.5) ¦ quitar -webkit-order
+font-variant-east-asian: proportional-width ¦ font-variant-ligatures: no-contextual historical-ligatures ¦ font-variant: small-caps
+overscroll-behavior: contain none ¦ ! overscroll-behavior-x: auto ¦ quitar overscroll-behavior-x
+text-wrap-style: balance ¦ text-wrap-style: stable ¦ text-wrap-style: pretty ¦ text-wrap-mode: nowrap
+-webkit-mask: alpha ¦ -webkit-mask: url(a.png) no-repeat ¦ mask: url(a.png) center / contain no-repeat ¦ ! -webkit-mask: url(a.png) 10px 20px
+! text-box: trim-both ¦ quitar text-box-edge
+border-top-style: outset ¦ border-style: none ¦ border-top-style: groove ¦ border-style: inset
+white-space: preserve wrap ¦ text-wrap-mode: nowrap
+-webkit-opacity: 0.5 ¦ -webkit-opacity: 0.5 ¦ opacity: calc(var(--foo) * 1px) ¦ opacity: calc(1em/1px)
+-webkit-text-stroke-color: red ¦ -webkit-text-stroke-width: medium ¦ -webkit-text-stroke-color: currentcolor
+-webkit-justify-content: space-between ¦ -webkit-justify-content: space-between ¦ justify-content: unsafe end
+! scroll-margin-top: 10px ¦ scroll-margin: revert ¦ ! scroll-margin-top: -10px ¦ scroll-margin-top: 0
+-webkit-text-stroke-color: currentcolor ¦ -webkit-text-stroke: medium
+border-block: solid red ¦ border-block-color: red blue
+-webkit-margin-start: 0 ¦ ! margin-inline: -1px 2px ¦ -webkit-margin-end: auto ¦ quitar -webkit-margin-start
+! text-box: trim-both ¦ text-box-edge: auto ¦ quitar text-box ¦ ! text-box: normal ¦ text-box: trim-both cap alphabetic ¦ quitar text-box
+! background-origin: content-box ¦ -webkit-background-origin: border-box ¦ background-origin: border-box ¦ background-origin: content-box, border-box
+quitar flex ¦ quitar flex-grow ¦ flex: none ¦ flex-shrink: 0 ¦ flex-grow: 2 ¦ flex-basis: content ¦ quitar -webkit-flex ¦ ! flex-grow: .5
+inset-inline: 1px 1px ¦ ! inset-inline: 10% ¦ inset-inline-start: calc(50% - 1em) ¦ quitar inset-inline ¦ quitar inset-inline-start ¦ widows: 2 ¦ quitar inset-inline
+! margin-top: -0.1px ¦ margin: INHERIT ¦ quitar margin-top ¦ margin-top: var(--foo)
+! -webkit-mask-composite: source-over ¦ mask: url(a.png) content-box border-box ¦ -webkit-mask-composite: xor ¦ -webkit-mask-composite: xor
+-webkit-user-select: text ¦ ! user-select: auto ¦ user-select: none ¦ user-select: all ¦ -webkit-user-select: none ¦ user-select: auto
+word-wrap: anywhere ¦ inline-size: auto ¦ inline-size: 10px ¦ -webkit-logical-width: 10px ¦ inline-size: 10px ¦ inline-size: stretch ¦ -webkit-logical-width: 0
+padding-top: 0 ¦ cy: 10 ¦ padding-top: calc(5% - 10px) ¦ padding-top: calc(-5px) ¦ padding: 1px 2px 3px
+border-image-outset: 1 ¦ border-image-outset: 0 ¦ border-image-slice: 0.4 0.5 1.5 2.5 ¦ border-image-source: url(a.png)
+text-emphasis-color: red ¦ grid-row-gap: 10% ¦ text-emphasis-style: filled
+font-synthesis: style ¦ font-synthesis: style weight small-caps ¦ flex-basis: stretch ¦ font-synthesis: weight style
+flex-wrap: wrap-reverse ¦ -webkit-flex-wrap: wrap ¦ -webkit-flex-flow: column wrap ¦ -webkit-flex-flow: column wrap ¦ -webkit-flex-wrap: wrap ¦ flex-direction: column
+inline-size: min-content ¦ -webkit-logical-width: auto ¦ inline-size: 50% ¦ inline-size: fit-content ¦ -webkit-logical-width: 10px ¦ -webkit-logical-width: 0
+quitar -webkit-transition ¦ quitar transition ¦ -webkit-perspective: mod(18, 5) ¦ transition-behavior: normal ¦ ! transition-delay: calc(-1s)
+top: calc(50% - 1em) ¦ inset: auto ¦ ! inset: 0 0 0 0 ¦ top: -10px ¦ ! inset: calc(1px + 1em) 2px ¦ outline-offset: -2.7px ¦ top: 0
+-webkit-padding-start: 0 ¦ ! padding-inline-start: 0 ¦ ! -webkit-padding-start: 10px
+quitar hyphenate-character ¦ -webkit-hyphenate-character: auto ¦ quitar -webkit-hyphenate-character
+! -webkit-mask-origin: padding-box ¦ quitar mask ¦ mask-origin: stroke-box ¦ mask: url(a.png) content-box border-box
+-webkit-print-color-adjust: exact ¦ quitar -webkit-print-color-adjust
+mask-origin: border-box ¦ mask: inherit
+! text-wrap-mode: wrap ¦ text-wrap-mode: wrap ¦ text-wrap-mode: wrap ¦ quitar text-wrap ¦ text-wrap: balance ¦ text-wrap-style: stable ¦ text-wrap-style: balance
+quitar border-width ¦ border-color: currentcolor ¦ ! border-style: outset ¦ border-top-width: 1.9px ¦ border-width: thin
+mask-size: cover ¦ mask-size: 10px 20px ¦ mask-size: cover ¦ scroll-snap-stop: normal ¦ mask: exclude ¦ -webkit-mask-size: 10px 20px ¦ grid-row: span calc(-3) a
+! -webkit-text-emphasis: "xy" red ¦ -webkit-text-emphasis: filled dot ¦ -webkit-text-emphasis: dot filled ¦ ! text-emphasis-style: "👍" ¦ text-emphasis-style: dot
+align-items: unsafe center ¦ align-items: unsafe center ¦ align-items: baseline ¦ ! align-items: unsafe center ¦ ! align-items: unsafe center
+-webkit-shape-outside: circle() border-box ¦ -webkit-shape-outside: path("M0 0h1")
+border-block-width: 1px ¦ border-block-width: 1px thin ¦ border-block-width: 1px thin ¦ border-block: none ¦ -webkit-border-before: 1px solid red
+contain-intrinsic-width: none ¦ contain-intrinsic-width: auto none ¦ clip: rect(0, 0, 0, 0)
+font-synthesis-small-caps: auto ¦ font-synthesis-style: auto ¦ font-synthesis-small-caps: auto
+! place-items: start end ¦ ! -webkit-align-items: center ¦ -webkit-align-items: center ¦ justify-items: left legacy ¦ align-items: self-start ¦ place-items: center
+! padding: 1px 2px 3px 2px ¦ padding-top: 0 ¦ padding: 1px 1px 1px 1px ¦ padding-top: 5px ¦ padding-top: 10% ¦ padding: inherit
+contain-intrinsic-width: auto none ¦ contain-intrinsic-width: auto none ¦ quitar table-layout ¦ contain-intrinsic-width: auto none
+quitar background-repeat ¦ background-attachment: scroll
+mask-composite: add, subtract ¦ quitar margin-inline ¦ -webkit-margin-start: 0 ¦ margin-inline-end: 0
+border-block-width: 1px ¦ border-block: initial ¦ border-block-width: 1px thin ¦ ! border-block: hidden ¦ border-block-width: 1px
+-webkit-box-sizing: border-box ¦ quitar box-sizing ¦ quitar -webkit-box-sizing ¦ -webkit-box-sizing: border-box ¦ quitar box-sizing
+-webkit-logical-width: 0 ¦ inline-size: 50% ¦ inline-size: 10px ¦ inline-size: stretch ¦ transform-origin: 1em 2em ¦ -webkit-logical-width: 0 ¦ inline-size: fit-content
+margin-block: 1px 1px ¦ -webkit-margin-before: 10px ¦ -webkit-user-modify: read-only ¦ quitar margin-block ¦ -webkit-margin-before: 10px ¦ -webkit-margin-before: auto
+-webkit-align-self: center ¦ -webkit-align-self: center ¦ place-self: start end ¦ margin-trim: block ¦ align-self: safe center
+place-content: space-between ¦ justify-content: unsafe center ¦ justify-content: end ¦ min-height: calc(100% - 10px)
+quitar font-variation-settings ¦ outline-width: calc(-2.7px)
+-webkit-text-size-adjust: 100% ¦ quitar -webkit-margin-end ¦ ! overflow-y: scroll ¦ ! overflow-y: clip
+outline: thin dotted ¦ ! outline-style: auto ¦ outline-style: auto ¦ outline-color: oklch(0.7 0.1 200) ¦ outline: none ¦ outline: 0 ¦ outline-width: THIN
+font-variant-position: super ¦ font-variant: super ¦ quitar font-variant-position
+padding-top: 10% ¦ padding-top: calc(5% - 10px) ¦ padding-top: 0 ¦ ! padding-top: calc(-5px) ¦ ! padding: 1px 2px 3px 4px
+container-name: none ¦ container-name: foo ¦ container-type: size ¦ quitar container-name ¦ container-name: foo foo ¦ quitar container-name ¦ container-type: size
+quitar perspective ¦ -webkit-perspective: mod(18, 5) ¦ -webkit-box-pack: center ¦ perspective: 100px ¦ -webkit-perspective: 100px
+-webkit-opacity: 0.5 ¦ opacity: 2
+margin-inline: auto ¦ margin-inline-end: 0 ¦ margin-inline: auto 1px ¦ -webkit-margin-start: 10px ¦ margin-inline: auto ¦ -webkit-margin-start: 0
+outline-style: dashed ¦ outline: auto ¦ outline: auto ¦ outline-style: groove ¦ quitar outline
+! -webkit-border-top-left-radius: 10px 20px ¦ border-top-left-radius: 10px 10% ¦ border-top-left-radius: 10px 10%
+border-width: 0.4px ¦ border-style: outset
+overscroll-behavior: contain ¦ ! overscroll-behavior-x: contain ¦ scroll-padding: auto
+border-inline-style: solid none ¦ quitar -webkit-border-start ¦ border-inline-start: solid ¦ border-inline-style: solid none
+! -webkit-box-flex: 1 ¦ ! grid-template-areas: 'a b' 'a b' ¦ grid-template-areas: "a"
+flex-grow: calc(1em/1px) ¦ ! -webkit-flex: 1 ¦ quitar -webkit-flex-grow ¦ -webkit-flex-grow: 1
+grid-gap: normal ¦ quitar grid-row-gap ¦ row-gap: 10% ¦ grid-row-gap: normal ¦ grid-row-gap: 10%
+top: calc(50% - 1em) ¦ inset: 1px 2px 3px 4px ¦ inset: inherit ¦ inset: 0 0 0 0
+-webkit-opacity: 0.5 ¦ ! -webkit-opacity: 0.5 ¦ opacity: cos(pi) ¦ -webkit-opacity: 0.5 ¦ -webkit-opacity: 0.5
+quitar transform-origin ¦ transform-origin: top
+-webkit-mask-image: none ¦ mask: url(a.png) border-box
+! -webkit-margin-start: 10px ¦ -webkit-margin-start: 10px
+mask-mode: alpha, luminance ¦ mask-position: right 10px bottom 5px
+mask: url(a.png) center / contain no-repeat ¦ mask: url(a.png) center / contain no-repeat ¦ -webkit-mask: url(a.png) left 10px top
+background: none, none ¦ background: left ¦ ! -webkit-background-size: 10px 10px, 20px ¦ background: left top ¦ -webkit-background-size: auto
+border-image-slice: 30 ¦ border-image-outset: 0
+! padding-inline: inherit ¦ quitar grid-auto-rows
+! overflow: clip ¦ overflow-x: visible ¦ overflow-x: visible ¦ overflow-y: clip ¦ overflow-x: overlay ¦ overflow-y: scroll ¦ overflow-x: hidden
+-webkit-transform: perspective(500px) rotateY(45deg) ¦ transform: revert-rule ¦ transform: translateZ(10px)
+transform-style: flat ¦ transform-style: flat
+text-box: auto ¦ text-box: none ¦ text-box-trim: none ¦ text-box-edge: text alphabetic ¦ quitar text-box-edge
+mask-composite: exclude ¦ mask-composite: subtract ¦ justify-content: space-around ¦ -webkit-mask-composite: source-over ¦ quitar -webkit-mask-composite
+background-size: calc(1px + 10%) ¦ background-size: 10% auto ¦ background: 0 0
+hyphenate-character: auto ¦ hyphenate-character: auto ¦ hyphenate-character: "-" ¦ hyphenate-character: "-" ¦ ! hyphenate-character: auto
+! place-self: baseline ¦ align-self: end ¦ -webkit-align-self: center ¦ quitar -webkit-align-self ¦ align-self: first baseline
+-webkit-user-select: text ¦ user-select: none ¦ user-select: all ¦ user-select: auto
+outline: auto 5px -webkit-focus-ring-color ¦ ! text-emphasis-color: CanvasText ¦ outline-style: dotted ¦ quitar outline-color
+font: Status-Bar ¦ font: small-caption ¦ font-feature-settings: "liga" off
+border-top-style: none ¦ border-style: solid dashed dotted double
+-webkit-flex-grow: 1 ¦ flex-grow: 0.000001234
+border-block-width: 1px ¦ border-block-width: 1px ¦ -webkit-border-before: 1px solid red ¦ border-block-width: 1px ¦ ! border-block-width: 1px thin ¦ border-block: hidden
+top: 0 ¦ top: 0 ¦ inset: -1px ¦ top: 0
+-webkit-flex-direction: column ¦ flex-wrap: wrap-reverse
+-webkit-mask: alpha ¦ -webkit-mask-size: contain ¦ quitar -webkit-mask-size ¦ ! -webkit-mask: url(a.png) no-repeat ¦ mask-size: cover ¦ mask: url(a.png) no-repeat
+overflow-x: clip ¦ overflow-y: hidden ¦ overflow: clip hidden ¦ ! overflow-x: auto ¦ overflow-x: hidden ¦ overflow-x: auto ¦ overflow-x: hidden
+align-self: start ¦ align-self: stretch ¦ justify-self: unsafe center ¦ -webkit-align-self: center ¦ -webkit-align-self: center ¦ ! flood-opacity: 1 ¦ align-self: center
+quitar text-emphasis-color ¦ text-emphasis-style: none
+border: {var(--foo)} ¦ border-top: none 0 ¦ border-top-width: calc(1px + 1em) ¦ border: none 0
+backface-visibility: visible ¦ -webkit-backface-visibility: hidden ¦ quitar backface-visibility
+marker-end: url("a b.svg#m") ¦ marker-end: url("a b.svg#m") ¦ marker-mid: none ¦ marker: url(#m) ¦ ! marker-mid: none
+text-size-adjust: 100% ¦ -webkit-text-size-adjust: 100% ¦ quitar text-size-adjust
+-webkit-align-items: center ¦ quitar place-items
+border-style: ridge ¦ border-top-style: dashed ¦ border-top-width: 1.9px ¦ border-width: thin ¦ border-top-color: CanvasText
+text-wrap: wrap ¦ text-wrap: wrap ¦ ! text-wrap-style: stable ¦ text-wrap-mode: wrap
+border: medium none ¦ quitar border ¦ border-top-style: solid
+-webkit-align-self: center ¦ align-self: flex-end ¦ -webkit-align-self: center ¦ align-self: auto
+quitar margin-top ¦ quitar quotes ¦ margin-top: -5px ¦ ! margin: -1px auto ¦ margin-top: /* a */ inherit /* b */ ¦ ! margin-top: var(--foo) !important ¦ quitar margin
+! list-style: foo inside ¦ -webkit-min-logical-height: 10px
+text-wrap: nowrap pretty ¦ text-wrap: balance
+overflow-wrap: normal ¦ quitar overflow-wrap ¦ overflow-wrap: anywhere ¦ ! word-wrap: break-word
+grid-auto-rows: min-content ¦ grid: initial ¦ grid-template: 100px / none
+padding-inline: 1px ¦ quitar padding-inline ¦ border-inline-style: solid ¦ ! padding-inline: 0 ¦ padding-inline: 1px ¦ -webkit-padding-end: 0 ¦ -webkit-padding-end: 10px
+-webkit-align-content: center ¦ quitar -webkit-align-content ¦ align-content: baseline ¦ -webkit-align-content: center ¦ align-content: space-between
+quitar -webkit-mask ¦ -webkit-mask: linear-gradient(red, blue), url(b.png) ¦ -webkit-mask-clip: content-box ¦ quitar -webkit-mask-clip
+-webkit-mask-origin: padding-box ¦ -webkit-mask-clip: border-box ¦ mask-position: right 10px bottom 5px
+! -webkit-box-shadow: red 1px 1px ¦ quitar box-shadow ¦ box-shadow: calc(1px + 1em) 0 calc(-1px) ¦ -webkit-box-shadow: 1px 1px red inset ¦ -webkit-box-shadow: 0 0 #0000
+outline-width: 0.999px ¦ outline-width: 1px ¦ outline-width: 10.3px ¦ outline-color: color-mix(in srgb, currentcolor, red) ¦ outline-style: none ¦ outline-style: none
+background-color: RebeccaPurple ¦ background-attachment: scroll
+padding-top: 5px ¦ padding: 1em 5% ¦ ! padding: 1px 2px 3px 2px ¦ padding-top: calc(5% - 10px) ¦ padding: 1px 2px 3px 2px
+! flex: 0 0 auto ¦ quitar -webkit-flex ¦ flex-basis: 10px
+! marker: none ¦ marker-end: url("a b.svg#m") ¦ quitar marker-start
+! font: 1px var(--foo) ¦ font: revert-layer
+! border-inline-start: inherit ¦ border-inline-start: medium ¦ ! border-inline-start: inherit
+text-underline-offset: auto ¦ -webkit-flex-flow: column wrap ¦ flex-flow: wrap
+marker: url(#m) ¦ marker-end: url("a b.svg#m") ¦ display: -webkit-inline-flex
+font-synthesis-style: auto ¦ ! font-synthesis-style: none ¦ font-synthesis-small-caps: auto ¦ font-synthesis-small-caps: auto
+-webkit-mask-image: url(#foo) ¦ quitar mask ¦ mask: url(a.png) ¦ -webkit-mask: none, none ¦ padding-inline-start: 5px
+quitar contain-intrinsic-size ¦ contain-intrinsic-width: 10px
+quitar margin-block ¦ margin-block: 1px 2px
+quitar -webkit-margin-start ¦ quitar -webkit-box-shadow ¦ box-shadow: 1px 1px 2px
+list-style-type: var(--foo, red) ¦ list-style-position: outside ¦ accent-color: color-mix(in srgb, currentcolor, red) ¦ cy: 10%
+word-wrap: normal ¦ overflow-wrap: normal ¦ overflow-wrap: anywhere ¦ overflow-wrap: normal ¦ word-wrap: anywhere ¦ -webkit-transform: scale(0)
+-webkit-background-origin: border-box ¦ background-origin: border-box ¦ -webkit-background-origin: content-box ¦ background-origin: padding-box
+border-inline-start: 1em solid ¦ -webkit-border-start: 1px solid red ¦ ! border-inline-style: solid none ¦ border-inline-style: solid ¦ border-inline-style: solid
+! text-emphasis-color: CanvasText ¦ text-emphasis-color: currentcolor ¦ quitar -webkit-text-emphasis ¦ quitar text-emphasis-style ¦ -webkit-text-emphasis: triangle filled
+margin-inline-end: calc(1em - 5px) ¦ quitar -webkit-margin-end ¦ margin-inline: auto 1px ¦ -webkit-margin-end: 0 ¦ quitar margin-inline ¦ -webkit-margin-end: 10px
+-webkit-flex-direction: column ¦ -webkit-flex-direction: column ¦ flex-flow: row nowrap
+grid-row: auto / auto ¦ grid-row: foo / bar
+-webkit-filter: saturate(3) ¦ -webkit-filter: brightness(50%)
+-webkit-appearance: searchfield ¦ appearance: textfield ¦ quitar appearance
+scroll-padding-left: 0 ¦ quitar scroll-padding-left ¦ scroll-padding: revert ¦ scroll-padding: 0 ¦ scroll-padding: 1px 2px 3px ¦ scroll-padding: initial
+background-origin: padding-box ¦ background-attachment: local ¦ background: url(a.png)
+border: solid red ¦ border-image-width: 1 ¦ border-image-width: 1 2 3 4
+scroll-margin-top: 0 ¦ scroll-margin: 1px 2px 3px 2px ¦ scroll-margin: calc(1px + 1em) 2px ¦ scroll-margin-top: 0 ¦ quitar scroll-margin ¦ scroll-margin-top: -10px
+-webkit-justify-content: center ¦ justify-content: right ¦ place-content: space-between ¦ -webkit-justify-content: space-between
+border-inline-start: none 0 ¦ border-inline-style: solid
+-webkit-background-origin: content-box ¦ ! background-origin: border-box ¦ background-origin: border-box ¦ -webkit-background-origin: content-box
+-webkit-flex: 1 ¦ flex-grow: sign(10%) ¦ perspective-origin: top left ¦ quitar flex-shrink
+border-block: 1px solid ¦ border-block: thin dotted ¦ quitar border-block
+! mask-image: url(a.png), none ¦ -webkit-mask: inherit ¦ mask-clip: padding-box ¦ -webkit-mask-origin: content-box ¦ quitar mask-image ¦ mask-origin: stroke-box
+-webkit-text-emphasis: dot ¦ rx: 0 ¦ text-emphasis-style: dot
+contain-intrinsic-width: 10px ¦ contain-intrinsic-size: auto 10px 20px ¦ contain-intrinsic-width: 10px
+! align-self: stretch ¦ -webkit-align-self: center ¦ -webkit-align-self: center ¦ place-self: center
+quitar -webkit-mask-origin ¦ -webkit-mask-origin: padding-box ¦ -webkit-mask: alpha ¦ mask-origin: fill-box ¦ mask-origin: padding-box
+border-top-style: inset ¦ border-top-style: none ¦ border-style: hidden ¦ border-style: dotted ¦ border-top-style: dotted ¦ border: none 0
+border: none 0 ¦ quitar border ¦ quitar border-image-repeat
+-webkit-user-select: none ¦ -webkit-user-select: all ¦ -webkit-user-select: none ¦ user-select: none ¦ -webkit-user-select: none
+-webkit-margin-start: 0 ¦ -webkit-margin-end: auto ¦ -webkit-margin-start: auto ¦ -webkit-margin-start: auto
+-webkit-filter: blur(calc(1px + 1em)) ¦ filter: contrast(200%)
+-webkit-flex-direction: column ¦ -webkit-flex-flow: column wrap ¦ quitar -webkit-flex-flow
+box-shadow: red inset 1px 1px ¦ box-shadow: 1px 1px 2px 3px ¦ -webkit-box-shadow: 1px 1px 2px ¦ box-shadow: red 1px 1px
+border: 1px solid currentcolor ¦ ! border-style: solid dashed ¦ border-top-style: solid ¦ ! border-style: ridge
+gap: 10px 20px ¦ -webkit-text-stroke-width: 1px ¦ -webkit-text-stroke-width: thin ¦ -webkit-text-stroke-color: red
+-webkit-order: 1 ¦ -webkit-order: 1
+border-top-width: 1.5px ¦ border: thick double blue ¦ border-color: currentcolor
+border-top-color: transparent ¦ border-color: transparent ¦ quitar border-top ¦ border-width: thick ¦ border-top-style: dashed ¦ border-width: 0.9px ¦ quitar border
+flex-grow: 1 ¦ -webkit-flex-grow: 1 ¦ flex-grow: 1e-10 ¦ ! flex-grow: calc(-1) ¦ flex-grow: +0.5 ¦ flex: 2 3 ¦ flex-grow: sign(10%)
+quitar top ¦ top: 50% ¦ top: 0 ¦ top: -10px ¦ top: 50% ¦ quitar inset ¦ inset: 1px 2px 3px ¦ inset: auto
+marker-start: none ¦ marker-mid: url(#m) ¦ quitar marker-end ¦ marker-end: url("a b.svg#m")
+flex-flow: row wrap ¦ flex-flow: wrap ¦ flex-flow: column ¦ list-style: url(a.png) ¦ ! -webkit-flex-wrap: wrap ¦ flex-wrap: wrap-reverse
+-webkit-background-size: 0 ¦ -webkit-background-size: 10% auto ¦ quitar -webkit-background-size ¦ background-size: auto ¦ background: center url(a.png)
+word-wrap: normal ¦ overflow-wrap: break-word
+! -webkit-mask-size: 10px 20px ¦ ! mask: exclude
+! -webkit-margin-start: 10px ¦ quitar margin-inline
+container: foo / size ¦ container-name: foo bar ¦ container-type: inline-size ¦ container: none ¦ quitar container-name
+overflow: hidden ¦ overflow-x: clip ¦ ! overflow-x: visible ¦ overflow-x: visible
+-webkit-text-size-adjust: 100% ¦ -webkit-text-size-adjust: 100% ¦ -webkit-text-size-adjust: calc(50% + 50%) ¦ text-size-adjust: 100%
+box-sizing: border-box ¦ -webkit-box-sizing: border-box ¦ -webkit-box-sizing: border-box ¦ quitar box-sizing
+scroll-margin-top: 0 ¦ scroll-margin: 1px 2px 1px 2px ¦ scroll-margin-top: 0
+quitar container-name ¦ quitar container-type ¦ container-name: normal ¦ quitar -webkit-backface-visibility
+transition: none ¦ transition: none ¦ transition-timing-function: steps(1) ¦ ! -webkit-transition: allow-discrete ¦ transition-delay: 200MS
+filter: brightness(0.5) ¦ quitar -webkit-filter ¦ -webkit-filter: blur(5px) ¦ -webkit-filter: hue-rotate(0) ¦ filter: opacity(2) ¦ -webkit-filter: opacity(25%)
+-webkit-flex-flow: column wrap ¦ -webkit-flex-flow: column wrap ¦ -webkit-flex-flow: column wrap ¦ quitar -webkit-flex-direction
+background-position-y: bottom ¦ x: -5px
+quitar mask-clip ¦ mask-clip: no-clip ¦ ! mask-clip: border-box, no-clip ¦ mask: inherit
+! -webkit-filter: invert(75%) ¦ filter: drop-shadow(red 1px 2px 3px) ¦ filter: grayscale() ¦ ! filter: contrast(200%) ¦ filter: grayscale(100%) ¦ filter: opacity(25%)
+quitar appearance ¦ appearance: progress-bar ¦ -webkit-appearance: textfield ¦ quitar -webkit-appearance
+! place-self: center ¦ align-self: last baseline ¦ place-self: baseline ¦ ! -webkit-align-self: center ¦ align-self: last baseline ¦ justify-self: stretch
+hyphenate-character: "-" ¦ ! hyphenate-character: "abc" ¦ hyphenate-character: "-" ¦ ! hyphenate-character: "abc" ¦ padding-inline: inherit
+border-color: red blue green yellow ¦ ! align-self: stretch
+! margin: 1px 2px 1px 2px ¦ margin-top: -5px ¦ margin: 1px 1px 1px 1px
+-webkit-backface-visibility: visible ¦ -webkit-backface-visibility: hidden
+outline-width: 0.1px ¦ margin-inline: 0
+-webkit-mask-position: 10px, left 5px top ¦ -webkit-mask: url(a.png) border-box ¦ -webkit-mask: url(a.png) subtract luminance
+-webkit-padding-start: 10px ¦ padding-inline-start: calc(-5px)
+! -webkit-box-shadow: 1em 1em ¦ -webkit-box-shadow: 0 0 #0000 ¦ box-shadow: inset red 1px 1px
+inset: -1px auto ¦ top: 50% ¦ inset: unset ¦ ! top: calc(50% - 1em) ¦ inset: auto ¦ inset: 1px 2px 3px 4px ¦ inset: 1px 2px 3px 4px
+inline-size: 50% ¦ inline-size: 50% ¦ inline-size: 10px ¦ ! word-wrap: break-word
+place-content: baseline ¦ align-content: start ¦ quitar place-content ¦ place-content: start left ¦ outline: 1px solid red ¦ place-content: first baseline
+-webkit-border-start: 1px solid red ¦ quitar border-inline-style ¦ quitar border-inline-start ¦ border-inline-style: solid ¦ quitar border-inline-start
+-webkit-flex: 1 ¦ scale: calc(10% / 5%) ¦ -webkit-flex: 1 ¦ -webkit-clip-path: ellipse(10px 20px) ¦ flex-grow: calc(1em/1px)
+-webkit-order: 1 ¦ order: round(2.5) ¦ order: calc(1em/1px) ¦ -webkit-order: 1 ¦ order: calc(2.5)
+word-wrap: break-word ¦ quitar word-wrap
+background-position-y: bottom ¦ background-position-x: right 10px ¦ cy: 10
+! -webkit-transform: rotate(0) ¦ transform: rotate(33.333deg) scale(1.23456789) ¦ transform: [var(--foo) ¦ -webkit-transform: translate(10px) rotate(45deg) scale(2)
+marker: url(#m) ¦ marker-mid: none
+border-block-color: red blue ¦ -webkit-border-before: 1px solid red ¦ -webkit-border-before: 1px solid red ¦ border-block-color: red
+inline-size: stretch ¦ -webkit-logical-width: 10px ¦ -webkit-logical-width: 10px
+border: (var(--foo) ¦ ! border: revert-rule ¦ border: foo(var(--foo))
+-webkit-border-start: 1px solid red ¦ border-inline-style: solid none ¦ border-inline-start: solid ¦ border-inline-style: solid none
+quitar place-items ¦ justify-items: self-start ¦ -webkit-align-items: center ¦ justify-items: center ¦ ! align-items: flex-start
+overflow-y: visible ¦ overflow: scroll auto ¦ overflow-x: clip ¦ ! overflow-x: auto ¦ overflow-x: overlay ¦ overflow: auto scroll ¦ overflow: inherit
+-webkit-padding-start: 0 ¦ -webkit-padding-start: 10px ¦ quitar text-indent
+-webkit-background-clip: text ¦ background: linear-gradient(red, blue)
+appearance: textfield ¦ quitar appearance ¦ appearance: menulist-button ¦ ! -webkit-appearance: slider-vertical
+text-emphasis: circle ¦ alignment-baseline: baseline ¦ -webkit-text-emphasis: none
+-webkit-flex-flow: column wrap ¦ flex-flow: row
+! border-block-width: 1px thin ¦ -webkit-border-before: 1px solid red ¦ border-block-width: 1px thin ¦ border-block-width: 1px ¦ -webkit-border-before: 1px solid red
+-webkit-flex-wrap: wrap ¦ flex-flow: column nowrap ¦ flex-wrap: wrap ¦ -webkit-flex-flow: column wrap ¦ flex-direction: column ¦ -webkit-flex-wrap: wrap
+-webkit-logical-width: auto ¦ quitar inline-size ¦ ! -webkit-logical-width: 10px ¦ -webkit-logical-width: 10px ¦ -webkit-logical-width: auto ¦ ! inline-size: auto
+-webkit-margin-before: 0 ¦ margin-block: auto ¦ margin-block: 10% ¦ ! margin-block: inherit
+border-inline-style: solid none ¦ -webkit-border-start: 1px solid red ¦ ! border-inline-start: medium ¦ -webkit-border-start: 1px solid red
+! -webkit-filter: contrast(200%) ¦ filter: blur(5px) ¦ quitar filter ¦ -webkit-filter: grayscale() ¦ filter: brightness(0.5)
+! -webkit-border-top-left-radius: 1em 2em ¦ -webkit-border-radius: inherit
+! -webkit-mask-position-x: 0 ¦ -webkit-mask: url(a.png) add
+! -webkit-background-clip: text ¦ background-clip: border-area ¦ ! background-clip: border-area
+quitar shape-outside ¦ shape-outside: circle() margin-box ¦ shape-outside: polygon(0 0, 100% 0, 100% 100%) ¦ shape-outside: none
+-webkit-box-align: center ¦ background-position-y: center ¦ ! background: none, none
+-webkit-mask: inherit ¦ mask: url(a.png) subtract luminance
+-webkit-order: 1 ¦ order: 2147483648 ¦ -webkit-order: 1 ¦ vertical-align: middle ¦ order: calc(-1.5) ¦ order: calc(1.5) ¦ -webkit-order: 1
+white-space-collapse: preserve-breaks ¦ white-space-collapse: break-spaces ¦ text-wrap-mode: nowrap ¦ ! white-space: break-spaces nowrap ¦ white-space-collapse: collapse
+flex-basis: 10px ¦ -webkit-flex-grow: 1 ¦ ! flex-grow: 1e-10 ¦ flex-grow: calc(-1) ¦ ! flex-basis: fit-content ¦ flex: 1 1 0px ¦ flex: 1 1 0% ¦ -webkit-flex-grow: 1
+overflow: auto ¦ -webkit-text-security: disc ¦ overflow-y: clip ¦ ! overflow: visible hidden
+mask-position: left top ¦ mask-position: right 10px bottom 5px ¦ -webkit-mask-position: left top
+font-synthesis: style ¦ ! font-synthesis: none ¦ font-synthesis-small-caps: auto ¦ font-synthesis: style
+quitar inset-block ¦ align-self: flex-start ¦ -webkit-align-self: center ¦ quitar place-self
+-webkit-flex-flow: column wrap ¦ ! flex-flow: wrap
+place-self: center ¦ -webkit-align-self: center ¦ -webkit-align-self: center ¦ place-self: auto center ¦ align-self: center
+-webkit-shape-outside: margin-box ¦ -webkit-shape-outside: linear-gradient(red, blue) ¦ -webkit-shape-outside: path("M0 0h1") ¦ quitar shape-outside
+-webkit-text-stroke-width: 1px ¦ -webkit-text-stroke: red ¦ flex-wrap: wrap-reverse ¦ -webkit-text-stroke-width: medium
+-webkit-mask: url(a.png) ¦ -webkit-mask-origin: padding-box ¦ -webkit-mask-origin: padding-box ¦ mask-origin: content-box ¦ ! mix-blend-mode: difference
+! -webkit-margin-start: auto ¦ -webkit-margin-start: 10px ¦ -webkit-margin-start: auto ¦ margin-inline: 1px 2px ¦ margin-inline: -1px 2px ¦ border-top: 1px solid red
+! -webkit-margin-end: auto ¦ -webkit-margin-end: 0 ¦ -webkit-margin-end: 0
+marker-start: url(#m) ¦ ! marker-start: url(#m) ¦ marker-end: url("a b.svg#m") ¦ -webkit-border-start: 1px solid red ¦ quitar marker
+background-blend-mode: normal ¦ -webkit-clip-path: rect(10px 20px 30px 40px)
+shape-image-threshold: 50% ¦ ! place-self: center
+padding-inline-start: 10% ¦ -webkit-padding-start: 10px
+transition-duration: 200MS ¦ vertical-align: middle
+scroll-margin: inherit ¦ ! scroll-margin-top: -10px ¦ scroll-margin: 1px 2px 3px 2px ¦ scroll-margin-top: 0 ¦ scroll-margin-top: -10px ¦ ! scroll-margin-top: 0
+! place-items: stretch ¦ -webkit-align-items: center ¦ -webkit-align-items: center ¦ overflow-y: clip
+mask-position: center ¦ ! -webkit-mask-origin: border-box ¦ -webkit-mask-position-x: 10%
+text-emphasis-style: "👍" ¦ -webkit-text-emphasis: circle ¦ text-emphasis: filled ¦ -webkit-text-emphasis: red ¦ text-emphasis: open sesame red ¦ ! transition-delay: .5s
+place-content: space-between ¦ place-content: center space-around ¦ justify-content: start
+flex-direction: row ¦ quitar flex-direction ¦ flex-flow: row ¦ -webkit-flex-direction: column ¦ flex-direction: column-reverse ¦ flex-flow: column wrap-reverse
+border-block: medium none currentcolor ¦ ! border-block: medium ¦ border-block-color: red
+text-box: auto ¦ quitar text-decoration-line ¦ text-box-trim: trim-end ¦ quitar text-box-trim ¦ text-box-edge: auto
+list-style-position: outside ¦ ! list-style-type: "→" ¦ list-style-type: cjk-decimal ¦ list-style-image: linear-gradient(red, blue) ¦ list-style-position: outside
+quitar border-top-color ¦ border: hidden
+quitar transform-style ¦ ! transform-style: preserve-3d
+-webkit-background-clip: text ¦ -webkit-background-clip: content-box ¦ quitar background-clip ¦ background: left top ¦ background-clip: border-box
+order: calc(1.5) ¦ quitar -webkit-order ¦ quitar order ¦ order: calc(1) ¦ order: calc(1em/1px) ¦ -webkit-order: 1
+overscroll-behavior: none none ¦ overscroll-behavior-x: auto ¦ overscroll-behavior: auto auto ¦ overscroll-behavior: auto auto
+backface-visibility: visible ¦ -webkit-backface-visibility: visible
+scroll-margin: revert ¦ scroll-margin: inherit ¦ scroll-margin-top: 10px
+border: red solid 1px ¦ quitar border ¦ quitar border-style ¦ ! border-image-outset: 1 2px ¦ border-color: currentcolor ¦ ! border-image-width: 1
+background-position-y: 10px ¦ -webkit-text-stroke-color: red ¦ background: text
+-webkit-flex-wrap: wrap ¦ -webkit-flex-wrap: wrap ¦ quitar -webkit-flex-direction ¦ ! -webkit-flex-wrap: wrap ¦ flex-wrap: wrap-reverse ¦ flex-flow: row
+flex-flow: column nowrap ¦ flex-flow: column nowrap
+quitar margin ¦ margin: revert-layer ¦ margin: auto 5px 10% ¦ scroll-padding-left: 10% ¦ margin-top: -2.7px
+margin: inherit ¦ margin-top: var(--foo, var(--bar, 1px))
+clip-path: ellipse() ¦ -webkit-clip-path: shape(from 0 0, curve by 10px 10px with 5px 5px) ¦ clip-path: shape(from 0 0, line to 10px 10px)
+! font-stretch: 33.33333% ¦ font-variation-settings: "wght" calc(1 + 1) ¦ font-variant-east-asian: jis78
+! padding-inline: 0 ¦ ! padding-inline: 1px 1px ¦ -webkit-padding-end: 10px ¦ -webkit-padding-end: 10px ¦ padding-inline: inherit
+marker-start: url(#m) ¦ marker-mid: none ¦ marker-mid: url(#m)
+-webkit-perspective: mod(18, 5) ¦ -webkit-perspective: 0.5 ¦ perspective: 0.5px ¦ perspective: 0.5px ¦ quitar perspective ¦ perspective: none ¦ quitar flex-direction
+-webkit-opacity: 0.5 ¦ -webkit-opacity: 0.5 ¦ ! opacity: INITIAL
+justify-items: right ¦ -webkit-align-items: center ¦ justify-items: baseline ¦ place-items: start end ¦ -webkit-align-items: center
+-webkit-filter: url("a.svg#foo") blur(1px) ¦ -webkit-mask-size: 10px 20px ¦ filter: invert(75%)
+-webkit-justify-content: center ¦ place-content: normal ¦ place-content: normal ¦ quitar place-content ¦ justify-content: space-evenly
+flex: 10px 1 2 ¦ ! flex: none ¦ flex: 1 1 0% ¦ flex: 1 1 0px ¦ -webkit-flex-grow: 1 ¦ flex-grow: min(0.3, 0.5)
+border-color: red blue ¦ border: red ¦ ! border-top-color: light-dark(red, blue)
+-webkit-transform-origin: left top ¦ quitar transform-origin
+quitar -webkit-mask-position-x ¦ mask-position: right 10px bottom 5px ¦ -webkit-mask-position: 10px, left 5px top ¦ fill-rule: evenodd ¦ ! -webkit-mask: url(a.png)
+overscroll-behavior: none none ¦ overscroll-behavior-x: contain ¦ overscroll-behavior: contain none
+quitar align-self ¦ container-type: inline-size ¦ -webkit-align-self: center ¦ place-self: auto center
+grid-template-rows: .5fr ¦ grid-template: 100px / none ¦ quitar grid-template
+flex-grow: calc(-1) ¦ box-sizing: content-box ¦ ! flex-basis: calc(50% - 10px) ¦ -webkit-flex-grow: 1 ¦ -webkit-flex: 1 ¦ flex: none
+border-style: hidden ¦ border-style: dotted ¦ border-top: none 0 ¦ quitar border-style
+margin: 0 0 0 0 ¦ margin-top: revert ¦ margin-top: [var(--foo) ¦ ! margin-top: var(--foo) !important ¦ margin: 1px 2px 3px ¦ margin: 1px 2px 3px
+-webkit-shape-outside: url(a.png) ¦ perspective-origin: 50% ¦ shape-outside: path("M0 0h1") ¦ shape-outside: circle() margin-box
+gap: normal ¦ grid-row-gap: 10% ¦ row-gap: 10px ¦ quitar row-gap ¦ grid-gap: normal ¦ row-gap: 10px
+-webkit-backface-visibility: visible ¦ backface-visibility: hidden ¦ ! backface-visibility: visible ¦ quitar -webkit-backface-visibility
+white-space-collapse: collapse ¦ text-wrap: stable ¦ white-space-collapse: collapse
+grid-template-areas: revert-layer ¦ grid-template-areas: "a"
+-webkit-padding-start: 10px ¦ padding-inline: 1px 2px ¦ -webkit-padding-start: 0 ¦ padding-inline-start: 5px ¦ ! font-kerning: none
+flex-flow: row wrap ¦ inset: 1em 5% ¦ inset: 1em 5% ¦ inset: unset ¦ top: auto ¦ top: calc(50% - 1em) ¦ text-anchor: end ¦ top: calc(50% - 1em)
+flex-grow: 0.000001234 ¦ flex: 0 1 auto ¦ ! -webkit-flex-grow: 1 ¦ -webkit-flex-grow: 1 ¦ flex-grow: calc(1em/1px) ¦ flex: none ¦ flex-grow: cos(pi)
+quitar border-top-color ¦ border: medium none
+! contain-intrinsic-width: auto 10px ¦ contain-intrinsic-size: 10px auto 20px ¦ ! contain-intrinsic-width: 10px
+gap: normal ¦ grid-gap: 10px 20px ¦ quitar grid-row-gap
+-webkit-transform: translate3d(1px, 2%, 3px) ¦ transform: TRANSLATE(1PX) ¦ -webkit-transform: scaleY(0)
+text-wrap-style: auto ¦ white-space: preserve-breaks ¦ ! text-wrap-style: auto ¦ text-wrap: nowrap pretty
+-webkit-perspective: calc(2 * 50) ¦ quitar perspective
+text-wrap-mode: nowrap ¦ white-space: pre ¦ white-space: preserve nowrap ¦ text-wrap-mode: wrap ¦ -webkit-mask-image: url(#foo) ¦ ! text-wrap-mode: wrap
+border-image: none ¦ border-top-color: light-dark(red, blue) ¦ border-image-repeat: stretch
+-webkit-order: 1 ¦ order: calc(1/0) ¦ -webkit-order: 1 ¦ order: calc(NaN) ¦ order: 1 ¦ -webkit-order: 1
+margin-inline: 1px 2px ¦ -webkit-margin-end: auto ¦ margin-inline-end: 0
+quitar opacity ¦ opacity: inherit ¦ opacity: calc(1px/1em) ¦ quitar -webkit-opacity
+inline-size: stretch ¦ ! -webkit-logical-width: auto ¦ caret-color: red ¦ quitar inline-size ¦ -webkit-logical-width: auto ¦ inline-size: 50% ¦ inline-size: stretch
+overflow-y: overlay ¦ overflow: scroll ¦ ! overflow: clip hidden
+-webkit-flex-grow: 1 ¦ flex-grow: 1e2 ¦ quitar flex ¦ -webkit-flex: 1 ¦ flex-grow: sin(90deg) ¦ ! flex: 0 0 auto
+border-top-width: 0 ¦ -webkit-mask: url(a.png)
+quitar flex-grow ¦ flex-grow: calc(2) ¦ flex-grow: 1e-10 ¦ flex-basis: content ¦ flex: 1 2 10% ¦ ! flex-basis: 10px ¦ ! flex: 0 ¦ flex-shrink: 0
+-webkit-margin-end: auto ¦ -webkit-margin-end: 10px ¦ -webkit-margin-end: 0
+mask: url(a.png) left 10px top ¦ mask-image: url(a.png) ¦ quitar mask-image ¦ -webkit-mask: inherit ¦ -webkit-mask-image: none
+transition-property: none ¦ transition-behavior: allow-discrete
+font-synthesis-weight: none ¦ order: -99999999999 ¦ order: 2147483647 ¦ caret-shape: block ¦ order: calc(1.6) ¦ -webkit-order: 1
+! -webkit-box-pack: justify ¦ hyphenate-character: auto ¦ quitar hyphenate-character ¦ hyphenate-character: "-"
+shape-outside: polygon(0 0, 100% 0, 100% 100%) ¦ -webkit-shape-outside: polygon(0 0, 100% 0, 100% 100%)
+top: -10px ¦ inset: 0 auto ¦ inset: 1px 2px 3px 2px ¦ inset: auto 5px 10% ¦ top: 50%
+font-optical-sizing: none ¦ top: 0 ¦ inset: initial ¦ inset: initial ¦ inset: initial ¦ ! top: calc(50% - 1em)
+-webkit-text-emphasis: open ¦ ! -webkit-text-emphasis: triangle filled ¦ text-emphasis: "xy" red ¦ ! text-emphasis-color: rgb(0 0 0 / 50%) ¦ text-emphasis: "xy" red
+! text-size-adjust: 100% ¦ text-size-adjust: 50% ¦ text-size-adjust: calc(50% + 50%)
+-webkit-text-emphasis: "x" ¦ -webkit-text-emphasis: "xy" red ¦ text-emphasis-color: transparent ¦ text-emphasis-style: "x"
+top: calc(50% - 1em) ¦ top: auto ¦ top: auto ¦ inset: auto
+-webkit-padding-end: 0 ¦ padding-inline: inherit ¦ -webkit-padding-end: 10px ¦ -webkit-padding-end: 10px
+border-inline-start: 1px solid rgb(0 0 0 / .1) ¦ border-inline-start: medium none
+font-synthesis: none ¦ font-synthesis-style: auto ¦ quitar font-synthesis-weight ¦ ! font-synthesis: style weight small-caps ¦ font-synthesis-small-caps: none
+white-space: normal ¦ text-wrap: nowrap pretty ¦ ! text-wrap-mode: wrap ¦ white-space: preserve ¦ quitar white-space ¦ text-wrap: nowrap pretty
+border-block: 1px solid rgb(0 0 0 / .1) ¦ border-block-color: red ¦ -webkit-border-before: 1px solid red ¦ border-block-color: red blue
+quitar counter-increment ¦ quitar transform
+-webkit-padding-start: 0 ¦ ! padding-inline-start: 5px
+font-feature-settings: "kern","liga" 0 ¦ ! font: 16px / 20px Arial ¦ border-inline-end-width: THIN ¦ font: var(--foo, var(--bar, 1px))
+top: 50% ¦ top: -10px ¦ inset: auto 5px 10% ¦ top: 0
+top: auto ¦ top: calc(50% - 1em) ¦ inset: 0 auto ¦ top: -10px
+-webkit-text-stroke: red ¦ -webkit-text-stroke-width: 10.3px ¦ -webkit-text-stroke: 1px ¦ -webkit-text-stroke-width: calc(-2.7px) ¦ -webkit-text-stroke-width: 0
+! mask-repeat: no-repeat ¦ -webkit-mask-position-x: left ¦ ! mask-repeat: repeat-x ¦ ! mask-mode: alpha ¦ -webkit-mask-clip: text ¦ quitar mask-clip
+padding-top: 10% ¦ padding: 0 0 0 0 ¦ quitar padding ¦ padding-top: calc(5% - 10px) ¦ padding-top: 0 ¦ quitar padding ¦ padding: INHERIT
+! -webkit-border-radius: 10px 20px 30px 40px ¦ overflow-y: visible ¦ overflow-x: hidden ¦ quitar overflow-x ¦ ! overflow-y: visible
+quitar perspective ¦ perspective: none ¦ -webkit-perspective: calc(-2 * 50) ¦ perspective: 0.5px
+quitar -webkit-mask-image ¦ -webkit-mask-image: none ¦ mask-image: url(a.png)
+quitar -webkit-hyphenate-character ¦ -webkit-hyphenate-character: "abc" ¦ -webkit-hyphenate-character: "" ¦ quitar hyphenate-character
+quitar flex-grow ¦ quitar flex-grow ¦ flex-grow: calc(10% / 5%) ¦ ! flex-shrink: 0
+-webkit-mask-origin: border-box ¦ quitar -webkit-mask
+padding-inline: 0 ¦ -webkit-padding-end: 10px
+-webkit-transition: all 1s linear(0, 1) ¦ transition: opacity 1s cubic-bezier(0.1, 0.2, 0.3, 0.4)
+-webkit-backface-visibility: visible ¦ backface-visibility: hidden
+quitar font-variant-ligatures ¦ ! font-variant-caps: all-small-caps
+mask-size: auto ¦ -webkit-mask-size: auto
+-webkit-box-sizing: border-box ¦ ! box-sizing: border-box ¦ quitar -webkit-box-sizing ¦ -webkit-box-sizing: border-box
+-webkit-perspective: mod(18, 5) ¦ perspective: 0 ¦ -webkit-perspective: mod(18, 5) ¦ -webkit-perspective: 0.5
+-webkit-mask-clip: border-box ¦ -webkit-mask: url(a.png) border-box ¦ quitar -webkit-mask ¦ -webkit-mask: url(a.png) 10px 20px ¦ mask: alpha
+! overscroll-behavior-x: auto ¦ overscroll-behavior: chain
+transform-origin: 10px 20px ¦ -webkit-background-size: 10% auto ¦ quitar background-size
+border-inline-start: 1px solid ¦ border-inline-start: calc(1px + 1em) dashed ¦ ! -webkit-border-start: 1px solid red
+font-synthesis-weight: none ¦ font-synthesis-weight: none
+quitar accent-color ¦ ! text-emphasis: filled
+overflow-anchor: visible ¦ ! -webkit-transform: translate(50%, -50%) ¦ -webkit-transform: skew(10deg, 0) ¦ transform: scale(2)
+border-inline-start: 1em solid ¦ border-inline-style: solid none ¦ quitar -webkit-border-start
+hyphenate-character: "-" ¦ hyphenate-character: auto ¦ quitar hyphenate-character ¦ -webkit-hyphenate-character: ""
+z-index: calc(1em/1px) ¦ quitar font-variant ¦ font-variant-ligatures: common-ligatures discretionary-ligatures
+-webkit-flex-flow: column wrap ¦ -webkit-flex-flow: column wrap
+background: center url(a.png) ¦ -webkit-background-origin: border-box ¦ background: local
+align-content: unsafe end ¦ place-content: first baseline
+border-block-color: red blue ¦ border-block: 1px solid rgb(0 0 0 / .1) ¦ ! border-block-width: 1px ¦ border-block-color: red blue
+text-wrap: auto ¦ text-wrap-mode: nowrap ¦ text-wrap: auto
+marker: url(#m) ¦ marker-start: none ¦ ! marker-end: url("a b.svg#m") ¦ marker-end: url("a b.svg#m") ¦ marker-start: url(#m)
+! word-wrap: break-word ¦ word-wrap: anywhere ¦ overflow-wrap: normal
+-webkit-margin-end: auto ¦ margin-inline-end: -5px ¦ margin-inline: inherit ¦ -webkit-margin-end: 10px
+quitar font-synthesis ¦ ! font-synthesis-style: auto ¦ font-synthesis: small-caps ¦ font-synthesis: weight
+border-block: medium none currentcolor ¦ quitar border-block-color ¦ ! border-block-color: red blue
+opacity: (var(--foo) ¦ -webkit-opacity: 0.5
+! -webkit-perspective: calc(-2 * 50) ¦ perspective: 0 ¦ perspective: 0.5px ¦ perspective: none ¦ ! -webkit-perspective: mod(18, 5) ¦ perspective: none
+ruby-align: space-between ¦ opacity: var(--foo) ¦ -webkit-opacity: 0.5
+quitar flex ¦ quitar flex-basis
+! font-synthesis-style: auto ¦ font-synthesis-small-caps: auto ¦ grid-row-gap: normal ¦ font-synthesis-small-caps: auto
+border-image: url(a.png) 30 / / 5px ¦ ! border-style: outset ¦ ! border-top-width: 0
+background-position: left calc(1px + 1em) top 0 ¦ background-position-y: center
+-webkit-align-self: center ¦ -webkit-flex: 1 ¦ -webkit-flex: 1 ¦ flex-grow: 123456789
+perspective: 0 ¦ perspective: 0 ¦ perspective: 0.5px ¦ -webkit-perspective: calc(2 * 50)
+! margin-inline: 1px ¦ ! -webkit-margin-end: auto ¦ margin-inline: inherit ¦ -webkit-margin-end: auto
+-webkit-flex-direction: column ¦ flex-direction: column ¦ quitar flex-flow ¦ -webkit-flex-direction: column ¦ flex-flow: column nowrap ¦ -webkit-flex-direction: column
+user-select: none ¦ user-select: none
+-webkit-transform: translate(10px, 0) ¦ -webkit-transform: rotate(0.5turn)
+-webkit-mask: none ¦ -webkit-mask-position: left 10px top ¦ -webkit-mask: url(a.png) ¦ -webkit-mask-position: 10px, left 5px top
+border-image-outset: 10px ¦ quitar border-image-outset
+overflow: visible ¦ overflow-x: scroll ¦ overflow: visible ¦ overflow-x: overlay
+! flex-grow: 1 ¦ -webkit-flex: 1 ¦ ! flex-basis: content ¦ flex-basis: auto ¦ flex-grow: 0.123456789
+-webkit-padding-start: 10px ¦ -webkit-padding-start: 10px ¦ -webkit-padding-start: 0
+-webkit-mask-position: center ¦ ! mask-origin: stroke-box
+clip-path: shape(from 0 0, line to calc(1em + 2%) 10px) content-box ¦ -webkit-clip-path: circle(farthest-side at 10px 20%)
+! padding-inline: 10% ¦ -webkit-padding-end: 10px ¦ flex-direction: column ¦ padding-inline-start: calc(-5px) ¦ padding-inline-start: 10% ¦ quitar padding-inline-start
+top: auto ¦ ! inset: 1px 1px 1px 1px ¦ top: calc(50% - 1em) ¦ top: 50%
+-webkit-flex-flow: column wrap ¦ -webkit-flex-flow: column wrap ¦ -webkit-flex-wrap: wrap
+-webkit-order: 1 ¦ ! -webkit-order: 1 ¦ -webkit-order: 1 ¦ -webkit-order: 1 ¦ ! -webkit-order: 1 ¦ quitar -webkit-order
+margin-inline: auto ¦ -webkit-margin-end: 0
+word-wrap: normal ¦ overflow-wrap: break-word ¦ word-wrap: normal ¦ word-wrap: normal ¦ ! word-wrap: break-word ¦ overflow-wrap: anywhere ¦ ! overflow-wrap: anywhere
+user-select: auto ¦ -webkit-user-select: all ¦ -webkit-user-select: text
+outline-width: thick ¦ outline-width: calc(-2.7px) ¦ outline: medium none
+-webkit-backface-visibility: visible ¦ -webkit-backface-visibility: visible ¦ quitar backface-visibility ¦ quitar -webkit-backface-visibility
+flex-wrap: wrap-reverse ¦ flex-wrap: wrap-reverse ¦ flex-flow: column wrap-reverse ¦ -webkit-flex-direction: column ¦ -webkit-flex-wrap: wrap
+-webkit-border-before: 1px solid red ¦ border-block: inherit
+overscroll-behavior-x: auto ¦ -webkit-align-self: center ¦ justify-self: safe left
+text-emphasis-style: open ¦ text-emphasis-style: "👍" ¦ text-emphasis-style: filled ¦ quitar text-emphasis-color ¦ ! text-emphasis-style: "xy" ¦ text-emphasis: dot
+contain-intrinsic-width: auto none ¦ ! contain-intrinsic-width: auto 10px ¦ contain-intrinsic-width: auto 10px
+quitar -webkit-background-clip ¦ background-clip: padding-box
+! border-top: medium none currentcolor ¦ border-width: 0 ¦ border-top-width: medium ¦ border-top: inherit ¦ border-top: initial
+flex-grow: sign(10%) ¦ -webkit-flex: 1 ¦ flex-basis: 0 ¦ -webkit-flex: 1 ¦ flex-shrink: 0 ¦ flex: 0 0 0 ¦ ! flex-basis: stretch
+text-box: trim-both cap alphabetic ¦ text-box-edge: text alphabetic ¦ text-box-trim: trim-start ¦ text-box-edge: ex text ¦ text-box-trim: trim-end
+margin-block: 1px 2px ¦ ! margin-block: auto ¦ margin-block: 1px ¦ margin-block: 1px 2px ¦ margin-block: inherit ¦ -webkit-margin-before: auto
+inset: 1px 2px 1px 2px ¦ inset: revert-layer ¦ ! top: 50% ¦ top: -10px ¦ inset: INHERIT ¦ top: 0
+padding-top: 0 ¦ padding-top: calc(-5px)
+white-space: preserve-breaks ¦ white-space-collapse: break-spaces ¦ white-space-collapse: preserve-breaks ¦ text-wrap-mode: wrap ¦ ! white-space-collapse: preserve-breaks
+-webkit-mask-position: center ¦ -webkit-mask: inherit ¦ -webkit-mask-position-x: left, 10px
+mask-composite: add ¦ mask-composite: exclude ¦ mask-composite: exclude ¦ -webkit-mask-composite: source-in
+-webkit-clip-path: rect(auto auto auto auto) ¦ quitar clip-path
+-webkit-user-select: text ¦ -webkit-user-select: all ¦ -webkit-user-select: none ¦ user-select: none
+flex: 0px ¦ flex-grow: 123456789 ¦ quitar flex ¦ flex-grow: calc(1em/1px) ¦ flex: 1
+mask-position: 10px 20px ¦ quitar mask ¦ -webkit-mask-position: center ¦ ! font-variant-position: normal ¦ mask: none
+overflow-x: clip ¦ overflow: hidden ¦ overflow: auto ¦ overflow: visible ¦ overflow: hidden visible ¦ overflow-y: clip ¦ overflow-x: auto
+-webkit-box-sizing: border-box ¦ box-sizing: border-box ¦ quitar -webkit-box-sizing ¦ -webkit-box-sizing: border-box ¦ box-sizing: border-box
+! flex-grow: sign(5) ¦ ! flex: 0 1 0 ¦ flex-shrink: 0 ¦ flex: 1 1 0 ¦ flex-basis: calc(50% - 10px) ¦ flex-shrink: 0 ¦ -webkit-flex-grow: 1
+quitar -webkit-hyphenate-character ¦ hyphenate-character: auto ¦ -webkit-hyphenate-character: auto ¦ -webkit-text-stroke-color: currentcolor ¦ position: sticky
+border-top-style: double ¦ align-items: last baseline ¦ place-items: center legacy
+! -webkit-shape-outside: margin-box ¦ shape-outside: circle(50%)
+text-box-trim: none ¦ ! text-box: trim-both cap alphabetic
+padding-inline: inherit ¦ ! -webkit-border-before: 1px solid red
+! clip-path: circle() ¦ clip-path: shape(from 0 0, arc to 10px 10px of 5px 6px)
+margin-top: unset ¦ tab-size: 8
+font-variant-emoji: emoji ¦ -webkit-transform: translatex(10px)
+margin-top: 10.3px ¦ quitar margin-top ¦ quitar margin
+-webkit-border-radius: 1em ¦ border-top-left-radius: 50%
+-webkit-text-stroke-width: 0.1px ¦ -webkit-text-stroke-width: 10.3px ¦ -webkit-text-stroke-width: medium ¦ top: 0 ¦ -webkit-text-stroke-color: currentcolor
+-webkit-mask-position-x: right 10% ¦ ! -webkit-mask-position-x: right 10px
+padding-inline-start: calc(5% - 10px) ¦ -webkit-padding-start: 0 ¦ padding-inline-start: calc(5% - 10px) ¦ -webkit-padding-start: 10px ¦ padding-inline-start: 0
+! justify-content: flex-start ¦ quitar place-content ¦ scroll-snap-type: none ¦ justify-content: unsafe center ¦ justify-content: safe left
+scroll-padding-left: 10px ¦ min-height: max-content
+scroll-margin: 0 0 0 0 ¦ scroll-margin: calc(1px + 1em) 2px ¦ scroll-margin: 1px 2px 1px 2px ¦ ! scroll-margin: unset
+transform-style: flat ¦ -webkit-transform-style: flat ¦ transform-style: preserve-3d
+clip-path: circle(50%) ¦ place-self: auto center
+border-block: 1px solid ¦ -webkit-border-before: 1px solid red
+quitar border-inline-style ¦ border-image-slice: fill 30
+font-synthesis-small-caps: auto ¦ font-synthesis-style: none ¦ font-synthesis-small-caps: none ¦ quitar font-synthesis-small-caps
+-webkit-flex: 1 ¦ flex-grow: calc(1em/1px)
+outline: red ¦ outline-color: currentcolor ¦ outline-style: solid ¦ outline-width: 1.5px ¦ ! outline-color: #1234 ¦ outline-style: outset
+-webkit-border-before: 1px solid red ¦ border-block-color: red ¦ border-block: thick double blue ¦ border-block-color: red ¦ place-content: first baseline
+-webkit-mask: url(a.png) center / contain no-repeat ¦ quitar mask-origin ¦ mask: linear-gradient(red, blue), url(b.png)
+border-top: 0 ¦ border-top: solid red
+place-items: safe center end ¦ padding-block: 0 ¦ justify-items: right ¦ -webkit-align-items: center
+-webkit-mask-size: cover ¦ mask: none ¦ -webkit-mask-size: 10px 20px ¦ mask: none ¦ ! -webkit-mask-size: cover
+quitar border ¦ border-top: inherit ¦ border-top: 0
+text-box-edge: cap alphabetic ¦ text-box-trim: trim-both
+-webkit-opacity: 0.5 ¦ quitar overflow-clip-margin
+-webkit-transition: opacity, transform ¦ transition-timing-function: ease-in, steps(2), cubic-bezier(0,0,0,0) ¦ transition: all 0s ease 0s
+border-block-color: red blue ¦ -webkit-border-before: 1px solid red ¦ quitar -webkit-border-before ¦ border-block: medium none currentcolor ¦ border-block: 1em solid
+! border-style: none ¦ border-top: 0 none ¦ border-top-width: 1px ¦ border-top: none 0 ¦ border-top-color: CanvasText
+flex-grow: calc(10% / 5%) ¦ ! -webkit-flex: 1 ¦ flex-grow: calc(0.5 + 0.1)
+-webkit-mask: url(a.png) ¦ mask-repeat: repeat
+order: 0 ¦ -webkit-order: 1 ¦ -webkit-order: 1
+! -webkit-align-self: center ¦ place-self: auto center ¦ ! -webkit-align-self: center ¦ place-self: center ¦ -webkit-align-self: center ¦ -webkit-align-self: center
+quitar outline-style ¦ outline-style: outset ¦ outline-style: double
+quitar -webkit-align-content ¦ -webkit-align-content: center ¦ place-content: center
+! -webkit-hyphenate-character: "abc" ¦ ! -webkit-hyphenate-character: auto
+-webkit-transition: ease 1s ¦ -webkit-transition: opacity 1s, transform 2s linear ¦ transition: inherit ¦ transition-delay: calc(100ms)
+border-block: medium ¦ ! border-block: 1px solid currentcolor ¦ inset-inline-start: 0 ¦ border-block: 1px ¦ quitar border-block
+-webkit-border-before: 1px solid red ¦ border-block-color: red blue
+border-block: initial ¦ border-block: 0 none ¦ -webkit-border-before: 1px solid red
+overscroll-behavior-x: none ¦ overscroll-behavior-x: contain ¦ overscroll-behavior: auto auto ¦ overscroll-behavior: auto
+! print-color-adjust: economy ¦ print-color-adjust: economy ¦ print-color-adjust: economy ¦ print-color-adjust: economy ¦ -webkit-print-color-adjust: economy
+! shape-outside: none ¦ -webkit-shape-outside: inset(10px)
+caret-shape: auto ¦ -webkit-text-emphasis: none
+quitar order ¦ quitar -webkit-order ¦ order: calc(1.6) ¦ quitar -webkit-order ¦ ! mask-mode: match-source ¦ order: calc(10% / 5%)
+-webkit-flex-flow: column wrap ¦ flex-wrap: nowrap ¦ flex-flow: initial ¦ -webkit-flex-wrap: wrap ¦ -webkit-flex-flow: column wrap ¦ quitar flex-wrap ¦ flex-flow: nowrap
+border: /* a */ inherit /* b */ ¦ border-top-color: red ¦ border: 0 ¦ border-color: red blue ¦ border-style: hidden ¦ border: (var(--foo)
+-webkit-align-items: center ¦ align-items: first baseline ¦ -webkit-align-items: center
+-webkit-margin-before: 10px ¦ margin-block: auto 1px ¦ margin-block: inherit ¦ -webkit-margin-before: auto ¦ ! -webkit-margin-before: 10px ¦ ! margin-block: -1px 2px
+mask: url(a.png) center / contain no-repeat ¦ ry: 10px ¦ quitar -webkit-mask ¦ mask: url(a.png) no-clip ¦ mask-size: 10px ¦ mask: alpha
+## Listas de distinto largo: al leer lo declarado faltan valores y en lo calculado se repiten los que hay.
+background-position-x: right ¦ background-position-y: 50%, 0% ¦ background-position: 1px, 2px ¦ background-position-x: right, 1px, 2px
+background: url(a), url(b) ¦ background-repeat: no-repeat ¦ background-size: 1px, 2px, 3px
+mask: url(a), url(b) ¦ mask-repeat: no-repeat ¦ mask-size: 1px, 2px, 3px
+transition: left 1s, right 2s ¦ transition-duration: 3s ¦ transition-delay: 1s, 2s, 3s
+animation: a 1s, b 2s ¦ animation-duration: 3s ¦ animation-delay: 1s, 2s, 3s
+animation: ease-in 1s reverse ¦ animation-duration: auto ¦ animation-delay: 2s ¦ animation-name: linear
+break-before: avoid-column ¦ -webkit-column-break-before: auto ¦ break-before: avoid-page ¦ page-break-before: left
+break-inside: avoid-column ¦ -webkit-column-break-inside: auto ¦ break-inside: avoid-page ¦ quitar page-break-inside

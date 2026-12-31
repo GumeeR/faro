@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>`document.all`: un objeto que se hace pasar por `undefined`</title>
+<script src="../registro.js"></script>
+<body><p id="uno">a</p><img name="dos">
+<script>
+const a = document.all;
+log(typeof a, !a, a ? 'sí' : 'no', a == null, a == undefined, null == a, a === undefined, a != null, a == a, a === document.all, a == false, a == 0);
+log(a ?? 'nada' === a, a?.length === undefined, (a || 'otro'), (a && 'otro') === a, !!a, Boolean(a), [a].filter(Boolean).length);
+log(Object.prototype.toString.call(a), a instanceof HTMLAllCollection, a.length === document.querySelectorAll('*').length, a[0].tagName, a.uno.id, a['dos'].name, a('uno') === uno, a.namedItem('dos').name, a.item(1).tagName, a.item('uno').id, a.nada, a.item('nada'));
+log([...a].slice(0, 3).map((e) => e.tagName).join(), 'uno' in a, Object(a) === a, typeof Object.create(a), String(a));
+let n = 0; while (a) { n++; break; } for (; a; ) { n++; break; } do { n++; } while (a);
+log(n, (() => { switch (undefined) { case a: return 'igual'; default: return 'no'; } })(), JSON.stringify({ a: 1 }), ((x = 'defecto') => x === a)(a), typeof (() => a)());
+</script>

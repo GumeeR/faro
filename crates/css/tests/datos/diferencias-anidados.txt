@@ -1,0 +1,2 @@
+# Reglas anidadas en las que Faro no contesta lo mismo que Chromium, y por qué.
+# selector de fuera<TAB>selector de dentro<TAB>motivo

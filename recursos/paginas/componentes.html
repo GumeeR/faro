@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadrante de guardias</title>
+<meta name="description" content="Aplicación reactiva con su propio DOM virtual, en JavaScript de hoy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a2a78'/%3E%3Cg fill='%23ffd0c2'%3E%3Crect x='6' y='7' width='9' height='8' rx='2'/%3E%3Crect x='17' y='17' width='9' height='8' rx='2'/%3E%3C/g%3E%3Cg fill='%23c5e4d8'%3E%3Crect x='17' y='7' width='9' height='8' rx='2'/%3E%3Crect x='6' y='17' width='9' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root { --fondo: #eceaf6; --tinta: #231b3d; --suave: #665f80; --linea: #d3cee6; --hoja: #fff; --fuerte: #3a2a78; --mal: #b3243f; color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2.5px solid var(--fuerte); outline-offset: 2px; }
+  h1, h2, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+
+  .aplicacion { display: grid; grid-template-columns: 268px minmax(0, 1fr); grid-template-areas: "barra barra" "gente semana" "gente avisos"; gap: 20px 26px; max-width: 1240px; margin: 0 auto; padding: 24px 28px 0; }
+  .barra { grid-area: barra; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; }
+  h1 { font-size: 31px; line-height: 1.05; letter-spacing: -.025em; font-weight: 750; }
+  .barra p { margin-top: 5px; color: var(--suave); }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .boton { min-height: 38px; padding: 0 14px; border: 1px solid #b9b1d6; border-radius: 9px; background: var(--hoja); }
+  .boton:hover:not(:disabled) { border-color: var(--fuerte); }
+  .boton:disabled { opacity: .45; cursor: default; }
+  .boton.principal { border-color: var(--fuerte); background: var(--fuerte); color: #fff; font-weight: 600; }
+  .boton.principal:hover:not(:disabled) { background: #4d3a99; }
+
+  /* ------------------------------------------------ tripulación */
+  .gente { grid-area: gente; align-self: start; }
+  .gente header, .avisos header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  h2 { font-size: 17px; line-height: 1.3; }
+  .gente select { height: 30px; padding: 0 5px; border: 1px solid #b9b1d6; border-radius: 7px; background: var(--hoja); font-size: 14px; }
+  .persona { position: relative; margin-bottom: 8px; border-radius: 11px; background: var(--hoja); box-shadow: 0 1px 2px rgba(48, 34, 96, .12); }
+  .persona > .escoger { display: grid; grid-template-columns: 38px 1fr; gap: 0 11px; align-items: center; width: 100%; padding: 10px 40px 11px 11px; border: 0; border-radius: inherit; background: none; text-align: left; }
+  .persona.elegida { box-shadow: 0 0 0 2.5px var(--fuerte); }
+  .inicial { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--c); color: var(--t); font-weight: 700; font-size: 17px; }
+  .persona strong { font-weight: 600; line-height: 1.25; }
+  .horas { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--suave); }
+  .horas::before { content: ""; flex: 1; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--t) calc(var(--h) * 1%), var(--linea) 0); opacity: .75; }
+  .pasada .horas { color: var(--mal); font-weight: 600; }
+  .quitar { position: absolute; top: 7px; right: 7px; width: 27px; height: 27px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--suave); font-size: 18px; line-height: 1; }
+  .quitar:hover { background: #fbe3e7; color: var(--mal); }
+  .enrolar { display: flex; gap: 7px; margin-top: 13px; }
+  .enrolar input { flex: 1; min-width: 0; height: 38px; padding: 0 11px; border: 1px solid #b9b1d6; border-radius: 9px; background: var(--hoja); }
+
+  /* ------------------------------------------------ la semana */
+  .semana { grid-area: semana; padding: 6px 12px 12px; border-radius: 15px; background: var(--hoja); box-shadow: 0 1px 3px rgba(48, 34, 96, .14); }
+  table { width: 100%; border-collapse: separate; border-spacing: 5px; table-layout: fixed; }
+  th { font-weight: 400; }
+  thead th { padding: 5px 0 1px; font-size: 14px; }
+  thead b { display: block; font-size: 20px; line-height: 1.1; font-weight: 700; }
+  col:first-child { width: 86px; }
+  tbody th { text-align: left; line-height: 1.25; font-size: 14px; color: var(--suave); }
+  tbody th b { display: block; color: var(--tinta); font-weight: 600; }
+  td { padding: 0; }
+  .casilla { position: relative; display: block; width: 100%; height: 54px; padding: 0 4px; border: 1.5px dashed var(--linea); border-radius: 9px; background: none; overflow: hidden; white-space: nowrap; font-weight: 600; font-size: 14px; }
+  .casilla:hover { border-color: var(--fuerte); }
+  .casilla.llena { border: 0; background: var(--c); color: var(--t); }
+  .casilla.llena:hover { box-shadow: inset 0 0 0 2px var(--t); }
+  .casilla.choca { box-shadow: inset 0 0 0 2.5px var(--mal); }
+  .casilla.choca::after { content: "!"; position: absolute; top: 5px; right: 5px; width: 17px; border-radius: 50%; background: var(--mal); color: #fff; font: 700 12px/17px system-ui, sans-serif; }
+
+  /* ------------------------------------------------ avisos y el recuento del último dibujado */
+  .abajo { grid-area: avisos; }
+  .avisos li { position: relative; padding: 5px 0 5px 27px; border-top: 1px solid var(--linea); }
+  .avisos li::before { content: "!"; position: absolute; left: 2px; top: 8px; width: 17px; border-radius: 50%; background: var(--mal); color: #fff; font: 700 12px/17px system-ui, sans-serif; text-align: center; }
+  .avisos .falta::before { content: ""; height: 17px; border: 1.5px dashed #948bb5; background: none; }
+  .avisos .bien::before { content: "✓"; background: #1f7a58; }
+  .taller { max-width: 1240px; margin: 22px auto 0; padding: 0 28px; }
+  .taller > div { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 26px; padding: 17px 20px 19px; border-radius: 15px; background: var(--tinta); color: #d9d3ee; }
+  .taller h2 { color: #fff; }
+  .taller p { margin-top: 4px; font-size: 13.5px; }
+  .cuentas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 0; }
+  .cuentas div { display: flex; flex-direction: column-reverse; }
+  .cuentas dd { margin: 0; font-size: 24px; line-height: 1.1; font-weight: 650; color: #fff; font-variant-numeric: tabular-nums; }
+  .cuentas dt { font-size: 13px; }
+  .registro { margin-top: 10px; padding-top: 8px; border-top: 1px solid #4a4068; font: 12.5px/1.5 Menlo, Consolas, monospace; color: #ffd0c2; min-height: 46px; }
+  .registro li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fin { max-width: 1240px; margin: 0 auto; padding: 15px 28px 30px; font-size: 14px; color: var(--suave); }
+  .fin a { color: var(--fuerte); }
+
+  @media (max-width: 900px) {
+    .aplicacion { grid-template-columns: minmax(0, 1fr); grid-template-areas: "barra" "gente" "semana" "avisos"; padding: 18px 16px 0; }
+    .tripulacion { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; }
+    .persona { margin: 0; }
+    .taller, .fin { padding-left: 16px; padding-right: 16px; }
+    .taller > div { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 27px; }
+    .semana { margin: 0 -8px; padding: 4px 4px 8px; }
+    table { border-spacing: 3px; }
+    col:first-child { width: 44px; }
+    tbody th b { display: none; }
+    tbody th { font-size: 12.5px; }
+    .resto { display: none; }
+    .casilla { height: 44px; font-size: 16px; }
+    .casilla.choca::after { top: 2px; right: 2px; width: 14px; font-size: 10px; line-height: 14px; }
+    .tripulacion { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .persona > .escoger { grid-template-columns: 30px 1fr; padding: 8px 26px 9px 8px; gap: 0 8px; }
+    .inicial { width: 30px; height: 30px; font-size: 15px; }
+    .apellido { display: none; }
+    .quitar { top: 3px; right: 2px; }
+    .cuentas { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<aside class="taller"><div>
+  <div><h2>Qué ha tocado el último cambio</h2><p>La página describe cómo debe quedar entera; la biblioteca compara y solo mueve en el documento lo que difiere.</p></div>
+  <div><dl class="cuentas" id="cuentas"></dl><ul class="registro" id="registro"></ul></div>
+</div></aside>
+<p class="fin">Biblioteca y aplicación caben en este archivo. Los datos son inventados y guardar no los envía a ninguna parte. <a href="inicio.html">Portada de Faro</a></p>
+
+<script type="module">
+// ================================================================== Cabo: estado reactivo, plantillas y DOM virtual
+
+// 1. Efectos: funciones que recuerdan qué han leído y se repiten cuando eso cambia.
+const cola = new Set();
+let volcado = null;
+
+class Efecto {
+  static #pila = [];
+  static get actual() { return Efecto.#pila.at(-1); }
+  #tarea; #fuentes = new Set(); #vivo = true;
+  pendiente = true;
+
+  constructor(tarea, { nivel = 0, alCambiar } = {}) {
+    this.#tarea = tarea;
+    this.nivel = nivel;
+    this.alCambiar = alCambiar ?? (() => { this.pendiente = true; cola.add(this); volcado ??= Promise.resolve().then(volcar); });
+  }
+  #soltar() { for (const lectores of this.#fuentes) lectores.delete(this); this.#fuentes.clear(); }
+  leer(lectores) { lectores.add(this); this.#fuentes.add(lectores); }
+  ejecutar() {
+    if (!this.#vivo) return undefined;
+    this.pendiente = false;
+    this.#soltar();
+    Efecto.#pila.push(this);
+    try { return this.#tarea(); } finally { Efecto.#pila.pop(); }
+  }
+  parar() { this.#vivo = false; this.#soltar(); cola.delete(this); }
+}
+
+function volcar() {
+  volcado = null;
+  medidas.empezar();
+  const tanda = [...cola].sort((a, b) => a.nivel - b.nivel);
+  cola.clear();
+  for (const efecto of tanda) if (efecto.pendiente) efecto.ejecutar();
+  medidas.terminar();
+}
+const efecto = (tarea) => { const e = new Efecto(tarea, { nivel: Infinity }); e.ejecutar(); return () => e.parar(); };
+
+// 2. Estado: un Proxy anota quién lee cada propiedad y avisa a quien toque al escribirla.
+const CLAVES = Symbol('claves'), CRUDO = Symbol('crudo');
+const envueltos = new WeakMap(), lecturas = new WeakMap();
+
+function lectoresDe(objeto, clave) {
+  let mapa = lecturas.get(objeto);
+  if (!mapa) lecturas.set(objeto, (mapa = new Map()));
+  if (!mapa.has(clave)) mapa.set(clave, new Set());
+  return mapa.get(clave);
+}
+const anotar = (objeto, clave) => Efecto.actual?.leer(lectoresDe(objeto, clave));
+const avisar = (objeto, ...claves) => { for (const c of claves) for (const e of [...lectoresDe(objeto, c)]) e.alCambiar(); };
+const envolvible = (v) => v !== null && typeof v === 'object' && [Object.prototype, Array.prototype].includes(Object.getPrototypeOf(v));
+
+function reactivo(objeto) {
+  if (envueltos.has(objeto)) return envueltos.get(objeto);
+  const apoderado = new Proxy(objeto, {
+    get(o, clave, receptor) {
+      if (clave === CRUDO) return o;
+      anotar(o, clave);
+      const valor = Reflect.get(o, clave, receptor);
+      return envolvible(valor) ? reactivo(valor) : valor;
+    },
+    set(o, clave, valor, receptor) {
+      const nueva = !Object.hasOwn(o, clave), antes = o[clave];
+      const hecho = Reflect.set(o, clave, valor?.[CRUDO] ?? valor, receptor?.[CRUDO] ?? receptor);
+      if (nueva) avisar(o, clave, CLAVES, 'length'); else if (!Object.is(antes, o[clave]) || clave === 'length') avisar(o, clave);
+      return hecho;
+    },
+    has(o, clave) { anotar(o, clave); return Reflect.has(o, clave); },
+    ownKeys(o) { anotar(o, CLAVES); return Reflect.ownKeys(o); },
+    deleteProperty(o, clave) { const estaba = Object.hasOwn(o, clave), hecho = Reflect.deleteProperty(o, clave); if (estaba) avisar(o, clave, CLAVES); return hecho; },
+  });
+  envueltos.set(objeto, apoderado);
+  return apoderado;
+}
+// Un valor que sale de otros: se calcula cuando alguien lo pide y se guarda hasta que algo de lo que leyó cambia.
+function calculado(formula) {
+  const yo = {};
+  let valor, viejo = true;
+  const e = new Efecto(formula, { alCambiar() { if (!viejo) { viejo = true; avisar(yo, 'valor'); } } });
+  return { get valor() { if (viejo) { valor = e.ejecutar(); viejo = false; } anotar(yo, 'valor'); return valor; } };
+}
+
+// 3. Plantillas: html`<p class=${c}>${texto}</p>`. Cada una se lee una sola vez y luego se rellena.
+const TEXTO = Symbol('texto');
+const FICHA = /<(?<cierre>\/)?(?<nombre>[\w-]+|\uE000\d+\uE001)(?<atributos>(?:[^<>"]|"[^"]*")*?)(?<vacia>\/)?>|(?<texto>[^<]+)/gy;
+const ATRIBUTO = /(?<clave>[\w-]+)(?:=(?:"(?<citado>[^"]*)"|(?<suelto>[^\s">]+)))?/g;
+const HUECO = /\uE000(\d+)\uE001/;
+const plantillas = new WeakMap();
+
+function leerPlantilla(trozos) {
+  const fuente = trozos.reduce((t, s, i) => `${t}\uE000${i - 1}\uE001${s}`);
+  const raiz = { hijos: [] }, abiertos = [raiz];
+  for (const { groups: g } of fuente.matchAll(FICHA)) {
+    if (g.texto !== undefined) {
+      const limpio = g.texto.replace(/^\s*\n\s*|\s*\n\s*$/g, '').replace(/\s+/g, ' ');
+      if (limpio) abiertos.at(-1).hijos.push(...limpio.split(HUECO).map((s, i) => (i % 2 ? Number(s) : s)).filter((s) => s !== ''));
+    } else if (g.cierre) abiertos.pop();
+    else {
+      const nodo = { nombre: g.nombre, atributos: [], hijos: [] };
+      for (const { groups: { clave, citado, suelto } } of g.atributos.matchAll(ATRIBUTO)) nodo.atributos.push([clave, (citado ?? suelto ?? '\uE000-1\uE001').split(HUECO)]);
+      abiertos.at(-1).hijos.push(nodo);
+      if (!g.vacia) abiertos.push(nodo);
+    }
+  }
+  return raiz.hijos;
+}
+const esHueco = (partes) => partes.length === 3 && partes[0] === '' && partes[2] === '';
+function rellenar(modelo, valores) {
+  if (typeof modelo === 'number') return valores[modelo];
+  if (typeof modelo === 'string') return modelo;
+  const { clave, ...props } = Object.fromEntries(modelo.atributos.map(([nombre, partes]) => [nombre, esHueco(partes) ? valores[partes[1]] : partes.length === 1 && partes[0].startsWith('\uE000') ? true : partes.map((p, i) => (i % 2 ? valores[p] : p)).join('')]));
+  const hueco = modelo.nombre.match(HUECO);
+  return { tipo: hueco ? valores[hueco[1]] : modelo.nombre, props, clave, hijos: aplanar(modelo.hijos.map((h) => rellenar(h, valores))) };
+}
+// Los hijos llevan siempre clave: la suya o su sitio. Los que no se ven dejan un texto vacío para no mover a los demás.
+function aplanar(hijos, prefijo = '') {
+  return hijos.flatMap((h, i) => {
+    if (Array.isArray(h)) return aplanar(h, `${prefijo}${i}/`);
+    const nodo = h?.tipo ? h : { tipo: TEXTO, texto: h == null || typeof h === 'boolean' ? '' : String(h) };
+    return { ...nodo, clave: prefijo + (nodo.clave ?? i) };
+  });
+}
+function html(trozos, ...valores) {
+  if (!plantillas.has(trozos)) plantillas.set(trozos, leerPlantilla(trozos));
+  const [raiz] = plantillas.get(trozos);
+  return rellenar(raiz, valores);
+}
+
+// 4. Componentes: una función que se ejecuta una vez y devuelve la que dibuja.
+class Instancia {
+  static #actual = null;
+  static actual() { if (!Instancia.#actual) throw new Error('Solo se puede llamar mientras se crea un componente'); return Instancia.#actual; }
+  #arbol; #efecto;
+  alEntrar = []; alSalir = [];
+
+  constructor(v, nivel) {
+    this.props = reactivo({ ...v.props });
+    this.nivel = nivel;
+    const anterior = Instancia.#actual;
+    Instancia.#actual = this;
+    let dibujar;
+    try { dibujar = v.tipo(this.props); } finally { Instancia.#actual = anterior; }
+    this.#efecto = new Efecto(() => this.#pintar(dibujar()), { nivel });
+    this.#efecto.ejecutar();
+    if (this.alEntrar.length) queueMicrotask(() => { for (const f of this.alEntrar) this.alSalir.push(f(this.nodo) ?? (() => {})); });
+  }
+  get nodo() { return nodoDe(this.#arbol); }
+  #pintar(nuevo) {
+    if (this.#arbol) parchear(this.#arbol, nuevo, this.nivel + 1); else crear(nuevo, this.nivel + 1);
+    this.#arbol = nuevo;
+  }
+  recibir(props) { Object.assign(this.props, props); if (this.#efecto.pendiente) this.#efecto.ejecutar(); }
+  quitar() { this.#efecto.parar(); for (const f of this.alSalir) f(); quitar(this.#arbol); }
+}
+const alMontar = (f) => { Instancia.actual().alEntrar.push(f); };
+
+// 5. El documento: crear, comparar y tocar lo mínimo.
+const medidas = {
+  oyentes: new Set(), cuentas: null, registro: [],
+  empezar() { this.cuentas = { comparados: 0, creados: 0, quitados: 0, movidos: 0, atributos: 0, textos: 0 }; this.registro = []; },
+  apuntar(que, detalle) { this.cuentas[que]++; if (detalle && this.registro.length < 200) this.registro.push(detalle); },
+  terminar() { for (const f of this.oyentes) f({ ...this.cuentas }, [...this.registro]); },
+};
+const nombreDe = (nodo) => (nodo.nodeType === 3 ? 'texto' : nodo.localName + (nodo.classList[0] ? `.${nodo.classList[0]}` : ''));
+const nodoDe = (v) => (v.instancia ? v.instancia.nodo : v.nodo);
+const oyentes = new WeakMap();
+const despachar = (ev) => oyentes.get(ev.currentTarget)?.get(ev.type)?.(ev);
+const PROPIEDADES = new Set(['value', 'checked', 'disabled', 'selected', 'hidden']);
+
+function ponerProp(nodo, clave, valor, contado) {
+  if (clave.startsWith('on')) {
+    const tipo = clave.slice(2);
+    if (!oyentes.has(nodo)) oyentes.set(nodo, new Map());
+    if (!oyentes.get(nodo).has(tipo)) nodo.addEventListener(tipo, despachar);
+    oyentes.get(nodo).set(tipo, valor);
+    return;
+  }
+  if (PROPIEDADES.has(clave)) nodo[clave] = valor ?? '';
+  else if (valor === false || valor == null) nodo.removeAttribute(clave);
+  else nodo.setAttribute(clave, valor === true ? '' : valor);
+  if (contado) medidas.apuntar('atributos', `${nombreDe(nodo)}: ${clave} = ${JSON.stringify(valor)}`);
+}
+function crear(v, nivel) {
+  medidas.cuentas.creados++;
+  if (v.tipo === TEXTO) return (v.nodo = document.createTextNode(v.texto));
+  if (typeof v.tipo === 'function') { v.instancia = new Instancia(v, nivel); return v.instancia.nodo; }
+  v.nodo = document.createElement(v.tipo);
+  for (const [clave, valor] of Object.entries(v.props)) ponerProp(v.nodo, clave, valor, false);
+  v.nodo.append(...v.hijos.map((h) => crear(h, nivel)));
+  return v.nodo;
+}
+function quitar(v) {
+  if (v.instancia) v.instancia.quitar();
+  else v.hijos?.forEach(quitar);
+}
+function parchear(antes, ahora, nivel) {
+  medidas.cuentas.comparados++;
+  if (antes.tipo !== ahora.tipo) { const viejo = nodoDe(antes); viejo.replaceWith(crear(ahora, nivel)); quitar(antes); return; }
+  if (antes.instancia) { ahora.instancia = antes.instancia; ahora.instancia.recibir(ahora.props); return; }
+  const nodo = (ahora.nodo = antes.nodo);
+  if (ahora.tipo === TEXTO) {
+    if (antes.texto !== ahora.texto) { nodo.data = ahora.texto; medidas.apuntar('textos', `texto: «${antes.texto}» pasa a «${ahora.texto}»`); }
+    return;
+  }
+  for (const clave of new Set([...Object.keys(antes.props), ...Object.keys(ahora.props)])) {
+    const valor = ahora.props[clave];
+    if (!Object.is(antes.props[clave], valor) || (clave === 'value' && nodo.value !== valor)) ponerProp(nodo, clave, valor, true);
+  }
+  parchearHijos(nodo, antes.hijos, ahora.hijos, nivel);
+}
+function parchearHijos(padre, antes, ahora, nivel) {
+  const sobran = new Map(antes.map((v, i) => [v.clave, i]));
+  const origen = ahora.map((v) => {
+    const i = sobran.get(v.clave);
+    if (i === undefined || antes[i].tipo !== v.tipo) { crear(v, nivel); return -1; }
+    sobran.delete(v.clave);
+    parchear(antes[i], v, nivel);
+    return i;
+  });
+  for (const i of sobran.values()) { const nodo = nodoDe(antes[i]); medidas.apuntar('quitados', `fuera ${nombreDe(nodo)}`); nodo.remove(); quitar(antes[i]); }
+  const quietos = new Set(crecientes(origen));
+  let siguiente = null;
+  for (let i = ahora.length - 1; i >= 0; i--) {
+    const nodo = nodoDe(ahora[i]);
+    if (origen[i] < 0) { padre.insertBefore(nodo, siguiente); medidas.registro.push(`nuevo ${nombreDe(nodo)}`); }
+    else if (!quietos.has(i)) { padre.insertBefore(nodo, siguiente); medidas.apuntar('movidos', `se mueve ${nombreDe(nodo)}`); }
+    siguiente = nodo;
+  }
+}
+// La subsucesión creciente más larga: los nodos que ya están en orden y no hace falta mover.
+function crecientes(serie) {
+  const finales = [], previo = new Array(serie.length).fill(-1);
+  serie.forEach((v, i) => {
+    if (v < 0) return;
+    let a = 0, b = finales.length;
+    while (a < b) { const m = (a + b) >> 1; if (serie[finales[m]] < v) a = m + 1; else b = m; }
+    if (a > 0) previo[i] = finales[a - 1];
+    finales[a] = i;
+  });
+  const camino = [];
+  for (let i = finales.at(-1) ?? -1; i >= 0; i = previo[i]) camino.unshift(i);
+  return camino;
+}
+function montar(componente, contenedor) {
+  medidas.empezar();
+  contenedor.replaceChildren(crear({ tipo: componente, props: {}, hijos: [] }, 1));
+  medidas.terminar();
+}
+
+globalThis.cabo = Object.freeze({ reactivo, calculado, efecto, html, montar, alMontar, alDibujar: (f) => medidas.oyentes.add(f) });
+</script>
+
+<script type="module">
+// ================================================================== El cuadrante, escrito con Cabo
+const { reactivo, calculado, efecto, html, montar, alMontar, alDibujar } = globalThis.cabo;
+
+const GUARDIAS = [['00–04', 'Media'], ['04–08', 'Alba'], ['08–12', 'Mañana'], ['12–16', 'Tarde'], ['16–20', 'Cuartillo'], ['20–24', 'Prima']];
+const DIAS = [['lun', 'lunes'], ['mar', 'martes'], ['mié', 'miércoles'], ['jue', 'jueves'], ['vie', 'viernes'], ['sáb', 'sábado'], ['dom', 'domingo']].map(([corto, largo], i) => ({ corto, largo, fecha: 16 + i }));
+const COLORES = ['#ffcfc0/#7d2a12', '#bfe3d5/#0e4a39', '#ffe09a/#5c4100', '#c8d5ff/#1d2f80', '#efc6ee/#6d1c6f', '#d8e6a2/#3d4a05', '#c0e5f2/#0c4557', '#e6d6c2/#513a1b'].map((c) => c.split('/'));
+const HORAS = 4, TOPE = 36, DESCANSO = 2;
+
+const persona = (id, nombre) => ({ id, nombre, color: (id - 1) % COLORES.length });
+const semanaInicial = 'NACBTN ACBTNA CCTNAC BTNA.. .NACBT ..CB.N ......'.replaceAll(' ', '');
+const almacen = reactivo({
+  gente: ['Nuria Valdés', 'Anselmo Rey', 'Candela Otero', 'Bruno Iriarte', 'Teo Marqués'].map((n, i) => persona(i + 1, n)),
+  turnos: [...semanaInicial].map((letra) => 'NACBT'.indexOf(letra) + 1 || null),
+  elegida: 1, orden: 'nombre', repartiendo: false, guardado: 'sí', atras: 0, adelante: 0,
+});
+
+// ------------------------------------------------ lo que se deduce del estado
+const porId = calculado(() => new Map(almacen.gente.map((p) => [p.id, p])));
+const horas = calculado(() => {
+  const suma = new Map(almacen.gente.map((p) => [p.id, 0]));
+  for (const id of almacen.turnos) if (id) suma.set(id, suma.get(id) + HORAS);
+  return suma;
+});
+// Dos guardias de la misma persona chocan si entre ellas no hay ocho horas de descanso.
+function* choques(turnos) {
+  for (const [i, id] of turnos.entries()) {
+    if (!id) continue;
+    for (let j = i + 1; j <= Math.min(i + DESCANSO, turnos.length - 1); j++) if (turnos[j] === id) yield [i, j, id];
+  }
+}
+const encontronazos = calculado(() => [...choques([...almacen.turnos])]);
+const chocan = calculado(() => new Set(encontronazos.valor.flatMap(([i, j]) => [i, j])));
+const orden = calculado(() => {
+  const criterio = { nombre: (a, b) => (a.nombre < b.nombre ? -1 : 1), horas: (a, b) => horas.valor.get(b.id) - horas.valor.get(a.id) || a.id - b.id }[almacen.orden];
+  return [...almacen.gente].sort(criterio);
+});
+
+// ------------------------------------------------ historia: fotos de lo que se puede deshacer
+class Historia {
+  #hechas = []; #deshechas = [];
+  static #foto() { return structuredClone({ gente: almacen.gente.map((p) => ({ ...p })), turnos: [...almacen.turnos], elegida: almacen.elegida }); }
+  #contar() { [almacen.atras, almacen.adelante] = [this.#hechas.length, this.#deshechas.length]; almacen.guardado = 'no'; }
+  apuntar() { this.#hechas.push(Historia.#foto()); if (this.#hechas.length > 60) this.#hechas.shift(); this.#deshechas = []; this.#contar(); }
+  #saltar(de, a) { const foto = de.pop(); if (!foto) return; a.push(Historia.#foto()); Object.assign(almacen, foto); this.#contar(); }
+  deshacer() { this.#saltar(this.#hechas, this.#deshechas); }
+  rehacer() { this.#saltar(this.#deshechas, this.#hechas); }
+}
+const historia = new Historia();
+const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
+
+// ------------------------------------------------ acciones
+function asignar(i) {
+  if (almacen.repartiendo || !almacen.elegida) return;
+  historia.apuntar();
+  almacen.turnos[i] = almacen.turnos[i] === almacen.elegida ? null : almacen.elegida;
+}
+function enrolar(nombre) {
+  historia.apuntar();
+  const id = Math.max(0, ...almacen.gente.map((p) => p.id)) + 1;
+  almacen.gente.push(persona(id, nombre));
+  almacen.elegida = id;
+}
+function licenciar(id) {
+  historia.apuntar();
+  almacen.gente = almacen.gente.filter((p) => p.id !== id);
+  almacen.turnos.forEach((quien, i) => { if (quien === id) almacen.turnos[i] = null; });
+  if (almacen.elegida === id) almacen.elegida = almacen.gente[0]?.id ?? null;
+}
+// El reparto va de hueco en hueco: quien lleve menos horas y haya descansado.
+async function* reparto() {
+  for (let i = 0; i < almacen.turnos.length; i++) {
+    if (almacen.turnos[i]) continue;
+    const cerca = new Set(almacen.turnos.slice(Math.max(0, i - DESCANSO), i + DESCANSO + 1));
+    const [mejor] = almacen.gente.filter((p) => !cerca.has(p.id)).sort((a, b) => horas.valor.get(a.id) - horas.valor.get(b.id) || a.id - b.id);
+    if (!mejor || horas.valor.get(mejor.id) >= TOPE) continue;
+    await pausa(45);
+    yield { i, id: mejor.id };
+  }
+}
+async function repartir() {
+  if (almacen.repartiendo) { almacen.repartiendo = false; return; }
+  historia.apuntar();
+  almacen.repartiendo = true;
+  for await (const { i, id } of reparto()) {
+    if (!almacen.repartiendo) break;
+    almacen.turnos[i] = id;
+  }
+  almacen.repartiendo = false;
+}
+async function guardar() {
+  almacen.guardado = 'guardando';
+  await pausa(500);
+  if (almacen.guardado === 'guardando') almacen.guardado = 'sí';
+}
+
+// ------------------------------------------------ componentes
+const colores = (p) => { const [c, t] = COLORES[p.color]; return `--c:${c};--t:${t}`; };
+
+const Persona = (props) => () => {
+  const p = porId.valor.get(props.id);
+  if (!p) return html`<li></li>`;
+  const h = horas.valor.get(p.id), [nombre, ...apellidos] = p.nombre.split(' '), si = almacen.elegida === p.id;
+  return html`
+    <li class=${`persona${si ? ' elegida' : ''}${h > TOPE ? ' pasada' : ''}`} style=${`${colores(p)};--h:${Math.min(100, Math.round((h / TOPE) * 100))}`}>
+      <button class="escoger" type="button" aria-pressed=${String(si)} onclick=${() => { almacen.elegida = p.id; }}>
+        <span class="inicial" aria-hidden="true">${nombre[0]}</span>
+        <strong>${nombre}<span class="apellido"> ${apellidos.join(' ')}</span></strong>
+        <span class="horas">${h} h</span>
+      </button>
+      <button class="quitar" type="button" aria-label=${`Quitar a ${p.nombre}`} onclick=${() => licenciar(p.id)}>×</button>
+    </li>`;
+};
+
+const Tripulacion = () => {
+  const local = reactivo({ nombre: '' });
+  const enviar = (ev) => { ev.preventDefault(); const n = local.nombre.trim(); if (n) { enrolar(n); local.nombre = ''; } };
+  return () => html`
+    <section class="gente">
+      <header>
+        <h2>Tripulación</h2>
+        <select aria-label="Ordenar" value=${almacen.orden} onchange=${(ev) => { almacen.orden = ev.target.value; }}>
+          <option value="nombre">por nombre</option>
+          <option value="horas">por horas</option>
+        </select>
+      </header>
+      <ul class="tripulacion">${orden.valor.map(({ id }) => html`<${Persona} clave=${id} id=${id} />`)}</ul>
+      <form class="enrolar" onsubmit=${enviar}>
+        <input aria-label="Nombre de la persona" placeholder="Nombre" maxlength="30" value=${local.nombre} oninput=${(ev) => { local.nombre = ev.target.value; }} />
+        <button class="boton" disabled=${!local.nombre.trim()}>Enrolar</button>
+      </form>
+    </section>`;
+};
+
+const Casilla = (props) => () => {
+  const p = porId.valor.get(almacen.turnos[props.i]), choca = chocan.valor.has(props.i);
+  const [guardia, dia] = [GUARDIAS[props.i % 6], DIAS[Math.floor(props.i / 6)]];
+  const nombre = p?.nombre.split(' ')[0] ?? '';
+  return html`
+    <button type="button" class=${`casilla${p ? ' llena' : ''}${choca ? ' choca' : ''}`} style=${p ? colores(p) : null} data-i=${props.i}
+      aria-label=${`${dia.largo}, ${guardia[1]}: ${p?.nombre ?? 'sin nadie'}`} onclick=${() => asignar(props.i)}>${nombre[0]}<span class="resto">${nombre.slice(1)}</span></button>`;
+};
+
+const Semana = () => {
+  const FLECHAS = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -6, ArrowRight: 6 };
+  const mover = (ev) => {
+    const paso = FLECHAS[ev.key], i = Number(ev.target.dataset.i);
+    if (!paso || Number.isNaN(i)) return;
+    ev.preventDefault();
+    ev.currentTarget.querySelector(`[data-i="${i + paso}"]`)?.focus();
+  };
+  return () => html`
+    <section class="semana">
+      <table onkeydown=${mover}>
+        <colgroup><col /><col span="7" /></colgroup>
+        <thead><tr><th></th>${DIAS.map((d) => html`<th scope="col" clave=${d.corto}><b>${d.fecha}</b>${d.corto}</th>`)}</tr></thead>
+        <tbody>${GUARDIAS.map(([tramo, nombre], g) => html`
+          <tr clave=${nombre}>
+            <th scope="row"><b>${nombre}</b>${tramo}</th>
+            ${DIAS.map((_, d) => html`<td clave=${d}><${Casilla} i=${d * 6 + g} /></td>`)}
+          </tr>`)}
+        </tbody>
+      </table>
+    </section>`;
+};
+
+const Avisos = () => {
+  const cuando = (i) => `${DIAS[Math.floor(i / 6)].largo} ${GUARDIAS[i % 6][0]}`;
+  return () => {
+    const quien = (id) => porId.valor.get(id)?.nombre.split(' ')[0];
+    const libres = almacen.turnos.filter((id) => !id).length;
+    const pasados = almacen.gente.filter((p) => horas.valor.get(p.id) > TOPE);
+    const lista = [
+      ...encontronazos.valor.map(([i, j, id]) => ['', `${i}-${j}`, `A ${quien(id)} le faltan horas de descanso: ${cuando(i)} y ${cuando(j)}.`]),
+      ...pasados.map((p) => ['', `h${p.id}`, `${quien(p.id)} pasa de ${TOPE} horas.`]),
+      ...(libres ? [['falta', 'libres', libres === 1 ? 'Queda una guardia sin nadie.' : `Quedan ${libres} guardias sin nadie.`]] : []),
+    ];
+    if (!lista.length) lista.push(['bien', 'bien', 'Todo cubierto y con sus descansos.']);
+    return html`
+      <section class="abajo avisos">
+        <header><h2>Por resolver</h2></header>
+        <ul>${lista.map(([clase, clave, texto]) => html`<li class=${clase} clave=${clave}>${texto}</li>`)}</ul>
+      </section>`;
+  };
+};
+
+const Barra = () => {
+  const ROTULO = { sí: 'Guardado', no: 'Guardar', guardando: 'Guardando…' };
+  return () => html`
+    <header class="barra">
+      <div><h1>Cuadrante de guardias</h1><p>Faro de Punta Centella, del 16 al 22 de noviembre. Elige a alguien y pulsa sus casillas.</p></div>
+      <div class="acciones">
+        <button class="boton" type="button" disabled=${!almacen.atras || almacen.repartiendo} onclick=${() => historia.deshacer()}>Deshacer</button>
+        <button class="boton" type="button" disabled=${!almacen.adelante || almacen.repartiendo} onclick=${() => historia.rehacer()}>Rehacer</button>
+        <button class="boton" type="button" id="repartir" onclick=${repartir}>${almacen.repartiendo ? 'Parar el reparto' : 'Repartir lo que falta'}</button>
+        <button class="boton principal" type="button" id="guardar" disabled=${almacen.guardado !== 'no'} onclick=${guardar}>${ROTULO[almacen.guardado]}</button>
+      </div>
+    </header>`;
+};
+
+const Aplicacion = () => {
+  alMontar(() => {
+    const atajo = (ev) => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z' && ev.target.localName !== 'input') { ev.preventDefault(); historia[ev.shiftKey ? 'rehacer' : 'deshacer'](); } };
+    addEventListener('keydown', atajo);
+    return () => removeEventListener('keydown', atajo);
+  });
+  return () => html`<main class="aplicacion"><${Barra} /><${Tripulacion} /><${Semana} /><${Avisos} /></main>`;
+};
+
+// ------------------------------------------------ el recuento se pinta a mano, para que no se cuente a sí mismo
+alDibujar((cuentas, registro) => {
+  const [dl, ul] = ['cuentas', 'registro'].map((id) => document.getElementById(id));
+  dl.replaceChildren(...Object.entries(cuentas).map(([que, n]) => {
+    const div = document.createElement('div');
+    for (const [etiqueta, texto] of [['dt', que], ['dd', n]]) div.appendChild(document.createElement(etiqueta)).textContent = texto;
+    return div;
+  }));
+  const lineas = registro.length > 2 ? [registro[0], `y ${registro.length - 1} operaciones más`] : registro.length ? registro : [cuentas.comparados ? 'El documento ya estaba como debía.' : 'Primer dibujado: está todo por crear.'];
+  ul.replaceChildren(...lineas.map((l) => Object.assign(document.createElement('li'), { textContent: l })));
+});
+montar(Aplicacion, document.getElementById('raiz'));
+efecto(() => { const n = encontronazos.valor.length; document.title = n ? `(${n}) Cuadrante de guardias` : 'Cuadrante de guardias'; });
+globalThis.cuadrante = { almacen, repartir, historia };
+</script>
+</body>
+</html>

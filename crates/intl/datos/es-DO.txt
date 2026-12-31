@@ -1,0 +1,51 @@
+[patterns]
+latn	#,##0.###|#,##0%|¤#,##0.00|¤#,##0.00;(¤#,##0.00)
+[currency]
+DOP	RD$|$||pesos dominicanos|peso dominicano
+USD	US$|$||dólares estadounidenses|dólar estadounidense
+[unit]
+day/narrow	{0}/d.|{0}d.
+month/narrow	{0}/m.|{0}m.
+second/short	{0}/s|{0} seg.
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+period/format/narrow	mediodía|día|mañana|||tarde||noche
+period/stand-alone/narrow	m.
+[field]
+day/long	Día
+dayperiod/long	a. m./p. m.
+era/long	Era
+minute/long	Minuto
+month/long	Mes
+quarter/long	Trimestre
+second/long	Segundo
+week/long	Semana
+weekday/long	Día de la semana
+year/long	Año
+[list]
+unit/narrow	{0} {1}|{0} {1}|{0} {1}|{0} y {1}
+unit/short	
+[language]
+bho	bhojpuri
+eu	euskera
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+tn	setswana
+wo	wolof
+zgh	tamazight marroquí estándar
+[region]
+BA	Bosnia y Herzegovina
+TL	Timor-Leste
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[available]
+yMMMd	d MMM 'de' y
+[place]
+clock	h
+plural	es
+region	DO

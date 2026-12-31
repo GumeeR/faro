@@ -1,0 +1,10 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|≃
+[calendar]
+ampm/wide	a.m.|p.m.
+month/format/abbreviated	jan.|fév.|mar.|avr.|mai|jui.|juil.|août|sept.|oct.|nov.|déc.
+month/stand-alone/abbreviated	jan.|fév.|mar.|avr.|mai|jui.|juil.|août|sept.|oct.|nov.|déc.
+[place]
+clock	H
+plural	fr
+region	MA

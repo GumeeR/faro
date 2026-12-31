@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Cuándo avisa slotchange</title><script src="../registro.js"></script>
+<div id=h><b slot=a>1</b></div><div id=k></div>
+<script>
+const pasa = () => new Promise((q) => setTimeout(q, 10)), r = h.attachShadow({ mode: 'open' });
+r.addEventListener('slotchange', (e) => log('  cambia', e.target.name || '-', e.target.assignedNodes().length, e.bubbles, e.cancelable, e.composed));
+prueba('al llenar la sombra', async () => { r.innerHTML = '<slot name=a></slot><slot></slot>'; log('síncrono'); await pasa(); });
+prueba('al añadir y quitar hijos', async () => { h.append('x', 'y'); await pasa(); h.lastChild.remove(); await pasa(); });
+prueba('al cambiar de ranura', async () => { h.querySelector('b').slot = ''; await pasa(); });
+prueba('un cambio de texto no cuenta', async () => { h.lastChild.data = 'otro'; h.querySelector('b').textContent = '2'; await pasa(); });
+prueba('varios cambios, un aviso', async () => { for (let i = 0; i < 5; i++) h.append(document.createElement('i')); await pasa(); });
+prueba('al cambiar el nombre de la ranura', async () => { r.querySelector('slot').name = 'z'; await pasa(); const i = h.querySelector('i'); i.slot = 'z'; await pasa(); log(i.assignedSlot.name, h.firstChild.assignedSlot?.name === ''); });
+prueba('con onslotchange y a mano', async () => { const m = k.attachShadow({ mode: 'open', slotAssignment: 'manual' }); m.innerHTML = '<slot></slot>'; k.append('t'); const s = m.firstChild; s.onslotchange = () => log('  a mano', s.assignedNodes().length); await pasa(); s.assign(k.firstChild); await pasa(); log(k.firstChild.assignedSlot === s); });
+</script>

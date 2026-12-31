@@ -1,0 +1,161 @@
+number 0 [1,{"a":[2]}]
+number 1 [
+ 1,
+ {
+  "a": [
+   2
+  ]
+ }
+]
+number 2 [
+  1,
+  {
+    "a": [
+      2
+    ]
+  }
+]
+number 10 [
+          1,
+          {
+                    "a": [
+                              2
+                    ]
+          }
+]
+number 11 [
+          1,
+          {
+                    "a": [
+                              2
+                    ]
+          }
+]
+number -3 [1,{"a":[2]}]
+number 2.9 [
+  1,
+  {
+    "a": [
+      2
+    ]
+  }
+]
+number NaN [1,{"a":[2]}]
+string  [1,{"a":[2]}]
+string -- [
+--1,
+--{
+----"a": [
+------2
+----]
+--}
+]
+string más de diez letras [
+más de die1,
+más de die{
+más de diemás de die"a": [
+más de diemás de diemás de die2
+más de diemás de die]
+más de die}
+]
+string 	 [
+	1,
+	{
+		"a": [
+			2
+		]
+	}
+]
+object null [1,{"a":[2]}]
+boolean true [1,{"a":[2]}]
+object [object Object] [1,{"a":[2]}]
+object 3 [
+   1,
+   {
+      "a": [
+         2
+      ]
+   }
+]
+object * [
+*1,
+*{
+**"a": [
+***2
+**]
+*}
+]
+undefined undefined [1,{"a":[2]}]
+{
+  "a": 1,
+  "list": [
+    1,
+    [],
+    {},
+    [
+      2,
+      {
+        "b": null
+      }
+    ]
+  ],
+  "empty": {},
+  "none": [],
+  "text": "x\ny",
+  "nested": {
+    "deep": {
+      "er": true
+    }
+  }
+}
+{
+. "a": 1,
+. "list": [
+. . 1,
+. . [],
+. . {},
+. . [
+. . . 2,
+. . . {
+. . . . "b": null
+. . . }
+. . ]
+. ],
+. "empty": {},
+. "none": [],
+. "text": "x\ny",
+. "nested": {
+. . "deep": {
+. . . "er": true
+. . }
+. }
+}
+[] {} [
+  []
+] [
+  {}
+]
+{} [
+  null
+]
+{"a":2,"b":1} {"c":{"d":5}} {"0":"cero","1":"uno","c":{"a":3},"a":2}
+{} {"a":2,"b":1,"1":"uno"}
+[{"a":2},{"a":2}] {"b":1} {"0":"cero","1":"uno","b":1,"a":2,"c":{"a":3,"b":4,"d":5}}
+{
+ "c": {
+  "a": 3
+ },
+ "a": 2
+}
+{"x":[5,"json de 1"]} [
+  [ 'string', '', 'object', 'object' ],
+  [ 'string', 'x', 'object', 'object' ],
+  [ 'string', '0', 'array', 'number' ],
+  [ 'string', '1', 'array', 'string' ],
+  [ 'string', 'y', 'object', 'number' ]
+]
+{"a":2,"b":[2,4]}
+{"cambiado":{"a":{"b":1}}}
+"x!" 5 undefined
+[1,null,3]
+[null]

@@ -1,0 +1,58 @@
+— de un valor a otro
+["width"] 100px 200px
+0 100px
+250 125px
+999 199.891px
+200px []
+— vuelta a mitad de camino
+175px
+250 0 175px
+187.5px
+875
+— cambio de rumbo a mitad de camino
+200px
+1000 200px
+100px
+— dos propiedades
+["opacity", "width"]
+opacity {delay: 500, direction: "normal", duration: 2000, easing: "ease-in", endDelay: 0, fill: "backwards", iterationStart: 0, iterations: 1}
+width {delay: 0, direction: "normal", duration: 1000, easing: "linear", endDelay: 0, fill: "backwards", iterationStart: 0, iterations: 1}
+175px 0.974015
+— todas
+["color", "margin-bottom", "margin-left", "margin-right", "margin-top"]
+rgb(50, 0, 0) 5px rgb(50, 0, 0) flex
+— una abreviada son varias
+["margin-bottom", "margin-left", "margin-right", "margin-top"]
+— sin tiempo no hay
+[] 7px
+— retardo negativo
+150px 0 -500
+— lo que no tiene término medio
+[]
+["text-align"]
+start
+right
+— variables
+["--n"]
+2.5 x
+— hacia y desde auto no
+[] 50px
+— la misma dos veces
+["width"] 3000
+— por su nombre lógico
+["width"]
+— si deja de nombrarse se corta
+["width"]
+[] 100px
+[]
+— cancelarla deja el valor final
+400px [] idle
+— lo recién llegado no parte de nada
+[] 10px
+["width"]
+0
+— fotogramas de una transición
+[{offset: 0, easing: "linear", composite: "auto", width: "400px", computedOffset: 0}, {offset: 1, easing: "linear", composite: "auto", width: "500px", computedOffset: 1}] {delay: 0, direction: "normal", duration: 1000, easing: "linear", endDelay: 0, fill: "backwards", iterationStart: 0, iterations: 1}
+true true <div#a>
+— tiempos y ritmos que cambian después
+1000

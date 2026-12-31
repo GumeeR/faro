@@ -1,0 +1,4 @@
+bien
+falla
+después sí, porque el fallo es asíncrono
+sin capturar: TypeError: durante la evaluación

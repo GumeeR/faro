@@ -1,0 +1,5 @@
+— pistas
+1 true hidden 2 <i>a</i> a
+null
+— errores
+TypeError NotFoundError

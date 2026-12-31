@@ -1,0 +1,40 @@
+<!-- ventana 600x300 --><!DOCTYPE html><meta charset=utf-8><style>body{margin:0}svg{display:block}</style>
+<svg width=600 height=300>
+<defs>
+<g id=s><rect x=10 y=10 width=60 height=60 rx=12 fill=#d33 /><circle cx=60 cy=60 r=25 fill=#36c fill-opacity=.7 /></g>
+<clipPath id=c1 clipPathUnits=objectBoundingBox><circle cx=.5 cy=.5 r=.5 /></clipPath>
+<clipPath id=c2 clip-path=url(#c1)><rect x=0 y=0 width=60 height=100 /><rect x=65 y=0 width=9 height=100 /></clipPath>
+<mask id=m1 x=0 y=0 width=1 height=1><rect width=100 height=100 fill=#fff /><circle cx=45 cy=45 r=20 fill=#555 /></mask>
+<filter id=blur><feGaussianBlur stdDeviation=3 /></filter>
+<filter id=lit><feGaussianBlur in=SourceAlpha stdDeviation=2 /><feSpecularLighting surfaceScale=4 specularConstant=1.2 specularExponent=12 lighting-color=#ffc><feDistantLight azimuth=235 elevation=50 /></feSpecularLighting><feComposite in2=SourceAlpha operator=in /><feComposite in=SourceGraphic operator=arithmetic k2=1 k3=1 /></filter>
+<filter id=img x=0 y=0 width=1 height=1><feImage href="../reemplazados/patron.png" preserveAspectRatio="xMinYMid slice"/></filter>
+<filter id=el x=0 y=0 width=1 height=1><feImage href=#tri /><feBlend in=SourceGraphic mode=screen /></filter>
+<path id=tri d="M0 0h50v50z" fill=#0a0 />
+<filter id=self><feImage href=#yo /></filter>
+<filter id=st x=0 y=0 width=1 height=1><feTurbulence x=10 y=10 width=30 height=30 baseFrequency=.06 stitchTiles=stitch numOctaves=2 /><feTile/></filter>
+<filter id=cr><feOffset dx=5 x=20 y=20 width=30 height=30 result=a /><feFlood flood-color=gold flood-opacity=.5 /><feComposite in2=a operator=out /></filter>
+<filter id=conv><feConvolveMatrix order="3 1" kernelMatrix="1 0 -1" bias=.5 preserveAlpha=true edgeMode=wrap /></filter>
+<filter id=emb><feConvolveMatrix order=3 kernelMatrix="-2 -1 0 -1 1 1 0 1 2" bias=.1 /></filter>
+<filter id=mz><feMorphology operator=dilate radius=0 /></filter>
+<filter id=mn><feMorphology operator=dilate radius="3 0"/></filter>
+<filter id=lum><feColorMatrix type=luminanceToAlpha /></filter>
+</defs>
+<g><use href=#s clip-path=url(#c1) /></g>
+<g transform="translate(100)"><use href=#s clip-path=url(#c2) /></g>
+<g transform="translate(200)"><use href=#s mask=url(#m1) /></g>
+<g transform="translate(300)"><g filter=url(#blur) clip-path=url(#c1)><use href=#s /></g></g>
+<g transform="translate(400)"><g filter=url(#blur) mask=url(#m1) opacity=.7><use href=#s /></g></g>
+<g transform="translate(500)"><g filter="url(#lit)"><use href=#s /></g></g>
+<g transform="translate(0 100)"><use href=#s filter=url(#img) /></g>
+<g transform="translate(100 100)"><use href=#s filter=url(#el) /></g>
+<g transform="translate(200 100)"><g id=yo filter=url(#self)><use href=#s /></g></g>
+<g transform="translate(300 100)"><use href=#s filter=url(#st) /></g>
+<g transform="translate(400 100)"><use href=#s filter=url(#cr) /></g>
+<g transform="translate(500 100)"><use href=#s filter=url(#conv) /></g>
+<g transform="translate(0 200)"><use href=#s filter=url(#emb) /></g>
+<g transform="translate(100 200)"><use href=#s filter=url(#mz) /></g>
+<g transform="translate(200 200)"><use href=#s filter=url(#mn) /></g>
+<g transform="translate(300 200)"><use href=#s filter=url(#lum) /></g>
+<g transform="translate(450 200) rotate(30) scale(.8)"><use href=#s filter=url(#lit) /></g>
+<g transform="translate(510 210) scale(1.7 .8)"><text y=40 font-size=30 fill=#249 filter="drop-shadow(2px 3px 1px #f60)" style="font-family:Arial">Eñe</text></g>
+</svg>

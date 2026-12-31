@@ -1,0 +1,25 @@
+[package]
+name = "faro-paint"
+description = "Del árbol de cajas a los píxeles: contextos de apilamiento y lista de dibujo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-base.workspace = true
+faro-dom.workspace = true
+faro-css.workspace = true
+faro-style.workspace = true
+faro-layout.workspace = true
+faro-font.workspace = true
+faro-gfx.workspace = true
+faro-image.workspace = true
+faro-svg.workspace = true
+
+[dev-dependencies]
+faro-html.workspace = true
+
+[lints]
+workspace = true

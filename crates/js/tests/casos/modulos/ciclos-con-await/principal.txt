@@ -1,0 +1,9 @@
+c: empieza
+c: termina
+b: empieza, c = C
+b: antes de tiempo ReferenceError
+b: termina
+a: empieza, b = B
+a: termina, desde b se ve A
+principal: A B C
+otra vez: A C

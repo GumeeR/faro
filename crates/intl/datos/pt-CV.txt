@@ -1,0 +1,16 @@
+[currency]
+CVE	​|||escudos cabo-verdianos|escudo cabo-verdiano
+PTE	|||escudos portugueses|escudo português
+[currency-pattern]
+CVE	#,##0.00 ¤|$| 
+PTE	
+[metazone]
+Azores	Hora __dos Açores|padrão |de verão 
+Europe_Central	Hora __da Europa Central|padrão |de verão 
+Europe_Eastern	Hora __da Europa Oriental|padrão |de verão 
+Europe_Western	Hora __da Europa Ocidental|padrão |de verão 
+[place]
+clock	H
+plural	it
+region	CV
+week	2|1

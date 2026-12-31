@@ -1,0 +1,92 @@
+[
+  'A',    undefined,
+  'B',    'bold',
+  '/',    'B',
+  'and',  undefined,
+  'CODE', 'coded',
+  '/',    'CODE',
+  ''
+]
+"" /a/ [""]
+"" /(?:)/ []
+"" /$/ []
+"abc" /(?:)/ ["a","b","c"]
+"abc" /(?=b)/ ["a","bc"]
+"abc" /$/ ["abc"]
+"abc" /^/ ["abc"]
+"abc" /c/ ["ab",""]
+"abc" /a/ ["","bc"]
+"abc" /abc/ ["",""]
+"a1b2" /\d/ ["a","b",""]
+"a1b2" /(\d)/ ["a","1","b","2",""]
+"a1b2" /(\d)|(x)/ ["a","1",null,"b","2",null,""]
+"aaa" /a*?/ ["a","a","a"]
+"aaa" /a*/ ["",""]
+"aXbxc" /x/i ["a","b","c"]
+"a\nb\r\nc" /\r?\n/ ["a","b","c"]
+"abc" /b/y ["a","c"]
+"ab,c" /,/y ["ab","c"]
+"a,b,c" /,/g ["a","b","c"]
+"💩a💩" /(?:)/ ["\ud83d","\udca9","a","\ud83d","\udca9"]
+"💩a💩" /(?:)/u ["💩","a","💩"]
+"test" /(?:)/ ["t","e","s","t"]
+"  a  b " /\s*/ ["","a","b",""]
+"ab" /(?<=a)/ ["a","b"]
+"aab" /(?<=(a))/ ["a","a","a","a","b"]
+undefined [
+  'a', '1', 'b',
+  '2', 'c', '3',
+  ''
+]
+0 []
+1 [ 'a' ]
+2 [ 'a', '1' ]
+3 [ 'a', '1', 'b' ]
+4 [ 'a', '1', 'b', '2' ]
+100 [
+  'a', '1', 'b',
+  '2', 'c', '3',
+  ''
+]
+-1 [
+  'a', '1', 'b',
+  '2', 'c', '3',
+  ''
+]
+1.9 [ 'a' ]
+NaN []
+null []
+2 [ 'a', '1' ]
+4294967297 [ 'a' ]
+4294967296 []
+límite que lanza límite
+límite que cambia [ 'a', 'b;c' ]
+límite símbolo TypeError: Cannot convert a Symbol value to a number
+2 -1 0 1 1 -1 1 1
+[ '', index: 0, input: 'abc', groups: undefined ] null [ 'a', index: 0, input: 'a.c', groups: undefined ] null null [ 'a1', '1', index: 0, input: 'a1a2', groups: undefined ] [ 'a1', 'a2' ] 0
+match con objeto [ '[', index: 1, input: 'a[b', groups: undefined ]
+match mal SyntaxError: Invalid regular expression: /[/: Unterminated character class
+search mal SyntaxError: Invalid regular expression: /(?/: Invalid group
+matchAll mal SyntaxError: Invalid regular expression: /*/g: Nothing to repeat
+Object [RegExp String Iterator] {} [object RegExp String Iterator] true {
+  value: [
+    'a1',
+    'a',
+    '1',
+    index: 0,
+    input: 'a1b22',
+    groups: [Object: null prototype] { n: '1' }
+  ],
+  done: false
+} 22 { value: undefined, done: true } { value: undefined, done: true }
+[ '11', '23' ] 2 10
+matchAll sin g TypeError: String.prototype.matchAll called with a non-global RegExp argument
+matchAll directo sin g 1
+matchAll marcas nulas TypeError: The .flags property of the argument to String.prototype.matchAll cannot be null or undefined
+matchAll cambia el original 3
+[ 'next' ] 0 next true
+next ajeno TypeError: Method %RegExpStringIterator%.prototype.next called on incompatible receiver [object Array Iterator]
+next cambiado 0
+k1 v1 0
+k2 v2 6
+[ 1, 3 ] [ 1 ]

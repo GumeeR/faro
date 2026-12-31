@@ -1,0 +1,16 @@
+[package]
+name = "faro-style"
+description = "Resolución de estilos de un documento: cascada sobre el DOM, animaciones y transiciones"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-base.workspace = true
+faro-css.workspace = true
+faro-dom.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+const t=(f)=>{try{return f()}catch(e){return e.name+': '+e.message}};
+const T=(...fs)=>fs.forEach(f=>console.log(String(f).slice(4),'=>',t(f)));
+const i32=new Int32Array(4), si=new Int32Array(new SharedArrayBuffer(16)), b64=new BigInt64Array(2);
+T(()=>new Uint8Array(4).fill(1,undefined,2),()=>new Uint8Array(4).fill(1,1,undefined),
+()=>Atomics.add(i32,0,5),()=>Atomics.add(i32,4,5),()=>Atomics.add(i32,-1,5),()=>Atomics.add(new Float64Array(1),0,5),()=>Atomics.add(new Uint8ClampedArray(1),0,5),()=>Atomics.add({},0,5),()=>Atomics.load([],0),()=>Atomics.add(b64,0,5),()=>Atomics.add(b64,0,5n),()=>Atomics.add(i32,0,5n),()=>Atomics.store(i32,0,3.7),()=>Atomics.store(i32,0,-0),()=>Atomics.store(new Uint8Array(1),0,300),()=>Atomics.load(i32,'0'),()=>Atomics.load(i32,'x'),()=>Atomics.load(i32,1.5),()=>Atomics.exchange(i32,0,9),()=>Atomics.compareExchange(i32,0,9,10),()=>Atomics.compareExchange(new Uint8Array(1),0,256,10),()=>Atomics.isLockFree(1)+','+Atomics.isLockFree(2)+Atomics.isLockFree(3)+Atomics.isLockFree(4)+Atomics.isLockFree(8),
+()=>Atomics.wait(i32,0,0,0),()=>Atomics.wait(new Int16Array(1),0,0,0),()=>Atomics.wait(si,9,0,0),()=>Atomics.notify(i32,0),()=>Atomics.notify(si,0),()=>Atomics.notify(si,0,-3),()=>Atomics.notify(new Uint8Array(1),0),()=>Atomics.notify(si,9),()=>Atomics.waitAsync(i32,0,0,0),()=>Atomics.waitAsync(si,0,1,0),()=>Atomics.waitAsync(si,0,0,0),()=>Atomics.pause(),()=>Atomics.pause(1),()=>Atomics.pause('1'),()=>Atomics.pause(1.5),()=>Atomics.pause(-1),
+()=>{const u=new Uint8Array(1);u.buffer.transfer();return Atomics.load(u,0)},()=>{const u=new Uint8Array(1);return Atomics.store(u,0,{valueOf(){u.buffer.transfer();return 1}})},
+);

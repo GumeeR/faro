@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Dos marcos que se pasan el foco</title><script src="../registro.js"></script>
+<input id=a><iframe id=f srcdoc='<input id=b>'></iframe>
+<script>
+const done = registro.espera(); let n = 0;
+onload = () => { const w = f.contentWindow; onfocus = () => { n++; w.focus(); }; w.onfocus = () => { n++; focus(); }; w.focus(); setTimeout(() => { onfocus = w.onfocus = null; log('sigue vivo'); done(); }, 100); };
+</script>

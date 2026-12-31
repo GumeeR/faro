@@ -1,0 +1,103 @@
+transform	none	none
+transform	translate(10px)	matrix(1, 0, 0, 1, 10, 0)
+transform	translate(10px, 20px)	matrix(1, 0, 0, 1, 10, 20)
+transform	translate(10px, 0)	matrix(1, 0, 0, 1, 10, 0)
+transform	translate(50%, -50%)	matrix(1, 0, 0, 1, 60, -40)
+transform	translate(calc(50% + 1px), 0)	matrix(1, 0, 0, 1, 61, 0)
+transform	translateX(10px)	matrix(1, 0, 0, 1, 10, 0)
+transform	translatex(10px)	matrix(1, 0, 0, 1, 10, 0)
+transform	translateX(10%)	matrix(1, 0, 0, 1, 12, 0)
+transform	translateY(1em)	matrix(1, 0, 0, 1, 0, 20)
+transform	translateZ(10px)	matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 10, 1)
+transform	translate3d(1px, 2px, 3px)	matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 2, 3, 1)
+transform	translate3d(1px, 2%, 3px)	matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1.6, 3, 1)
+transform	scale(2)	matrix(2, 0, 0, 2, 0, 0)
+transform	scale(2, 3)	matrix(2, 0, 0, 3, 0, 0)
+transform	scale(2, 2)	matrix(2, 0, 0, 2, 0, 0)
+transform	scale(200%)	matrix(2, 0, 0, 2, 0, 0)
+transform	scale(-1, 0.5)	matrix(-1, 0, 0, 0.5, 0, 0)
+transform	scaleX(2)	matrix(2, 0, 0, 1, 0, 0)
+transform	scaleY(0)	matrix(1, 0, 0, 0, 0, 0)
+transform	scaleZ(3)	matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1)
+transform	scale3d(1, 2, 3)	matrix3d(1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1)
+transform	rotate(45deg)	matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)
+transform	rotate(0)	matrix(1, 0, 0, 1, 0, 0)
+transform	rotate(0.5turn)	matrix(-1, 0, 0, -1, 0, 0)
+transform	rotate(1rad)	matrix(0.540302, 0.841471, -0.841471, 0.540302, 0, 0)
+transform	rotate(calc(1turn / 8))	matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)
+transform	rotateX(45deg)	matrix3d(1, 0, 0, 0, 0, 0.707107, 0.707107, 0, 0, -0.707107, 0.707107, 0, 0, 0, 0, 1)
+transform	rotateY(45deg)	matrix3d(0.707107, 0, -0.707107, 0, 0, 1, 0, 0, 0.707107, 0, 0.707107, 0, 0, 0, 0, 1)
+transform	rotateZ(45deg)	matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)
+transform	rotate3d(1, 1, 1, 45deg)	matrix3d(0.804738, 0.505879, -0.310617, 0, -0.310617, 0.804738, 0.505879, 0, 0.505879, -0.310617, 0.804738, 0, 0, 0, 0, 1)
+transform	rotate3d(0, 0, 0, 45deg)	matrix(1, 0, 0, 1, 0, 0)
+transform	skew(10deg)	matrix(1, 0, 0.176327, 1, 0, 0)
+transform	skew(10deg, 20deg)	matrix(1, 0.36397, 0.176327, 1, 0, 0)
+transform	skew(10deg, 0)	matrix(1, 0, 0.176327, 1, 0, 0)
+transform	skewX(10deg)	matrix(1, 0, 0.176327, 1, 0, 0)
+transform	skewY(20deg)	matrix(1, 0.36397, 0, 1, 0, 0)
+transform	matrix(1, 2, 3, 4, 5, 6)	matrix(1, 2, 3, 4, 5, 6)
+transform	matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 10, 20, 30, 1)	matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 10, 20, 30, 1)
+transform	perspective(100px)	matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -0.01, 0, 0, 0, 1)
+transform	perspective(none)	matrix(1, 0, 0, 1, 0, 0)
+transform	perspective(0)	matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -1, 0, 0, 0, 1)
+transform	perspective(500px) rotateY(45deg)	matrix3d(0.707107, 0, -0.707107, 0.00141421, 0, 1, 0, 0, 0.707107, 0, 0.707107, -0.00141421, 0, 0, 0, 1)
+transform	translate(10px) rotate(45deg) scale(2)	matrix(1.41421, 1.41421, -1.41421, 1.41421, 10, 0)
+transform	rotate(45deg) translate(10px)	matrix(0.707107, 0.707107, -0.707107, 0.707107, 7.07107, 7.07107)
+transform	translate(10px)rotate(45deg)	matrix(0.707107, 0.707107, -0.707107, 0.707107, 10, 0)
+transform	scale(1.5) translate3d(0, 0, 0)	matrix(1.5, 0, 0, 1.5, 0, 0)
+transform	rotate(90deg)	matrix(0, 1, -1, 0, 0, 0)
+transform	rotate(180deg)	matrix(-1, 0, 0, -1, 0, 0)
+transform	rotate(33.333deg) scale(1.23456789)	matrix(1.03147, 0.6784, -0.6784, 1.03147, 0, 0)
+transform	scale(0)	matrix(0, 0, 0, 0, 0, 0)
+transform	translate(1e10px)	matrix(1, 0, 0, 1, 3.35544e+07, 0)
+transform	translate(1cm)	matrix(1, 0, 0, 1, 37.7953, 0)
+transform	TRANSLATE(1PX)	matrix(1, 0, 0, 1, 1, 0)
+transform-origin	center	60px 40px
+transform-origin	left	0px 40px
+transform-origin	top	60px 0px
+transform-origin	top left	0px 0px
+transform-origin	left top	0px 0px
+transform-origin	10px 20px	10px 20px
+transform-origin	10px 20px 30px	10px 20px 30px
+transform-origin	50% 50%	60px 40px
+transform-origin	50% 50% 0	60px 40px
+transform-origin	left 10px	0px 10px
+transform-origin	10px	10px 40px
+transform-origin	right bottom 5px	120px 80px 5px
+transform-origin	0 0	0px 0px
+transform-origin	1em 2em	20px 40px
+perspective-origin	center	60px 40px
+perspective-origin	left	0px 40px
+perspective-origin	10px 20px	10px 20px
+perspective-origin	top left	0px 0px
+perspective-origin	50%	60px 40px
+transform	initial	none
+transform	inherit	none
+transform	unset	none
+transform	revert	none
+transform	revert-layer	none
+transform	revert-rule	none
+transform	INITIAL	none
+transform	 inherit 	none
+transform	inherit!important	none
+transform	/* a */ inherit /* b */	none
+transform	var(--foo)	none
+transform	VAR(--foo)	none
+transform	var(--foo, red)	none
+transform	var(--foo,)	none
+transform	var( --foo )	none
+transform	var(--foo, var(--bar, 1px))	none
+transform	var(--foo) var(--bar)	none
+transform	1px var(--foo)	none
+transform	calc(var(--foo) * 1px)	none
+transform	env(foo)	none
+transform	env(safe-area-inset-top)	none
+transform	env(safe-area-inset-top, 10px)	none
+transform	rgb(var(--foo))	none
+transform	foo(var(--foo))	none
+transform	(var(--foo)	none
+transform	[var(--foo)	none
+transform	{var(--foo)}	none
+transform	var(--foo) !important	none
+transform	attr(data-x)	none
+transform	if(style(--a: 1): red; else: blue)	none

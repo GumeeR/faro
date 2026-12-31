@@ -1,0 +1,2640 @@
+#data
+<svg></svg>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+
+#data
+<svg></svg><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <!-- [CDATA[a]] -->
+
+#data
+<!DOCTYPE html><body><svg></svg>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+
+#data
+<!DOCTYPE html><body><select><svg></svg></select>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <select>
+|       <svg svg>
+
+#data
+<!DOCTYPE html><body><select><option><svg></svg></option></select>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <select>
+|       <option>
+|         <svg svg>
+
+#data
+<!DOCTYPE html><body><table><svg></svg></table>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <table>
+
+#data
+<!DOCTYPE html><body><table><svg><g>foo</g></svg></table>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         "foo"
+|     <table>
+
+#data
+<!DOCTYPE html><body><table><svg><g>foo</g><g>bar</g></svg></table>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         "foo"
+|       <svg g>
+|         "bar"
+|     <table>
+
+#data
+<!DOCTYPE html><body><table><tbody><svg><g>foo</g><g>bar</g></svg></tbody></table>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         "foo"
+|       <svg g>
+|         "bar"
+|     <table>
+|       <tbody>
+
+#data
+<!DOCTYPE html><body><table><tbody><tr><svg><g>foo</g><g>bar</g></svg></tr></tbody></table>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         "foo"
+|       <svg g>
+|         "bar"
+|     <table>
+|       <tbody>
+|         <tr>
+
+#data
+<!DOCTYPE html><body><table><tbody><tr><td><svg><g>foo</g><g>bar</g></svg></td></tr></tbody></table>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <svg svg>
+|               <svg g>
+|                 "foo"
+|               <svg g>
+|                 "bar"
+
+#data
+<!DOCTYPE html><body><table><caption><svg><g>foo</g><g>bar</g></svg><p>baz</caption></table><p>quux
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <caption>
+|         <svg svg>
+|           <svg g>
+|             "foo"
+|           <svg g>
+|             "bar"
+|         <p>
+|           "baz"
+|     <p>
+|       "quux"
+
+#data
+<!DOCTYPE html><body><table><caption><svg><g>foo</g><g>bar</g>baz</table><p>quux
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <caption>
+|         <svg svg>
+|           <svg g>
+|             "foo"
+|           <svg g>
+|             "bar"
+|           "baz"
+|     <p>
+|       "quux"
+
+#data
+<!DOCTYPE html><body><table><colgroup><svg><g>foo</g><g>bar</g><p>baz</table><p>quux
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         "foo"
+|       <svg g>
+|         "bar"
+|     <p>
+|       "baz"
+|     <table>
+|       <colgroup>
+|     <p>
+|       "quux"
+
+#data
+<!DOCTYPE html><body><table><tr><td><select><svg><g>foo</g><g>bar</g><p>baz</table><p>quux
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <select>
+|               <svg svg>
+|                 <svg g>
+|                   "foo"
+|                 <svg g>
+|                   "bar"
+|               <p>
+|                 "baz"
+|     <p>
+|       "quux"
+
+#data
+<!DOCTYPE html><body></body></html><svg><g>foo</g><g>bar</g><p>baz
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         "foo"
+|       <svg g>
+|         "bar"
+|     <p>
+|       "baz"
+
+#data
+<!DOCTYPE html><frameset><svg><g></g><g></g><p><span>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <frameset>
+
+#data
+<!DOCTYPE html><frameset></frameset><svg><g></g><g></g><p><span>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <frameset>
+
+#data
+<!DOCTYPE html><body xlink:href=foo><svg xlink:href=foo></svg>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     xlink:href="foo"
+|     <svg svg>
+|       xlink href="foo"
+
+#data
+<!DOCTYPE html><body xlink:href=foo xml:lang=en><svg><g xml:lang=en xlink:href=foo></g></svg>
+#document
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     xlink:href="foo"
+|     xml:lang="en"
+|     <svg svg>
+|       <svg g>
+|         xlink href="foo"
+|         xml lang="en"
+
+#data
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       xmlns xlink="http://www.w3.org/1999/xlink"
+|       xmlns xmlns="http://www.w3.org/2000/svg"
+
+#data
+<svg xml:base=a xml:space=b xml:foo=c xlink:foo=d xmlns:foo=e xmlns:xlink=f>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       xlink:foo="d"
+|       xml space="b"
+|       xml:base="a"
+|       xml:foo="c"
+|       xmlns xlink="f"
+|       xmlns:foo="e"
+
+#data
+<svg xlink:actuate=1 xlink:arcrole=2 xlink:role=3 xlink:show=4 xlink:title=5 xlink:type=6 xlink:href=7>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       xlink actuate="1"
+|       xlink arcrole="2"
+|       xlink href="7"
+|       xlink role="3"
+|       xlink show="4"
+|       xlink title="5"
+|       xlink type="6"
+
+#data
+<svg XLINK:HREF=a XML:LANG=b>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       xlink href="a"
+|       xml lang="b"
+
+#data
+<math xlink:href=a definitionurl=b DEFINITIONURL=c>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       definitionURL="b"
+|       xlink href="a"
+
+#data
+<svg definitionurl=b>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       definitionurl="b"
+
+#data
+<math viewbox=a>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       viewbox="a"
+
+#data
+<svg viewbox=a VIEWBOX=b>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       viewBox="a"
+
+#data
+<svg attributename=1 attributetype=2 basefrequency=3 baseprofile=4 calcmode=5 clippathunits=6 diffuseconstant=7 edgemode=8 filterunits=9 glyphref=10 gradienttransform=11 gradientunits=12>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       attributeName="1"
+|       attributeType="2"
+|       baseFrequency="3"
+|       baseProfile="4"
+|       calcMode="5"
+|       clipPathUnits="6"
+|       diffuseConstant="7"
+|       edgeMode="8"
+|       filterUnits="9"
+|       glyphRef="10"
+|       gradientTransform="11"
+|       gradientUnits="12"
+
+#data
+<svg kernelmatrix=1 kernelunitlength=2 keypoints=3 keysplines=4 keytimes=5 lengthadjust=6 limitingconeangle=7 markerheight=8 markerunits=9 markerwidth=10 maskcontentunits=11 maskunits=12>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       kernelMatrix="1"
+|       kernelUnitLength="2"
+|       keyPoints="3"
+|       keySplines="4"
+|       keyTimes="5"
+|       lengthAdjust="6"
+|       limitingConeAngle="7"
+|       markerHeight="8"
+|       markerUnits="9"
+|       markerWidth="10"
+|       maskContentUnits="11"
+|       maskUnits="12"
+
+#data
+<svg numoctaves=1 pathlength=2 patterncontentunits=3 patterntransform=4 patternunits=5 pointsatx=6 pointsaty=7 pointsatz=8 preservealpha=9 preserveaspectratio=10 primitiveunits=11 refx=12 refy=13>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       numOctaves="1"
+|       pathLength="2"
+|       patternContentUnits="3"
+|       patternTransform="4"
+|       patternUnits="5"
+|       pointsAtX="6"
+|       pointsAtY="7"
+|       pointsAtZ="8"
+|       preserveAlpha="9"
+|       preserveAspectRatio="10"
+|       primitiveUnits="11"
+|       refX="12"
+|       refY="13"
+
+#data
+<svg repeatcount=1 repeatdur=2 requiredextensions=3 requiredfeatures=4 specularconstant=5 specularexponent=6 spreadmethod=7 startoffset=8 stddeviation=9 stitchtiles=10 surfacescale=11 systemlanguage=12 tablevalues=13 targetx=14 targety=15 textlength=16 viewtarget=17 xchannelselector=18 ychannelselector=19 zoomandpan=20 contentscripttype=21 contentstyletype=22 externalresourcesrequired=23 filterres=24>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       contentscripttype="21"
+|       contentstyletype="22"
+|       externalresourcesrequired="23"
+|       filterres="24"
+|       repeatCount="1"
+|       repeatDur="2"
+|       requiredExtensions="3"
+|       requiredFeatures="4"
+|       specularConstant="5"
+|       specularExponent="6"
+|       spreadMethod="7"
+|       startOffset="8"
+|       stdDeviation="9"
+|       stitchTiles="10"
+|       surfaceScale="11"
+|       systemLanguage="12"
+|       tableValues="13"
+|       targetX="14"
+|       targetY="15"
+|       textLength="16"
+|       viewTarget="17"
+|       xChannelSelector="18"
+|       yChannelSelector="19"
+|       zoomAndPan="20"
+
+#data
+<svg><altglyph/><altglyphdef/><altglyphitem/><animatecolor/><animatemotion/><animatetransform/><clippath/><feblend/><fecolormatrix/><fecomponenttransfer/><fecomposite/><feconvolvematrix/><fediffuselighting/><fedisplacementmap/><fedistantlight/><fedropshadow/><feflood/><fefunca/><fefuncb/><fefuncg/><fefuncr/><fegaussianblur/><feimage/><femerge/><femergenode/><femorphology/><feoffset/><fepointlight/><fespecularlighting/><fespotlight/><fetile/><feturbulence/><foreignobject/><glyphref/><lineargradient/><radialgradient/><textpath/></svg>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg altGlyph>
+|       <svg altGlyphDef>
+|       <svg altGlyphItem>
+|       <svg animateColor>
+|       <svg animateMotion>
+|       <svg animateTransform>
+|       <svg clipPath>
+|       <svg feBlend>
+|       <svg feColorMatrix>
+|       <svg feComponentTransfer>
+|       <svg feComposite>
+|       <svg feConvolveMatrix>
+|       <svg feDiffuseLighting>
+|       <svg feDisplacementMap>
+|       <svg feDistantLight>
+|       <svg feDropShadow>
+|       <svg feFlood>
+|       <svg feFuncA>
+|       <svg feFuncB>
+|       <svg feFuncG>
+|       <svg feFuncR>
+|       <svg feGaussianBlur>
+|       <svg feImage>
+|       <svg feMerge>
+|       <svg feMergeNode>
+|       <svg feMorphology>
+|       <svg feOffset>
+|       <svg fePointLight>
+|       <svg feSpecularLighting>
+|       <svg feSpotLight>
+|       <svg feTile>
+|       <svg feTurbulence>
+|       <svg foreignObject>
+|       <svg glyphRef>
+|       <svg linearGradient>
+|       <svg radialGradient>
+|       <svg textPath>
+
+#data
+<math><altglyph/><foreignobject/><lineargradient/>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math altglyph>
+|       <math foreignobject>
+|       <math lineargradient>
+
+#data
+<svg><tr><td><title><tr>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg tr>
+|         <svg td>
+|           <svg title>
+
+#data
+<svg><desc><tr><td><title>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         <title>
+
+#data
+<svg><foreignObject><p>a</foreignObject>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg foreignObject>
+|         <p>
+|           "ab"
+
+#data
+<svg><foreignObject><p>a</svg>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg foreignObject>
+|         <p>
+|           "ab"
+
+#data
+<svg><foreignObject></p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg foreignObject>
+|         <p>
+|         "a"
+
+#data
+<svg><foreignObject><table><tr><td>a</foreignObject>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg foreignObject>
+|         <table>
+|           <tbody>
+|             <tr>
+|               <td>
+|                 "ab"
+
+#data
+<svg><foreignObject><svg><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg foreignObject>
+|         <svg svg>
+|         <p>
+|           "a"
+
+#data
+<svg><foreignObject><math><mi></foreignObject><g>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg foreignObject>
+|         <math math>
+|           <math mi>
+|             <g>
+
+#data
+<foreignObject><svg></foreignObject><path/>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <foreignobject>
+|       <svg svg>
+|         <svg path>
+
+#data
+<svg><title><b>a</title>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg title>
+|         <b>
+|           "ab"
+
+#data
+<svg><title><svg><title>a</svg>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg title>
+|         <svg svg>
+|           <svg title>
+|             "a"
+|         "b"
+
+#data
+<svg><desc><b>a</b></desc><g>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         <b>
+|           "a"
+|       <svg g>
+
+#data
+<svg><desc>a</p>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         "a"
+|         <p>
+|         "b"
+
+#data
+<svg><desc><li>a<li>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         <li>
+|           "a"
+|         <li>
+|           "b"
+
+#data
+<svg><desc></svg>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|     "a"
+
+#data
+<svg><b>a</b>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <b>
+|       "a"
+
+#data
+<svg><g><b>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|     <b>
+|       "a"
+
+#data
+<svg><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <p>
+|       "a"
+
+#data
+<svg></p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <p>
+|     "a"
+
+#data
+<svg></br>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <br>
+|     "a"
+
+#data
+<svg><g></p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|     <p>
+|     "a"
+
+#data
+<svg><g></br>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|     <br>
+|     "a"
+
+#data
+<svg><br>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <br>
+|     "a"
+
+#data
+<svg><img>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <img>
+|     "a"
+
+#data
+<svg><a><a>b</a>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg a>
+|         <svg a>
+|           "b"
+|         "c"
+
+#data
+<a><svg><a>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       <svg svg>
+|         <svg a>
+|           "b"
+
+#data
+<svg><font>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg font>
+|         "a"
+
+#data
+<svg><font color=a>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <font>
+|       color="a"
+|       "b"
+
+#data
+<svg><font face>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <font>
+|       face=""
+|       "b"
+
+#data
+<svg><font size=1>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <font>
+|       size="1"
+|       "b"
+
+#data
+<svg><font COLOR=1 a=2>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <font>
+|       a="2"
+|       color="1"
+|       "b"
+
+#data
+<math><font color=a>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|     <font>
+|       color="a"
+|       "b"
+
+#data
+<svg><big><blockquote><center><code><dd><div><dl><dt><em>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <big>
+|       <blockquote>
+|         <center>
+|           <code>
+|             <dd>
+|               <div>
+|                 <dl>
+|                   <dt>
+|                     <em>
+
+#data
+<svg><h1>a</h1><h6>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <h1>
+|       "a"
+|     <h6>
+|       "b"
+
+#data
+<svg><hr><li><listing>
+a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <hr>
+|     <li>
+|       <listing>
+|         "a"
+
+#data
+<svg><menu><meta><nobr><ol>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <menu>
+|       <meta>
+|       <nobr>
+|         <ol>
+
+#data
+<svg><pre>
+a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <pre>
+|       "a"
+
+#data
+<svg><ruby><s><small><span><strong><strike><sub><sup>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <ruby>
+|       <s>
+|         <small>
+|           <span>
+|             <strong>
+|               <strike>
+|                 <sub>
+|                   <sup>
+
+#data
+<svg><table><tt><u><ul><var>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <tt>
+|       <u>
+|         <ul>
+|           <var>
+|     <table>
+
+#data
+<svg><body>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     "a"
+
+#data
+<svg><head>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     "a"
+
+#data
+<svg><embed>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <embed>
+|     "a"
+
+#data
+<svg><html a=1>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg html>
+|         a="1"
+|         "b"
+
+#data
+<svg><td>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg td>
+|         "a"
+
+#data
+<svg><select><option>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg select>
+|         <svg option>
+|           "a"
+
+#data
+<svg><input>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg input>
+|         "a"
+
+#data
+<svg><title>a</title>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg title>
+|         "a"
+|       "b"
+
+#data
+<svg><script>a<b></script>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg script>
+|         "a"
+|     <b>
+|       "c"
+
+#data
+<svg><script>a<b>c</b></script>d
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg script>
+|         "a"
+|     <b>
+|       "c"
+|     "d"
+
+#data
+<svg><script/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg script>
+|       "a"
+
+#data
+<svg><script/><g>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg script>
+|       <svg g>
+
+#data
+<svg><style>a<b></style>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg style>
+|         "a"
+|     <b>
+|       "c"
+
+#data
+<svg><style><!--a--></style>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg style>
+|         <!-- a -->
+|       "c"
+
+#data
+<svg><textarea>a<b>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg textarea>
+|         "a"
+|     <b>
+|       "c"
+
+#data
+<svg><plaintext>a</plaintext>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg plaintext>
+|         "a"
+|       "b"
+
+#data
+<svg><xmp>a<g></xmp>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg xmp>
+|         "a"
+|         <svg g>
+|       "b"
+
+#data
+<svg><template>a</template>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg template>
+|         "a"
+|       "b"
+
+#data
+<svg><noscript>a</noscript>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg noscript>
+|         "a"
+|       "b"
+
+#data
+<svg><noscript>a<g></noscript>b
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg noscript>
+|         "a"
+|         <svg g>
+|       "b"
+
+#data
+<svg/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     "a"
+
+#data
+<svg/><g>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <g>
+
+#data
+<svg><g/><path/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|       <svg path>
+|       "a"
+
+#data
+<svg><path d="M0 0"/><path/></svg>x
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg path>
+|         d="M0 0"
+|       <svg path>
+|     "x"
+
+#data
+<svg></g>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a"
+
+#data
+<svg><g></svg></g>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|     "a"
+
+#data
+<svg><g><g></svg>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         <svg g>
+|     "a"
+
+#data
+<svg></a><b></svg>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     <b>
+
+#data
+<svg><g></G>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|       "a"
+
+#data
+<SVG VIEWBOX=a><CLIPPATH></CLIPPATH><LinearGradient>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       viewBox="a"
+|       <svg clipPath>
+|       <svg linearGradient>
+
+#data
+<svg> a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "�a"
+
+#data
+<svg>a b<g> 
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a�b"
+|       <svg g>
+|         "�"
+
+#data
+<svg><desc> a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         "a"
+
+#data
+<svg><title> a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg title>
+|         "a"
+
+#data
+<svg><!--a--><g><!--b-->
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <!-- a -->
+|       <svg g>
+|         <!-- b -->
+
+#data
+<svg><!DOCTYPE html><g>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+
+#data
+<svg> a </svg> b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       " a "
+|     " b"
+
+#data
+<svg></svg></svg>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|     "a"
+
+#data
+</svg>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a"
+
+#data
+</math>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a"
+
+#data
+<svg><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a"
+
+#data
+<svg><![CDATA[a]]>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "ab"
+
+#data
+<svg><![CDATA[a]]]>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a]b"
+
+#data
+<svg><![CDATA[a]]]]>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a]]b"
+
+#data
+<svg><![CDATA[]]>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "b"
+
+#data
+<svg><![CDATA[]>b]]>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "]>bc"
+
+#data
+<svg><![CDATA[<b>&amp;]]>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "<b>&amp;c"
+
+#data
+<svg><![CDATA[a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a"
+
+#data
+<svg><![CDATA[a]
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a]"
+
+#data
+<svg><![CDATA[a]]
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a]]"
+
+#data
+<svg><![CDATA[a b]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a�b"
+
+#data
+<svg><![CDATA[
+a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "
+a"
+
+#data
+<svg><![CDATA
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <!-- [CDATA -->
+
+#data
+<svg><![CDATA[
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+
+#data
+<svg><![cdata[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <!-- [cdata[a]] -->
+
+#data
+<svg><desc><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         "a"
+
+#data
+<svg><desc><p><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         <p>
+|           <!-- [CDATA[a]] -->
+
+#data
+<svg><foreignObject><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg foreignObject>
+|         "a"
+
+#data
+<svg><title><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg title>
+|         "a"
+
+#data
+<math><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       "a"
+
+#data
+<math><mi><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mi>
+|         "a"
+
+#data
+<math><annotation-xml><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         "a"
+
+#data
+<div><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <!-- [CDATA[a]] -->
+
+#data
+<div><svg></svg><![CDATA[a]]>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <svg svg>
+|       <!-- [CDATA[a]] -->
+
+#data
+<math></math>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+
+#data
+<math><mi>a<mo>b<mn>c</math>d
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mi>
+|         "a"
+|         <mo>
+|           "b"
+|           <mn>
+|             "cd"
+
+#data
+<math><mi><b>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mi>
+|         <b>
+|           "a"
+
+#data
+<math><mi><p>a</mi>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mi>
+|         <p>
+|           "ab"
+
+#data
+<math><mo><table><tr><td>a</mo>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mo>
+|         <table>
+|           <tbody>
+|             <tr>
+|               <td>
+|                 "ab"
+
+#data
+<math><mn><svg><g></mn>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mn>
+|         <svg svg>
+|           <svg g>
+|       "a"
+
+#data
+<math><ms><mi>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math ms>
+|         <mi>
+|           "a"
+
+#data
+<math><mtext><mglyph><b>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mtext>
+|         <math mglyph>
+|         <b>
+
+#data
+<math><mtext><malignmark/><b>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mtext>
+|         <math malignmark>
+|         <b>
+
+#data
+<math><mi><mglyph/><mi>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mi>
+|         <math mglyph>
+|         <mi>
+
+#data
+<math><mtext><p><mglyph>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mtext>
+|         <p>
+|           <mglyph>
+
+#data
+<math><mi>a</math>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mi>
+|         "a"
+|     "b"
+
+#data
+<math><mrow><b>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mrow>
+|     <b>
+|       "a"
+
+#data
+<math><mrow><mi>a</mrow>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math mrow>
+|         <math mi>
+|           "a"
+|       "b"
+
+#data
+<math><annotation-xml><svg><u>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         <svg svg>
+|     <u>
+
+#data
+<math><annotation-xml><svg><g></annotation-xml>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         <svg svg>
+|           <svg g>
+|       "a"
+
+#data
+<math><annotation-xml><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|     <p>
+|       "a"
+
+#data
+<math><annotation-xml encoding="text/html"><p>a</annotation-xml>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         encoding="text/html"
+|         <p>
+|           "ab"
+
+#data
+<math><annotation-xml encoding="TEXT/html"><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         encoding="TEXT/html"
+|         <p>
+|           "a"
+
+#data
+<math><annotation-xml encoding=" text/html"><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         encoding=" text/html"
+|     <p>
+|       "a"
+
+#data
+<math><annotation-xml encoding="application/xhtml+xml"><div>a</div><p>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         encoding="application/xhtml+xml"
+|         <div>
+|           "a"
+|         <p>
+|           "b"
+
+#data
+<math><annotation-xml encoding="application/mathml+xml"><mi>a<p>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         encoding="application/mathml+xml"
+|         <math mi>
+|           "a"
+|           <p>
+|             "b"
+
+#data
+<math><annotation-xml encoding="text/html"><mi>a</mi><svg><g></annotation-xml>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         encoding="text/html"
+|         <mi>
+|           "a"
+|         <svg svg>
+|           <svg g>
+|       "b"
+
+#data
+<math><annotation-xml encoding="text/html">a</p>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         encoding="text/html"
+|         "a"
+|         <p>
+|         "b"
+
+#data
+<math><annotation-xml></p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|     <p>
+|     "a"
+
+#data
+<math><annotation-xml></svg>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math annotation-xml>
+|         "a"
+
+#data
+<math><semantics><mi>a</mi><annotation>b<b>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math semantics>
+|         <math mi>
+|           "a"
+|         <math annotation>
+|           "b"
+|     <b>
+|       "c"
+
+#data
+<math><html a=1>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math html>
+|         a="1"
+|         "b"
+
+#data
+<math><tr><td><mo><tr>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math tr>
+|         <math td>
+|           <math mo>
+
+#data
+<math><svg><title><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math svg>
+|         <math title>
+|     <p>
+|       "a"
+
+#data
+<math><desc><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math desc>
+|     <p>
+|       "a"
+
+#data
+<math><foreignObject><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math foreignobject>
+|     <p>
+|       "a"
+
+#data
+<math><title><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math title>
+|     <p>
+|       "a"
+
+#data
+<math><script>a<b></script>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math script>
+|         "a"
+|     <b>
+|       "c"
+
+#data
+<math><style>a<b></style>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <math math>
+|       <math style>
+|         "a"
+|     <b>
+|       "c"
+
+#data
+<svg><mi><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg mi>
+|     <p>
+|       "a"
+
+#data
+<svg><math><mi><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg math>
+|         <svg mi>
+|     <p>
+|       "a"
+
+#data
+<svg><desc><math><mi><p>a</svg>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         <math math>
+|           <math mi>
+|             <p>
+|               "ab"
+
+#data
+<b><svg><b>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|       <svg svg>
+|       <b>
+|         "a"
+
+#data
+<b><svg></b>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|       <svg svg>
+|     "a"
+
+#data
+<b><svg><desc></b>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|       <svg svg>
+|         <svg desc>
+|           "a"
+
+#data
+<b><svg><desc>a</svg>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|       <svg svg>
+|         <svg desc>
+|           "a"
+|       "b"
+
+#data
+<b><p><svg></b>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|     <p>
+|       <b>
+|         <svg svg>
+|       "a"
+
+#data
+<p><svg><desc><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       <svg svg>
+|         <svg desc>
+|           <p>
+|             "a"
+
+#data
+<p><svg><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       <svg svg>
+|     <p>
+|       "a"
+
+#data
+<p><math><mi><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       <math math>
+|         <math mi>
+|           <p>
+|             "a"
+
+#data
+<p><svg></p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       <svg svg>
+|     "a"
+
+#data
+<div><svg><path><foreignObject><p></div>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <svg svg>
+|         <svg path>
+|           <svg foreignObject>
+|             <p>
+|               "a"
+
+#data
+<div><svg><path><foreignObject><math></div>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <svg svg>
+|         <svg path>
+|           <svg foreignObject>
+|             <math math>
+|               "a"
+
+#data
+<div><svg><path></div>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <svg svg>
+|         <svg path>
+|     "a"
+
+#data
+<div><math><mtext></div>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <math math>
+|         <math mtext>
+|           "a"
+
+#data
+<svg><desc></div>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         "a"
+
+#data
+<ul><li><svg><g></ul>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <ul>
+|       <li>
+|         <svg svg>
+|           <svg g>
+|     "a"
+
+#data
+<li><svg><desc><li>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <li>
+|       <svg svg>
+|         <svg desc>
+|           <li>
+|             "a"
+
+#data
+<button><svg></button>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <button>
+|       <svg svg>
+|     "a"
+
+#data
+<button><svg><desc></button>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <button>
+|       <svg svg>
+|         <svg desc>
+|           "a"
+
+#data
+<button><svg><desc><button>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <button>
+|       <svg svg>
+|         <svg desc>
+|           <button>
+|             "a"
+
+#data
+<form><svg><form>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <form>
+|       <svg svg>
+|         <svg form>
+|           "a"
+
+#data
+<form><svg><desc><form>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <form>
+|       <svg svg>
+|         <svg desc>
+|           "a"
+
+#data
+<table><tr><td><svg></td>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a"
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <svg svg>
+
+#data
+<table><tr><td><svg><desc></td>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a"
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <svg svg>
+|               <svg desc>
+
+#data
+<table><tr><td><svg><desc><td>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <svg svg>
+|               <svg desc>
+|           <td>
+|             "a"
+
+#data
+<table><tr><td><math><mi><tr>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a"
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <math math>
+|               <math mi>
+|         <tr>
+
+#data
+<svg><desc><svg><ul>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         <svg svg>
+|         <ul>
+|           "a"
+
+#data
+<svg><desc><td><caption><col>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         "a"
+
+#data
+<svg><desc><body b=1><html h=1>a
+#document
+| <html>
+|   h="1"
+|   <head>
+|   <body>
+|     b="1"
+|     <svg svg>
+|       <svg desc>
+|         "a"
+
+#data
+<svg><desc><frameset>a
+#document
+| <html>
+|   <head>
+|   <frameset>
+
+#data
+<h1><svg><desc><h1>a</h1>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <h1>
+|       <svg svg>
+|         <svg desc>
+|           <h1>
+|             "a"
+|           "b"
+
+#data
+<nobr><svg><desc><nobr>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <nobr>
+|       <svg svg>
+|         <svg desc>
+|           <nobr>
+|             "a"
+
+#data
+<svg><a><desc><a>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg a>
+|         <svg desc>
+|           <a>
+|             "b"
+
+#data
+<svg><desc></svg></desc>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|     "a"
+
+#data
+<svg><foreignObject></desc></title>a</foreignObject>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg foreignObject>
+|         "a"
+|       "b"
+
+#data
+<svg><g></body></html>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         "a"
+
+#data
+<svg></body>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a"
+
+#data
+<svg></html>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a"
+
+#data
+<svg></head>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       "a"
+
+#data
+<svg><g id=1 ID=2>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         id="1"
+
+#data
+<svg><use href=a xlink:href=b>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg use>
+|         href="a"
+|         xlink href="b"
+
+#data
+<svg xmlns=a xmlns:b=c>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       xmlns xmlns="a"
+|       xmlns:b="c"
+
+#data
+<g><path/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <g>
+|       <path>
+|         "a"
+
+#data
+<circle/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <circle>
+|       "a"
+
+#data
+<mi>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <mi>
+|       "a"
+
+#data
+<image>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <img>
+|     "a"
+
+#data
+<svg><image>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg image>
+|         "a"
+
+#data
+<svg><image/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg image>
+|       "a"
+
+#data
+<svg:rect/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg:rect>
+|       "a"
+
+#data
+<svg><svg:rect/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg svg:rect>
+|       "a"
+
+#data
+<x-svg/>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <x-svg>
+|       "a"
+
+#data
+<ruby><svg><rt>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <ruby>
+|       <svg svg>
+|         <svg rt>
+|           "a"
+
+#data
+<svg><rt>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg rt>
+|         "a"
+
+#data
+<option><svg><option>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <option>
+|       <svg svg>
+|         <svg option>
+|           "a"
+
+#data
+<svg><desc><option>a<option>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         <option>
+|           "a"
+|         <option>
+|           "b"
+
+#data
+<svg><marker><mask><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg marker>
+|         <svg mask>
+|     <p>
+|       "a"

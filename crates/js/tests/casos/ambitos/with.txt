@@ -1,0 +1,18 @@
+1 z true 2
+let undefined
+5 fuera cambiada var false
+fuera
+otra vez fuera false
+undefined number 1
+string string 2 function 1-2
+string v 2
+2 3
+5 e TEXTO
+TypeError Cannot convert undefined or null to object
+TypeError Cannot convert undefined or null to object
+get v; set v; get v; set v; get v; set v; get v
+12 1,2,3
+fn is not a function
+una undefined
+1,2
+number

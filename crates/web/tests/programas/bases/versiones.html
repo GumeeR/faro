@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="bases.js"></script>
+<script>
+// Cambios de versión, con otras conexiones abiertas o deshechos, y borrar.
+const N = 'faro-versiones';
+prueba('cambiar', async () => {
+  let db = await nueva(N, (d, x, e) => { ev('1')(e); d.createObjectStore('a').put('v', 'k'); d.createObjectStore('b', { keyPath: 'x' }).createIndex('i', 'y'); }, 2); L(db.version, (await indexedDB.databases()).filter((d) => d.name === N)); db.close();
+  db = await abre(N, 5, (d, x, e) => { ev('2')(e); L(d.version, x.mode, x.objectStoreNames, d.objectStoreNames); d.deleteObjectStore('b'); x.objectStore('a').get('k').onsuccess = (e) => { L(e.target.result); d.createObjectStore('c'); L(x.objectStoreNames); }; }); L(db.version, db.objectStoreNames); db.close(); db = await abre(N); L(db.version); db.close();
+});
+prueba('deshacer', async () => {
+  let g; const r = indexedDB.open(N, 9), l = []; await new Promise((ok) => { r.onupgradeneeded = () => { const d = r.result, x = r.transaction; g = [d, x, x.objectStore('a'), d.createObjectStore('nuevo')]; g[2].name = 'otro'; g[2].createIndex('z', 'z'); g[3].put(1, 1).onerror = () => l.push('put'); d.deleteObjectStore('c'); x.onabort = () => { l.push('abort'); L(d.version, d.objectStoreNames, g[2].name, g[2].indexNames, g[3].name, g[3].indexNames, r.transaction === x); }; d.onabort = () => l.push('abort d'); x.abort(); L(d.version, d.objectStoreNames, g[2].name); }; r.onerror = (e) => { ev('r')(e); l.push('r'); ok(); }; r.onsuccess = ok; }); L(l, r.error, r.transaction, r.readyState); t('res', () => r.result); t('usar', () => g[0].transaction('a')); const db = await abre(N); L(db.version, db.objectStoreNames); db.close();
+  const q = indexedDB.open(N + 'x', 1); q.onupgradeneeded = () => { q.result.createObjectStore('a'); q.transaction.abort(); L(q.result.version, q.result.objectStoreNames); }; L(await new Promise((ok) => { q.onsuccess = q.onerror = (e) => ok(e.type); })); L((await indexedDB.databases()).filter((d) => d.name === N + 'x'));
+});
+prueba('lanzar', async () => { const calla = (e) => { e.preventDefault(); L('window', e.message); }; addEventListener('error', calla); const r = indexedDB.open(N, 20); r.onupgradeneeded = () => { r.transaction.onabort = () => L('abort', r.transaction.error); throw new Error('ay'); }; L(await new Promise((ok) => { r.onsuccess = r.onerror = (e) => ok(e.type); }), r.error); removeEventListener('error', calla); });
+prueba('cerrar dentro', async () => { const r = indexedDB.open(N, 30); r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('d'); d.close(); t('tras cerrar', () => { d.createObjectStore('e'); }); r.transaction.oncomplete = () => L('complete'); }; L(await new Promise((ok) => { r.onsuccess = r.onerror = (e) => ok(e.type); }), r.error); const db = await abre(N); L(db.version, db.objectStoreNames); db.close(); });
+prueba('versionchange y blocked', async () => {
+  const l = [], a = await abre(N), b = await abre(N), v = a.version + 1; a.onversionchange = (e) => { ev('a')(e); a.close(); }; b.onversionchange = (e) => { ev('b')(e); setTimeout(() => { l.push('cierra b'); b.close(); }, 20); };
+  const r = indexedDB.open(N, v); r.onblocked = (e) => { ev('r')(e); L(r.readyState); l.push('blocked'); }; r.onupgradeneeded = () => l.push('upgrade'); const q = indexedDB.open(N); q.onsuccess = () => { l.push('q ' + q.result.version); q.result.close(); }; await new Promise((ok) => { r.onsuccess = () => { l.push('ok'); r.result.close(); setTimeout(ok, 20); }; }); L(l);
+});
+prueba('borrar', async () => {
+  const l = [], a = await abre(N); a.onversionchange = (e) => { ev('a')(e); }; const x = a.transaction('a', 'readwrite'); const r = indexedDB.deleteDatabase(N); r.onblocked = (e) => { ev('r')(e); l.push('blocked'); a.close(); }; r.onupgradeneeded = () => l.push('mal'); await new Promise((ok) => { r.onsuccess = (e) => { ev('borrada')(e); L(r.result, r.source, r.transaction, r.readyState); ok(); }; }); L(l); const q = indexedDB.deleteDatabase(N); q.onsuccess = ev('no estaba'); await new Promise((ok) => q.addEventListener('success', ok)); L((await indexedDB.databases()).filter((d) => d.name.startsWith(N)));
+});
+</script>

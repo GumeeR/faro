@@ -1,0 +1,91 @@
+[ <3 empty items> ] [ <2 empty items>, 'x' ] [ <3 empty items> ] [ <2 empty items>, [Getter] ]
+[ 1, 'x', 3 ] [ 1, 'x', 3 ] [ 'x', <2 empty items> ] [ 1, <2 empty items>, 4 ]
+[ 'x', 2, <2 empty items>, 5 ] [ 1, 'x', <2 empty items>, 5 ] [ 'y', 'x', <3 empty items> ] [ 1, 2, <2 empty items>, 5, <1 empty item>, 7 ]
+[ 1, 2, <1 empty item>, 4, <1 empty item> ] [ <2 empty items>, 1 ] [ <2 empty items>, 1, <2 empty items> ]
+[ 1, <2 empty items>, k: 5 ] [ 1, <2 empty items>, k: 5 ] [ 1, <2 empty items>, k: 5 ]
+[ 1, 2, <2 empty items>, 5, 6, 7, 8, x: 1, y: 2 ]
+[ 1, 1, 3, <2 empty items> ]
+[ 1, 1, 3, <2 empty items>, w: 1 ]
+[
+  1, 1,               1, 1,
+  1, <3 empty items>, 1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  1, 1,               1, 1,
+  ... 198 more items
+]
+[
+  0,              <1 empty item>, 1,              <1 empty item>, 2,
+  <1 empty item>, 3,              <1 empty item>, 4,              <1 empty item>,
+  5,              <1 empty item>, 6,              <1 empty item>, 7,
+  <1 empty item>, 8,              <1 empty item>, 9,              <1 empty item>,
+  10,             <1 empty item>, 11,             <1 empty item>, 12,
+  <1 empty item>, 13,             <1 empty item>, 14,             <1 empty item>,
+  15,             <1 empty item>, 16,             <1 empty item>, 17,
+  <1 empty item>, 18,             <1 empty item>, 19,             <1 empty item>,
+  20,             <1 empty item>, 21,             <1 empty item>, 22,
+  <1 empty item>, 23,             <1 empty item>, 24,             <1 empty item>,
+  25,             <1 empty item>, 26,             <1 empty item>, 27,
+  <1 empty item>, 28,             <1 empty item>, 29,             <1 empty item>,
+  30,             <1 empty item>, 31,             <1 empty item>, 32,
+  <1 empty item>, 33,             <1 empty item>, 34,             <1 empty item>,
+  35,             <1 empty item>, 36,             <1 empty item>, 37,
+  <1 empty item>, 38,             <1 empty item>, 39,             <1 empty item>,
+  40,             <1 empty item>, 41,             <1 empty item>, 42,
+  <1 empty item>, 43,             <1 empty item>, 44,             <1 empty item>,
+  45,             <1 empty item>, 46,             <1 empty item>, 47,
+  <1 empty item>, 48,             <1 empty item>, 49,             <1 empty item>,
+  ... 319 more items
+]
+[
+  0,  <1 empty item>, 1,  <3 empty items>,
+  3,  <1 empty item>, 4,  <1 empty item>,
+  5,  <1 empty item>, 6,  <1 empty item>,
+  7,  <1 empty item>, 8,  <1 empty item>,
+  9,  <1 empty item>, 10, <1 empty item>,
+  11, <1 empty item>, 12, <1 empty item>,
+  13, <1 empty item>, 14, <1 empty item>,
+  15, <1 empty item>, 16, <1 empty item>,
+  17, <1 empty item>, 18, <1 empty item>,
+  19, <1 empty item>, 20, <1 empty item>,
+  21, <1 empty item>, 22, <1 empty item>,
+  23, <1 empty item>, 24, <1 empty item>,
+  25, <1 empty item>, 26, <1 empty item>,
+  27, <1 empty item>, 28, <1 empty item>,
+  29, <1 empty item>, 30, <1 empty item>,
+  31, <1 empty item>, 32, <1 empty item>,
+  33, <1 empty item>, 34, <1 empty item>,
+  35, <1 empty item>, 36, <1 empty item>,
+  37, <1 empty item>, 38, <1 empty item>,
+  39, <1 empty item>, 40, <1 empty item>,
+  41, <1 empty item>, 42, <1 empty item>,
+  43, <1 empty item>, 44, <1 empty item>,
+  45, <1 empty item>, 46, <1 empty item>,
+  47, <1 empty item>, 48, <1 empty item>,
+  49, <1 empty item>, 50, <1 empty item>,
+  ... 317 more items
+]
+[ <1 empty item>, 'a', b: 1 ] [ <1 empty item> ] [ <2 empty items> ] [ undefined, <1 empty item>, null ]
+S(3) [ <1 empty item>, 1, <1 empty item> ] S(3) [ <1 empty item>, 1, <1 empty item> ]
+[ 1, <1 empty item>, 2 ]
+[Array(3): null prototype] [ 1, <1 empty item>, 2 ]

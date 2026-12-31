@@ -1,0 +1,33 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|~
+[currency]
+BOB	Bs|Bs||bolivianos|boliviano
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d MMM 'de' y|d/M/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	a. m./p. m.
+[metazone]
+Bolivia	|hora de Bolivia|||BOT
+[language]
+bho	bhojpuri
+eu	euskera
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+tn	setswana
+wo	wolof
+zgh	tamazight marroquí estándar
+[region]
+BA	Bosnia y Herzegovina
+TL	Timor-Leste
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[place]
+clock	h
+plural	es
+region	BO

@@ -1,0 +1,10 @@
+[metazone]
+Azores	Hora __dos Açores|padrão |de verão 
+Europe_Central	Hora __da Europa Central|padrão |de verão 
+Europe_Eastern	Hora __da Europa Oriental|padrão |de verão 
+Europe_Western	Hora __da Europa Ocidental|padrão |de verão 
+[place]
+clock	H
+plural	it
+region	TL
+week	2|1

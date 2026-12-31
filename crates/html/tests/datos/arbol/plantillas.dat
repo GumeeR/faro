@@ -1,0 +1,1726 @@
+#data
+<template>Hello</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "Hello"
+|   <body>
+
+#data
+<body><template>Hello</template>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <template>
+|       content
+|         "Hello"
+
+#data
+<template>Hello
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "Hello"
+|   <body>
+
+#data
+<template></template><div></div>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+|     <div>
+
+#data
+<html><template>Hello</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "Hello"
+|   <body>
+
+#data
+<head><template><div></div></template></head>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <div>
+|   <body>
+
+#data
+<div><template><div><span></template><b>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <template>
+|         content
+|           <div>
+|             <span>
+|       <b>
+
+#data
+<div><template></div>Hello
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <template>
+|         content
+|           "Hello"
+
+#data
+<div></template></div>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+
+#data
+<table><template></template></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <template>
+|         content
+
+#data
+<table><template></template></div>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <template>
+|         content
+
+#data
+<table><div><template></template></div>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <template>
+|         content
+|     <table>
+
+#data
+<table>   <template></template></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       "   "
+|       <template>
+|         content
+
+#data
+<table><tbody><template></template></tbody>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <template>
+|           content
+
+#data
+<table><tbody><template></tbody></template>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <template>
+|           content
+
+#data
+<table><tbody><template></template></tbody></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <template>
+|           content
+
+#data
+<table><thead><template></template></thead>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <thead>
+|         <template>
+|           content
+
+#data
+<table><tr><template></template></tr></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <template>
+|             content
+
+#data
+<table><th><template></template></th></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <th>
+|             <template>
+|               content
+
+#data
+<table><td><template></template></td></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <template>
+|               content
+
+#data
+<table><caption><template></template></caption></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <caption>
+|         <template>
+|           content
+
+#data
+<table><colgroup><template></template></colgroup></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <colgroup>
+|         <template>
+|           content
+
+#data
+<table><colgroup><template><col></col></template></colgroup></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <colgroup>
+|         <template>
+|           content
+|             <col>
+
+#data
+<table a=b><template><td></table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       a="b"
+|       <template>
+|         content
+|           <td>
+
+#data
+<select><template></template></select>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <select>
+|       <template>
+|         content
+
+#data
+<select><template><option></option></template></select>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <select>
+|       <template>
+|         content
+|           <option>
+
+#data
+<template><option></option></select></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <option>
+|   <body>
+
+#data
+<template><tr></tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <tr>
+|   <body>
+
+#data
+<template><td></td></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <td>
+|   <body>
+
+#data
+<template><tr><td></td></tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <tr>
+|           <td>
+|   <body>
+
+#data
+<template><tr></tr><td></td></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <tr>
+|         <tr>
+|           <td>
+|   <body>
+
+#data
+<template><tr></tr><p></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <tr>
+|         <p>
+|   <body>
+
+#data
+<template><td>a</td>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <td>
+|           "a"
+|         "b"
+|   <body>
+
+#data
+<template><td>a<tr>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <td>
+|           "a"
+|         "b"
+|   <body>
+
+#data
+<template><caption></caption></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <caption>
+|   <body>
+
+#data
+<template><col></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <col>
+|   <body>
+
+#data
+<template><col><div></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <col>
+|   <body>
+
+#data
+<template><col>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <col>
+|   <body>
+
+#data
+<template><col><tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <col>
+|   <body>
+
+#data
+<template><colgroup></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <colgroup>
+|   <body>
+
+#data
+<template><colgroup><col></colgroup><col></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <colgroup>
+|           <col>
+|         <colgroup>
+|           <col>
+|   <body>
+
+#data
+<template><tbody></tbody><tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <tbody>
+|         <tbody>
+|           <tr>
+|   <body>
+
+#data
+<template><thead><tr><td>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <thead>
+|           <tr>
+|             <td>
+|               "a"
+|   <body>
+
+#data
+<template><table><tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <table>
+|           <tbody>
+|             <tr>
+|   <body>
+
+#data
+<template><li>a<li>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <li>
+|           "a"
+|         <li>
+|           "b"
+|   <body>
+
+#data
+<template><option>a<option>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <option>
+|           "a"
+|         <option>
+|           "b"
+|   <body>
+
+#data
+<template>a<tr><td>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|         <tr>
+|           <td>
+|             "b"
+|   <body>
+
+#data
+<template><div><tr><td>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <div>
+|           "b"
+|   <body>
+
+#data
+<template> <tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         " "
+|         <tr>
+|   <body>
+
+#data
+<template><!--c--><tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <!-- c -->
+|         <tr>
+|   <body>
+
+#data
+<template><title>a</title><tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <title>
+|           "a"
+|   <body>
+
+#data
+<template><script>a</script><td></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <script>
+|           "a"
+|         <td>
+|   <body>
+
+#data
+<template><style>a</style><col></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <style>
+|           "a"
+|         <col>
+|   <body>
+
+#data
+<template><template>a</template><tr></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <template>
+|           content
+|             "a"
+|         <tr>
+|   <body>
+
+#data
+<template><template></template></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <template>
+|           content
+|   <body>
+
+#data
+<template><template><tr></template><td></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <template>
+|           content
+|             <tr>
+|         <td>
+|   <body>
+
+#data
+<template><template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <template>
+|           content
+|   <body>
+
+#data
+<template><div><template></div></template>a
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <div>
+|           <template>
+|             content
+|           "a"
+|   <body>
+
+#data
+<template><p></template>a
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <p>
+|   <body>
+|     "a"
+
+#data
+<template><b>a</template>b
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <b>
+|           "a"
+|   <body>
+|     "b"
+
+#data
+<b><template>a</b>b</template>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|       <template>
+|         content
+|           "ab"
+|       "c"
+
+#data
+<b><template><b></template>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|       <template>
+|         content
+|           <b>
+|       "a"
+
+#data
+<b><p><template></b></template>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <b>
+|       <p>
+|         <template>
+|           content
+|         "a"
+
+#data
+<a><template><a>b</template>c
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       <template>
+|         content
+|           <a>
+|             "b"
+|       "c"
+
+#data
+<template><a><table><a></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <a>
+|           <a>
+|           <table>
+|   <body>
+
+#data
+<template><form><input></form></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <form>
+|           <input>
+|   <body>
+
+#data
+<template><form><form></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <form>
+|           <form>
+|   <body>
+
+#data
+<form><template><form></template><input></form>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <form>
+|       <template>
+|         content
+|           <form>
+|       <input>
+
+#data
+<template></form></template>a
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+|     "a"
+
+#data
+<template><table><form>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <table>
+|           <form>
+|   <body>
+
+#data
+<template><body a=1></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<template><html a=1></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<template><head></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<template><frameset></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<template><frame></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<template></body>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|   <body>
+
+#data
+<template></html>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|   <body>
+
+#data
+<template></head></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<template></div>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|   <body>
+
+#data
+<template></p>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|   <body>
+
+#data
+<template></br>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|   <body>
+
+#data
+<template></table></tr></td></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<template><svg><template>a</template></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <svg svg>
+|           <svg template>
+|             "a"
+|   <body>
+
+#data
+<template><svg><g>a</template>b
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <svg svg>
+|           <svg g>
+|             "a"
+|   <body>
+|     "b"
+
+#data
+<template><svg><desc>a</template>b
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <svg svg>
+|           <svg desc>
+|             "a"
+|   <body>
+|     "b"
+
+#data
+<svg><template><p>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg template>
+|     <p>
+|       "a"
+
+#data
+<svg><desc><template>a</template>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg desc>
+|         <template>
+|           content
+|             "a"
+|         "b"
+
+#data
+<template><math><mi>a</template>b
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <math math>
+|           <math mi>
+|             "a"
+|   <body>
+|     "b"
+
+#data
+<template/>a
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|   <body>
+
+#data
+<template a=1 a=2>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       a="1"
+|       content
+|         "b"
+|   <body>
+
+#data
+</template>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a"
+
+#data
+<p></template>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       "a"
+
+#data
+<p><template></template>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       <template>
+|         content
+|       "a"
+
+#data
+<p><template><p></template>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       <template>
+|         content
+|           <p>
+|       "a"
+
+#data
+<p><template></p></template>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       <template>
+|         content
+|       "a"
+
+#data
+<ul><template><li></template><li>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     <ul>
+|       <template>
+|         content
+|           <li>
+|       <li>
+|         "a"
+
+#data
+<head></head><template>a</template><body>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|   <body>
+
+#data
+<head></template>
+#document
+| <html>
+|   <head>
+|   <body>
+
+#data
+<template>a</template>
+<title>b</title>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|     "
+"
+|     <title>
+|       "b"
+|   <body>
+
+#data
+<body></body></html><template>a</template>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <template>
+|       content
+|         "a"
+
+#data
+<body></body><template>a</template>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <template>
+|       content
+|         "a"
+
+#data
+<frameset><template>a</template></frameset>
+#document
+| <html>
+|   <head>
+|   <frameset>
+
+#data
+<frameset></frameset><template>a</template>
+#document
+| <html>
+|   <head>
+|   <frameset>
+
+#data
+<template><button>a<button>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <button>
+|           "a"
+|         <button>
+|           "b"
+|   <body>
+
+#data
+<template><select><option>a</template>b
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <select>
+|           <option>
+|             "a"
+|   <body>
+|     "b"
+
+#data
+<template><plaintext>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <plaintext>
+|           "a</template>"
+|   <body>
+
+#data
+<template><textarea>a</template></textarea>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <textarea>
+|           "a</template>"
+|   <body>
+
+#data
+<template><xmp></template></xmp></template>a
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <xmp>
+|           "</template>"
+|   <body>
+|     "a"
+
+#data
+<template> a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         "a"
+|   <body>
+
+#data
+<template><![CDATA[a]]></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <!-- [CDATA[a]] -->
+|   <body>
+
+#data
+<template><!DOCTYPE html></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<table><tr><td><template><td></template>a</table>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <template>
+|               content
+|                 <td>
+|             "a"
+
+#data
+<table><template>a</table>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <template>
+|         content
+|           "ab"
+
+#data
+<table><template><tr></table></template>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     "b"
+|     <table>
+|       <template>
+|         content
+|           <tr>
+
+#data
+<table><tr><template><td>a</template><td>b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <template>
+|             content
+|               <td>
+|                 "a"
+|           <td>
+|             "b"
+
+#data
+<table><template><table></template>a
+#document
+| <html>
+|   <head>
+|   <body>
+|     "a"
+|     <table>
+|       <template>
+|         content
+|           <table>
+
+#data
+<template><h1>a<h2>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <h1>
+|           "a"
+|         <h2>
+|           "b"
+|   <body>
+
+#data
+<template><dd>a<dt>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <dd>
+|           "a"
+|         <dt>
+|           "b"
+|   <body>
+
+#data
+<template><rt>a<rt>b</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <rt>
+|           "a"
+|           <rt>
+|             "b"
+|   <body>
+
+#data
+<template><image></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <img>
+|   <body>
+
+#data
+<template><input type=hidden></template><frameset>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <input>
+|           type="hidden"
+|   <frameset>
+
+#data
+<template></template><p><table>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+|     <p>
+|       <table>
+
+#data
+<html><head></head><template></template><head>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|   <body>
+
+#data
+<template><div></template></div>a
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <div>
+|   <body>
+|     "a"
+
+#data
+<template><tbody>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <tbody>
+|         "a"
+|   <body>
+
+#data
+<template><tr>a</template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <tr>
+|         "a"
+|   <body>
+
+#data
+<template><tr><td>a</template>b
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <tr>
+|           <td>
+|             "a"
+|   <body>
+|     "b"
+
+#data
+<template><caption>a<td></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <caption>
+|           "a"
+|         <tbody>
+|           <tr>
+|             <td>
+|   <body>
+
+#data
+<template><noscript><b></noscript></template>
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <noscript>
+|           <b>
+|   <body>
+
+#data
+<template><noscript><b></noscript></template>
+#script-on
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <noscript>
+|           "<b>"
+|   <body>
+
+#data
+<div><template shadowrootmode=open>a</template>b</div>
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <template>
+|         shadowrootmode="open"
+|         content
+|           "a"
+|       "b"
+
+#data
+<div><template shadowrootmode=open>a</template>b</div>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       #shadow-root
+|         "a"
+|       "b"
+
+#data
+<div><template shadowrootmode=closed><p>a</template>b</div>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       "b"
+
+#data
+<div><template shadowrootmode=OPEN>a</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       #shadow-root
+|         "a"
+
+#data
+<div><template shadowrootmode=x>a</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <template>
+|         shadowrootmode="x"
+|         content
+|           "a"
+
+#data
+<div><template shadowrootmode>a</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <template>
+|         shadowrootmode=""
+|         content
+|           "a"
+
+#data
+<div><template shadowrootmode=open>a</template><template shadowrootmode=open>b</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       #shadow-root
+|         "a"
+|       <template>
+|         shadowrootmode="open"
+|         content
+|           "b"
+
+#data
+<div><template shadowrootmode=open>a<b><template shadowrootmode=open>c</template></b></template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       #shadow-root
+|         "a"
+|         <b>
+|           <template>
+|             shadowrootmode="open"
+|             content
+|               "c"
+
+#data
+<img><template shadowrootmode=open>a</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     #shadow-root
+|       "a"
+|     <img>
+
+#data
+<a><template shadowrootmode=open>a</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <a>
+|       <template>
+|         shadowrootmode="open"
+|         content
+|           "a"
+
+#data
+<x-a><template shadowrootmode=open>a</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <x-a>
+|       #shadow-root
+|         "a"
+
+#data
+<body><template shadowrootmode=open>a</template>b
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     #shadow-root
+|       "a"
+|     "b"
+
+#data
+<html><template shadowrootmode=open>a</template>b
+#script-on
+#document
+| <html>
+|   <head>
+|     <template>
+|       shadowrootmode="open"
+|       content
+|         "a"
+|   <body>
+|     "b"
+
+#data
+<head><template shadowrootmode=open>a</template>b
+#script-on
+#document
+| <html>
+|   <head>
+|     <template>
+|       shadowrootmode="open"
+|       content
+|         "a"
+|   <body>
+|     "b"
+
+#data
+<p><template shadowrootmode=open><p>a</template>b
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       #shadow-root
+|         <p>
+|           "a"
+|       "b"
+
+#data
+<table><tr><td><template shadowrootmode=open><td>a</template>b
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             <template>
+|               shadowrootmode="open"
+|               content
+|                 <td>
+|                   "a"
+|             "b"
+
+#data
+<table><template shadowrootmode=open><td>a</template>b
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     "b"
+|     <table>
+|       <template>
+|         shadowrootmode="open"
+|         content
+|           <td>
+|             "a"
+
+#data
+<div><template shadowrootmode=open><slot name=a></slot>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       #shadow-root
+|         <slot>
+|           name="a"
+
+#data
+<div>x<template shadowrootmode=open>a</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       #shadow-root
+|         "a"
+|       "x"
+
+#data
+<svg><g><template shadowrootmode=open>a</template>
+#script-on
+#document
+| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|         <svg template>
+|           shadowrootmode="open"
+|           "a"
+
+#data
+<template><div><template shadowrootmode=open>a</template></div></template>
+#script-on
+#document
+| <html>
+|   <head>
+|     <template>
+|       content
+|         <div>
+|           #shadow-root
+|             "a"
+|   <body>
+
+#data
+<p><template shadowrootmode=open>a</template>
+#document-fragment
+div
+#document
+| <p>
+|   <template>
+|     shadowrootmode="open"
+|     content
+|       "a"

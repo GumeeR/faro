@@ -1,0 +1,95 @@
+— caminos
+/ → documento
+/html/body/div → #d
+//li → #i1 #i2 #i3
+//LI → #i1 #i2 #i3
+//div/p → #a #b
+//ul/li[2] → #i2
+//li[last()] → #i3
+//li[position()<3] → #i1 #i2
+//p[@title] → #b
+//p/@title → @title
+//@title/.. → #b
+//*[@id="i2"] → #i2
+//li[.="3"] → #i3
+//div//b/text() → "mundo"
+//comment() → <!>
+id("a u") → #a #u
+//g → ∅
+//ul/node() → #i1 #i2 #i3
+— ejes
+//li[@id="i2"]/following-sibling::* → #i3
+//li[@id="i2"]/preceding-sibling::li → #i1
+//b/ancestor::* → #html #body #d #a
+//b/ancestor-or-self::*[1] → #b
+//ul/preceding::p[1] → #b
+//b/following::li → #i1 #i2 #i3
+//ul/child::li → #i1 #i2 #i3
+//ul/descendant-or-self::ul → #u
+//li[1]/parent::ul → #u
+//b/self::i → ∅
+(//li)[2] → #i2
+//li[@id="i3"]/preceding-sibling::*[1] → #i2
+— funciones
+count(//li) → 3
+string(//b) → "mundo"
+concat("a", 1, true()) → "a1true"
+contains(//div/@class, "dos") → true
+starts-with("hola","ho") → true
+normalize-space(//p[2]) → "dos palabras"
+substring("12345", 2, 3) → "234"
+substring("12345", 1.5, 2.6) → "234"
+substring-before("a-b","-") → "a"
+substring-after("a-b","-") → "b"
+translate("bar","abc","AB") → "BAr"
+string-length("ñandú") → 5
+sum(//li) → 6
+name(//ul) → "ul"
+local-name(//svg) → ""
+not(//zz) → true
+round(2.5) → 3
+round(-2.5) → -2
+floor(-1.5) → -2
+boolean("") → false
+number("x") → NaN
+number(" 12 ") → 12
+lang("es") → false
+— operaciones
+1 + 2 * 3 → 7
+7 mod 3 → 1
+-7 mod 3 → -1
+7 div 2 → 3.5
+1 div 0 → Infinity
+//li = 2 → true
+//li != 2 → true
+//li > 2 → true
+1 < 2 and 2 < 1 → false
+1 or 0 → true
+"a" = "a" → true
+//b | //p → #a #b #b
+- - 3 → 3
+2 * count(//li) → 6
+//li[@class="k" or .="3"] → #i2 #i3
+//li[not(@class)] → #i1 #i3
+//*[contains(concat(" ", @class, " "), " uno ")] → #d
+//p[b] → #a
+//li[3 - 1] → #i2
+— mal escritas
+ → SyntaxError
+// → SyntaxError
+//li[ → SyntaxError
+zz() → SyntaxError
+count() → SyntaxError
+"a → SyntaxError
+//li] → SyntaxError
+x:y → NamespaceError
+1 + → SyntaxError
+//li[1]] → SyntaxError
+foo::li → SyntaxError
+— resultados
+3 #i2 null
+#i1
+1 1 false
+TypeError TypeError TypeError
+3
+g

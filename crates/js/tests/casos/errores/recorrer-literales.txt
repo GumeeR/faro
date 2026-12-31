@@ -1,0 +1,54 @@
+{ const [a] = {}; } → TypeError: {} is not iterable
+{ const [a] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = ({ x: 1 }); } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let [a] = { x: 1, y: 2 }; } → TypeError: {(intermediate value)(intermediate value)} is not iterable
+{ var [a] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ let a; [a] = { x: 1 }; } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let a; [a] = {}; } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = { m() { } }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { x: 1, m() { return 1; } }; } → TypeError: {(intermediate value)(intermediate value)} is not iterable
+{ const [a] = { get x() { return 1; } }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { x: () => 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { x: function () { } }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { ...o }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { [n]: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { __proto__: null }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { x: n }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { x: o.x }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { x: `${n}` }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = n; } → TypeError: n is not iterable
+{ const [a] = o.x; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a = 1, { b } = {}] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [[a]] = [{}]; } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a = () => { }] = {}; } → TypeError: {} is not iterable
+{ const [a = 1] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a, b, ...c] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ for (const x of {}) ; } → TypeError: {} is not iterable
+{ for (const x of { x: 1 }) ; } → TypeError: {(intermediate value)} is not iterable
+{ [...{}]; } → TypeError: {} is not iterable
+{ [...{ x: 1 }]; } → TypeError: {(intermediate value)} is not iterable
+{ Math.max(...{ x: 1 }); } → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ new Set({ x: 1 }); } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = class { }; } → TypeError: (intermediate value) is not iterable
+{ const [a] = function () { }; } → TypeError: (intermediate value) is not iterable
+{ const [a] = () => 1; } → TypeError: (intermediate value) is not iterable
+{ const [a] = new Object(); } → TypeError: Object is not a function or its return value is not iterable
+{ const [a] = -n; } → TypeError: (-n) is not iterable
+{ const [a] = n + 1; } → TypeError: number 6 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = true; } → TypeError: true is not iterable
+{ const [a] = 5; } → TypeError: 5 is not iterable
+{ const [a, { b }] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a, { b: c = 2 } = 5] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const { x: [a] } = { x: { y: 1 } }; } → TypeError: {(intermediate value)} is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { x: [a] = { y: 1 } } = {}; } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let a; [a, { b: z }] = { x: 1 }; } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [{ b }, a] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [{ b: [c] }] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a, [b]] = { x: 1 }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a, [b] = []] = {}; } → TypeError: {} is not iterable
+{ const [a = {}] = {}; } → TypeError: {} is not iterable
+{ const [a = []] = {}; } → TypeError: {} is not iterable
+{ const [, { 2: d, [1 / 3]: e = 'a', ...f } = 0.5] = {}; } → TypeError: {} is not iterable
+{ const [{ ...f }] = {}; } → TypeError: {} is not iterable
+{ const [{ [n]: f }] = {}; } → TypeError: {} is not iterable
+{ const [{ 2: f }] = {}; } → TypeError: {} is not iterable

@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<!-- En qué sitio de la cascada entran los valores animados y qué heredan los hijos. -->
+<style>
+@keyframes tinta { from { color: rgb(0, 0, 0) } to { color: rgb(200, 100, 0) } }
+@keyframes letra { from { font-size: 10px } to { font-size: 30px } }
+@keyframes ancho { from { width: 0 } to { width: 100px } }
+@keyframes texto { from { content: "a"; opacity: 0 } to { content: "b"; opacity: 1 } }
+#a { animation: tinta 1s linear paused, letra 1s linear paused; font-size: 10px }
+#b { font-size: 2em } #c { color: rgb(1, 2, 3) }
+#d { width: 7px; height: 1px } #d.fuerte { width: 7px !important }
+#e::before { content: "x"; animation: texto 1s linear paused; font-size: 12px } #e::after { content: "y" }
+#f { transition: opacity 1s linear; opacity: 0 } #f.on { opacity: 1 } #f.fuerte { opacity: .1 !important }
+</style>
+<div id=a>x<p id=b>y</p><p id=c>z</p></div><div id=d></div><div id=e></div><div id=f></div>
+<script>
+const set = (e, t) => e.getAnimations({ subtree: true }).forEach((x) => { x.pause(); x.currentTime = t; }), css = (e, p, q) => getComputedStyle(e, q)[p];
+prueba('se hereda lo que se ve', () => { for (const t of [0, 500, 750]) { set(a, t); log(t, css(a, 'color'), css(b, 'color'), css(c, 'color'), css(a, 'fontSize'), css(b, 'fontSize'), css(c, 'fontSize')); } });
+prueba('al quitarla, los hijos vuelven', () => { a.style.animation = 'none'; log(css(b, 'color'), css(b, 'fontSize')); });
+prueba('lo importante manda más', () => { d.style.animation = 'ancho 1s linear paused'; set(d, 500); log(css(d, 'width')); d.className = 'fuerte'; log(css(d, 'width')); d.className = ''; log(css(d, 'width')); });
+prueba('un guion manda más que una regla', () => { const x = d.animate({ width: ['300px', '500px'] }, 1000); x.pause(); x.currentTime = 500; log(css(d, 'width')); x.cancel(); log(css(d, 'width')); d.style.animation = ''; });
+prueba('el atributo style no manda más', () => { const x = d.animate({ width: ['300px', '500px'] }, 1000); x.pause(); x.currentTime = 250; d.style.width = '1px'; log(css(d, 'width'), d.style.width); x.cancel(); d.style.width = ''; });
+prueba('pseudoelementos', () => { log(e.getAnimations().length, e.getAnimations({ subtree: true }).length); set(e, 250); log(css(e, 'opacity', '::before'), css(e, 'content', '::before'), css(e, 'opacity'), css(e, 'opacity', '::after')); set(e, 750); log(css(e, 'opacity', '::before'), css(e, 'content', '::before')); });
+prueba('un guion mueve un pseudoelemento', () => { const x = e.animate({ opacity: [0, 1] }, { duration: 1000, pseudoElement: '::after' }); x.pause(); x.currentTime = 300; log(css(e, 'opacity', '::after'), css(e, 'opacity'), x.effect.pseudoElement, x.effect.target); x.cancel(); log(css(e, 'opacity', '::after')); });
+prueba('las transiciones mandan más que lo importante', () => { css(f, 'opacity'); f.className = 'fuerte'; css(f, 'opacity'); set(f, 500); log(css(f, 'opacity'), f.getAnimations().length); });
+prueba('una animación tapa a una transición', () => { const x = f.animate({ opacity: [.8, .8] }, 1000); x.pause(); log(css(f, 'opacity')); x.cancel(); log(css(f, 'opacity')); });
+prueba('entre dos de guion manda la última que se creó', () => {
+  const x = new Animation(new KeyframeEffect(d, { width: ['10px', '10px'] }, 1000)), y = d.animate({ width: ['20px', '20px'] }, 1000); y.pause(); x.pause();
+  log(css(d, 'width'), d.getAnimations().map((z) => (z === x ? 'x' : 'y'))); y.cancel(); log(css(d, 'width')); x.cancel(); log(css(d, 'width'));
+});
+prueba('sin caja no hay animación, y con ella vuelve a empezar', () => { a.style.animation = ''; css(a, 'color'); const [x] = a.getAnimations(); a.style.display = 'none'; css(a, 'color'); log(x.playState, x.currentTime, a.getAnimations().length); a.style.display = ''; css(a, 'color'); const [y] = a.getAnimations(); log(x === y, y.playState, y.currentTime); });
+</script>

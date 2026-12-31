@@ -1,0 +1,23 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|~
+[patterns]
+latn	#,##0.###|#,##0%|¤ #,##0.00|¤ #,##0.00;(¤ #,##0.00)
+[currency]
+USD	US$|$||dólares estadounidenses|dólar estadounidense
+UYU	$|$||pesos uruguayos|peso uruguayo
+UYW	UP
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+month/format/abbreviated	ene.|feb.|mar.|abr.|may.|jun.|jul.|ago.|set.|oct.|nov.|dic.
+month/format/wide	enero|febrero|marzo|abril|mayo|junio|julio|agosto|setiembre|octubre|noviembre|diciembre
+month/stand-alone/abbreviated	Ene.|Feb.|Mar.|Abr.|May.|Jun.|Jul.|Ago.|Set.|Oct.|Nov.|Dic.
+month/stand-alone/wide	Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Setiembre|Octubre|Noviembre|Diciembre
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d MMM y|d/M/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[metazone]
+Uruguay	hora __de Uruguay|estándar |de verano |UYT|UYT|UYST
+[place]
+clock	H
+plural	es
+region	UY

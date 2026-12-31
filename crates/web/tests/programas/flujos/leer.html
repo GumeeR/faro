@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script>
+// Leer de un flujo: qué se llama, cuándo y en qué orden.
+const pasos = () => { const fuera = []; const nota = (x) => fuera.push(x); nota.todo = () => fuera.join(' '); return nota; };
+const espera = async (n = 20) => { for (let i = 0; i < n; i++) await null; };
+prueba('start, pull y cancel reciben el controlador y el motivo', async () => {
+  let c; const s = new ReadableStream({ start(x) { c = x; log(this.nombre, x instanceof ReadableStreamDefaultController, arguments.length); }, pull(x) { log('pull', x === c, arguments.length); }, cancel(m) { log('cancel', m, arguments.length); return 'nada'; }, nombre: 'fuente' });
+  log('hecho'); await espera(); log(await s.cancel('motivo'));
+});
+prueba('pull según lo que cabe', async () => {
+  for (const highWaterMark of [0, 1, 3, Infinity]) {
+    let n = 0; const s = new ReadableStream({ pull(c) { n++; if (n > 5) c.close(); else c.enqueue(n); } }, { highWaterMark });
+    await espera(); const antes = n, r = s.getReader(); const x = await r.read(); await espera(); log(highWaterMark, antes, x, n); }
+});
+prueba('orden de las microtareas al leer', async () => {
+  const n = pasos(); let c; const s = new ReadableStream({ start(x) { c = x; }, pull() { n('pull'); } }), r = s.getReader();
+  r.read().then((x) => n('leído ' + x.value)); r.closed.then(() => n('cerrado'));
+  Promise.resolve().then(() => n('1')).then(() => n('2')).then(() => n('3')).then(() => n('4')).then(() => n('5'));
+  c.enqueue('a'); n('fuera'); await espera(3); c.enqueue('b'); c.close(); r.read().then((x) => n('leído ' + x.value)); r.read().then((x) => n('fin ' + x.done));
+  await espera(); log(n.todo());
+});
+prueba('un pull asíncrono no se solapa', async () => {
+  const n = pasos(); let i = 0;
+  const s = new ReadableStream({ async pull(c) { const k = ++i; n('>' + k); await espera(3); c.enqueue(k); await null; n('<' + k); } }, { highWaterMark: 2 }), r = s.getReader();
+  const todo = Promise.all([r.read(), r.read(), r.read()]); log(await todo); await espera(30); log(n.todo());
+});
+prueba('errores de start, pull y size', async () => {
+  try { new ReadableStream({ start() { throw new RangeError('uno'); } }); } catch (e) { log(e.name, e.message); }
+  const r = new ReadableStream({ start() { return Promise.reject(new Error('dos')); } }).getReader(); await r.closed.catch((e) => log(e.message)); await r.read().catch((e) => log(e.message));
+  const q = new ReadableStream({ pull() { throw new Error('tres'); } }).getReader(); await q.read().catch((e) => log(e.message)); await q.cancel().catch((e) => log('cancel', e.message));
+  let c; const t = new ReadableStream({ start(x) { c = x; } }, { size() { throw new Error('cuatro'); } }); try { c.enqueue(1); } catch (e) { log(e.message); } await t.getReader().closed.catch((e) => log(e.message)); log(c.desiredSize);
+});
+prueba('soltar el lector con lecturas pendientes', async () => {
+  const s = new ReadableStream(), r = s.getReader(), p = r.read(), antes = r.closed; r.releaseLock(); log(s.locked, antes === r.closed);
+  await p.catch((e) => log(e.name, e.message)); await r.closed.catch((e) => log(e.name, e.message)); r.releaseLock(); log(s.getReader() instanceof ReadableStreamDefaultReader, s.locked);
+});
+prueba('error con cola: se pierde lo que había', async () => {
+  let c; const s = new ReadableStream({ start(x) { c = x; } }), r = s.getReader(); c.enqueue(1); c.error('fatal'); c.error('otro');
+  await r.read().catch((e) => log(e)); await r.closed.catch((e) => log(e)); await s.cancel().catch((e) => log(e.message)); r.releaseLock(); await s.cancel().catch((e) => log(e));
+});
+prueba('cerrar con cola', async () => {
+  let c; const s = new ReadableStream({ start(x) { c = x; } }, { highWaterMark: 3 }), r = s.getReader(); c.enqueue(1); c.enqueue(2); log(c.desiredSize); c.close(); log(c.desiredSize);
+  log(await r.read(), await r.read(), await r.read()); log(await r.closed, c.desiredSize, await r.cancel());
+});
+prueba('for await, con y sin salir antes', async () => {
+  const hace = () => { let n = 0; return new ReadableStream({ pull(c) { if (++n > 3) c.close(); else c.enqueue(n); }, cancel(m) { log('cancel', m); } }, { highWaterMark: 0 }); };
+  const s = hace(); for await (const x of s) log(x); log(s.locked);
+  const t = hace(); for await (const x of t) { log(x); break; } log(t.locked, await t.getReader().read());
+  const u = hace(); for await (const x of u.values({ preventCancel: true })) { log(x); break; } log(u.locked, await u.getReader().read());
+  const v = hace(); try { for await (const x of v) throw new Error('sale'); } catch (e) { log(e.message, v.locked); }
+});
+prueba('el iterador pone en cola lo que se le pide', async () => {
+  let c; const it = new ReadableStream({ start(x) { c = x; }, cancel(m) { log('cancel', m); } }).values(), n = pasos();
+  const todo = [it.next().then((x) => n(ver(x))), it.next().then((x) => n(ver(x))), it.return('fin').then((x) => n(ver(x))), it.next().then((x) => n(ver(x)))];
+  c.enqueue('a'); c.enqueue('b'); await Promise.all(todo); log(n.todo());
+  log(Object.prototype.toString.call(it), typeof it[Symbol.asyncIterator], it[Symbol.asyncIterator]() === it);
+});
+prueba('tee', async () => {
+  let n = 0; const s = new ReadableStream({ pull(c) { log('pull', ++n); c.enqueue({ n }); if (n === 3) c.close(); }, cancel(m) { log('cancel', m); } }, { highWaterMark: 0 });
+  const [a, b] = s.tee(), ra = a.getReader(), rb = b.getReader(); log(s.locked); const x = await ra.read(), y = await rb.read(); log(x, y, x.value === y.value); log(await ra.read(), await ra.read(), await ra.read()); log(await rb.read(), await rb.read(), await rb.read());
+});
+prueba('cancelar las dos ramas de un tee', async () => {
+  const s = new ReadableStream({ cancel(m) { log(m); } }), [a, b] = s.tee(), n = pasos(); a.cancel('uno').then(() => n('a')); await espera(); n('-'); b.cancel('dos').then(() => n('b')); await espera(); log(n.todo());
+  let c; const t = new ReadableStream({ start(x) { c = x; } }), [d, e] = t.tee(); c.error('mal'); await d.getReader().read().catch((x) => log(x)); await e.getReader().closed.catch((x) => log(x));
+});
+prueba('estrategias', () => {
+  const c = new CountQueuingStrategy({ highWaterMark: 4 }), b = new ByteLengthQueuingStrategy({ highWaterMark: '16' }); log(c.highWaterMark, c.size('abc'), b.highWaterMark, b.size(new Uint8Array(5)), b.size({ byteLength: 'x' }), c.size === new CountQueuingStrategy({ highWaterMark: 1 }).size);
+  let k; new ReadableStream({ start(x) { k = x; } }, b); log(k.desiredSize); k.enqueue(new Uint8Array(10)); log(k.desiredSize); k.enqueue(new Uint8Array(10)); log(k.desiredSize);
+});
+</script>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script>
+// Flujos de octetos: quien lee pone el sitio.
+const espera = async (n = 20) => { for (let i = 0; i < n; i++) await null; };
+const nuevo = (o = {}, m) => { let c; const s = new ReadableStream({ type: 'bytes', ...o, start(x) { c = x; return o.start?.(x); } }, m); return [s, c]; };
+const vista = (x) => x && `${x.done} ${x.value?.constructor.name} [${x.value ? [...(x.value instanceof DataView ? new Uint8Array(x.value.buffer) : x.value)] : ''}] ${x.value?.byteOffset}+${x.value?.byteLength}/${x.value?.buffer.byteLength}`;
+prueba('leer lo que ya hay, en trozos del tamaño que se pida', async () => {
+  const [s, c] = nuevo(); c.enqueue(new Uint8Array([1, 2, 3, 4, 5])); c.enqueue(new Uint8Array([6, 7])); const r = s.getReader({ mode: 'byob' });
+  log(vista(await r.read(new Uint8Array(3)))); log(vista(await r.read(new Uint8Array(new ArrayBuffer(8), 2, 5)))); const p = r.read(new Uint16Array(2)); c.enqueue(new Uint8Array([8])); c.enqueue(new Uint8Array([9, 10])); log(vista(await p)); log(c.desiredSize); log(vista(await r.read(new DataView(new ArrayBuffer(4)))));
+});
+prueba('el búfer se va con la petición', async () => {
+  const [s, c] = nuevo(), r = s.getReader({ mode: 'byob' }), v = new Uint8Array(4), b = v.buffer, p = r.read(v); log(v.byteLength, b.byteLength); const t = new Uint8Array([1]); c.enqueue(t); log(t.byteLength); const x = await p; log(vista(x), x.value.buffer === b);
+});
+prueba('byobRequest', async () => {
+  const [s, c] = nuevo({ pull(x) { const q = x.byobRequest; log('pull', q && ver(q.view)); if (q) { q.view[0] = 7; q.view[1] = 8; q.respond(2); log(q.view, x.byobRequest); } else x.enqueue(new Uint8Array([1])); } });
+  const r = s.getReader({ mode: 'byob' }); log(vista(await r.read(new Uint8Array(3)))); r.releaseLock(); const q = s.getReader(); log(vista(await q.read()));
+});
+prueba('autoAllocateChunkSize', async () => {
+  const [s] = nuevo({ autoAllocateChunkSize: 5, pull(x) { const { view } = x.byobRequest; log(view.byteLength); view[0] = 3; x.byobRequest.respond(1); } }), r = s.getReader(); log(vista(await r.read())); log(vista(await r.read()));
+});
+prueba('respondWithNewView', async () => {
+  const [s, c] = nuevo(), r = s.getReader({ mode: 'byob' }), p = r.read(new Uint8Array(4)); const v = c.byobRequest.view; v.set([5, 6]); const otro = new Uint8Array(v.buffer.transfer(), 0, 2); c.byobRequest === null || log('sigue'); try { c.byobRequest.respondWithNewView(otro); } catch (e) { log(e.name); } log(vista(await p));
+});
+prueba('min', async () => {
+  const [s, c] = nuevo(), r = s.getReader({ mode: 'byob' }), p = r.read(new Uint8Array(6), { min: 4 }); let hecho = false; p.then(() => { hecho = true; }); c.enqueue(new Uint8Array([1, 2, 3])); await espera(); log(hecho); c.enqueue(new Uint8Array([4, 5])); log(vista(await p));
+});
+prueba('cerrar con alguien esperando', async () => {
+  const [s, c] = nuevo(), r = s.getReader({ mode: 'byob' }), p = r.read(new Uint8Array(2)), q = r.read(new Uint16Array(2)); c.close(); let n = 0; p.then(() => n++); await espera(); log(n, await r.closed); c.byobRequest.respond(0); log(vista(await p), vista(await q)); log(vista(await r.read(new Uint8Array(1))));
+});
+prueba('cancelar, fallar y soltar con alguien esperando', async () => {
+  const [s] = nuevo({ cancel(m) { log('cancel', m); } }), r = s.getReader({ mode: 'byob' }), p = r.read(new Uint8Array(2)); await r.cancel('ya'); log(await p);
+  const [t, c] = nuevo(), q = t.getReader({ mode: 'byob' }), z = q.read(new Uint8Array(2)); c.error('mal'); await z.catch((e) => log(e)); log(c.byobRequest);
+  const [u, d] = nuevo(), k = u.getReader({ mode: 'byob' }), y = k.read(new Uint8Array(2)); k.releaseLock(); await y.catch((e) => log(e.name)); d.byobRequest.view[0] = 9; d.byobRequest.respond(1); log(vista(await u.getReader().read()));
+});
+prueba('la estrategia cuenta octetos', () => { const [, c] = nuevo({}, { highWaterMark: 10 }); log(c.desiredSize); c.enqueue(new Uint8Array(4)); log(c.desiredSize); c.enqueue(new Uint8Array(20)); log(c.desiredSize); c.close(); log(c.desiredSize); });
+prueba('tee de octetos', async () => {
+  const [s, c] = nuevo({ pull(x) { log('pull', x.byobRequest && x.byobRequest.view.byteLength); } }), [a, b] = s.tee(), ra = a.getReader({ mode: 'byob' }), rb = b.getReader(); const p = ra.read(new Uint8Array(3)), q = rb.read(); await espera(); c.enqueue(new Uint8Array([1, 2])); log(vista(await p), vista(await q));
+  const x = rb.read(); await espera(); c.enqueue(new Uint8Array([3])); c.close(); log(vista(await x)); log(vista(await ra.read(new Uint8Array(1))), vista(await ra.read(new Uint8Array(1))), vista(await rb.read()));
+});
+</script>

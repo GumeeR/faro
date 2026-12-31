@@ -1,0 +1,744 @@
+## Un selector por línea. Se prueban como selector de una regla y con querySelectorAll sobre arbol.html.
+*
+p
+P
+li
+linearGradient
+lineargradient
+LINEARGRADIENT
+foreignObject
+#titulo
+#TITULO
+#Tipos
+#lista
+.a
+.A
+.caja
+.CAJA
+.a.b
+.b.a
+p.a
+p.a.b.c
+*.a
+*#lista
+a#enlace1
+.a .b
+.a > .b
+.a>.b
+.a+.b
+.a + .b
+.a ~ .b
+.a~.b
+p+p
+p ~ p
+h1 ~ p
+li + li
+li + li + li
+li ~ li.sel
+div p
+div  p
+div > p
+body > div > p
+html body div ul li span
+ul > li:first-child
+div div div p
+.hondo .hondo p
+.hondo > .hondo > .hondo > p
+section > p, li > span
+h1, h2, h3
+h1,h2
+h1 , h2
+h1,
+,h1
+h1,,h2
+## Sintaxis rota.
+
+>
+> p
+p >
+p > > p
+p + + p
+p ~~ p
+p >> p
+p || p
+..a
+.
+#
+##a
+.1a
+#1num
+.\31 clase
+#\31 num
+#\000031num
+.é
+.ñandú
+.\e9
+.\0000e9
+#a\.b\:c
+#a.b\:c
+.w-1\/2
+.md\:flex
+.\[x\]
+.a.
+p.
+p#
+.a b.
+a:
+a::
+a:::before
+a: hover
+a :hover
+p .a
+p. a
+p# a
+* *
+**
+*p
+p*
+.a*
+[title]*
+.a p*
+.ap
+.a/**/b
+p/**/.a
+p/* */ .a
+.a/**/.b
+div/**/p
+p:/**/first-child
+-p
+--p
+_p
+-\31 p
+p\
+@x
+p)
+(p)
+"p"
+p!
+p$
+p%
+123
+1p
+p;q
+## Espacios de nombres.
+*|*
+*|p
+|p
+|*
+svg|a
+svg|*
+*|a
+p|
+|
+*|
+* |p
+*| p
+.a|b
+*|*.a
+*|*:not(p)
+## Atributos.
+[title]
+[TITLE]
+[ title ]
+p[title]
+p [title]
+[title=""]
+[title="hola mundo"]
+[title='hola mundo']
+[title=hola]
+[title=hola mundo]
+[title~=hola]
+[title~="hola mundo"]
+[title~=mundo]
+[title~=""]
+[title^=hola]
+[title^="hola m"]
+[title^=""]
+[title$=mundo]
+[title$=""]
+[title*="a m"]
+[title*=""]
+[title*=o]
+[lang|=es]
+[lang|=en]
+[lang|="en-GB"]
+[lang|=e]
+[lang|=""]
+[lang=""]
+[type=text]
+[type=TEXT]
+[type="text"]
+[type="text" i]
+[type="text" s]
+[type="TEXT" s]
+[type=text i]
+[type=text s]
+[type=texti]
+[type="text"i]
+[type="text"I]
+[type="text" S]
+[type="text" x]
+[type="text" i s]
+[type i]
+[name=zeta]
+[name=ZETA i]
+[name=Zeta s]
+[data-tema]
+[data-Tema]
+[data-tema=claro]
+[data-tema="Claro"]
+[data-tema=claro i]
+[data-lista~=dos-tres]
+[data-lista~=dos]
+[data-lista*=dos]
+[data-vacio]
+[data-vacio=""]
+[data-é]
+[data-n="1"]
+[data-n=1]
+[data-n='1']
+[data-n=\31]
+[data-n=-1]
+[rel~=noopener]
+[rel~=NOOPENER]
+[rel=nofollow]
+[href]
+[href$=".pdf"]
+[href$=.pdf]
+[href^=https]
+[href^="https:"]
+[href*="ejemplo"]
+a[href^=http]:not([href*="ejemplo.es"])
+[class]
+[class=a]
+[class~=a]
+[class~=A]
+[class="a b"]
+[class^=a]
+[class*="b c"]
+[id=lista]
+[id="LISTA"]
+[id="LISTA" i]
+[*|href]
+[|href]
+[xlink|href]
+[*|title]
+[|title=x]
+[viewBox]
+[viewbox]
+svg[viewBox]
+[checked]
+[disabled]
+[start="3"]
+[title
+[title=
+[title="hola mundo"
+[title="hola mundo
+[]
+[=x]
+[title==x]
+[title!=x]
+[title~x]
+[title=~x]
+[title ~= hola]
+[title ~ = hola]
+[title= "hola mundo"]
+[title="a\"b"]
+[title="a\nb"]
+[title='it"s']
+[title]]
+[title][lang]
+[title][lang=es]
+[1x]
+["x"]
+[title=1x]
+[title=#x]
+[title:x]
+## Pseudoclases estructurales.
+:root
+html:root
+:ROOT
+:root > body
+:root:root
+:empty
+p:empty
+:first-child
+:last-child
+:only-child
+:first-of-type
+:last-of-type
+:only-of-type
+li:first-child
+li:last-child
+span:only-child
+#Tipos p:first-of-type
+#Tipos span:last-of-type
+#Tipos > :only-of-type
+#Tipos p:only-of-type
+:nth-child(1)
+li:nth-child(1)
+li:nth-child(odd)
+li:nth-child(even)
+li:nth-child(ODD)
+li:nth-child(2n)
+li:nth-child(2n+1)
+li:nth-child(2n + 1)
+li:nth-child( 2n + 1 )
+li:nth-child(2n+ 1)
+li:nth-child(2n +1)
+li:nth-child(2n 1)
+li:nth-child(+3n-2)
+li:nth-child(-n+3)
+li:nth-child(-n+ 3)
+li:nth-child(n+3)
+li:nth-child(n)
+li:nth-child(-n)
+li:nth-child(0)
+li:nth-child(0n)
+li:nth-child(0n+3)
+li:nth-child(-2)
+li:nth-child(-2n+5)
+li:nth-child(10n-1)
+li:nth-child(10n-9)
+li:nth-child(1.5)
+li:nth-child(n+1.5)
+li:nth-child()
+li:nth-child(foo)
+li:nth-child(+ n)
+li:nth-child(- n)
+li:nth-child(--n)
+li:nth-child(3 n)
+li:nth-child
+li:nth-child(2n-1)
+li:nth-child(2n- 1)
+li:nth-child(2n - 1)
+li:nth-child(2n--1)
+li:nth-child(n-1)
+li:nth-child(-n-1)
+li:nth-child(99999999999n+1)
+li:nth-child(even of .sel)
+li:nth-child(1 of .sel)
+li:nth-child(2 of .sel)
+:nth-child(2 of li.par)
+:nth-child(odd of li, p)
+:nth-child(1 of :not(li))
+:nth-last-child(1 of .sel)
+:nth-last-child(2 of .par, .sel)
+li:nth-child(1 of)
+li:nth-child(1of .sel)
+li:nth-child(1 of .sel, )
+li:nth-child(1 of ::before)
+li:nth-child(n of li)
+li:nth-child(2n+1of .sel)
+li:nth-child(2n+1 of*)
+li:nth-last-child(1)
+li:nth-last-child(2n+1)
+li:nth-last-child(-n+2)
+#Tipos p:nth-of-type(2)
+#Tipos span:nth-of-type(odd)
+#Tipos :nth-of-type(2)
+#Tipos :nth-last-of-type(1)
+#Tipos p:nth-last-of-type(2)
+p:nth-of-type(1 of .a)
+li:nth-child(1):nth-last-child(7)
+li:nth-child(n+2):nth-child(-n+4)
+ul li:nth-child(2):hover
+tr:nth-child(even) td
+## Lógicas.
+:not(p)
+p:not(.a)
+p:not(.a, .b)
+p:not(.a):not(.b)
+p:not(:first-child)
+li:not(:nth-child(2n))
+:not(*)
+:not()
+:not(p,)
+:not(foo:bar)
+:not(p, foo:bar)
+:not(::before)
+:not(p::before)
+:not(:not(p))
+:not(p > b)
+b:not(p > b)
+:not(p > )
+:not( p )
+:not (p)
+:is(p)
+:is(p, li)
+:is(p,li)
+:is( p , li )
+:is()
+:is(,)
+:is(p,)
+:is(p, foo:bar)
+:is(foo:bar)
+:is(::before)
+:is(p, ::before)
+:is(#x, p)
+:is(.a, .b) :is(b, i)
+:is(ul, ol) > li
+:is(ul, ol) > li:first-child
+:is(p):not(.a)
+p:is(.a)
+p:is(div)
+:is(:is(p, li), b)
+:is(section p, div > p)
+:is(> p)
+:where(p, li)
+:where(#titulo)
+:where()
+:where(.a) .b
+:where(:not(p))
+:matches(p)
+:any(p)
+:-webkit-any(p, li)
+:-webkit-any(.a .b)
+:-webkit-any(p, foo:bar)
+:-webkit-any()
+:has(li)
+div:has(li)
+div:has(> ul)
+div:has(> p)
+:has(> li.sel)
+p:has(+ p)
+p:has(~ div)
+h1:has(+ p > b)
+li:has(+ .sel)
+li:has(span)
+li:has(> span.x)
+li:not(:has(span))
+ul:has(.sel ~ .sel)
+:has(b, i)
+:has(> b, > i)
+:has()
+:has(,)
+:has(foo:bar)
+:has(p, foo:bar)
+:has(:has(p))
+:has(:is(p))
+:has(:not(p))
+:has(::before)
+section:has(p:first-child + div)
+body:has(.fin) h1
+div:has(.hondo .fin)
+div:has(:scope > p)
+.hondo:has(.fin):not(:has(.hondo .fin))
+:has(> )
+:has(>)
+:has(+)
+form:has(:checked)
+div:has(li):has(ol)
+## Enlaces, idioma y dirección.
+:link
+a:link
+:any-link
+a:any-link
+:-webkit-any-link
+:visited
+a:visited
+:hover
+a:hover
+:active
+:focus
+:focus-visible
+:focus-within
+:-moz-focusring
+:target
+:target-within
+:lang(es)
+:lang(en)
+:lang(EN)
+:lang("en")
+:lang(en, fr)
+:lang("*-GB")
+:lang(\*-GB)
+:lang(*-GB)
+:lang(de-DE)
+:lang("de-DE")
+:lang("*-DE")
+:lang("*")
+:lang("")
+:lang()
+:lang(en fr)
+:lang(1)
+:lang(de-1996)
+p:lang(es-ES)
+:dir(ltr)
+:dir(rtl)
+:dir(RTL)
+:dir(auto)
+:dir(foo)
+:dir()
+p:dir(rtl)
+:scope
+:scope > body
+:scope p
+body:scope
+## Formularios.
+:enabled
+:disabled
+input:enabled
+input:disabled
+:checked
+option:checked
+:indeterminate
+:default
+:required
+:optional
+:valid
+:invalid
+input:invalid
+:in-range
+:out-of-range
+:read-only
+:read-write
+input:read-only
+input:read-write
+:placeholder-shown
+:autofill
+:-webkit-autofill
+:user-valid
+:user-invalid
+:blank
+:-webkit-full-screen
+:fullscreen
+:-webkit-full-page-media
+:modal
+:popover-open
+:open
+:closed
+:defined
+:not(:defined)
+:playing
+:paused
+:muted
+:seeking
+:buffering
+:stalled
+:volume-locked
+:picture-in-picture
+:future
+:past
+:current
+:current(p)
+:host
+:host(p)
+:host-context(p)
+:state(x)
+:state()
+:--x
+:has-slotted
+:active-view-transition
+:active-view-transition-type(x)
+:target-current
+:interest-source
+:heading
+:heading(1)
+:heading(1, 2)
+:-webkit-foo
+:-internal-list-box
+:foo
+:foo(bar)
+:hover()
+:hover(x)
+:not
+:is
+:window-inactive
+:horizontal
+:decrement
+:-webkit-drag
+:local-link
+:xr-overlay
+:first-page
+:left
+:first
+:before
+:after
+:first-line
+:first-letter
+:BEFORE
+:selection
+:placeholder
+:marker
+:-webkit-scrollbar
+:-webkit-input-placeholder
+:-moz-placeholder
+:-ms-input-placeholder
+## Pseudoelementos.
+::before
+p::before
+p::BEFORE
+p:before
+::after
+::first-line
+::first-letter
+::marker
+::placeholder
+::selection
+::backdrop
+::-webkit-input-placeholder
+input::-webkit-input-placeholder
+::-moz-placeholder
+::-ms-input-placeholder
+::-moz-selection
+::-webkit-scrollbar
+::-webkit-scrollbar-thumb
+::-webkit-scrollbar-thumb:hover
+::-webkit-scrollbar-thumb:vertical
+::-webkit-scrollbar-track-piece:start
+::-webkit-scrollbar-button:single-button
+::-webkit-scrollbar-button:horizontal:decrement
+::-webkit-scrollbar-corner:window-inactive
+::-webkit-resizer
+::-webkit-search-cancel-button
+::-webkit-search-decoration
+::-webkit-inner-spin-button
+::-webkit-outer-spin-button
+::-webkit-slider-thumb
+::-webkit-slider-runnable-track
+::-webkit-slider-container
+::-webkit-progress-bar
+::-webkit-progress-value
+::-webkit-progress-inner-element
+::-webkit-meter-bar
+::-webkit-file-upload-button
+::file-selector-button
+::-webkit-calendar-picker-indicator
+::-webkit-date-and-time-value
+::-webkit-datetime-edit
+::-webkit-color-swatch
+::-webkit-details-marker
+::-webkit-foo
+::-WEBKIT-FOO
+::-webkit-foo:hover
+::-webkit-foo::before
+::-webkit-foo(x)
+::-internal-foo
+::-moz-foo
+::-moz-range-thumb
+::-ms-clear
+::foo
+::foo(x)
+::part(x)
+::part(x y)
+::part()
+::part(x)::before
+::part(x):hover
+::part(x)::part(y)
+::part(x):first-child
+::part(x) p
+::part("x")
+::part(x, y)
+::slotted(p)
+::slotted(p.a)
+::slotted(p, div)
+::slotted(p b)
+::slotted(*)
+::slotted(p)::before
+::slotted(p):hover
+::slotted()
+::slotted
+::cue
+::cue(b)
+::cue(b.x)
+::cue-region
+::target-text
+::spelling-error
+::grammar-error
+::highlight(x)
+::highlight()
+::search-text
+::search-text:current
+::view-transition
+::view-transition-group(x)
+::view-transition-group(*)
+::view-transition-old(x)
+::view-transition-new(root)
+::view-transition-image-pair(x)
+::details-content
+::checkmark
+::picker(select)
+::picker-icon
+::picker()
+::scroll-marker
+::scroll-marker-group
+::scroll-button(left)
+::scroll-button(*)
+::column
+::after::marker
+::before::marker
+::before::before
+::before::after
+::before:hover
+::before:first-child
+::before:not(p)
+::before:is(p)
+::before.a
+::before#a
+::before p
+::before > p
+::before, p
+p, ::before
+p::before::after
+p::marker:hover
+p::selection:hover
+p::selection:window-inactive
+p::placeholder:hover
+p::first-line:hover
+p::first-letter::before
+p::first-line::before
+p::backdrop:hover
+p::details-content::before
+p::file-selector-button:hover
+p:hover::before
+p::before:focus
+p:before:hover
+p:first-letter
+p:first-line.a
+## Anidamiento fuera de una regla.
+&
+& p
+p &
+&.a
+&:hover
+& > p
+&&
+p&
+.a&
+&p
+:is(&)
+:not(&)
+& &
+## Casos largos y raros.
+html > body.a.b > div#lista.caja[data-n="1"] > ul.lista > li.par.sel:nth-child(2) > span.x:first-child
+.a:not(.b):hover::before
+a:not([href]):not([tabindex])
+input[type="checkbox"]:checked + label
+input:not([type="checkbox"]):not([type="radio"])
+*,::before,::after
+*, *::before, *::after
+.hondo .hondo .hondo .hondo p
+.no .a, .a
+body *
+body > *
+body > * > *
+* > p > b
+:nth-child(2):nth-last-child(1)
+a:not(:hover):not(:focus)
+.lista > .par ~ .impar
+.lista > .par + .impar
+.sel ~ .par
+ul > li.par:not(.sel) ~ li
+.titulo.grande > em + span:empty
+@media
+p::before::marker
+li::marker
+\70
+\p
+\00070 
+p\:x
+.\
+.a\
+:-webkit-any(p)
+:is(a, #x, .y)

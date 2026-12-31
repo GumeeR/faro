@@ -1,0 +1,53 @@
+$ un$dos-tres un$do$tres uno$dos-tres uno$dos-tres uno$dos$tres
+$$ un$dos-tres un$do$tres uno$dos-tres uno$dos-tres uno$dos$tres
+$& uno-dos-tres uno-dos-tres uno-dos-tres uno-dos-tres uno-dos-tres
+[$`] un[un]dos-tres un[un]do[uno-do]tres uno[uno]dos-tres uno[uno]dos-tres uno[uno]dos[uno-dos]tres
+[$'] un[dos-tres]dos-tres un[dos-tres]do[tres]tres uno[dos-tres]dos-tres uno[dos-tres]dos-tres uno[dos-tres]dos[tres]tres
+$1 unodos-tres unodostres uno$1dos-tres uno$1dos-tres uno$1dos$1tres
+$01 unodos-tres unodostres uno$01dos-tres uno$01dos-tres uno$01dos$01tres
+$001 un$001dos-tres un$001do$001tres uno$001dos-tres uno$001dos-tres uno$001dos$001tres
+$10 uno0dos-tres uno0dos0tres uno$10dos-tres uno$10dos-tres uno$10dos$10tres
+$2 un-dos-tres un-do-tres uno$2dos-tres uno$2dos-tres uno$2dos$2tres
+$02 un-dos-tres un-do-tres uno$02dos-tres uno$02dos-tres uno$02dos$02tres
+$3 un$3dos-tres un$3do$3tres uno$3dos-tres uno$3dos-tres uno$3dos$3tres
+$0 un$0dos-tres un$0do$0tres uno$0dos-tres uno$0dos-tres uno$0dos$0tres
+$00 un$00dos-tres un$00do$00tres uno$00dos-tres uno$00dos-tres uno$00dos$00tres
+$<n> un$<n>dos-tres unodostres uno$<n>dos-tres uno$<n>dos-tres uno$<n>dos$<n>tres
+$< un$<dos-tres un$<do$<tres uno$<dos-tres uno$<dos-tres uno$<dos$<tres
+$<x un$<xdos-tres un$<xdo$<xtres uno$<xdos-tres uno$<xdos-tres uno$<xdos$<xtres
+$<> un$<>dos-tres undotres uno$<>dos-tres uno$<>dos-tres uno$<>dos$<>tres
+$$1 un$1dos-tres un$1do$1tres uno$1dos-tres uno$1dos-tres uno$1dos$1tres
+$1$2$1 uno-odos-tres uno-odos-stres uno$1$2$1dos-tres uno$1$2$1dos-tres uno$1$2$1dos$1$2$1tres
+$- un$-dos-tres un$-do$-tres uno$-dos-tres uno$-dos-tres uno$-dos$-tres
+$&$ uno-$dos-tres uno-$dos-$tres uno-$dos-tres uno-$dos-tres uno-$dos-$tres
+\$1 un\odos-tres un\odo\stres uno\$1dos-tres uno\$1dos-tres uno\$1dos\$1tres
+$11 uno1dos-tres uno1dos1tres uno$11dos-tres uno$11dos-tres uno$11dos$11tres
+$20 un-0dos-tres un-0do-0tres uno$20dos-tres uno$20dos-tres uno$20dos$20tres
+k|j|a|a2|a1|ihl
+[a][b] <|> -a- aa
+argumentos [ [ 'ab', 'a', 'b', undefined, 1, 'xaby' ] ]
+con nombres [
+  'a',
+  'a',
+  undefined,
+  1,
+  'xaby',
+  [Object: null prototype] { p: 'a', q: undefined }
+]
+devuelve 1nullundefined$&1,2undefined
+símbolo TypeError: Cannot convert a Symbol value to a string
+this undefinedtrue
+lastIndex dentro [ [ 0, 1, 1 ], 1 ]
+cambia exec dentro bbb
+compile dentro ccbaax
+lanza [ 'ay', 0 ]
+anidado A2B4
+orden [ 'a[b]a', [ 'this', 'por' ] ]
+orden sin patrón [ 'a[b]a', [ 'this', 'qué', 'por' ] ]
+replaceAll sin g TypeError: String.prototype.replaceAll called with a non-global RegExp argument
+replaceAll a-b-c
+replaceAll marcas nulas TypeError: String.prototype.replaceAll called on null or undefined
+replaceAll fingida b
+nulo TypeError: String.prototype.replace called on null or undefined
+unicode [💩][x][💩] --- İı__ſ_
+largo 29998

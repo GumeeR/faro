@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<!-- Los sucesos de animaciones y transiciones. Los saltos se dan a mano para que no dependan de lo que tarde cada fotograma. -->
+<style>
+@keyframes k { to { opacity: 0 } } @keyframes otra { to { width: 5px } }
+#a { width: 10px; height: 10px } #a.k { animation: k 100s linear 3 } #a.dos { animation: otra 100s, k 100s } #t { width: 10px; height: 10px; transition: width 100s linear } #t.d { transition: width 100s linear 10s }
+#p::before { content: "x" } #p.k::before { animation: k 100s }
+</style>
+<div id=a></div><div id=t></div><div id=p></div>
+<script>
+const out = [], fr = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+for (const n of ['animationstart', 'animationiteration', 'animationend', 'animationcancel', 'transitionrun', 'transitionstart', 'transitionend', 'transitioncancel']) document.addEventListener(n, (e) => out.push(`${e.type} ${e.target.id}${e.pseudoElement} ${e.animationName ?? e.propertyName} ${Math.round(e.elapsedTime * 10) / 10}`));
+const dice = async () => { await fr(); log(out.splice(0)); };
+prueba('una animación entera', async () => { a.className = 'k'; await dice(); const [x] = a.getAnimations(); x.currentTime = 150e3; await dice(); x.currentTime = 250e3; await dice(); x.currentTime = 300e3; await dice(); });
+prueba('de vuelta desde el final', async () => { a.className = ''; await dice(); a.className = 'k'; await dice(); const [x] = a.getAnimations(); x.pause(); x.currentTime = 300e3; await dice(); x.currentTime = 50e3; await dice(); x.currentTime = 150e3; await dice(); x.currentTime = 50e3; await dice(); });
+prueba('se corta', async () => { const [x] = a.getAnimations(); x.currentTime = 42e3; a.className = ''; await dice(); });
+prueba('dos a la vez', async () => { a.className = 'dos'; await dice(); a.getAnimations().forEach((x) => x.finish()); await dice(); a.className = ''; await dice(); });
+prueba('de un salto', async () => { a.style.animation = 'k 1s linear -5s'; await dice(); a.style.animation = 'k 10s linear -5s'; await dice(); a.style.animation = ''; await dice(); });
+prueba('sin dibujarse', async () => { a.className = 'k'; await dice(); a.style.display = 'none'; await dice(); a.style.display = ''; await dice(); a.className = ''; await dice(); });
+prueba('una transición entera', async () => { getComputedStyle(t).width; t.style.width = '20px'; await dice(); t.getAnimations()[0].finish(); await dice(); });
+prueba('una transición que espera', async () => { t.className = 'd'; t.style.width = '30px'; await dice(); const [x] = t.getAnimations(); x.currentTime = 20e3; await dice(); t.style.width = '20px'; await dice(); t.getAnimations()[0].cancel(); await dice(); });
+prueba('un pseudoelemento', async () => { p.className = 'k'; await dice(); p.className = ''; await dice(); });
+prueba('propiedades on…', async () => { const o = []; a.onanimationstart = (e) => o.push(e.constructor.name, e.bubbles, e.cancelable, e.isTrusted); t.ontransitionrun = (e) => o.push(e.constructor.name, e.bubbles, e.cancelable); a.className = 'k'; t.style.width = '99px'; await fr(); log(o.sort()); out.length = 0; });
+prueba('las de los guiones no tienen', async () => { const x = a.animate({ opacity: 0 }, 10); await x.finished; await dice(); });
+</script>

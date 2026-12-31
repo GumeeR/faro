@@ -1,0 +1,94 @@
+Object [Object: null prototype] {}
+{ y: [Object: null prototype] {} }
+[ [Object: null prototype] {} ]
+{ a: { b: { c: [Object: null prototype] {} } } }
+Function [Function (anonymous)] Object
+{ y: [Function (anonymous)] Object }
+[ [Function (anonymous)] Object ]
+{ a: { b: { c: [Function (anonymous)] Object } } }
+Array Object(0) []
+{ y: Object(0) [] }
+[ Object(0) [] ]
+{ a: { b: { c: Object(0) [] } } }
+String {}
+{ y: {} }
+[ {} ]
+{ a: { b: { c: {} } } }
+Number {}
+{ y: {} }
+[ {} ]
+{ a: { b: { c: {} } } }
+Boolean {}
+{ y: {} }
+[ {} ]
+{ a: { b: { c: {} } } }
+Symbol Object [Symbol] {}
+{ y: Object [Symbol] {} }
+[ Object [Symbol] {} ]
+{ a: { b: { c: Object [Symbol] {} } } }
+BigInt Object [BigInt] {}
+{ y: Object [BigInt] {} }
+[ Object [BigInt] {} ]
+{ a: { b: { c: Object [BigInt] {} } } }
+Error {}
+{ y: {} }
+[ {} ]
+{ a: { b: { c: {} } } }
+TypeError [Error [TypeError]]
+{ y: [Error [TypeError]] }
+[ [Error [TypeError]] ]
+{ a: { b: { c: [Error [TypeError]] } } }
+AggregateError [Error [AggregateError]]
+{ y: [Error [AggregateError]] }
+[ [Error [AggregateError]] ]
+{ a: { b: { c: [Error [AggregateError]] } } }
+Map Object [Map] {}
+{ y: Object [Map] {} }
+[ Object [Map] {} ]
+{ a: { b: { c: Object [Map] {} } } }
+Set Object [Set] {}
+{ y: Object [Set] {} }
+[ Object [Set] {} ]
+{ a: { b: { c: Object [Set] {} } } }
+WeakMap Object [WeakMap] {}
+{ y: Object [WeakMap] {} }
+[ Object [WeakMap] {} ]
+{ a: { b: { c: Object [WeakMap] {} } } }
+WeakSet Object [WeakSet] {}
+{ y: Object [WeakSet] {} }
+[ Object [WeakSet] {} ]
+{ a: { b: { c: Object [WeakSet] {} } } }
+WeakRef Object [WeakRef] {}
+{ y: Object [WeakRef] {} }
+[ Object [WeakRef] {} ]
+{ a: { b: { c: Object [WeakRef] {} } } }
+FinalizationRegistry Object [FinalizationRegistry] {}
+{ y: Object [FinalizationRegistry] {} }
+[ Object [FinalizationRegistry] {} ]
+{ a: { b: { c: Object [FinalizationRegistry] {} } } }
+Promise Object [Promise] {}
+{ y: Object [Promise] {} }
+[ Object [Promise] {} ]
+{ a: { b: { c: Object [Promise] {} } } }
+Iterator Object [Iterator] {}
+{ y: Object [Iterator] {} }
+[ Object [Iterator] {} ]
+{ a: { b: { c: Object [Iterator] {} } } }
+Function [GeneratorFunction] {} Object [Generator] {} Object [Iterator] {} Function [AsyncFunction] {} Function [AsyncGeneratorFunction] {} Object [AsyncGenerator] {} {}
+[
+  Function [GeneratorFunction] {},
+  Object [Generator] {},
+  Function [AsyncFunction] {},
+  Function [AsyncGeneratorFunction] {},
+  Object [AsyncGenerator] {}
+]
+Object [Array Iterator] {} Object [Array Iterator] {} [ Object [Array Iterator] {} ] Object [Iterator] {}
+[Map Iterator] {  } Object [Map Iterator] {} [ Object [Map Iterator] {} ] Object [Iterator] {}
+[Set Iterator] {  } Object [Set Iterator] {} [ Object [Set Iterator] {} ] Object [Iterator] {}
+Object [String Iterator] {} Object [String Iterator] {} [ Object [String Iterator] {} ] Object [Iterator] {}
+Object [Iterator Helper] {} Object [Iterator Helper] {} [ Object [Iterator Helper] {} ] Object [Iterator] {}
+Object [Iterator] {} Object [Iterator] {} [ Object [Iterator] {} ] Object [Iterator] {}
+Object [Math] {} Object [JSON] {} Object [Reflect] {} [ Object [Math] {}, Object [JSON] {}, Object [Reflect] {} ]
+{} X {} [ {}, X {} ] { y: X {} } X {} Y {} X {} X {}
+{ z: 1 } F {} [ { z: 1 } ] F {}
+Number {} Number {} Array {} Array {} Array {} Map {} true [Error] Function {} Function {} Promise {} Symbol {} String {} String {} Boolean {}

@@ -1,0 +1,66 @@
+true false false true null
+común undefined undefined 
+[
+  [
+    'Symbol(propio)',
+    'Symbol(propio)',
+    'propio',
+    'propio',
+    'symbol',
+    'object'
+  ],
+  [
+    'Symbol(común)',
+    'Symbol(común)',
+    'común',
+    'común',
+    'symbol',
+    'object'
+  ],
+  [ 'Symbol()', 'Symbol()', undefined, undefined, 'symbol', 'object' ],
+  [ 'Symbol()', 'Symbol()', '', '', 'symbol', 'object' ]
+]
+keyFor de un texto ! TypeError: x is not a symbol
+new ! TypeError: Symbol is not a constructor
+sumar un texto ! TypeError: Cannot convert a Symbol value to a string
+plantilla ! TypeError: Cannot convert a Symbol value to a string
+concat ! TypeError: Cannot convert a Symbol value to a string
+join ! TypeError: Cannot convert a Symbol value to a string
+a número ! TypeError: Cannot convert a Symbol value to a number
+Number() ! TypeError: Cannot convert a Symbol value to a number
+comparar ! TypeError: Cannot convert a Symbol value to a number
+igual a un número [
+  false, false,
+  true,  true,
+  true,  false,
+  false
+]
+a booleano [ true, false, 1, 'sí', Symbol(propio) ]
+a BigInt ! TypeError: Cannot convert Symbol(propio) to a BigInt
+isNaN ! TypeError: Cannot convert a Symbol value to a number
+Number.isNaN false
+Math ! TypeError: Cannot convert a Symbol value to a number
+Object.is [ true, false ]
+JSON [ undefined, '[null]', '{}' ]
+valueOf [ true, true, true, true ]
+toString de otro ! TypeError: Symbol.prototype.toString requires that 'this' be a Symbol
+description de otro ! TypeError: Symbol.prototype.description requires that 'this' be a Symbol
+toString heredado ! TypeError: Symbol.prototype.toString requires that 'this' be a Symbol
+poner una propiedad undefined
+poner una propiedad en estricto ! TypeError: Cannot create property 'x' on symbol 'Symbol(propio)'
+{
+  text: 4,
+  Symbol(propio): 1,
+  Symbol(común): 2,
+  Symbol(Symbol.toStringTag): 'Mío'
+} 4 [ 'text' ] [object Mío] true true 3
+1 [ 'text', Symbol(propio), Symbol(común), Symbol(Symbol.toStringTag) ] 1 2
+text
+[propio] get [común] "" "[]" gen
+5 5 € por defecto 10 true 5 € { '5 €': 1 } true
+toPrimitive number ! TypeError: number 5 is not a function
+toPrimitive string ! TypeError: string "x" is not a function
+toPrimitive object ! TypeError: object is not a function
+toPrimitive que da un objeto ! TypeError: Cannot convert object to primitive value
+toPrimitive null 7
+sin nada que valga ! TypeError: Cannot convert object to primitive value

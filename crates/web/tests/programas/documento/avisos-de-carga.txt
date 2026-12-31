@@ -1,0 +1,2 @@
+["adelantada", "estilo", "estilo vacío", "fija", "no existe mal", "nueva", "y usada"]
+rgb(1, 2, 3) 7px

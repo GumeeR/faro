@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Las pistas de una rejilla, medidas</title><script src="../registro.js"></script>
+<style>body{width:500px;margin:0;font:16px/20px Arial} .g{display:grid;width:100px}</style>
+<div class=g style="grid-template-columns:10% 1fr"></div>
+<div class=g style="grid-template-columns:[a] 10px [b c] 1fr [d]; grid-template-rows: 5px"><i></i><i>x</i><i>y</i></div>
+<div class=g style="grid-template-columns:repeat(3,[x] 20px [y]);column-gap:5px"><i></i></div>
+<div class=g style="grid-template-columns:repeat(auto-fill,30px)"><i>a</i></div>
+<div class=g style="grid-template-columns:repeat(auto-fit,30px)"><i>a</i></div>
+<div class=g style="grid-template-columns:repeat(auto-fill,[z] 30px)"><i>a</i></div>
+<div class=g><i>a</i><i>b</i></div>
+<div class=g></div>
+<div class=g style="grid-template-areas:'uno dos' 'uno tres'"><i style="grid-area:tres">a</i></div>
+<div class=g style="grid-template-columns:10px"><i style="grid-column:-3">a</i><i style="grid-column:4">b</i></div>
+<div class=g style="grid-auto-flow:column;grid-auto-columns:12px"><i>a</i><i>b</i></div>
+<div class=g style="justify-content:space-between;grid-template-columns:20px 20px"><i>a</i><i>b</i></div>
+<div class=g style="display:none;grid-template-columns:10% 1fr"></div>
+<div class=g style="display:block;grid-template-columns:10% 1fr"></div>
+<div class=g style="grid-template-columns:minmax(0,1fr) auto fit-content(20px);height:60px"><i>a</i><i>b</i><i>c</i></div>
+<div class=g style="grid-template-columns:33.33% 1fr 2fr;direction:rtl"><i>a</i><i>b</i><i>c</i></div>
+<div class=g style="zoom:2;grid-template-columns:10px 1fr"><i>a</i></div>
+<script>document.querySelectorAll('.g').forEach((e, i) => { const c = getComputedStyle(e); log(i, c.gridTemplateColumns, '/', c.gridTemplateRows, '/', c.gridTemplateAreas); });</script>

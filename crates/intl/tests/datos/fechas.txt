@@ -1,0 +1,2796 @@
+@date	es-MX	{"timeZone":"UTC","weekday":"narrow","hour":"2-digit","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"narrow","hour":"2-digit"}
+parts 707862144892	weekday:S|literal: |hour:08|literal: |dayPeriod:p.m.
+parts 469597381391	weekday:D|literal: |hour:03|literal: |dayPeriod:a.m.
+parts 178008285094	weekday:S|literal: |hour:06|literal: |dayPeriod:a.m.
+parts 254069311899	weekday:J|literal: |hour:02|literal: |dayPeriod:p.m.
+parts 2128537239791	weekday:S|literal: |hour:08|literal: |dayPeriod:p.m.
+@date	en-AU	{"timeZone":"Europe/Rome","year":"2-digit","month":"short"}
+resolved	{"year":"2-digit","month":"short"}
+range -2605585342422 -2605585341423	Jun ’87
+range 2009571009969 102009571009969	Sept 33 – Jul 02
+range -5244179926790 -105244179926790	Oct 03 AD – Dec 67 BC
+range 1309546265360 1309632665360	Jul ’11
+range 1069822175194 1069822185194	Nov ’03
+@date	en-IN	{"timeZone":"America/St_Johns","weekday":"long","month":"short","day":"numeric"}
+resolved	{"weekday":"long","month":"short","day":"numeric"}
+135386428110	Tuesday, 16 Apr
+490615787950	Friday, 19 Jul
+1710917116705	Wednesday, 20 Mar
+934494156539	Thursday, 12 Aug
+1067918342581	Tuesday, 4 Nov
+@date	es-MX	{"timeZone":"America/Buenos_Aires","weekday":"short","era":"short","day":"numeric","dayPeriod":"narrow","fractionalSecondDigits":2}
+resolved	{"weekday":"short","era":"short","day":"numeric","dayPeriod":"narrow","minute":"numeric","fractionalSecondDigits":2}
+parts 811086266445	weekday:jue|literal: |day:14|literal: |era:d.C.|literal:, |fractionalSecond:44|literal: ├a.m./p.m.: |dayPeriod:de la mañana|literal:┤
+parts 905720263505	weekday:dom|literal: |day:13|literal: |era:d.C.|literal:, |fractionalSecond:50|literal: ├a.m./p.m.: |dayPeriod:de la tarde|literal:┤
+parts 591561288748	weekday:jue|literal: |day:29|literal: |era:d.C.|literal:, |fractionalSecond:74|literal: ├a.m./p.m.: |dayPeriod:de la tarde|literal:┤
+parts 13730123765	weekday:lun|literal: |day:8|literal: |era:d.C.|literal:, |fractionalSecond:76|literal: ├a.m./p.m.: |dayPeriod:de la tarde|literal:┤
+parts 1994674256771	weekday:jue|literal: |day:17|literal: |era:d.C.|literal:, |fractionalSecond:77|literal: ├a.m./p.m.: |dayPeriod:de la mañana|literal:┤
+@date	pt	{"timeZone":"UTC","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"medium"}
+range 958611148364 958615828364	00:52:28 – 02:10:28
+range 274460253260 274478253260	14:57:33 – 19:57:33
+range 851438932806 100851438932806	24/12/1996, 14:48:52 – 09/11/5165, 00:35:32
+range 1897972355679 -98102027644321	22/02/2030 d.C., 06:32:35 – 08/04/1140 a.C., 20:45:55
+range 61788707471131 61788657471131	04/01/3928, 01:51:11 – 03/01/3928, 11:57:51
+@date	pt-PT	{"timeZone":"Europe/Bucharest","dateStyle":"medium","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"short"}
+range 847242939795 847243539795	06/11/1996, 03:15 – 03:25
+range 443003568585 443003581585	15/01/1984, 10:32 – 10:33
+range 871798256465 876291056465	17/08/1997, 09:10 – 08/10/1997, 09:10
+range 1536608456462 1536609056462	10/09/2018, 22:40 – 22:50
+range 1402420238489 1402420238489	10/06/2014, 20:10
+@date	fr-CA	{"timeZone":"Europe/Podgorica","hour":"numeric","minute":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit","minute":"2-digit"}
+488148877595	22 h 54
+1290790679737	17 h 57
+750822369269	02 h 46
+449539704486	02 h 08
+1641072888618	22 h 34
+@date	en-IN	{"timeZone":"America/Aruba","weekday":"narrow","hour":"2-digit"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"narrow","hour":"2-digit"}
+range -5068723269 -5118723269	M 3, 4 AM – S 2, 2 PM
+range 951034390392 954490390392	S, 20/2, 4 AM – F, 31/3, 4 AM
+range 2018740576390 2053300576390	T, 20/12/2033, 9 PM – W, 24/1/2035, 9 PM
+range 1210539069033 1210474069033	S 11, 4 PM – S 10, 10 PM
+range 1888986844877 1888986844878	S 02 AM
+@date	de-CH	{"timeZone":"Asia/Yerevan","weekday":"short","hour":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"short","hour":"2-digit"}
+rangeparts 1504336477972 1504336477973	c/weekday:Sa|c/literal:, |c/hour:11|c/literal: Uhr
+rangeparts 604337296129 604287296129	c/weekday:Fr|c/literal:, |s/hour:19|c/literal:–|e/hour:05|c/literal: Uhr
+rangeparts 1124323200000 1124323201298	c/weekday:Do|c/literal:, |c/hour:05|c/literal: Uhr
+rangeparts 855479244393 855479244393	c/weekday:So|c/literal:, |c/hour:13|c/literal: Uhr
+rangeparts 1593404319989 1593404329989	c/weekday:Mo|c/literal:, |c/hour:08|c/literal: Uhr
+@date	es	{"timeZone":"Pacific/Guam","year":"numeric","month":"short","day":"numeric","timeZoneName":"longGeneric"}
+resolved	{"year":"numeric","month":"short","day":"numeric","timeZoneName":"longGeneric"}
+range 1045290778879 1045308778879	15 feb 2003, hora estándar de Chamorro
+range 11083150396946 11083409596946	19 mar 2321, hora estándar de Chamorro – 22 mar 2321, hora estándar de Chamorro
+range 1257356566984 1257357346984	5 nov 2009, hora estándar de Chamorro
+range 1130278287307 1133734287307	26 oct 2005, hora estándar de Chamorro – 5 dic 2005, hora estándar de Chamorro
+range 1668595256385 -128331404743615	16 nov 2022, hora estándar de Chamorro – 5 may 2098, hora de Guam
+@date	es-AR	{"timeZone":"UTC","year":"numeric","month":"numeric","day":"numeric","minute":"numeric","second":"2-digit"}
+resolved	{"year":"numeric","month":"numeric","day":"numeric","minute":"2-digit","second":"2-digit"}
+1592826245146	22/6/2020, 44:05
+1387596845104	21/12/2013, 34:05
+993658522976	27/6/2001, 15:22
+1409601600000	1/9/2014, 00:00
+1071291038926	13/12/2003, 50:38
+@date	es-419	{"timeZone":"UTC","hour":"2-digit","minute":"2-digit","second":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"2-digit","minute":"2-digit","second":"2-digit"}
+rangeparts 1590031457623 -128409968542377	s/day:21|s/literal:/|s/month:5|s/literal:/|s/year:2020|s/literal: |s/era:d.C.|s/literal:, |s/hour:3|s/literal::|s/minute:24|s/literal::|s/second:17|s/literal: |s/dayPeriod:a.m.|c/literal: – |e/day:7|e/literal:/|e/month:11|e/literal:/|e/year:2101|e/literal: |e/era:a.C.|e/literal:, |e/hour:12|e/literal::|e/minute:17|e/literal::|e/second:37|e/literal: |e/dayPeriod:p.m.
+rangeparts 1339752384839 1339753164839	s/hour:9|s/literal::|s/minute:26|s/literal::|s/second:24|s/literal: |s/dayPeriod:a.m.|c/literal: – |e/hour:9|e/literal::|e/minute:39|e/literal::|e/second:24|e/literal: |e/dayPeriod:a.m.
+rangeparts 1700181000000 131700181000000	s/day:17|s/literal:/|s/month:11|s/literal:/|s/year:2023|s/literal:, |s/hour:12|s/literal::|s/minute:30|s/literal::|s/second:00|s/literal: |s/dayPeriod:a.m.|c/literal: – |e/day:31|e/literal:/|e/month:5|e/literal:/|e/year:6143|e/literal:, |e/hour:3|e/literal::|e/minute:36|e/literal::|e/second:40|e/literal: |e/dayPeriod:p.m.
+rangeparts 1956841583143 1956776583143	s/day:4|s/literal:/|s/month:1|s/literal:/|s/year:2032|s/literal:, |s/hour:3|s/literal::|s/minute:06|s/literal::|s/second:23|s/literal: |s/dayPeriod:p.m.|c/literal: – |e/day:3|e/literal:/|e/month:1|e/literal:/|e/year:2032|e/literal:, |e/hour:9|e/literal::|e/minute:03|e/literal::|e/second:03|e/literal: |e/dayPeriod:p.m.
+rangeparts 184042038616 184046718616	s/hour:2|s/literal::|s/minute:47|s/literal::|s/second:18|s/literal: |s/dayPeriod:a.m.|c/literal: – |e/hour:4|e/literal::|e/minute:05|e/literal::|e/second:18|e/literal: |e/dayPeriod:a.m.
+@date	pt-PT	{"timeZone":"Africa/Djibouti","day":"numeric","dayPeriod":"narrow","second":"2-digit","fractionalSecondDigits":3,"timeZoneName":"shortOffset"}
+resolved	{"day":"numeric","second":"numeric","fractionalSecondDigits":3,"timeZoneName":"shortOffset"}
+rangeparts 947646267922 130947646267922	s/day:12|s/literal:, |s/second:27|s/literal:,|s/fractionalSecond:922|s/literal: |s/timeZoneName:+3 GMT|c/literal: – |e/day:26|e/literal:, |e/second:7|e/literal:,|e/fractionalSecond:922|e/literal: |e/timeZoneName:+3 GMT
+rangeparts 2119015788654 2119033788654	c/day:23|c/literal:, |s/second:48|s/literal:,|s/fractionalSecond:654|c/literal: – |e/second:48|e/literal:,|e/fractionalSecond:654
+rangeparts 909743735211 909743735211	c/day:30|c/literal:, |c/second:35|c/literal:,|c/fractionalSecond:211|c/literal: |c/timeZoneName:+3 GMT
+rangeparts 886741374262 886741374263	c/day:6|c/literal:, |s/second:54|s/literal:,|s/fractionalSecond:262|c/literal: – |e/second:54|e/literal:,|e/fractionalSecond:263
+rangeparts 1050065357709 1084625357709	s/day:11|s/literal:, |s/second:17|s/literal:,|s/fractionalSecond:709|s/literal: |s/timeZoneName:+3 GMT|c/literal: – |e/day:15|e/literal:, |e/second:17|e/literal:,|e/fractionalSecond:709|e/literal: |e/timeZoneName:+3 GMT
+@date	pt	{"timeZone":"Asia/Aqtau","dateStyle":"medium","timeStyle":"full"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"full"}
+1421221561527	14 de jan. de 2015, 12:46:01 Horário do Cazaquistão Ocidental
+363346066518	7 de jul. de 1981, 14:27:46 +05:00 GMT
+2064964672789	9 de jun. de 2035, 06:17:52 Horário do Cazaquistão
+55392178048	4 de out. de 1971, 07:42:58 +05:00 GMT
+1021528895890	16 de mai. de 2002, 11:01:35 +05:00 GMT
+@date	en	{"timeZone":"UTC","year":"numeric","month":"2-digit","timeZoneName":"short"}
+resolved	{"year":"numeric","month":"2-digit","timeZoneName":"short"}
+-4476925853674	02/1828, UTC
+-4452454715537	11/1828, UTC
+1083734761171	05/2004, UTC
+1968807292573	05/2032, UTC
+-73395467396707	03/357, UTC
+@date	fr-CH	{"timeZone":"Asia/Rangoon","month":"narrow","dayPeriod":"short","hour":"2-digit","timeZoneName":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"month":"narrow","hour":"2-digit","timeZoneName":"short"}
+937026448523	S 11 UTC+6:30
+172230284893	J 16 UTC+6:30
+920768809007	M 07 UTC+6:30
+1857388202666	N 19 UTC+6:30
+96491730131399	S 16 UTC+6:30
+@date	es-CL	{"timeZone":"UTC","weekday":"short","era":"short","month":"2-digit","hour":"2-digit","second":"numeric","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"short","era":"short","hour":"2-digit","second":"numeric"}
+rangeparts 201702430691 236262430691	s/weekday:dom|s/literal:, |s/era:d.C.|s/literal:, |s/second:10|s/literal: (hora: |s/hour:12|c/literal:) a el |e/weekday:lun|e/literal:, |e/era:d.C.|e/literal:, |e/second:10|e/literal: (hora: |e/hour:12|c/literal:)
+rangeparts 1454345558170 1454604758170	s/weekday:lun|s/literal:, |s/era:d.C.|s/literal:, |s/second:38|s/literal: (hora: |s/hour:16|c/literal:) a el |e/weekday:jue|e/literal:, |e/era:d.C.|e/literal:, |e/second:38|e/literal: (hora: |e/hour:16|c/literal:)
+rangeparts 3259470621458 3259470621458	c/weekday:sáb|c/literal:, |c/era:d.C.|c/literal:, |c/second:21|c/literal: (hora: |c/hour:08|c/literal:)
+rangeparts 1680220903246 1680220904245	c/weekday:vie|c/literal:, |c/era:d.C.|c/literal:, |s/hour:00|s/literal: (segundo: |s/second:43|c/literal:) a el |e/hour:00|e/literal: (segundo: |e/second:44|c/literal:)
+rangeparts 1021136302928 1021136902928	c/weekday:sáb|c/literal:, |c/era:d.C.|c/literal:, |s/hour:16|s/literal: (segundo: |s/second:22|c/literal:) a el |e/hour:17|e/literal: (segundo: |e/second:22|c/literal:)
+@date	en-CA	{"timeZone":"UTC","dateStyle":"long","hour12":false}
+resolved	{"dateStyle":"long"}
+1439970793957	August 19, 2015
+1822612436867	October 4, 2027
+2121694366347	March 26, 2037
+1617562416809	April 4, 2021
+1387090094459	December 15, 2013
+@date	en	{"timeZone":"Asia/Barnaul","era":"short","year":"2-digit","day":"numeric","minute":"2-digit","fractionalSecondDigits":2,"hourCycle":"h12"}
+resolved	{"era":"short","year":"2-digit","day":"numeric","minute":"2-digit","second":"2-digit","fractionalSecondDigits":2}
+range 1764268200000 1764268200001	25 AD (day: 28), 30:00.00 – 30:00.00
+range 15451451110 50011451110	70 AD (day: 29), 04:11.11 – 71 AD (day: 3), 04:11.11
+range 1779485233907 1779485234906	26 AD (day: 23), 27:13.90 – 27:14.90
+range 1362509264591 1362846224591	13 AD (day: 6), 47:44.59 – 13 AD (day: 9), 23:44.59
+range 1041329513577 1041329513577	02 AD (day: 31), 11:53.57
+@date	en	{"timeZone":"UTC","year":"2-digit","day":"numeric","fractionalSecondDigits":1,"timeZoneName":"shortGeneric"}
+resolved	{"year":"2-digit","day":"numeric","fractionalSecondDigits":1,"timeZoneName":"shortGeneric"}
+range 940488853713 940488853713	’99 (day: 21), 7 GMT+0
+range 1320734790914 1320684790914	’11 (day: 8), 9 GMT+0 – ’11 (day: 7), 9 GMT+0
+range 670829489564 670915889564	’91 (day: 5), 5 GMT+0 – ’91 (day: 6), 5 GMT+0
+range 1554465141602 1554465141602	’19 (day: 5), 6 GMT+0
+range 1913872132646 1913890132646	’30 (day: 25), 6 GMT+0 – 6 GMT+0
+@date	pt-BR	{"timeZone":"Europe/Jersey","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"short"}
+range 1770671056795 1770671057794	21:04
+range 15888936782878 15888936784176	18:33
+range 1552371047777 -98447628952223	12/03/2019 d.C., 06:10 – 26/04/1151 a.C., 20:22
+range 1436014739737 -98563985260263	04/07/2015 d.C., 13:58 – 19/08/1155 a.C., 03:11
+range -924438536265 -924438536264	12:31
+@date	de-AT	{"timeZone":"UTC","dateStyle":"long","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"long","timeStyle":"medium"}
+638934514131	1. April 1990 um 01:48:34
+672127200000	20. April 1991 um 06:00:00
+821514740732	13. Jänner 1996 um 06:32:20
+1842406415988	20. Mai 2028 um 03:33:35
+310517922587	3. November 1979 um 22:58:42
+@date	es-US	{"timeZone":"UTC","year":"numeric","month":"numeric","hour12":true}
+resolved	{"year":"numeric","month":"numeric"}
+rangeparts 8971945804 8971945804	c/month:4|c/literal:/|c/year:1970
+rangeparts 928610611573 928610612572	c/month:6|c/literal:/|c/year:1999
+rangeparts -33938253540223 -33938253540223	c/month:7|c/literal:/|c/year:894
+rangeparts 1148938197783 1148873197783	c/month:5|c/literal:/|c/year:2006
+rangeparts 1023968829315 1023968829316	c/month:6|c/literal:/|c/year:2002
+@date	en	{"timeZone":"America/Matamoros","era":"short"}
+resolved	{"era":"short","year":"numeric","month":"numeric","day":"numeric"}
+parts 1655890686677	month:6|literal:/|day:22|literal:/|year:2022|literal: |era:AD
+parts 7380026368692	month:11|literal:/|day:12|literal:/|year:2203|literal: |era:AD
+parts 1187709407397	month:8|literal:/|day:21|literal:/|year:2007|literal: |era:AD
+parts 1521576000000	month:3|literal:/|day:20|literal:/|year:2018|literal: |era:AD
+parts 268857369290	month:7|literal:/|day:9|literal:/|year:1978|literal: |era:AD
+@date	es-CL	{"timeZone":"Africa/Blantyre","timeStyle":"short","numberingSystem":"latn"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"short"}
+1077705266290	12:34
+1813017014487	01:50
+141906280733593	21:18
+-747075904488697	05:35
+1940042689394	06:44
+@date	es-CL	{"timeZone":"UTC","timeStyle":"long","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"long"}
+884822400000	00:00:00 UTC
+1736884800000	20:00:00 UTC
+2136125285904	16:08:05 UTC
+1476964800000	12:00:00 UTC
+-126199322355675	16:40:44 UTC
+@date	it	{"timeZone":"Europe/Helsinki","minute":"2-digit"}
+resolved	{"minute":"numeric"}
+1842984001000	0
+4972228344043	32
+774821825086	17
+798920353013	19
+-1695593344806	30
+@date	fr-CA	{"timeZone":"Asia/Pontianak","dateStyle":"full"}
+resolved	{"dateStyle":"full"}
+range 1057595267509 1057595867509	lundi 7 juillet 2003
+range 395208792820 395208792821	dimanche 11 juillet 1982
+range 1039094665091 1039094675091	jeudi 5 décembre 2002
+range 741020954409 741024554409	vendredi 25 juin 1993
+range 7958246910174 7958247690174	dimanche 10 mars 2222
+@date	fr-CA	{"timeZone":"Asia/Tashkent","year":"numeric","hour":"2-digit","hourCycle":"h12"}
+resolved	{"hourCycle":"h12","hour12":true,"year":"numeric","hour":"2-digit"}
+1469087408862	2016 12 h p.m.
+-3427748955848	1861 04 h a.m.
+1296259912370	2011 05 h a.m.
+271879125440	1978 11 h p.m.
+1468244979767	2016 06 h p.m.
+@date	it	{"timeZone":"UTC","dateStyle":"medium","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"long"}
+parts 973198994527	day:2|literal: |month:nov|literal: |year:2000|literal:, |hour:21|literal::|minute:03|literal::|second:14|literal: |timeZoneName:UTC
+parts 193992479900	day:24|literal: |month:feb|literal: |year:1976|literal:, |hour:06|literal::|minute:47|literal::|second:59|literal: |timeZoneName:UTC
+parts 59097018548	day:15|literal: |month:nov|literal: |year:1971|literal:, |hour:23|literal::|minute:50|literal::|second:18|literal: |timeZoneName:UTC
+parts 856548000000	day:21|literal: |month:feb|literal: |year:1997|literal:, |hour:18|literal::|minute:00|literal::|second:00|literal: |timeZoneName:UTC
+parts 1902624510230	day:17|literal: |month:apr|literal: |year:2030|literal:, |hour:02|literal::|minute:48|literal::|second:30|literal: |timeZoneName:UTC
+@date	de-CH	{"timeZone":"America/Ciudad_Juarez","dateStyle":"medium","timeStyle":"medium","hourCycle":"h11"}
+resolved	{"hourCycle":"h11","hour12":true,"dateStyle":"medium","timeStyle":"medium"}
+range 789578439669 789837639669	08.01.1995, 9:20:39 AM – 11.01.1995, 9:20:39 AM
+range 2136649674244 -97863350325756	15.09.2037, 11:47:54 AM – 31.10.1133, 0:55:18 AM
+range 1180398000085 1180398780085	28.5.2007, 6:20:00 PM – 6:33:00 PM
+range -626322653695 -626319053695	25.2.1950, 3:29:06 PM – 4:29:06 PM
+range 424011938658 424029938658	9.6.1983, 7:05:38 AM – 0:05:38 PM
+@date	pt	{"timeZone":"America/Recife","era":"long","month":"numeric","minute":"2-digit","fractionalSecondDigits":3}
+resolved	{"era":"long","month":"numeric","minute":"2-digit","second":"2-digit","fractionalSecondDigits":3}
+979263270181	1 depois de Cristo, 34:30,181
+241329475520	8 depois de Cristo, 57:55,520
+-21608173714050	4 depois de Cristo, 11:49,950
+27488965397	11 depois de Cristo, 49:25,397
+2044570062449	10 depois de Cristo, 07:42,449
+@date	es-419	{"timeZone":"UTC","year":"numeric","month":"numeric","day":"2-digit"}
+resolved	{"year":"numeric","month":"numeric","day":"2-digit"}
+parts 50150009270	day:04|literal:/|month:8|literal:/|year:1971
+parts 1505556260782	day:16|literal:/|month:9|literal:/|year:2017
+parts 1737266400000	day:19|literal:/|month:1|literal:/|year:2025
+parts -13977164809994	day:31|literal:/|month:1|literal:/|year:1527
+parts 994358291770	day:05|literal:/|month:7|literal:/|year:2001
+@date	en-GB	{"timeZone":"Africa/Lagos","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"long"}
+range 33219750403030 -96780249596970	10/09/3022 AD, 21:26:43 GMT+1 – 27/02/1098 BC, 05:33:38 GMT+0:13:35
+range 700537039299 700537052299	02:37:19 GMT+1 – 02:37:32 GMT+1
+range 354052926586 354139326586	21/03/1981, 21:02:06 GMT+1 – 22/03/1981, 21:02:06 GMT+1
+range 529093889398 100529093889398	07/10/1986, 19:31:29 GMT+1 – 23/08/5155, 05:18:09 GMT+1
+range 394296621981 394231621981	30/06/1982, 15:50:21 GMT+1 – 29/06/1982, 21:47:01 GMT+1
+@date	de	{"timeZone":"UTC","era":"short","year":"numeric","day":"numeric","dayPeriod":"short","second":"numeric","timeZoneName":"short","hourCycle":"h11"}
+resolved	{"era":"short","year":"numeric","day":"numeric","second":"numeric","timeZoneName":"short"}
+range 1908381600000 1908385200000	2030 n. Chr. (Tag: 22), 0 UTC – 0 UTC
+range 1780901729440 1781014049440	2026 n. Chr. (Tag: 8), 29 UTC – 2026 n. Chr. (Tag: 9), 29 UTC
+range 5041409850813 5041496250813	2129 n. Chr. (Tag: 3), 30 UTC – 2129 n. Chr. (Tag: 4), 30 UTC
+range 1873418636136 -98126581363864	2029 n. Chr. (Tag: 14), 56 UTC – 1141 v. Chr. (Tag: 28), 16 UTC
+range 1671588652827 101671588652827	2022 n. Chr. (Tag: 21), 52 UTC – 5191 n. Chr. (Tag: 5), 32 UTC
+@date	es-419	{"timeZone":"Pacific/Tahiti","year":"2-digit","dayPeriod":"narrow","second":"numeric","hour12":true}
+resolved	{"year":"2-digit","dayPeriod":"narrow","minute":"numeric","second":"numeric"}
+-8512219703639	00, 20 ├a.m./p.m.: de la tarde┤
+-3545090019830	57, 4 ├a.m./p.m.: de la mañana┤
+2059813772449	35, 32 ├a.m./p.m.: de la madrugada┤
+-711459190076	47, 49 ├a.m./p.m.: de la madrugada┤
+1071923401000	03, 1 ├a.m./p.m.: de la madrugada┤
+@date	en-CA	{"timeZone":"UTC","dateStyle":"medium","timeStyle":"medium","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"medium","timeStyle":"medium"}
+range 1826740800000 1826740810000	Nov 20, 2027, 8:00:00 p.m.–8:00:10 p.m.
+range 1459437591364 1459442271364	Mar 31, 2016, 3:19:51 p.m.–4:37:51 p.m.
+range 1989152858286 1989152859285	Jan 12, 2033, 2:27:38 p.m.–2:27:39 p.m.
+range 1784274518332 1784274518332	Jul 17, 2026, 7:48:38 a.m.
+range 1418041800000 1418128200000	Dec 8, 2014, 12:30:00 p.m.–Dec 9, 2014, 12:30:00 p.m.
+@date	en-US	{"timeZone":"Africa/Addis_Ababa","weekday":"short"}
+resolved	{"weekday":"short"}
+1456315200000	Wed
+1691472424636	Tue
+57333131211850	Wed
+1155136839786	Wed
+658872001000	Sat
+@date	es-CL	{"timeZone":"UTC","dayPeriod":"narrow","hour":"numeric","minute":"2-digit","hourCycle":"h11"}
+resolved	{"hourCycle":"h11","hour12":true,"dayPeriod":"narrow","hour":"numeric","minute":"2-digit"}
+range 1949735531079 1949847851079	14-10-2031, 9:12 de la mañana a el 15-10-2031, 4:24 de la tarde
+range 1460752200000 -128539247800000	15/4/2016 d.C., 8:30 de la noche a el 2/10/2105 a.C., 5:23 de la madrugada
+range 1705898002408 1740458002408	22-01-2024, 4:33 de la madrugada a el 25-02-2025, 4:33 de la madrugada
+range 9973042862937 9977535662937	12-01-2286, 5:41 de la tarde a el 05-03-2286, 5:41 de la tarde
+range 541719731986 541719731987	9:42 de la noche
+@date	en-CA	{"timeZone":"UTC","year":"2-digit","minute":"2-digit","second":"numeric","fractionalSecondDigits":1,"hourCycle":"h12"}
+resolved	{"year":"2-digit","minute":"2-digit","second":"2-digit","fractionalSecondDigits":1}
+425826779459	’83, 12:59.4
+724421205759	’92, 06:45.7
+377299914059	’81, 31:54.0
+754754922533	’93, 08:42.5
+829159200000	’96, 00:00.0
+@date	es-PE	{"timeZone":"America/Kralendijk","weekday":"narrow","timeZoneName":"longGeneric","hour12":true}
+resolved	{"weekday":"narrow","timeZoneName":"longGeneric"}
+1630947575617	L, hora estándar del Atlántico
+1111216159733	S, hora estándar del Atlántico
+939737962922	M, hora estándar del Atlántico
+970091523338	M, hora estándar del Atlántico
+127200909639	S, hora estándar del Atlántico
+@date	es-MX	{"timeZone":"UTC","weekday":"long","year":"2-digit","month":"long","day":"numeric"}
+resolved	{"weekday":"long","year":"2-digit","month":"long","day":"numeric"}
+1384115730157	domingo, 10 de noviembre de 13
+1464098322845	martes, 24 de mayo de 16
+1505606400000	domingo, 17 de septiembre de 17
+74146563436	lunes, 8 de mayo de 72
+1491012517137	sábado, 1 de abril de 17
+@date	fr-CH	{"timeZone":"America/Boa_Vista","hourCycle":"h24"}
+resolved	{"year":"numeric","month":"2-digit","day":"2-digit"}
+rangeparts 720266913479 100720266913479	s/day:28|s/literal:.|s/month:10|s/literal:.|s/year:1992|c/literal: – |e/day:12|e/literal:.|e/month:09|e/literal:.|e/year:5161
+rangeparts 1365617804925 1365877004925	s/day:10|s/literal:.|s/month:04|s/literal:.|s/year:2013|c/literal: – |e/day:13|e/literal:.|e/month:04|e/literal:.|e/year:2013
+rangeparts 1321064918905 1321082918905	s/day:11|s/literal:.|s/month:11|s/literal:.|s/year:2011|c/literal: – |e/day:12|e/literal:.|e/month:11|e/literal:.|e/year:2011
+rangeparts 388630025634 388716425634	s/day:25|s/literal:.|s/month:04|s/literal:.|s/year:1982|c/literal: – |e/day:26|e/literal:.|e/month:04|e/literal:.|e/year:1982
+rangeparts 682970392392 682970392393	c/day:23|c/literal:.|c/month:08|c/literal:.|c/year:1991
+@date	en-GB	{"timeZone":"America/Paramaribo","timeStyle":"long","hourCycle":"h24","numberingSystem":"tibt"}
+resolved	{"hourCycle":"h24","hour12":false,"timeStyle":"long"}
+-4409152443407	༢༣:༤༥:༡༦ GMT-༣:༤༠:༤༠
+89420104882	༡༩:༢༥:༠༤ GMT-༣:༣༠
+768406099653	༡༡:༠༨:༡༩ GMT-༣
+789699808745	༢༢:༠༣:༢༨ GMT-༣
+1411849792928	༡༧:༢༩:༥༢ GMT-༣
+@date	es	{"timeZone":"America/Halifax","weekday":"long","era":"long","year":"numeric","day":"2-digit","hour":"numeric","minute":"numeric","timeZoneName":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"long","era":"long","year":"numeric","day":"2-digit","hour":"numeric","minute":"2-digit","timeZoneName":"long"}
+156347196168	1974 después de Cristo (día: domingo 15), 9:46 hora estándar del Atlántico
+1261543961380	2009 después de Cristo (día: miércoles 23), 0:52 hora estándar del Atlántico
+1742343648243	2025 después de Cristo (día: martes 18), 21:20 hora de verano del Atlántico
+1571128368438	2019 después de Cristo (día: martes 15), 5:32 hora de verano del Atlántico
+51273515413332	3594 después de Cristo (día: lunes 17), 8:10 hora de verano del Atlántico
+@date	fr-CA	{"timeZone":"Africa/Maputo","hour":"numeric","minute":"numeric","second":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit","minute":"2-digit","second":"2-digit"}
+range 76603865631727 76603865631727	21 h 33 min 51 s
+range 1916395200000 1916654400000	2030-09-23 14 h 00 min 00 s – 2030-09-26 14 h 00 min 00 s
+range 7205465244019 7205415244019	16 h 07 min 24 s – 02 h 14 min 04 s
+range 1129943602202 -128870056397798	2005-10-22 ap. J.-C. 03 h 13 min 22 s – 2115-04-09 av. J.-C. 12 h 17 min 00 s
+range 1109796491662 1113252491662	2005-03-02 22 h 48 min 11 s – 2005-04-11 22 h 48 min 11 s
+@date	fr-CA	{"timeZone":"UTC","dateStyle":"medium","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"long"}
+rangeparts 493610343929 498103143929	s/day:23|s/literal: |s/month:août|s/literal: |s/year:1985|s/literal:, |s/hour:01|s/literal: h |s/minute:59|s/literal: min |s/second:03|s/literal: s |s/timeZoneName:UTC|c/literal: – |e/day:14|e/literal: |e/month:oct.|e/literal: |e/year:1985|e/literal:, |e/hour:01|e/literal: h |e/minute:59|e/literal: min |e/second:03|e/literal: s |e/timeZoneName:UTC
+rangeparts 67143225444 67143225444	c/day:17|c/literal: |c/month:févr.|c/literal: |c/year:1972|c/literal:, |c/hour:02|c/literal: h |c/minute:53|c/literal: min |c/second:45|c/literal: s |c/timeZoneName:UTC
+rangeparts 526591988912 526851188912	s/day:8|s/literal: |s/month:sept.|s/literal: |s/year:1986|s/literal:, |s/hour:19|s/literal: h |s/minute:33|s/literal: min |s/second:08|s/literal: s |s/timeZoneName:UTC|c/literal: – |e/day:11|e/literal: |e/month:sept.|e/literal: |e/year:1986|e/literal:, |e/hour:19|e/literal: h |e/minute:33|e/literal: min |e/second:08|e/literal: s |e/timeZoneName:UTC
+rangeparts 309720087191405 309720087791405	c/day:21|c/literal: |c/month:août|c/literal: |c/year:11784|c/literal:, |s/hour:05|s/literal: h |s/minute:33|s/literal: min |s/second:11|s/literal: s |s/timeZoneName:UTC|c/literal: – |e/hour:05|e/literal: h |e/minute:43|e/literal: min |e/second:11|e/literal: s |e/timeZoneName:UTC
+rangeparts -133515187553 -130059187553	s/day:8|s/literal: |s/month:oct.|s/literal: |s/year:1965|s/literal:, |s/hour:16|s/literal: h |s/minute:26|s/literal: min |s/second:52|s/literal: s |s/timeZoneName:UTC|c/literal: – |e/day:17|e/literal: |e/month:nov.|e/literal: |e/year:1965|e/literal:, |e/hour:16|e/literal: h |e/minute:26|e/literal: min |e/second:52|e/literal: s |e/timeZoneName:UTC
+@date	pt	{"timeZone":"Asia/Seoul","dateStyle":"full","timeStyle":"full"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"full","timeStyle":"full"}
+parts 3870153500476	weekday:quinta-feira|literal:, |day:21|literal: de |month:agosto|literal: de |year:2092|literal: às |hour:19|literal::|minute:38|literal::|second:20|literal: |timeZoneName:Horário Padrão da Coreia
+parts 87360009219	weekday:domingo|literal:, |day:8|literal: de |month:outubro|literal: de |year:1972|literal: às |hour:11|literal::|minute:40|literal::|second:09|literal: |timeZoneName:Horário Padrão da Coreia
+parts 1602160201000	weekday:quinta-feira|literal:, |day:8|literal: de |month:outubro|literal: de |year:2020|literal: às |hour:21|literal::|minute:30|literal::|second:01|literal: |timeZoneName:Horário Padrão da Coreia
+parts 634370400000	weekday:quarta-feira|literal:, |day:7|literal: de |month:fevereiro|literal: de |year:1990|literal: às |hour:15|literal::|minute:00|literal::|second:00|literal: |timeZoneName:Horário Padrão da Coreia
+parts 683434817232	weekday:quinta-feira|literal:, |day:29|literal: de |month:agosto|literal: de |year:1991|literal: às |hour:12|literal::|minute:00|literal::|second:17|literal: |timeZoneName:Horário Padrão da Coreia
+@date	en-IN	{"timeZone":"UTC","weekday":"short","era":"long","fractionalSecondDigits":1}
+resolved	{"weekday":"short","era":"long","fractionalSecondDigits":1}
+rangeparts 1167970112973 1168056512973	s/weekday:Fri|s/literal:, |s/era:Anno Domini|s/literal:, |s/fractionalSecond:9|c/literal: – |e/weekday:Sat|e/literal:, |e/era:Anno Domini|e/literal:, |e/fractionalSecond:9
+rangeparts 3988449852986 -126011550147014	s/weekday:Mon|s/literal:, |s/era:Anno Domini|s/literal:, |s/fractionalSecond:9|c/literal: – |e/weekday:Sun|e/literal:, |e/era:Before Christ|e/literal:, |e/fractionalSecond:9
+rangeparts 1914353022564 1914353022564	c/weekday:Fri|c/literal: |c/era:Anno Domini|c/literal:, |c/fractionalSecond:5
+rangeparts 590311848388 590312448388	c/weekday:Thu|c/literal:, |c/era:Anno Domini|c/literal:, |s/fractionalSecond:3|c/literal: – |e/fractionalSecond:3
+rangeparts -86404187481380 -86400731481380	s/weekday:Wed|s/literal:, |s/era:Before Christ|s/literal:, |s/fractionalSecond:6|c/literal: – |e/weekday:Mon|e/literal:, |e/era:Before Christ|e/literal:, |e/fractionalSecond:6
+@date	es-PE	{"timeZone":"America/Santo_Domingo","timeStyle":"short"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"short"}
+1225079642687	11:54 p. m.
+-903236933092	3:51 p. m.
+1619958600000	8:30 a. m.
+587823254952	8:14 a. m.
+2063348584163	4:23 a. m.
+@date	en-US	{"timeZone":"Atlantic/Bermuda","weekday":"short","year":"2-digit","month":"long","day":"numeric"}
+resolved	{"weekday":"short","year":"2-digit","month":"long","day":"numeric"}
+1008357707885	Fri, December 14, 01
+1372829331546	Wed, July 3, 13
+695887200000	Mon, January 20, 92
+-4871743064207	Tue, August 15, 15
+637807390118	Sun, March 18, 90
+@date	es	{"timeZone":"UTC","day":"2-digit","hour12":false}
+resolved	{"day":"2-digit"}
+range 945118397997 945118397998	13
+range 1667095090731 1667045090731	30–29
+range 113477207922 -129886522792078	6/8/1973 d. C. – 22/1/2147 a. C.
+range 90825383143 95318183143	17/11/1972 – 8/1/1973
+range 992845800000 993105000000	18–21
+@date	en	{"timeZone":"America/St_Vincent","era":"narrow","fractionalSecondDigits":1}
+resolved	{"era":"narrow","fractionalSecondDigits":1}
+range -75144150954525 -75144146274525	B, 4 – 4
+range 536974241824 536974241824	A, 8
+range 1443161580461 1443111580461	A, 4 – A, 4
+range 1815374440267 1815309440267	A, 2 – A, 2
+range 259605541798 259555541798	A, 7 – A, 7
+@date	it	{"timeZone":"UTC","fractionalSecondDigits":2,"timeZoneName":"longOffset"}
+resolved	{"fractionalSecondDigits":2,"timeZoneName":"longOffset"}
+32779113037585	58 GMT+00:00
+1530105318504	50 GMT+00:00
+631257646578	57 GMT+00:00
+1461587400000	00 GMT+00:00
+242977200618395	39 GMT+00:00
+@date	en-GB	{"timeZone":"UTC","month":"2-digit","day":"2-digit"}
+resolved	{"month":"2-digit","day":"2-digit"}
+1006846816298	27/11
+1516263109209	18/01
+761264558895	14/02
+1254489849438	02/10
+324458817684	13/04
+@date	es-419	{"timeZone":"Antarctica/Macquarie","dateStyle":"long"}
+resolved	{"dateStyle":"long"}
+1356998860137	1 de enero de 2013
+190243857639	12 de enero de 1976
+1756787372851	2 de septiembre de 2025
+936405000000	4 de septiembre de 1999
+843782401000	27 de septiembre de 1996
+@date	es-ES	{"timeZone":"UTC","dateStyle":"full","timeStyle":"full"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"full","timeStyle":"full"}
+parts 1445398566347	weekday:miércoles|literal:, |day:21|literal: de |month:octubre|literal: de |year:2015|literal:, |hour:3|literal::|minute:36|literal::|second:06|literal: (|timeZoneName:tiempo universal coordinado|literal:)
+parts 423064788834	weekday:domingo|literal:, |day:29|literal: de |month:mayo|literal: de |year:1983|literal:, |hour:13|literal::|minute:59|literal::|second:48|literal: (|timeZoneName:tiempo universal coordinado|literal:)
+parts 65858875623	weekday:miércoles|literal:, |day:2|literal: de |month:febrero|literal: de |year:1972|literal:, |hour:6|literal::|minute:07|literal::|second:55|literal: (|timeZoneName:tiempo universal coordinado|literal:)
+parts 1981686317278	weekday:lunes|literal:, |day:18|literal: de |month:octubre|literal: de |year:2032|literal:, |hour:4|literal::|minute:25|literal::|second:17|literal: (|timeZoneName:tiempo universal coordinado|literal:)
+parts -5979078234226	weekday:miércoles|literal:, |day:12|literal: de |month:julio|literal: de |year:1780|literal:, |hour:16|literal::|minute:56|literal::|second:05|literal: (|timeZoneName:tiempo universal coordinado|literal:)
+@date	en	{"timeZone":"UTC","timeStyle":"long"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"long"}
+648105734764994	6:46:04 PM UTC
+2120461205941	9:00:05 AM UTC
+1463834891362	12:48:11 PM UTC
+1168282826323	7:00:26 PM UTC
+1841574601000	12:30:01 PM UTC
+@date	en	{"timeZone":"UTC","dateStyle":"full","timeStyle":"long"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"long"}
+range -44624195048668 -44624260048668	Monday, December 1, 555 at 6:15:51 AM UTC – Sunday, November 30, 555 at 12:12:31 PM UTC
+range 624135799293707 624139255293707	Sunday, January 28, 21748 at 11:21:33 PM UTC – Friday, March 8, 21748 at 11:21:33 PM UTC
+range 1194438600000 1194442200000	Wednesday, November 7, 2007, 12:30:00 PM UTC – 1:30:00 PM UTC
+range 981014825574 100981014825574	Thursday, February 1, 2001 at 8:07:05 AM UTC – Wednesday, December 17, 5169 at 5:53:45 PM UTC
+range 1008907163516 1008857163516	Friday, December 21, 2001 at 3:59:23 AM UTC – Thursday, December 20, 2001 at 2:06:03 PM UTC
+@date	pt	{"timeZone":"America/Guatemala","day":"2-digit","dayPeriod":"long","second":"numeric"}
+resolved	{"month":"numeric","day":"2-digit","dayPeriod":"long","second":"numeric"}
+1652847780540	17, 0 ├AM/PM: da noite┤
+1433217252334	01, 12 ├AM/PM: da noite┤
+1594650335000	13, 35 ├AM/PM: da manhã┤
+3273687588272	26, 48 ├AM/PM: da tarde┤
+1079430253769	16, 13 ├AM/PM: da madrugada┤
+@date	es-US	{"timeZone":"UTC","hourCycle":"h11"}
+resolved	{"year":"numeric","month":"numeric","day":"numeric"}
+rangeparts 436516639899 436628959899	s/day:1|s/literal:/|s/month:11|s/literal:/|s/year:1983|c/literal:–|e/day:2|e/literal:/|e/month:11|e/literal:/|e/year:1983
+rangeparts 1021391297040 1021341297040	c/day:14|c/literal:/|c/month:5|c/literal:/|c/year:2002
+rangeparts 963605662744575 963605680744575	c/day:13|c/literal:/|c/month:6|c/literal:/|c/year:32505
+rangeparts 337646632572 100337646632572	s/day:12|s/literal:/|s/month:9|s/literal:/|s/year:1980|c/literal:–|e/day:29|e/literal:/|e/month:7|e/literal:/|e/year:5149
+rangeparts 1308847818866 1312303818866	s/day:23|s/literal:/|s/month:6|s/literal:/|s/year:2011|c/literal:–|e/day:2|e/literal:/|e/month:8|e/literal:/|e/year:2011
+@date	en-US	{"timeZone":"Pacific/Easter","era":"narrow","month":"short","timeZoneName":"long"}
+resolved	{"era":"narrow","month":"short","timeZoneName":"long"}
+parts 72971587646068	month:May|literal: |era:A|literal:, |timeZoneName:Easter Island Standard Time
+parts 1930765930476	month:Mar|literal: |era:A|literal:, |timeZoneName:Easter Island Summer Time
+parts 724359992371	month:Dec|literal: |era:A|literal:, |timeZoneName:Easter Island Summer Time
+parts 1707918365315	month:Feb|literal: |era:A|literal:, |timeZoneName:Easter Island Summer Time
+parts -64534822740632	month:Dec|literal: |era:B|literal:, |timeZoneName:GMT-07:17:28
+@date	en-US	{"timeZone":"UTC","era":"narrow","day":"numeric","dayPeriod":"short","hour":"numeric","second":"2-digit"}
+resolved	{"hourCycle":"h12","hour12":true,"era":"narrow","day":"numeric","dayPeriod":"short","hour":"numeric","second":"numeric"}
+parts 2002206634099	day:12|literal: |era:A|literal:, |hour:4|literal: |dayPeriod:in the afternoon|literal: (second: |second:34|literal:)
+parts -674896334773	day:12|literal: |era:A|literal:, |hour:4|literal: |dayPeriod:in the afternoon|literal: (second: |second:45|literal:)
+parts 1598204357631	day:23|literal: |era:A|literal:, |hour:5|literal: |dayPeriod:in the afternoon|literal: (second: |second:17|literal:)
+parts 784989193063	day:16|literal: |era:A|literal:, |hour:12|literal: |dayPeriod:in the afternoon|literal: (second: |second:13|literal:)
+parts 475731865336	day:28|literal: |era:A|literal:, |hour:3|literal: |dayPeriod:in the morning|literal: (second: |second:25|literal:)
+@date	es-CL	{"timeZone":"UTC","hour":"numeric","minute":"numeric","timeZoneName":"longOffset"}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit","minute":"2-digit","timeZoneName":"longOffset"}
+2027264952374	17:09 GMT+00:00
+2011531903357	14:51 GMT+00:00
+375821237379	18:47 GMT+00:00
+2047407077802	20:11 GMT+00:00
+561867943374	02:25 GMT+00:00
+@date	en-IN	{"timeZone":"UTC","year":"2-digit","second":"numeric"}
+resolved	{"year":"2-digit","second":"numeric"}
+963527743826	’00, 43
+-3585415945998	’56, 34
+-5562291205462	’93, 34
+1327917023844	’12, 23
+318369722304	’80, 2
+@date	fr-CA	{"timeZone":"Pacific/Chatham","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+828014400000	1996-03-29
+1119506401000	2005-06-23
+16318357540378	2487-02-09
+355447420664	1981-04-07
+534461897075	1986-12-09
+@date	es-AR	{"timeZone":"UTC","year":"numeric","month":"2-digit"}
+resolved	{"year":"numeric","month":"numeric"}
+831608186804	5/1996
+-8848914074220	8/1689
+6201088371198	7/2166
+683090739049	8/1991
+1779791398381	5/2026
+@date	es-AR	{"timeZone":"America/Dominica","year":"2-digit","month":"numeric","day":"numeric","hour":"2-digit","minute":"numeric","second":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"2-digit","month":"numeric","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+-160402261980	1/12/64, 07:48:58
+-542846170140002	22/11/34, 00:46:34
+1959591072695	5/2/32, 06:51:12
+-59744539194566	8/10/76, 02:15:40
+1379446444839	17/9/13, 15:34:04
+@date	es-CO	{"timeZone":"UTC","weekday":"narrow","dayPeriod":"long","second":"2-digit","fractionalSecondDigits":3,"timeZoneName":"shortGeneric"}
+resolved	{"weekday":"narrow","day":"numeric","second":"numeric","timeZoneName":"shortGeneric"}
+1201206600000	j, GMT+0 (segundo: 0)
+553451026704	j, GMT+0 (segundo: 46)
+705585600000	l, GMT+0 (segundo: 0)
+138447726588	m, GMT+0 (segundo: 6)
+304909279769	v, GMT+0 (segundo: 19)
+@date	en-AU	{"timeZone":"Africa/Lusaka","dateStyle":"short","timeStyle":"full"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"short","timeStyle":"full"}
+range 260768589029 264224589029	7/4/78, 5:43:09 am Central Africa Time – 17/5/78, 5:43:09 am Central Africa Time
+range 1733423886088 1733423886088	5/12/24, 8:38:06 pm Central Africa Time
+range 653946795880 653970195880	21/9/90, 9:53:15 pm Central Africa Time – 22/9/90, 4:23:15 am Central Africa Time
+range 1444931939209 1445044259209	15/10/15, 7:58:59 pm Central Africa Time – 17/10/15, 3:10:59 am Central Africa Time
+range 1063144921218 1063148521218	10/9/03, 12:02:01 am GMT+2 – 1:02:01 am GMT+2
+@date	de-CH	{"timeZone":"UTC","era":"narrow","year":"2-digit","hour12":true}
+resolved	{"era":"narrow","year":"2-digit"}
+range 123493819412 126949819412	73–74 n. Chr.
+range 1382376186713 1416936186713	13–14 n. Chr.
+range 871801991325 916729991325	97–99 n. Chr.
+range 1042135200000 -98957864800000	03 n. Chr. – 67 v. Chr.
+range 2145910724112 2145910724112	37 n. Chr.
+@date	es-ES	{"timeZone":"UTC","weekday":"short"}
+resolved	{"weekday":"short"}
+-633763786478	jue
+882487898538	jue
+-143293258339	jue
+1191659838765	sáb
+533088792299	dom
+@date	en-GB	{"timeZone":"Pacific/Ponape","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"medium"}
+590577515680	20:18:35
+2133377264880	07:47:44
+499499124064	16:45:24
+1412380800000	11:00:00
+2048800283682	10:11:23
+@date	pt	{"timeZone":"America/Jujuy","year":"numeric","day":"2-digit"}
+resolved	{"year":"numeric","day":"2-digit"}
+range 1646519152055 1646519752055	2022 (dia: 05)
+range 833787209754838 833787546714838	28391 (dia: 31) – 28391 (dia: 04)
+range 1393288200000 1393400520000	2014 (dia: 24) – 2014 (dia: 26)
+range 954295078856 954295078857	2000 (dia: 28)
+range 1961976053687 1961976053688	2032 (dia: 03)
+@date	pt-BR	{"timeZone":"Europe/Bratislava","dayPeriod":"short","hour":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit"}
+range 1879673676231 1880010636231	25/07/2029, 13 – 29/07/2029, 11
+range 1512433801000 1512433801999	01
+range 1262849403678 1297409403678	07/01/2010, 08 – 11/02/2011, 08
+range 338003071807 341459071807	17/09/1980, 03 – 27/10/1980, 02
+range 1212732082611 1212732092611	08
+@date	es-CL	{"timeZone":"America/Goose_Bay","era":"short","year":"2-digit","month":"long","fractionalSecondDigits":3,"hour12":true}
+resolved	{"era":"short","year":"2-digit","month":"long","day":"numeric","second":"numeric","fractionalSecondDigits":3}
+parts 689732273632	month:noviembre|literal: de |year:91|literal: |era:d.C.|literal: a las |fractionalSecond:632
+parts 119532059169	month:octubre|literal: de |year:73|literal: |era:d.C.|literal: a las |fractionalSecond:169
+parts 2045651041484	month:octubre|literal: de |year:34|literal: |era:d.C.|literal: a las |fractionalSecond:484
+parts 891251403093	month:marzo|literal: de |year:98|literal: |era:d.C.|literal: a las |fractionalSecond:093
+parts -351720636046	month:noviembre|literal: de |year:58|literal: |era:d.C.|literal: a las |fractionalSecond:954
+@date	fr-CH	{"timeZone":"UTC","dateStyle":"full","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"full","timeStyle":"medium"}
+range 1714593055004 1714593055004	mercredi, 1 mai 2024 à 19:50:55
+range -119968788396736 -119968783716736	mercredi, 4 mai 1833, 08:33:23 – 09:51:23
+range 2073493482312 2073493482313	samedi, 15 septembre 2035 à 18:24:42
+range 113776358322 148336358322	jeudi, 9 août 1973 à 20:32:38 – vendredi, 13 septembre 1974 à 20:32:38
+range 1380418848829 1380419628829	dimanche, 29 septembre 2013, 01:40:48 – 01:53:48
+@date	es-AR	{"timeZone":"Indian/Chagos","year":"2-digit","month":"narrow","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit","hourCycle":"h24"}
+resolved	{"hourCycle":"h24","hour12":false,"year":"2-digit","month":"narrow","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+1882180800000	23 de A de 29, 18:00:00
+883174782992	27 de D de 97, 04:19:42
+1981473516211	15 de O de 32, 23:18:36
+1864195110928	27 de E de 29, 13:58:30
+1339309800000	10 de J de 12, 12:30:00
+@date	es-US	{"timeZone":"America/Aruba","year":"2-digit","month":"numeric","hour":"numeric","minute":"2-digit","second":"2-digit","fractionalSecondDigits":1}
+resolved	{"hourCycle":"h12","hour12":true,"year":"2-digit","month":"numeric","hour":"numeric","minute":"2-digit","second":"2-digit","fractionalSecondDigits":1}
+1452222065839	1/16, 11:01:05.8 p.m.
+-683025573109411	10/76, 5:43:45.5 a.m.
+750731778076	10/93, 8:36:18.0 p.m.
+1819008040639	8/27, 4:00:40.6 a.m.
+1702150690618	12/23, 3:38:10.6 p.m.
+@date	en-GB	{"timeZone":"UTC","month":"narrow","timeZoneName":"longGeneric"}
+resolved	{"month":"narrow","timeZoneName":"longGeneric"}
+325923930828967	F, GMT+00:00
+1552282013646	M, GMT+00:00
+2096767844058	J, GMT+00:00
+2035271465788	J, GMT+00:00
+465752894887	O, GMT+00:00
+@date	en-GB	{"timeZone":"UTC","era":"short","day":"numeric"}
+resolved	{"era":"short","year":"numeric","day":"numeric"}
+range 864882084812 864882097812	AD (day: 29)
+range 963603546052 963553546052	AD (day: 14)
+range 647764396219 647764396219	AD (day: 12)
+range 1608512278754 -98391487721246	AD (day: 21) – BC (day: 5)
+range 1147478400000 131147478400000	AD (day: 13) – AD (day: 24)
+@date	es-MX	{"timeZone":"UTC","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"2-digit","minute":"2-digit","second":"2-digit"}
+range 210684448195 210684449493	11:27:28 a.m. – 11:27:29 a.m.
+range 314544154379 319036954379	20/12/1979, 1:22:34 p.m. – 10/2/1980, 1:22:34 p.m.
+range 435720815450 436057775450	23/10/1983, 1:33:35 a.m. – 26/10/1983, 11:09:35 p.m.
+range 956119172416 956119182416	4:39:32 a.m. – 4:39:42 a.m.
+range -63169550342134 -63169600342134	10:40:57 p.m. – 8:47:37 a.m.
+@date	es-US	{"timeZone":"Asia/Gaza","weekday":"long","era":"narrow","year":"2-digit","month":"narrow","minute":"2-digit","timeZoneName":"shortOffset","hourCycle":"h23"}
+resolved	{"weekday":"long","era":"narrow","year":"2-digit","month":"narrow","minute":"numeric","timeZoneName":"shortOffset"}
+rangeparts 888770539736 888770552736	c/weekday:domingo|c/literal:, |c/month:M|c/literal: |c/year:98|c/literal: |c/era:d.C.|c/literal:, |c/minute:42|c/literal: |c/timeZoneName:GMT+2
+rangeparts 1359374401000 -98640625599000	s/weekday:lunes|s/literal:, |s/month:E|s/literal: |s/year:13|s/literal: |s/era:d.C.|s/literal:, |s/minute:0|s/literal: |s/timeZoneName:GMT+2|c/literal: – |e/weekday:martes|e/literal:, |e/month:M|e/literal: |e/year:57|e/literal: |e/era:a.C.|e/literal:, |e/minute:31|e/literal: |e/timeZoneName:GMT+2:17:52
+rangeparts 2143916633068 2148409433068	s/weekday:martes|s/literal:, |s/month:D|s/literal: |s/year:37|s/literal: |s/era:d.C.|s/literal:, |s/minute:23|s/literal: |s/timeZoneName:GMT+2|c/literal: – |e/weekday:viernes|e/literal:, |e/month:E|e/literal: |e/year:38|e/literal: |e/era:d.C.|e/literal:, |e/minute:23|e/literal: |e/timeZoneName:GMT+2
+rangeparts 786560172933 786563772933	c/weekday:domingo|c/literal:, |c/month:D|c/literal: |c/year:94|c/literal: |c/era:d.C.|c/literal:, |s/minute:56|c/literal: – |e/minute:56
+rangeparts 1970429459539 1973885459539	s/weekday:jueves|s/literal:, |s/month:J|s/literal: |s/year:32|s/literal: |s/era:d.C.|s/literal:, |s/minute:30|s/literal: |s/timeZoneName:GMT+3|c/literal: – |e/weekday:martes|e/literal:, |e/month:J|e/literal: |e/year:32|e/literal: |e/era:d.C.|e/literal:, |e/minute:30|e/literal: |e/timeZoneName:GMT+3
+@date	pt-BR	{"timeZone":"Australia/Adelaide","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+386718385561	04/04/1982
+702606600000	07/04/1992
+1309194896428	28/06/2011
+724937216231	21/12/1992
+367835209150	28/08/1981
+@date	es	{"timeZone":"UTC","year":"2-digit","month":"short","day":"2-digit"}
+resolved	{"year":"2-digit","month":"short","day":"2-digit"}
+parts 809119246728	day:22|literal: |month:ago|literal: |year:95
+parts 1679219217454	day:19|literal: |month:mar|literal: |year:23
+parts 1663841004124	day:22|literal: |month:sept|literal: |year:22
+parts 428356951382	day:29|literal: |month:jul|literal: |year:83
+parts 981582501517	day:07|literal: |month:feb|literal: |year:01
+@date	en-AU	{"timeZone":"UTC","dateStyle":"full","timeStyle":"full"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"full"}
+119000734221	Tuesday, 9 October 1973 at 7:45:34 am Coordinated Universal Time
+201077133990	Sunday, 16 May 1976 at 6:45:33 am Coordinated Universal Time
+799977600000	Tuesday, 9 May 1995 at 12:00:00 am Coordinated Universal Time
+1220314897071	Tuesday, 2 September 2008 at 12:21:37 am Coordinated Universal Time
+381853859250	Saturday, 6 February 1982 at 2:30:59 pm Coordinated Universal Time
+@date	pt-PT	{"timeZone":"Asia/Irkutsk","dateStyle":"medium","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"short"}
+range 1769700217825 1804260217825	29/01/2026, 23:23 – 05/03/2027, 23:23
+range -9732539953475 -9687611953475	03/08/1661, 03:37 – 05/01/1663, 03:37
+range 1383152035766 -128616847964234	31/10/2013 d.C., 01:53 – 18/04/2107 a.C., 08:44
+range 38075080427 38075081426	18/03/1971, 00:24
+range 1728707049623 1729044009623	12/10/2024, 12:24 – 16/10/2024, 10:00
+@date	en-GB	{"timeZone":"Europe/San_Marino","year":"numeric","minute":"numeric","second":"numeric","fractionalSecondDigits":3,"hourCycle":"h12"}
+resolved	{"year":"numeric","minute":"2-digit","second":"2-digit","fractionalSecondDigits":3}
+1713404400023	2024, 40:00.023
+995019357254	2001, 15:57.254
+2042146786479	2034, 59:46.479
+905753623433	1998, 13:43.433
+1842550126329	2028, 28:46.329
+@date	es-AR	{"timeZone":"UTC","weekday":"long","hour":"numeric","hourCycle":"h11","numberingSystem":"gukh"}
+resolved	{"hourCycle":"h11","hour12":true,"weekday":"long","hour":"numeric"}
+1675470600000	sábado 𖄰 a. m.
+29498807309	martes 𖄱𖄰 a. m.
+332771862781	viernes 𖄰 p. m.
+1054828079373	jueves 𖄳 p. m.
+93958093568233	miércoles 𖄱𖄰 p. m.
+@date	de	{"timeZone":"Europe/Moscow","hour":"numeric","minute":"2-digit","second":"2-digit","hourCycle":"h11"}
+resolved	{"hourCycle":"h11","hour12":true,"hour":"numeric","minute":"2-digit","second":"2-digit"}
+range 844633800000 844637400000	0:30:00 AM – 1:30:00 AM
+range 1865712058535 1865712071535	0:20:58 AM – 0:21:11 AM
+range 280123793213 280123793214	7:09:53 AM
+range 1578197736684 1578310056684	5.1.2020, 7:15:36 AM – 6.1.2020, 2:27:36 PM
+range 828249434240 828361754240	31.3.1996, 9:17:14 AM – 1.4.1996, 4:29:14 PM
+@date	es-MX	{"timeZone":"Europe/Dublin","dateStyle":"full","timeStyle":"full","hourCycle":"h12"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"full"}
+parts 1199306463838	weekday:miércoles|literal:, |day:2|literal: de |month:enero|literal: de |year:2008|literal:, |hour:8|literal::|minute:41|literal::|second:03|literal: |dayPeriod:p.m.|literal: |timeZoneName:GMT+00:00
+parts 998612055671	weekday:viernes|literal:, |day:24|literal: de |month:agosto|literal: de |year:2001|literal:, |hour:1|literal::|minute:14|literal::|second:15|literal: |dayPeriod:a.m.|literal: |timeZoneName:hora estándar de Irlanda
+parts 453654883570	weekday:jueves|literal:, |day:17|literal: de |month:mayo|literal: de |year:1984|literal:, |hour:4|literal::|minute:14|literal::|second:43|literal: |dayPeriod:p.m.|literal: |timeZoneName:hora estándar de Irlanda
+parts 909405391936	weekday:lunes|literal:, |day:26|literal: de |month:octubre|literal: de |year:1998|literal:, |hour:12|literal::|minute:36|literal::|second:31|literal: |dayPeriod:p.m.|literal: |timeZoneName:GMT+00:00
+parts 3605625580971	weekday:lunes|literal:, |day:3|literal: de |month:abril|literal: de |year:2084|literal:, |hour:7|literal::|minute:39|literal::|second:40|literal: |dayPeriod:p.m.|literal: |timeZoneName:hora estándar de Irlanda
+@date	es-ES	{"timeZone":"America/Argentina/Tucuman","dateStyle":"full","timeStyle":"full","numberingSystem":"lana"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"full","timeStyle":"full"}
+1007463302996	martes, ᪄ de diciembre de ᪂᪀᪀᪁, ᪇:᪅᪅:᪀᪂ (hora estándar de Argentina)
+795455532324	viernes, ᪁᪇ de marzo de ᪁᪉᪉᪅, ᪁᪂:᪅᪂:᪁᪂ (hora estándar de Argentina)
+337732795092	sábado, ᪁᪃ de septiembre de ᪁᪉᪈᪀, ᪁᪉:᪃᪉:᪅᪅ (hora estándar de Argentina)
+1958923417898	miércoles, ᪂᪈ de enero de ᪂᪀᪃᪂, ᪁᪄:᪂᪃:᪃᪇ (hora estándar de Argentina)
+1457012865927	jueves, ᪃ de marzo de ᪂᪀᪁᪆, ᪁᪀:᪄᪇:᪄᪅ (hora estándar de Argentina)
+@date	en	{"timeZone":"Asia/Aqtobe","timeStyle":"long"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"long"}
+rangeparts 76875045886 76875045886	c/hour:11|c/literal::|c/minute:10|c/literal::|c/second:45|c/literal: |c/dayPeriod:PM|c/literal: |c/timeZoneName:GMT+5
+rangeparts 271730287075 271989487075	s/month:8|s/literal:/|s/day:12|s/literal:/|s/year:1978|s/literal:, |s/hour:5|s/literal::|s/minute:38|s/literal::|s/second:07|s/literal: |s/dayPeriod:AM|s/literal: |s/timeZoneName:GMT+5|c/literal: – |e/month:8|e/literal:/|e/day:15|e/literal:/|e/year:1978|e/literal:, |e/hour:5|e/literal::|e/minute:38|e/literal::|e/second:07|e/literal: |e/dayPeriod:AM|e/literal: |e/timeZoneName:GMT+5
+rangeparts 1308956627828 1308960227828	s/hour:4|s/literal::|s/minute:03|s/literal::|s/second:47|s/literal: |s/dayPeriod:AM|s/literal: |s/timeZoneName:GMT+5|c/literal: – |e/hour:5|e/literal::|e/minute:03|e/literal::|e/second:47|e/literal: |e/dayPeriod:AM|e/literal: |e/timeZoneName:GMT+5
+rangeparts 303763297499 130303763297499	s/month:8|s/literal:/|s/day:17|s/literal:/|s/year:1979|s/literal:, |s/hour:11|s/literal::|s/minute:41|s/literal::|s/second:37|s/literal: |s/dayPeriod:PM|s/literal: |s/timeZoneName:GMT+5|c/literal: – |e/month:2|e/literal:/|e/day:28|e/literal:/|e/year:6099|e/literal:, |e/hour:2|e/literal::|e/minute:48|e/literal::|e/second:17|e/literal: |e/dayPeriod:PM|e/literal: |e/timeZoneName:GMT+5
+rangeparts 1552144440993 1552148040993	s/hour:8|s/literal::|s/minute:14|s/literal::|s/second:00|s/literal: |s/dayPeriod:PM|s/literal: |s/timeZoneName:GMT+5|c/literal: – |e/hour:9|e/literal::|e/minute:14|e/literal::|e/second:00|e/literal: |e/dayPeriod:PM|e/literal: |e/timeZoneName:GMT+5
+@date	pt-PT	{"timeZone":"UTC","year":"2-digit","month":"2-digit","day":"numeric"}
+resolved	{"year":"2-digit","month":"2-digit","day":"numeric"}
+1907553695814	13/06/30
+13579054957	7/06/70
+-9398132353564	8/03/72
+1390658395229	25/01/14
+20920063313	31/08/70
+@date	en-AU	{"timeZone":"America/Juneau","dateStyle":"full","hour12":false}
+resolved	{"dateStyle":"full"}
+range 1725202622955 1725289022955	Sunday 1 – Monday 2 September 2024
+range 1658500157954 -98341499842046	Friday 22 July 2022 AD – Saturday 6 September 1148 BC
+range 765629145513 765629146512	Wednesday, 6 April 1994
+range 825157275902 825107275902	Saturday 24 – Friday 23 February 1996
+range 627185243713 627297563713	Wednesday 15 – Friday 17 November 1989
+@date	de-AT	{"timeZone":"Africa/Ceuta","dateStyle":"medium","timeStyle":"short","numberingSystem":"osma"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"short"}
+1022918844518	𐒠𐒡.𐒠𐒦.𐒢𐒠𐒠𐒢, 𐒡𐒠:𐒠𐒧
+1991273796317	𐒠𐒦.𐒠𐒢.𐒢𐒠𐒣𐒣, 𐒠𐒤:𐒣𐒦
+1672798527715	𐒠𐒤.𐒠𐒡.𐒢𐒠𐒢𐒣, 𐒠𐒣:𐒡𐒥
+1494643387766	𐒡𐒣.𐒠𐒥.𐒢𐒠𐒡𐒧, 𐒠𐒤:𐒤𐒣
+656574766958	𐒢𐒢.𐒡𐒠.𐒡𐒩𐒩𐒠, 𐒠𐒦:𐒥𐒢
+@date	es-MX	{"timeZone":"UTC","hour":"2-digit"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"2-digit"}
+531844198739	02 p.m.
+583958968332	06 p.m.
+656350223958	03 p.m.
+870126563643	09 p.m.
+1521410842998	10 p.m.
+@date	fr-CA	{"timeZone":"UTC","month":"numeric","timeZoneName":"longOffset"}
+resolved	{"month":"numeric","timeZoneName":"longOffset"}
+range 1140240269313 1140240279313	2 UTC+00:00
+range 1764021973266 1764021974265	11 UTC+00:00
+range 1343711825015 1343798225015	7 UTC+00:00 – 8 UTC+00:00
+range 121507647366 121508247366	11 UTC+00:00
+range 995779351727 995779351727	7 UTC+00:00
+@date	en	{"timeZone":"Africa/Tunis","dayPeriod":"long","timeZoneName":"short"}
+resolved	{"month":"numeric","dayPeriod":"long","timeZoneName":"short"}
+648338632070	GMT+2 ├AM/PM: in the morning┤
+2112130939423	GMT+1 ├AM/PM: in the morning┤
+859281833569	GMT+1 ├AM/PM: in the morning┤
+1426930375907	GMT+1 ├AM/PM: in the morning┤
+1239869200595	GMT+1 ├AM/PM: in the morning┤
+@date	en-CA	{"timeZone":"America/Lower_Princes","fractionalSecondDigits":3,"hour12":false}
+resolved	{"fractionalSecondDigits":3}
+2104466516759	759
+755417846000	000
+1155369637450	450
+524426817712	712
+694575137262	262
+@date	es-AR	{"timeZone":"Asia/Baghdad","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"long"}
+698394063036	09:21:03 GMT+3
+896353562327	15:06:02 GMT+4
+772744766882	23:19:26 GMT+4
+484116069890	08:41:09 GMT+4
+464152551643	07:15:51 GMT+4
+@date	en-GB	{"timeZone":"America/Louisville","dateStyle":"short","hourCycle":"h24"}
+resolved	{"dateStyle":"short"}
+1160712645427	13/10/2006
+1115216052408	04/05/2005
+2005154524737	16/07/2033
+590141333305	13/09/1988
+18340553384	01/08/1970
+@date	es-AR	{"timeZone":"UTC","year":"numeric","month":"numeric","day":"numeric","hour":"numeric","minute":"numeric","second":"2-digit","timeZoneName":"shortOffset"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"numeric","month":"numeric","day":"numeric","hour":"numeric","minute":"2-digit","second":"2-digit","timeZoneName":"shortOffset"}
+417584638617	27/3/1983, 3:43:58 GMT+0
+2106653033663	3/10/2036, 13:23:53 GMT+0
+127958457332	21/1/1974, 0:00:57 GMT+0
+2007849308552	16/8/2033, 23:55:08 GMT+0
+1815452593725	13/7/2027, 4:23:13 GMT+0
+@date	es-MX	{"timeZone":"UTC","dateStyle":"medium"}
+resolved	{"dateStyle":"medium"}
+range 2029520515735 2029520515736	24 abr 2034
+range 1722879504190 1727372304190	5 de ago – 26 de sep 2024
+range 320836341912 355396341912	2 de mar de 1980 – 6 de abr de 1981
+range 471561117750 471584517750	10–11 de dic de 1984
+range 1475723195017 1475673195017	6–5 de oct de 2016
+@date	en-CA	{"timeZone":"UTC","month":"2-digit","hourCycle":"h12"}
+resolved	{"month":"2-digit"}
+1477916655951	10
+66213189732	02
+1799356000376	01
+822079696596072	09
+-363230571934162	09
+@date	de-AT	{"timeZone":"UTC","timeStyle":"full"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"full"}
+range 2130665056582 2130665066582	11:24:16 Koordinierte Weltzeit – 11:24:26 Koordinierte Weltzeit
+range 1986176922675 1986126922675	9.12.2032, 03:48:42 Koordinierte Weltzeit – 8.12.2032, 13:55:22 Koordinierte Weltzeit
+range 911673000000 911785320000	21.11.1998, 18:30:00 Koordinierte Weltzeit – 23.11.1998, 01:42:00 Koordinierte Weltzeit
+range 2043573309893 2043573909893	11:15:09 Koordinierte Weltzeit – 11:25:09 Koordinierte Weltzeit
+range 1307392576555 1307392577554	20:36:16 Koordinierte Weltzeit – 20:36:17 Koordinierte Weltzeit
+@date	es-CL	{"timeZone":"Pacific/Chatham","year":"2-digit","month":"numeric","day":"2-digit","hour":"2-digit","minute":"numeric","second":"numeric","hourCycle":"h23","numberingSystem":"nkoo"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"2-digit","month":"numeric","day":"2-digit","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+range 914203829205 914203842205	߂߁-߁߂-߉߈, ߁߅:߁߅:߂߉ a el ߁߅:߁߅:߄߂
+range 577765778695 577765788695	߂߃-߀߄-߈߈, ߁߅:߁߄:߃߈ a el ߁߅:߁߄:߄߈
+range 1267401601000 1267425001000	߀߁-߀߃-߁߀, ߁߃:߄߅:߀߁ a el ߂߀:߁߅:߀߁
+range 996462233693 996480233693	߃߀-߀߇-߀߁, ߁߅:߄߈:߅߃ a el ߂߀:߄߈:߅߃
+range 1654933550640 1654933550641	߁߁-߆-߂߂, ߂߀:߃߀:߅߀
+@date	en-AU	{"timeZone":"Indian/Reunion","fractionalSecondDigits":2,"timeZoneName":"shortGeneric"}
+resolved	{"fractionalSecondDigits":2,"timeZoneName":"shortGeneric"}
+range 529009000145 528944000145	Réunion Time ├F14: 14┤ – Réunion Time ├F14: 14┤
+range 1872678484979 1872701884979	Réunion Time ├F14: 97┤ – Réunion Time ├F14: 97┤
+range 1878357600000 -98121642400000	10/07/2029 AD, Réunion Time ├F14: 00┤ – 24/08/1141 BC, Réunion Time ├F14: 00┤
+range 527418393868 531911193868	18/09/1986, Réunion Time ├F14: 86┤ – 09/11/1986, Réunion Time ├F14: 86┤
+range 1178777267959 1178777267960	Réunion Time ├F14: 95┤ – Réunion Time ├F14: 96┤
+@date	de	{"timeZone":"UTC","year":"2-digit","fractionalSecondDigits":2,"timeZoneName":"shortOffset"}
+resolved	{"year":"2-digit","fractionalSecondDigits":2,"timeZoneName":"shortOffset"}
+2085897270275	36, 27 GMT+0
+344171783114	80, 11 GMT+0
+1185167609652	07, 65 GMT+0
+377228931668	81, 66 GMT+0
+609802977533	89, 53 GMT+0
+@date	en-GB	{"timeZone":"America/Swift_Current","era":"long","year":"2-digit","dayPeriod":"short","hour":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"era":"long","year":"2-digit","hour":"2-digit"}
+651002400000	90 Anno Domini, 12
+233867084629	77 Anno Domini, 13
+2010821720093	33 Anno Domini, 03
+312074509630	79 Anno Domini, 17
+705313073863	92 Anno Domini, 02
+@date	de-AT	{"timeZone":"Europe/Riga","era":"narrow","year":"2-digit","fractionalSecondDigits":1,"timeZoneName":"longOffset"}
+resolved	{"era":"narrow","year":"2-digit","fractionalSecondDigits":1,"timeZoneName":"longOffset"}
+range 687160800000 687420000000	91 n. Chr., 0 GMT+02:00 – 91 n. Chr., 0 GMT+02:00
+range 717742564380 130717742564380	92 n. Chr., 3 GMT+02:00 – 12 n. Chr., 3 GMT+03:00
+range 1699300801000 -98300699199000	23 n. Chr., 0 GMT+02:00 – 47 v. Chr., 0 GMT+01:36:34
+range 827352000000 827352000001	96 n. Chr., 0 – 0
+range 1112213923187 1112300323187	05 n. Chr., 1 GMT+03:00 – 05 n. Chr., 1 GMT+03:00
+@date	en-CA	{"timeZone":"UTC","day":"numeric"}
+resolved	{"day":"numeric"}
+parts 96633909927036	day:17
+parts 1633981282486	day:11
+parts 1502747453600	day:14
+parts 752782429673	day:8
+parts 1434978539103	day:22
+@date	fr	{"timeZone":"America/Mendoza","weekday":"long","era":"short","minute":"2-digit","fractionalSecondDigits":1}
+resolved	{"weekday":"long","era":"short","minute":"2-digit","second":"2-digit","fractionalSecondDigits":1}
+650370867726	samedi ap. J.-C. 34:27,7
+680299200000	mardi ap. J.-C. 00:00,0
+1321679256947	samedi ap. J.-C. 07:36,9
+102251082480	jeudi ap. J.-C. 04:42,4
+318476182795	dimanche ap. J.-C. 36:22,7
+@date	es-ES	{"timeZone":"Asia/Taipei","month":"short","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"month":"short","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+rangeparts 281945184933 285401184933	s/day:08|s/literal: |s/month:dic|s/literal: |s/year:1978|s/literal:, |s/hour:14|s/literal::|s/minute:06|c/literal: – |e/day:17|e/literal: |e/month:ene|e/literal: |e/year:1979|e/literal:, |e/hour:14|e/literal::|e/minute:06
+rangeparts -9660406575704 -9660320175704	s/day:16|s/literal: |s/month:nov|s/literal:, |s/hour:1|s/literal::|s/minute:49|c/literal: – |e/day:17|e/literal: |e/month:nov|e/literal:, |e/hour:1|e/literal::|e/minute:49
+rangeparts -8848989740322 91151010259678	s/day:02|s/literal: |s/month:ago|s/literal: |s/year:1689|s/literal:, |s/hour:11|s/literal::|s/minute:23|c/literal: – |e/day:17|e/literal: |e/month:jun|e/literal: |e/year:4858|e/literal:, |e/hour:21|e/literal::|e/minute:04
+rangeparts 1994142432228 1997598432228	s/day:11|s/literal: |s/month:mar|s/literal:, |s/hour:16|s/literal::|s/minute:27|c/literal: – |e/day:20|e/literal: |e/month:abr|e/literal:, |e/hour:16|e/literal::|e/minute:27
+rangeparts 653380262697 653398262697	c/day:15|c/literal: |c/month:sept|c/literal:, |s/hour:14|s/literal::|s/minute:31|c/literal:–|e/hour:19|e/literal::|e/minute:31
+@date	pt-BR	{"timeZone":"Indian/Cocos","dayPeriod":"long"}
+resolved	{"dayPeriod":"long"}
+434160022416	da manhã
+1205367751939	da manhã
+982916589323	da tarde
+799668599052	da tarde
+1243959295309	da noite
+@date	de-CH	{"timeZone":"Antarctica/Palmer","weekday":"short","era":"short","hour":"numeric","fractionalSecondDigits":1}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"short","era":"short","hour":"2-digit","fractionalSecondDigits":1}
+range 1259928000000 -98740072000000	Fr, n. Chr., 0 (Stunde: 09 Uhr) – Sa, v. Chr., 0 (Stunde: 02 Uhr)
+range 452826063730 452826065028	Mo, n. Chr., 21 Uhr ├F14: 7┤ – 21 Uhr ├F14: 0┤
+range 1783306596635 1783307196635	So, n. Chr., 6 (Stunde: 23 Uhr) – Mo, n. Chr., 6 (Stunde: 00 Uhr)
+range 1139300148730 1139300148731	Di, n. Chr., 05 Uhr ├F14: 7┤ – 05 Uhr ├F14: 7┤
+range 572595477441 -99427404522559	Di, n. Chr., 4 (Stunde: 03 Uhr) – Di, v. Chr., 4 (Stunde: 20 Uhr)
+@date	es-PE	{"timeZone":"UTC","weekday":"narrow","month":"short","dayPeriod":"narrow","hourCycle":"h24"}
+resolved	{"weekday":"narrow","month":"short","dayPeriod":"narrow"}
+1276145092877	J, Jun., de la madrugada
+322449702651	V, Mar., de la madrugada
+3933249645	D, Feb., del mediodía
+1377571397848	M, Ago., de la madrugada
+1257575518930	S, Nov., de la mañana
+@date	en-US	{"timeZone":"America/Merida","era":"narrow","year":"2-digit","day":"2-digit","minute":"numeric","second":"numeric","timeZoneName":"longOffset","hourCycle":"h24"}
+resolved	{"era":"narrow","year":"2-digit","day":"2-digit","minute":"2-digit","second":"2-digit","timeZoneName":"longOffset"}
+range 6342536818541 6342536819540	70 A (day: 26), 46:58 – 46:59
+range 248007682762 248007682762	77 A (day: 10), 01:22 GMT-06:00
+range -575739272843413 -575739272842414	76 B (day: 19), 14:08 – 14:09
+range 2032310593345 2032328593345	34 A (day: 26), 43:13 GMT-06:00 – 34 A (day: 27), 43:13 GMT-06:00
+range 166408669459 166667869459	75 A (day: 10), 37:49 GMT-06:00 – 75 A (day: 13), 37:49 GMT-06:00
+@date	es-PE	{"timeZone":"UTC","timeStyle":"long"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"long"}
+590684951750	3:09:11 p. m. UTC
+-500737661195	10:12:18 a. m. UTC
+1087677756387	8:42:36 p. m. UTC
+1599970466699	4:14:26 a. m. UTC
+-795902279454778	1:29:05 a. m. UTC
+@date	en	{"timeZone":"America/Chihuahua","timeStyle":"medium"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"medium"}
+166051914496	3:31:54 PM
+1863032035126	2:53:55 PM
+1129470486990	7:48:06 AM
+974038015241	7:06:55 AM
+1073156044340	11:54:04 AM
+@date	it	{"timeZone":"UTC","era":"short","minute":"numeric"}
+resolved	{"era":"short","minute":"numeric"}
+848610140195	d.C., 2
+1879545600000	d.C., 0
+705113731914	d.C., 55
+1577467979899	d.C., 32
+1134486585360	d.C., 9
+@date	de-AT	{"timeZone":"UTC","month":"numeric","day":"2-digit","hour":"2-digit","minute":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"month":"numeric","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+1580976744434	06.2., 08:12
+1321491148210	17.11., 00:52
+2469546181803	03.4., 17:03
+8222267487	06.4., 03:57
+415263040858	28.2., 06:50
+@date	pt-PT	{"timeZone":"UTC","dateStyle":"full","hourCycle":"h12"}
+resolved	{"dateStyle":"full"}
+range 881886600000 882223560000	sexta-feira, 12 de dezembro – segunda-feira, 15 de dezembro de 1997
+range 2096787526416 2096787536416	quarta-feira, 11 de junho de 2036
+range 904222028336 904240028336	quinta-feira, 27 de agosto de 1998
+range 1876515612432 1876515612433	segunda-feira, 18 de junho de 2029
+range 349678377151 349696377151	sexta-feira, 30 de janeiro de 1981
+@date	it	{"timeZone":"Asia/Aqtau","dateStyle":"long","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"long","timeStyle":"short"}
+parts 219466026191	day:15|literal: |month:dicembre|literal: |year:1976|literal: alle ore |hour:07|literal::|minute:47
+parts 8383426723412	day:30|literal: |month:agosto|literal: |year:2235|literal: alle ore |hour:14|literal::|minute:38
+parts 900179113312862	day:16|literal: |month:luglio|literal: |year:30495|literal: alle ore |hour:22|literal::|minute:41
+parts 731104200000	day:3|literal: |month:marzo|literal: |year:1993|literal: alle ore |hour:01|literal::|minute:30
+parts 947779813843	day:13|literal: |month:gennaio|literal: |year:2000|literal: alle ore |hour:20|literal::|minute:10
+@date	de-AT	{"timeZone":"UTC","dateStyle":"full","timeStyle":"full"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"full","timeStyle":"full"}
+range 1202641392524 1202659392524	Sonntag, 10. Februar 2008, 11:03:12 UTC – 16:03:12 UTC
+range 2073341339949 2073341939949	Freitag, 14. September 2035, 00:08:59 UTC – 00:18:59 UTC
+range 1874303449593 1878796249593	Donnerstag, 24. Mai 2029 um 07:50:49 Koordinierte Weltzeit – Sonntag, 15. Juli 2029 um 07:50:49 Koordinierte Weltzeit
+range 1555762741464 1555762742463	Samstag, 20. April 2019, 12:19:01 UTC – 12:19:02 UTC
+range -2175812608722 -2175862608722	Samstag, 19. Jänner 1901, 23:36:31 UTC – 09:43:11 UTC
+@date	fr-CA	{"timeZone":"Asia/Bishkek","timeStyle":"medium","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"medium"}
+range 1969080641798 1969167041798	2032-05-25 12 h 50 min 41 s – 2032-05-26 12 h 50 min 41 s
+range 285298095823 285298095824	07 h 28 min 15 s
+range 768027577199 768027587199	10 h 59 min 37 s – 10 h 59 min 47 s
+range 873072001000 -129126927999000	1997-09-01 ap. J.-C. 06 h 00 min 01 s – 2123-02-17 av. J.-C. 13 h 51 min 45 s
+range -8509299837921 -8508962877921	1700-05-08 22 h 34 min 26 s – 1700-05-12 20 h 10 min 26 s
+@date	en-GB	{"timeZone":"Europe/San_Marino","year":"2-digit","day":"numeric","hour":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"2-digit","day":"numeric","hour":"2-digit"}
+range 23911162765 23861162765	’70 (day: 4), 18–05
+range 1474800883154 1474800883154	’16 (day: 25), 12
+range -529034386887 -529034376887	’53 (day: 27), 23
+range 823532983754 823532996754	’96 (day: 5), 16
+range 833879836927 833879846927	’96 (day: 4), 11
+@date	es-US	{"timeZone":"America/Punta_Arenas","dateStyle":"full","timeStyle":"full"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"full"}
+range 311550180219 311500180219	jueves, 15 de noviembre de 1979, 6:43:00 p.m. GMT-3 – 4:49:40 a.m. GMT-3
+range 294483481619 -99705516518381	miércoles, 2 de mayo de 1979, 4:58:01 a.m. hora estándar de Chile – miércoles, 16 de junio de 1191, 6:27:41 p.m. GMT-04:43:40
+range 1334046882243 1334046892243	martes, 10 de abril de 2012, 5:34:42 a.m. GMT-3 – 5:34:52 a.m. GMT-3
+range 700925293084 100700925293084	miércoles, 18 de marzo de 1992, 9:28:13 a.m. hora estándar de Chile – martes, 31 de enero de 5161, 8:14:53 p.m. hora de verano de Chile
+range 451292906048 451292906048	viernes, 20 de abril de 1984, 3:08:26 a.m. hora estándar de Chile
+@date	en-US	{"timeZone":"Pacific/Ponape","month":"2-digit","dayPeriod":"long","hour12":true}
+resolved	{"month":"2-digit","dayPeriod":"long"}
+range 655263933584 655350333584	10, noon
+range 808511400000 808511400999	08, in the morning
+range 913919400000 913919400000	12, in the morning
+range 1598076000000 1601532000000	08, in the afternoon – 10, in the afternoon
+range 1298615294955 1298615295954	02, in the afternoon
+@date	pt	{"timeZone":"America/Argentina/Ushuaia","timeStyle":"short","hourCycle":"h11"}
+resolved	{"hourCycle":"h11","hour12":true,"timeStyle":"short"}
+859739012724	01:23 PM
+289208844805	04:47 AM
+1419701346053	02:29 PM
+1344340446024	08:54 AM
+1479101978947	02:39 AM
+@date	es-AR	{"timeZone":"UTC","year":"2-digit","month":"2-digit","hour":"2-digit","second":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"2-digit","month":"numeric","day":"numeric","hour":"2-digit","second":"numeric"}
+1903024800000	4/30, 18 (segundo: 0)
+1247551200000	7/09, 06 (segundo: 0)
+247533172250	11/77, 23 (segundo: 52)
+2124129768467	4/37, 20 (segundo: 48)
+842776522396	9/96, 08 (segundo: 22)
+@date	de-AT	{"timeZone":"Europe/Bucharest","month":"short","day":"2-digit"}
+resolved	{"month":"short","day":"2-digit"}
+parts 468312930583	day:03|literal:. |month:Nov.
+parts 263676431514	day:10|literal:. |month:Mai
+parts 608437928463	day:13|literal:. |month:Apr.
+parts -629644235109	day:18|literal:. |month:Jän.
+parts 1432583423733	day:25|literal:. |month:Mai
+@date	fr-CH	{"timeZone":"Indian/Antananarivo","dateStyle":"short","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"short","timeStyle":"long"}
+parts 1449433800000	day:06|literal:.|month:12|literal:.|year:15|literal: |hour:23|literal::|minute:30|literal::|second:00|literal: |timeZoneName:UTC+3
+parts 197852257456	day:09|literal:.|month:04|literal:.|year:76|literal: |hour:01|literal::|minute:57|literal::|second:37|literal: |timeZoneName:UTC+3
+parts 96590742919	day:23|literal:.|month:01|literal:.|year:73|literal: |hour:01|literal::|minute:45|literal::|second:42|literal: |timeZoneName:UTC+3
+parts 324783538966	day:17|literal:.|month:04|literal:.|year:80|literal: |hour:04|literal::|minute:38|literal::|second:58|literal: |timeZoneName:UTC+3
+parts 668174400000	day:05|literal:.|month:03|literal:.|year:91|literal: |hour:15|literal::|minute:00|literal::|second:00|literal: |timeZoneName:UTC+3
+@date	pt-BR	{"timeZone":"UTC","weekday":"long","fractionalSecondDigits":3}
+resolved	{"weekday":"long","fractionalSecondDigits":3}
+914212319531	segunda-feira, 531
+1278532801000	quarta-feira, 000
+1337511401008	domingo, 008
+2091727407834	domingo, 834
+556000054099	sábado, 099
+@date	es-ES	{"timeZone":"Africa/Libreville","dateStyle":"medium"}
+resolved	{"dateStyle":"medium"}
+rangeparts 1802944567384 1802945347384	c/day:18|c/literal: |c/month:feb|c/literal: |c/year:2027
+rangeparts 945520854664 945857814664	s/day:18|c/literal:–|e/day:22|c/literal: |c/month:dic|c/literal: |c/year:1999
+rangeparts 1857893692588 1857897292588	c/day:15|c/literal: |c/month:nov|c/literal: |c/year:2028
+rangeparts 655000200000 658456200000	s/day:4|s/literal: |s/month:oct|c/literal: – |e/day:13|e/literal: |e/month:nov|c/literal: |c/year:1990
+rangeparts 1152900000000 1153012320000	s/day:14|c/literal:–|e/day:16|c/literal: |c/month:jul|c/literal: |c/year:2006
+@date	pt-PT	{"timeZone":"Pacific/Honolulu","month":"numeric","day":"numeric","hourCycle":"h12"}
+resolved	{"month":"2-digit","day":"2-digit"}
+360844185602	08/06
+1805522973709	19/03
+8364634085	07/04
+1622379156620	30/05
+2090630126539	31/03
+@date	en-US	{"timeZone":"UTC","weekday":"narrow","dayPeriod":"long","hour":"2-digit","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"narrow","hour":"2-digit"}
+590317078146	T, 08
+601143392004	W, 16
+218516791072	S, 03
+1304867858987	S, 15
+1523139876778	S, 22
+@date	es-ES	{"timeZone":"UTC","dateStyle":"medium","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"long"}
+1093036315897	20 ago 2004, 21:11:55 UTC
+1420479242568	5 ene 2015, 17:34:02 UTC
+1518115155643	8 feb 2018, 18:39:15 UTC
+863130817361	8 may 1997, 22:33:37 UTC
+632779200000	19 ene 1990, 20:00:00 UTC
+@date	en	{"timeZone":"Atlantic/Bermuda","year":"2-digit","month":"long","day":"numeric","hour":"numeric","minute":"2-digit","second":"2-digit"}
+resolved	{"hourCycle":"h12","hour12":true,"year":"2-digit","month":"long","day":"numeric","hour":"numeric","minute":"2-digit","second":"2-digit"}
+1703796940500	December 28, 23 at 4:55:40 PM
+1066374384606	October 17, 03 at 4:06:24 AM
+727628502269827	August 19, 27 at 1:24:29 AM
+2143054622681	November 28, 37 at 4:57:02 PM
+1907963217504	June 17, 30 at 6:46:57 PM
+@date	en-AU	{"timeZone":"UTC","weekday":"short","hour":"2-digit","hourCycle":"h23"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"short","hour":"2-digit"}
+971186900878966	Sun, 03
+366030563643	Fri, 11
+1057153581984	Wed, 13
+1101025273472	Sun, 08
+2122054899735	Mon, 19
+@date	es-PE	{"timeZone":"UTC","dateStyle":"medium","hour12":false}
+resolved	{"dateStyle":"medium"}
+range 1282634100616 1327562100616	24 de ago. de 2010 – 26 de ene. de 2012
+range 321682230180 321632230180	12 – 11 de mar. de 1980
+range 1117782500866 131117782500866	3 de jun. de 2005 – 15 de dic. de 6124
+range 1452943791443 1452943792442	16 ene. 2016
+range 428718886675 432174886675	3 de ago. – 12 de set. de 1983
+@date	es-AR	{"timeZone":"Africa/Mbabane","month":"narrow","minute":"numeric","second":"2-digit"}
+resolved	{"month":"narrow","minute":"2-digit","second":"2-digit"}
+2039699248612	A, 07:28
+2037959129925	J, 45:29
+750165593574	O, 19:53
+49959335648	A, 35:35
+1203638400000	F, 00:00
+@date	es-419	{"timeZone":"UTC","hour":"numeric","minute":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"numeric","minute":"2-digit"}
+1876800890128	5:34 a.m.
+1419064490052	8:34 a.m.
+452569279014	1:41 a.m.
+1448650924230	7:02 p.m.
+799551168645	1:32 a.m.
+@date	es-ES	{"timeZone":"Africa/Freetown","era":"narrow","hour":"numeric","fractionalSecondDigits":3}
+resolved	{"hourCycle":"h23","hour12":false,"era":"narrow","hour":"numeric","fractionalSecondDigits":3}
+820265499093	d. C., 19 ├F14: 093┤
+1632437543358	d. C., 22 ├F14: 358┤
+-880564322967	d. C., 6 ├F14: 033┤
+-449099985887107	a. C., 11 ├F14: 893┤
+1418040000000	d. C., 12 ├F14: 000┤
+@date	es-US	{"timeZone":"Australia/Lord_Howe","dateStyle":"full","timeStyle":"medium"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"medium"}
+1218618969744	miércoles, 13 de agosto de 2008, 7:46:09 p.m.
+1379332800000	lunes, 16 de septiembre de 2013, 10:30:00 p.m.
+681399756708	martes, 6 de agosto de 1991, 12:12:36 a.m.
+1496596596262	lunes, 5 de junio de 2017, 3:46:36 a.m.
+-18838463820782	martes, 12 de enero de 1373, 3:59:19 p.m.
+@date	es-PE	{"timeZone":"UTC","weekday":"long","era":"narrow","hour":"2-digit","minute":"2-digit","timeZoneName":"long"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"long","era":"narrow","hour":"2-digit","minute":"2-digit","timeZoneName":"long"}
+rangeparts 1843361950000 -128156638050000	s/weekday:miércoles|s/literal:, |s/era:d.C.|s/literal:, |s/hour:4|s/literal::|s/minute:59|s/literal: |s/dayPeriod:a. m.|s/literal: |s/timeZoneName:hora universal coordinada|c/literal: – |e/weekday:martes|e/literal:, |e/era:a.C.|e/literal:, |e/hour:1|e/literal::|e/minute:52|e/literal: |e/dayPeriod:p. m.|e/literal: |e/timeZoneName:hora universal coordinada
+rangeparts 737600341162 742093141162	s/weekday:lunes|s/literal:, |s/day:17|s/literal:/|s/month:5|s/literal: |s/era:d.C.|s/literal:, |s/hour:12|s/literal::|s/minute:59|s/literal: |s/dayPeriod:a. m.|s/literal: |s/timeZoneName:hora universal coordinada|c/literal: – |e/weekday:jueves|e/literal:, |e/day:8|e/literal:/|e/month:7|e/literal: |e/era:d.C.|e/literal:, |e/hour:12|e/literal::|e/minute:59|e/literal: |e/dayPeriod:a. m.|e/literal: |e/timeZoneName:hora universal coordinada
+rangeparts 1687163285470 -98312836714530	s/weekday:lunes|s/literal:, |s/era:d.C.|s/literal:, |s/hour:8|s/literal::|s/minute:28|s/literal: |s/dayPeriod:a. m.|s/literal: |s/timeZoneName:hora universal coordinada|c/literal: – |e/weekday:lunes|e/literal:, |e/era:a.C.|e/literal:, |e/hour:10|e/literal::|e/minute:41|e/literal: |e/dayPeriod:p. m.|e/literal: |e/timeZoneName:hora universal coordinada
+rangeparts 1140544705589 1140549385589	c/weekday:martes|c/literal:, |c/era:d.C.|c/literal:, |s/hour:5|s/literal::|s/minute:58|c/literal:–|e/hour:7|e/literal::|e/minute:16|c/literal: |c/dayPeriod:p. m.|c/literal: |c/timeZoneName:UTC
+rangeparts 1171505526640 1171764726640	s/weekday:jueves|s/literal: |s/day:15|s/literal: |s/era:d.C.|s/literal:, |s/hour:2|s/literal::|s/minute:12|s/literal: |s/dayPeriod:a. m.|s/literal: |s/timeZoneName:hora universal coordinada|c/literal: – |e/weekday:domingo|e/literal: |e/day:18|e/literal: |e/era:d.C.|e/literal:, |e/hour:2|e/literal::|e/minute:12|e/literal: |e/dayPeriod:a. m.|e/literal: |e/timeZoneName:hora universal coordinada
+@date	es-ES	{"timeZone":"America/Indiana/Vevay","day":"2-digit"}
+resolved	{"day":"2-digit"}
+range 2112840404688 2117333204688	13/12/2036 – 3/2/2037
+range 1990593541013 -98009406458987	29/1/2033 d. C. – 15/3/1137 a. C.
+range 1972473250713 101972473250713	3/7/2032 – 18/5/5201
+range 2095450513089 -97904549486911	26/5/2036 d. C. – 12/7/1134 a. C.
+range 2105919809133 -97894080190867	24/9/2036 d. C. – 10/11/1134 a. C.
+@date	en-CA	{"timeZone":"UTC","year":"numeric","hour":"2-digit","second":"numeric","fractionalSecondDigits":3,"timeZoneName":"shortOffset"}
+resolved	{"hourCycle":"h12","hour12":true,"year":"numeric","day":"numeric","hour":"2-digit","second":"numeric","timeZoneName":"shortOffset"}
+2095798765511	2036, 10 p.m. GMT+0 (second: 25)
+1553046322416	2019, 01 a.m. GMT+0 (second: 22)
+-369696322830	1958, 02 a.m. GMT+0 (second: 37)
+1431370707032	2015, 06 p.m. GMT+0 (second: 27)
+557475782489	1987, 06 a.m. GMT+0 (second: 2)
+@date	es-PE	{"timeZone":"UTC","weekday":"short","year":"2-digit","month":"long","day":"2-digit","timeZoneName":"long","hourCycle":"h12"}
+resolved	{"weekday":"short","year":"2-digit","month":"long","day":"2-digit","timeZoneName":"long"}
+range 1102507328205 1102507338205	mié, 08 de diciembre de 04, hora universal coordinada
+range 1208520000000 1208520000001	vie, 18 de abril de 08, hora universal coordinada
+range 1741310386287 1741311166287	vie, 07 de marzo de 25, hora universal coordinada
+range -3408015500185 -3408015498886	jue, 02 de enero de 62, hora universal coordinada
+range 695342245531 695342845531	lun, 13 de enero de 92, hora universal coordinada
+@date	en-GB	{"timeZone":"Africa/Windhoek","weekday":"short","year":"2-digit","month":"long","day":"numeric","hourCycle":"h12","numberingSystem":"newa"}
+resolved	{"weekday":"short","year":"2-digit","month":"long","day":"numeric"}
+1059736755100	Fri, 𑑑 August 𑑐𑑓
+1482930144913	Wed, 𑑒𑑘 December 𑑑𑑖
+876082270167	Sun, 𑑕 October 𑑙𑑗
+331894431069	Tue, 𑑘 July 𑑘𑑐
+2009555583631	Mon, 𑑕 September 𑑓𑑓
+@date	it	{"timeZone":"UTC","era":"short","month":"long","dayPeriod":"short","minute":"numeric","second":"numeric","timeZoneName":"longGeneric"}
+resolved	{"era":"short","month":"long","minute":"2-digit","second":"2-digit","timeZoneName":"longGeneric"}
+range -128768384275 -128681984275	d.C. (mese: dicembre) alle ore 00:15 GMT+00:00 – d.C. (mese: dicembre) alle ore 00:15 GMT+00:00
+range 1075626755717 1075630355717	d.C. (mese: febbraio), 12:35 GMT+0 – 12:35 GMT+0
+range 183421167815 183421947815	d.C. (mese: ottobre), 19:27 GMT+0 – 32:27 GMT+0
+range 644305881045 644306481045	d.C. (mese: giugno), 51:21 GMT+0 – 01:21 GMT+0
+range -519951552923521 -519951466523521	a.C. (mese: maggio) alle ore 04:36 GMT+00:00 – a.C. (mese: maggio) alle ore 04:36 GMT+00:00
+@date	de-AT	{"timeZone":"UTC"}
+resolved	{"year":"numeric","month":"numeric","day":"numeric"}
+rangeparts 294617930311 294617940311	c/day:3|c/literal:.|c/month:5|c/literal:.|c/year:1979
+rangeparts -30741867282627 -30738411282627	s/day:30|s/literal:.|s/month:10|c/literal:. – |e/day:09|e/literal:.|e/month:12|c/literal:.|c/year:995
+rangeparts 1565607801628 1565607801629	c/day:12|c/literal:.|c/month:8|c/literal:.|c/year:2019
+rangeparts 1598222755389 1598223355389	c/day:23|c/literal:.|c/month:8|c/literal:.|c/year:2020
+@date	en	{"timeZone":"Asia/Krasnoyarsk","weekday":"short","hour":"numeric","timeZoneName":"short"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"short","hour":"numeric","timeZoneName":"short"}
+606295325363	Sun, 2 PM GMT+7
+1712620800000	Tue, 7 AM GMT+7
+1253805689244	Thu, 11 PM GMT+8
+-24939268450727	Sun, 7 AM GMT+6:11:26
+370698535648	Wed, 7 PM GMT+8
+@date	es-ES	{"timeZone":"UTC","weekday":"long","dayPeriod":"long","fractionalSecondDigits":2}
+resolved	{"weekday":"long","dayPeriod":"long","minute":"numeric","fractionalSecondDigits":2}
+870215250243	martes, 24 ├a. m./p. m.: de la noche┤
+2127132785807	jueves, 80 ├a. m./p. m.: de la tarde┤
+388003538064	domingo, 06 ├a. m./p. m.: de la tarde┤
+1356638022847	jueves, 84 ├a. m./p. m.: de la tarde┤
+-45282169102	jueves, 89 ├a. m./p. m.: de la noche┤
+@date	de-CH	{"timeZone":"UTC","year":"numeric","day":"numeric"}
+resolved	{"year":"numeric","day":"numeric"}
+207271256051	1976 (Tag: 26)
+1029225690397	2002 (Tag: 13)
+2113854139667	2036 (Tag: 25)
+521339713609	1986 (Tag: 10)
+1133485720117	2005 (Tag: 2)
+@date	es-419	{"timeZone":"Europe/Bratislava","minute":"2-digit"}
+resolved	{"minute":"numeric"}
+2125045459890	24
+193355174269	46
+931124941986	49
+2592698331720	58
+1403467200000	0
+@date	es-CO	{"timeZone":"UTC","weekday":"short"}
+resolved	{"weekday":"short"}
+range -785028380122 -100785028380122	jue al jue
+range 741492797092 -99258507202908	jue al jue
+range 167074173754 -129832925826246	vie al vie
+range 869205601000 869205601000	vie
+range 2088386628041 2088386641041	jue
+@date	es-419	{"timeZone":"Europe/Bratislava","year":"2-digit","month":"long"}
+resolved	{"year":"2-digit","month":"long","day":"numeric"}
+parts 616859509858	month:julio|literal: de |year:89
+parts 1326886181419	month:enero|literal: de |year:12
+parts 1622937600000	month:junio|literal: de |year:21
+parts -935050243871573	month:junio|literal: de |year:62
+parts -42596653634276	month:marzo|literal: de |year:20
+@date	it	{"timeZone":"America/Mexico_City","weekday":"narrow","month":"long","day":"2-digit","hour12":false}
+resolved	{"weekday":"narrow","month":"long","day":"2-digit"}
+range -760131737700180 -760128281700180	S 20 maggio – G 29 giugno
+range 936532800000 936533400000	D 05 settembre
+range 972606600000 972607380000	G 26 ottobre
+range 1269706966415 1304266966415	S 27 marzo 2010 – D 1 maggio 2011
+range 1408992653337 1409079053337	L 25 – M 26 agosto
+@date	pt	{"timeZone":"Indian/Cocos","year":"2-digit","timeZoneName":"longOffset","numberingSystem":"mymrtlng"}
+resolved	{"year":"2-digit","timeZoneName":"longOffset"}
+parts 1811472939399	year:꧲꧷|literal:, |timeZoneName:+꧰꧶:꧳꧰ GMT
+parts 1091770370929	year:꧰꧴|literal:, |timeZoneName:+꧰꧶:꧳꧰ GMT
+parts -752866197695	year:꧴꧶|literal:, |timeZoneName:+꧰꧶:꧳꧰ GMT
+parts 1176172309340	year:꧰꧷|literal:, |timeZoneName:+꧰꧶:꧳꧰ GMT
+parts -645823335686387	year:꧹꧷|literal:, |timeZoneName:+꧰꧶:꧲꧴:꧴꧷ GMT
+@date	es-ES	{"timeZone":"UTC","dayPeriod":"narrow","hour12":false}
+resolved	{"dayPeriod":"narrow"}
+230075339626	de la noche
+1026592200000	de la noche
+1664061147145	de la noche
+859484359118	de la tarde
+1237471837461	de la tarde
+@date	es-PE	{"timeZone":"Australia/Hobart","year":"numeric","dayPeriod":"short","hour":"2-digit","second":"numeric","hourCycle":"h23"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"numeric","hour":"2-digit","second":"numeric"}
+rangeparts 31273853744264 31273803744264	s/year:2961|s/literal:, |s/second:44|s/literal: (hora: |s/hour:08|c/literal:) – |e/year:2961|e/literal:, |e/second:24|e/literal: (hora: |e/hour:18|c/literal:)
+rangeparts 1384102935058 1384189335058	s/year:2013|s/literal:, |s/second:15|s/literal: (hora: |s/hour:04|c/literal:) – |e/year:2013|e/literal:, |e/second:15|e/literal: (hora: |e/hour:04|c/literal:)
+rangeparts 1986926680349 1986927460349	c/year:2032|c/literal:, |s/hour:07|s/literal: (segundo: |s/second:40|c/literal:) – |e/hour:07|e/literal: (segundo: |e/second:40|c/literal:)
+rangeparts -35900432044102 -135900432044102	s/year:832|s/literal:, |s/second:11|s/literal: (hora: |s/hour:03|c/literal:) – |e/year:2338|e/literal:, |e/second:31|e/literal: (hora: |e/hour:17|c/literal:)
+rangeparts 1706214603562 1706214603563	c/year:2024|c/literal:, |c/second:3|c/literal: (hora: |c/hour:07|c/literal:)
+@date	de	{"timeZone":"UTC","weekday":"long","era":"narrow","year":"numeric","day":"2-digit"}
+resolved	{"weekday":"long","era":"narrow","year":"numeric","day":"2-digit"}
+range 227522606663 227527286663	1977 n. Chr. (Tag: Freitag, 18.)
+range 1121079510439 1121338710439	2005 n. Chr. (Tag: Montag, 11.) – 2005 n. Chr. (Tag: Donnerstag, 14.)
+range 1413608457388 1413608457389	2014 n. Chr. (Tag: Samstag, 18.)
+range -93644304601848 -93644304601847	999 v. Chr. (Tag: Dienstag, 13.)
+range 1955804216967 1955807816967	2031 n. Chr. (Tag: Dienstag, 23.)
+@date	es	{"timeZone":"Pacific/Saipan","timeStyle":"medium","hourCycle":"h12"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"medium"}
+277297006149	8:56:46 p. m.
+147919696934	10:48:16 a. m.
+837163454612	7:24:14 p. m.
+15363128502	6:32:08 a. m.
+500798614540	4:43:34 p. m.
+@date	es-ES	{"timeZone":"Europe/Jersey","year":"numeric","hourCycle":"h24"}
+resolved	{"year":"numeric"}
+1426278600000	2015
+1693923600554	2023
+2095026019034	2036
+619619717198	1989
+814622401000	1995
+@date	de	{"timeZone":"UTC","year":"2-digit","month":"long","day":"2-digit","hour12":false,"numberingSystem":"gong"}
+resolved	{"year":"2-digit","month":"long","day":"2-digit"}
+1890493386957	𑶢𑶧. November 𑶢𑶩
+878250555455	𑶣𑶠. Oktober 𑶩𑶧
+2092920371061	𑶢𑶧. April 𑶣𑶦
+54802360172016	𑶡𑶤. August 𑶠𑶦
+1727153364367	𑶢𑶤. September 𑶢𑶤
+@date	en	{"timeZone":"Indian/Kerguelen","weekday":"short","hour12":false}
+resolved	{"weekday":"short"}
+parts 178817066214	weekday:Mon
+parts 1456592564777	weekday:Sat
+parts 206115842203	weekday:Tue
+parts 1366027200000	weekday:Mon
+parts 1260168334929	weekday:Mon
+@date	es-US	{"timeZone":"Asia/Bishkek","month":"short"}
+resolved	{"month":"short"}
+999979200000	sep
+-4628924498448	abr
+193083308099	feb
+1110094193290	mar
+1826978074113	nov
+@date	fr-CH	{"timeZone":"Europe/Tallinn","era":"short","second":"2-digit"}
+resolved	{"era":"short","second":"numeric"}
+rangeparts 195110431424 195114031424	c/era:ap. J.-C.|c/literal:, |s/second:31|c/literal: – |e/second:31
+rangeparts 629031669413 629031679413	c/era:ap. J.-C.|c/literal:, |s/second:9|c/literal: – |e/second:19
+rangeparts 870168678386 870172278386	c/era:ap. J.-C.|c/literal:, |s/second:18|c/literal: – |e/second:18
+rangeparts 1343900846625 1344237806625	s/era:ap. J.-C.|s/literal: |s/second:26|c/literal: – |e/era:ap. J.-C.|e/literal: |e/second:26
+rangeparts 706313054198 706572254198	s/era:ap. J.-C.|s/literal: |s/second:14|c/literal: – |e/era:ap. J.-C.|e/literal: |e/second:14
+@date	en-IN	{"timeZone":"UTC","weekday":"short","month":"long","day":"2-digit","timeZoneName":"long"}
+resolved	{"weekday":"short","month":"long","day":"2-digit","timeZoneName":"long"}
+rangeparts 1254836870056 1254786870056	s/weekday:Tue|s/literal:, |s/day:06|s/literal: |s/month:October|s/literal: at |s/timeZoneName:Coordinated Universal Time|c/literal: – |e/weekday:Mon|e/literal:, |e/day:05|e/literal: |e/month:October|e/literal: at |e/timeZoneName:Coordinated Universal Time
+rangeparts 103772674414 103790674414	c/weekday:Mon|c/literal:, |c/day:16|c/literal: |c/month:April|c/literal: at |c/timeZoneName:Coordinated Universal Time
+rangeparts -205448004519 -100205448004519	s/weekday:Sat|s/literal:, |s/day:29|s/literal: |s/month:June|s/literal: at |s/timeZoneName:Coordinated Universal Time|c/literal: – |e/weekday:Sat|e/literal:, |e/day:13|e/literal: |e/month:August|e/literal: at |e/timeZoneName:Coordinated Universal Time
+rangeparts 407677804388 452605804388	s/weekday:Thu|s/literal:, |s/day:02|s/literal: |s/month:December|s/literal: at |s/timeZoneName:Coordinated Universal Time|c/literal: – |e/weekday:Sat|e/literal:, |e/day:05|e/literal: |e/month:May|e/literal: at |e/timeZoneName:Coordinated Universal Time
+rangeparts 1076655406715 1076655406715	c/weekday:Fri|c/literal:, |c/day:13|c/literal: |c/month:February|c/literal: at |c/timeZoneName:Coordinated Universal Time
+@date	es-AR	{"timeZone":"UTC","day":"numeric"}
+resolved	{"day":"numeric"}
+parts 332572266906	day:16
+parts 828783852481	day:6
+parts 1791247155571	day:6
+parts 421866363444363	day:31
+parts 576935915682	day:13
+@date	en-AU	{"timeZone":"America/St_Kitts","dateStyle":"full","timeStyle":"long"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"long"}
+1746360000000	Sunday, 4 May 2025 at 8:00:00 am GMT-4
+3996750929422	Saturday, 25 August 2096 at 12:35:29 pm GMT-4
+-859123602093476	Saturday, 16 June 25256 at 2:34:01 pm GMT-4:24:25
+1170383826655	Thursday, 1 February 2007 at 10:37:06 pm GMT-4
+1635811200000	Monday, 1 November 2021 at 8:00:00 pm GMT-4
+@date	de-AT	{"timeZone":"Europe/Lisbon","dateStyle":"full"}
+resolved	{"dateStyle":"full"}
+1976016688292	Freitag, 13. August 2032
+519166728840	Samstag, 14. Juni 1986
+1519040444743	Montag, 19. Februar 2018
+605711127035	Sonntag, 12. März 1989
+-8001659330067	Dienstag, 9. Juni 1716
+@date	en-IN	{"timeZone":"Africa/Ndjamena","hour":"numeric","minute":"2-digit","second":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"numeric","minute":"2-digit","second":"2-digit"}
+1814065013176	3:56:53 AM
+-2454081060565	7:49:11 AM
+1617494516442	1:01:56 AM
+265254560283	2:49:20 AM
+809102052007	3:34:12 PM
+@date	es-ES	{"timeZone":"UTC","dateStyle":"long","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"long","timeStyle":"medium"}
+range 47176824309 47111824309	1 de julio de 1971 a las 0:40:24 – 30 de junio de 1971 a las 6:37:04
+range 894801063105 894819063105	10 de mayo de 1998, 11:51:03 – 16:51:03
+range 72981632670 72981632670	24 de abril de 1972 a las 16:40:32
+range 983164014240 983114014240	26 de febrero de 2001 a las 5:06:54 – 25 de febrero de 2001 a las 15:13:34
+range 2029338679747 2029338692747	22 de abril de 2034, 17:11:19 – 17:11:32
+@date	de-AT	{"timeZone":"UTC","timeStyle":"short","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"short"}
+531947418016	07:10 PM
+559754800504	03:26 PM
+41546098978	08:34 PM
+692441976232	08:59 AM
+897091200000	12:00 AM
+@date	en	{"timeZone":"UTC","weekday":"short"}
+resolved	{"weekday":"short"}
+range 1870814897779 -98129185102221	Fri – Sat
+range 1904828465180 1905087665180	Sun – Wed
+range 838808394229 838808394230	Wed
+range 1092934695358 1093021095358	Thu – Fri
+range 562067320726 562067320726	Sat
+@date	en-AU	{"timeZone":"UTC","weekday":"short","timeZoneName":"long","hourCycle":"h24"}
+resolved	{"weekday":"short","timeZoneName":"long"}
+672796801000	Sun, Coordinated Universal Time
+1584646711781	Thu, Coordinated Universal Time
+1422796908240	Sun, Coordinated Universal Time
+2051759593209	Sun, Coordinated Universal Time
+654463103954	Thu, Coordinated Universal Time
+@date	es-AR	{"timeZone":"Europe/Dublin","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"short"}
+2115196307428	10:31
+1509741918344	20:45
+1992766398360	10:13
+1030697567219	09:52
+1656849600000	13:00
+@date	en	{"timeZone":"Pacific/Bougainville","dateStyle":"medium","timeStyle":"long"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"medium","timeStyle":"long"}
+320099800970	Feb 23, 1980, 6:36:40 AM GMT+10
+2066757011806	Jun 30, 2035, 6:10:11 AM GMT+11
+1513824338286	Dec 21, 2017, 1:45:38 PM GMT+11
+1055088551033	Jun 9, 2003, 2:09:11 AM GMT+10
+806896193881	Jul 28, 1995, 11:49:53 AM GMT+10
+@date	en-CA	{"timeZone":"UTC","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+388220191328	1982-04-21
+1449187201000	2015-12-04
+1228124644772	2008-12-01
+1691089119597	2023-08-03
+1854639918648	2028-10-08
+@date	en-US	{"timeZone":"Asia/Brunei","year":"numeric","month":"short","day":"2-digit","hour":"2-digit","minute":"2-digit","timeZoneName":"short"}
+resolved	{"hourCycle":"h12","hour12":true,"year":"numeric","month":"short","day":"2-digit","hour":"2-digit","minute":"2-digit","timeZoneName":"short"}
+range -7327171321027 -7327171311027	Oct 24, 1737, 01:59 AM GMT+7:21:20
+range 746280000000 746303400000	Aug 25, 1993, 8:00 PM GMT+8 – Aug 26, 1993, 2:30 AM GMT+8
+range 1027735305754 1027994505754	Jul 27, 2002, 10:01 AM GMT+8 – Jul 30, 2002, 10:01 AM GMT+8
+range 1328709738225 1328709738226	Feb 08, 2012, 10:02 PM GMT+8
+range 77316524703 77334524703	Jun 14, 1972, 4:48 – 9:48 AM GMT+8
+@date	en-IN	{"timeZone":"America/Lower_Princes","dateStyle":"full","timeStyle":"long","hourCycle":"h23"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"full","timeStyle":"long"}
+range 823811283035 823811284333	Thursday, 8 February 1996, 16:28:03 GMT-4 – 16:28:04 GMT-4
+range 805388639792 805406639792	Monday, 10 July 1995, 11:03:59 GMT-4 – 16:03:59 GMT-4
+range 1671885001000 1671971401000	Saturday, 24 December 2022 at 08:30:01 GMT-4 – Sunday, 25 December 2022 at 08:30:01 GMT-4
+range 1023065426478 1023000426478	Sunday, 2 June 2002, 20:50:26 GMT-4 – 02:47:06 GMT-4
+range 1794694724357 1795031684357	Saturday, 14 November 2026 at 18:18:44 GMT-4 – Wednesday, 18 November 2026 at 15:54:44 GMT-4
+@date	de-CH	{"timeZone":"UTC","dateStyle":"long","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"long","timeStyle":"short"}
+394712325115	5. Juli 1982 um 10:18
+914567400000	25. Dezember 1998 um 06:30
+34681737780	6. Februar 1971 um 09:48
+1987480320568	24. Dezember 2032 um 05:52
+365031623470	26. Juli 1981 um 21:40
+@date	es-MX	{"timeZone":"America/St_Lucia","weekday":"short","day":"numeric","dayPeriod":"narrow","fractionalSecondDigits":2,"timeZoneName":"shortOffset"}
+resolved	{"weekday":"short","day":"numeric","fractionalSecondDigits":2,"timeZoneName":"shortOffset"}
+parts 103261321312	weekday:lun|literal: |day:9|literal:, |fractionalSecond:31|literal: |timeZoneName:GMT-4
+parts 6092692071304	weekday:mié|literal: |day:26|literal:, |fractionalSecond:30|literal: |timeZoneName:GMT-4
+parts 1571257742987	weekday:mié|literal: |day:16|literal:, |fractionalSecond:98|literal: |timeZoneName:GMT-4
+parts 966486185540	weekday:jue|literal: |day:17|literal:, |fractionalSecond:54|literal: |timeZoneName:GMT-4
+parts 974017849713	weekday:dom|literal: |day:12|literal:, |fractionalSecond:71|literal: |timeZoneName:GMT-4
+@date	en-CA	{"timeZone":"UTC","weekday":"long","year":"numeric","month":"short","day":"numeric","hour12":true}
+resolved	{"weekday":"long","year":"numeric","month":"short","day":"numeric"}
+524407215791	Thursday, Aug 14, 1986
+1378240201000	Tuesday, Sep 3, 2013
+1691116757137	Friday, Aug 4, 2023
+-742249848694201	Thursday, Jan 14, 21552
+47546971593	Monday, Jul 5, 1971
+@date	es-CO	{"timeZone":"UTC","day":"2-digit","dayPeriod":"short","hour":"numeric","timeZoneName":"longGeneric","hourCycle":"h23"}
+resolved	{"hourCycle":"h23","hour12":false,"day":"2-digit","hour":"2-digit","timeZoneName":"longGeneric"}
+350738526270	11, 11 GMT+00:00
+1774000624199	20, 09 GMT+00:00
+871499693262	13, 19 GMT+00:00
+671888370027	17, 11 GMT+00:00
+2106745851604	04, 15 GMT+00:00
+@date	fr-CH	{"timeZone":"UTC","second":"2-digit","fractionalSecondDigits":1,"timeZoneName":"shortOffset"}
+resolved	{"day":"numeric","second":"numeric","fractionalSecondDigits":1}
+1724011440851	8 (seconde: 0)
+109638034713	7 (seconde: 34)
+1670270401000	0 (seconde: 1)
+1736723967162	1 (seconde: 27)
+655734055358	3 (seconde: 55)
+@date	es-CO	{"timeZone":"UTC","dateStyle":"long","timeStyle":"short"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"long","timeStyle":"short"}
+range 1674234938677 1674347258677	20 de enero de 2023 a las 5:15 p. m. al 22 de enero de 2023 a las 12:27 a. m.
+range 740949138419 740949138419	24 de junio de 1993 a las 7:12 p. m.
+range 1047660956258 1047660957257	14 de marzo de 2003 a las 4:55 p. m.
+range 1748109600000 1748368800000	24 de mayo de 2025 a las 6:00 p. m. al 27 de mayo de 2025 a las 6:00 p. m.
+range 2055080211196 2055080211196	14 de febrero de 2035 a las 3:36 p. m.
+@date	en-CA	{"timeZone":"UTC","month":"long","hourCycle":"h24"}
+resolved	{"month":"long"}
+231560409785	May
+954341204181	March
+1590969601000	June
+205619604378	July
+1287334980991	October
+@date	es-CL	{"timeZone":"Europe/Madrid","era":"long","year":"numeric","dayPeriod":"short","minute":"numeric","timeZoneName":"longOffset","hour12":true}
+resolved	{"era":"long","year":"numeric","minute":"numeric","timeZoneName":"longOffset"}
+1461377357804	2016 después de Cristo, 9 GMT+02:00
+1690642559611	2023 después de Cristo, 55 GMT+02:00
+632710600257	1990 después de Cristo, 56 GMT+01:00
+36102578901663	3114 después de Cristo, 8 GMT+01:00
+1727440200000	2024 después de Cristo, 30 GMT+02:00
+@date	es-ES	{"timeZone":"America/Glace_Bay","era":"long","day":"numeric","hour":"numeric","second":"2-digit","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"era":"long","day":"numeric","hour":"numeric","second":"numeric"}
+range 478072123505 523000123505	24 después de Cristo, 1 a. m. (segundo: 43) – 29 después de Cristo, 2 a. m. (segundo: 43)
+range 731246696406 731247476406	4 después de Cristo, 8 a. m. (segundo: 56) – 8 a. m. (segundo: 56)
+range 1569568234660 -128430431765340	27 después de Cristo, 4 a. m. (segundo: 34) – 15 antes de Cristo, 12 p. m. (segundo: 6)
+range 1819060394251 1819060994251	23 después de Cristo, 7 p. m. (segundo: 14) – 7 p. m. (segundo: 14)
+range 2004860313751 2004972633751	13 después de Cristo, 6 a. m. (segundo: 33) – 14 después de Cristo, 1 p. m. (segundo: 33)
+@date	fr	{"timeZone":"UTC","month":"narrow","day":"2-digit","hour":"2-digit","minute":"numeric","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"month":"narrow","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+504421069924	26 D 04:57
+767932990070400	30 O 07:27
+-5098243211673	11 J 13:19
+515644508434	05 M 02:35
+547598748534	09 M 22:45
+@date	en-CA	{"timeZone":"America/Port_of_Spain","weekday":"short","minute":"2-digit","second":"numeric","hourCycle":"h24"}
+resolved	{"weekday":"short","minute":"2-digit","second":"2-digit"}
+rangeparts 1934974521187 1934974521188	c/weekday:Sat|c/literal:, |c/minute:55|c/literal::|c/second:21
+rangeparts 624527095561 624864055561	s/weekday:Mon|s/literal:, |s/minute:44|s/literal::|s/second:55|c/literal:–|e/weekday:Fri|e/literal:, |e/minute:20|e/literal::|e/second:55
+rangeparts -57261690951 -52768890951	s/weekday:Sat|s/literal:, |s/minute:58|s/literal::|s/second:29|c/literal:–|e/weekday:Tue|e/literal:, |e/minute:58|e/literal::|e/second:29
+rangeparts 1883153476102 -98116846523898	s/weekday:Mon|s/literal:, |s/minute:11|s/literal::|s/second:16|c/literal:–|e/weekday:Tue|e/literal:, |e/minute:00|e/literal::|e/second:11
+rangeparts 1971527392619 1974983392619	s/weekday:Tue|s/literal:, |s/minute:29|s/literal::|s/second:52|c/literal:–|e/weekday:Sun|e/literal:, |e/minute:29|e/literal::|e/second:52
+@date	de-AT	{"timeZone":"Europe/Gibraltar","month":"2-digit"}
+resolved	{"month":"2-digit"}
+range 62863080444 62863080444	12
+range 1112438465019 1112388465019	04
+range 1733256668534 -98266743331466	12 – 01
+range 944526757637 944526758636	12
+range 1926871835836 1926958235836	01
+@date	en-AU	{"timeZone":"America/Noronha","era":"narrow","year":"numeric","month":"narrow","dayPeriod":"narrow","hourCycle":"h23"}
+resolved	{"era":"narrow","year":"numeric","month":"narrow","dayPeriod":"narrow"}
+1961772472555	M 2032 A, in the afternoon
+859484578662	M 1997 A, in the afternoon
+1027222589056	J 2002 A, in the morning
+37267902085000	D 3150 A, in the morning
+1218542012485	A 2008 A, in the morning
+@date	it	{"timeZone":"Europe/Ljubljana","dateStyle":"medium","timeStyle":"full"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"full"}
+718041236414	2 ott 1992, 16:53:56 Ora standard dell’Europa centrale
+804075463273	25 giu 1995, 12:17:43 Ora legale dell’Europa centrale
+354730898550	29 mar 1981, 17:21:38 Ora standard dell’Europa centrale
+1991556184475	9 feb 2033, 11:03:04 Ora standard dell’Europa centrale
+-91328439979878	1 dic 926, 22:15:40 GMT+01:22
+@date	en-AU	{"timeZone":"America/Sitka","weekday":"long","year":"2-digit","month":"short","hour":"numeric","minute":"2-digit","timeZoneName":"shortGeneric"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"long","year":"2-digit","month":"short","hour":"numeric","minute":"2-digit","timeZoneName":"shortGeneric"}
+437323637351	Thursday, Nov ’83, 5:47 am Sitka Time
+273771762906	Monday, Sept ’78, 8:42 am Sitka Time
+984903115759	Saturday, Mar ’01, 11:11 pm Sitka Time
+512038695211789	Tuesday, Nov ’95, 9:53 am Sitka Time
+1846173600000	Sunday, Jul ’28, 10:00 am Sitka Time
+@date	en-AU	{"timeZone":"Africa/Ndjamena","year":"2-digit","month":"numeric","second":"numeric","fractionalSecondDigits":1,"timeZoneName":"long"}
+resolved	{"year":"2-digit","month":"2-digit","second":"numeric","fractionalSecondDigits":1,"timeZoneName":"long"}
+rangeparts 1020702406311 1020637406311	s/month:05|s/literal:/|s/year:02|s/literal:, |s/second:46|s/literal:.|s/fractionalSecond:3|s/literal: |s/timeZoneName:West Africa Time|c/literal: – |e/month:05|e/literal:/|e/year:02|e/literal:, |e/second:26|e/literal:.|e/fractionalSecond:3|e/literal: |e/timeZoneName:West Africa Time
+rangeparts 666770400000 666771180000	c/month:02|c/literal:/|c/year:91|c/literal:, |s/second:0|s/literal:.|s/fractionalSecond:0|s/literal: |s/timeZoneName:GMT+1|c/literal: – |e/second:0|e/literal:.|e/fractionalSecond:0|e/literal: |e/timeZoneName:GMT+1
+rangeparts -598232761553 -598232760554	c/month:01|c/literal:/|c/year:51|c/literal:, |s/second:58|s/literal:.|s/fractionalSecond:4|s/literal: |s/timeZoneName:GMT+1|c/literal: – |e/second:59|e/literal:.|e/fractionalSecond:4|e/literal: |e/timeZoneName:GMT+1
+rangeparts 1452719283677 1452719883677	c/month:01|c/literal:/|c/year:16|c/literal:, |s/second:3|s/literal:.|s/fractionalSecond:6|s/literal: |s/timeZoneName:GMT+1|c/literal: – |e/second:3|e/literal:.|e/fractionalSecond:6|e/literal: |e/timeZoneName:GMT+1
+rangeparts 1446683400000 1446683400999	c/month:11|c/literal:/|c/year:15|c/literal:, |s/second:0|s/literal:.|s/fractionalSecond:0|s/literal: |s/timeZoneName:GMT+1|c/literal: – |e/second:0|e/literal:.|e/fractionalSecond:9|e/literal: |e/timeZoneName:GMT+1
+@date	en	{"timeZone":"UTC","weekday":"long","dayPeriod":"narrow","hour":"numeric","second":"2-digit","timeZoneName":"longGeneric","hourCycle":"h12"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"long","day":"numeric","dayPeriod":"narrow","hour":"numeric","second":"numeric","timeZoneName":"longGeneric"}
+1975019566972	Monday, 12 in the morning GMT+00:00 (second: 46)
+57467482746	Thursday, 3 in the morning GMT+00:00 (second: 22)
+24310131292261	Saturday, 6 in the morning GMT+00:00 (second: 52)
+794642149139	Wednesday, 5 in the morning GMT+00:00 (second: 49)
+95997111180	Tuesday, 1 in the morning GMT+00:00 (second: 51)
+@date	pt-BR	{"timeZone":"America/Thule","dateStyle":"long"}
+resolved	{"dateStyle":"long"}
+1309194598703	27 de junho de 2011
+296102904424	20 de maio de 1979
+959212625614494	28 de março de 32366
+1749393241415	8 de junho de 2025
+-5861507110116	3 de abril de 1784
+@date	en-AU	{"timeZone":"America/North_Dakota/Center","year":"numeric"}
+resolved	{"year":"numeric"}
+394919540271	1982
+19122772006	1970
+962427214299	2000
+1643368709182	2022
+1119853801000	2005
+@date	es-MX	{"timeZone":"America/St_Thomas","year":"numeric","month":"numeric","day":"numeric","hour":"numeric","minute":"2-digit","second":"numeric","hourCycle":"h23"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"numeric","month":"numeric","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+rangeparts 961736299376 961736300375	c/day:23|c/literal:/|c/month:6|c/literal:/|c/year:2000|c/literal:, |s/hour:00|s/literal::|s/minute:58|s/literal::|s/second:19|c/literal: – |e/hour:00|e/literal::|e/minute:58|e/literal::|e/second:20
+rangeparts 18375692572833 18375693172833	c/day:20|c/literal:/|c/month:4|c/literal:/|c/year:2552|c/literal:, |s/hour:11|s/literal::|s/minute:02|s/literal::|s/second:52|c/literal: – |e/hour:11|e/literal::|e/minute:12|e/literal::|e/second:52
+rangeparts 1064550002201 1064550012201	c/day:26|c/literal:/|c/month:9|c/literal:/|c/year:2003|c/literal:, |s/hour:00|s/literal::|s/minute:20|s/literal::|s/second:02|c/literal: – |e/hour:00|e/literal::|e/minute:20|e/literal::|e/second:12
+rangeparts 104208858346 104208868346	c/day:20|c/literal:/|c/month:4|c/literal:/|c/year:1973|c/literal:, |s/hour:22|s/literal::|s/minute:54|s/literal::|s/second:18|c/literal: – |e/hour:22|e/literal::|e/minute:54|e/literal::|e/second:28
+rangeparts 81008352126180 81008438526180	s/day:19|s/literal:/|s/month:1|s/literal:/|s/year:4537|s/literal:, |s/hour:12|s/literal::|s/minute:02|s/literal::|s/second:06|c/literal: – |e/day:20|e/literal:/|e/month:1|e/literal:/|e/year:4537|e/literal:, |e/hour:12|e/literal::|e/minute:02|e/literal::|e/second:06
+@date	es-CL	{"timeZone":"Antarctica/Rothera","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"short"}
+1153709337153	23:48
+127898944234	07:29
+1144658065211	05:34
+1348012800000	21:00
+1768696138536	21:28
+@date	en-US	{"timeZone":"Africa/Djibouti","year":"numeric","month":"long","day":"numeric","hour":"numeric","minute":"numeric","hourCycle":"h11"}
+resolved	{"hourCycle":"h11","hour12":true,"year":"numeric","month":"long","day":"numeric","hour":"numeric","minute":"2-digit"}
+range 495055525017 495055535017	September 8, 1985 at 10:25 PM
+range 2102149998891 2102150008891	August 12, 2036 at 1:33 PM
+range 2046379274546 2046402674546	November 6, 2034, 1:41 – 8:11 AM
+range 981285852410 981372252410	February 4, 2001 at 2:24 PM – February 5, 2001 at 2:24 PM
+range 781657285572 781660885572	October 9, 1994, 2:01 – 3:01 AM
+@date	es-AR	{"timeZone":"UTC","weekday":"long","hour":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"long","hour":"2-digit"}
+1075701600000	lunes, 06
+1800891001493	lunes, 15
+1947138061845	domingo, 07
+886250920217	sábado, 12
+828939598727	lunes, 04
+@date	es-MX	{"timeZone":"Africa/Johannesburg","day":"numeric","numberingSystem":"tibt"}
+resolved	{"day":"numeric"}
+1296016194750	༢༦
+1802201537906	༩
+1881906872206	༢༠
+54076226227	༡༨
+2116389723238	༢༤
+@date	en	{"timeZone":"UTC","year":"2-digit"}
+resolved	{"year":"2-digit"}
+1807612937388	’27
+286706570047	’79
+988107565723	’01
+587188393741	’88
+868795643823	’97
+@date	en-IN	{"timeZone":"UTC","dateStyle":"medium","hour12":false}
+resolved	{"dateStyle":"medium"}
+range 627536005596 627536005597	20 Nov 1989
+range 1040564041622 1075124041622	22 Dec 2002 – 26 Jan 2004
+range 1433495683232 1433445683232	5–4 Jun 2015
+range 1467593310283 1467593310284	4 Jul 2016
+range 1718695368514 1718695368514	18 Jun 2024
+@date	en-IN	{"timeZone":"UTC","dateStyle":"medium"}
+resolved	{"dateStyle":"medium"}
+range 2159039627639 2159039628937	1 Jun 2038
+range 334846963495 338302963495	11 Aug – 20 Sept 1980
+range 1712857457560 1712857457561	11 Apr 2024
+range 1421732744577 1466660744577	20 Jan 2015 – 23 Jun 2016
+range 834241811242052 834276371242052	26 Jan 28406 – 2 Mar 28407
+@date	de	{"timeZone":"Pacific/Saipan","weekday":"narrow","month":"long","day":"2-digit","hourCycle":"h11"}
+resolved	{"weekday":"narrow","month":"long","day":"2-digit"}
+range 2045722962067 2045722962068	S, 29. Oktober
+range 1837068990543 1841561790543	S, 19. März – M, 10. Mai
+range 1974662383342 1974662384341	D, 29. Juli
+range 1292105141464 1292105141464	S, 12. Dezember
+range 1133018886744 1132968886744	S, 27. – S, 26. November
+@date	pt	{"timeZone":"UTC","minute":"numeric","fractionalSecondDigits":3}
+resolved	{"minute":"2-digit","second":"2-digit","fractionalSecondDigits":3}
+range 1912684216597 1912684816597	10:16,597 – 20:16,597
+range 808627182220 812083182220	17/08/1995, 39:42,220 – 26/09/1995, 39:42,220
+range 686464647583 690957447583	03/10/1991, 37:27,583 – 24/11/1991, 37:27,583
+range 1722139658396 1767067658396	28/07/2024, 07:38,396 – 30/12/2025, 07:38,396
+range 1055133176851 1055133176852	32:56,851 – 32:56,852
+@date	es-CL	{"timeZone":"Asia/Dubai","weekday":"short","era":"long","year":"2-digit","fractionalSecondDigits":1}
+resolved	{"weekday":"short","era":"long","year":"2-digit","fractionalSecondDigits":1}
+parts 1632275542494	weekday:mié|literal:, |year:21|literal: |era:después de Cristo|literal:, |fractionalSecond:4
+parts 738146475749	weekday:dom|literal:, |year:93|literal: |era:después de Cristo|literal:, |fractionalSecond:7
+parts 536270454449	weekday:mar|literal:, |year:86|literal: |era:después de Cristo|literal:, |fractionalSecond:4
+parts -244233389196	weekday:vie|literal:, |year:62|literal: |era:después de Cristo|literal:, |fractionalSecond:8
+parts 976601008822	weekday:mar|literal:, |year:00|literal: |era:después de Cristo|literal:, |fractionalSecond:8
+@date	es-AR	{"timeZone":"Asia/Brunei","timeStyle":"full"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"full"}
+range 301078808809 301078818809	01:00:08 hora de Brunéi a el 01:00:18 hora de Brunéi
+range 1186473855128 -98813526144872	7/8/2007 d.C., 16:04:15 hora de Brunéi a el 22/9/1163 a.C., 05:38:55 GMT+07:21:20
+range 642232800000 642232813000	14:00:00 hora de Brunéi a el 14:00:13 hora de Brunéi
+range 1325959200000 101325959200000	8/1/2012, 02:00:00 hora de Brunéi a el 22/11/5180, 11:46:40 hora de Brunéi
+range 148499335061 148836295061	16/9/1974, 01:48:55 hora de Brunéi a el 19/9/1974, 23:24:55 hora de Brunéi
+@date	es-419	{"timeZone":"Asia/Vladivostok","year":"2-digit","month":"long"}
+resolved	{"year":"2-digit","month":"long","day":"numeric"}
+range 1816091386964 -128183908613036	julio de 27 – enero de 93
+range 802536494233 847464494233	junio de 95–noviembre de 96
+range 1269905041420 1273361041420	marzo–mayo de 10
+range 524969189499751 524969448699751	agosto de 05
+range 1164948355444 1164948355445	diciembre de 06
+@date	fr-CH	{"timeZone":"America/Marigot","year":"numeric","month":"long","day":"numeric","hour":"2-digit","minute":"2-digit","second":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"numeric","month":"long","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+424974189574	20 juin 1983 à 12:23:09
+121908494336	11 novembre 1973 à 19:28:14
+32495492090	11 janvier 1971 à 22:31:32
+1899871200000	16 mars 2030 à 02:00:00
+383592516411	26 février 1982 à 13:28:36
+@date	it	{"timeZone":"UTC","month":"2-digit","second":"numeric","fractionalSecondDigits":2,"hour12":true}
+resolved	{"month":"2-digit","second":"numeric","fractionalSecondDigits":2}
+112256482947	07, 22,94
+77063915972	06, 35,97
+2097999189094	06, 9,09
+3378783193467	01, 13,46
+1041142530312	12, 30,31
+@date	pt-BR	{"timeZone":"Asia/Samarkand","dateStyle":"full","hourCycle":"h23"}
+resolved	{"dateStyle":"full"}
+207510976391	quinta-feira, 29 de julho de 1976
+1143914088296	sábado, 1 de abril de 2006
+1634051275619	terça-feira, 12 de outubro de 2021
+1458986591858	sábado, 26 de março de 2016
+1042225073547	sexta-feira, 10 de janeiro de 2003
+@date	fr	{"timeZone":"UTC","year":"numeric","month":"2-digit","hour":"numeric","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"year":"numeric","month":"2-digit","hour":"2-digit"}
+377183696239	12/1981 13
+78338734878	06/1972 16
+180021473786884	08/7674 20
+878985200988	11/1997 10
+1905165739108	05/2030 12
+@date	es-ES	{"timeZone":"Europe/Zagreb","hour":"2-digit","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit"}
+rangeparts -3888076206304 -3888076206304	c/hour:04
+rangeparts -56916042553131 -56915783353131	s/day:27|s/literal:/|s/month:5|s/literal:/|s/year:166|s/literal:, |s/hour:13|c/literal: – |e/day:30|e/literal:/|e/month:5|e/literal:/|e/year:166|e/literal:, |e/hour:13
+rangeparts 1727071201000 1727089201000	s/hour:8|c/literal:–|e/hour:13
+rangeparts 5134947767041 5134948367041	c/hour:08
+rangeparts 1617179239947 1617179239948	c/hour:10
+@date	es-US	{"timeZone":"America/Paramaribo","month":"narrow","hour":"numeric","second":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"month":"narrow","day":"numeric","hour":"numeric","second":"numeric"}
+1479992959133	N, 10 a.m. (segundo: 19)
+1522853509859	A, 11 a.m. (segundo: 49)
+1246052316755	J, 6 p.m. (segundo: 36)
+262851990323	M, 2 a.m. (segundo: 30)
+534191338533	D, 3 p.m. (segundo: 58)
+@date	fr	{"timeZone":"UTC","dateStyle":"full"}
+resolved	{"dateStyle":"full"}
+11897664877	lundi 18 mai 1970
+1254074860831	dimanche 27 septembre 2009
+590537316893	samedi 17 septembre 1988
+923639531511	vendredi 9 avril 1999
+501043136450	dimanche 17 novembre 1985
+@date	en-IN	{"timeZone":"America/Santiago","dateStyle":"medium","timeStyle":"short"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"medium","timeStyle":"short"}
+568914779430	11 Jan 1988, 12:52 PM
+1929127337124	17 Feb 2031, 5:42 PM
+1287234554818	16 Oct 2010, 10:09 AM
+1989544916894	17 Jan 2033, 12:21 AM
+1850384562555	20 Aug 2028, 7:42 AM
+@date	es-AR	{"timeZone":"America/St_Thomas","year":"2-digit","month":"numeric","day":"2-digit","hour12":true}
+resolved	{"year":"2-digit","month":"numeric","day":"2-digit"}
+range 1141578919849 1145034919849	05/03/06 – 14/04/06
+range 1311695530839 1316188330839	26/07/11 – 16/09/11
+range 7266529753369 -92733470246631	08/04/00 d.C. – 24/05/70 a.C.
+range -7093766382360 -7093761702360	17/3/45
+range 1139922577190 131139922577190	14/02/06 – 29/08/25
+@date	de-AT	{"timeZone":"UTC","day":"numeric"}
+resolved	{"day":"numeric"}
+range 2044261827329 2044598787329	12.–16.
+range 1529643884471 -128470356115529	22.06.2018 n. Chr. – 08.12.2103 v. Chr.
+range 1219449600000 1219384600000	23.–22.
+range 830513981806 830850941806	26.–30.
+range 710599172156 710599172157	8
+@date	fr-CH	{"timeZone":"UTC","day":"2-digit"}
+resolved	{"day":"2-digit"}
+1302674400000	13
+425301137453	24
+1714163614714	26
+1715515200000	12
+1707630094618	11
+@date	fr-CH	{"timeZone":"Asia/Phnom_Penh","era":"narrow","fractionalSecondDigits":3,"timeZoneName":"long"}
+resolved	{"era":"narrow","fractionalSecondDigits":3,"timeZoneName":"long"}
+102337249859	ap. J.-C. 859 heure d’Indochine
+-9769430802323	ap. J.-C. 677 UTC+06:42:04
+1857211200000	ap. J.-C. 000 heure d’Indochine
+742652682604	ap. J.-C. 604 heure d’Indochine
+72384416572645	ap. J.-C. 645 heure d’Indochine
+@date	es-AR	{"timeZone":"Europe/Kaliningrad","weekday":"narrow","month":"numeric","day":"numeric","hour12":true}
+resolved	{"weekday":"narrow","month":"numeric","day":"numeric"}
+1703178323845	J 21-12
+753726884185	V 19-11
+302924255646	M 8-8
+2146523358411	V 8-1
+812650213143	L 2-10
+@date	de-CH	{"timeZone":"America/Merida","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"medium"}
+-4562850645012	23:30:46
+-214924113691848	03:20:00
+1364665731267	11:48:51
+861895573260	10:26:13
+170045626198701	10:09:58
+@date	de-CH	{"timeZone":"UTC","day":"numeric"}
+resolved	{"day":"numeric"}
+832862153209	23
+3402684633600	28
+1289617470278	13
+589579380019	6
+1332073025108	18
+@date	fr	{"timeZone":"Indian/Maldives","era":"long","month":"long","day":"numeric","timeZoneName":"short"}
+resolved	{"era":"long","month":"long","day":"numeric","timeZoneName":"short"}
+range 713668887110 -99286331112890	13 août après Jésus-Christ à UTC+5 – 28 septembre avant Jésus-Christ à UTC+4:54
+range 982305631946 1027233631946	16 février après Jésus-Christ à UTC+5 – 21 juillet après Jésus-Christ à UTC+5
+range 346125828829 -99653874171171	20 décembre après Jésus-Christ à UTC+5 – 4 février avant Jésus-Christ à UTC+4:54
+range 1758184621327 1758184622625	18 septembre après Jésus-Christ à UTC+5
+range 1801914718360 1801864718360	6 février après Jésus-Christ à UTC+5
+@date	es-ES	{"timeZone":"America/Guadeloupe","weekday":"short","era":"narrow","year":"2-digit","dayPeriod":"long","hour":"numeric","timeZoneName":"longOffset","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"short","era":"narrow","year":"2-digit","hour":"numeric","timeZoneName":"longOffset"}
+range 48905504345 49164704345	71 d. C. (día: mar 20), 20 GMT-04:00 – 71 d. C. (día: vie 23), 20 GMT-04:00
+range 996856327970 996856337970	vie, 01 d. C., 12 GMT-04:00
+range 586886075468 100586886075468	sáb, 88 d. C., 11 GMT-04:00 – vie, 57 d. C., 21 GMT-04:00
+range 2046087255 6538887255	sáb, 24/1/70 d. C., 12 GMT-04:00 – mar, 17/3/70 d. C., 12 GMT-04:00
+range 777621600000 -99222378400000	mar, 94 d. C., 2 GMT-04:00 – mar, 76 a. C., 15 GMT-04:24:25
+@date	it	{"timeZone":"Pacific/Kiritimati","minute":"2-digit"}
+resolved	{"minute":"numeric"}
+992978002004	13
+185706581093	29
+1476486653052	10
+-543542413785	19
+1976849114277	45
+@date	en-US	{"timeZone":"UTC","year":"numeric","month":"narrow","hour12":true}
+resolved	{"year":"numeric","month":"narrow"}
+1130993397064	N 2005
+64424848029	J 1972
+1841896800000	M 2028
+549897567840	J 1987
+1749120398763	J 2025
+@date	pt	{"timeZone":"America/Indiana/Knox","year":"numeric","day":"numeric"}
+resolved	{"year":"numeric","day":"numeric"}
+parts 297190377306	year:1979|literal: (dia: |day:2|literal:)
+parts 547907588780	year:1987|literal: (dia: |day:13|literal:)
+parts 1705408200000	year:2024|literal: (dia: |day:16|literal:)
+parts 588884334370	year:1988|literal: (dia: |day:29|literal:)
+parts 248731194609998	year:9851|literal: (dia: |day:24|literal:)
+@date	en-US	{"timeZone":"Asia/Dhaka","weekday":"narrow","hour":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"narrow","hour":"numeric"}
+772201126354	T 6 PM
+1007168591383	S 7 AM
+213491075896	T 5 AM
+1847271701965	S 5 PM
+1668106393750	F 12 AM
+@date	es-PE	{"timeZone":"Europe/Zurich","year":"numeric","month":"narrow","day":"numeric"}
+resolved	{"year":"numeric","month":"narrow","day":"numeric"}
+range 1951996575577 1952014575577	9 N 2031
+range 1104311534717 1104311547717	29 D 2004
+range 1746908029220 1781468029220	10 de M de 2025 – 14 de J de 2026
+range 1500728082962 1500728682962	22 J 2017
+range 1749626940450 1754119740450	11 de J – 2 de A de 2025
+@date	es-US	{"timeZone":"Asia/Khandyga","weekday":"narrow","month":"short","day":"2-digit"}
+resolved	{"weekday":"narrow","month":"short","day":"2-digit"}
+range 824076605929 824163005929	L, 12 de feb – M, 13 de feb
+range 390851335518 390851336517	S, 22 de may
+range 2055092828245 2055092829244	J, 15 de feb
+range 683004764138 683004765137	S, 24 de ago
+range 2139219895377 2139220675377	J, 15 de oct
+@date	es-CL	{"timeZone":"UTC","dateStyle":"short","timeStyle":"long","numberingSystem":"tnsa"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"short","timeStyle":"long"}
+1960126999159	𖫁𖫁-𖫀𖫂-𖫃𖫂, 𖫁𖫅:𖫄𖫃:𖫁𖫉 UTC
+886108675671	𖫂𖫉-𖫀𖫁-𖫉𖫈, 𖫂𖫁:𖫁𖫇:𖫅𖫅 UTC
+1769430600000	𖫂𖫆-𖫀𖫁-𖫂𖫆, 𖫁𖫂:𖫃𖫀:𖫀𖫀 UTC
+1479445357183	𖫁𖫈-𖫁𖫁-𖫁𖫆, 𖫀𖫅:𖫀𖫂:𖫃𖫇 UTC
+988414649174	𖫂𖫇-𖫀𖫄-𖫀𖫁, 𖫂𖫃:𖫃𖫇:𖫂𖫉 UTC
+@date	es-CO	{"timeZone":"UTC","year":"2-digit","month":"short","day":"2-digit","hour":"numeric","minute":"numeric","second":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"year":"2-digit","month":"short","day":"2-digit","hour":"numeric","minute":"2-digit","second":"2-digit"}
+481768874025	08 de abr de 85, 12:41:14 a. m.
+1925943348200	12 de ene de 31, 12:15:48 a. m.
+1016316277945	16 de mar de 02, 10:04:37 p. m.
+8721667993500	19 de may de 46, 5:33:13 a. m.
+167864213313	27 de abr de 75, 8:56:53 p. m.
+@date	es-CO	{"timeZone":"America/Thule","dateStyle":"short","timeStyle":"medium","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"short","timeStyle":"medium"}
+1040922389272	26/12/02, 13:06:29
+83990290343	29/08/72, 22:38:10
+697723200000	10/02/92, 8:00:00
+135787031056	21/04/74, 10:37:11
+3596189337877	16/12/83, 9:28:57
+@date	es	{"timeZone":"UTC","dateStyle":"short","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"short","timeStyle":"medium"}
+1799236800000	6/1/27, 12:00:00
+631177652702	1/1/90, 7:07:32
+8904241907338	1/3/52, 8:31:47
+1818859638383	21/8/27, 14:47:18
+-495519880561	19/4/54, 19:35:19
+@date	fr-CA	{"timeZone":"Asia/Vladivostok","weekday":"narrow","year":"numeric","second":"2-digit","timeZoneName":"shortOffset"}
+resolved	{"weekday":"narrow","year":"numeric","second":"numeric","timeZoneName":"shortOffset"}
+rangeparts 1716949506772 1716967506772	c/weekday:M|c/literal: |c/year:2024|c/literal:, |s/second:6|c/literal: – |e/second:6
+rangeparts 8610872133997 8610872143997	c/weekday:L|c/literal: |c/year:2242|c/literal:, |s/second:33|c/literal: – |e/second:43
+rangeparts 1215811825274 1216148785274	s/weekday:S|s/literal: |s/year:2008|s/literal: |s/second:25|s/literal: |s/timeZoneName:UTC+11|c/literal: – |e/weekday:M|e/literal: |e/year:2008|e/literal: |e/second:25|e/literal: |e/timeZoneName:UTC+11
+rangeparts 920482541739 -129079517458261	s/weekday:J|s/literal: |s/year:1999|s/literal: |s/second:41|s/literal: |s/timeZoneName:UTC+10|c/literal: – |e/weekday:M|e/literal: |e/year:2122|e/literal: |e/second:32|e/literal: |e/timeZoneName:UTC+8:47:31
+rangeparts 1838750401000 1838750401999	c/weekday:S|c/literal: |c/year:2028|c/literal: |c/second:1|c/literal: |c/timeZoneName:UTC+10
+@date	de-AT	{"timeZone":"UTC","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"short"}
+37302551187321	11:46
+214655665158	10:34
+1863721800000	20:30
+2100138159038	03:42
+217108478695	19:54
+@date	es-PE	{"timeZone":"Africa/Ouagadougou","weekday":"narrow","month":"long","day":"2-digit"}
+resolved	{"weekday":"narrow","month":"long","day":"2-digit"}
+1424082065944	L, 16 de febrero
+173951769700	L, 07 de julio
+72272927101861	M, 28 de marzo
+1576508765608	L, 16 de diciembre
+745610401000	M, 17 de agosto
+@date	es-PE	{"timeZone":"Africa/Ouagadougou","dateStyle":"medium"}
+resolved	{"dateStyle":"medium"}
+-634448923485831	11 feb. 18136
+937614601000	18 set. 1999
+215801020153	2 nov. 1976
+1072859683540	31 dic. 2003
+85247490384576	21 may. 4671
+@date	es-MX	{"timeZone":"Pacific/Wake","weekday":"short","minute":"2-digit"}
+resolved	{"weekday":"short","minute":"numeric"}
+1160892000000	dom, 0
+1045568557330	mar, 42
+502163606536	sáb, 53
+440139842334	mar, 4
+-946684210359	mar, 9
+@date	en-IN	{"timeZone":"Asia/Anadyr","day":"numeric","hourCycle":"h12"}
+resolved	{"day":"numeric"}
+range 756062402542 756174722542	17–18
+range 642234164935 642493364935	9–12
+range 1764261763145 1764262363145	28
+range 1299369600000 1299628800000	6–9
+range 1016049600000 1016053200000	14
+@date	es-US	{"timeZone":"UTC","dayPeriod":"long","fractionalSecondDigits":2}
+resolved	{"dayPeriod":"long","minute":"numeric","fractionalSecondDigits":2}
+179417129105	10 ├a. m./p. m.: de la tarde┤
+1915625363742	74 ├a. m./p. m.: de la tarde┤
+1161474134213	21 ├a. m./p. m.: de la noche┤
+1438506165608	60 ├a. m./p. m.: de la mañana┤
+1900109698463	46 ├a. m./p. m.: de la madrugada┤
+@date	pt-BR	{"timeZone":"Pacific/Kwajalein","dateStyle":"full","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"full","timeStyle":"long"}
+range 101571628128 106064428128	quarta-feira, 21 de março de 1973 às 02:20:28 -12 GMT – sábado, 12 de maio de 1973 às 02:20:28 -12 GMT
+range 1551355200000 1551305200000	sexta-feira, 1 de março de 2019 às 00:00:00 +12 GMT – quinta-feira, 28 de fevereiro de 2019 às 10:06:40 +12 GMT
+range 1513187967431 101513187967431	quinta-feira, 14 de dezembro de 2017 às 05:59:27 +12 GMT – quarta-feira, 29 de outubro de 5186 às 15:46:07 +12 GMT
+range 1600655007193 1600655008192	segunda-feira, 21 de setembro de 2020 14:23:27 +12 GMT – 14:23:28 +12 GMT
+range 1319844016873 1319844017872	sábado, 29 de outubro de 2011 11:20:16 +12 GMT – 11:20:17 +12 GMT
+@date	es-PE	{"timeZone":"America/St_Lucia","timeStyle":"short","hourCycle":"h24"}
+resolved	{"hourCycle":"h24","hour12":false,"timeStyle":"short"}
+rangeparts 1753233479500 1753183479500	s/hour:21|s/literal::|s/minute:17|c/literal:–|e/hour:7|e/literal::|e/minute:24
+rangeparts 1724336330421 1724422730421	s/day:22|s/literal:/|s/month:8|s/literal:/|s/year:2024|s/literal:, |s/hour:10|s/literal::|s/minute:18|c/literal: – |e/day:23|e/literal:/|e/month:8|e/literal:/|e/year:2024|e/literal:, |e/hour:10|e/literal::|e/minute:18
+rangeparts -5582395150379 -5547835150379	s/day:5|s/literal:/|s/month:2|s/literal:/|s/year:1793|s/literal:, |s/hour:18|s/literal::|s/minute:16|c/literal: – |e/day:12|e/literal:/|e/month:3|e/literal:/|e/year:1794|e/literal:, |e/hour:18|e/literal::|e/minute:16
+rangeparts 1620000000000 1620000000999	c/hour:20|c/literal::|c/minute:00
+rangeparts 74491268847 74603588847	s/day:12|s/literal:/|s/month:5|s/literal:/|s/year:1972|s/literal:, |s/hour:24|s/literal::|s/minute:01|c/literal: – |e/day:13|e/literal:/|e/month:5|e/literal:/|e/year:1972|e/literal:, |e/hour:07|e/literal::|e/minute:13
+@date	es-419	{"timeZone":"America/Boa_Vista","era":"short","year":"numeric","day":"numeric","dayPeriod":"long","timeZoneName":"short","hour12":false}
+resolved	{"era":"short","year":"numeric","day":"numeric","dayPeriod":"long","minute":"numeric","timeZoneName":"short"}
+1880096829090	2029 d.C. (día: 30), GMT-4 ├a.m./p.m.: de la madrugada┤
+152405426711	1974 d.C. (día: 30), GMT-4 ├a.m./p.m.: de la tarde┤
+1272135662589	2010 d.C. (día: 24), GMT-4 ├a.m./p.m.: de la tarde┤
+773083966244945	26468 d.C. (día: 20), GMT-4 ├a.m./p.m.: de la noche┤
+-534805402013658	14979 a.C. (día: 10), GMT-4:02:40 ├a.m./p.m.: de la mañana┤
+@date	es-419	{"timeZone":"UTC","era":"narrow","hour":"numeric","timeZoneName":"short"}
+resolved	{"hourCycle":"h12","hour12":true,"era":"narrow","hour":"numeric","timeZoneName":"short"}
+588997874957	d.C., 2 a.m. UTC
+1857405600000	d.C., 6 p.m. UTC
+-157951532708316	a.C., 6 a.m. UTC
+1783296001000	d.C., 12 a.m. UTC
+43246261391877	d.C., 10 a.m. UTC
+@date	pt-BR	{"timeZone":"Asia/Famagusta","weekday":"short","era":"long","year":"2-digit","hour":"numeric","second":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"short","era":"long","year":"2-digit","day":"numeric","hour":"2-digit","second":"numeric"}
+1168366893030	ter., 07 depois de Cristo, 20 (segundo: 33)
+165708875570	qui., 75 depois de Cristo, 00 (segundo: 35)
+806412913223	sáb., 95 depois de Cristo, 14 (segundo: 13)
+822452214223	qua., 96 depois de Cristo, 04 (segundo: 54)
+479802790259	sáb., 85 depois de Cristo, 08 (segundo: 10)
+@date	en-AU	{"timeZone":"Australia/Lord_Howe","weekday":"long","era":"short","year":"numeric","month":"short","dayPeriod":"long","minute":"numeric","second":"2-digit"}
+resolved	{"weekday":"long","era":"short","year":"numeric","month":"short","dayPeriod":"long","minute":"2-digit","second":"2-digit"}
+range 2113744884509 2113745484509	Thursday, Dec 2036 AD, 21:24 ├am/pm: in the morning┤ – 31:24 ├am/pm: in the morning┤
+range 1045173967359 1045178647359	Friday, Feb 2003 AD, 06:07 ├am/pm: in the morning┤ – 24:07 ├am/pm: in the morning┤
+range 271195289222 271195889222	Sunday, Aug 1978 AD, 01:29 ├am/pm: in the morning┤ – 11:29 ├am/pm: in the morning┤
+range 1443168944984 1477728944984	Friday, Sept 2015 AD, 45:44 ├am/pm: in the evening┤ – Saturday, Oct 2016 AD, 15:44 ├am/pm: in the evening┤
+range 1668590413741 -128331409586259	Wednesday, Nov 2022 AD, 20:13 ├am/pm: in the evening┤ – Wednesday, May 2098 BC, 49:53 ├am/pm: in the morning┤
+@date	es-419	{"timeZone":"UTC","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+range 2087601101013 2087601111013	26/2/36
+range 1008838059881 1013330859881	20/12/01–10/2/02
+range 682041600000 681976600000	13/8/91–12/8/91
+range 895146152218 929706152218	14/5/98–18/6/99
+range 256867151549 -99743132848451	20/02/78 d.C. – 07/04/92 a.C.
+@date	de-AT	{"timeZone":"UTC","weekday":"short","hour":"numeric","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"short","hour":"numeric"}
+rangeparts 1072367499448 1072367500447	c/weekday:Do.|c/literal:, |c/hour:3|c/literal: |c/dayPeriod:PM
+rangeparts 1144577814426 1144577814427	c/weekday:So.|c/literal:, |c/hour:10|c/literal: |c/dayPeriod:AM
+rangeparts 91249921142862 91249921152862	c/weekday:Fr.|c/literal:, |c/hour:8|c/literal: |c/dayPeriod:AM
+rangeparts 1470311588270 1470311589269	c/weekday:Do.|c/literal:, |c/hour:11|c/literal: |c/dayPeriod:AM
+rangeparts 1500059744005 1500059744006	c/weekday:Fr.|c/literal:, |c/hour:7|c/literal: |c/dayPeriod:PM
+@date	fr	{"timeZone":"America/Curacao","year":"numeric","fractionalSecondDigits":1,"timeZoneName":"long","hour12":false}
+resolved	{"year":"numeric","fractionalSecondDigits":1,"timeZoneName":"long"}
+478106274001	1985 0 heure normale de l’Atlantique
+2093544832594	2036 5 heure normale de l’Atlantique
+120694868401	1973 4 heure normale de l’Atlantique
+1052582721670	2003 6 heure normale de l’Atlantique
+561125227499861	19751 8 UTC−04:00
+@date	de-CH	{"timeZone":"America/Chicago","year":"numeric","month":"2-digit","minute":"numeric","second":"numeric","fractionalSecondDigits":1}
+resolved	{"year":"numeric","month":"2-digit","minute":"2-digit","second":"2-digit","fractionalSecondDigits":1}
+rangeparts 1353371400000 1398299400000	s/month:11|s/literal:/|s/year:2012|s/literal:, |s/minute:30|s/literal::|s/second:00|s/literal:.|s/fractionalSecond:0|c/literal: – |e/month:04|e/literal:/|e/year:2014|e/literal:, |e/minute:30|e/literal::|e/second:00|e/literal:.|e/fractionalSecond:0
+rangeparts 1234207416401 1268767416401	s/month:02|s/literal:/|s/year:2009|s/literal:, |s/minute:23|s/literal::|s/second:36|s/literal:.|s/fractionalSecond:4|c/literal: – |e/month:03|e/literal:/|e/year:2010|e/literal:, |e/minute:23|e/literal::|e/second:36|e/literal:.|e/fractionalSecond:4
+rangeparts 636760275144 100636760275144	s/month:03|s/literal:/|s/year:1990|s/literal:, |s/minute:51|s/literal::|s/second:15|s/literal:.|s/fractionalSecond:1|c/literal: – |e/month:01|e/literal:/|e/year:5159|e/literal:, |e/minute:37|e/literal::|e/second:55|e/literal:.|e/fractionalSecond:1
+rangeparts 18454579209 21910579209	s/month:08|s/literal:/|s/year:1970|s/literal:, |s/minute:16|s/literal::|s/second:19|s/literal:.|s/fractionalSecond:2|c/literal: – |e/month:09|e/literal:/|e/year:1970|e/literal:, |e/minute:16|e/literal::|e/second:19|e/literal:.|e/fractionalSecond:2
+rangeparts 2011783961095 2012043161095	s/month:10|s/literal:/|s/year:2033|s/literal:, |s/minute:52|s/literal::|s/second:41|s/literal:.|s/fractionalSecond:0|c/literal: – |e/month:10|e/literal:/|e/year:2033|e/literal:, |e/minute:52|e/literal::|e/second:41|e/literal:.|e/fractionalSecond:0
+@date	pt-BR	{"timeZone":"Europe/Budapest","dateStyle":"full","hourCycle":"h11"}
+resolved	{"dateStyle":"full"}
+range 1139744156459 1174304156459	domingo, 12 de fevereiro de 2006 – segunda-feira, 19 de março de 2007
+range 1257237849676 1260693849676	terça-feira, 3 de novembro – domingo, 13 de dezembro de 2009
+range 608743845842017 608743958162017	quarta-feira, 28 de abril – quinta-feira, 29 de abril de 21260
+range 1865508128974 1865508129973	domingo, 11 de fevereiro de 2029
+range 1572242400000 1572243000000	segunda-feira, 28 de outubro de 2019
+@date	es-MX	{"timeZone":"UTC","month":"short"}
+resolved	{"month":"short"}
+2122493352621	abr
+2518525175116	oct
+1657833646555	jul
+898912398572	jun
+421158426173	may
+@date	es-CO	{"timeZone":"UTC","year":"numeric","month":"numeric","day":"2-digit","hour":"numeric","minute":"numeric","second":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"year":"numeric","month":"numeric","day":"2-digit","hour":"numeric","minute":"2-digit","second":"2-digit"}
+268594362394	06/7/1978, 5:32:42 p. m.
+1853225126596	22/9/2028, 8:45:26 a. m.
+121715908377	09/11/1973, 5:58:28 p. m.
+1359994645934	04/2/2013, 4:17:25 p. m.
+483689143215	30/4/1985, 6:05:43 a. m.
+@date	es	{"timeZone":"Europe/Lisbon","era":"long","year":"numeric"}
+resolved	{"era":"long","year":"numeric"}
+1010940065732	2002 después de Cristo
+1610251254898	2021 después de Cristo
+8889776913352	2251 después de Cristo
+1970406988933	2032 después de Cristo
+498102677076	1985 después de Cristo
+@date	es-ES	{"timeZone":"America/Blanc-Sablon","era":"long","month":"long","fractionalSecondDigits":3}
+resolved	{"era":"long","month":"long","minute":"numeric","second":"numeric","fractionalSecondDigits":3}
+461056272105	después de Cristo (mes: agosto) a las 105
+1573417397863	después de Cristo (mes: noviembre) a las 863
+1607388923967	después de Cristo (mes: diciembre) a las 967
+332558330404	después de Cristo (mes: julio) a las 404
+1613956370344	después de Cristo (mes: febrero) a las 344
+@date	es-ES	{"timeZone":"UTC","dateStyle":"medium","timeStyle":"full"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"full"}
+-278246312494042	22 sept 6849, 13:38:25 (tiempo universal coordinado)
+586259390458	30 jul 1988, 9:49:50 (tiempo universal coordinado)
+1659118647928	29 jul 2022, 18:17:27 (tiempo universal coordinado)
+471744544650	13 dic 1984, 0:09:04 (tiempo universal coordinado)
+1754734278566	9 ago 2025, 10:11:18 (tiempo universal coordinado)
+@date	es-ES	{"timeZone":"UTC","year":"2-digit","hour12":true}
+resolved	{"year":"2-digit"}
+1327732200000	12
+21027077474	70
+1720702955172	24
+1605482626646	20
+965192187214	00
+@date	pt-PT	{"timeZone":"UTC","dateStyle":"short","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"short","timeStyle":"medium"}
+parts 1469644201000	day:27|literal:/|month:07|literal:/|year:16|literal:, |hour:18|literal::|minute:30|literal::|second:01
+parts 2020337857343	day:08|literal:/|month:01|literal:/|year:34|literal:, |hour:12|literal::|minute:57|literal::|second:37
+parts 1879614258347	day:24|literal:/|month:07|literal:/|year:29|literal:, |hour:19|literal::|minute:04|literal::|second:18
+parts 1732737600000	day:27|literal:/|month:11|literal:/|year:24|literal:, |hour:20|literal::|minute:00|literal::|second:00
+parts 537402067142	day:11|literal:/|month:01|literal:/|year:87|literal:, |hour:22|literal::|minute:21|literal::|second:07
+@date	es-MX	{"timeZone":"America/Chicago","year":"2-digit","timeZoneName":"short"}
+resolved	{"year":"2-digit","timeZoneName":"short"}
+55162163727	71, GMT-5
+834054745637	96, GMT-5
+1301898600000	11, GMT-5
+2021994293935	34, GMT-6
+372056665804	81, GMT-5
+@date	es-AR	{"timeZone":"Indian/Reunion","year":"numeric","month":"narrow","day":"2-digit"}
+resolved	{"year":"numeric","month":"narrow","day":"2-digit"}
+rangeparts 1097708280328 1097658280328	s/day:14|c/literal:–|e/day:13|c/literal: de |c/month:O|c/literal: de |c/year:2004
+rangeparts 1270121638308 1270122238308	c/day:01|c/literal: de |c/month:A|c/literal: de |c/year:2010
+rangeparts 64492516527 64492516527	c/day:17|c/literal: de |c/month:E|c/literal: de |c/year:1972
+rangeparts 2065370405546 2099930405546	s/day:13|s/literal: de |s/month:J|s/literal: de |s/year:2035|c/literal: – |e/day:17|e/literal: de |e/month:J|e/literal: de |e/year:2036
+rangeparts 63591214015816 63591217615816	c/day:15|c/literal: de |c/month:F|c/literal: de |c/year:3985
+@date	es-CO	{"timeZone":"UTC","dayPeriod":"long","hour":"2-digit","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit"}
+range 635905645911 635992045911	25/2/1990, 0 al 26/2/1990, 0
+range -46357262046345 -46357261446345	14
+range 1257120001000 1257120011000	00
+range -332948901407804 -332948901394804	18
+range 303107216774 306563216774	10/8/1979, 4 al 19/9/1979, 4
+@date	en-IN	{"timeZone":"America/Resolute","year":"2-digit","month":"long","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+resolved	{"hourCycle":"h12","hour12":true,"year":"2-digit","month":"long","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+1043480975306	25 January 03 at 01:49:35 AM
+930472666383	27 June 99 at 03:37:46 AM
+925777312005	3 May 99 at 07:21:52 PM
+1607390876461	7 December 20 at 07:27:56 PM
+58943712376	13 November 71 at 11:15:12 PM
+@date	es-CL	{"timeZone":"America/North_Dakota/Beulah","dateStyle":"full","timeStyle":"long","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"long"}
+531269855171	sábado, 1 de noviembre de 1986, 03:57:35 p. m. GMT-7
+585692689591	sábado, 23 de julio de 1988, 02:24:49 p. m. GMT-6
+687781153490	viernes, 18 de octubre de 1991, 04:19:13 a. m. GMT-6
+364970772791	sábado, 25 de julio de 1981, 10:46:12 p. m. GMT-6
+1971238528778	sábado, 19 de junio de 2032, 01:15:28 a. m. GMT-5
+@date	en	{"timeZone":"America/Blanc-Sablon","month":"narrow","day":"2-digit","hour":"numeric","minute":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"month":"narrow","day":"2-digit","hour":"numeric","minute":"2-digit"}
+range 69447264668 69397264668	M 14, 2:54 PM – 1:01 AM
+range 219254875608 219255475608	D 12, 12:07 – 12:17 PM
+range 1008093600000 1008093600000	D 11, 2:00 PM
+range 238137663159 238474623159	J 19, 1:21 AM – J 22, 10:57 PM
+range 1846526540959 131846526540959	J 06, 2028, 4:02 PM – J 19, 6148, 7:09 AM
+@date	es-ES	{"timeZone":"Africa/Libreville","year":"2-digit","day":"numeric","dayPeriod":"narrow","second":"numeric","hour12":false}
+resolved	{"year":"2-digit","day":"numeric","dayPeriod":"narrow","minute":"numeric","second":"numeric"}
+rangeparts 1977382521046 2011942521046	s/year:32|s/literal: |s/day:29|s/literal:, |s/second:21|s/literal: ├a. m./p. m.: |s/dayPeriod:de la mañana|c/literal:┤ – |e/year:33|e/literal: |e/day:3|e/literal:, |e/second:21|e/literal: ├a. m./p. m.: |e/dayPeriod:de la mañana|c/literal:┤
+rangeparts 1056189405166 -128943810594834	s/year:03|s/literal: |s/day:21|s/literal:, |s/second:45|s/literal: ├a. m./p. m.: |s/dayPeriod:de la mañana|c/literal:┤ – |e/year:18|e/literal: |e/day:7|e/literal:, |e/second:40|e/literal: ├a. m./p. m.: |e/dayPeriod:de la tarde|c/literal:┤
+rangeparts 2016675199544 2051235199544	s/year:33|s/literal: |s/day:27|s/literal:, |s/second:19|s/literal: ├a. m./p. m.: |s/dayPeriod:de la madrugada|c/literal:┤ – |e/year:35|e/literal: |e/day:1|e/literal:, |e/second:19|e/literal: ├a. m./p. m.: |e/dayPeriod:de la madrugada|c/literal:┤
+rangeparts 1978167401083 1978426601083	s/year:32|s/literal: |s/day:7|s/literal:, |s/second:41|s/literal: ├a. m./p. m.: |s/dayPeriod:de la mañana|c/literal:┤ – |e/year:32|e/literal: |e/day:10|e/literal:, |e/second:41|e/literal: ├a. m./p. m.: |e/dayPeriod:de la mañana|c/literal:┤
+rangeparts 1343135107569 1343394307569	s/year:12|s/literal: |s/day:24|s/literal:, |s/second:7|s/literal: ├a. m./p. m.: |s/dayPeriod:de la tarde|c/literal:┤ – |e/year:12|e/literal: |e/day:27|e/literal:, |e/second:7|e/literal: ├a. m./p. m.: |e/dayPeriod:de la tarde|c/literal:┤
+@date	fr-CA	{"timeZone":"Europe/Samara","year":"2-digit","month":"short","day":"numeric","hour":"2-digit","minute":"2-digit","second":"numeric","hourCycle":"h23"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"2-digit","month":"short","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+parts 1277970290601	day:1|literal: |month:juill.|literal: |year:10|literal:, |hour:11|literal: h |minute:44|literal: min |second:50|literal: s
+parts 474498894059	day:14|literal: |month:janv.|literal: |year:85|literal:, |hour:01|literal: h |minute:14|literal: min |second:54|literal: s
+parts 199104455642	day:23|literal: |month:avr.|literal: |year:76|literal:, |hour:14|literal: h |minute:47|literal: min |second:35|literal: s
+parts -67177067965700	day:30|literal: |month:mars|literal: |year:60|literal:, |hour:18|literal: h |minute:40|literal: min |second:54|literal: s
+parts 1909626008028	day:7|literal: |month:juill.|literal: |year:30|literal:, |hour:07|literal: h |minute:40|literal: min |second:08|literal: s
+@date	en-US	{"timeZone":"Europe/Bucharest","timeStyle":"medium"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"medium"}
+1782126916299	2:15:16 PM
+93564652006	12:10:52 AM
+76409684369972	11:19:29 AM
+1842293756731	11:15:56 PM
+460108364821	10:52:44 AM
+@date	en	{"timeZone":"UTC","dayPeriod":"short"}
+resolved	{"dayPeriod":"short"}
+715777837706	in the morning
+176396654200	in the afternoon
+1568721600000	noon
+985610152283	noon
+499506562935	in the morning
+@date	fr-CA	{"timeZone":"Antarctica/Casey","dayPeriod":"long","minute":"numeric","timeZoneName":"shortOffset"}
+resolved	{"minute":"numeric","timeZoneName":"shortOffset"}
+range 959385601000 959320601000	2000-05-27 0 – 2000-05-26 56
+range 587745667361 587745667361	41 UTC+8
+range 1198586439504 1202042439504	2007-12-25 40 – 2008-02-03 40
+range -5029040015371 -5029039415371	26 UTC+0 – 36 UTC+0
+range 3627093767 3645093767	31 UTC+8 – 31 UTC+8
+@date	en-AU	{"timeZone":"Europe/Luxembourg","day":"2-digit"}
+resolved	{"day":"2-digit"}
+parts 2120436077654	day:12
+parts 875166381104	day:25
+parts 1561377797694	day:24
+parts 1324916343910	day:26
+parts 406291889511	day:16
+@date	it	{"timeZone":"America/Asuncion","weekday":"long","month":"narrow","hour":"2-digit","minute":"2-digit","second":"numeric","fractionalSecondDigits":2,"timeZoneName":"longOffset"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"long","month":"narrow","hour":"2-digit","minute":"2-digit","second":"2-digit","fractionalSecondDigits":2,"timeZoneName":"longOffset"}
+range 2131448861967 2131448861967	venerdì (mese: L), 10:07:41,96 GMT-03:00
+range 1737583765549 101737583765549	mercoledì G, 19:09:25,54 GMT-03:00 – mercoledì D, 04:56:05,54 GMT-03:00
+range 1580099508660 1580034508660	lunedì G, 01:31:48,66 GMT-03:00 – domenica G, 07:28:28,66 GMT-03:00
+range 1220192073109 1220192073110	domenica A, 10:14:33,10 – 10:14:33,11
+range 1941333188872 1941333188872	mercoledì (mese: L), 00:13:08,87 GMT-03:00
+@date	es	{"timeZone":"Australia/Sydney","era":"short","month":"narrow","dayPeriod":"short","fractionalSecondDigits":1}
+resolved	{"era":"short","month":"narrow","dayPeriod":"short","minute":"numeric","second":"numeric","fractionalSecondDigits":1}
+rangeparts 1028505600000 1028505600999	c/era:d. C.|c/literal: (mes: |c/month:A|c/literal:), |s/fractionalSecond:0|s/literal: ├a. m./p. m.: |s/dayPeriod:de la mañana|c/literal:┤ – |e/fractionalSecond:9|e/literal: ├a. m./p. m.: |e/dayPeriod:de la mañana|c/literal:┤
+rangeparts -372528207593479 -372528207592480	c/era:a. C.|c/literal: (mes: |c/month:E|c/literal:), |s/fractionalSecond:5|s/literal: ├a. m./p. m.: |s/dayPeriod:de la mañana|c/literal:┤ – |e/fractionalSecond:5|e/literal: ├a. m./p. m.: |e/dayPeriod:de la mañana|c/literal:┤
+rangeparts 1380541303826 1380541305124	c/era:d. C.|c/literal: (mes: |c/month:S|c/literal:), |s/fractionalSecond:8|s/literal: ├a. m./p. m.: |s/dayPeriod:de la noche|c/literal:┤ – |e/fractionalSecond:1|e/literal: ├a. m./p. m.: |e/dayPeriod:de la noche|c/literal:┤
+rangeparts 1540642142817 1540642142817	c/era:d. C.|c/literal: (mes: |c/month:O|c/literal:), |c/fractionalSecond:8|c/literal: ├a. m./p. m.: |c/dayPeriod:de la noche|c/literal:┤
+rangeparts 888100691379 888100692378	c/era:d. C.|c/literal: (mes: |c/month:F|c/literal:), |s/fractionalSecond:3|s/literal: ├a. m./p. m.: |s/dayPeriod:de la mañana|c/literal:┤ – |e/fractionalSecond:3|e/literal: ├a. m./p. m.: |e/dayPeriod:de la mañana|c/literal:┤
+@date	es-CO	{"timeZone":"UTC","year":"numeric","month":"numeric","numberingSystem":"sunu"}
+resolved	{"year":"numeric","month":"numeric"}
+1157006526018	𑯸/𑯲𑯰𑯰𑯶
+48245931514398	𑯱𑯱/𑯳𑯴𑯹𑯸
+1806033356624	𑯳/𑯲𑯰𑯲𑯷
+268242068301	𑯷/𑯱𑯹𑯷𑯸
+1256351437060	𑯱𑯰/𑯲𑯰𑯰𑯹
+@date	de	{"timeZone":"UTC","hour":"numeric","hourCycle":"h11"}
+resolved	{"hourCycle":"h11","hour12":true,"hour":"numeric"}
+range 1358438555268 1358373555268	17.1.2013, 4 PM – 16.1.2013, 9 PM
+range 458037696270 100458037696270	7.7.1984, 8 AM – 22.5.5153, 6 PM
+range 4468365120 4727565120	21.2.1970, 5 PM – 24.2.1970, 5 PM
+range 150516543692 150516553692	2 AM
+range 961718401000 961718401999	0 AM
+@date	pt-BR	{"timeZone":"UTC","day":"2-digit","dayPeriod":"narrow","second":"numeric","fractionalSecondDigits":1,"numberingSystem":"takr"}
+resolved	{"month":"numeric","day":"2-digit","dayPeriod":"narrow","second":"numeric","fractionalSecondDigits":1}
+2016623810175	𑛂𑛆, 𑛅𑛀,𑛁 ├AM/PM: da tarde┤
+409630046619	𑛂𑛅, 𑛂𑛆,𑛆 ├AM/PM: da madrugada┤
+-10562064919412	𑛂𑛀, 𑛄𑛀,𑛅 ├AM/PM: da noite┤
+300786196109	𑛁𑛄, 𑛁𑛆,𑛁 ├AM/PM: da manhã┤
+287677455987	𑛁𑛂, 𑛁𑛅,𑛉 ├AM/PM: da tarde┤
+@date	fr-CH	{"timeZone":"UTC","weekday":"narrow","year":"2-digit","month":"numeric","day":"numeric"}
+resolved	{"weekday":"narrow","year":"2-digit","month":"2-digit","day":"2-digit"}
+range 112503635199 -99887496364801	J 26/07/73 ap. J.-C. – J 9/09/97 av. J.-C.
+range 655848000000 655848600000	S, 13.10.90
+range 502654400701 502672400701	J, 05.12.85
+range 404300206881 438860206881	D, 24.10.82 – L, 28.11.83
+range 1862658534534 1862658534535	M, 09.01.29
+@date	de	{"timeZone":"America/Argentina/Tucuman","year":"2-digit","month":"long","day":"2-digit"}
+resolved	{"year":"2-digit","month":"long","day":"2-digit"}
+range 1131885712309 1131886492309	13. November 05
+range 914220001000 914332321000	21.–22. Dezember 98
+range -930719825276 99069280174724	4. Juli 40 – 20. Mai 09
+range 1804055400000 1803990400000	3.–2. März 27
+range 426429517885 100426429517885	7. Juli 83 – 21. Mai 52
+@date	fr-CA	{"timeZone":"America/Los_Angeles","day":"numeric"}
+resolved	{"day":"numeric"}
+rangeparts 1600535498763 1600535500061	c/day:19
+rangeparts 1724159556905 1724159556906	c/day:20
+rangeparts 1451043454048 1451044234048	c/day:25
+rangeparts 6559189746215 106559189746215	s/year:2177|s/literal:-|s/month:11|s/literal:-|s/day:07|c/literal: – |e/year:5346|e/literal:-|e/month:09|e/literal:-|e/day:22
+rangeparts -3184005185445 -3184004585445	c/day:6
+@date	pt-BR	{"timeZone":"America/Santiago","month":"narrow","day":"numeric","hour":"numeric","minute":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"month":"narrow","day":"numeric","hour":"numeric","minute":"2-digit"}
+567675961324	28 de D, 4:46
+551114587852	19 de J, 11:23
+1201969081836	2 de F, 13:18
+1553296200941	22 de M, 20:10
+1515701214193	11 de J, 17:06
+@date	en-AU	{"timeZone":"UTC","dateStyle":"short","timeStyle":"medium","hourCycle":"h24"}
+resolved	{"hourCycle":"h24","hour12":false,"dateStyle":"short","timeStyle":"medium"}
+range 1448035123619 1447985123619	20/11/15, 15:58:43 – 02:05:23
+range 1409811199732 1409811799732	4/9/14, 06:13:19 – 06:23:19
+range -1095250126754 -1095250113754	18/4/35, 11:51:13 – 11:51:26
+range 380480663994 425408663994	21/1/82, 17:04:23 – 25/6/83, 17:04:23
+range 71167587539 71168187539	3/4/72, 16:46:27 – 16:56:27
+@date	es-CO	{"timeZone":"Asia/Tashkent","year":"2-digit","month":"short","minute":"2-digit","fractionalSecondDigits":2,"timeZoneName":"shortOffset"}
+resolved	{"year":"2-digit","month":"short","day":"numeric","minute":"2-digit","second":"2-digit","fractionalSecondDigits":2,"timeZoneName":"shortOffset"}
+range 856235304167 -99143764695833	feb de 97, 08:24,16 GMT+5 al abr de 73, 58:55,16 GMT+4:37:11
+range 1100129105095 1100147105095	nov de 04, 25:05,09 al 25:05,09
+range 1842030984700 1842048984700	may de 28, 16:24,70 al 16:24,70
+range 6918479709994 6918503109994	mar de 89, 55:09,99 al 25:09,99
+range 978961779577 979220979577	ene de 01, 49:39,57 GMT+5 al ene de 01, 49:39,57 GMT+5
+@date	fr-CA	{"timeZone":"Africa/Accra","year":"2-digit","hourCycle":"h12"}
+resolved	{"year":"2-digit"}
+791799916598	95
+1023305789685	02
+1897431869522	30
+1857824588773	28
+2114064112732	36
+@date	pt-BR	{"timeZone":"America/Tortola","dayPeriod":"short"}
+resolved	{"dayPeriod":"short"}
+1981387625618	da tarde
+400344032391	da manhã
+4357496165794	da noite
+900505800000	da manhã
+161855745517	da madrugada
+@date	pt	{"timeZone":"Africa/Tripoli","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+-777945072522596	26/11/22684
+1025731022711	03/07/2002
+194608669007	02/03/1976
+1538851170020	06/10/2018
+820984323717	07/01/1996
+@date	it	{"timeZone":"Pacific/Tongatapu","weekday":"long","year":"numeric","month":"long","day":"2-digit"}
+resolved	{"weekday":"long","year":"numeric","month":"long","day":"2-digit"}
+-807305585201308	sabato 04 luglio 23614
+1810404517451	domenica 16 maggio 2027
+829815090895	giovedì 18 aprile 1996
+1727987289423	venerdì 04 ottobre 2024
+101087104874	venerdì 16 marzo 1973
+@date	en-CA	{"timeZone":"UTC","year":"2-digit","month":"short","day":"2-digit","hour":"numeric","minute":"numeric","second":"2-digit","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"year":"2-digit","month":"short","day":"2-digit","hour":"numeric","minute":"2-digit","second":"2-digit"}
+range 370649248906 405209248906	Sep 29, ’81, 10:07:28 p.m.–Nov 03, ’82, 10:07:28 p.m.
+range 3774926872908 3774930472908	Aug 15, ’89, 6:47:52 a.m.–7:47:52 a.m.
+range 804785606504 804785606505	Jul 03, ’95, 3:33:26 p.m.
+range 735019171337 735019771337	Apr 17, ’93, 3:59:31 a.m.–4:09:31 a.m.
+range 1697640152609 1697640153608	Oct 18, ’23, 2:42:32 p.m.–2:42:33 p.m.
+@date	fr	{"timeZone":"Pacific/Truk","era":"long","month":"long","hour":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"era":"long","month":"long","hour":"2-digit","minute":"numeric","second":"numeric"}
+1856570993990	après Jésus-Christ (mois: octobre) à 12
+1069896442678	après Jésus-Christ (mois: novembre) à 11
+-220461455099080	avant Jésus-Christ (mois: novembre) à 04
+763240308348	après Jésus-Christ (mois: mars) à 05
+62628502656	après Jésus-Christ (mois: décembre) à 06
+@date	en-GB	{"timeZone":"Asia/Calcutta","month":"short"}
+resolved	{"month":"short"}
+99605799784	Feb
+1797992227512	Dec
+134803502595	Apr
+1129118400000	Oct
+1329732154288	Feb
+@date	de-AT	{"timeZone":"Europe/Sarajevo","month":"narrow","day":"numeric","hour":"2-digit","minute":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"month":"narrow","day":"numeric","hour":"2-digit","minute":"2-digit"}
+range 1939811117749 1939814717749	21. J, 14:25–15:25 Uhr
+range 988613581574 992069581574	30. A, 08:53 – 9. J, 08:53
+range 73569692076538 73569692086538	2. M, 03:34
+range 1172233800000 1172570760000	23. F, 13:30 – 27. F, 11:06
+range 1775559482629 1810119482629	7. A 2026, 12:58 – 12. M 2027, 12:58
+@date	es-CL	{"timeZone":"UTC","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"medium"}
+1205848988652	14:03:08
+2809368207810	20:03:27
+-453457038021304	15:39:38
+328689315533	06:35:15
+978521810064	11:36:50
+@date	en-US	{"timeZone":"UTC","hour":"2-digit","minute":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"2-digit","minute":"2-digit"}
+1626669928813	04:45 AM
+179796222992	11:23 PM
+1168328362109	07:39 AM
+134336511240	07:41 PM
+510295382578	04:43 AM
+@date	fr-CH	{"timeZone":"UTC","weekday":"short"}
+resolved	{"weekday":"short"}
+1357877315282	ven.
+222367192493	lun.
+1880079115226	lun.
+1036828205559	sam.
+1268349458604	jeu.
+@date	en-IN	{"timeZone":"Asia/Famagusta","day":"2-digit","second":"2-digit","hour12":false}
+resolved	{"day":"2-digit","second":"numeric"}
+rangeparts 317756298202 317756299201	c/day:26|c/literal:, |s/second:18|c/literal: – |e/second:19
+rangeparts 739614452692 739564452692	s/day:09|s/literal:, |s/second:32|c/literal: – |e/day:08|e/literal:, |e/second:12
+rangeparts 1649788200000 1649792880000	c/day:12|c/literal:, |s/second:0|c/literal: – |e/second:0
+rangeparts 909295571625 909313571625	c/day:25|c/literal:, |s/second:11|c/literal: – |e/second:11
+rangeparts 2071047713707 2071048493707	c/day:18|c/literal:, |s/second:53|c/literal: – |e/second:53
+@date	de-AT	{"timeZone":"UTC","weekday":"long","era":"long","year":"2-digit","month":"numeric","day":"numeric","hour12":false}
+resolved	{"weekday":"long","era":"long","year":"2-digit","month":"2-digit","day":"2-digit"}
+range 1808538566659 1808538579659	Samstag, 24.04.27 n. Chr.
+range 1548333307929 1582893307929	Donnerstag, 24.01.19 – Freitag, 28.02.20 n. Chr.
+range 1307707200000 1308044160000	Freitag, 10.06.11 – Dienstag, 14.06.11 n. Chr.
+range 761192598005 761529558005	Montag, 14.02.94 – Donnerstag, 17.02.94 n. Chr.
+range 943034400000 946490400000	Freitag, 19.11. – Mittwoch, 29.12.99 n. Chr.
+@date	es-CL	{"timeZone":"Africa/Addis_Ababa","dateStyle":"short","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"short","timeStyle":"short"}
+807285171760	01-08-95, 16:52
+1821665002373	23-09-27, 05:03
+252946642332	06-01-78, 17:57
+1897122599166	12-02-30, 13:29
+100900033651	13-03-73, 22:47
+@date	fr	{"timeZone":"Europe/Ljubljana","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+1671062401000	15/12/2022
+1357551311438	07/01/2013
+1602288000000	10/10/2020
+84218833747	01/09/1972
+583809918653788	14/03/20470
+@date	fr-CA	{"timeZone":"America/Lower_Princes","weekday":"narrow"}
+resolved	{"weekday":"narrow"}
+range 1021030968223 -128978969031777	V – J
+range 180189423353 -99819810576647	M – M
+range 149310017170 149310797170	M
+range 1624149595657 1624408795657	S – M
+range 654264001000 688824001000	M – M
+@date	es-419	{"timeZone":"UTC","weekday":"narrow","year":"numeric","month":"2-digit","day":"numeric"}
+resolved	{"weekday":"narrow","year":"numeric","month":"2-digit","day":"numeric"}
+rangeparts 1345528554718 1345640874718	s/weekday:M|s/literal:, |s/day:21|s/literal:/|s/month:8|s/literal:/|s/year:2012|c/literal:–|e/weekday:M|e/literal:, |e/day:22|e/literal:/|e/month:8|e/literal:/|e/year:2012
+rangeparts 845457968691 849950768691	s/weekday:M|s/literal:, |s/day:16|s/literal:/|s/month:10|s/literal:/|s/year:1996|c/literal:–|e/weekday:S|e/literal:, |e/day:7|e/literal:/|e/month:12|e/literal:/|e/year:1996
+rangeparts 1320022339241 1320022339241	c/weekday:L|c/literal: |c/day:31|c/literal:/|c/month:10|c/literal:/|c/year:2011
+rangeparts 1243707458846 -128756292541154	s/weekday:S|s/literal:, |s/day:30|s/literal:/|s/month:05|s/literal:/|s/year:2009|s/literal: |s/era:d.C.|c/literal: – |e/weekday:S|e/literal:, |e/day:16|e/literal:/|e/month:11|e/literal:/|e/year:2112|e/literal: |e/era:a.C.
+rangeparts 1612017755710 1615473755710	s/weekday:S|s/literal:, |s/day:30|s/literal:/|s/month:1|s/literal:/|s/year:2021|c/literal:–|e/weekday:J|e/literal:, |e/day:11|e/literal:/|e/month:3|e/literal:/|e/year:2021
+@date	fr-CA	{"timeZone":"UTC","weekday":"narrow","era":"narrow","dayPeriod":"narrow"}
+resolved	{"weekday":"narrow","era":"narrow","dayPeriod":"narrow"}
+parts 20841897915	weekday:D|literal: |era:ap. J.-C.|literal: |dayPeriod:mat.
+parts 1236285923378	weekday:J|literal: |era:ap. J.-C.|literal: |dayPeriod:du soir
+parts 805100770398	weekday:V|literal: |era:ap. J.-C.|literal: |dayPeriod:mat.
+parts 1748013833907	weekday:V|literal: |era:ap. J.-C.|literal: |dayPeriod:après-midi
+parts 2063033085942	weekday:J|literal: |era:ap. J.-C.|literal: |dayPeriod:après-midi
+@date	pt	{"timeZone":"UTC","dayPeriod":"long","fractionalSecondDigits":2}
+resolved	{"month":"numeric","dayPeriod":"long","fractionalSecondDigits":2}
+1311588062057	05 ├AM/PM: da manhã┤
+1458839201220	22 ├AM/PM: da tarde┤
+1938153437772	77 ├AM/PM: da manhã┤
+388566971317	31 ├AM/PM: da manhã┤
+-24216729506409	59 ├AM/PM: da tarde┤
+@date	es-ES	{"timeZone":"Asia/Baku","era":"short","month":"narrow","day":"numeric","hour":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"era":"short","month":"narrow","day":"numeric","hour":"numeric"}
+1056894258962	29 J d. C., 18
+-65028583798	10 D d. C., 12
+126459262279	3 E d. C., 19
+1366150758361	17 A d. C., 3
+21769700368286	9 N d. C., 6
+@date	fr	{"timeZone":"UTC","weekday":"narrow","year":"numeric","dayPeriod":"short","second":"2-digit"}
+resolved	{"weekday":"narrow","year":"numeric","day":"numeric","dayPeriod":"short","second":"numeric"}
+1344117848168	S 2012 8 ├cadran: soir┤
+1566475200000	J 2019 0 ├cadran: midi┤
+187326054239220	V 7906 59 ├cadran: après-midi┤
+1797458205119	M 2026 45 ├cadran: soir┤
+999563400000	M 2001 0 ├cadran: matin┤
+@date	en-CA	{"timeZone":"UTC","weekday":"long","year":"numeric","hour":"2-digit","second":"numeric","timeZoneName":"shortGeneric"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"long","year":"numeric","day":"numeric","hour":"2-digit","second":"numeric","timeZoneName":"shortGeneric"}
+2064866763656	Thursday, 2035, 10 p.m. GMT+0 (second: 3)
+2106828146997	Sunday, 2036, 02 p.m. GMT+0 (second: 26)
+162726998981	Thursday, 1975, 09 a.m. GMT+0 (second: 38)
+1702828089412	Sunday, 2023, 03 p.m. GMT+0 (second: 9)
+218418621475	Thursday, 1976, 11 p.m. GMT+0 (second: 21)
+@date	pt-PT	{"timeZone":"Europe/Helsinki","dayPeriod":"long"}
+resolved	{"dayPeriod":"long"}
+rangeparts -38307803720399 -38262875720399	s/day:28|s/literal:/|s/month:01|s/literal:/|s/year:756|s/literal:, |s/dayPeriod:da tarde|c/literal: – |e/day:01|e/literal:/|e/month:07|e/literal:/|e/year:757|e/literal:, |e/dayPeriod:da tarde
+rangeparts 1694986917542 1699479717542	s/day:18|s/literal:/|s/month:09|s/literal:/|s/year:2023|s/literal:, |s/dayPeriod:da madrugada|c/literal: – |e/day:08|e/literal:/|e/month:11|e/literal:/|e/year:2023|e/literal:, |e/dayPeriod:da noite
+rangeparts 1822405217014 1822405997014	c/dayPeriod:da tarde
+rangeparts 1840298401000 1840248401000	c/dayPeriod:da noite
+@date	en-CA	{"timeZone":"Europe/Vaduz","weekday":"short","hour12":true}
+resolved	{"weekday":"short"}
+610765351763	Wed
+1398636794910	Mon
+7524506266	Sun
+241477207528884	Wed
+1718503147881	Sun
+@date	en-CA	{"timeZone":"Asia/Pyongyang","month":"short","day":"2-digit","hourCycle":"h23"}
+resolved	{"month":"short","day":"2-digit"}
+1624842699616	Jun 28
+82059256000	Aug 08
+1810192799503	May 13
+1145868537013	Apr 24
+344375309884	Nov 30
+@date	es-CL	{"timeZone":"UTC","year":"2-digit","timeZoneName":"shortOffset"}
+resolved	{"year":"2-digit","timeZoneName":"shortOffset"}
+range 1445403793596 131445403793596	15–35
+range 829623365919 829626965919	96, GMT+0
+range 1105943400000 1150871400000	05–06
+range 75898642069836 75898660069836	75, GMT+0
+range 256931255970 256949255970	78, GMT+0
+@date	es-419	{"timeZone":"Europe/London","year":"numeric","month":"short","timeZoneName":"long"}
+resolved	{"year":"numeric","month":"short","timeZoneName":"long"}
+1270821392438	abr 2010, hora de verano británica
+1447578588852	nov 2015, GMT+00:00
+928138465614	may 1999, hora de verano británica
+-639415520808	sep 1949, GMT+01:00
+1045461601000	feb 2003, GMT+00:00
+@date	pt-PT	{"timeZone":"UTC","month":"numeric","dayPeriod":"long","fractionalSecondDigits":3,"hourCycle":"h12"}
+resolved	{"month":"2-digit","dayPeriod":"long","minute":"numeric","fractionalSecondDigits":3}
+range 1190108987466 1190132387466	09, 466 ├am/pm: da manhã┤ – 466 ├am/pm: da tarde┤
+range 802747472688 837307472688	06, 688 ├am/pm: da madrugada┤ – 07, 688 ├am/pm: da madrugada┤
+range 1862815710234 1862902110234	01, 234 ├am/pm: da manhã┤ – 01, 234 ├am/pm: da manhã┤
+range 223162714662 223162724662	01, 662 ├am/pm: da noite┤ – 662 ├am/pm: da noite┤
+range 1268060593342 101268060593342	03, 342 ├am/pm: da tarde┤ – 01, 342 ├am/pm: da madrugada┤
+@date	pt	{"timeZone":"UTC","month":"long"}
+resolved	{"month":"long"}
+1846341882426	julho
+1177690267515	abril
+31663196285	janeiro
+4260201471012	dezembro
+1942401247570	julho
+@date	de	{"timeZone":"UTC","dateStyle":"medium","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"medium","timeStyle":"long"}
+282668737067	16.12.1978, 15:05:37 UTC
+913202697871	09.12.1998, 11:24:57 UTC
+1679190349647	19.03.2023, 01:45:49 UTC
+-425590210004	07.07.1956, 04:29:49 UTC
+2041963870065	15.09.2034, 20:11:10 UTC
+@date	es-MX	{"timeZone":"UTC","dateStyle":"full"}
+resolved	{"dateStyle":"full"}
+827468207438	viernes, 22 de marzo de 1996
+540505348092	lunes, 16 de febrero de 1987
+799261112488	domingo, 30 de abril de 1995
+1352537159453	sábado, 10 de noviembre de 2012
+555810324622	miércoles, 12 de agosto de 1987
+@date	es	{"timeZone":"Pacific/Wallis","weekday":"long","month":"narrow","day":"2-digit","hour12":true}
+resolved	{"weekday":"long","month":"narrow","day":"2-digit"}
+range 76931096243 77017496243	viernes, 9 de J – sábado, 10 de J
+range 2055801686071 2055802466071	viernes, 23 F
+range 69554570110 69554570111	jueves, 16 M
+range 173344161784 173430561784	lunes, 30 de J – martes, 1 de J
+range 158051695745 -99841948304255	sábado, 04 E – domingo, 19 F
+@date	de	{"timeZone":"UTC","year":"2-digit","month":"long","timeZoneName":"shortGeneric"}
+resolved	{"year":"2-digit","month":"long","minute":"numeric","timeZoneName":"shortGeneric"}
+763603200000	März 94 um GMT+0
+1598907143482	August 20 um GMT+0
+1397584801000	April 14 um GMT+0
+989855061305	Mai 01 um GMT+0
+1347062400000	September 12 um GMT+0
+@date	pt	{"timeZone":"America/Punta_Arenas","month":"2-digit","day":"2-digit"}
+resolved	{"month":"2-digit","day":"2-digit"}
+parts 1400221800000	day:16|literal:/|month:05
+parts 1480363200000	day:28|literal:/|month:11
+parts 391009861061	day:23|literal:/|month:05
+parts 311565604453	day:15|literal:/|month:11
+parts 1265819948364	day:10|literal:/|month:02
+@date	es-CO	{"timeZone":"Asia/Samarkand","weekday":"narrow","day":"2-digit","minute":"2-digit","second":"numeric"}
+resolved	{"weekday":"narrow","day":"2-digit","minute":"2-digit","second":"2-digit"}
+1723464000000	L 12, 00:00
+551401654497	M 23, 07:34
+309171265750	V 19, 54:25
+955745011826	S 15, 43:31
+411800840754	m 19, 07:20
+@date	en-US	{"timeZone":"Australia/Brisbane","month":"numeric","day":"2-digit","timeZoneName":"short"}
+resolved	{"month":"numeric","day":"2-digit","timeZoneName":"short"}
+range -35707069374603 -135707069374603	6/28, GMT+10:12:08 – 8/12, GMT+10:12:08
+range 1830667485598 1830753885598	1/05, GMT+10 – 1/06, GMT+10
+range 1578149939576 101578149939576	1/05, GMT+10 – 11/19, GMT+10
+range 199080639065 199081419065	4/23, GMT+10
+range 1409920200000 -98590079800000	9/05, GMT+10 – 10/21, GMT+10:12:08
+@date	fr-CA	{"timeZone":"America/Puerto_Rico","era":"narrow","day":"2-digit"}
+resolved	{"era":"narrow","day":"2-digit"}
+range 1700026365537 1700026366835	15 ap. J.-C.
+range 1467576001000 1471032001000	03 ap. J.-C. – 12 ap. J.-C.
+range 1841986863219 1876546863219	15 ap. J.-C. – 19 ap. J.-C.
+range 374683275582 374683275582	15 ap. J.-C.
+range 581142686160 581142687159	01 ap. J.-C.
+@date	en	{"timeZone":"Antarctica/McMurdo","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+range 276877954829 321805954829	10/11/78 – 3/14/80
+range 1616057023004 1616057023005	3/18/21
+range -72089299006056 -72089299006056	7/31/16
+range 1351907152140 1351842152140	11/3/12 – 11/2/12
+range 2063066553973 2063066563973	5/18/35
+@date	en-IN	{"timeZone":"UTC","timeStyle":"medium"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"medium"}
+2040467634556	12:33:54 PM
+562015418274	7:23:38 PM
+-984183849094	11:35:50 PM
+331364904492	5:48:24 AM
+717109667430	9:07:47 PM
+@date	de-CH	{"timeZone":"UTC","dateStyle":"long","timeStyle":"long","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"long","timeStyle":"long"}
+parts 1385553601000	day:27|literal:. |month:November|literal: |year:2013|literal: um |hour:12|literal::|minute:00|literal::|second:01|literal: |dayPeriod:PM|literal: |timeZoneName:UTC
+parts 1060753906247	day:13|literal:. |month:August|literal: |year:2003|literal: um |hour:05|literal::|minute:51|literal::|second:46|literal: |dayPeriod:AM|literal: |timeZoneName:UTC
+parts 1167296142380	day:28|literal:. |month:Dezember|literal: |year:2006|literal: um |hour:08|literal::|minute:55|literal::|second:42|literal: |dayPeriod:AM|literal: |timeZoneName:UTC
+parts 1375823306661	day:6|literal:. |month:August|literal: |year:2013|literal: um |hour:09|literal::|minute:08|literal::|second:26|literal: |dayPeriod:PM|literal: |timeZoneName:UTC
+parts 1808939390320	day:28|literal:. |month:April|literal: |year:2027|literal: um |hour:07|literal::|minute:09|literal::|second:50|literal: |dayPeriod:PM|literal: |timeZoneName:UTC
+@date	pt-BR	{"timeZone":"Indian/Christmas","weekday":"short","year":"numeric","month":"long","day":"numeric"}
+resolved	{"weekday":"short","year":"numeric","month":"long","day":"numeric"}
+1778516655396	seg., 11 de maio de 2026
+938021335418663	sex., 17 de setembro de 31694
+1588194430829	qui., 30 de abril de 2020
+1981372876144	qui., 14 de outubro de 2032
+1604356933822	ter., 3 de novembro de 2020
+@date	es-CO	{"timeZone":"Indian/Mauritius","dateStyle":"full"}
+resolved	{"dateStyle":"full"}
+1966436168841	sábado, 24 de abril de 2032
+-625048208536417	martes, 4 de enero de 17838
+1481718600000	miércoles, 14 de diciembre de 2016
+9132287106943	lunes, 23 de mayo de 2259
+665992994315	viernes, 8 de febrero de 1991
+@date	fr-CH	{"timeZone":"UTC","weekday":"short","month":"long","fractionalSecondDigits":1}
+resolved	{"weekday":"short","month":"long","minute":"numeric","second":"numeric","fractionalSecondDigits":1}
+46737736534425	jeu. (mois: janvier) à 4
+420040914827	dim. (mois: avril) à 8
+492000059526	dim. (mois: août) à 5
+902651126195	dim. (mois: août) à 1
+1579138742296	jeu. (mois: janvier) à 2
+@date	es-PE	{"timeZone":"Europe/Madrid","year":"2-digit","hour":"2-digit","minute":"2-digit","second":"2-digit","fractionalSecondDigits":2,"numberingSystem":"sora"}
+resolved	{"hourCycle":"h12","hour12":true,"year":"2-digit","hour":"2-digit","minute":"2-digit","second":"2-digit","fractionalSecondDigits":2}
+498757180271	𑃸𑃵, 𑃰𑃴:𑃳𑃹:𑃴𑃰.𑃲𑃷 p. m.
+1595074624982	𑃲𑃰, 𑃰𑃲:𑃱𑃷:𑃰𑃴.𑃹𑃸 p. m.
+844745954471	𑃹𑃶, 𑃰𑃵:𑃳𑃹:𑃱𑃴.𑃴𑃷 a. m.
+51224421911	𑃷𑃱, 𑃱𑃰:𑃰𑃰:𑃲𑃱.𑃹𑃱 p. m.
+1078257600000	𑃰𑃴, 𑃰𑃹:𑃰𑃰:𑃰𑃰.𑃰𑃰 p. m.
+@date	de-CH	{"timeZone":"UTC","dateStyle":"short","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"short","timeStyle":"long"}
+1438632000000	03.08.15, 20:00:00 UTC
+533544093744	28.11.86, 06:41:33 UTC
+538185884680	21.01.87, 00:04:44 UTC
+1807399045304	10.04.27, 23:17:25 UTC
+379630915216	11.01.82, 21:01:55 UTC
+@date	es	{"timeZone":"Africa/Juba","hour":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit"}
+rangeparts 250390896006 250390896007	c/hour:03
+rangeparts 1360138376552 1360138386552	c/hour:11
+rangeparts 1366397270055 1366400870055	s/hour:21|c/literal:–|e/hour:22
+rangeparts 2116928469201 2116932069201	s/hour:13|c/literal:–|e/hour:14
+rangeparts 707632245263 707744565263	s/day:4|s/literal:/|s/month:6|s/literal:/|s/year:1992|s/literal:, |s/hour:6|c/literal: – |e/day:5|e/literal:/|e/month:6|e/literal:/|e/year:1992|e/literal:, |e/hour:13
+@date	es-CO	{"timeZone":"UTC","weekday":"narrow","era":"short","day":"numeric","hour":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"narrow","era":"short","day":"numeric","hour":"numeric"}
+1077383112944	S 21 d.C., 5 p. m.
+929059201000	V 11 d.C., 12 a. m.
+729366481190	m 10 d.C., 5 p. m.
+942680470076	L 15 d.C., 3 p. m.
+1757804274272	S 13 d.C., 10 p. m.
+@date	en-IN	{"timeZone":"America/Winnipeg","day":"numeric","hourCycle":"h11"}
+resolved	{"day":"numeric"}
+150684546680	10
+1087311058313	15
+1798078827194	23
+-3538868196195	9
+852972794618	11
+@date	it	{"timeZone":"America/Guadeloupe","era":"short","hour":"2-digit","minute":"2-digit","fractionalSecondDigits":3,"timeZoneName":"shortOffset","numberingSystem":"bali"}
+resolved	{"hourCycle":"h23","hour12":false,"era":"short","hour":"2-digit","minute":"2-digit","second":"2-digit","fractionalSecondDigits":3,"timeZoneName":"shortOffset"}
+parts 1178416891928	era:d.C.|literal:, |hour:᭒᭒|literal::|minute:᭐᭑|literal::|second:᭓᭑|literal:,|fractionalSecond:᭙᭒᭘|literal: |timeZoneName:GMT-᭔
+parts 1866154965376	era:d.C.|literal:, |hour:᭒᭐|literal::|minute:᭒᭒|literal::|second:᭔᭕|literal:,|fractionalSecond:᭓᭗᭖|literal: |timeZoneName:GMT-᭔
+parts 1356393601000	era:d.C.|literal:, |hour:᭒᭐|literal::|minute:᭐᭐|literal::|second:᭐᭑|literal:,|fractionalSecond:᭐᭐᭐|literal: |timeZoneName:GMT-᭔
+parts 2145734205576	era:d.C.|literal:, |hour:᭑᭗|literal::|minute:᭑᭖|literal::|second:᭔᭕|literal:,|fractionalSecond:᭕᭗᭖|literal: |timeZoneName:GMT-᭔
+parts 2000570005560	era:d.C.|literal:, |hour:᭑᭓|literal::|minute:᭕᭓|literal::|second:᭒᭕|literal:,|fractionalSecond:᭕᭖᭐|literal: |timeZoneName:GMT-᭔
+@date	it	{"timeZone":"Africa/Niamey","era":"short","month":"short","dayPeriod":"long","second":"numeric","hourCycle":"h23"}
+resolved	{"era":"short","month":"numeric","dayPeriod":"long","minute":"numeric","second":"numeric"}
+637022809298	d.C. (mese: mar), 49 ├AM/PM: di sera┤
+416763072961	d.C. (mese: mar), 12 ├AM/PM: del pomeriggio┤
+546560410298	d.C. (mese: apr), 10 ├AM/PM: di sera┤
+377637384995	d.C. (mese: dic), 24 ├AM/PM: di sera┤
+1499574657233	d.C. (mese: lug), 57 ├AM/PM: di notte┤
+@date	it	{"timeZone":"UTC","year":"numeric","month":"short","day":"2-digit","fractionalSecondDigits":2}
+resolved	{"year":"numeric","month":"short","day":"2-digit","fractionalSecondDigits":2}
+-42674908763014	08 set 617, 98
+1923175538771	10 dic 2030, 77
+726230722064	05 gen 1993, 06
+792189000000	07 feb 1995, 00
+1815486042481	13 lug 2027, 48
+@date	fr-CA	{"timeZone":"Africa/Juba","year":"numeric","hour":"2-digit","minute":"2-digit","timeZoneName":"longOffset"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"numeric","hour":"2-digit","minute":"2-digit","timeZoneName":"longOffset"}
+554283810209	1987 09 h 43 UTC+02:00
+1645669251569	2022 04 h 20 UTC+02:00
+1983383539732	2032 21 h 52 UTC+02:00
+1731607200000	2024 20 h 00 UTC+02:00
+37523290685377	3159 10 h 18 UTC+02:00
+@date	en-US	{"timeZone":"Europe/Mariehamn","month":"long"}
+resolved	{"month":"long"}
+range 1527409497571 1561969497571	May – July
+range 1251435171611 1251435172610	August
+range 1768759200000 1768759200001	January
+range 278966570171 -129721033429829	November – April
+range 1897018106929 1897018107928	February
+@date	en	{"timeZone":"UTC","hour":"2-digit"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"2-digit"}
+rangeparts 65611738482928 65611688482928	s/month:2|s/literal:/|s/day:25|s/literal:/|s/year:4049|s/literal:, |s/hour:2|s/literal: |s/dayPeriod:AM|c/literal: – |e/month:2|e/literal:/|e/day:24|e/literal:/|e/year:4049|e/literal:, |e/hour:1|e/literal: |e/dayPeriod:PM
+rangeparts 992044800000 1026604800000	s/month:6|s/literal:/|s/day:9|s/literal:/|s/year:2001|s/literal:, |s/hour:12|s/literal: |s/dayPeriod:AM|c/literal: – |e/month:7|e/literal:/|e/day:14|e/literal:/|e/year:2002|e/literal:, |e/hour:12|e/literal: |e/dayPeriod:AM
+rangeparts 904305600000 904310280000	s/hour:12|c/literal: – |e/hour:1|c/literal: |c/dayPeriod:PM
+rangeparts 854609453867 854695853867	s/month:1|s/literal:/|s/day:30|s/literal:/|s/year:1997|s/literal:, |s/hour:7|s/literal: |s/dayPeriod:AM|c/literal: – |e/month:1|e/literal:/|e/day:31|e/literal:/|e/year:1997|e/literal:, |e/hour:7|e/literal: |e/dayPeriod:AM
+rangeparts 973794652892 973744652892	s/hour:6|s/literal: |s/dayPeriod:PM|c/literal: – |e/hour:4|e/literal: |e/dayPeriod:AM
+@date	en-US	{"timeZone":"America/Denver","year":"numeric","dayPeriod":"long","minute":"2-digit","fractionalSecondDigits":2,"timeZoneName":"shortOffset"}
+resolved	{"year":"numeric","minute":"2-digit","second":"2-digit","fractionalSecondDigits":2,"timeZoneName":"shortOffset"}
+range 673852968179 718780968179	1991, 22:48.17 GMT-6 – 1992, 22:48.17 GMT-6
+range 1225023765769 1225110165769	2008, 22:45.76 GMT-6 – 2008, 22:45.76 GMT-6
+range 1198509054325 1203001854325	2007, 10:54.32 GMT-7 – 2008, 10:54.32 GMT-7
+range 410822474774 410822484774	1983, 21:14.77 – 21:24.77
+range 265787064013 270279864013	1978, 44:24.01 GMT-6 – 1978, 44:24.01 GMT-6
+@date	es-419	{"timeZone":"UTC","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+rangeparts 357168868372 357186868372	s/day:26|s/literal:/|s/month:4|s/literal:/|s/year:81|c/literal:–|e/day:27|e/literal:/|e/month:4|e/literal:/|e/year:81
+rangeparts 3896600477800 3931160477800	s/day:23|s/literal:/|s/month:6|s/literal:/|s/year:93|c/literal:–|e/day:28|e/literal:/|e/month:7|e/literal:/|e/year:94
+rangeparts 388076038651 392568838651	s/day:19|s/literal:/|s/month:4|s/literal:/|s/year:82|c/literal:–|e/day:10|e/literal:/|e/month:6|e/literal:/|e/year:82
+rangeparts 462775003510138 462774938510138	s/day:4|s/literal:/|s/month:10|s/literal:/|s/year:34|c/literal:–|e/day:3|e/literal:/|e/month:10|e/literal:/|e/year:34
+rangeparts -861424854831610 -961424854831610	s/day:13|s/literal:/|s/month:7|s/literal:/|s/year:29|c/literal:–|e/day:30|e/literal:/|e/month:8|e/literal:/|e/year:98
+@date	es-CL	{"timeZone":"America/Resolute","dateStyle":"long"}
+resolved	{"dateStyle":"long"}
+-54171119009638	21 de mayo de 253
+1492473601000	17 de abril de 2017
+80654347761	22 de julio de 1972
+597158365940	3 de diciembre de 1988
+1390493187941	23 de enero de 2014
+@date	en-GB	{"timeZone":"UTC","day":"numeric","dayPeriod":"long","fractionalSecondDigits":1,"timeZoneName":"short"}
+resolved	{"day":"numeric","fractionalSecondDigits":1,"timeZoneName":"short"}
+1951951662969	9, 9 UTC
+-837480516360	18, 6 UTC
+-926932104660194	9, 8 UTC
+1876932001000	23, 0 UTC
+1173630123299	11, 2 UTC
+@date	de-AT	{"timeZone":"UTC","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"medium"}
+1518530543150	14:02:23
+684221299332	05:28:19
+165067736809	12:08:56
+683799929786	08:25:29
+1310263140365	01:59:00
+@date	es-US	{"timeZone":"UTC","weekday":"narrow","era":"long","month":"narrow","dayPeriod":"short","fractionalSecondDigits":1}
+resolved	{"era":"long","month":"narrow","dayPeriod":"short","minute":"numeric","second":"numeric","fractionalSecondDigits":1}
+564260442873	después de Cristo (mes: N), 8 ├a. m./p. m.: de la tarde┤
+1853780252078	después de Cristo (mes: S), 0 ├a. m./p. m.: de la tarde┤
+1020715200000	después de Cristo (mes: M), 0 ├a. m./p. m.: de la noche┤
+-87000013746721	antes de Cristo (mes: E), 2 ├a. m./p. m.: de la mañana┤
+1928972473719	después de Cristo (mes: F), 7 ├a. m./p. m.: de la madrugada┤
+@date	es-CL	{"timeZone":"UTC","dayPeriod":"narrow","hour":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit"}
+2009347683056	08
+1975898362861	04
+1096107939995	10
+416374015643	03
+246688152920	04
+@date	es-MX	{"timeZone":"UTC","month":"narrow","day":"2-digit"}
+resolved	{"month":"narrow","day":"2-digit"}
+range 377943343539 422871343539	23 de D de 1981 – 27 de M de 1983
+range 698719598753 698805998753	22–23 de F
+range -9695842760270 90304157239730	1 de O de 1662 – 17 de A de 4831
+range -687633792313895 -687633842313895	2–1 de O
+range 614031005094 614031605094	16-J
+@date	es-US	{"timeZone":"Antarctica/Davis","dateStyle":"short","timeStyle":"medium"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"short","timeStyle":"medium"}
+1676744810285	19/2/2023, 1:26:50 a.m.
+1733169601000	3/12/2024, 3:00:01 a.m.
+1979530670338	23/9/2032, 12:37:50 p.m.
+407323484160	28/11/1982, 4:24:44 p.m.
+1936588239131	15/5/2031, 12:10:39 p.m.
+@date	pt	{"timeZone":"Europe/Kaliningrad","weekday":"long"}
+resolved	{"weekday":"long"}
+957572972767	sábado
+838974792938	sexta-feira
+198104129455	domingo
+771792857252	quinta-feira
+1363065542501	terça-feira
+@date	es-ES	{"timeZone":"UTC","dateStyle":"full","timeStyle":"long","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"long"}
+1195960008870	domingo, 25 de noviembre de 2007, 3:06:48 a. m. UTC
+944382846358	domingo, 5 de diciembre de 1999, 8:34:06 a. m. UTC
+1243838249887	lunes, 1 de junio de 2009, 6:37:29 a. m. UTC
+2016917416977	martes, 29 de noviembre de 2033, 10:50:16 p. m. UTC
+757004631477	lunes, 27 de diciembre de 1993, 3:03:51 p. m. UTC
+@date	es-CO	{"timeZone":"UTC","timeStyle":"long","hour12":false}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"long"}
+494013146912	17:52:26 UTC
+936403200000	00:00:00 UTC
+266815402860	03:23:22 UTC
+276930040066	05:00:40 UTC
+1559363396063	04:29:56 UTC
+@date	fr-CH	{"timeZone":"Africa/Monrovia","year":"numeric","month":"2-digit","day":"2-digit","hour":"numeric","minute":"numeric","second":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"numeric","month":"2-digit","day":"2-digit","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+range 860258888292 860258888292	05.04.1997 16:48:08
+range 1706643242978 1706980202978	30.01.2024 19:34:02 – 03.02.2024 17:10:02
+range 936192414619 130936192414619	01.09.1999 13:26:54 – 16.03.6119 04:33:34
+range 1100457000000 -98899543000000	14.11.2004 18:30:00 – 31.12.1166 08:00:12
+range 1714925820629 1714925820629	05.05.2024 16:17:00
+@date	en	{"timeZone":"America/Havana","era":"long","timeZoneName":"long","numberingSystem":"adlm"}
+resolved	{"era":"long","year":"numeric","month":"numeric","day":"numeric","timeZoneName":"long"}
+parts 314277725061	month:𞥑𞥒|literal:/|day:𞥑𞥗|literal:/|year:𞥑𞥙𞥗𞥙|literal: |era:Anno Domini|literal:, |timeZoneName:Cuba Standard Time
+parts 1158585417334	month:𞥙|literal:/|day:𞥑𞥘|literal:/|year:𞥒𞥐𞥐𞥖|literal: |era:Anno Domini|literal:, |timeZoneName:Cuba Daylight Time
+parts -5268117564083	month:𞥑|literal:/|day:𞥒𞥓|literal:/|year:𞥑𞥘𞥐𞥓|literal: |era:Anno Domini|literal:, |timeZoneName:GMT-𞥐𞥕:𞥒𞥙:𞥒𞥘
+parts 83528846633	month:𞥘|literal:/|day:𞥒𞥔|literal:/|year:𞥑𞥙𞥗𞥒|literal: |era:Anno Domini|literal:, |timeZoneName:Cuba Daylight Time
+parts 34201763242	month:𞥑|literal:/|day:𞥓𞥑|literal:/|year:𞥑𞥙𞥗𞥑|literal: |era:Anno Domini|literal:, |timeZoneName:Cuba Standard Time
+@date	es-CL	{"timeZone":"UTC","dateStyle":"short","hour12":true}
+resolved	{"dateStyle":"short"}
+1051024855513	22-04-03
+164145036747	15-03-75
+1261923743706	27-12-09
+25571744156566	03-05-80
+1636785494294	13-11-21
+@date	en-GB	{"timeZone":"UTC","year":"2-digit","month":"long","day":"numeric","hour":"numeric","minute":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"2-digit","month":"long","day":"numeric","hour":"numeric","minute":"2-digit"}
+476455335710	5 February 85 at 12:42
+31916691292	5 January 71 at 9:44
+1218474491292	11 August 08 at 17:08
+1097173349572	7 October 04 at 18:22
+1050451200000	16 April 03 at 0:00
+@date	de-AT	{"timeZone":"UTC","weekday":"narrow","month":"numeric","hour":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"narrow","month":"numeric","hour":"2-digit"}
+1761145707910	M, 10, 15 Uhr
+-9866643337172	D, 5, 17 Uhr
+1312804800000	M, 8, 12 Uhr
+1351009186535	D, 10, 16 Uhr
+294999353283	D, 5, 08 Uhr
+@date	fr	{"timeZone":"America/Indiana/Winamac","weekday":"narrow","month":"long"}
+resolved	{"weekday":"narrow","month":"long"}
+range 1645408665166 1648864665166	D (mois: février) – V (mois: avril)
+range 1603385495480 1603403495480	J octobre
+range 452738608092 452997808092	D (mois: mai) – M (mois: mai)
+range -365924675837062 -465924675837062	M (mois: avril) – M (mois: juin)
+range 1313240844807 1313264244807	S août
+@date	en-US	{"timeZone":"UTC","dateStyle":"full"}
+resolved	{"dateStyle":"full"}
+-301974594057830	Saturday, October 21, 7601
+1582403260895	Saturday, February 22, 2020
+570766464719	Tuesday, February 2, 1988
+1141234069200	Wednesday, March 1, 2006
+349413413664	Tuesday, January 27, 1981
+@date	es-US	{"timeZone":"Asia/Gaza","dateStyle":"medium","timeStyle":"medium"}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"medium","timeStyle":"medium"}
+parts 1518183397193	day:9|literal: |month:feb|literal: |year:2018|literal:, |hour:3|literal::|minute:36|literal::|second:37|literal: |dayPeriod:p.m.
+parts 344588393022	day:2|literal: |month:dic|literal: |year:1980|literal:, |hour:8|literal::|minute:59|literal::|second:53|literal: |dayPeriod:a.m.
+parts 296982447217	day:31|literal: |month:may|literal: |year:1979|literal:, |hour:9|literal::|minute:07|literal::|second:27|literal: |dayPeriod:a.m.
+parts 619671755276	day:21|literal: |month:ago|literal: |year:1989|literal:, |hour:6|literal::|minute:02|literal::|second:35|literal: |dayPeriod:a.m.
+parts -14954016492639	day:16|literal: |month:feb|literal: |year:1496|literal:, |hour:4|literal::|minute:49|literal::|second:39|literal: |dayPeriod:a.m.
+@date	es	{"timeZone":"UTC","year":"2-digit","month":"short","day":"2-digit"}
+resolved	{"year":"2-digit","month":"short","day":"2-digit"}
+268159454885	01 jul 78
+1854684000000	09 oct 28
+784614141071	12 nov 94
+85552876367	17 sept 72
+1813242201657	17 jun 27
+@date	es-US	{"timeZone":"UTC","year":"2-digit"}
+resolved	{"year":"2-digit"}
+range 1108823562126 1108773562126	05
+range 1567963459697 1567964059697	19
+range 990494125718 994986925718	01
+range 1032206400000 1032206410000	02
+range 1095654798515 1095655398515	04
+@date	es-419	{"timeZone":"America/Grand_Turk","dayPeriod":"narrow","hour":"2-digit","minute":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"dayPeriod":"narrow","hour":"2-digit","minute":"2-digit"}
+662983636386	05:07 de la madrugada
+408443150012	03:25 de la madrugada
+1734647867188	05:37 de la tarde
+1835607553813	05:59 de la madrugada
+199099091196	04:18 de la madrugada
+@date	fr-CH	{"timeZone":"Europe/Samara","timeStyle":"medium"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"medium"}
+rangeparts 1501822262603 131501822262603	s/day:04|s/literal:.|s/month:08|s/literal:.|s/year:2017|s/literal: |s/hour:08|s/literal::|s/minute:51|s/literal::|s/second:02|c/literal: – |e/day:15|e/literal:.|e/month:02|e/literal:.|e/year:6137|e/literal: |e/hour:23|e/literal::|e/minute:57|e/literal::|e/second:42
+rangeparts 1006376711100 1006311711100	s/day:22|s/literal:.|s/month:11|s/literal:.|s/year:2001|s/literal: |s/hour:01|s/literal::|s/minute:05|s/literal::|s/second:11|c/literal: – |e/day:21|e/literal:.|e/month:11|e/literal:.|e/year:2001|e/literal: |e/hour:07|e/literal::|e/minute:01|e/literal::|e/second:51
+rangeparts -191041470052 129808958529948	s/day:13|s/literal:.|s/month:12|s/literal:.|s/year:1963|s/literal: |s/hour:00|s/literal::|s/minute:55|s/literal::|s/second:29|c/literal: – |e/day:25|e/literal:.|e/month:06|e/literal:.|e/year:6083|e/literal: |e/hour:16|e/literal::|e/minute:02|e/literal::|e/second:09
+rangeparts 920972918571 920972918572	c/hour:13|c/literal::|c/minute:48|c/literal::|c/second:38
+rangeparts 660961800000 660961800001	c/hour:03|c/literal::|c/minute:30|c/literal::|c/second:00
+@date	en	{"timeZone":"Atlantic/Canary","dayPeriod":"short","hour":"2-digit","fractionalSecondDigits":2}
+resolved	{"hourCycle":"h12","hour12":true,"dayPeriod":"short","hour":"2-digit","fractionalSecondDigits":2}
+parts 1787267697333	hour:12|literal: |dayPeriod:in the morning|literal: ├F14: |fractionalSecond:33|literal:┤
+parts 177501808339	hour:10|literal: |dayPeriod:in the morning|literal: ├F14: |fractionalSecond:33|literal:┤
+parts 1638865956978	hour:08|literal: |dayPeriod:in the morning|literal: ├F14: |fractionalSecond:97|literal:┤
+parts 4378719909381	hour:04|literal: |dayPeriod:in the afternoon|literal: ├F14: |fractionalSecond:38|literal:┤
+parts 1269602559051	hour:11|literal: |dayPeriod:in the morning|literal: ├F14: |fractionalSecond:05|literal:┤
+@date	es	{"timeZone":"Europe/Istanbul","weekday":"short"}
+resolved	{"weekday":"short"}
+-265138644345	lun
+1512329084345	dom
+569089368077	mié
+854929858348	lun
+1687223360261	mar
+@date	it	{"timeZone":"UTC","dateStyle":"long","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"long","timeStyle":"long"}
+460230566315	1 agosto 1984 alle ore 17:49:26 UTC
+996796800000	3 agosto 2001 alle ore 00:00:00 UTC
+659484176713	24 novembre 1990 alle ore 22:02:56 UTC
+1256522836662	26 ottobre 2009 alle ore 02:07:16 UTC
+918277354613	6 febbraio 1999 alle ore 05:02:34 UTC
+@date	de	{"timeZone":"Europe/Vilnius"}
+resolved	{"year":"numeric","month":"numeric","day":"numeric"}
+parts 867210565060	day:25|literal:.|month:6|literal:.|year:1997
+parts 1656512084906	day:29|literal:.|month:6|literal:.|year:2022
+parts -957891218634411	day:21|literal:.|month:8|literal:.|year:28386
+parts 1433466046583	day:5|literal:.|month:6|literal:.|year:2015
+parts 1449748800000	day:10|literal:.|month:12|literal:.|year:2015
+@date	es-CL	{"timeZone":"UTC","hour":"2-digit","minute":"numeric"}
+resolved	{"hourCycle":"h23","hour12":false,"hour":"2-digit","minute":"2-digit"}
+3898860446138	16:47
+244420749954	22:39
+1135102553339	18:15
+1006563641522	01:00
+1923927644402	16:20
+@date	es-AR	{"timeZone":"Australia/Melbourne","month":"narrow"}
+resolved	{"month":"narrow"}
+1013881006116	F
+327004591745	M
+1709297250233	M
+1568918613791	S
+661381179014	D
+@date	pt	{"timeZone":"Africa/Bujumbura","weekday":"short","era":"long","month":"short","dayPeriod":"narrow","timeZoneName":"longGeneric"}
+resolved	{"weekday":"short","month":"numeric","dayPeriod":"narrow","timeZoneName":"longGeneric"}
+56638520880933	sáb., out., Horário da África Central ├AM/PM: meio-dia┤
+1936034353323	qui., mai., Horário da África Central ├AM/PM: da noite┤
+320647106606	sex., fev., Horário da África Central ├AM/PM: da manhã┤
+688327903948	qui., out., Horário da África Central ├AM/PM: da noite┤
+845726400000	sáb., out., Horário da África Central ├AM/PM: da tarde┤
+@date	de-AT	{"timeZone":"UTC","second":"2-digit","timeZoneName":"longGeneric"}
+resolved	{"second":"numeric","timeZoneName":"longGeneric"}
+32613227324	47 GMT+00:00
+2007974379565	39 GMT+00:00
+531330267730	27 GMT+00:00
+615967258044	58 GMT+00:00
+2049419425704	25 GMT+00:00
+@date	es-CL	{"timeZone":"America/Punta_Arenas","weekday":"long","era":"short","month":"short","minute":"numeric","fractionalSecondDigits":3,"hourCycle":"h23","numberingSystem":"mymrpao"}
+resolved	{"era":"short","month":"short","minute":"2-digit","second":"2-digit","fractionalSecondDigits":3}
+578343371621200	d.C. (mes: dic.), 𑛓𑛓:𑛔𑛑,𑛒𑛐𑛐
+1293536445596	d.C. (mes: dic.), 𑛔𑛐:𑛔𑛕,𑛕𑛙𑛖
+2010552131598	d.C. (mes: sept.), 𑛔𑛒:𑛑𑛑,𑛕𑛙𑛘
+1280322002853	d.C. (mes: jul.), 𑛐𑛐:𑛐𑛒,𑛘𑛕𑛓
+1015787875058	d.C. (mes: mar.), 𑛑𑛗:𑛕𑛕,𑛐𑛕𑛘
+@date	pt-PT	{"timeZone":"Asia/Yakutsk","timeStyle":"full","hourCycle":"h24"}
+resolved	{"hourCycle":"h24","hour12":false,"timeStyle":"full"}
+rangeparts 1918798300880 1918802980880	s/hour:16|s/literal::|s/minute:31|s/literal::|s/second:40|s/literal: |s/timeZoneName:Hora padrão de Yakutsk|c/literal: – |e/hour:17|e/literal::|e/minute:49|e/literal::|e/second:40|e/literal: |e/timeZoneName:Hora padrão de Yakutsk
+rangeparts 984219621171 984219621171	c/hour:19|c/literal::|c/minute:20|c/literal::|c/second:21|c/literal: |c/timeZoneName:Hora padrão de Yakutsk
+rangeparts 1672242857916 1672355177916	s/day:29|s/literal:/|s/month:12|s/literal:/|s/year:2022|s/literal:, |s/hour:24|s/literal::|s/minute:54|s/literal::|s/second:17|s/literal: |s/timeZoneName:Hora padrão de Yakutsk|c/literal: – |e/day:30|e/literal:/|e/month:12|e/literal:/|e/year:2022|e/literal:, |e/hour:08|e/literal::|e/minute:06|e/literal::|e/second:17|e/literal: |e/timeZoneName:Hora padrão de Yakutsk
+@date	es-CL	{"timeZone":"Pacific/Fakaofo","hour":"numeric","hourCycle":"h12"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"numeric"}
+range 54966378618 54966378618	5 p. m.
+range 1216126167622 1216129767622	1–2 a. m.
+range 1687632623889 1722192623889	25-06-2023, 7 a. m. a el 29-07-2024, 7 a. m.
+range 749536878611 749536878611	5 p. m.
+range 1179971582859 1224899582859	23-05-2007, 2 p. m. a el 24-10-2008, 2 p. m.
+@date	en-US	{"timeZone":"America/Regina","year":"2-digit","month":"short","day":"numeric"}
+resolved	{"year":"2-digit","month":"short","day":"numeric"}
+35530837342379	Dec 5, ’95
+380422435771	Jan 20, ’82
+1674757800000	Jan 26, ’23
+476496836957	Feb 5, ’85
+1933119324252	Apr 4, ’31
+@date	es-US	{"timeZone":"America/Nome","hour":"numeric","minute":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"hour":"numeric","minute":"2-digit"}
+999475200000	4:00 p.m.
+1153180800000	4:00 p.m.
+915604087117	9:28 p.m.
+165318379693	11:46 p.m.
+135074795900	10:46 p.m.
+@date	fr-CA	{"timeZone":"America/Campo_Grande","second":"numeric","fractionalSecondDigits":1}
+resolved	{"second":"numeric","fractionalSecondDigits":1}
+-9063787495835	36,1
+979513050990	30,9
+1504200324066	24,0
+1786997273866	53,8
+1792813232245	32,2
+@date	de-CH	{"timeZone":"Asia/Manila","dateStyle":"long","timeStyle":"long"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"long","timeStyle":"long"}
+35596702029531	6. Januar 3098 um 04:47:09 GMT+8
+591664394869	1. Oktober 1988 um 07:13:14 GMT+8
+643490307818	24. Mai 1990 um 04:18:27 GMT+9
+1735608903102	31. Dezember 2024 um 09:35:03 GMT+8
+1102370912408	7. Dezember 2004 um 06:08:32 GMT+8
+@date	es-419	{"timeZone":"UTC","timeStyle":"short"}
+resolved	{"hourCycle":"h12","hour12":true,"timeStyle":"short"}
+rangeparts 583405455984 583405455985	c/hour:9|c/literal::|c/minute:04|c/literal: |c/dayPeriod:a.m.
+rangeparts 204876391783 -99795123608217	s/day:29|s/literal:/|s/month:6|s/literal:/|s/year:1976|s/literal: |s/era:d.C.|s/literal:, |s/hour:6|s/literal::|s/minute:06|s/literal: |s/dayPeriod:a.m.|c/literal: – |e/day:14|e/literal:/|e/month:8|e/literal:/|e/year:1194|e/literal: |e/era:a.C.|e/literal:, |e/hour:8|e/literal::|e/minute:19|e/literal: |e/dayPeriod:p.m.
+rangeparts 1453291510144 -98546708489856	s/day:20|s/literal:/|s/month:1|s/literal:/|s/year:2016|s/literal: |s/era:d.C.|s/literal:, |s/hour:12|s/literal::|s/minute:05|s/literal: |s/dayPeriod:p.m.|c/literal: – |e/day:7|e/literal:/|e/month:3|e/literal:/|e/year:1154|e/literal: |e/era:a.C.|e/literal:, |e/hour:2|e/literal::|e/minute:18|e/literal: |e/dayPeriod:a.m.
+rangeparts 89496616590329 89496616591328	c/hour:11|c/literal::|c/minute:16|c/literal: |c/dayPeriod:a.m.
+rangeparts 510356580375 510291580375	s/hour:9|s/literal::|s/minute:43|s/literal: |s/dayPeriod:p.m.|c/literal: – |e/hour:3|e/literal::|e/minute:39|e/literal: |e/dayPeriod:a.m.
+@date	fr-CA	{"timeZone":"America/Hermosillo","year":"2-digit","minute":"numeric","second":"numeric"}
+resolved	{"year":"2-digit","minute":"2-digit","second":"2-digit"}
+range 711309601000 711310201000	92, 00 min 01 s – 10 min 01 s
+range 974664001000 974923201000	00 00 min 01 s – 00 00 min 01 s
+range 913036987095 913149307095	98 23 min 07 s – 98 35 min 07 s
+range 371717111592 371717121592	81, 45 min 11 s – 45 min 21 s
+range 1224765000000 101224765000000	08 30 min 00 s – 77 16 min 40 s
+@date	it	{"timeZone":"America/Chicago","year":"2-digit","month":"narrow","day":"numeric","hour12":false}
+resolved	{"year":"2-digit","month":"narrow","day":"numeric"}
+774134965036	13 L 94
+1840201792806	24 A 28
+1647943981350	22 M 22
+579150301187481	18 L 22
+1214831163763	30 G 08
+@date	it	{"timeZone":"UTC","dateStyle":"long"}
+resolved	{"dateStyle":"long"}
+range 1616953924879 1616953925878	28 marzo 2021
+range 1902454989116 1902791949116	15–19 aprile 2030
+range 1645584543275 1645519543275	23–22 febbraio 2022
+range 296522113029 299978113029	25 maggio – 04 luglio 1979
+range 629218774394 100629218774394	09 dicembre 1989 – 25 ottobre 5158
+@date	en-AU	{"timeZone":"Antarctica/Vostok","dateStyle":"full","timeStyle":"short","hour12":true}
+resolved	{"hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"short"}
+range 13997802435565 13997802445565	Sunday, 28 July 2413 at 7:27 pm
+range 280880313558 280880313558	Sunday, 26 November 1978 at 5:18 am
+range 1478530778241 1478531378241	Monday 7 November 2016, 9:59 – 10:09 pm
+range 764407725979 798967725979	Wednesday 23 March 1994 at 7:28 am – Thursday 27 April 1995 at 2:28 pm
+range 792416440042 -99207583559958	Friday 10 February 1995 AD at 6:40 pm – Saturday 28 March 1175 BC at 1:54 am
+@date	es-AR	{"timeZone":"UTC","weekday":"short","era":"narrow","year":"numeric","hour":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"short","era":"narrow","year":"numeric","hour":"2-digit"}
+1637579702201	lun, 2021 d.C., 11
+1637733600000	mié, 2021 d.C., 06
+710009911995	mié, 1992 d.C., 16
+-3595338006044	sáb, 1856 d.C., 06
+1132020622531	mar, 2005 d.C., 02
+@date	es-CL	{"timeZone":"UTC","year":"numeric","month":"long","day":"numeric","hour":"numeric","minute":"numeric","second":"2-digit"}
+resolved	{"hourCycle":"h23","hour12":false,"year":"numeric","month":"long","day":"numeric","hour":"2-digit","minute":"2-digit","second":"2-digit"}
+range 1308447902211 1308447903509	19 de junio de 2011, 01:45:02 a el 01:45:03
+range 878700544788 883193344788	5 de noviembre de 1997 a las 03:29:04 a el 27 de diciembre de 1997 a las 03:29:04
+range 1962663758333 1997223758333	12 de marzo de 2032 a las 00:22:38 a el 16 de abril de 2033 a las 00:22:38
+range 1487799741071 1491255741071	22 de febrero de 2017 a las 21:42:21 a el 3 de abril de 2017 a las 21:42:21
+range 817990523478 818327483478	3 de diciembre de 1995 a las 11:35:23 a el 7 de diciembre de 1995 a las 09:11:23
+@date	pt-BR	{"timeZone":"Africa/Blantyre","dateStyle":"short"}
+resolved	{"dateStyle":"short"}
+rangeparts 1510287416776 1510291016776	c/day:10|c/literal:/|c/month:11|c/literal:/|c/year:2017
+rangeparts 1956958745627 1956959345627	c/day:06|c/literal:/|c/month:01|c/literal:/|c/year:2032
+rangeparts 1586687190119 1586637190119	s/day:12|s/literal:/|s/month:04|s/literal:/|s/year:2020|c/literal: – |e/day:11|e/literal:/|e/month:04|e/literal:/|e/year:2020
+rangeparts 741584163864 745040163864	s/day:02|s/literal:/|s/month:07|s/literal:/|s/year:1993|c/literal: – |e/day:11|e/literal:/|e/month:08|e/literal:/|e/year:1993
+rangeparts 1156365000000 1190925000000	s/day:23|s/literal:/|s/month:08|s/literal:/|s/year:2006|c/literal: – |e/day:27|e/literal:/|e/month:09|e/literal:/|e/year:2007
+@date	de-AT	{"timeZone":"America/Guadeloupe","weekday":"narrow","day":"2-digit","hour":"numeric","timeZoneName":"short","hourCycle":"h23"}
+resolved	{"hourCycle":"h23","hour12":false,"weekday":"narrow","day":"2-digit","hour":"2-digit","timeZoneName":"short"}
+range 1013727476585 1013727476585	D, 14., 18 Uhr GMT-4
+range 1224784800000 1224897120000	D, 23., 14 Uhr GMT-4 – F, 24., 21 Uhr GMT-4
+range 285368378641 285627578641	D, 16., 16 Uhr GMT-4 – F, 19., 16 Uhr GMT-4
+range 81937460990355 81982388990355	M, 30.6.4566, 01 Uhr GMT-4 – M, 02.12.4567, 01 Uhr GMT-4
+range 365089491471 365426451471	M, 27., 09 Uhr GMT-4 – F, 31., 07 Uhr GMT-4
+@date	es-AR	{"timeZone":"Australia/Lord_Howe","era":"narrow","year":"numeric","day":"2-digit","minute":"2-digit","second":"numeric","fractionalSecondDigits":3,"hour12":true}
+resolved	{"era":"narrow","year":"numeric","day":"2-digit","minute":"2-digit","second":"2-digit","fractionalSecondDigits":3}
+rangeparts 769802401000 770061601000	s/year:1994|s/literal: |s/era:d.C.|s/literal: (día: |s/day:25|s/literal:), |s/minute:30|s/literal::|s/second:01|s/literal:,|s/fractionalSecond:000|c/literal: a el |e/year:1994|e/literal: |e/era:d.C.|e/literal: (día: |e/day:28|e/literal:), |e/minute:30|e/literal::|e/second:01|e/literal:,|e/fractionalSecond:000
+rangeparts 470648615899 474104615899	s/year:1984|s/literal: |s/era:d.C.|s/literal: (día: |s/day:30|s/literal:), |s/minute:13|s/literal::|s/second:35|s/literal:,|s/fractionalSecond:899|c/literal: a el |e/year:1985|e/literal: |e/era:d.C.|e/literal: (día: |e/day:09|e/literal:), |e/minute:13|e/literal::|e/second:35|e/literal:,|e/fractionalSecond:899
+rangeparts 841213373273 841214153273	c/year:1996|c/literal: |c/era:d.C.|c/literal: (día: |c/day:28|c/literal:), |s/minute:52|s/literal::|s/second:53|s/literal:,|s/fractionalSecond:273|c/literal: a el |e/minute:05|e/literal::|e/second:53|e/literal:,|e/fractionalSecond:273
+rangeparts 1206454988605 1206714188605	s/year:2008|s/literal: |s/era:d.C.|s/literal: (día: |s/day:26|s/literal:), |s/minute:23|s/literal::|s/second:08|s/literal:,|s/fractionalSecond:605|c/literal: a el |e/year:2008|e/literal: |e/era:d.C.|e/literal: (día: |e/day:29|e/literal:), |e/minute:23|e/literal::|e/second:08|e/literal:,|e/fractionalSecond:605
+rangeparts 1188555743130 131188555743130	s/year:2007|s/literal: |s/era:d.C.|s/literal: (día: |s/day:31|s/literal:), |s/minute:52|s/literal::|s/second:23|s/literal:,|s/fractionalSecond:130|c/literal: a el |e/year:6127|e/literal: |e/era:d.C.|e/literal: (día: |e/day:15|e/literal:), |e/minute:29|e/literal::|e/second:03|e/literal:,|e/fractionalSecond:130
+@date	es-AR	{"timeZone":"UTC","day":"2-digit","hourCycle":"h24"}
+resolved	{"day":"2-digit"}
+1287834277905	23
+1765400267288	10
+848410721599	19
+1861691269189	29
+1397845246413	18
+@date	es-ES	{"timeZone":"UTC","timeStyle":"short","numberingSystem":"newa"}
+resolved	{"hourCycle":"h23","hour12":false,"timeStyle":"short"}
+parts 262994049500	hour:𑑒𑑑|literal::|minute:𑑕𑑔
+parts -577111293147	hour:𑑑𑑑|literal::|minute:𑑑𑑘
+parts 55368604586	hour:𑑒𑑐|literal::|minute:𑑑𑑐
+parts 1946228206707	hour:𑑑𑑘|literal::|minute:𑑕𑑖
+parts 1291043108582	hour:𑑑𑑕|literal::|minute:𑑐𑑕
+@date	es-US	{"timeZone":"UTC","year":"numeric"}
+resolved	{"year":"numeric"}
+522002752597	1986
+51539145529	1971
+1128112735541	2005
+-8103665244700	1713
+2070151600074	2035
+@date	es-CO	{"timeZone":"America/Antigua","era":"long","year":"2-digit","dayPeriod":"short","hour":"numeric","second":"2-digit","timeZoneName":"short","hourCycle":"h12"}
+resolved	{"hourCycle":"h12","hour12":true,"era":"long","year":"2-digit","day":"numeric","dayPeriod":"short","hour":"numeric","second":"numeric","timeZoneName":"short"}
+range 216104457792 250664457792	76 después de Cristo, 1 de la mañana GMT-4 (segundo: 57) al 77 después de Cristo, 1 de la mañana GMT-4 (segundo: 57)
+range -1721125613526 -1721122013526	15 después de Cristo, 9 de la mañana GMT-4 (segundo: 6) al 10 de la mañana GMT-4 (segundo: 6)
+range 1281312000000 1326240000000	10 después de Cristo, 8 de la noche GMT-4 (segundo: 0) al 12 después de Cristo, 8 de la noche GMT-4 (segundo: 0)
+range 1118731242023 1118817642023	05 después de Cristo, 2 de la mañana GMT-4 (segundo: 42) al 05 después de Cristo, 2 de la mañana GMT-4 (segundo: 42)
+range 287375172585 287325172585	79 después de Cristo, 10 de la noche GMT-4 (segundo: 12) al 8 de la mañana GMT-4 (segundo: 52)
+@date	pt-BR	{"timeZone":"Asia/Dushanbe","dateStyle":"long","timeStyle":"short"}
+resolved	{"hourCycle":"h23","hour12":false,"dateStyle":"long","timeStyle":"short"}
+range 461575166312 461525166312	17 de agosto de 1984 14:19 – 00:26
+range 953510400000 100953510400000	20 de março de 2000 às 05:00 – 2 de fevereiro de 5169 às 14:46
+range 1620907200000 1620907200001	13 de maio de 2021 às 17:00
+range 227247458248 227251058248	15 de março de 1977 10:17 – 11:17
+range 1376308800000 1376395200000	12 de agosto de 2013 às 17:00 – 13 de agosto de 2013 às 17:00
+@date	es-CL	{"timeZone":"UTC","dateStyle":"long","hourCycle":"h11","numberingSystem":"tnsa"}
+resolved	{"dateStyle":"long"}
+rangeparts 1339374432562 1339374432562	c/day:𖫁𖫁|c/literal: de |c/month:junio|c/literal: de |c/year:𖫂𖫀𖫁𖫂
+rangeparts 1989962510715 131989962510715	s/day:𖫂𖫁|s/literal: de |s/month:enero|s/literal: de |s/year:𖫂𖫀𖫃𖫃|c/literal: – |e/day:𖫅|e/literal: de |e/month:agosto|e/literal: de |e/year:𖫆𖫁𖫅𖫂
+rangeparts 1350864000000 1350864001298	c/day:𖫂𖫂|c/literal: de |c/month:octubre|c/literal: de |c/year:𖫂𖫀𖫁𖫂
+rangeparts 1463859540171 1463859540171	c/day:𖫂𖫁|c/literal: de |c/month:mayo|c/literal: de |c/year:𖫂𖫀𖫁𖫆
+rangeparts 1491422401000 1491759361000	s/day:𖫅|c/literal:–|e/day:𖫉|c/literal: de |c/month:abril|c/literal: de |c/year:𖫂𖫀𖫁𖫇
+@date	en	{"timeZone":"Africa/Monrovia","weekday":"short","era":"narrow","day":"2-digit","dayPeriod":"long","hour":"numeric"}
+resolved	{"hourCycle":"h12","hour12":true,"weekday":"short","era":"narrow","day":"2-digit","dayPeriod":"long","hour":"numeric"}
+381929810823	07 Sun A, 11 in the morning
+1729317600000	19 Sat A, 6 in the morning
+213614553009	08 Fri A, 9 in the morning
+1745110334363	20 Sun A, 12 in the morning
+240728523196	18 Thu A, 5 in the morning

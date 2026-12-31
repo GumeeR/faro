@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Los atributos de SVG como objetos</title><script src="../registro.js"></script>
+<svg id=s width=200 height=50% viewBox="0 0 50 25" preserveAspectRatio="xMinYMax slice"><g id=g transform="translate(3,4) rotate(90)"></g><rect id=r x=1cm y=50% width=2em height=4 style="font-size:20px"/><polygon id=p points="1,2 3,4 5 6"/><text id=t x="1 2 3" rotate="4 5">a</text>
+<linearGradient id=l x1=".2" gradientUnits=userSpaceOnUse gradientTransform="scale(2)"><stop id=o offset="25%"/></linearGradient><a id=a href="x" class="uno dos"></a><marker id=m orient=45deg /><filter id=f><feGaussianBlur id=b stdDeviation="2 3"/><feColorMatrix id=c type=saturate values=".5"/></filter></svg>
+<script>
+const ver1 = (o) => `${o.unitType} ${+o.value.toFixed(3)} ${+o.valueInSpecifiedUnits.toFixed(4)} ${o.valueAsString}`;
+prueba('longitudes', () => { for (const x of [s.width, s.height, r.x, r.y, r.width, r.rx, l.x1, l.x2]) log(ver1(x.baseVal)); });
+prueba('cambiarlas', () => {
+  r.width.baseVal.value = 10; log(r.getAttribute('width')); r.width.baseVal.valueAsString = '3mm'; log(r.getAttribute('width')); r.width.baseVal.newValueSpecifiedUnits(5, 7); log(r.getAttribute('width'));
+  r.width.baseVal.convertToSpecifiedUnits(9); log(r.getAttribute('width')); log(lanza(() => { r.width.baseVal.valueAsString = 'zz'; }), lanza(() => r.width.baseVal.newValueSpecifiedUnits(0, 1)), lanza(() => { r.width.baseVal.value = 'x'; }));
+});
+prueba('el mismo objeto', () => log(r.x === r.x, r.x.baseVal === r.x.baseVal, g.transform.baseVal === g.transform.baseVal));
+prueba('transformaciones', () => {
+  const b = g.transform.baseVal; log(b.numberOfItems, b.length, b[0].type, b[1].type, b[1].angle, b[0].matrix.e, b[0].matrix.f);
+  b.getItem(0).setTranslate(5, 6); log(g.getAttribute('transform')); const n = s.createSVGTransform(); log(n.type, n.angle); n.setRotate(10, 1, 2); b.appendItem(n); log(g.getAttribute('transform'));
+  b[0].matrix.e = 8; log(g.getAttribute('transform')); b.removeItem(1); log(g.getAttribute('transform')); n.setScale(2, 3); log(g.getAttribute('transform')); const u = b.consolidate(); log(u.type, b.length, u.matrix.a, u.matrix.d, u.matrix.e);
+  b.clear(); log(g.getAttribute('transform'), b.consolidate()); g.setAttribute('transform', 'skewX(45) matrix(1 2 3 4 5 6)'); log(b.length, b[0].type, +b[0].matrix.c.toFixed(3), b[1].matrix.d); g.setAttribute('transform', 'nada(3)'); log(b.length);
+  log(lanza(() => b.getItem(0)), lanza(() => b.appendItem({})), lanza(() => new SVGTransform()));
+});
+prueba('matrices', () => {
+  const m = s.createSVGMatrix().translate(3, 4).scale(2).rotate(90); log(['a', 'b', 'c', 'd', 'e', 'f'].map((k) => +m[k].toFixed(3))); const i = m.inverse().multiply(m); log(['a', 'b', 'c', 'd', 'e', 'f'].map((k) => +i[k].toFixed(3) + 0));
+  log(lanza(() => s.createSVGMatrix().scale(0).inverse()), s.createSVGMatrix().flipX().a, +s.createSVGMatrix().skewX(45).c.toFixed(3));
+});
+prueba('puntos', () => { const l = p.points; log(l.numberOfItems, l[1].x, l.getItem(2).y); l[0].x = 9; log(p.getAttribute('points')); const n = s.createSVGPoint(); n.x = 7; l.insertItemBefore(n, 1); log(p.getAttribute('points')); l.replaceItem(n, 0); l.removeItem(3); log(p.getAttribute('points'), [...l].map((q) => q.x)); });
+prueba('listas de números', () => { log(t.x.baseVal.length, t.x.baseVal[1].value, t.rotate.baseVal[1].value, c.values.baseVal[0].value); });
+prueba('enumeraciones', () => {
+  log(l.gradientUnits.baseVal, l.spreadMethod.baseVal, c.type.baseVal, SVGFEColorMatrixElement.SVG_FECOLORMATRIX_TYPE_SATURATE, m.orientType.baseVal, m.orientAngle.baseVal.value, m.markerUnits.baseVal);
+  l.spreadMethod.baseVal = 3; log(l.getAttribute('spreadMethod'), lanza(() => { l.spreadMethod.baseVal = 0; })); log(b.stdDeviationX.baseVal, b.stdDeviationY.baseVal);
+});
+prueba('textos', () => { log(a.href.baseVal, a.className.baseVal, s.className.baseVal, b.in1.baseVal, +o.offset.baseVal.toFixed(3)); a.className.baseVal = 'tres'; log(a.getAttribute('class')); });
+prueba('ventana y encaje', () => { const v = s.viewBox.baseVal; log(v.x, v.y, v.width, v.height, s.preserveAspectRatio.baseVal.align, s.preserveAspectRatio.baseVal.meetOrSlice); v.width = 60; log(s.getAttribute('viewBox')); s.preserveAspectRatio.baseVal.align = 1; log(s.getAttribute('preserveAspectRatio')); });
+prueba('clases', () => log([SVGTextElement, SVGPolygonElement, SVGLinearGradientElement, SVGFEFloodElement].map((x) => Object.getPrototypeOf(x).name), Object.prototype.toString.call(s.createSVGPoint()), t instanceof SVGTextContentElement));
+</script>

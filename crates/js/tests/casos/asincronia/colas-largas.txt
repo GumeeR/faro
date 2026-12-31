@@ -1,0 +1,11 @@
+recursión 500
+encadenadas 2001
+a0,b1,a2,b3,a4,b5
+<33><11><22>
+[ [ 1, 4, 9, 16, 25 ], 2 ]
+reintento 1 fallo 1
+reintento 2 fallo 2
+logrado
+reintento 1 siempre
+siempre
+cadena 5000

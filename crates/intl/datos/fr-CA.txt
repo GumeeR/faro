@@ -1,0 +1,416 @@
+[symbols]
+latn	,| |-|+|%|E|∞|NaN|≈
+[compact]
+long/decimal	0 mille||0 mille;00 mille;=;0 millions|0 million;00 millions|00 million;000 millions|000 million;0 milliards|0 milliard;00 milliards|00 milliard;000 milliards|000 milliard;0 billions|0 billion;00 billions|00 billion;000 billions|000 billion
+short/currency	0 k ¤;=;=;0 M ¤;=;=;0 G ¤;=;=;0 T ¤;=;=
+short/decimal	0 k;=;=;0 M;=;=;0 G;=;=;0 T;=;=
+[number]
+currency-unit	{0} {1}
+[currency]
+AFN	|؋||afghanis afghans|afghani afghan
+ARS	|$||pesos argentins|peso argentin
+AUD	$ AU|$||dollars australiens|dollar australien
+AZN	|₼||manats azerbaïdjanais|manat azerbaïdjanais
+BMD	|$||dollars bermudiens|dollar bermudien
+BND	|$||dollars brunéiens|dollar brunéien
+BYN	|Br||roubles biélorusses|rouble biélorusse
+BZD	|$||dollars bélizéens|dollar bélizéen
+CAD	$|$||dollars canadiens|dollar canadien
+CLP	|$||pesos chiliens|peso chilien
+CNY	CN¥|¥||yuans renminbi chinois|yuan renminbi chinois
+COP	|$||pesos colombiens|peso colombien
+CVE	|||escudos cap-verdiens|escudo cap-verdien
+FJD	|$||dollars fidjiens|dollar fidjien
+FKP	|£||livres des îles Malouines|livre des îles Malouines
+GBP	£|£||livres sterling|livre sterling
+GEL	|GEL||lari géorgiens|lari géorgien
+GIP	|£||livres de Gibraltar|livre de Gibraltar
+GYD	|$|dollar du Guyana|dollars guyaniens|dollar guyanien
+HKD	$ HK|$||dollars de Hong Kong|dollar de Hong Kong
+ILS	|₪||nouveaux shekels israéliens|nouveau shekel israélien
+INR	|₹||roupies indiennes|roupie indienne
+IRR	|||rials iraniens|rial iranien
+JPY	¥|¥||yens japonais|yen japonais
+KMF	|CF||francs comoriens|franc comorien
+KRW	|₩||wons sud-coréens|won sud-coréen
+LBP	|£L||livres libanaises|livre libanaise
+MXN	|$||pesos mexicains|peso mexicain
+NAD	|$||dollars namibiens|dollar namibien
+NIO	|C$||córdobas oro nicaraguayens|córdoba oro nicaraguayen
+NZD	$ NZ|$||dollars néo-zélandais|dollar néo-zélandais
+OMR	|||rials omanis|rial omanais
+PEN	|||nouveaux sols péruviens|nouveau sol péruvien
+PGK	|||kinas papou-néo-guinéens|kina papou-néo-guinéen
+QAR	|||riyals du Qatar|riyal du Qatar
+SAR	|||rials saoudiens|rial saoudien
+SBD	|$||dollars des îles Salomon|dollar des îles Salomon
+SGD	$ SG|$||dollars de Singapour|dollar de Singapour
+SRD	|$||dollars du Suriname|dollar du Suriname
+TOP	|$T||pa’angas|pa’anga
+TTD	|$||dollars de Trinité-et-Tobago|dollar de Trinité-et-Tobago
+USD	$ US|$||dollars des États-Unis|dollar des États-Unis
+UYU	|$||pesos uruguayens|peso uruguayen
+VND	|₫||dôngs vietnamiens|dông vietnamien
+VUV	|||vatus|vatu
+WST	|||talas|tala
+XAF	|||francs CFA (BEAC)|franc CFA (BEAC)
+XOF	|||francs CFA (BCEAO)|franc CFA (BCEAO)
+XPF	|||francs CFP|franc CFP
+XXX	¤||Devise inconnue|(devise inconnue)
+YER	|||rials yéménites|rial yéménite
+ZMW	|ZK||kwachas zambiens|kwacha zambien
+[unit]
+acre/long	|{0} acres|{0} acre
+acre/short	|{0} ac
+bit/short	|{0} bit
+byte/short	|{0} o
+celsius/short	|{0} °C
+centimeter/short	{0}/cm|{0} cm
+day/short	{0}/j|{0} j
+fahrenheit/short	|{0} °F
+fluid-ounce/long	|{0} onces liquides|{0} once liquide
+fluid-ounce/narrow	|{0}oz liq.
+fluid-ounce/short	|{0} oz liq.
+foot/long	{0} par pied|{0} pieds|{0} pied
+foot/narrow	{0}/pi|{0}pi
+foot/short	{0}/pi|{0} pi
+gallon/long	{0} par gallon|{0} gallons|{0} gallon
+gallon/short	{0}/gal|{0} gal
+gigabit/narrow	|{0}Gb
+gigabit/short	|{0} Gb
+gigabyte/short	|{0} Go
+gram/long	{0} par gramme|{0} grammes|{0} gramme
+gram/short	{0}/g|{0} g
+hectare/short	|{0} ha
+hour/short	{0}/h|{0} h
+inch/narrow	{0}/po|{0}po
+inch/short	{0}/po|{0} po
+kilobit/narrow	|{0}kb
+kilobit/short	|{0} kb
+kilobyte/short	|{0} ko
+kilogram/short	{0}/kg|{0} kg
+kilometer-per-hour/long	|{0} kilomètres par heure|{0} kilomètre par heure
+kilometer-per-hour/short	|{0} km/h
+kilometer/short	{0}/km|{0} km
+liter-per-kilometer/long	|{0} litres au kilomètre|{0} litre au kilomètre
+liter-per-kilometer/short	|{0} l/km
+liter/short	{0}/l|{0} l
+megabit/narrow	|{0}Mb
+megabit/short	|{0} Mb
+megabyte/short	|{0} Mo
+meter-per-second/long	|{0} mètres par seconde|{0} mètre par seconde
+meter-per-second/short	|{0} m/s
+meter/short	{0}/m|{0} m
+microsecond/short	|{0} μs
+mile-per-gallon/long	|{0} milles au gallon|{0} mille au gallon
+mile-per-gallon/short	|{0} mi/gal
+mile-per-hour/long	|{0} milles à l’heure|{0} mille à l’heure
+mile-per-hour/short	|{0} mi/h
+mile-scandinavian/narrow	|{0}smi
+mile-scandinavian/short	|{0} smi
+mile/long	|{0} milles|{0} mille
+mile/short	|{0} mi
+milliliter/long	|{0} millilitres|{0} millilitre
+milliliter/short	|{0} ml
+millimeter/short	|{0} mm
+millisecond/short	|{0} ms
+minute/long	{0} par minute|{0} minutes|{0} minute
+minute/narrow	{0}/m|{0}m
+month/narrow	{0}/m.|{0}m
+month/short	{0}/m.|{0} m.
+nanosecond/short	|{0} ns
+ounce/long	{0} par once|{0} onces|{0} once
+ounce/short	{0}/oz|{0} oz
+percent/narrow	|{0}%
+percent/short	|{0} %
+petabyte/short	|{0} Po
+pound/short	{0}/lb|{0} lb
+second/long	{0} à la seconde|{0} secondes|{0} seconde
+second/short	{0}/s|{0} s
+stone/long	|{0} stone
+stone/narrow	|{0}st
+terabit/narrow	|{0}Tb
+terabit/short	|{0} Tb
+terabyte/short	|{0} To
+week/narrow	{0}/sem|{0}sem
+week/short	{0}/sem.|{0} sem.
+yard/long	|{0} verges|{0} verge
+yard/narrow	|{0}vg
+yard/short	|{0} vg
+year/long	{0} par an|{0} ans|{0} an
+[calendar]
+ampm/abbreviated	a.m.|p.m.
+ampm/narrow	a|p
+ampm/wide	a.m.|p.m.
+month/format/abbreviated	janv.|févr.|mars|avr.|mai|juin|juill.|août|sept.|oct.|nov.|déc.
+month/stand-alone/abbreviated	janv.|févr.|mars|avr.|mai|juin|juill.|août|sept.|oct.|nov.|déc.
+period/format/abbreviated	midi|du mat.||après-midi||du soir||du mat.
+period/format/narrow	midi|mat.||après-midi||du soir||mat.
+period/stand-alone/abbreviated	|mat.||après-midi||du soir||du mat.
+period/stand-alone/narrow	|mat.||après-midi||du soir||mat.
+styles	HH 'h' mm 'min' ss 's' zzzz|HH 'h' mm 'min' ss 's' z|HH 'h' mm 'min' ss 's'|HH 'h' mm|EEEE d MMMM y|d MMMM y|d MMM y|y-MM-dd|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1} {0}
+[field]
+weekday/short	j de la semaine
+year/narrow	
+year/short	a
+[interval]
+Bh	||||h 'h' B~ – ||h – h 'h' B
+Bhm	||||h 'h' mm B~ – ||h 'h' mm~ – ~ B||=
+Gy	y G~ – |y–y G
+GyM	y-MM GGGGG~ – |y-MM~ – ~ GGGGG|=
+GyMEd	E y-MM-dd GGGGG~ – |E y-MM-dd~ – ~ GGGGG|=|=
+GyMMM	MMM y G~ – |MMM y~ – ~ G|=
+GyMMMEd	E d MMM y G~ – |E d MMM y~ – ~ G|E d MMM~ – ~ y G|=
+GyMd	y-MM-dd GGGGG~ – |y-MM-dd~ – ~ GGGGG|=|=
+H	|||||||H 'h'~ – 
+Hm	|||||||H 'h' mm~ – |=
+Hmv	|||||||H 'h' mm~ – ~ v|=
+Hv	|||||||H 'h' ~– ~v
+M	||MM~ – 
+MEd	||E MM-dd~ – |=
+MMM	||MMM~ – 
+MMMEd	||E d MMM~ – |=
+MMMMd	||d MMMM~ – |d–d MMMM
+MMMd	||d MMM~ – |d – d MMM
+Md	||MM-dd~ – |=
+d	|||d – d
+h	|||||h 'h' a~ – |h 'h' ~– ~a
+hm	|||||h 'h' mm a~ – |h 'h' mm~ – ~ a||=
+hmv	|||||h 'h' mm a~ – ~ v|h 'h' mm~ – ~ a v||=
+hv	|||||h 'h' a~ – ~ v|h 'h' ~– ~a v
+y	|y – y
+yM	|y-MM~ – |=
+yMEd	|E y-MM-dd~ – |=|=
+yMMM	|MMM y~ – |MMM~ – ~ y
+yMMMEd	|E d MMM y~ – |E d MMM~ – ~ y|E d~ MMM – ~ MMM y
+yMd	|y-MM-dd~ – |=|=
+[relative]
+quarter/auto/long	|le trimestre dernier|ce trimestre-ci|le trimestre prochain
+quarter/auto/narrow	|trim. dernier|ce trim.|trim.prochain
+quarter/auto/short	|trim. dernier|ce trim.|trim. prochain
+second/future/narrow	+{0} s|+ {0} s
+[city]
+Africa/Ndjamena	
+Africa/Tripoli	Tripoli [Libye]
+America/Barbados	Barbade (La)
+America/Cayman	îles Caïmans
+America/North_Dakota/Beulah	Beulah [Dakota du Nord]
+America/North_Dakota/Center	Center [Dakota du Nord]
+America/North_Dakota/New_Salem	New Salem [Dakota du Nord]
+America/St_Johns	St. John’s
+America/St_Kitts	Saint-Christophe-et-Niévès
+America/St_Thomas	Saint Thomas
+Antarctica/DumontDUrville	Dumont d’Urville
+Asia/Dhaka	Dacca
+Asia/Thimphu	Thimphou
+Atlantic/Canary	îles Canaries
+Atlantic/Faeroe	îles Féroé
+Europe/Isle_of_Man	île de Man
+Europe/Vatican	
+Pacific/Easter	île de Pâques
+Pacific/Palau	
+[zone]
+Etc/UTC	|temps universel coordonné|||UTC
+[metazone]
+Acre	heure __de l’Acre|normale |avancée 
+Africa_Central	|heure d’Afrique centrale
+Africa_Eastern	|heure d’Afrique orientale
+Africa_Southern	|heure normale d’Afrique du Sud
+Alaska	heure __de l’Alaska|normale |avancée 
+Amazon	heure __de l’Amazonie|normale |avancée 
+America_Central	heure __du Centre|normale |avancée |HC|HNC|HAC
+America_Eastern	heure __de l’Est|normale |avancée |HE|HNE|HAE
+America_Mountain	heure __des Rocheuses|normale |avancée |HR|HNR|HAR
+America_Pacific	heure __du Pacifique|normale |avancée |HP|HNP|HAP
+Anadyr	heure __d’Anadyr|normale |avancée 
+Apia	heure _des Samoa occidentales_|normale des Samoa occidentales|avancée d’Apia
+Arabian	heure __de l’Arabie|normale |avancée 
+Argentina	heure _de l_’Argentine|normale d|avancée de l
+Argentina_Western	heure __de l’Ouest argentin|normale |avancée 
+Armenia	heure _de l_’Arménie|normale de l|avancée d
+Atlantic	heure __de l’Atlantique|normale |avancée |HA|HNA|HAA
+Australia_Central	heure __du centre de l’Australie|normale |avancée 
+Australia_CentralWestern	heure __du centre-ouest de l’Australie|normale |avancée 
+Australia_Eastern	heure __de l’Est de l’Australie|normale |avancée 
+Australia_Western	heure __de l’Ouest de l’Australie|normale |avancée 
+Azerbaijan	heure _de l_’Azerbaïdjan|normale de l|avancée d
+Azores	heure __des Açores|normale |avancée 
+Bangladesh	heure __du Bangladesh|normale |avancée 
+Brasilia	heure __de Brasilia|normale |avancée 
+British	heure britannique||heure avancée britannique
+Brunei	|heure du Brunéi
+Cape_Verde	heure __du Cap-Vert|normale |avancée 
+Chile	heure __du Chili|normale |avancée 
+China	heure __de Chine|normale |avancée 
+Colombia	heure __de Colombie|normale |avancée 
+Cook	heure __des îles Cook|normale |avancée 
+Cuba	heure __de Cuba|normale |avancée 
+Easter	heure __de l’île de Pâques|normale |avancée 
+Europe_Central	heure __de l’Europe centrale|normale |avancée 
+Europe_Eastern	heure __de l’Europe de l’Est|normale |avancée 
+Europe_Western	heure __de l’Europe de l’Ouest|normale |avancée 
+Falkland	heure __des îles Malouines|normale |avancée 
+Fiji	heure __des îles Fidji|normale |avancée 
+French_Guiana	|heure de Guyane française
+Georgia	heure _de la_ Géorgie|normale de la|avancée de
+Greenland	heure __du Groenland|normale |avancée 
+Greenland_Eastern	heure __de l’Est du Groenland|normale |avancée 
+Greenland_Western	heure __de l’Ouest du Groenland|normale |avancée 
+Hawaii_Aleutian	heure __d’Hawaï-Aléoutiennes|normale |avancée 
+Hong_Kong	heure __de Hong Kong|normale |avancée 
+Hovd	heure __de Hovd|normale |avancée 
+Indian_Ocean	|heure de l’océan Indien
+Iran	heure _de l_’Iran|normale d|avancée d
+Irish	heure irlandaise||heure avancée irlandaise
+Irkutsk	heure __d’Irkoutsk|normale |avancée 
+Israel	heure __d’Israël|normale |avancée 
+Japan	heure __du Japon|normale |avancée 
+Kamchatka	heure _du Kamtchatka_|normale du Kamtchatka|avancée de Petropavlovsk-Kamchatski
+Korea	heure _de la_ Corée|normale de la|avancée de
+Krasnoyarsk	heure __de Krasnoïarsk|normale |avancée 
+Lord_Howe	heure __de Lord Howe|normale |avancée 
+Magadan	heure __de Magadan|normale |avancée 
+Mauritius	heure __de Maurice|normale |avancée 
+Mexico_Pacific	heure __du Pacifique mexicain|normale |avancée 
+Mongolia	heure __d’Oulan-Bator|normale |avancée 
+Moscow	heure __de Moscou|normale |avancée 
+New_Caledonia	heure _de la_ Nouvelle-Calédonie|normale de la|avancée de
+New_Zealand	heure __de la Nouvelle-Zélande|normale |avancée 
+Newfoundland	heure __de Terre-Neuve|normale |avancée |HT|HNT|HAT
+Niue	|heure de Nioué
+Norfolk	heure __de l’île Norfolk|normale |avancée 
+Noronha	heure __de Fernando de Noronha|normale |avancée 
+Novosibirsk	heure __de Novossibirsk|normale |avancée 
+Omsk	heure __d’Omsk|normale |avancée 
+Pakistan	heure __du Pakistan|normale |avancée 
+Paraguay	heure __du Paraguay|normale |avancée 
+Peru	heure __du Pérou|normale |avancée 
+Philippines	heure __des Philippines|normale |avancée 
+Pierre_Miquelon	heure __de Saint-Pierre-et-Miquelon|normale |avancée |HPM|HNPM|HAPM
+Reunion	|heure de la Réunion
+Sakhalin	heure __de Sakhaline|normale |avancée 
+Taipei	heure __de Taipei|normale |avancée 
+Tonga	heure _des_ Tonga|normale des|avancée de
+Turkmenistan	heure __du Turkménistan|normale |avancée 
+Uruguay	heure __de l’Uruguay|normale |avancée 
+Uzbekistan	heure __de l’Ouzbékistan|normale |avancée 
+Vanuatu	heure _du_ Vanuatu|normale du|avancée de
+Vladivostok	heure __de Vladivostok|normale |avancée 
+Volgograd	heure __de Volgograd|normale |avancée 
+Yakutsk	heure __de Iakoutsk|normale |avancée 
+Yekaterinburg	heure __d’Ekaterinbourg|normale |avancée 
+[zone-pattern]
+regionFormatDaylight	{0} (heure avancée)
+regionFormatStandard	{0} (heure normale)
+[language]
+ang	vieil anglais
+asa	asou
+ckb	kurde central
+cr	cri
+ebu	embou
+ewo	ewondo
+gu	gujarati
+ii	yi de Sichuan
+kl	kalaallisut
+ks	kashmiri
+ksb	chambala
+lu	luba-katanga
+mgh	makhuwa-meetto
+mgo	meta’
+nds-NL	bas saxon
+nmg	kwasio
+nyn	nkole
+pro	ancien occitan
+sbp	sangu
+smn	sami d’Inari
+sw-CD	swahili congolais
+tzm	tamazight
+[language-short]
+en-GB	anglais (R.-U.)
+en-US	anglais (É.-U.)
+[script]
+Deva	devanagari
+Gujr	gujarati
+Hans	idéogrammes han simplifiés
+Hant	idéogrammes han traditionnels
+Zsye	émoji
+[region]
+030	Asie orientale
+039	Europe méridionale
+145	Asie occidentale
+151	Europe orientale
+154	Europe septentrionale
+155	Europe occidentale
+AC	île de l’Ascension
+AX	îles d’Åland
+BN	Brunéi
+BV	île Bouvet
+BY	Bélarus
+BZ	Bélize
+CC	îles Cocos (Keeling)
+CK	îles Cook
+CP	île Clipperton
+CX	île Christmas
+FK	îles Malouines
+FO	îles Féroé
+HM	îles Heard et McDonald
+IC	îles Canaries
+IM	île de Man
+KG	Kirghizistan
+KN	Saint‑Kitts‑et‑Nevis
+LR	Libéria
+MF	Saint-Martin (France)
+MM	Myanmar
+MP	Mariannes du Nord
+NF	île Norfolk
+NG	Nigéria
+PN	îles Pitcairn
+QO	Océanie lointaine
+RE	la Réunion
+SX	Saint-Martin (Pays-Bas)
+TL	Timor-Leste
+UM	îles mineures éloignées des États-Unis
+VA	Cité du Vatican
+VE	Vénézuéla
+VG	îles Vierges britanniques
+VI	îles Vierges américaines
+VN	Vietnam
+[available]
+Bh	h 'h' B
+Bhm	h 'h' mm B
+Bhms	h 'h' mm 'min' ss 's' B
+EBh	E h 'h' B
+EBhm	E h 'h' mm B
+EBhms	E h 'h' mm 'min' ss 's' B
+EHm	E HH 'h' mm
+EHms	E HH 'h' mm 'min' ss 's'
+Eh	E h 'h' a
+Ehm	E h 'h' mm a
+Ehms	E h 'h' mm 'min' ss 's' a
+GyM	y-MM G
+GyMEd	E y-MM-dd G
+GyMd	y-MM-dd GGGGG
+Hm	HH 'h' mm
+Hms	HH 'h' mm 'min' ss 's'
+Hmsv	HH 'h' mm 'min' ss 's' v
+Hmv	HH 'h' mm v
+Hv	HH 'h' v
+MEd	E MM-dd
+MMd	MM-dd
+MMdd	MM-dd
+Md	MM-dd
+h	h 'h' a
+hm	h 'h' mm a
+hms	h 'h' mm 'min' ss 's' a
+hmsv	h 'h' mm 'min' ss 's' a v
+hmv	h 'h' mm a v
+hv	h 'h' a v
+ms	mm 'min' ss 's'
+yM	y-MM
+yMEd	E y-MM-dd
+yMM	y-MM
+yMd	y-MM-dd
+[place]
+clock	H
+plural	fr
+region	CA

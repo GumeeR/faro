@@ -1,0 +1,60 @@
+ |  |  |  |  true
+61 62 63 | 61 62 63 | 61 62 63 | 61 62 63 | 61 62 63 true
+e9 | e9 | 65 301 | e9 | 65 301 true
+65 301 | e9 | 65 301 | e9 | 65 301 true
+f1 | f1 | 6e 303 | f1 | 6e 303 true
+61 323 307 | 1ea1 307 | 61 323 307 | 1ea1 307 | 61 323 307 true
+61 307 323 | 1ea1 307 | 61 323 307 | 1ea1 307 | 61 323 307 true
+fb01 | fb01 | fb01 | 66 69 | 66 69 true
+2460 | 2460 | 2460 | 31 | 31 true
+c5 | c5 | 41 30a | c5 | 41 30a true
+212b | c5 | 41 30a | c5 | 41 30a true
+d55c ae00 | d55c ae00 | 1112 1161 11ab 1100 1173 11af | d55c ae00 | 1112 1161 11ab 1100 1173 11af true
+1112 1161 11ab | d55c | 1112 1161 11ab | d55c | 1112 1161 11ab true
+fdfa | fdfa | fdfa | 635 644 649 20 627 644 644 647 20 639 644 64a 647 20 648 633 644 645 | 635 644 649 20 627 644 644 647 20 639 644 64a 647 20 648 633 644 645 true
+3300 | 3300 | 3300 | 30a2 30d1 30fc 30c8 | 30a2 30cf 309a 30fc 30c8 true
+344 | 308 301 | 308 301 | 308 301 | 308 301 true
+1c6 | 1c6 | 1c6 | 64 17e | 64 7a 30c true
+958 | 915 93c | 915 93c | 915 93c | 915 93c true
+1d15e | 1d157 1d165 | 1d157 1d165 | 1d157 1d165 | 1d157 1d165 true
+d800 | d800 | d800 | d800 | d800 true
+65 d800 301 | 65 d800 301 | 65 d800 301 | 65 d800 301 | 65 d800 301 true
+65 301 dc00 e9 | e9 dc00 e9 | 65 301 dc00 65 301 | e9 dc00 e9 | 65 301 dc00 65 301 true
+301 | 301 | 301 | 301 | 301 true
+ff76 ff9e | ff76 ff9e | ff76 ff9e | 30ac | 30ab 3099 true
+bd | bd | bd | 31 2044 32 | 31 2044 32 true
+a0 | a0 | a0 | 20 | 20 true
+2026 | 2026 | 2026 | 2e 2e 2e | 2e 2e 2e true
+900000 50001
+'a'.normalize('x') → RangeError: The normalization form should be one of NFC, NFD, NFKC, NFKD.
+'a'.normalize(null) → RangeError: The normalization form should be one of NFC, NFD, NFKC, NFKD.
+'a'.normalize('nfc') → RangeError: The normalization form should be one of NFC, NFD, NFKC, NFKD.
+'a'.normalize(undefined) → a
+'a'.normalize({ toString: () => 'NFD' }) → a
+'é'.normalize(['NFD']).length → 2
+String.prototype.normalize.call(undefined) → TypeError: String.prototype.normalize called on null or undefined
+String.prototype.normalize.call(12) → 12
+'a'.normalize(Symbol()) → TypeError: Cannot convert a Symbol value to a string
+undefined 69 | 69 307 | 69 307 | 69 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 307 | 49 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+es 69 | 69 307 | 69 307 | 69 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 307 | 49 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+tr 131 | 69 | 69 | 131 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 131 | d800 131 // 130 | 49 | 130 307 | 130 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+az 131 | 69 | 69 | 131 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 131 | d800 131 // 130 | 49 | 130 307 | 130 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+lt 69 | 69 307 | 69 307 307 | 69 6a | 69 307 300 | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 | 49 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+el 69 | 69 307 | 69 307 | 69 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 307 | 49 4a | 53 53 | 391 395 | 3aa | 391 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+nl 69 | 69 307 | 69 307 | 69 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 307 | 49 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+tr-TR 131 | 69 | 69 | 131 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 131 | d800 131 // 130 | 49 | 130 307 | 130 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+TR 131 | 69 | 69 | 131 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 131 | d800 131 // 130 | 49 | 130 307 | 130 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+tur 131 | 69 | 69 | 131 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 131 | d800 131 // 130 | 49 | 130 307 | 130 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+tr-u-nu-latn 131 | 69 | 69 | 131 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 131 | d800 131 // 130 | 49 | 130 307 | 130 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+[] 69 | 69 307 | 69 307 | 69 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 307 | 49 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+[ 'tr' ] 131 | 69 | 69 | 131 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 131 | d800 131 // 130 | 49 | 130 307 | 130 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+[ 'es', 'tr' ] 69 | 69 307 | 69 307 | 69 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 307 | 49 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+[ 'zz', 'tr' ] 69 | 69 307 | 69 307 | 69 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 307 | 49 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+5 69 | 69 307 | 69 307 | 69 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 69 | d800 69 // 49 | 49 | 49 307 | 49 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+{ '0': 'tr', length: 1 } 131 | 69 | 69 | 131 6a | ec | 3b1 3c2 | 68 6f 6c 61 20 131 | d800 131 // 130 | 49 | 130 307 | 130 4a | 53 53 | 386 388 | 399 308 301 | 386 39d 398 3a1 3a9 3a0 39f 3a3 | cc
+'I'.toLocaleLowerCase('tr-') → RangeError: Invalid language tag: tr-
+'I'.toLocaleLowerCase(null) → TypeError: Cannot convert undefined or null to object
+'I'.toLocaleLowerCase(['tr', 5]) → ı
+'I'.toLocaleLowerCase([{}]) → RangeError: Invalid language tag: [object Object]
+String.prototype.toLocaleUpperCase.call(null) → TypeError: String.prototype.toLocaleUpperCase called on null or undefined
+String.prototype.toLocaleLowerCase.call(['A', 'I'], 'tr') → a,ı

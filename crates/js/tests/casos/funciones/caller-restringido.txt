@@ -1,0 +1,27 @@
+max TypeError 'caller', 'callee', and 'arguments' prop
+max args TypeError 'caller', 'callee', and 'arguments' prop
+bound TypeError 'caller', 'callee', and 'arguments' prop
+class TypeError 'caller', 'callee', and 'arguments' prop
+obj TypeError 'caller', 'callee', and 'arguments' prop
+proto TypeError 'caller', 'callee', and 'arguments' prop
+proxy TypeError 'caller', 'callee', and 'arguments' prop
+undef TypeError 'caller', 'callee', and 'arguments' prop
+num TypeError 'caller', 'callee', and 'arguments' prop
+len 0get caller
+flecha [Function: b]
+estricta null
+metodo null
+nativa [ null ]
+anidada null
+recursiva true
+global [Function: t]
+args [Arguments] { '0': 1, '1': 2, '2': 3 }
+args rec [Arguments] { '0': 0 }
+escribir null
+estricto escribir null
+eval [Function (anonymous)]
+set TypeError 'caller', 'callee', and 'arguments' prop
+set undefined
+gen TypeError 'caller', 'callee', and 'arguments' prop
+gen m TypeError 'caller', 'callee', and 'arguments' prop
+ctor [Function: G]

@@ -1,0 +1,14 @@
+— cssText
+left: 3px; float: left; 2 left
+ 0
+top: 2px;
+— nombres
+right right right
+red  true false
+— lo que no es de CSS
+6 true top: 2px; float: right; background-color: red;
+
+— sin tocar el documento
+<i style="top: 1px; opacity: 0.55;"></i>
+— pantalla sin tacto
+false false

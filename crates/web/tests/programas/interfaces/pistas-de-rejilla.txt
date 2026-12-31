@@ -1,0 +1,17 @@
+0 10px 90px / none / none
+1 [a] 10px [b c] 90px [d] / 5px 20px / none
+2 [x] 20px [y x] 20px [y x] 20px [y] / 0px / none
+3 30px 30px 30px / 20px / none
+4 30px 0px 0px / 20px / none
+5 [z] 30px [z] 30px [z] 30px / 20px / none
+6 100px / 20px 20px / none
+7 none / none / none
+8 45.5469px 54.4531px / 0px 20px / "uno dos" "uno tres"
+9 26.9531px 10px 18.0469px 18.0469px 26.9531px / 20px / none
+10 12px 12px / 20px / none
+11 20px 20px / 20px / none
+12 10% 1fr / none / none
+13 10% 1fr / none / none
+14 83.0938px 8.90625px 8px / 60px / none
+15 33.3281px 22.2188px 44.4531px / 20px / none
+16 10px 90px / 20px / none

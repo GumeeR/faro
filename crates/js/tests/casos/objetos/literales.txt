@@ -1,0 +1,32 @@
+{
+  '2': 'dos',
+  '16': 'hex',
+  '1000': 'mil',
+  x: 5,
+  y: 'k',
+  k1: 'c',
+  'con espacio': 1,
+  '0.5': 'medio',
+  f: [Function: f],
+  g: [Getter/Setter],
+  af: [AsyncFunction: af],
+  gen: [GeneratorFunction: gen],
+  ag: [AsyncGeneratorFunction: ag],
+  get: 1,
+  set: 2,
+  async: 3,
+  static: 4,
+  await: 5,
+  new: 6,
+  class: 7,
+  null: 8,
+  true: 9,
+  if: 10,
+  Symbol(Symbol.toStringTag): 'Etiqueta'
+} [object Etiqueta] 1 2 5 5 f gen get g 16
+{ a: 3 } { a: [Getter] } { a: 2 } { a: [Getter/Setter] } get 1 1 { 'use strict': 1 } { '1': 'big' } { ab: 2 }
+k1,v1,k2,v2,s,k3,v3
+[sim] [sim] [sim] x1 a true a z
+{ a: 9, b: 2, Symbol(z): 3 } { a: 1, b: 2, Symbol(z): 3 } { '0': 7, '1': 'b' } { i: 2 } { value: 2, writable: true, enumerable: true, configurable: true }
+true
+[object Object] true { a: { b: { c: [Object] } } } yo

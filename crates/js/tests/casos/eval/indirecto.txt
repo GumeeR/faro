@@ -1,0 +1,40 @@
+directo local
+variable global
+coma global
+call global
+propiedad global
+opcional global
+paréntesis local
+array global
+this true
+this directo false
+ligado global
+Reflect global
+setTimeout de mentira global
+con with falso where
+declara var number,true,true
+let no sale undefined,undefined,undefined
+función global,true
+estricto no declara undefined,undefined
+desde código estricto number,true
+valor 3||[object Object]|5||||5|6|7|8|9|10|11|2||1||||2|3|4|true
+lo que no es texto 5,true,,true,,1
+error de sintaxis ! SyntaxError: Unexpected number
+error de sintaxis directo ! SyntaxError: Identifier 'a' has already been declared
+new.target ! SyntaxError: new.target expression is not allowed here
+new.target en función undefined
+new.target en constructor true
+super ! SyntaxError: 'super' keyword unexpected here
+super en método 5
+super() 1
+return ! SyntaxError: Illegal return statement
+await ! SyntaxError: await is only valid in async functions and the top level bodies of modules
+yield 1
+import.meta ! SyntaxError: Cannot use 'import.meta' outside a module
+break ! SyntaxError: Illegal break statement
+arguments 2
+arguments en flecha dos
+arguments en campo ! SyntaxError: 'arguments' is not allowed in class field initializer or static initialization block
+function 1 eval true
+sobrescribir eval otra
+después 2

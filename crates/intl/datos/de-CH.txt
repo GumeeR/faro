@@ -1,0 +1,48 @@
+[symbols]
+latn	.|'|-|+|%|E|∞|NaN|≈
+[patterns]
+arab	||#,##0.00 ¤|#,##0.00 ¤
+latn	#,##0.###|#,##0%|¤ #,##0.00;¤-#,##0.00|¤ #,##0.00;¤-#,##0.00
+[compact]
+short/currency	0;0;0;¤ 0 Mio'.';=;=;¤ 0 Mrd'.';=;=;¤ 0 Bio'.';=;=
+[currency]
+BYN	|р.||Weissrussische Rubel|Weissrussischer Rubel
+EUR	|EUR|Euro
+STN	|Db||São-toméischer Dobra (2018)
+XCG	Cg.|||Karibischer Gulden
+[unit]
+foot/long	{0} pro Fuss|{0} Fuss
+[field]
+era/narrow	Epoche
+weekday/narrow	
+[interval]
+M	||M – M
+MMMMd	||d. MMMM~ – |MMMM d.–d.
+[city]
+Asia/Brunei	
+Asia/Macau	Macao
+Europe/Saratov	
+[metazone]
+Brunei	|Brunei-Zeit
+Greenland	Grönland__zeit|-Normal|-Sommer
+Irish	Irische Zeit||Irische Normalzeit
+Solomon	|Salomoninseln-Zeit
+[language]
+prg	Altpreussisch
+[region]
+BN	Brunei
+BW	Botswana
+CV	Kapverden
+QO	Äusseres Ozeanien
+SB	Salomon-Inseln
+TL	Osttimor
+ZW	Zimbabwe
+[available]
+GyM	M/y G
+GyMEd	E, MM.dd.Y G
+GyMd	dd.MM.y GGGGG
+[place]
+clock	H
+plural	en
+region	CH
+week	2|4

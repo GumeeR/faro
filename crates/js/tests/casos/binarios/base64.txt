@@ -1,0 +1,47 @@
+Uint8Array.fromBase64(1) => TypeError: input argument must be a string
+Uint8Array.fromBase64('YWJj') => Uint8Array(3) [ 97, 98, 99 ]
+Uint8Array.fromBase64(' Y W\tJ\nj ') => Uint8Array(3) [ 97, 98, 99 ]
+Uint8Array.fromBase64('YWI') => Uint8Array(2) [ 97, 98 ]
+Uint8Array.fromBase64('YWI=') => Uint8Array(2) [ 97, 98 ]
+Uint8Array.fromBase64('YQ') => Uint8Array(1) [ 97 ]
+Uint8Array.fromBase64('YQ=') => SyntaxError: Found a character that cannot be part of a valid base64 string.
+Uint8Array.fromBase64('YQ==') => Uint8Array(1) [ 97 ]
+Uint8Array.fromBase64('YQ===') => SyntaxError: Found a character that cannot be part of a valid base64 string.
+Uint8Array.fromBase64('YQ==Y') => SyntaxError: Found a character that cannot be part of a valid base64 string.
+Uint8Array.fromBase64('Y') => SyntaxError: The base64 input terminates with a single character, excluding padding (=).
+Uint8Array.fromBase64('=') => SyntaxError: Found a character that cannot be part of a valid base64 string.
+Uint8Array.fromBase64('YR==') => Uint8Array(1) [ 97 ]
+Uint8Array.fromBase64('YR==',{lastChunkHandling:'strict'}) => SyntaxError: The base64 input terminates with non-zero padding bits.
+Uint8Array.fromBase64('YWI',{lastChunkHandling:'strict'}) => SyntaxError: The base64 input terminates with a single character, excluding padding (=).
+Uint8Array.fromBase64('YWJjZG',{lastChunkHandling:'stop-before-partial'}) => Uint8Array(3) [ 97, 98, 99 ]
+Uint8Array.fromBase64('YWJjZA=',{lastChunkHandling:'stop-before-partial'}) => Uint8Array(3) [ 97, 98, 99 ]
+Uint8Array.fromBase64('YWJjZ',{lastChunkHandling:'stop-before-partial'}) => Uint8Array(3) [ 97, 98, 99 ]
+Uint8Array.fromBase64('a',{lastChunkHandling:'x'}) => TypeError: invalid option x
+Uint8Array.fromBase64('a',{alphabet:'x'}) => TypeError: invalid option x
+Uint8Array.fromBase64('a',{alphabet:{toString(){return 'base64'}}}) => TypeError: invalid option [object Object]
+Uint8Array.fromBase64('a',5) => TypeError: invalid_argument
+Uint8Array.fromBase64('+/+/') => Uint8Array(3) [ 251, 255, 191 ]
+Uint8Array.fromBase64('-_-_') => SyntaxError: Found a character that cannot be part of a valid base64 string.
+Uint8Array.fromBase64('-_-_',{alphabet:'base64url'}) => Uint8Array(3) [ 251, 255, 191 ]
+Uint8Array.fromBase64('+/+/',{alphabet:'base64url'}) => SyntaxError: Found a character that cannot be part of a valid base64 string.
+Uint8Array.fromBase64('YWJj\u00a0') => SyntaxError: Found a character that cannot be part of a valid base64 string.
+Uint8Array.fromBase64('YñJj') => SyntaxError: Found a character that cannot be part of a valid base64 string.
+new Uint8Array([255,254,253,1]).toBase64() => //79AQ==
+new Uint8Array([255,254,253,1]).toBase64({alphabet:'base64url'}) => __79AQ==
+new Uint8Array([255,254,253,1]).toBase64({omitPadding:1}) => //79AQ
+new Uint8Array([255,254,253,1]).toBase64({alphabet:'z'}) => TypeError: invalid option z
+new Uint8Array(1).toBase64(null) => TypeError: invalid_argument
+new Uint8Array([1,171]).toHex() => 01ab
+Uint8Array.fromHex('01aBfF') => Uint8Array(3) [ 1, 171, 255 ]
+Uint8Array.fromHex('01a') => SyntaxError: Input string must contain hex characters in even length
+Uint8Array.fromHex('0g') => SyntaxError: Input string must contain hex characters in even length
+Uint8Array.fromHex(1) => TypeError: input argument must be a string
+JSON.stringify(new Uint8Array(2).setFromHex('0102ff')) => {"read":4,"written":2}
+{const u=new Uint8Array(3);return t(()=>u.setFromHex('01zz'))+u} => SyntaxError: Input string must contain hex characters in even length1,0,0
+{const u=new Uint8Array(3);return t(()=>u.setFromHex('010'))+u} => SyntaxError: Input string must contain hex characters in even length0,0,0
+{const u=new Uint8Array(3);return JSON.stringify(u.setFromBase64('YWJjZGVm'))+u} => {"read":4,"written":3}97,98,99
+{const u=new Uint8Array(5);return JSON.stringify(u.setFromBase64('YWJjZGVm'))+u} => {"read":4,"written":3}97,98,99,0,0
+{const u=new Uint8Array(5);return JSON.stringify(u.setFromBase64('YWJjZA=='))+u} => {"read":8,"written":4}97,98,99,100,0
+{const u=new Uint8Array(5);return t(()=>u.setFromBase64('YWJjZ!=='))+u} => SyntaxError: Found a character that cannot be part of a valid base64 string.97,98,99,0,0
+{const u=new Uint8Array(4);return JSON.stringify(u.setFromBase64('YWJjZGU='))+u} => {"read":4,"written":3}97,98,99,0
+{const u=new Uint8Array(4);return JSON.stringify(u.setFromBase64('YWJjZA'))+u} => {"read":6,"written":4}97,98,99,100

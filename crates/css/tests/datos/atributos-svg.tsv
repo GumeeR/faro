@@ -1,0 +1,668 @@
+width	5	5px
+height	5	5px
+rx	5	5px
+ry	5	5px
+width	0	0px
+height	0	0px
+rx	0	0px
+ry	0	0px
+width	+5	5px
+height	+5	5px
+rx	+5	5px
+ry	+5	5px
+width	1e1	10px
+height	1e1	10px
+rx	1e1	10px
+ry	1e1	10px
+width	.5	0.5px
+height	.5	0.5px
+rx	.5	0.5px
+ry	.5	0.5px
+width	5px	5px
+height	5px	5px
+rx	5px	5px
+ry	5px	5px
+width	50%	50%
+height	50%	50%
+rx	50%	50%
+ry	50%	50%
+width	1em	20px
+height	1em	20px
+rx	1em	20px
+ry	1em	20px
+width	calc(5)	calc(5px)
+height	calc(5)	calc(5px)
+rx	calc(5)	calc(5px)
+ry	calc(5)	calc(5px)
+width	calc(5px + 1%)	calc(1% + 5px)
+height	calc(5px + 1%)	calc(1% + 5px)
+rx	calc(5px + 1%)	calc(1% + 5px)
+ry	calc(5px + 1%)	calc(1% + 5px)
+width	min(5, 6)	calc(5px)
+height	min(5, 6)	calc(5px)
+rx	min(5, 6)	calc(5px)
+ry	min(5, 6)	calc(5px)
+transform-origin	5	5px 50%
+transform-origin	5 6	5px 6px
+transform-origin	5 6 7	5px 6px 7px
+transform-origin	5px 6	5px 6px
+transform-origin	1em	20px 50%
+transform-origin	calc(5)	calc(5px) 50%
+transform-origin	5,6	
+transform-origin	5abc	
+x	5	5px
+y	5	5px
+stroke-width	5	5px
+stroke-dashoffset	5	5px
+stroke-dasharray	5	5px
+font-size	5	5px
+letter-spacing	5	5px
+word-spacing	5	5px
+baseline-shift	5	5px
+mask	5	5px 50%
+text-decoration	5	5px
+x	-5	-5px
+y	-5	-5px
+stroke-width	-5	
+stroke-dashoffset	-5	-5px
+stroke-dasharray	-5	
+font-size	-5	
+letter-spacing	-5	-5px
+word-spacing	-5	-5px
+baseline-shift	-5	-5px
+mask	-5	-5px 50%
+text-decoration	-5	-5px
+x	0	
+y	0	
+stroke-width	0	0px
+stroke-dashoffset	0	
+stroke-dasharray	0	0px
+font-size	0	0px
+letter-spacing	0	
+word-spacing	0	
+baseline-shift	0	
+mask	0	0px 50%
+text-decoration	0	0px
+x	+5	5px
+y	+5	5px
+stroke-width	+5	5px
+stroke-dashoffset	+5	5px
+stroke-dasharray	+5	5px
+font-size	+5	5px
+letter-spacing	+5	5px
+word-spacing	+5	5px
+baseline-shift	+5	5px
+mask	+5	5px 50%
+text-decoration	+5	5px
+x	1e1	10px
+y	1e1	10px
+stroke-width	1e1	10px
+stroke-dashoffset	1e1	10px
+stroke-dasharray	1e1	10px
+font-size	1e1	10px
+letter-spacing	1e1	10px
+word-spacing	1e1	10px
+baseline-shift	1e1	10px
+mask	1e1	10px 50%
+text-decoration	1e1	10px
+x	.5	0.5px
+y	.5	0.5px
+stroke-width	.5	0.5px
+stroke-dashoffset	.5	0.5px
+stroke-dasharray	.5	0.5px
+font-size	.5	0.5px
+letter-spacing	.5	0.5px
+word-spacing	.5	0.5px
+baseline-shift	.5	0.5px
+mask	.5	0.5px 50%
+text-decoration	.5	0.5px
+x	5px	5px
+y	5px	5px
+stroke-width	5px	5px
+stroke-dashoffset	5px	5px
+stroke-dasharray	5px	5px
+font-size	5px	5px
+letter-spacing	5px	5px
+word-spacing	5px	5px
+baseline-shift	5px	5px
+mask	5px	5px 50%
+text-decoration	5px	5px
+x	50%	50%
+y	50%	50%
+stroke-width	50%	50%
+stroke-dashoffset	50%	50%
+stroke-dasharray	50%	50%
+font-size	50%	10px
+letter-spacing	50%	50%
+word-spacing	50%	50%
+baseline-shift	50%	50%
+mask	50%	50% 50%
+text-decoration	50%	50%
+x	1em	20px
+y	1em	20px
+stroke-width	1em	20px
+stroke-dashoffset	1em	20px
+stroke-dasharray	1em	20px
+font-size	1em	
+letter-spacing	1em	20px
+word-spacing	1em	20px
+baseline-shift	1em	20px
+mask	1em	20px 50%
+text-decoration	1em	20px
+x	5 6	
+y	5 6	
+stroke-width	5 6	
+stroke-dashoffset	5 6	
+stroke-dasharray	5 6	5px, 6px
+font-size	5 6	
+letter-spacing	5 6	
+word-spacing	5 6	
+baseline-shift	5 6	
+mask	5 6	5px 6px
+text-decoration	5 6	
+x	5,6	
+y	5,6	
+stroke-width	5,6	
+stroke-dashoffset	5,6	
+stroke-dasharray	5,6	5px, 6px
+font-size	5,6	
+letter-spacing	5,6	
+word-spacing	5,6	
+baseline-shift	5,6	
+mask	5,6	5px 50%, 6px 50%
+text-decoration	5,6	
+x	5 %	
+y	5 %	
+stroke-width	5 %	
+stroke-dashoffset	5 %	
+stroke-dasharray	5 %	
+font-size	5 %	
+letter-spacing	5 %	
+word-spacing	5 %	
+baseline-shift	5 %	
+mask	5 %	
+text-decoration	5 %	
+x	5abc	
+y	5abc	
+stroke-width	5abc	
+stroke-dashoffset	5abc	
+stroke-dasharray	5abc	
+font-size	5abc	
+letter-spacing	5abc	
+word-spacing	5abc	
+baseline-shift	5abc	
+mask	5abc	
+text-decoration	5abc	
+x	5q	4.72441px
+y	5q	4.72441px
+stroke-width	5q	4.72441px
+stroke-dashoffset	5q	4.72441px
+stroke-dasharray	5q	4.72441px
+font-size	5q	4.72441px
+letter-spacing	5q	4.72441px
+word-spacing	5q	4.72441px
+baseline-shift	5q	4.72441px
+mask	5q	4.72441px 50%
+text-decoration	5q	4.72441px
+x	#5	
+y	#5	
+stroke-width	#5	
+stroke-dashoffset	#5	
+stroke-dasharray	#5	
+font-size	#5	
+letter-spacing	#5	
+word-spacing	#5	
+baseline-shift	#5	
+mask	#5	
+text-decoration	#5	
+x	calc(5)	calc(5px)
+y	calc(5)	calc(5px)
+stroke-width	calc(5)	calc(5px)
+stroke-dashoffset	calc(5)	calc(5px)
+stroke-dasharray	calc(5)	calc(5px)
+font-size	calc(5)	5px
+letter-spacing	calc(5)	calc(5px)
+word-spacing	calc(5)	calc(5px)
+baseline-shift	calc(5)	calc(5px)
+mask	calc(5)	calc(5px) 50%
+text-decoration	calc(5)	calc(5px)
+x	calc(5px + 1%)	calc(1% + 5px)
+y	calc(5px + 1%)	calc(1% + 5px)
+stroke-width	calc(5px + 1%)	calc(1% + 5px)
+stroke-dashoffset	calc(5px + 1%)	calc(1% + 5px)
+stroke-dasharray	calc(5px + 1%)	calc(1% + 5px)
+font-size	calc(5px + 1%)	5.2px
+letter-spacing	calc(5px + 1%)	calc(1% + 5px)
+word-spacing	calc(5px + 1%)	calc(1% + 5px)
+baseline-shift	calc(5px + 1%)	calc(1% + 5px)
+mask	calc(5px + 1%)	calc(1% + 5px) 50%
+text-decoration	calc(5px + 1%)	calc(1% + 5px)
+x	calc(5 + 1px)	
+y	calc(5 + 1px)	
+stroke-width	calc(5 + 1px)	
+stroke-dashoffset	calc(5 + 1px)	
+stroke-dasharray	calc(5 + 1px)	
+font-size	calc(5 + 1px)	
+letter-spacing	calc(5 + 1px)	
+word-spacing	calc(5 + 1px)	
+baseline-shift	calc(5 + 1px)	
+mask	calc(5 + 1px)	
+text-decoration	calc(5 + 1px)	
+x	min(5, 6)	calc(5px)
+y	min(5, 6)	calc(5px)
+stroke-width	min(5, 6)	calc(5px)
+stroke-dashoffset	min(5, 6)	calc(5px)
+stroke-dasharray	min(5, 6)	calc(5px)
+font-size	min(5, 6)	5px
+letter-spacing	min(5, 6)	calc(5px)
+word-spacing	min(5, 6)	calc(5px)
+baseline-shift	min(5, 6)	calc(5px)
+mask	min(5, 6)	calc(5px) 50%
+text-decoration	min(5, 6)	calc(5px)
+x	none	
+y	none	
+stroke-width	none	
+stroke-dashoffset	none	
+stroke-dasharray	none	
+font-size	none	
+letter-spacing	none	
+word-spacing	none	
+baseline-shift	none	
+mask	none	
+text-decoration	none	
+x	inherit	
+y	inherit	
+stroke-width	inherit	
+stroke-dashoffset	inherit	
+stroke-dasharray	inherit	
+font-size	inherit	
+letter-spacing	inherit	
+word-spacing	inherit	
+baseline-shift	inherit	
+mask	inherit	
+text-decoration	inherit	
+x	auto	
+y	auto	
+stroke-width	auto	
+stroke-dashoffset	auto	
+stroke-dasharray	auto	
+font-size	auto	
+letter-spacing	auto	
+word-spacing	auto	
+baseline-shift	auto	
+mask	auto	
+text-decoration	auto	
+stroke-dasharray	5,6 7	5px, 6px, 7px
+stroke-dasharray	5, 6, 7px	5px, 6px, 7px
+stroke-dasharray	5 -6	
+stroke-dasharray	5 6%	5px, 6%
+font-size	larger	24px
+font-size	small	13px
+clip	rect(1 2 3 4)	rect(1px, 2px, 3px, 4px)
+clip	rect(1, 2, 3, 4)	rect(1px, 2px, 3px, 4px)
+clip-path	rect(1 2 3 4)	inset(1px calc(100% - 2px) calc(100% - 3px) 4px)
+clip-path	circle(5)	circle(5px)
+clip-path	circle(5 at 6 7)	circle(5px at 6px 7px)
+clip-path	polygon(1 2, 3 4)	polygon(1px 2px, 3px 4px)
+clip-path	inset(5 round 6)	inset(5px round 6px)
+clip-path	url(#a)	url("#a")
+fill	red	rgb(255, 0, 0)
+stroke	red	rgb(255, 0, 0)
+color	red	rgb(255, 0, 0)
+stop-color	red	rgb(255, 0, 0)
+flood-color	red	rgb(255, 0, 0)
+lighting-color	red	rgb(255, 0, 0)
+fill	#f00	rgb(255, 0, 0)
+stroke	#f00	rgb(255, 0, 0)
+color	#f00	rgb(255, 0, 0)
+stop-color	#f00	rgb(255, 0, 0)
+flood-color	#f00	rgb(255, 0, 0)
+lighting-color	#f00	rgb(255, 0, 0)
+fill	ff0000	
+stroke	ff0000	
+color	ff0000	
+stop-color	ff0000	
+flood-color	ff0000	
+lighting-color	ff0000	
+fill	123	
+stroke	123	
+color	123	
+stop-color	123	
+flood-color	123	
+lighting-color	123	
+fill	none	none
+stroke	none	
+color	none	
+stop-color	none	
+flood-color	none	
+lighting-color	none	
+fill	url(#a)	url("#a")
+stroke	url(#a)	url("#a")
+color	url(#a)	
+stop-color	url(#a)	
+flood-color	url(#a)	
+lighting-color	url(#a)	
+fill	url(#a) red	url("#a") rgb(255, 0, 0)
+stroke	url(#a) red	url("#a") rgb(255, 0, 0)
+color	url(#a) red	
+stop-color	url(#a) red	
+flood-color	url(#a) red	
+lighting-color	url(#a) red	
+fill	currentColor	rgb(10, 20, 30)
+stroke	currentColor	rgb(10, 20, 30)
+color	currentColor	
+stop-color	currentColor	rgb(10, 20, 30)
+flood-color	currentColor	rgb(10, 20, 30)
+lighting-color	currentColor	rgb(10, 20, 30)
+fill	rgb(1 2 3)	rgb(1, 2, 3)
+stroke	rgb(1 2 3)	rgb(1, 2, 3)
+color	rgb(1 2 3)	rgb(1, 2, 3)
+stop-color	rgb(1 2 3)	rgb(1, 2, 3)
+flood-color	rgb(1 2 3)	rgb(1, 2, 3)
+lighting-color	rgb(1 2 3)	rgb(1, 2, 3)
+fill-opacity	.5	0.5
+stroke-opacity	.5	0.5
+opacity	.5	0.5
+stop-opacity	.5	0.5
+flood-opacity	.5	0.5
+fill-opacity	50%	0.5
+stroke-opacity	50%	0.5
+opacity	50%	0.5
+stop-opacity	50%	0.5
+flood-opacity	50%	0.5
+fill-opacity	-5	0
+stroke-opacity	-5	0
+opacity	-5	0
+stop-opacity	-5	0
+flood-opacity	-5	0
+fill-opacity	2	
+stroke-opacity	2	
+opacity	2	
+stop-opacity	2	
+flood-opacity	2	
+stroke-miterlimit	5	5
+font-weight	5	5
+stroke-miterlimit	-5	
+font-weight	-5	
+stroke-miterlimit	.5	0.5
+font-weight	.5	
+stroke-miterlimit	700	700
+font-weight	700	700
+stroke-miterlimit	bold	
+font-weight	bold	700
+stroke-linecap	round	round
+stroke-linejoin	round	round
+fill-rule	round	
+clip-rule	round	
+text-anchor	round	
+dominant-baseline	round	
+alignment-baseline	round	
+shape-rendering	round	
+text-rendering	round	
+vector-effect	round	
+pointer-events	round	
+visibility	round	
+overflow	round	
+cursor	round	
+direction	round	
+writing-mode	round	
+stroke-linecap	evenodd	
+stroke-linejoin	evenodd	
+fill-rule	evenodd	evenodd
+clip-rule	evenodd	evenodd
+text-anchor	evenodd	
+dominant-baseline	evenodd	
+alignment-baseline	evenodd	
+shape-rendering	evenodd	
+text-rendering	evenodd	
+vector-effect	evenodd	
+pointer-events	evenodd	
+visibility	evenodd	
+overflow	evenodd	
+cursor	evenodd	
+direction	evenodd	
+writing-mode	evenodd	
+stroke-linecap	middle	
+stroke-linejoin	middle	
+fill-rule	middle	
+clip-rule	middle	
+text-anchor	middle	middle
+dominant-baseline	middle	middle
+alignment-baseline	middle	middle
+shape-rendering	middle	
+text-rendering	middle	
+vector-effect	middle	
+pointer-events	middle	
+visibility	middle	
+overflow	middle	
+cursor	middle	
+direction	middle	
+writing-mode	middle	
+stroke-linecap	central	
+stroke-linejoin	central	
+fill-rule	central	
+clip-rule	central	
+text-anchor	central	
+dominant-baseline	central	central
+alignment-baseline	central	central
+shape-rendering	central	
+text-rendering	central	
+vector-effect	central	
+pointer-events	central	
+visibility	central	
+overflow	central	
+cursor	central	
+direction	central	
+writing-mode	central	
+stroke-linecap	hidden	
+stroke-linejoin	hidden	
+fill-rule	hidden	
+clip-rule	hidden	
+text-anchor	hidden	
+dominant-baseline	hidden	
+alignment-baseline	hidden	
+shape-rendering	hidden	
+text-rendering	hidden	
+vector-effect	hidden	
+pointer-events	hidden	
+visibility	hidden	hidden
+overflow	hidden	hidden
+cursor	hidden	
+direction	hidden	
+writing-mode	hidden	
+stroke-linecap	none	
+stroke-linejoin	none	
+fill-rule	none	
+clip-rule	none	
+text-anchor	none	
+dominant-baseline	none	
+alignment-baseline	none	
+shape-rendering	none	
+text-rendering	none	
+vector-effect	none	
+pointer-events	none	none
+visibility	none	
+overflow	none	
+cursor	none	none
+direction	none	
+writing-mode	none	
+stroke-linecap	rtl	
+stroke-linejoin	rtl	
+fill-rule	rtl	
+clip-rule	rtl	
+text-anchor	rtl	
+dominant-baseline	rtl	
+alignment-baseline	rtl	
+shape-rendering	rtl	
+text-rendering	rtl	
+vector-effect	rtl	
+pointer-events	rtl	
+visibility	rtl	
+overflow	rtl	
+cursor	rtl	
+direction	rtl	rtl
+writing-mode	rtl	
+stroke-linecap	non-scaling-stroke	
+stroke-linejoin	non-scaling-stroke	
+fill-rule	non-scaling-stroke	
+clip-rule	non-scaling-stroke	
+text-anchor	non-scaling-stroke	
+dominant-baseline	non-scaling-stroke	
+alignment-baseline	non-scaling-stroke	
+shape-rendering	non-scaling-stroke	
+text-rendering	non-scaling-stroke	
+vector-effect	non-scaling-stroke	non-scaling-stroke
+pointer-events	non-scaling-stroke	
+visibility	non-scaling-stroke	
+overflow	non-scaling-stroke	
+cursor	non-scaling-stroke	
+direction	non-scaling-stroke	
+writing-mode	non-scaling-stroke	
+stroke-linecap	geometricPrecision	
+stroke-linejoin	geometricPrecision	
+fill-rule	geometricPrecision	
+clip-rule	geometricPrecision	
+text-anchor	geometricPrecision	
+dominant-baseline	geometricPrecision	
+alignment-baseline	geometricPrecision	
+shape-rendering	geometricPrecision	geometricprecision
+text-rendering	geometricPrecision	geometricprecision
+vector-effect	geometricPrecision	
+pointer-events	geometricPrecision	
+visibility	geometricPrecision	
+overflow	geometricPrecision	
+cursor	geometricPrecision	
+direction	geometricPrecision	
+writing-mode	geometricPrecision	
+stroke-linecap	optimizeSpeed	
+stroke-linejoin	optimizeSpeed	
+fill-rule	optimizeSpeed	
+clip-rule	optimizeSpeed	
+text-anchor	optimizeSpeed	
+dominant-baseline	optimizeSpeed	
+alignment-baseline	optimizeSpeed	
+shape-rendering	optimizeSpeed	optimizespeed
+text-rendering	optimizeSpeed	optimizespeed
+vector-effect	optimizeSpeed	
+pointer-events	optimizeSpeed	
+visibility	optimizeSpeed	
+overflow	optimizeSpeed	
+cursor	optimizeSpeed	
+direction	optimizeSpeed	
+writing-mode	optimizeSpeed	
+stroke-linecap	crispEdges	
+stroke-linejoin	crispEdges	
+fill-rule	crispEdges	
+clip-rule	crispEdges	
+text-anchor	crispEdges	
+dominant-baseline	crispEdges	
+alignment-baseline	crispEdges	
+shape-rendering	crispEdges	crispedges
+text-rendering	crispEdges	
+vector-effect	crispEdges	
+pointer-events	crispEdges	
+visibility	crispEdges	
+overflow	crispEdges	
+cursor	crispEdges	
+direction	crispEdges	
+writing-mode	crispEdges	
+stroke-linecap	pointer	
+stroke-linejoin	pointer	
+fill-rule	pointer	
+clip-rule	pointer	
+text-anchor	pointer	
+dominant-baseline	pointer	
+alignment-baseline	pointer	
+shape-rendering	pointer	
+text-rendering	pointer	
+vector-effect	pointer	
+pointer-events	pointer	
+visibility	pointer	
+overflow	pointer	
+cursor	pointer	pointer
+direction	pointer	
+writing-mode	pointer	
+stroke-linecap	tb	
+stroke-linejoin	tb	
+fill-rule	tb	
+clip-rule	tb	
+text-anchor	tb	
+dominant-baseline	tb	
+alignment-baseline	tb	
+shape-rendering	tb	
+text-rendering	tb	
+vector-effect	tb	
+pointer-events	tb	
+visibility	tb	
+overflow	tb	
+cursor	tb	
+direction	tb	
+writing-mode	tb	vertical-rl
+stroke-linecap	lr-tb	
+stroke-linejoin	lr-tb	
+fill-rule	lr-tb	
+clip-rule	lr-tb	
+text-anchor	lr-tb	
+dominant-baseline	lr-tb	
+alignment-baseline	lr-tb	
+shape-rendering	lr-tb	
+text-rendering	lr-tb	
+vector-effect	lr-tb	
+pointer-events	lr-tb	
+visibility	lr-tb	
+overflow	lr-tb	
+cursor	lr-tb	
+direction	lr-tb	
+writing-mode	lr-tb	
+stroke-linecap	tb-rl	
+stroke-linejoin	tb-rl	
+fill-rule	tb-rl	
+clip-rule	tb-rl	
+text-anchor	tb-rl	
+dominant-baseline	tb-rl	
+alignment-baseline	tb-rl	
+shape-rendering	tb-rl	
+text-rendering	tb-rl	
+vector-effect	tb-rl	
+pointer-events	tb-rl	
+visibility	tb-rl	
+overflow	tb-rl	
+cursor	tb-rl	
+direction	tb-rl	
+writing-mode	tb-rl	vertical-rl
+stroke-linecap	vertical-rl	
+stroke-linejoin	vertical-rl	
+fill-rule	vertical-rl	
+clip-rule	vertical-rl	
+text-anchor	vertical-rl	
+dominant-baseline	vertical-rl	
+alignment-baseline	vertical-rl	
+shape-rendering	vertical-rl	
+text-rendering	vertical-rl	
+vector-effect	vertical-rl	
+pointer-events	vertical-rl	
+visibility	vertical-rl	
+overflow	vertical-rl	
+cursor	vertical-rl	
+direction	vertical-rl	
+writing-mode	vertical-rl	vertical-rl
+filter	url(#a)	url("#a")
+filter	blur(5)	
+filter	blur(5px)	blur(5px)
+filter	drop-shadow(1 2 3 red)	drop-shadow(rgb(255, 0, 0) 1px 2px 3px)
+filter	hue-rotate(5)	
+marker-start	url(#a)	url("#a")
+marker-mid	url(#a)	url("#a")
+marker-end	url(#a)	url("#a")
+mask	url(#a)	url("#a")
+marker-start	none	
+marker-mid	none	
+marker-end	none	
+font-family	Arial	Arial
+font-family	'Times New Roman', serif	"Times New Roman", serif
+font-family	5	
+paint-order	stroke	stroke
+paint-order	5	
+transform	translate(5)	
+font	5	
+font	20 serif	

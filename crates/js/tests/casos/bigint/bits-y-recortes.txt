@@ -1,0 +1,27 @@
+3036 0
+0n 0n 240n 240n 0n 0n 0n
+1n 0n 241n 241n 0n 1n 1n
+-1n 240n -1n -241n -1n -1n 255n
+2n 0n 242n 242n 0n 2n 2n
+-2n 240n -2n -242n -1n -2n 254n
+255n 240n 255n 15n 31n -1n 255n
+-255n 0n -15n -15n -32n 1n 1n
+256n 0n 496n 496n 32n 0n 0n
+-256n 0n -16n -16n -32n 0n 0n
+2147483648n 0n 2147483888n 2147483888n 268435456n 0n 0n
+-2147483648n 0n -2147483408n -2147483408n -268435456n 0n 0n
+4294967295n 240n 4294967295n 4294967055n 536870911n -1n 255n
+>>> TypeError: BigInts have no unsigned right shift, use >> instead
+mezclar TypeError: Cannot mix BigInt and other types, use explicit conversions
+mezclar bits TypeError: Cannot mix BigInt and other types, use explicit conversions
+desplazar demasiado RangeError: Maximum BigInt size exceeded
+desplazar demasiado a la derecha [ 0n, -1n ]
+cero desplazado 0n
+asIntN negativo RangeError: Invalid value: not (convertible to) a safe integer
+asIntN grande RangeError: Invalid value: not (convertible to) a safe integer
+asIntN con todos los bits [ -5n, 5n ]
+asUintN enorme con negativo RangeError: Maximum BigInt size exceeded
+asIntN convierte [ -1n, 1n, 0n ]
+asIntN con un número TypeError: Cannot convert 5 to a BigInt
+unario + TypeError: Cannot convert a BigInt value to a number
+1n 2n 3n 3n -2n 2n bigint 1n -9223372036854775808n 1n

@@ -1,0 +1,5 @@
+[place]
+clock	H
+plural	fr
+region	BR
+week	1|1

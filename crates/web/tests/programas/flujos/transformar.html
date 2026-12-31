@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script>
+// `TransformStream`.
+const pasos = () => { const fuera = []; const nota = (x) => fuera.push(x); nota.todo = () => fuera.join(' '); return nota; };
+const espera = async (n = 20) => { for (let i = 0; i < n; i++) await null; };
+prueba('sin nada, deja pasar', async () => { const t = new TransformStream(), w = t.writable.getWriter(), r = t.readable.getReader(); const p = w.write('a'); log(await r.read(), await p); w.close(); log(await r.read(), await w.closed, await r.closed); });
+prueba('start, transform y flush', async () => {
+  const n = pasos(), t = new TransformStream({ start(c) { n('start'); c.enqueue('antes'); }, async transform(v, c) { n('t' + v); c.enqueue(v * 2); await null; c.enqueue(v * 3); }, flush(c) { n('flush'); c.enqueue('fin'); } }), w = t.writable.getWriter(), fuera = [];
+  w.write(1).then(() => n('w1')); w.write(2).then(() => n('w2')); w.close().then(() => n('wc')); await espera(); n('-'); for await (const x of t.readable) fuera.push(x); log(fuera, n.todo());
+});
+prueba('la presión pasa de un lado a otro', async () => {
+  const t = new TransformStream({}, { highWaterMark: 1 }, { highWaterMark: 1 }), w = t.writable.getWriter(); await espera(); log(w.desiredSize); await w.write(1); await espera(); let hecho = false; w.write(2).then(() => { hecho = true; }); await espera(); log(hecho, w.desiredSize); const r = t.readable.getReader(); log(await r.read()); await espera(); log(hecho, w.desiredSize);
+});
+prueba('orden de las microtareas', async () => {
+  const n = pasos(), t = new TransformStream({ transform(v, c) { n('t'); c.enqueue(v); } }), w = t.writable.getWriter(), r = t.readable.getReader(); await espera();
+  w.write(1).then(() => n('escrito')); r.read().then(() => n('leído')); Promise.resolve().then(() => n('1')).then(() => n('2')).then(() => n('3')).then(() => n('4')).then(() => n('5')).then(() => n('6')).then(() => n('7')); await espera(); log(n.todo());
+});
+prueba('transform que falla', async () => { const t = new TransformStream({ transform() { throw new Error('no'); } }), w = t.writable.getWriter(), r = t.readable.getReader(), p = r.read().catch((e) => log('r', e.message)); await w.write(1).catch((e) => log('w', e.message)); await p; await w.closed.catch((e) => log('wc', e.message)); await r.closed.catch((e) => log('rc', e.message)); });
+prueba('flush que falla, y start', async () => { const t = new TransformStream({ flush() { throw new Error('no'); } }), w = t.writable.getWriter(), r = t.readable.getReader(), p = r.read().catch((e) => log('r', e.message)); await w.close().catch((e) => log('w', e.message)); await p; const u = new TransformStream({ start() { return Promise.reject(new Error('start')); } }); await u.readable.getReader().read().catch((e) => log(e.message)); await u.writable.getWriter().closed.catch((e) => log(e.message)); });
+prueba('terminate y error', async () => {
+  let c; const t = new TransformStream({ start(x) { c = x; } }), w = t.writable.getWriter(), r = t.readable.getReader(); log(c instanceof TransformStreamDefaultController, c.desiredSize); c.terminate(); log(await r.read()); await w.closed.catch((e) => log(e.name, e.message)); let d; const u = new TransformStream({ start(x) { d = x; } }); d.error('mal'); await u.readable.getReader().read().catch((e) => log(e)); await u.writable.getWriter().write(1).catch((e) => log(e));
+});
+prueba('cancelar y abortar', async () => { const t = new TransformStream(); await t.readable.cancel('c'); await t.writable.getWriter().closed.catch((e) => log(e)); const u = new TransformStream(); await u.writable.abort('a'); await u.readable.getReader().read().catch((e) => log(e)); });
+</script>

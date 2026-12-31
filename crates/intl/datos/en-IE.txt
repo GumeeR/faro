@@ -1,0 +1,18 @@
+[calendar]
+ampm/wide	a.m.|p.m.
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE d MMMM y|d MMMM y|d MMM y|dd/MM/y|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[interval]
+yMEd	|E dd/MM/y~ – |=|=
+yMMMEd	|E d MMM y~ – |E d MMM~ – ~ y|E d~ – ~ MMM y
+[metazone]
+Irish	Irish Time||Irish Standard Time||GMT|IST
+[available]
+MEd	E, d/M
+Md	d/M
+yMEd	E, d/M/y
+yMMMEd	E d MMM y
+yMd	d/M/y
+[place]
+clock	H
+plural	en
+region	IE

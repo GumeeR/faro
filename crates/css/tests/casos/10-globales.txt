@@ -1,0 +1,132 @@
+## Las palabras que valen en todas las propiedades, escritas de varias formas, y lo que no se admite en ninguna.
+[color margin-top font-size display width background-image transform border font list-style-type z-index line-height content grid-template-areas animation-name fill cursor quotes opacity --x]
+initial
+inherit
+unset
+revert
+revert-layer
+revert-rule
+INITIAL
+ inherit 
+inherit inherit
+initial initial
+unset, unset
+red!important
+inherit!important
+"inherit"
+inherit;
+}
+)
+]
+{}
+{a}
+!
+!foo
+$
+@foo
+<!--
+/**/
+/* a */ inherit /* b */
+
+var(--foo)
+VAR(--foo)
+var(--foo, red)
+var(--foo,)
+var( --foo )
+var(--foo, var(--bar, 1px))
+var(foo)
+var()
+var(--foo bar)
+var(--foo) var(--bar)
+1px var(--foo)
+calc(var(--foo) * 1px)
+env(foo)
+env(safe-area-inset-top)
+env(safe-area-inset-top, 10px)
+env()
+rgb(var(--foo))
+foo(var(--foo))
+var(--foo))
+(var(--foo)
+[var(--foo)
+{var(--foo)}
+var(--foo) !
+var(--foo) !important
+var(--foo);
+attr(data-x)
+if(style(--a: 1): red; else: blue)
+toggle(red, blue)
+first-valid(foo, red)
+[-webkit-writing-mode -webkit-text-orientation -webkit-text-combine -epub-word-break page-break-after -webkit-column-break-after]
+var(--foo)
+[-epub-word-break -epub-text-transform -epub-caption-side]
+break-all
+uppercase
+bottom
+## Nombres de la página con caracteres que hay que escapar, y que pueden acabar en un espacio que es suyo.
+[counter-set counter-reset counter-increment]
+\31  0
+\31  2 a\  3 b
+a\  0
+a\( 1
+\-1 4
+[grid-area grid-column grid-row-start]
+\31 
+\31  / \31 
+\31  / a\ 
+a\ 
+a\ b / a\ b
+a\.b / a\.b
+\-1 / \-1
+span\ 1
+span a\ 
+2 a\ 
+a\/b / c
+[grid-template-columns grid-template-rows]
+[a\ ] 1px [\31  b\ ]
+[\31 ] 1px
+repeat(2, [a\ ] 1px [b\ ])
+subgrid [a\ ] [\31 ]
+[animation-name animation]
+\31 
+"1"
+a\ 
+"a "
+"a b" 
+[animation]
+1s "1" ease
+1s a\  linear
+1s "" ease
+[list-style list-style-type]
+\31 
+a\ 
+"a "
+[list-style]
+\31  inside
+a\  inside
+"a " inside
+[will-change transition-property container-name]
+\31 
+a\ 
+\31 , a\ 
+\31  a\ 
+[container]
+a\  / size
+\31  b / inline-size
+[font-family]
+\31 , b
+a\ 
+"1a"
+"a  b"
+a  b
+a\  b
+## Un bloque entre llaves con algo más solo cabe en las variables.
+[content --x]
+var(--a) {}
+{} var(--a)
+{var(--a)} x
+var(--a, {})
+var(--a, {}) {}
+({var(--a)} b)
+{var(--a)} !important
+{}{var(--a)}

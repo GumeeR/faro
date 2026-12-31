@@ -1,0 +1,21 @@
+true true true false false false false true true true true
+número TypeError Right-hand side of 'instanceof' is not an object
+objeto TypeError Right-hand side of 'instanceof' is not callable
+flecha TypeError Function has non-object prototype 'undefined' in instanceof check
+flecha con primitivo false
+prototype malo TypeError Function has non-object prototype '1' in instanceof check
+prototype malo con primitivo false
+nulo TypeError Right-hand side of 'instanceof' is not an object
+hasInstance no función TypeError number 1 is not a function
+hasInstance null TypeError Cannot assign to read only property 'Symbol(Symbol.hasInstance)' of function 'function () { }'
+hasInstance true
+true true
+true
+false true
+true false {
+  value: [Function: [Symbol.hasInstance]],
+  writable: false,
+  enumerable: false,
+  configurable: false
+}
+sin capturar: TypeError: 'get' on proxy: property 'prototype' is a read-only and non-configurable data property on the proxy target but the proxy did not return its actual value (expected '#<A>' but got '[object Object]')

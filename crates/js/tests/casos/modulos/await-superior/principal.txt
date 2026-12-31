@@ -1,0 +1,14 @@
+1 rápido
+2 lento empieza
+3 micro de rápido
+4 lento termina
+5 otro v
+6 principal v
+7 x
+8 e
+9 1
+10 2
+11 5
+12 m1
+13 m2
+14 z

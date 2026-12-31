@@ -1,0 +1,79 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|~
+[patterns]
+latn	#,##0.###|#,##0%|¤ #,##0.00|¤ #,##0.00;(¤ #,##0.00)
+[currency]
+ARS	$|$||pesos argentinos|peso argentino
+USD	US$|$||dólares estadounidenses|dólar estadounidense
+[unit]
+second/narrow	{0}/seg.|{0}seg.
+second/short	{0}/seg.|{0} seg.
+year/long	{0}/año|{0} años|{0} año
+year/narrow	{0}/a|{0}a.
+year/short	{0}/a|{0} años|{0} año
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+period/format/abbreviated	mediodía|madrugada|mañana|||tarde||noche
+period/stand-alone/narrow	m.
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d MMM y|d/M/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	a. m./p. m.
+second/short	seg.
+[interval]
+H	|||||||HH~–
+Hm	|||||||HH:mm~–|=
+Hmv	|||||||HH:mm~–~ v|=
+Hv	|||||||HH–HH v
+MEd	||E dd/MM~ – |=
+MMMEd	||E d 'de' MMM~ 'al' |E d '~al' ~de' MMM
+MMMd	||d 'de' MMM~ 'al' |dd – dd 'de' MM
+Md	||dd/MM~ – |=
+fallback	{0} a el {1}
+hm	|||||h:mm a~ – |h:mm~–~ a||=
+hv	|||||h a~ – ~ v|h–h a v
+yM	|MM/y~ – |=
+yMEd	|E, dd/MM/y~ – |=|=
+yMMM	|MMM 'de' y~ 'a' |MMM~–~ y
+yMMMEd	|E, d 'de' MMM 'de' y~ 'al' |E, d 'de' MMM '~al' ~de' y|E, d '~al' ~de' MMM 'de' y
+yMMMM	|MMMM 'de' y~ 'al' |MMMM '~al' ~de' y
+yMMMd	|d 'de' MMM 'de' y~ 'al' |d 'de' MMM '~al' ~de' y|d – d 'de' MMM 'de' y
+yMd	|dd/MM/y~ – |=|=
+[relative]
+day/future/short	dentro de {0} días
+day/past/short	hace {0} días
+second/future/short	dentro de {0} seg.
+second/past/short	hace {0} seg.
+[metazone]
+Argentina	hora __de Argentina|estándar |de verano |ART|ART|ARST
+Argentina_Western	hora __de Argentina occidental|estándar |de verano |WART|WART|WARST
+[language]
+bho	bhojpuri
+eu	euskera
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+tn	setswana
+wo	wolof
+zgh	tamazight marroquí estándar
+[region]
+BA	Bosnia y Herzegovina
+TL	Timor-Leste
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[available]
+GyMMMEd	E, d 'de' MMM 'de' y G
+GyMMMd	d MMM y G
+Hmsvvvv	HH:mm:ss (vvvv)
+MEd	E d-M
+hms	hh:mm:ss
+yM	M-y
+yMEd	E, d/M/y
+yMMMd	d 'de' MMM 'de' y
+[place]
+clock	H
+plural	es
+region	AR

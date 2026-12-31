@@ -1,0 +1,18 @@
+function   raro ( a,b )  { /* dentro */ return a+b }
+async  x  =>  x
+class   A  { m ( ) { } static  #p = 1 }
+m ( ) { return 1 }
+async  * ag ( ) { }
+[ 'x' + 1 ] ( ) { }
+function ( ) { }
+'a b' () { }
+5 () { }
+get   g ( ) { return 1 }
+s ( ) { } class B { constructor ( ) { } static  s ( ) { } get  a ( ) { return 1 } static  async   q ( ) { } } async   q ( ) { } get  a ( ) { return 1 }
+function max() { [native code] } function () { [native code] } function get size() { [native code] } function [Symbol.toPrimitive]() { [native code] } function () { [native code] } function Map() { [native code] } function values() { [native code] }
+function () { return `plantilla ${1}
+con salto`; }
+function/*a*/g/*b*/(/*c*/)/*d*/{/*e*/}
+true
+TypeError Function.prototype.toString requires that 'this' be a Function
+function () { [native code] }

@@ -1,0 +1,12 @@
+— detrás de do-while no hace falta, ni con salto
+n vale 3
+7
+— antes de una llave de cierre y al final del texto
+2 undefined 3
+— entre sentencias en líneas distintas
+3 2 2 3
+— var sin valor y siguiente línea
+1 2
+— sentencias que terminan en función o clase
+f function
+g

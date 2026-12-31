@@ -1,0 +1,25 @@
+# Selectores en los que Faro no contesta lo mismo que Chromium, y por qué.
+# selector<TAB>motivo
+
+# `s` (distinguir mayúsculas) es de Selectors 4 y Chromium aún no lo tiene.
+[type="text" s]	Selectors 4 §6.3, que Chromium no tiene
+[type="TEXT" s]	Selectors 4 §6.3, que Chromium no tiene
+[type=text s]	Selectors 4 §6.3, que Chromium no tiene
+[type="text" S]	Selectors 4 §6.3, que Chromium no tiene
+[name=Zeta s]	Selectors 4 §6.3, que Chromium no tiene
+
+# Listas, textos y comodines en `:lang()`: los tienen Firefox y Safari.
+:lang("en")	Selectors 4 §7.2, que Chromium no tiene
+:lang(en, fr)	Selectors 4 §7.2, que Chromium no tiene
+:lang("*-GB")	Selectors 4 §7.2, que Chromium no tiene
+:lang(\*-GB)	Selectors 4 §7.2, que Chromium no tiene
+:lang(*-GB)	Selectors 4 §7.2, que Chromium no tiene
+:lang(de-DE)	filtro extendido de RFC 4647: encuentra `de-Latn-DE-1996`
+:lang("de-DE")	Selectors 4 §7.2, que Chromium no tiene
+:lang("*-DE")	Selectors 4 §7.2, que Chromium no tiene
+:lang("*")	Selectors 4 §7.2, que Chromium no tiene
+:lang("")	Selectors 4 §7.2, que Chromium no tiene
+:lang(de-1996)	filtro extendido de RFC 4647: encuentra `de-Latn-DE-1996`
+
+li:nth-child(99999999999n+1)	el primero cumple la fórmula con n = 0; Chromium se desborda al multiplicar
+li:nth-child(1 of ::before)	la norma no admite pseudoelementos detrás de `of`

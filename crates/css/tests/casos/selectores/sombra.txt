@@ -1,0 +1,292 @@
+## Selectores que se ponen a la vez en la hoja del documento, en la de `caja` y en la de `hoja`, cada una con su valor.
+:host
+:host(.a)
+:host(.grande)
+:host(x-caja)
+:host(x-hoja, x-caja)
+:host(:not(.grande))
+:host([title])
+:host(.cuerpo x-caja)
+:host()
+:host-context(.cuerpo)
+:host-context(x-caja)
+:host-context(.grande)
+:host-context(#marco)
+:host-context(html)
+:host.a
+.a:host
+*:host
+x-caja:host
+:host#caja
+:host[title]
+:host:hover
+:host:defined
+:host:first-child
+:host:not(.b)
+:host:not(:host)
+:host:is(.a)
+:host:is(:host)
+:host:where(:host(.a), b)
+:host:has(p)
+:host:has(> div)
+:host:has(#fondo)
+:host:has(u)
+:has(p)
+:host:host(.a)
+:is(:host)
+:is(:host, .c)
+:where(:host, .c)
+:not(:host)
+:not(.c)
+:not(p)
+*
+.a
+.c
+div
+x-caja
+x-hoja
+#marco
+:host > div
+:host > hr
+:host > *
+:host *
+:host .c
+:host p + slot
+:host ~ hr
+:host + x-caja
+:host > :first-child
+* > div
+* > *
+:not(:host) > div
+.a .c
+.a > .c
+x-caja div
+body *
+body .c
+:is(:host, div) > p
+:is(:host > div) p
+:where(:host) p
+:host(.a) > div > .c
+:host(.grande) .c
+:host-context(.cuerpo) p
+:root
+:root *
+:scope
+:scope > div
+:scope > *
+:first-child
+:last-child
+:only-child
+:nth-child(1)
+:nth-child(2 of .c)
+:nth-last-child(1)
+:first-of-type
+:empty
+div:first-child
+p:nth-child(2)
+hr:last-child
+hr:nth-child(2)
+div + hr
+div ~ hr
+slot
+slot:empty
+slot > em
+slot *
+:slotted(b)
+::slotted(*)
+::slotted(.c)
+::slotted(h2)
+::slotted(h2, u)
+::slotted(:not(.a))
+::slotted(:first-child)
+::slotted(:nth-child(2))
+::slotted(:host)
+::slotted(x-caja > h2)
+::slotted(.a.c)
+::slotted(:is(h2, q))
+::slotted([slot])
+slot::slotted(*)
+slot[name]::slotted(*)
+[name=titulo]::slotted(.c)
+#hueco::slotted(*)
+#hueco-fondo::slotted(*)
+div ::slotted(*)
+div > ::slotted(*)
+section > slot::slotted(.c)
+:host ::slotted(.c)
+:host(.grande) ::slotted(h2)
+.a > slot::slotted(u)
+p + slot::slotted(*)
+p ~ ::slotted(*)
+::slotted(*):hover
+::slotted(slot)
+:is(::slotted(h2))
+::part(texto)
+::part(resaltado)
+::part(texto resaltado)
+::part(resaltado texto)
+::part(texto nada)
+::part(marco)
+::part(hoja)
+::part(fondo)
+::part(fondo-de-hoja)
+::part(ajena)
+::part(texto):hover
+::part(texto):not(:hover)
+::part(texto):is(p)
+#caja::part(texto)
+#vacia::part(texto)
+x-caja::part(texto)
+x-hoja::part(fondo)
+.cuerpo > ::part(texto)
+.cuerpo .grande::part(marco)
+:host::part(texto)
+:host::part(fondo)
+div::part(fondo)
+#marco ::part(fondo)
+:is(#caja, #hoja)::part(fondo)
+:not(::part(texto))
+p::part(texto)
+::part(texto) p
+:lang(es)
+:dir(ltr)
+:host:has(> div > p)
+:host:has(> p)
+:host:has(+ x-caja)
+:host:has(~ x-caja)
+:host:has(h2)
+:host:has(div p)
+:host:has(x-hoja > section)
+:host:has(:host p)
+:host:has(p):has(hr)
+:host:has(p, h2)
+:host:has(> div:has(p))
+:host(:has(h2))
+x-caja:has(p)
+x-caja:has(h2)
+div:has(p)
+div:has(> slot > em)
+:is(:host, div):has(p)
+:not(:has(p))
+:host > div:has(section)
+:host:nth-child(1)
+:host:empty
+:host:lang(es)
+:host(:lang(es))
+:host-context(:lang(es)) > div
+:host-context(body > x-caja)
+:host::part(marco):hover
+:host(.a)::part(texto)
+:host p::part(texto)
+:host::part(texto)::before
+::part(texto)::before
+::part(texto)::part(texto)
+::slotted(*)::before
+::slotted(h2)::after
+::slotted(*)::part(texto)
+slot::slotted(h2)::before
+## Hojas completas: la del documento ⟶ la de `caja` ⟶ la de `hoja`.
+#caja { z-index: 1 } ⟶ :host { z-index: 2 }
+* { z-index: 1 } ⟶ :host(#caja) { z-index: 2 }
+#caja { z-index: 1 } ⟶ :host { z-index: 2 !important }
+#caja { z-index: 1 !important } ⟶ :host { z-index: 2 !important }
+* { z-index: 1 !important } ⟶ :host(#caja) { z-index: 2 !important }
+h2 { z-index: 1 } ⟶ ::slotted(#titulo) { z-index: 2 }
+h2 { z-index: 1 } ⟶ ::slotted(h2) { z-index: 2 !important }
+h2 { z-index: 1 !important } ⟶ ::slotted(h2) { z-index: 2 !important }
+q { z-index: 1 } ⟶ ::slotted(q) { z-index: 2 } ⟶ ::slotted(*) { z-index: 3 }
+⟶ ::slotted(q) { z-index: 2 } ⟶ ::slotted(*) { z-index: 3 }
+⟶ ::slotted(q) { z-index: 2 !important } ⟶ ::slotted(*) { z-index: 3 !important }
+⟶ span { z-index: 2 } ⟶ ::slotted(span) { z-index: 3 }
+⟶ span { z-index: 2 } ⟶ ::slotted(span) { z-index: 3 !important }
+#caja::part(texto) { z-index: 1 } ⟶ p { z-index: 2 }
+::part(texto) { z-index: 1 } ⟶ #texto { z-index: 2 }
+::part(texto) { z-index: 1 } ⟶ #texto { z-index: 2 !important }
+::part(texto) { z-index: 1 !important } ⟶ #texto { z-index: 2 !important }
+::part(hoja) { z-index: 1 } ⟶ x-hoja { z-index: 2 } ⟶ :host { z-index: 3 }
+::part(hoja) { z-index: 1 } ⟶ x-hoja { z-index: 2 } ⟶ :host { z-index: 3 !important }
+⟶ ::part(fondo) { z-index: 2 } ⟶ section { z-index: 3 }
+⟶ x-hoja { z-index: 2 } ⟶ :host { z-index: 3 }
+⟶ :host { z-index: 2 } :host(.a) { z-index: 3 } :host { z-index: 4 }
+⟶ :host(.a) { z-index: 2 } :host(.a.grande) { z-index: 3 } :host(.a) { z-index: 4 }
+⟶ :host-context(.cuerpo) { z-index: 2 } :host { z-index: 3 }
+⟶ :host-context(html) { z-index: 2 } :host(.a) { z-index: 3 }
+⟶ ::slotted(*) { z-index: 2 } slot::slotted(*) { z-index: 3 } ::slotted(*) { z-index: 4 }
+⟶ ::slotted(.c) { z-index: 2 } ::slotted(*) { z-index: 3 }
+⟶ @layer x { :host { z-index: 2 } } :host { z-index: 3 }
+⟶ @layer x { :host(.a) { z-index: 2 !important } } :host { z-index: 3 !important }
+@layer x { #caja { z-index: 1 } } ⟶ :host { z-index: 2 }
+@layer x { #caja { z-index: 1 !important } } ⟶ @layer x { :host { z-index: 2 !important } }
+#caja { z-index: revert } ⟶ :host { z-index: 2 }
+#caja { z-index: revert-layer } ⟶ :host { z-index: 2 }
+@layer x { #caja { z-index: revert-layer } } ⟶ :host { z-index: 2 }
+#caja { z-index: unset } ⟶ :host { z-index: 2 }
+⟶ @layer x { :host { z-index: 2 } } :host { z-index: revert-layer }
+⟶ :host { z-index: 2; & p { z-index: 3 } }
+⟶ :host { z-index: 2; & > div { z-index: 3 } &.a { z-index: 4 } }
+⟶ :host { @media all { z-index: 2 } }
+⟶ :host { &(.a) { z-index: 2 } }
+⟶ div { :host & { z-index: 2 } }
+⟶ .a { &:host { z-index: 2 } }
+⟶ slot { &::slotted(h2) { z-index: 2 } }
+⟶ @scope (.a) { .c { z-index: 2 } }
+⟶ @scope (.a) { :scope { z-index: 2 } }
+⟶ @scope (:host) { :scope { z-index: 2 } }
+⟶ @scope (:host) { p { z-index: 2 } }
+⟶ @scope (:host) { :scope > div { z-index: 2 } }
+⟶ @scope (div) to (x-hoja) { * { z-index: 2 } }
+@scope (#caja) { :scope { z-index: 1 } } ⟶ :host { z-index: 2 }
+@scope (#caja) { p { z-index: 1 } h2 { z-index: 2 } }
+⟶ :host::before { z-index: 2 }
+⟶ :host::before, p::before, ::slotted(h2)::before { z-index: 2 }
+#caja::before { z-index: 1 } ⟶ :host::before { z-index: 2 }
+#caja::before { z-index: 1 } ⟶ :host::before { z-index: 2 !important }
+h2::before { z-index: 1 } ⟶ ::slotted(h2)::before { z-index: 2 }
+::part(texto)::before { z-index: 1 } ⟶ p::before { z-index: 2 }
+::part(texto)::before { z-index: 1 } ⟶ p::before { z-index: 2 !important }
+#caja::part(texto):not(.x)::before { z-index: 1 }
+⟶ :host(.grande)::before { z-index: 2 } ⟶ :host(.a)::before { z-index: 3 }
+⟶ ::slotted(q)::before { z-index: 2 } ⟶ ::slotted(q)::before { z-index: 3 }
+::part(fondo-de-hoja) { z-index: 1 } ⟶ ::part(fondo) { z-index: 2 } ⟶ section { z-index: 3 }
+::part(fondo-de-hoja) { z-index: 1 !important } ⟶ ::part(fondo) { z-index: 2 !important } ⟶ section { z-index: 3 !important }
+#caja::part(fondo-de-hoja) { z-index: 1 } ⟶ ⟶ section { z-index: 3 }
+#caja::part(fondo-de-hoja)::before { z-index: 1 }
+⟶ :host::part(texto) { z-index: 2 } p { z-index: 3 }
+⟶ p { z-index: 2 } :host::part(texto) { z-index: 3 } p { z-index: 4 }
+⟶ @layer x { :host::part(texto) { z-index: 2 } } p { z-index: 3 }
+⟶ @scope (:host) to (x-hoja) { * { z-index: 2 } }
+⟶ @scope (:host) to (:scope > div > p) { * { z-index: 2 } }
+⟶ @scope (:host) { z-index: 2; }
+⟶ @scope (:host(.grande)) { p { z-index: 2 } } p { z-index: 3 }
+⟶ @scope (div) { p { z-index: 2 } } @scope (:host) { p { z-index: 3 } }
+⟶ @scope (:host) { p { z-index: 2 } } @scope (div) { p { z-index: 3 } }
+⟶ @scope (:host) { @scope (div) { p { z-index: 2 } } }
+⟶ @scope (div) { @scope (:host) { p { z-index: 2 } } }
+⟶ @scope (:host) { ::slotted(h2) { z-index: 2 } }
+⟶ @scope (:host) { :host { z-index: 2 } }
+⟶ @scope (:host) { & { z-index: 2 } }
+⟶ @scope (:host) { & > div { z-index: 2 } }
+⟶ @scope (.b, :host) { :scope { z-index: 2 } }
+⟶ @scope { p { z-index: 2 } }
+@scope (body) { x-caja::part(texto) { z-index: 1 } } ⟶ p { z-index: 2 }
+@scope (#caja) { ::part(texto) { z-index: 1 } }
+@scope (#caja) { :scope::part(texto) { z-index: 1 } }
+⟶ :host { h2 { z-index: 2 } p { z-index: 3 } ::slotted(h2) { z-index: 4 } }
+⟶ :host(.a) { .c { z-index: 2 } } .c { z-index: 3 }
+⟶ :is(:host, .c) { z-index: 2 } .c { z-index: 3 }
+⟶ :is(:host(.a), p) { & { z-index: 2 } } p { z-index: 3 } :host { z-index: 4 }
+⟶ @scope (div) { ::slotted(h2) { z-index: 2 } }
+⟶ @scope (div) { slot::slotted(h2) { z-index: 2 } }
+⟶ @scope (div) { :scope > slot::slotted(h2) { z-index: 2 } }
+⟶ @scope (slot) { ::slotted(h2) { z-index: 2 } }
+⟶ @scope (slot) { :scope::slotted(h2) { z-index: 2 } }
+@scope (.a) { h2 { z-index: 1 } } ⟶ @scope (.a) { ::slotted(h2) { z-index: 2 } }
+@scope (#caja) { ::part(texto) { z-index: 1 } } ⟶ p { z-index: 2 }
+@scope (#caja) { :scope::part(texto) { z-index: 1 } } ⟶ p { z-index: 2 }
+@scope (body) to (#caja) { ::part(texto) { z-index: 1 } } ⟶ p { z-index: 2 }
+@scope (body) to (#caja) { :scope > ::part(texto) { z-index: 1 } } ⟶ p { z-index: 2 }
+@scope (#fuera) { ::part(texto) { z-index: 1 } } ⟶ p { z-index: 2 }
+⟶ @scope (:host) { :host::part(texto) { z-index: 2 } } p { z-index: 1 }
+⟶ @scope (div) { :host::part(texto) { z-index: 2 } } p { z-index: 1 }
+⟶ @scope (.a) { ::part(fondo) { z-index: 2 } }
+@scope (#caja) { ::part(fondo-de-hoja) { z-index: 1 } }

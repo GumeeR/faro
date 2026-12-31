@@ -1,0 +1,41 @@
+Cannot set property x of #<A> which has only a getter
+Cannot assign to read only property 'y' of object '#<B>'
+Cannot set property s of class A { get x() { return 1; } static get s() { return 1; } } which has only a getter
+Cannot assign to read only property 'w' of function 'class B extends A { }'
+Cannot set property x of #<A> which has only a getter
+Cannot set property x of #<A> which has only a getter
+Cannot set property z of #<Object> which has only a getter
+Cannot set property z of #<Object> which has only a getter
+Cannot set property z of #<Object> which has only a getter
+false
+nada
+Cannot set property z of #<Object> which has only a getter
+Cannot set property q of [object Object] which has only a getter
+Cannot set property q of [object Object] which has only a getter
+Cannot assign to read only property 'length' of function 'function toFixed() { [native code] }'
+Cannot assign to read only property 'length' of string 'abc'
+Cannot assign to read only property '0' of string 'abc'
+Cannot create property 'foo' on number '5'
+Cannot set property description of [object Symbol] which has only a getter
+Immutable prototype object 'Object.prototype' cannot have their prototype set
+Cannot assign to read only property 'undefined' of object '#<Object>'
+Cannot assign to read only property 'NaN' of object '#<Object>'
+Cannot set property size of #<Map> which has only a getter
+Cannot set property size of #<Map> which has only a getter
+'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them
+Cannot add property 1, object is not extensible
+Cannot assign to read only property '0' of object '[object Array]'
+Cannot assign to read only property 'a' of object '#<Object>'
+Cannot add property b, object is not extensible
+Cannot delete property 'a' of #<Object>
+Cannot assign to read only property 'a' of object '#<Object>'
+Cannot assign to read only property 'name' of function '() => 1'
+Cannot assign to read only property 'PI' of object '#<Object>'
+Cannot assign to read only property 'Symbol(Symbol.toStringTag)' of object '#<Object>'
+Cannot set property Symbol(r) of #<Object> which has only a getter
+Cannot set property 7 of #<Object> which has only a getter
+Cannot set property 7 of #<Object> which has only a getter
+Cannot add property a, object is not extensible
+Cannot add property 0, object is not extensible
+Cannot assign to read only property 'undefined' of object '#<Object>'
+with_ is not defined

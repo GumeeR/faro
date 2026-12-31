@@ -1,0 +1,43 @@
+  cierra a en 2 undefined
+for-of con break undefined
+  cierra b en 2 undefined
+for-of con return 1
+  cierra c en 2 undefined
+for-of con throw ! Error: mío
+for-of entero 6
+for-of con next que falla ! Error: next de e
+  cierra g en 1 undefined
+  cierra g en 1 undefined
+  cierra g en 1 undefined
+  cierra g en 1 undefined
+  cierra f en 4 undefined
+continue a otra etiqueta 4
+  cierra h en 2 undefined
+patrón más corto [ 0, 1 ]
+patrón más largo [ 0, undefined ]
+patrón con resto [ 1, 2, 3 ]
+  cierra k en 0 undefined
+patrón vacío undefined
+  cierra l en 0 undefined
+patrón cuyo valor por defecto falla ! Error: defecto
+propagar [ 0, 1, 2, 3 ]
+  cierra n en 3 undefined
+Array.from ! Error: función
+  cierra o en 1 undefined
+new Map ! TypeError: Iterator value 0 is not an entry object
+new Set 4
+  cierra q en 1 undefined
+Object.fromEntries ! TypeError: Iterator value 0 is not an entry object
+Promise.all function
+  cierra s en 1 undefined
+return que no da un objeto ! TypeError: Iterator result 5 is not an object
+  cierra t en 1 undefined
+return que no da un objeto, con throw ! Error: gana este
+return que falla, con throw ! Error: gana este
+return que falla, con break ! Error: de return
+return que no es una función ! TypeError: number 5 is not a function
+return a null bien
+  cierra y en 1 fuera
+yield* [ {}, { value: 1, done: false } ]
+  cierra z en 1 undefined
+asignar a un patrón que falla ! Error: setter

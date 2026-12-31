@@ -1,0 +1,103 @@
+{ const [a] = (n); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = typeof n && 5; } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = !n; } → TypeError: (!n) is not iterable
+{ const [a] = void n; } → TypeError: (void n) is not iterable
+{ const [a] = ~n; } → TypeError: (~n) is not iterable
+{ const [a] = +n; } → TypeError: (+n) is not iterable
+{ const [a] = delete o.zz; } → TypeError: (delete o.zz) is not iterable
+{ const [a] = ++n; } → TypeError: number 6 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = n++; } → TypeError: number 6 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = -(-n); } → TypeError: (-(-n)) is not iterable
+{ const [a] = -o.p; } → TypeError: (-o.p) is not iterable
+{ const [a] = !o.m(); } → TypeError: (!o.m) is not iterable
+{ const [a] = new Object; } → TypeError: Object is not a function or its return value is not iterable
+{ const [a] = new (class Foo { })(); } → TypeError: (intermediate value) is not a function or its return value is not iterable
+{ const [a] = new o.constructor(); } → TypeError: o.constructor is not a function or its return value is not iterable
+{ for (const x of -n); } → TypeError: (-n) is not iterable
+{ for (const x of new Object()); } → TypeError: Object is not a function or its return value is not iterable
+{ for (const x of class { }); } → TypeError: (intermediate value) is not iterable
+{ for (const x of () => 1); } → TypeError: (intermediate value) is not iterable
+{ for (const x of (n)); } → TypeError: n is not iterable
+{ for (const x of ({})); } → TypeError: {} is not iterable
+{ for (const x of ({ a: 1 })); } → TypeError: {(intermediate value)} is not iterable
+{ [...-n]; } → TypeError: (-n) is not iterable
+{ [...new Object()]; } → TypeError: Object is not a function or its return value is not iterable
+{ [...(n)]; } → TypeError: n is not iterable
+{ [...({})]; } → TypeError: {} is not iterable
+{ [...class { }]; } → TypeError: (intermediate value) is not iterable
+{ [...() => 1]; } → TypeError: (intermediate value) is not iterable
+{ [...function () { }]; } → TypeError: (intermediate value) is not iterable
+{ [...(() => 1)]; } → TypeError: (intermediate value) is not iterable
+{ let a; [a] = -n; } → TypeError: number -7 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let a; [a] = new Object(); } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let a; [a] = n; } → TypeError: number 7 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let a; [a] = (n); } → TypeError: number 7 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let a; [a] = o.p; } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let a; ([a] = n); } → TypeError: number 7 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let a; [a] = [...n]; } → TypeError: n is not iterable
+{ const [a] = (o.p); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = (o.m()); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = `x${n}` - 1; } → TypeError: number NaN is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = this; } → TypeError: this is not iterable
+{ const [a] = null; } → TypeError: null is not iterable
+{ const [a] = undefined; } → TypeError: undefined is not iterable
+{ const [a] = void 0; } → TypeError: (void 0) is not iterable
+{ const [a] = (null); } → TypeError: object null is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = u; } → TypeError: u is not iterable
+{ const [a] = (u); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = 'x' in o; } → TypeError: boolean false is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = n ? 5 : 6; } → TypeError: (intermediate value)(intermediate value)(intermediate value) is not iterable
+{ const [a] = (1, n); } → TypeError: number 7 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = n = 5; } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = n || 5; } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = 5n; } → TypeError: (intermediate value) is not iterable
+{ const [a] = Symbol.iterator; } → TypeError: symbol is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = [].length; } → TypeError: number 0 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = 'abc'.length; } → TypeError: number 3 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = [1][0]; } → TypeError: number 1 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = { x: 5 }.x; } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = s; } → TypeError: s is not iterable
+{ const [a] = s2; } → TypeError: Result of the Symbol.iterator method is not an object
+{ [...s]; } → TypeError: s is not iterable
+{ [...s2]; } → TypeError: Result of the Symbol.iterator method is not an object
+{ for (const x of s); } → TypeError: s is not iterable
+{ for (const x of s2); } → TypeError: Result of the Symbol.iterator method is not an object
+{ new Set(s); } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ new Set(s2); } → TypeError: Result of the Symbol.iterator method is not an object
+{ Math.max(...s); } → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ Math.max(...s2); } → TypeError: Result of the Symbol.iterator method is not an object
+{ (function* () { yield* s; })().next(); } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (function* () { yield* s2; })().next(); } → TypeError: Result of the Symbol.iterator method is not an object
+{ (function* () { yield* -n; })().next(); } → TypeError: yield* (intermediate value) is not iterable
+{ (function* () { yield* {}; })().next(); } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (function* () { yield* (n); })().next(); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (function* () { yield* n; })().next(); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (function* () { yield* o.m(); })().next(); } → TypeError: yield* (intermediate value) is not iterable
+{ Math.max(...-n); } → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ Math.max(...(n)); } → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ Math.max(...o.m()); } → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ new Array(...n); } → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ new Array(...o.p); } → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ Math.max(1, ...n); } → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ Math.max(...n, 1); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ Math.max(...undefined); } → TypeError: undefined is not iterable (cannot read property undefined)
+{ Math.max(...u, 1); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ new Array(...u, 1); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { a } = (u); } → TypeError: Cannot destructure property 'a' of 'u' as it is undefined.
+{ const { a } = u; } → TypeError: Cannot destructure property 'a' of 'u' as it is undefined.
+{ const { a } = (null); } → TypeError: Cannot destructure property 'a' of 'null' as it is null.
+{ const { a } = o.zz; } → TypeError: Cannot destructure property 'a' of 'o.zz' as it is undefined.
+{ const { a } = (o.zz); } → TypeError: Cannot destructure property 'a' of 'o.zz' as it is undefined.
+{ const { a: { b } } = o; } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { a: { b } } = (o); } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { a } = -n && null; } → TypeError: Cannot destructure property 'a' of '((-n) && null)' as it is null.
+{ const { a } = o.m() && null; } → TypeError: Cannot destructure property 'a' of '(o.m(...) && null)' as it is null.
+{ class A { [(() => { null.x; })()]() { } } } → TypeError: Cannot read properties of null (reading 'x')
+{ class A { [n()]() { } } } → TypeError: number 5 is not a function
+{ class A { static x = n(); } } → TypeError: n is not a function
+{ class A extends n() { } } → TypeError: n is not a function
+{ ({ [n()]: 1 }); } → TypeError: number 5 is not a function
+{ class A { [[...n]] = 1; } } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ class A { static [o.zz.y] = 1; } } → TypeError: Cannot read properties of undefined (reading 'y')
+{ class A { x = n(); } new A(); } → TypeError: n is not a function
+{ class A { m() { n(); } } new A().m(); } → TypeError: n is not a function

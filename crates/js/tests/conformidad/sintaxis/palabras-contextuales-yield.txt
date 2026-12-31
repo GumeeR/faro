@@ -1,0 +1,25 @@
+— identificador fuera de un generador
+1 6 4 5
+— no lo es en modo estricto ni dentro de un generador
+"use strict"; var yield SyntaxError
+function* g() { var yield } SyntaxError
+function* g(yield) {} SyntaxError
+function* g() { function yield() {} } SyntaxError
+function* yield() {} no lanza: "undefined"
+(function* yield() {}) SyntaxError
+function* g() { (yield) => 1 } SyntaxError
+function* g() { yield: 1 } SyntaxError
+— dentro de una función normal anidada en un generador vuelve a serlo
+{value: 8, done: false}
+— su argumento acaba en el salto de línea
+{value: undefined, done: false} {value: "re", done: false} {value: ["A", "B"], done: false}
+— precedencia: abarca toda la asignación
+{value: 2, done: false} {value: undefined, done: false} {value: undefined, done: false} {value: ["x", 2, 9], done: true}
+1 + yield 2 SyntaxError
+yield + 1 no lanza: "function"
+yield ? 1 : 2 SyntaxError
+typeof yield SyntaxError
+[yield, yield] no lanza: "function"
+{ a: yield } no lanza: "function"
+yield
+* 2 SyntaxError

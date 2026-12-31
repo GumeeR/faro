@@ -1,0 +1,307 @@
+all	all	sí
+screen	screen	sí
+SCREEN	screen	sí
+print	print	no
+speech	speech	no
+tv	tv	no
+only screen	only screen	sí
+not screen	not screen	no
+not print	not print	sí
+not all	not all	no
+only all	only all	sí
+only	not all	no
+not	not all	no
+and	not all	no
+or	not all	no
+layer	not all	no
+foo	foo	no
+only foo	only foo	no
+not foo	not foo	sí
+screen, print	screen, print	sí
+print, screen	print, screen	sí
+print , speech	print, speech	no
+screen,	screen, not all	sí
+,screen	not all, screen	sí
+screen,,print	screen, not all, print	sí
+(width)	(width)	sí
+(height)	(height)	sí
+(color)	(color)	sí
+(monochrome)	(monochrome)	no
+(grid)	(grid)	no
+(color-index)	(color-index)	no
+(foo)	(foo)	no
+(foo: bar)	(foo: bar)	no
+not (foo)	not (foo)	no
+(foo) or (width)	(foo) or (width)	sí
+(foo) and (width)	(foo) and (width)	no
+(width: 800px)	(width: 800px)	sí
+(width:800px)	(width: 800px)	sí
+( width : 800px )	(width: 800px)	sí
+(WIDTH: 800PX)	(width: 800px)	sí
+(width: 799px)	(width: 799px)	no
+(min-width: 800px)	(min-width: 800px)	sí
+(min-width: 801px)	(min-width: 801px)	no
+(max-width: 800px)	(max-width: 800px)	sí
+(max-width: 799px)	(max-width: 799px)	no
+(max-width: 799.5px)	(max-width: 799.5px)	no
+(max-width: 800.02px)	(max-width: 800.02px)	sí
+(min-width: 50em)	(min-width: 50em)	sí
+(min-width: 51em)	(min-width: 51em)	no
+(min-width: 50rem)	(min-width: 50rem)	sí
+(min-width: 0)	(min-width: 0)	sí
+(min-width: 1)	(min-width: 1)	no
+(min-width: -1px)	(min-width: -1px)	sí
+(max-width: -1px)	(max-width: -1px)	no
+(min-width: calc(400px + 400px))	(min-width: calc(800px))	sí
+(min-width: calc(1em * 50))	(min-width: calc(50em))	sí
+(min-width: 10%)	(min-width: 10%)	no
+(min-width: 100vw)	(min-width: 100vw)	sí
+(min-width: 10cm)	(min-width: 10cm)	sí
+(min-width: 1in)	(min-width: 1in)	sí
+(min-width:)	(min-width:)	no
+(min-width)	(min-width)	no
+(max-width)	(max-width)	no
+(width: auto)	(width: auto)	no
+(width: foo)	(width: foo)	no
+(min-width: 100px) and (max-width: 900px)	(min-width: 100px) and (max-width: 900px)	sí
+(min-width:100px) and (max-width:900px)	(min-width: 100px) and (max-width: 900px)	sí
+(min-width: 100px)and (max-width: 900px)	(min-width: 100px) and (max-width: 900px)	sí
+(min-width: 100px) and(max-width: 900px)	not all	no
+(min-width: 100px)  and  (max-width: 900px)	(min-width: 100px) and (max-width: 900px)	sí
+(min-width: 100px) AND (max-width: 900px)	(min-width: 100px) and (max-width: 900px)	sí
+(min-width: 100px) or (max-width: 90px)	(min-width: 100px) or (max-width: 90px)	sí
+(min-width: 900px) or (max-width: 90px)	(min-width: 900px) or (max-width: 90px)	no
+(min-width: 100px) and (max-width: 900px) or (color)	not all	no
+((min-width: 100px) and (max-width: 900px)) or (color)	((min-width: 100px) and (max-width: 900px)) or (color)	sí
+(min-width: 100px) and ((max-width: 90px) or (color))	(min-width: 100px) and ((max-width: 90px) or (color))	sí
+not (min-width: 100px)	not (min-width: 100px)	no
+not (min-width: 900px)	not (min-width: 900px)	sí
+not ((min-width: 900px) or (max-width: 100px))	not ((min-width: 900px) or (max-width: 100px))	sí
+(not (min-width: 900px))	(not (min-width: 900px))	sí
+(not (min-width: 900px)) and (color)	(not (min-width: 900px)) and (color)	sí
+not (min-width: 900px) and (color)	not all	no
+((min-width: 100px))	((min-width: 100px))	sí
+(((min-width: 100px)))	(((min-width: 100px)))	sí
+screen and (min-width: 100px)	screen and (min-width: 100px)	sí
+screen and (min-width: 100px) and (max-width: 200px)	screen and (min-width: 100px) and (max-width: 200px)	no
+screen and (min-width: 100px) or (color)	not all	no
+screen and ((min-width: 100px) or (color))	screen and ((min-width: 100px) or (color))	sí
+screen and not (min-width: 900px)	screen and not (min-width: 900px)	sí
+screen and (not (min-width: 900px))	screen and (not (min-width: 900px))	sí
+only screen and (min-width: 100px)	only screen and (min-width: 100px)	sí
+not screen and (min-width: 100px)	not screen and (min-width: 100px)	no
+not screen and (min-width: 900px)	not screen and (min-width: 900px)	sí
+not print and (color)	not print and (color)	sí
+not all and (monochrome)	not all and (monochrome)	sí
+screen (min-width: 100px)	not all	no
+(min-width: 100px) screen	not all	no
+(min-width: 100px) and screen	not all	no
+screen and	not all	no
+screen and print	not all	no
+(min-width: 100px) and	not all	no
+and (min-width: 100px)	not all	no
+(width > 400px)	(width > 400px)	sí
+(width >= 800px)	(width >= 800px)	sí
+(width > 800px)	(width > 800px)	no
+(width < 800px)	(width < 800px)	no
+(width <= 800px)	(width <= 800px)	sí
+(width = 800px)	(width = 800px)	sí
+(width=800px)	(width = 800px)	sí
+(width>=800px)	(width >= 800px)	sí
+(width> =800px)	(width> =800px)	no
+(width > = 800px)	(width > = 800px)	no
+(width => 800px)	(width => 800px)	no
+(400px < width)	(400px < width)	sí
+(400px <= width)	(400px <= width)	sí
+(400px < width < 900px)	(400px < width < 900px)	sí
+(400px <= width <= 900px)	(400px <= width <= 900px)	sí
+(400px<=width<=900px)	(400px <= width <= 900px)	sí
+(900px > width > 400px)	(900px > width > 400px)	sí
+(900px >= width >= 400px)	(900px >= width >= 400px)	sí
+(400px < width > 300px)	(400px < width > 300px)	no
+(400px = width = 400px)	(400px = width = 400px)	no
+(400px < width = 800px)	(400px < width = 800px)	no
+(400px <= width < 900px) and (height > 100px)	(400px <= width < 900px) and (height > 100px)	sí
+(width < 400px < 900px)	(width < 400px < 900px)	no
+(400px < 500px)	(400px < 500px)	no
+(width < height)	(width < height)	no
+(min-width > 400px)	(min-width > 400px)	no
+(min-width <= 400px)	(min-width <= 400px)	no
+(400px < min-width)	(400px < min-width)	no
+(calc(1px + 2px) < width)	(calc(3px) < width)	sí
+(width >= calc(1em + 2px))	(width >= calc(1em + 2px))	sí
+(orientation)	(orientation)	sí
+(orientation: landscape)	(orientation: landscape)	sí
+(orientation: portrait)	(orientation: portrait)	no
+(orientation: LANDSCAPE)	(orientation: landscape)	sí
+(orientation: foo)	(orientation: foo)	no
+(min-orientation: landscape)	(min-orientation: landscape)	no
+(orientation > landscape)	(orientation > landscape)	no
+(aspect-ratio: 4/3)	(aspect-ratio: 4 / 3)	sí
+(aspect-ratio: 4 / 3)	(aspect-ratio: 4 / 3)	sí
+(aspect-ratio: 8/6)	(aspect-ratio: 8 / 6)	sí
+(aspect-ratio: 1.3333)	(aspect-ratio: 1.3333 / 1)	no
+(min-aspect-ratio: 1/1)	(min-aspect-ratio: 1 / 1)	sí
+(min-aspect-ratio: 16/9)	(min-aspect-ratio: 16 / 9)	no
+(max-aspect-ratio: 16/9)	(max-aspect-ratio: 16 / 9)	sí
+(aspect-ratio > 1)	(aspect-ratio > 1 / 1)	sí
+(aspect-ratio: 0/1)	(aspect-ratio: 0 / 1)	no
+(aspect-ratio: 1/0)	(aspect-ratio: 1 / 0)	no
+(aspect-ratio: -1/1)	(aspect-ratio: -1/1)	no
+(aspect-ratio)	(aspect-ratio)	sí
+(1/2 < aspect-ratio < 16/9)	(1 / 2 < aspect-ratio < 16 / 9)	sí
+(device-width: 800px)	(device-width: 800px)	sí
+(min-device-width: 100px)	(min-device-width: 100px)	sí
+(max-device-width: 100px)	(max-device-width: 100px)	no
+(device-height: 600px)	(device-height: 600px)	sí
+(device-aspect-ratio: 4/3)	(device-aspect-ratio: 4 / 3)	sí
+(resolution: 1dppx)	(resolution: 1dppx)	sí
+(resolution: 1x)	(resolution: 1x)	sí
+(resolution: 96dpi)	(resolution: 96dpi)	sí
+(min-resolution: 2dppx)	(min-resolution: 2dppx)	no
+(min-resolution: 192dpi)	(min-resolution: 192dpi)	no
+(max-resolution: 1.5x)	(max-resolution: 1.5x)	sí
+(min-resolution: 37.8dpcm)	(min-resolution: 37.8dpcm)	sí
+(resolution >= 1dppx)	(resolution >= 1dppx)	sí
+(resolution)	(resolution)	sí
+(resolution: 1)	(resolution: 1)	no
+(resolution: 1px)	(resolution: 1px)	no
+(min-resolution: calc(1dppx + 1x))	(min-resolution: calc(2dppx))	no
+(-webkit-device-pixel-ratio: 1)	(-webkit-device-pixel-ratio: 1)	sí
+(-webkit-min-device-pixel-ratio: 1.5)	(-webkit-min-device-pixel-ratio: 1.5)	no
+(-webkit-max-device-pixel-ratio: 2)	(-webkit-max-device-pixel-ratio: 2)	sí
+(-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi)	(-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi)	no
+(min--moz-device-pixel-ratio: 1.5)	(min--moz-device-pixel-ratio: 1.5)	no
+(-webkit-transform-3d)	(-webkit-transform-3d)	sí
+(-webkit-transform-3d: 1)	(-webkit-transform-3d: 1)	sí
+(-moz-touch-enabled: 1)	(-moz-touch-enabled: 1)	no
+(-ms-high-contrast: active)	(-ms-high-contrast: active)	no
+(-ms-high-contrast: none), (-ms-high-contrast: active)	(-ms-high-contrast: none), (-ms-high-contrast: active)	no
+(color: 8)	(color: 8)	sí
+(min-color: 1)	(min-color: 1)	sí
+(min-color: 0)	(min-color: 0)	sí
+(max-color: 3)	(max-color: 3)	no
+(color > 1)	(color > 1)	sí
+(min-color: 1.5)	(min-color: 1.5)	no
+(color-index: 0)	(color-index: 0)	sí
+(min-color-index: 256)	(min-color-index: 256)	no
+(monochrome: 0)	(monochrome: 0)	sí
+(monochrome: 1)	(monochrome: 1)	no
+(grid: 0)	(grid: 0)	sí
+(grid: 1)	(grid: 1)	no
+(grid: 2)	(grid: 2)	no
+(scan: interlace)	(scan: interlace)	no
+(scan: progressive)	(scan: progressive)	no
+(update: fast)	(update: fast)	sí
+(update: none)	(update: none)	no
+(update)	(update)	sí
+(overflow-block: scroll)	(overflow-block: scroll)	sí
+(overflow-block: paged)	(overflow-block: paged)	no
+(overflow-inline: scroll)	(overflow-inline: scroll)	sí
+(overflow-block)	(overflow-block)	sí
+(hover)	(hover)	sí
+(hover: hover)	(hover: hover)	sí
+(hover: none)	(hover: none)	no
+(any-hover)	(any-hover)	sí
+(any-hover: hover)	(any-hover: hover)	sí
+(any-hover: none)	(any-hover: none)	no
+(pointer)	(pointer)	sí
+(pointer: fine)	(pointer: fine)	sí
+(pointer: coarse)	(pointer: coarse)	no
+(pointer: none)	(pointer: none)	no
+(any-pointer: fine)	(any-pointer: fine)	sí
+(any-pointer: coarse)	(any-pointer: coarse)	no
+(hover: hover) and (pointer: fine)	(hover: hover) and (pointer: fine)	sí
+(hover: on-demand)	(hover: on-demand)	no
+(color-gamut: srgb)	(color-gamut: srgb)	sí
+(color-gamut: p3)	(color-gamut: p3)	no
+(color-gamut: rec2020)	(color-gamut: rec2020)	no
+(color-gamut)	(color-gamut)	sí
+(dynamic-range: standard)	(dynamic-range: standard)	sí
+(dynamic-range: high)	(dynamic-range: high)	no
+(video-dynamic-range: standard)	(video-dynamic-range: standard)	no
+(display-mode: browser)	(display-mode: browser)	sí
+(display-mode: standalone)	(display-mode: standalone)	no
+(display-mode: fullscreen)	(display-mode: fullscreen)	no
+(display-mode)	(display-mode)	sí
+(prefers-color-scheme: light)	(prefers-color-scheme: light)	no
+(prefers-color-scheme: dark)	(prefers-color-scheme: dark)	sí
+(prefers-color-scheme: no-preference)	(prefers-color-scheme: no-preference)	no
+(prefers-color-scheme)	(prefers-color-scheme)	sí
+(prefers-reduced-motion: reduce)	(prefers-reduced-motion: reduce)	no
+(prefers-reduced-motion: no-preference)	(prefers-reduced-motion: no-preference)	sí
+(prefers-reduced-motion)	(prefers-reduced-motion)	no
+(prefers-contrast: more)	(prefers-contrast: more)	no
+(prefers-contrast: less)	(prefers-contrast: less)	no
+(prefers-contrast: no-preference)	(prefers-contrast: no-preference)	sí
+(prefers-contrast: custom)	(prefers-contrast: custom)	no
+(prefers-contrast)	(prefers-contrast)	no
+(prefers-reduced-transparency: reduce)	(prefers-reduced-transparency: reduce)	no
+(prefers-reduced-transparency: no-preference)	(prefers-reduced-transparency: no-preference)	sí
+(prefers-reduced-data: reduce)	(prefers-reduced-data: reduce)	no
+(forced-colors: active)	(forced-colors: active)	no
+(forced-colors: none)	(forced-colors: none)	sí
+(forced-colors)	(forced-colors)	no
+(inverted-colors: none)	(inverted-colors: none)	no
+(inverted-colors: inverted)	(inverted-colors: inverted)	no
+(scripting: enabled)	(scripting: enabled)	sí
+(scripting: none)	(scripting: none)	no
+(scripting: initial-only)	(scripting: initial-only)	no
+(scripting)	(scripting)	sí
+(horizontal-viewport-segments: 1)	(horizontal-viewport-segments: 1)	sí
+(vertical-viewport-segments: 1)	(vertical-viewport-segments: 1)	sí
+(device-posture: continuous)	(device-posture: continuous)	sí
+(nav-controls: back)	(nav-controls: back)	no
+(environment-blending: opaque)	(environment-blending: opaque)	no
+()	()	no
+(width: 100px	(width: 100px)	no
+(width: 100px))	not all	no
+((width: 100px)	((width: 100px))	no
+(width: 100px) {}	not all	no
+[width: 100px]	not all	no
+foo(width: 100px)	foo(width: 100px)	no
+"screen"	not all	no
+123	not all	no
+screen and (min-width: 100px), print and (orientation: landscape)	screen and (min-width: 100px), print and (orientation: landscape)	sí
+screen and (max-weight: 3kg) and (color), (color)	screen and (max-weight: 3kg) and (color), (color)	sí
+(min-orientation:portrait)	(min-orientation:portrait)	no
+(example, all,), speech	(example, all,), speech	no
+&test, speech	not all, speech	no
+(example, all,)	(example, all,)	no
+not (example, all,)	not (example, all,)	no
+(width: 1px; color: red)	(width: 1px; color: red)	no
+(--foo)	(--foo)	no
+(--foo) and (width)	(--foo) and (width)	no
+(width /* x */ : 800px)	(width: 800px)	sí
+/* x */ screen /* y */	screen	sí
+screen/**/and/**/(color)	screen and (color)	sí
+\\73 creen	screen	sí
+(\\77 idth: 800px)	(width: 800px)	sí
+(min-width: 100px !important)	(min-width: 100px !important)	no
+(min-width: 1e2px)	(min-width: 100px)	sí
+(min-width: +100px)	(min-width: 100px)	sí
+(min-width: 100.50px)	(min-width: 100.5px)	sí
+(min-width: 0.1px)	(min-width: 0.1px)	sí
+(min-width: env(foo, 100px))	(min-width: env(foo, 100px))	no
+(min-width: var(--x))	(min-width: var(--x))	no
+all and (width)	(width)	sí
+all and not (width)	not (width)	no
+only all and (width)	only all and (width)	sí
+not all and not (width)	not all and not (width)	sí
+all and (foo)	(foo)	no
+(scan)	(scan)	no
+not (scan: progressive)	not (scan: progressive)	sí
+(display-mode: tabbed) or (width)	(display-mode: tabbed) or (width)	sí
+not (display-mode: unframed)	not (display-mode: unframed)	sí
+not (display-mode: borderless)	not (display-mode: borderless)	no
+(width: 4 800px)	(width: 4 800px)	no
+(width >= 4 400px)	(width >= 4 400px)	no
+(max-width: 800.00.02px)	(max-width: 800.00.02px)	no
+(width > 8 00px)	(width > 8 00px)	no
+(foo) and (wid}th)	not all	no
+(w{idth => 800px)	not all	no
+(foo[) or (width)	not all	no
+foo(a]b) or (width)	not all	no
+not foo(")	not foo(")	no
+not foo(url(a b))	not all	no
+(foo: bar	(foo: bar	no

@@ -1,0 +1,89 @@
+Int8 undefined aa01aaaaaaaaaaaaaaaa 1 1  | aafeaaaaaaaaaaaaaaaa -2 -2  | aa02aaaaaaaaaaaaaaaa 2 2  | aa00aaaaaaaaaaaaaaaa 0 0  | aa00aaaaaaaaaaaaaaaa 0 0  | aa07aaaaaaaaaaaaaaaa 7 7  | aa00aaaaaaaaaaaaaaaa 0 0 
+Int8 true aa01aaaaaaaaaaaaaaaa 1 1  | aafeaaaaaaaaaaaaaaaa -2 -2  | aa02aaaaaaaaaaaaaaaa 2 2  | aa00aaaaaaaaaaaaaaaa 0 0  | aa00aaaaaaaaaaaaaaaa 0 0  | aa07aaaaaaaaaaaaaaaa 7 7  | aa00aaaaaaaaaaaaaaaa 0 0 
+Int8 0 aa01aaaaaaaaaaaaaaaa 1 1  | aafeaaaaaaaaaaaaaaaa -2 -2  | aa02aaaaaaaaaaaaaaaa 2 2  | aa00aaaaaaaaaaaaaaaa 0 0  | aa00aaaaaaaaaaaaaaaa 0 0  | aa07aaaaaaaaaaaaaaaa 7 7  | aa00aaaaaaaaaaaaaaaa 0 0 
+Int8 x aa01aaaaaaaaaaaaaaaa 1 1  | aafeaaaaaaaaaaaaaaaa -2 -2  | aa02aaaaaaaaaaaaaaaa 2 2  | aa00aaaaaaaaaaaaaaaa 0 0  | aa00aaaaaaaaaaaaaaaa 0 0  | aa07aaaaaaaaaaaaaaaa 7 7  | aa00aaaaaaaaaaaaaaaa 0 0 
+Uint8 undefined aa01aaaaaaaaaaaaaaaa 1 1  | aafeaaaaaaaaaaaaaaaa 254 254  | aa02aaaaaaaaaaaaaaaa 2 2  | aa00aaaaaaaaaaaaaaaa 0 0  | aa00aaaaaaaaaaaaaaaa 0 0  | aa07aaaaaaaaaaaaaaaa 7 7  | aa00aaaaaaaaaaaaaaaa 0 0 
+Uint8 true aa01aaaaaaaaaaaaaaaa 1 1  | aafeaaaaaaaaaaaaaaaa 254 254  | aa02aaaaaaaaaaaaaaaa 2 2  | aa00aaaaaaaaaaaaaaaa 0 0  | aa00aaaaaaaaaaaaaaaa 0 0  | aa07aaaaaaaaaaaaaaaa 7 7  | aa00aaaaaaaaaaaaaaaa 0 0 
+Uint8 0 aa01aaaaaaaaaaaaaaaa 1 1  | aafeaaaaaaaaaaaaaaaa 254 254  | aa02aaaaaaaaaaaaaaaa 2 2  | aa00aaaaaaaaaaaaaaaa 0 0  | aa00aaaaaaaaaaaaaaaa 0 0  | aa07aaaaaaaaaaaaaaaa 7 7  | aa00aaaaaaaaaaaaaaaa 0 0 
+Uint8 x aa01aaaaaaaaaaaaaaaa 1 1  | aafeaaaaaaaaaaaaaaaa 254 254  | aa02aaaaaaaaaaaaaaaa 2 2  | aa00aaaaaaaaaaaaaaaa 0 0  | aa00aaaaaaaaaaaaaaaa 0 0  | aa07aaaaaaaaaaaaaaaa 7 7  | aa00aaaaaaaaaaaaaaaa 0 0 
+Int16 undefined aa0001aaaaaaaaaaaaaa 1 1  | aafffeaaaaaaaaaaaaaa -2 -2  | aa0102aaaaaaaaaaaaaa 258 258  | aae400aaaaaaaaaaaaaa -7168 -7168  | aa0000aaaaaaaaaaaaaa 0 0  | aa0007aaaaaaaaaaaaaa 7 7  | aa0000aaaaaaaaaaaaaa 0 0 
+Int16 true aa0100aaaaaaaaaaaaaa 1 256  | aafeffaaaaaaaaaaaaaa -2 -257  | aa0201aaaaaaaaaaaaaa 258 513  | aa00e4aaaaaaaaaaaaaa -7168 228  | aa0000aaaaaaaaaaaaaa 0 0  | aa0700aaaaaaaaaaaaaa 7 1792  | aa0000aaaaaaaaaaaaaa 0 0 
+Int16 0 aa0001aaaaaaaaaaaaaa 1 1  | aafffeaaaaaaaaaaaaaa -2 -2  | aa0102aaaaaaaaaaaaaa 258 258  | aae400aaaaaaaaaaaaaa -7168 -7168  | aa0000aaaaaaaaaaaaaa 0 0  | aa0007aaaaaaaaaaaaaa 7 7  | aa0000aaaaaaaaaaaaaa 0 0 
+Int16 x aa0100aaaaaaaaaaaaaa 1 256  | aafeffaaaaaaaaaaaaaa -2 -257  | aa0201aaaaaaaaaaaaaa 258 513  | aa00e4aaaaaaaaaaaaaa -7168 228  | aa0000aaaaaaaaaaaaaa 0 0  | aa0700aaaaaaaaaaaaaa 7 1792  | aa0000aaaaaaaaaaaaaa 0 0 
+Uint16 undefined aa0001aaaaaaaaaaaaaa 1 1  | aafffeaaaaaaaaaaaaaa 65534 65534  | aa0102aaaaaaaaaaaaaa 258 258  | aae400aaaaaaaaaaaaaa 58368 58368  | aa0000aaaaaaaaaaaaaa 0 0  | aa0007aaaaaaaaaaaaaa 7 7  | aa0000aaaaaaaaaaaaaa 0 0 
+Uint16 true aa0100aaaaaaaaaaaaaa 1 256  | aafeffaaaaaaaaaaaaaa 65534 65279  | aa0201aaaaaaaaaaaaaa 258 513  | aa00e4aaaaaaaaaaaaaa 58368 228  | aa0000aaaaaaaaaaaaaa 0 0  | aa0700aaaaaaaaaaaaaa 7 1792  | aa0000aaaaaaaaaaaaaa 0 0 
+Uint16 0 aa0001aaaaaaaaaaaaaa 1 1  | aafffeaaaaaaaaaaaaaa 65534 65534  | aa0102aaaaaaaaaaaaaa 258 258  | aae400aaaaaaaaaaaaaa 58368 58368  | aa0000aaaaaaaaaaaaaa 0 0  | aa0007aaaaaaaaaaaaaa 7 7  | aa0000aaaaaaaaaaaaaa 0 0 
+Uint16 x aa0100aaaaaaaaaaaaaa 1 256  | aafeffaaaaaaaaaaaaaa 65534 65279  | aa0201aaaaaaaaaaaaaa 258 513  | aa00e4aaaaaaaaaaaaaa 58368 228  | aa0000aaaaaaaaaaaaaa 0 0  | aa0700aaaaaaaaaaaaaa 7 1792  | aa0000aaaaaaaaaaaaaa 0 0 
+Int32 undefined aa00000001aaaaaaaaaa 1 1  | aafffffffeaaaaaaaaaa -2 -2  | aa00000102aaaaaaaaaa 258 258  | aa540be400aaaaaaaaaa 1410065408 1410065408  | aa00000000aaaaaaaaaa 0 0  | aa00000007aaaaaaaaaa 7 7  | aa00000000aaaaaaaaaa 0 0 
+Int32 true aa01000000aaaaaaaaaa 1 16777216  | aafeffffffaaaaaaaaaa -2 -16777217  | aa02010000aaaaaaaaaa 258 33619968  | aa00e40b54aaaaaaaaaa 1410065408 14945108  | aa00000000aaaaaaaaaa 0 0  | aa07000000aaaaaaaaaa 7 117440512  | aa00000000aaaaaaaaaa 0 0 
+Int32 0 aa00000001aaaaaaaaaa 1 1  | aafffffffeaaaaaaaaaa -2 -2  | aa00000102aaaaaaaaaa 258 258  | aa540be400aaaaaaaaaa 1410065408 1410065408  | aa00000000aaaaaaaaaa 0 0  | aa00000007aaaaaaaaaa 7 7  | aa00000000aaaaaaaaaa 0 0 
+Int32 x aa01000000aaaaaaaaaa 1 16777216  | aafeffffffaaaaaaaaaa -2 -16777217  | aa02010000aaaaaaaaaa 258 33619968  | aa00e40b54aaaaaaaaaa 1410065408 14945108  | aa00000000aaaaaaaaaa 0 0  | aa07000000aaaaaaaaaa 7 117440512  | aa00000000aaaaaaaaaa 0 0 
+Uint32 undefined aa00000001aaaaaaaaaa 1 1  | aafffffffeaaaaaaaaaa 4294967294 4294967294  | aa00000102aaaaaaaaaa 258 258  | aa540be400aaaaaaaaaa 1410065408 1410065408  | aa00000000aaaaaaaaaa 0 0  | aa00000007aaaaaaaaaa 7 7  | aa00000000aaaaaaaaaa 0 0 
+Uint32 true aa01000000aaaaaaaaaa 1 16777216  | aafeffffffaaaaaaaaaa 4294967294 4278190079  | aa02010000aaaaaaaaaa 258 33619968  | aa00e40b54aaaaaaaaaa 1410065408 14945108  | aa00000000aaaaaaaaaa 0 0  | aa07000000aaaaaaaaaa 7 117440512  | aa00000000aaaaaaaaaa 0 0 
+Uint32 0 aa00000001aaaaaaaaaa 1 1  | aafffffffeaaaaaaaaaa 4294967294 4294967294  | aa00000102aaaaaaaaaa 258 258  | aa540be400aaaaaaaaaa 1410065408 1410065408  | aa00000000aaaaaaaaaa 0 0  | aa00000007aaaaaaaaaa 7 7  | aa00000000aaaaaaaaaa 0 0 
+Uint32 x aa01000000aaaaaaaaaa 1 16777216  | aafeffffffaaaaaaaaaa 4294967294 4278190079  | aa02010000aaaaaaaaaa 258 33619968  | aa00e40b54aaaaaaaaaa 1410065408 14945108  | aa00000000aaaaaaaaaa 0 0  | aa07000000aaaaaaaaaa 7 117440512  | aa00000000aaaaaaaaaa 0 0 
+Float16 undefined aa3c00aaaaaaaaaaaaaa 1 1  | aac000aaaaaaaaaaaaaa -2 -2  | aa5c0aaaaaaaaaaaaaaa 258.5 258.5  | aa7c00aaaaaaaaaaaaaa Infinity Infinity  | aa7e00aaaaaaaaaaaaaa NaN NaN  | aa4700aaaaaaaaaaaaaa 7 7  | aa8000aaaaaaaaaaaaaa 0 0 
+Float16 true aa003caaaaaaaaaaaaaa 1 0.0000035762786865234375  | aa00c0aaaaaaaaaaaaaa -2 0.000011444091796875  | aa0a5caaaaaaaaaaaaaa 258.5 0.00019407272338867188  | aa007caaaaaaaaaaaaaa Infinity 0.0000073909759521484375  | aa007eaaaaaaaaaaaaaa NaN 0.000007510185241699219  | aa0047aaaaaaaaaaaaaa 7 0.000004231929779052734  | aa0080aaaaaaaaaaaaaa 0 0.00000762939453125 
+Float16 0 aa3c00aaaaaaaaaaaaaa 1 1  | aac000aaaaaaaaaaaaaa -2 -2  | aa5c0aaaaaaaaaaaaaaa 258.5 258.5  | aa7c00aaaaaaaaaaaaaa Infinity Infinity  | aa7e00aaaaaaaaaaaaaa NaN NaN  | aa4700aaaaaaaaaaaaaa 7 7  | aa8000aaaaaaaaaaaaaa 0 0 
+Float16 x aa003caaaaaaaaaaaaaa 1 0.0000035762786865234375  | aa00c0aaaaaaaaaaaaaa -2 0.000011444091796875  | aa0a5caaaaaaaaaaaaaa 258.5 0.00019407272338867188  | aa007caaaaaaaaaaaaaa Infinity 0.0000073909759521484375  | aa007eaaaaaaaaaaaaaa NaN 0.000007510185241699219  | aa0047aaaaaaaaaaaaaa 7 0.000004231929779052734  | aa0080aaaaaaaaaaaaaa 0 0.00000762939453125 
+Float32 undefined aa3f800000aaaaaaaaaa 1 1  | aac0000000aaaaaaaaaa -2 -2  | aa43814000aaaaaaaaaa 258.5 258.5  | aa501502f9aaaaaaaaaa 10000000000 10000000000  | aa7fc00000aaaaaaaaaa NaN NaN  | aa40e00000aaaaaaaaaa 7 7  | aa80000000aaaaaaaaaa 0 0 
+Float32 true aa0000803faaaaaaaaaa 1 4.600602988224807e-41  | aa000000c0aaaaaaaaaa -2 2.6904930515036488e-43  | aa00408143aaaaaaaaaa 258.5 5.92384212159441e-39  | aaf9021550aaaaaaaaaa 10000000000 -4.221442877901284e+34  | aa0000c07faaaaaaaaaa NaN 6.905458702346266e-41  | aa0000e040aaaaaaaaaa 7 8.04457422399591e-41  | aa00000080aaaaaaaaaa 0 1.793662034335766e-43 
+Float32 0 aa3f800000aaaaaaaaaa 1 1  | aac0000000aaaaaaaaaa -2 -2  | aa43814000aaaaaaaaaa 258.5 258.5  | aa501502f9aaaaaaaaaa 10000000000 10000000000  | aa7fc00000aaaaaaaaaa NaN NaN  | aa40e00000aaaaaaaaaa 7 7  | aa80000000aaaaaaaaaa 0 0 
+Float32 x aa0000803faaaaaaaaaa 1 4.600602988224807e-41  | aa000000c0aaaaaaaaaa -2 2.6904930515036488e-43  | aa00408143aaaaaaaaaa 258.5 5.92384212159441e-39  | aaf9021550aaaaaaaaaa 10000000000 -4.221442877901284e+34  | aa0000c07faaaaaaaaaa NaN 6.905458702346266e-41  | aa0000e040aaaaaaaaaa 7 8.04457422399591e-41  | aa00000080aaaaaaaaaa 0 1.793662034335766e-43 
+Float64 undefined aa3ff0000000000000aa 1 1  | aac000000000000000aa -2 -2  | aa4070280000000000aa 258.5 258.5  | aa4202a05f20000000aa 10000000000 10000000000  | aa7ff8000000000000aa NaN NaN  | aa401c000000000000aa 7 7  | aa8000000000000000aa 0 0 
+Float64 true aa000000000000f03faa 1 3.03865e-319  | aa00000000000000c0aa -2 9.5e-322  | aa0000000000287040aa 258.5 1.309361e-317  | aa000000205fa00242aa 10000000000 6.8696505626e-313  | aa000000000000f87faa NaN 3.143e-319  | aa0000000000001c40aa 7 3.573e-320  | aa0000000000000080aa 0 6.3e-322 
+Float64 0 aa3ff0000000000000aa 1 1  | aac000000000000000aa -2 -2  | aa4070280000000000aa 258.5 258.5  | aa4202a05f20000000aa 10000000000 10000000000  | aa7ff8000000000000aa NaN NaN  | aa401c000000000000aa 7 7  | aa8000000000000000aa 0 0 
+Float64 x aa000000000000f03faa 1 3.03865e-319  | aa00000000000000c0aa -2 9.5e-322  | aa0000000000287040aa 258.5 1.309361e-317  | aa000000205fa00242aa 10000000000 6.8696505626e-313  | aa000000000000f87faa NaN 3.143e-319  | aa0000000000001c40aa 7 3.573e-320  | aa0000000000000080aa 0 6.3e-322 
+BigInt64 undefined aa0000000000000001aa 1 1  | aafffffffffffffffeaa -2 -2  | aa0102030405060708aa 72623859790382856 72623859790382856  | aa0000000000000003aa 3 3 
+BigInt64 true aa0100000000000000aa 1 72057594037927936  | aafeffffffffffffffaa -2 -72057594037927937  | aa0807060504030201aa 72623859790382856 578437695752307201  | aa0300000000000000aa 3 216172782113783808 
+BigInt64 0 aa0000000000000001aa 1 1  | aafffffffffffffffeaa -2 -2  | aa0102030405060708aa 72623859790382856 72623859790382856  | aa0000000000000003aa 3 3 
+BigInt64 x aa0100000000000000aa 1 72057594037927936  | aafeffffffffffffffaa -2 -72057594037927937  | aa0807060504030201aa 72623859790382856 578437695752307201  | aa0300000000000000aa 3 216172782113783808 
+BigUint64 undefined aa0000000000000001aa 1 1  | aafffffffffffffffeaa 18446744073709551614 18446744073709551614  | aa0102030405060708aa 72623859790382856 72623859790382856  | aa0000000000000003aa 3 3 
+BigUint64 true aa0100000000000000aa 1 72057594037927936  | aafeffffffffffffffaa 18446744073709551614 18374686479671623679  | aa0807060504030201aa 72623859790382856 578437695752307201  | aa0300000000000000aa 3 216172782113783808 
+BigUint64 0 aa0000000000000001aa 1 1  | aafffffffffffffffeaa 18446744073709551614 18446744073709551614  | aa0102030405060708aa 72623859790382856 72623859790382856  | aa0000000000000003aa 3 3 
+BigUint64 x aa0100000000000000aa 1 72057594037927936  | aafeffffffffffffffaa 18446744073709551614 18374686479671623679  | aa0807060504030201aa 72623859790382856 578437695752307201  | aa0300000000000000aa 3 216172782113783808 
+Int8 -128 -128 ; 127 127 ; -1 -1 ; 124 124 ; 1 1
+Uint8 128 128 ; 127 127 ; 255 255 ; 124 124 ; 1 1
+Int16 -32641 32640 ; 32767 -129 ; -256 255 ; 31744 124 ; 258 513
+Uint16 32895 32640 ; 32767 65407 ; 65280 255 ; 31744 124 ; 258 513
+Int32 -2139095296 16744320 ; 2147418172 1006698367 ; -16761732 2084307199 ; 2080439297 33292412 ; 16909060 67305985
+Uint32 2155872000 16744320 ; 2147418172 1006698367 ; 4278205564 2084307199 ; 2080439297 33292412 ; 16909060 67305985
+Float16 -0.000007569789886474609 NaN ; NaN NaN ; NaN 0.00001519918441772461 ; Infinity 0.0000073909759521484375 ; 0.00001537799835205078 0.00003057718276977539
+Float32 -1.1754584775816008e-38 2.346378990216332e-38 ; NaN 0.007873415015637875 ; -1.7045523629077217e+38 3.904688050343955e+36 ; 2.6789009773629627e+36 9.257087517129345e-38 ; 2.387939260590663e-38 1.539989614439558e-36
+Float64 -2.8477471919678786e-306 -2.008179166723122e+289 ; NaN 4.181304075925103e-299 ; -5.567135999428051e+303 5.370934335931576e-299 ; 2.0689777191579665e+289 1.6822059379222183e-284 ; 8.20788039913184e-304 5.447603722011605e-270
+BigInt64 -9187344338332679940 -288093778995085440 ; 9223090821656542209 142989821751656319 ; -71991090747801342 144673742067073279 ; 8935418741961982981 361417177254592636 ; 72623859790382856 578437695752307201
+BigUint64 9259399735376871676 18158650294714466176 ; 9223090821656542209 142989821751656319 ; 18374752982961750274 144673742067073279 ; 8935418741961982981 361417177254592636 ; 72623859790382856 578437695752307201
+128 -2.8477471919678786e-306 undefined
+5 8.539229080075618e-280 undefined
+0 6.954639284045433e-309 undefined
+0 2.71665597033e-311 undefined
+0 6.980522367538307e-309 undefined
+0 6.980522367538307e-309 undefined
+8 RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView
+RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView
+RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView
+2 RangeError: Offset is outside the bounds of the DataView undefined
+RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView
+RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView
+0 6.980522367538307e-309 undefined
+TypeError: Cannot convert a BigInt value to a number TypeError: Cannot convert a BigInt value to a number TypeError: Cannot convert a BigInt value to a number
+TypeError: Cannot convert a Symbol value to a number TypeError: Cannot convert a Symbol value to a number TypeError: Cannot convert a Symbol value to a number
+6 4 true 60 RangeError: Offset is outside the bounds of the DataView RangeError: Offset is outside the bounds of the DataView 16515328 0 13 14 0
+0 D [DataView] {
+  [byteLength]: 2,
+  [byteOffset]: 14,
+  [buffer]: ArrayBuffer {
+    [Uint8Contents]: <00 05 05 00 3c 7c 00 fc 01 00 05 04 05 06 07 08>,
+    [byteLength]: 16
+  }
+} [object DataView] [] 5 0
+DataView {
+  [byteLength]: 2,
+  [byteOffset]: 0,
+  [buffer]: SharedArrayBuffer { [Uint8Contents]: <00 00>, [byteLength]: 2 }
+} TypeError: First argument to DataView constructor must be an ArrayBuffer TypeError: First argument to DataView constructor must be an ArrayBuffer
+8 6 2 deadbeef
+2 0 TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform DataView.prototype.getInt8 on a detached or out-of-bounds ArrayBuffer RangeError: Offset is outside the bounds of the DataView
+TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform get DataView.prototype.byteOffset on a detached or out-of-bounds ArrayBuffer
+1 2
+RangeError: Start offset 2 is outside the bounds of the buffer RangeError: Invalid DataView length undefined

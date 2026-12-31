@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Las funciones de `history` de un marco, con el de fuera</title>
+<script src="../registro.js"></script>
+<body>
+<script>
+const frame = document.createElement('iframe');
+document.body.append(frame);
+const { pushState, replaceState } = frame.contentWindow.history;
+replaceState.call(history, { a: 1 }, '', '#uno');
+log(location.hash, history.state.a, frame.contentWindow.location.href);
+const before = history.length;
+pushState.call(history, { a: 2 }, '', '#dos');
+log(location.hash, history.state.a, history.length - before);
+</script>

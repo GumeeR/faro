@@ -1,0 +1,82 @@
+— recién creada
+["running", true, 0, 1] null <div#a> true
+["idle", false, null, 1] null
+— lista
+true false true true
+— pausa y seguir
+["paused", true, 0, 1]
+["paused", false, 0, 1] null
+["paused", false, 400, 1]
+["running", true, 400, 1]
+running
+— acabar
+["finished", false, 1000, 1] 1
+true
+["running", true, 0, 1] false
+— acabar hacia atrás
+["finished", false, 0, -1]
+["running", true, 1000, -1]
+— dar la vuelta
+1 300000
+-1 running
+— dar la vuelta desde el principio va al final
+["running", true, 1000, 1]
+— dar la vuelta a lo que no acaba
+InvalidStateError ["running", true, 0, 1]
+InvalidStateError
+— saltos en el tiempo
+-5 paused 0 0
+0 paused 0 0
+250 paused 0.25 0.25
+1000 paused 1 1
+1500 paused 1 1
+TypeError TypeError
+— fijar la hora de inicio
+["running", false, 300, 1] 0.3
+["paused", false, 300, 1]
+["finished", false, 5000, 1]
+— velocidad
+["running", false, 300, 2]
+["running", false, 300, 0] InvalidStateError
+1 true
+— velocidad pendiente
+1 true
+4 false
+— cancelar rompe las promesas
+AbortError DOMException
+AbortError DOMException
+false
+— orden de los avisos
+["después", "promesa", "onfinish", "AnimationPlaybackEvent", 1000, true, "oyente"]
+— aviso de cancelada
+["cancel", null]
+— acaba sola
+["finished", false, 30, 1] 1 0
+["fin"]
+— acaba sola con relleno
+0.5 1
+1
+— seguir después de acabar
+running true
+— sobran las tapadas
+removed active 1 ["quitada"]
+persisted 2
+— fijar los valores
+width: 10px; height: 10px; margin-left: 10px; opacity: 0.25;
+— sin efecto
+["idle", false, null, 1] null
+["finished", true, 0, 1]
+0.3 500
+1 paused
+— un efecto solo está en una
+null true
+— sin reloj
+null ["idle", false, null, 1]
+["running", true, 0, 1]
+["running", true, 500, 1] 0.3
+— las del documento
+2 true true 1 2
+0
+— fuera del documento
+running 0 0
+0.5 1

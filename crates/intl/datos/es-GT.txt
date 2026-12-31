@@ -1,0 +1,48 @@
+[compact]
+short/currency	¤0K;=;=;¤0M;=;=;=;¤00MRD;=;¤0 B;=;=
+[currency]
+GTQ	Q|Q||quetzales|quetzal
+[unit]
+day/long	{0} al día|{0} días|{0} día
+month/long	{0} al mes|{0} meses|{0} mes
+year/long	{0} al año|{0} años|{0} año
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d/MM/y|d/MM/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	a. m./p. m.
+[interval]
+MEd	||E d/MM~ – |=
+MMMEd	||E d 'de' MMM~ 'al' |E d '~al' ~de' MMM
+MMMd	||d 'de' MMM~ 'al' |d – d 'de' MMM
+Md	||d/MM~ – |=
+hm	|||||h:mm a~ – |h:mm~–~ a||=
+y	|y 'al' y
+yM	|MM/y~ – |=
+yMEd	|E d/MM/y~ – |=|=
+yMMM	|MMM 'de' y~ 'a' |MMM~–~ y
+yMMMEd	|E d 'de' MMM 'de' y~ 'al' |E d 'de' MMM '~al' ~de' y|E d '~al' ~de' MMM 'de' y
+yMMMd	|d 'de' MMM 'de' y~ 'al' |d 'de' MMM '~al' ~de' y|d – d 'de' MMM 'de' y
+yMd	|d/MM/y~ – |=|=
+[language]
+bho	bhojpuri
+eu	euskera
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+tn	setswana
+wo	wolof
+zgh	tamazight marroquí estándar
+[region]
+BA	Bosnia y Herzegovina
+TL	Timor-Leste
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[place]
+clock	h
+plural	es
+region	GT

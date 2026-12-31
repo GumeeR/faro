@@ -1,0 +1,10 @@
+— escapes de un carácter
+[8, 9, 10, 11, 12, 13, 0, 39, 34, 92]
+— hexadecimales y Unicode
+A A A 2 A true
+— una barra delante de otro carácter no hace nada
+acdqz/-${ ñ 89
+— la barra al final de la línea la continúa
+uno dos con espacios     delante ab ab ab
+— U+2028 y U+2029 pueden ir sin escapar
+3 8233 SyntaxError SyntaxError

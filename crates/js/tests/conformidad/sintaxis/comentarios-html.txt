@@ -1,0 +1,15 @@
+— <!-- en cualquier sitio
+1
+— --> al principio de la línea
+1
+— --> detrás de código son dos operadores
+-1 3
+— dentro de una cadena o de una expresión regular no cuentan
+<!-- texto --> true -->
+— detrás de un comentario de varias líneas
+1 5 6
+— x<!--y es x y un comentario
+5 1
+— en Function también valen, si acaban en salto
+1 3 4
+SyntaxError

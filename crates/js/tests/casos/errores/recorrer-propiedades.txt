@@ -1,0 +1,60 @@
+{ const { x: [a] } = o; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ const { x: [a], y } = o; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ const { q: { x: [a] } } = o; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [[a]] = []; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [{ x: [a] }] = [{}]; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ({ x: [a] } = o); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ (({ x: [a] }) => 1)({}); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'undefined' as it is undefined.
+{ for (const { x: [a] } of [{}]); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '.for' as it is undefined.
+{ const { x: [a] = null } = {}; } → TypeError: object null is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { [k]: [a] } = {}; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { x: [a] = undefined } = o; } → TypeError: undefined is not iterable
+{ const { p: [a] } = o; } → TypeError: o is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ({ p: [a] } = o); } → TypeError: o is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (({ p: [a] }) => 1)(o); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ for (const { p: [a] } of [o]); } → TypeError: .for is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { p: [a] = 6 } = o; } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { z: [a] = 6 } = o; } → TypeError: number 6 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { [k]: [a] = 7 } = o; } → TypeError: number 7 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { 5: [a] } = o; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ const { 5: [a] = 7 } = o; } → TypeError: number 7 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { 'x y': [a] } = o; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ const { x: [a] } = { ...o }; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '{(intermediate value)}' as it is undefined.
+{ const { x: [a] } = Object.create(o); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'Object.create(...)' as it is undefined.
+{ const { x: [a] } = [1, , n, 'x', ...'ab']; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '[1,,n,"x",(..."ab")]' as it is undefined.
+{ const { x: [a] } = (o); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ const { x: [a] } = n; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'n' as it is undefined.
+{ const { x: [a] } = 'abc'; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '"abc"' as it is undefined.
+{ const { x: [a] } = () => 1; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '(intermediate value)' as it is undefined.
+{ const { x: [a] } = new Object(); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '(intermediate value)' as it is undefined.
+{ const { x: [a] } = o.q; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o.q' as it is undefined.
+{ const { x: [a] } = -n; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '(-n)' as it is undefined.
+{ const { x: { y: [a] } } = { x: {} }; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { x: { y: { z: [a] } } } = { x: { y: {} } }; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [{ y: [a] }] = [1]; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { x: [[a]] } = { x: [] }; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const { x: [{ b }] } = { x: [] }; } → TypeError: Cannot read properties of undefined (reading 'b')
+{ const { x: [b, [a]] } = { x: [] }; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ let { x: [a], ...b } = o; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ let { b, x: [a] } = o; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ let { b = 5, x: [a] } = o; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ var { b: { c }, x: [a] } = { b: 1 }; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '{(intermediate value)}' as it is undefined.
+{ var { b: [c], x: [a] } = { b: [] }; } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '{(intermediate value)}' as it is undefined.
+{ try { throw {}; } catch ({ x: [a] }) { } } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '.catch' as it is undefined.
+{ (function ({ x: [a] } = {}) { })(); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '(intermediate value)(intermediate value)(intermediate value)' as it is undefined.
+{ (function ({ x: [a] } = o) { })(); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '(intermediate value)(intermediate value)(intermediate value)' as it is undefined.
+{ (function ({ x: [a] } = o) { })({ x: null }); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.
+{ (function ([a]) { })(); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (function ([a] = 5) { })(); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (function ([a] = n) { })(); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (function ([[a]] = []) { })(); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (function ([a]) { })({}); } → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ({ x: [a], b } = o); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of 'o' as it is undefined.
+{ ({ x: { y: [a] } } = { x: {} }); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ({ x: [a] = null } = {}); } → TypeError: object null is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ([[a]] = []); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ([{ x: [a] }] = [{}]); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ [{ x: [a] }] = [{}]; } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ({ [k]: [a] } = {}); } → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+{ ({ x: [o.z] } = {}); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '{}' as it is undefined.
+{ ({ x: [a] } = 5); } → TypeError: Cannot destructure property 'Symbol(Symbol.iterator)' of '5' as it is undefined.

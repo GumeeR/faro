@@ -1,0 +1,672 @@
+@toLocaleString	es-AR	{"timeZone":"America/Port_of_Spain","dayPeriod":"narrow","second":"2-digit","fractionalSecondDigits":1}
+1030320215117	1 (segundo: 35)
+@toLocaleDateString	es-AR	{"timeZone":"America/Port_of_Spain","dayPeriod":"narrow","second":"2-digit","fractionalSecondDigits":1}
+588034371175	19/8/1988, 1 (segundo: 51)
+@toLocaleTimeString	es-AR	{"timeZone":"America/Port_of_Spain","dayPeriod":"narrow","second":"2-digit","fractionalSecondDigits":1}
+1397529568900	9 (segundo: 28)
+@toLocaleString	es-CO	{"timeZone":"UTC","year":"numeric","month":"numeric","hour":"numeric","second":"numeric","timeZoneName":"shortOffset","hour12":true}
+1808893847426	4/2027, 6 a. m. GMT+0 (segundo: 47)
+@toLocaleDateString	es-CO	{"timeZone":"UTC","year":"numeric","month":"numeric","hour":"numeric","second":"numeric","timeZoneName":"shortOffset","hour12":true}
+1868092982979	3/2029, 10 a. m. GMT+0 (segundo: 2)
+@toLocaleTimeString	es-CO	{"timeZone":"UTC","year":"numeric","month":"numeric","hour":"numeric","second":"numeric","timeZoneName":"shortOffset","hour12":true}
+1461202885537	4/2016, 1 a. m. GMT+0 (segundo: 25)
+@toLocaleString	es-ES	{"timeZone":"Africa/Bujumbura","month":"numeric","day":"numeric"}
+-506704588667	11/12
+@toLocaleDateString	es-ES	{"timeZone":"Africa/Bujumbura","month":"numeric","day":"numeric"}
+898567516693	23/6
+@toLocaleTimeString	es-ES	{"timeZone":"Africa/Bujumbura","month":"numeric","day":"numeric"}
+12402423598886	7/1, 15:39:58
+@toLocaleString	de-AT	{"timeZone":"America/Rio_Branco","dateStyle":"medium","timeStyle":"long"}
+1085146465784	21.05.2004, 08:34:25 GMT-5
+@toLocaleDateString	de-AT	{"timeZone":"America/Rio_Branco","dateStyle":"medium","timeStyle":"long"}
+776507278015	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	de-AT	{"timeZone":"America/Rio_Branco","dateStyle":"medium","timeStyle":"long"}
+1447994887301	!TypeError: Invalid option : dateStyle
+@toLocaleString	es-CL	{"timeZone":"UTC","weekday":"long","era":"narrow","hour":"2-digit","minute":"numeric"}
+1563963777014	miércoles d.C., 10:22
+@toLocaleDateString	es-CL	{"timeZone":"UTC","weekday":"long","era":"narrow","hour":"2-digit","minute":"numeric"}
+1845172879337	miércoles d.C., 04:01
+@toLocaleTimeString	es-CL	{"timeZone":"UTC","weekday":"long","era":"narrow","hour":"2-digit","minute":"numeric"}
+411127484893	martes d.C., 10:04
+@toLocaleString	de	{"timeZone":"UTC","era":"narrow","month":"2-digit","day":"2-digit","hour":"numeric"}
+-2949732646309	11.07. n. Chr., 13 Uhr
+@toLocaleDateString	de	{"timeZone":"UTC","era":"narrow","month":"2-digit","day":"2-digit","hour":"numeric"}
+857239200000	01.03. n. Chr., 18 Uhr
+@toLocaleTimeString	de	{"timeZone":"UTC","era":"narrow","month":"2-digit","day":"2-digit","hour":"numeric"}
+219469163381	15.12. n. Chr., 03 Uhr
+@toLocaleString	es-MX	{"timeZone":"Antarctica/Troll","weekday":"narrow","era":"long","year":"2-digit","day":"numeric","dayPeriod":"narrow","hour":"numeric","minute":"numeric"}
+1847836800000	28 después de Cristo (día: S 22), 2:00 de la madrugada
+@toLocaleDateString	es-MX	{"timeZone":"Antarctica/Troll","weekday":"narrow","era":"long","year":"2-digit","day":"numeric","dayPeriod":"narrow","hour":"numeric","minute":"numeric"}
+1667908800000	22 después de Cristo (día: M 8), 12:00 del mediodía
+@toLocaleTimeString	es-MX	{"timeZone":"Antarctica/Troll","weekday":"narrow","era":"long","year":"2-digit","day":"numeric","dayPeriod":"narrow","hour":"numeric","minute":"numeric"}
+1631357005863	21 después de Cristo (día: S 11), 12:43 de la tarde
+@toLocaleString	pt-PT	{"timeZone":"Asia/Omsk","year":"2-digit","day":"2-digit","second":"numeric","timeZoneName":"longGeneric"}
+1727734669907	24 (dia: 01), 49 Hora padrão de Omsk
+@toLocaleDateString	pt-PT	{"timeZone":"Asia/Omsk","year":"2-digit","day":"2-digit","second":"numeric","timeZoneName":"longGeneric"}
+39624826185489	25 (dia: 29), 45 Hora padrão de Omsk
+@toLocaleTimeString	pt-PT	{"timeZone":"Asia/Omsk","year":"2-digit","day":"2-digit","second":"numeric","timeZoneName":"longGeneric"}
+1846238400000	28 (dia: 03), 0 Hora padrão de Omsk
+@toLocaleString	fr-CA	{"timeZone":"Pacific/Noumea","year":"2-digit"}
+23671719257	70
+@toLocaleDateString	fr-CA	{"timeZone":"Pacific/Noumea","year":"2-digit"}
+1710741600000	24
+@toLocaleTimeString	fr-CA	{"timeZone":"Pacific/Noumea","year":"2-digit"}
+373787094604	81 16 h 44 min 54 s
+@toLocaleString	fr-CA	{"timeZone":"Indian/Antananarivo","hourCycle":"h11"}
+1363550400000	2013-03-17 11 h 00 min 00 s p.m.
+@toLocaleDateString	fr-CA	{"timeZone":"Indian/Antananarivo","hourCycle":"h11"}
+843852369316	1996-09-27
+@toLocaleTimeString	fr-CA	{"timeZone":"Indian/Antananarivo","hourCycle":"h11"}
+738547935563	3 h 12 min 15 s a.m.
+@toLocaleString	en-IN	{"timeZone":"Africa/Lagos","hour":"2-digit","hourCycle":"h11"}
+1848074400000	07 PM
+@toLocaleDateString	en-IN	{"timeZone":"Africa/Lagos","hour":"2-digit","hourCycle":"h11"}
+718429029000	7/10/1992, 04 AM
+@toLocaleTimeString	en-IN	{"timeZone":"Africa/Lagos","hour":"2-digit","hourCycle":"h11"}
+1674181215150	03 AM
+@toLocaleString	en-US	{"timeZone":"UTC","weekday":"long","month":"numeric","day":"numeric"}
+167237170419	Sunday, 4/20
+@toLocaleDateString	en-US	{"timeZone":"UTC","weekday":"long","month":"numeric","day":"numeric"}
+756347400000	Monday, 12/20
+@toLocaleTimeString	en-US	{"timeZone":"UTC","weekday":"long","month":"numeric","day":"numeric"}
+1955668064135	Monday, 12/22, 1:07:44 AM
+@toLocaleString	en-US	{"timeZone":"America/Aruba"}
+7039802035431	1/30/2193, 12:33:55 AM
+@toLocaleDateString	en-US	{"timeZone":"America/Aruba"}
+906703200000	9/25/1998
+@toLocaleTimeString	en-US	{"timeZone":"America/Aruba"}
+1887510567748	12:29:27 AM
+@toLocaleString	de-AT	{"timeZone":"Indian/Kerguelen"}
+912341229728	29.11.1998, 17:07:09
+@toLocaleDateString	de-AT	{"timeZone":"Indian/Kerguelen"}
+1882204771474	23.8.2029
+@toLocaleTimeString	de-AT	{"timeZone":"Indian/Kerguelen"}
+613804937155	10:22:17
+@toLocaleString	pt-BR	{"timeZone":"America/St_Johns","year":"2-digit"}
+37274711063077	51
+@toLocaleDateString	pt-BR	{"timeZone":"America/St_Johns","year":"2-digit"}
+1680249541517	23
+@toLocaleTimeString	pt-BR	{"timeZone":"America/St_Johns","year":"2-digit"}
+-28309796824098	72, 04:02:03
+@toLocaleString	it	{"timeZone":"UTC","dateStyle":"full"}
+282954170857	martedì 19 dicembre 1978
+@toLocaleDateString	it	{"timeZone":"UTC","dateStyle":"full"}
+1609998353919	giovedì 7 gennaio 2021
+@toLocaleTimeString	it	{"timeZone":"UTC","dateStyle":"full"}
+1572008949632	!TypeError: Invalid option : dateStyle
+@toLocaleString	fr-CH	{"timeZone":"Asia/Macau"}
+391828578211	02.06.1982 09:16:18
+@toLocaleDateString	fr-CH	{"timeZone":"Asia/Macau"}
+868703444956	12.07.1997
+@toLocaleTimeString	fr-CH	{"timeZone":"Asia/Macau"}
+727057253503	08:20:53
+@toLocaleString	de	{"timeZone":"Africa/Addis_Ababa","hourCycle":"h24"}
+1850453352475	21.8.2028, 09:49:12
+@toLocaleDateString	de	{"timeZone":"Africa/Addis_Ababa","hourCycle":"h24"}
+1348511750940	24.9.2012
+@toLocaleTimeString	de	{"timeZone":"Africa/Addis_Ababa","hourCycle":"h24"}
+1858483316585	08:21:56
+@toLocaleString	es-MX	{"timeZone":"Asia/Aden","day":"numeric","timeZoneName":"longOffset","hourCycle":"h12"}
+1069305976061	20, GMT+03:00
+@toLocaleDateString	es-MX	{"timeZone":"Asia/Aden","day":"numeric","timeZoneName":"longOffset","hourCycle":"h12"}
+758808000000	17, GMT+03:00
+@toLocaleTimeString	es-MX	{"timeZone":"Asia/Aden","day":"numeric","timeZoneName":"longOffset","hourCycle":"h12"}
+1263182529649	11, 7:02:09 a.m. GMT+03:00
+@toLocaleString	en	{"timeZone":"Asia/Singapore"}
+32758139739	1/15/1971, 10:58:59 AM
+@toLocaleDateString	en	{"timeZone":"Asia/Singapore"}
+1322965381342	12/4/2011
+@toLocaleTimeString	en	{"timeZone":"Asia/Singapore"}
+787497451921	9:17:31 PM
+@toLocaleString	es-ES	{"timeZone":"Europe/Isle_of_Man","year":"numeric","day":"2-digit","second":"numeric"}
+1559884328433	2019 (día: 07), 8
+@toLocaleDateString	es-ES	{"timeZone":"Europe/Isle_of_Man","year":"numeric","day":"2-digit","second":"numeric"}
+1031256001000	2002 (día: 05), 1
+@toLocaleTimeString	es-ES	{"timeZone":"Europe/Isle_of_Man","year":"numeric","day":"2-digit","second":"numeric"}
+1757299449768	2025 (día: 08), 9
+@toLocaleString	pt-PT	{"timeZone":"America/Danmarkshavn","hourCycle":"h23"}
+1844713798049	15/06/2028, 20:29:58
+@toLocaleDateString	pt-PT	{"timeZone":"America/Danmarkshavn","hourCycle":"h23"}
+1878376687013	10/07/2029
+@toLocaleTimeString	pt-PT	{"timeZone":"America/Danmarkshavn","hourCycle":"h23"}
+-567289695644315	23:44:35
+@toLocaleString	es-AR	{"timeZone":"UTC","dateStyle":"long"}
+68781087348	7 de marzo de 1972
+@toLocaleDateString	es-AR	{"timeZone":"UTC","dateStyle":"long"}
+878779503914	6 de noviembre de 1997
+@toLocaleTimeString	es-AR	{"timeZone":"UTC","dateStyle":"long"}
+1958764591796	!TypeError: Invalid option : dateStyle
+@toLocaleString	es	{"timeZone":"UTC","year":"2-digit","fractionalSecondDigits":1,"hourCycle":"h12"}
+1600156352224	20, 2
+@toLocaleDateString	es	{"timeZone":"UTC","year":"2-digit","fractionalSecondDigits":1,"hourCycle":"h12"}
+105269139743	73, 7
+@toLocaleTimeString	es	{"timeZone":"UTC","year":"2-digit","fractionalSecondDigits":1,"hourCycle":"h12"}
+675607507388	91, 3
+@toLocaleString	fr	{"timeZone":"Asia/Rangoon"}
+1609412810027	31/12/2020 17:36:50
+@toLocaleDateString	fr	{"timeZone":"Asia/Rangoon"}
+1050092243837	12/04/2003
+@toLocaleTimeString	fr	{"timeZone":"Asia/Rangoon"}
+1573804799151	14:29:59
+@toLocaleString	en-CA	{"timeZone":"America/Los_Angeles","era":"narrow","year":"numeric","month":"2-digit","second":"numeric"}
+434223597835	10/1983 A, 57
+@toLocaleDateString	en-CA	{"timeZone":"America/Los_Angeles","era":"narrow","year":"numeric","month":"2-digit","second":"numeric"}
+583727124348283	07/20467 A, 48
+@toLocaleTimeString	en-CA	{"timeZone":"America/Los_Angeles","era":"narrow","year":"numeric","month":"2-digit","second":"numeric"}
+1742756174467	03/2025 A, 14
+@toLocaleString	pt	{"timeZone":"America/Mazatlan"}
+2097083918969	14/06/2036, 12:18:38
+@toLocaleDateString	pt	{"timeZone":"America/Mazatlan"}
+1640860692294	30/12/2021
+@toLocaleTimeString	pt	{"timeZone":"America/Mazatlan"}
+996060494065	05:28:14
+@toLocaleString	de	{"timeZone":"Asia/Kabul","dateStyle":"short","timeStyle":"long","hourCycle":"h24"}
+1455537483189	15.02.16, 16:28:03 GMT+4:30
+@toLocaleDateString	de	{"timeZone":"Asia/Kabul","dateStyle":"short","timeStyle":"long","hourCycle":"h24"}
+260854143598	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	de	{"timeZone":"Asia/Kabul","dateStyle":"short","timeStyle":"long","hourCycle":"h24"}
+-87126786185264	!TypeError: Invalid option : dateStyle
+@toLocaleString	en-CA	{"timeZone":"Africa/Banjul","year":"2-digit","month":"numeric","day":"numeric","hour":"numeric","minute":"numeric","second":"2-digit","timeZoneName":"shortGeneric"}
+1878331033208	29-07-09, 10:37:13 p.m. GMT
+@toLocaleDateString	en-CA	{"timeZone":"Africa/Banjul","year":"2-digit","month":"numeric","day":"numeric","hour":"numeric","minute":"numeric","second":"2-digit","timeZoneName":"shortGeneric"}
+2338208645329	44-02-04, 2:24:05 p.m. GMT
+@toLocaleTimeString	en-CA	{"timeZone":"Africa/Banjul","year":"2-digit","month":"numeric","day":"numeric","hour":"numeric","minute":"numeric","second":"2-digit","timeZoneName":"shortGeneric"}
+179992779571	75-09-15, 5:59:39 a.m. GMT
+@toLocaleString	en	{"timeZone":"UTC","hour":"numeric","minute":"numeric","second":"numeric","numberingSystem":"hmng"}
+-990931211437	𖭙:𖭑𖭙:𖭔𖭘 PM
+@toLocaleDateString	en	{"timeZone":"UTC","hour":"numeric","minute":"numeric","second":"numeric","numberingSystem":"hmng"}
+1082747969384	𖭔/𖭒𖭓/𖭒𖭐𖭐𖭔, 𖭗:𖭑𖭙:𖭒𖭙 PM
+@toLocaleTimeString	en	{"timeZone":"UTC","hour":"numeric","minute":"numeric","second":"numeric","numberingSystem":"hmng"}
+1726180628789	𖭑𖭐:𖭓𖭗:𖭐𖭘 PM
+@toLocaleString	es-CO	{"timeZone":"UTC","era":"short","day":"numeric"}
+832124964567	d.C. (día: 15)
+@toLocaleDateString	es-CO	{"timeZone":"UTC","era":"short","day":"numeric"}
+1130340685541	d.C. (día: 26)
+@toLocaleTimeString	es-CO	{"timeZone":"UTC","era":"short","day":"numeric"}
+748644375975	d.C. (día: 21), 8:46:15 p. m.
+@toLocaleString	pt-PT	{"timeZone":"Asia/Aden","weekday":"long","month":"short","day":"2-digit"}
+-75944557548568	sábado, 01/06
+@toLocaleDateString	pt-PT	{"timeZone":"Asia/Aden","weekday":"long","month":"short","day":"2-digit"}
+1014660000000	segunda-feira, 25/02
+@toLocaleTimeString	pt-PT	{"timeZone":"Asia/Aden","weekday":"long","month":"short","day":"2-digit"}
+1396360118059	terça-feira, 01/04, 16:48:38
+@toLocaleString	fr-CA	{"timeZone":"Australia/Lord_Howe"}
+1984258217615	2032-11-17 09 h 50 min 17 s
+@toLocaleDateString	fr-CA	{"timeZone":"Australia/Lord_Howe"}
+952461000000	2000-03-08
+@toLocaleTimeString	fr-CA	{"timeZone":"Australia/Lord_Howe"}
+510206716143	15 h 05 min 16 s
+@toLocaleString	en-GB	{"timeZone":"UTC","year":"numeric","month":"numeric","day":"numeric","hour":"numeric","minute":"2-digit","second":"numeric"}
+874518884970	17/09/1997, 17:54:44
+@toLocaleDateString	en-GB	{"timeZone":"UTC","year":"numeric","month":"numeric","day":"numeric","hour":"numeric","minute":"2-digit","second":"numeric"}
+78961793181	02/07/1972, 21:49:53
+@toLocaleTimeString	en-GB	{"timeZone":"UTC","year":"numeric","month":"numeric","day":"numeric","hour":"numeric","minute":"2-digit","second":"numeric"}
+720366588424	29/10/1992, 13:49:48
+@toLocaleString	fr	{"timeZone":"Africa/Mbabane","timeStyle":"medium"}
+1562807655136	03:14:15
+@toLocaleDateString	fr	{"timeZone":"Africa/Mbabane","timeStyle":"medium"}
+1369835016718	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	fr	{"timeZone":"Africa/Mbabane","timeStyle":"medium"}
+248523235236	12:13:55
+@toLocaleString	es	{"timeZone":"Asia/Khandyga","dateStyle":"full","timeStyle":"medium"}
+1295663691288	sábado, 22 de enero de 2011, 12:34:51
+@toLocaleDateString	es	{"timeZone":"Asia/Khandyga","dateStyle":"full","timeStyle":"medium"}
+1974792324315	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	es	{"timeZone":"Asia/Khandyga","dateStyle":"full","timeStyle":"medium"}
+120783388961	!TypeError: Invalid option : dateStyle
+@toLocaleString	de-AT	{"timeZone":"Europe/Istanbul"}
+1722162589786	28.7.2024, 13:29:49
+@toLocaleDateString	de-AT	{"timeZone":"Europe/Istanbul"}
+447514500530	7.3.1984
+@toLocaleTimeString	de-AT	{"timeZone":"Europe/Istanbul"}
+595378610662287	06:24:22
+@toLocaleString	en-AU	{"timeZone":"Asia/Yakutsk","year":"numeric","timeZoneName":"longOffset"}
+1018039738412	2002, GMT+10:00
+@toLocaleDateString	en-AU	{"timeZone":"Asia/Yakutsk","year":"numeric","timeZoneName":"longOffset"}
+1465903273964	2016, GMT+09:00
+@toLocaleTimeString	en-AU	{"timeZone":"Asia/Yakutsk","year":"numeric","timeZoneName":"longOffset"}
+1285601758862	2010, 1:35:58 am GMT+10:00
+@toLocaleString	pt-PT	{"timeZone":"Pacific/Kiritimati","day":"2-digit","second":"2-digit","timeZoneName":"longGeneric"}
+63648245400	07, 5 Hora das Ilhas Line
+@toLocaleDateString	pt-PT	{"timeZone":"Pacific/Kiritimati","day":"2-digit","second":"2-digit","timeZoneName":"longGeneric"}
+1668443080303	15, 40 Hora das Ilhas Line
+@toLocaleTimeString	pt-PT	{"timeZone":"Pacific/Kiritimati","day":"2-digit","second":"2-digit","timeZoneName":"longGeneric"}
+967280617494	26, 37 Hora das Ilhas Line
+@toLocaleString	pt-BR	{"timeZone":"Europe/Guernsey"}
+679964360704	19/07/1991, 23:59:20
+@toLocaleDateString	pt-BR	{"timeZone":"Europe/Guernsey"}
+2146565266824	08/01/2038
+@toLocaleTimeString	pt-BR	{"timeZone":"Europe/Guernsey"}
+1245237830422	12:23:50
+@toLocaleString	it	{"timeZone":"UTC","year":"numeric","month":"numeric"}
+2042103161577	09/2034
+@toLocaleDateString	it	{"timeZone":"UTC","year":"numeric","month":"numeric"}
+1295732807641	01/2011
+@toLocaleTimeString	it	{"timeZone":"UTC","year":"numeric","month":"numeric"}
+753525970020	11/1993, 08:46:10
+@toLocaleString	en-CA	{"timeZone":"UTC","year":"2-digit","hour":"numeric","minute":"2-digit","second":"numeric","hour12":false}
+1706163860729	’24, 06:24:20
+@toLocaleDateString	en-CA	{"timeZone":"UTC","year":"2-digit","hour":"numeric","minute":"2-digit","second":"numeric","hour12":false}
+95104098401	’73, 17:48:18
+@toLocaleTimeString	en-CA	{"timeZone":"UTC","year":"2-digit","hour":"numeric","minute":"2-digit","second":"numeric","hour12":false}
+1733086835309	’24, 21:00:35
+@toLocaleString	en-IN	{"timeZone":"UTC","year":"2-digit","day":"2-digit"}
+165773599240	’75 (day: 03)
+@toLocaleDateString	en-IN	{"timeZone":"UTC","year":"2-digit","day":"2-digit"}
+-123818289325105	’55 (day: 09)
+@toLocaleTimeString	en-IN	{"timeZone":"UTC","year":"2-digit","day":"2-digit"}
+1789467908568	’26 (day: 15), 10:25:08 AM
+@toLocaleString	pt	{"timeZone":"Pacific/Kiritimati","dateStyle":"short"}
+812257731859	28/09/1995
+@toLocaleDateString	pt	{"timeZone":"Pacific/Kiritimati","dateStyle":"short"}
+783711665090	01/11/1994
+@toLocaleTimeString	pt	{"timeZone":"Pacific/Kiritimati","dateStyle":"short"}
+2017200537550	!TypeError: Invalid option : dateStyle
+@toLocaleString	en-AU	{"timeZone":"Asia/Bahrain"}
+1786438930347	11/08/2026, 12:02:10 pm
+@toLocaleDateString	en-AU	{"timeZone":"Asia/Bahrain"}
+945888236214	22/12/1999
+@toLocaleTimeString	en-AU	{"timeZone":"Asia/Bahrain"}
+162333812103	11:43:32 pm
+@toLocaleString	es-CO	{"timeZone":"Europe/Saratov","dateStyle":"full","timeStyle":"short","hour12":true}
+1781546400000	lunes, 15 de junio de 2026, 10:00 p. m.
+@toLocaleDateString	es-CO	{"timeZone":"Europe/Saratov","dateStyle":"full","timeStyle":"short","hour12":true}
+384153940195	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	es-CO	{"timeZone":"Europe/Saratov","dateStyle":"full","timeStyle":"short","hour12":true}
+825379201000	!TypeError: Invalid option : dateStyle
+@toLocaleString	es-CL	{"timeZone":"America/Cayenne","hourCycle":"h24"}
+123922200061	05-12-1973, 03:50:00
+@toLocaleDateString	es-CL	{"timeZone":"America/Cayenne","hourCycle":"h24"}
+478109134658	24-02-1985
+@toLocaleTimeString	es-CL	{"timeZone":"America/Cayenne","hourCycle":"h24"}
+1760745368515	20:56:08
+@toLocaleString	es-AR	{"timeZone":"Africa/Maseru","hourCycle":"h24"}
+1308341947097	17/6/2011, 22:19:07
+@toLocaleDateString	es-AR	{"timeZone":"Africa/Maseru","hourCycle":"h24"}
+1230653138931	30/12/2008
+@toLocaleTimeString	es-AR	{"timeZone":"Africa/Maseru","hourCycle":"h24"}
+1664567694909	21:54:54
+@toLocaleString	es-419	{"timeZone":"Asia/Damascus","timeStyle":"long"}
+1884937789761	12:49:49 p.m. GMT+3
+@toLocaleDateString	es-419	{"timeZone":"Asia/Damascus","timeStyle":"long"}
+1852416000000	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	es-419	{"timeZone":"Asia/Damascus","timeStyle":"long"}
+996971400000	3:30:00 a.m. GMT+3
+@toLocaleString	es-AR	{"timeZone":"UTC","year":"2-digit","month":"narrow","day":"numeric"}
+363241892729	6 de J de 81
+@toLocaleDateString	es-AR	{"timeZone":"UTC","year":"2-digit","month":"narrow","day":"numeric"}
+108037126935	4 de J de 73
+@toLocaleTimeString	es-AR	{"timeZone":"UTC","year":"2-digit","month":"narrow","day":"numeric"}
+1606266532686	25 de N de 20, 01:08:52
+@toLocaleString	es	{"timeZone":"Europe/Stockholm"}
+868924056572	15/7/1997, 1:47:36
+@toLocaleDateString	es	{"timeZone":"Europe/Stockholm"}
+154467746300	23/11/1974
+@toLocaleTimeString	es	{"timeZone":"Europe/Stockholm"}
+1570139746381	23:55:46
+@toLocaleString	es-CO	{"timeZone":"Australia/Broken_Hill"}
+412838832725	31/1/1983, 3:57:12 p. m.
+@toLocaleDateString	es-CO	{"timeZone":"Australia/Broken_Hill"}
+-343182507852	16/2/1959
+@toLocaleTimeString	es-CO	{"timeZone":"Australia/Broken_Hill"}
+284912585984	12:53:05 a. m.
+@toLocaleString	it	{"timeZone":"UTC","timeZoneName":"shortGeneric"}
+889721712764	12/03/1998, 16:55:12 GMT+0
+@toLocaleDateString	it	{"timeZone":"UTC","timeZoneName":"shortGeneric"}
+763323068743	10/03/1994, GMT+0
+@toLocaleTimeString	it	{"timeZone":"UTC","timeZoneName":"shortGeneric"}
+1698388200000	06:30:00 GMT+0
+@toLocaleString	es-CO	{"timeZone":"Atlantic/Faeroe","hourCycle":"h24"}
+1006819200000	27/11/2001, 0:00:00
+@toLocaleDateString	es-CO	{"timeZone":"Atlantic/Faeroe","hourCycle":"h24"}
+1626871011248	21/7/2021
+@toLocaleTimeString	es-CO	{"timeZone":"Atlantic/Faeroe","hourCycle":"h24"}
+1177108209249	23:30:09
+@toLocaleString	es-US	{"timeZone":"Asia/Baghdad","hourCycle":"h11"}
+1970362809022	9/6/2032, 6:00:09 a.m.
+@toLocaleDateString	es-US	{"timeZone":"Asia/Baghdad","hourCycle":"h11"}
+-67794583440143	4/9/180
+@toLocaleTimeString	es-US	{"timeZone":"Asia/Baghdad","hourCycle":"h11"}
+-5035458494551	8:29:25 a.m.
+@toLocaleString	de	{"timeZone":"America/Sao_Paulo","timeStyle":"medium"}
+1058476794537	18:19:54
+@toLocaleDateString	de	{"timeZone":"America/Sao_Paulo","timeStyle":"medium"}
+1549044646593	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	de	{"timeZone":"America/Sao_Paulo","timeStyle":"medium"}
+1458872083190	23:14:43
+@toLocaleString	en-CA	{"timeZone":"UTC","year":"numeric"}
+997649677530	2001
+@toLocaleDateString	en-CA	{"timeZone":"UTC","year":"numeric"}
+1883779200000	2029
+@toLocaleTimeString	en-CA	{"timeZone":"UTC","year":"numeric"}
+1340836771172	2012, 10:39:31 p.m.
+@toLocaleString	de-AT	{"timeZone":"America/Regina"}
+1039242083825	7.12.2002, 00:21:23
+@toLocaleDateString	de-AT	{"timeZone":"America/Regina"}
+389591736037	6.5.1982
+@toLocaleTimeString	de-AT	{"timeZone":"America/Regina"}
+2139459008192	00:10:08
+@toLocaleString	es-MX	{"timeZone":"Asia/Bangkok"}
+799490704180	3/5/1995, 3:45:04 p.m.
+@toLocaleDateString	es-MX	{"timeZone":"Asia/Bangkok"}
+2145885515151	31/12/2037
+@toLocaleTimeString	es-MX	{"timeZone":"Asia/Bangkok"}
+401739170621	1:12:50 a.m.
+@toLocaleString	es-MX	{"timeZone":"Pacific/Rarotonga","day":"numeric","hour":"numeric","hour12":true}
+1182971264740	27, 9 a.m.
+@toLocaleDateString	es-MX	{"timeZone":"Pacific/Rarotonga","day":"numeric","hour":"numeric","hour12":true}
+1903545280516	27, 8 a.m.
+@toLocaleTimeString	es-MX	{"timeZone":"Pacific/Rarotonga","day":"numeric","hour":"numeric","hour12":true}
+1371056387377	12, 6 a.m.
+@toLocaleString	es-CO	{"timeZone":"Asia/Kuching","year":"numeric","month":"2-digit","numberingSystem":"mlym"}
+1639820832907	൧൨/൨൦൨൧
+@toLocaleDateString	es-CO	{"timeZone":"Asia/Kuching","year":"numeric","month":"2-digit","numberingSystem":"mlym"}
+704842820627	൫/൧൯൯൨
+@toLocaleTimeString	es-CO	{"timeZone":"Asia/Kuching","year":"numeric","month":"2-digit","numberingSystem":"mlym"}
+737622136350	൫/൧൯൯൩, ൩:൦൨:൧൬ p. m.
+@toLocaleString	es-AR	{"timeZone":"America/Bahia_Banderas","hourCycle":"h23"}
+785347550535	20/11/1994, 09:05:50
+@toLocaleDateString	es-AR	{"timeZone":"America/Bahia_Banderas","hourCycle":"h23"}
+971212658827	10/10/2000
+@toLocaleTimeString	es-AR	{"timeZone":"America/Bahia_Banderas","hourCycle":"h23"}
+1188325800000	12:30:00
+@toLocaleString	es-US	{"timeZone":"Asia/Damascus","hourCycle":"h12"}
+1290713079741	25/11/2010, 9:24:39 p.m.
+@toLocaleDateString	es-US	{"timeZone":"Asia/Damascus","hourCycle":"h12"}
+-835839371189	8/7/1943
+@toLocaleTimeString	es-US	{"timeZone":"Asia/Damascus","hourCycle":"h12"}
+1272672000000	3:00:00 a.m.
+@toLocaleString	es-AR	{"timeZone":"UTC","timeStyle":"long","numberingSystem":"osma"}
+8002103667494	𐒢𐒢:𐒣𐒤:𐒢𐒧 UTC
+@toLocaleDateString	es-AR	{"timeZone":"UTC","timeStyle":"long","numberingSystem":"osma"}
+-3438711395110	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	es-AR	{"timeZone":"UTC","timeStyle":"long","numberingSystem":"osma"}
+275882151427	𐒠𐒡:𐒥𐒥:𐒥𐒡 UTC
+@toLocaleString	en-US	{"timeZone":"Pacific/Saipan","hour":"numeric","minute":"2-digit","second":"2-digit","hour12":true}
+4421853336170	6:35:36 AM
+@toLocaleDateString	en-US	{"timeZone":"Pacific/Saipan","hour":"numeric","minute":"2-digit","second":"2-digit","hour12":true}
+1325537065964	1/3/2012, 6:44:25 AM
+@toLocaleTimeString	en-US	{"timeZone":"Pacific/Saipan","hour":"numeric","minute":"2-digit","second":"2-digit","hour12":true}
+1852980516678	10:48:36 PM
+@toLocaleString	es-419	{"timeZone":"America/Danmarkshavn","weekday":"narrow","month":"long","fractionalSecondDigits":1,"timeZoneName":"shortOffset"}
+1142899200000	M, marzo, 0 GMT+0
+@toLocaleDateString	es-419	{"timeZone":"America/Danmarkshavn","weekday":"narrow","month":"long","fractionalSecondDigits":1,"timeZoneName":"shortOffset"}
+1771296859294	M, febrero, 2 GMT+0
+@toLocaleTimeString	es-419	{"timeZone":"America/Danmarkshavn","weekday":"narrow","month":"long","fractionalSecondDigits":1,"timeZoneName":"shortOffset"}
+993465058607	L, junio, 6 GMT+0
+@toLocaleString	en-IN	{"timeZone":"Indian/Christmas"}
+1910679213796	19/7/2030, 3:13:33 PM
+@toLocaleDateString	en-IN	{"timeZone":"Indian/Christmas"}
+-61187299003800	19/1/31
+@toLocaleTimeString	en-IN	{"timeZone":"Indian/Christmas"}
+1274708726249	8:45:26 PM
+@toLocaleString	es-419	{"timeZone":"UTC","timeStyle":"long"}
+59849497150	4:51:37 p.m. UTC
+@toLocaleDateString	es-419	{"timeZone":"UTC","timeStyle":"long"}
+2122495911408	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	es-419	{"timeZone":"UTC","timeStyle":"long"}
+1682825007899	3:23:27 a.m. UTC
+@toLocaleString	en-US	{"timeZone":"Pacific/Easter","weekday":"short","year":"numeric","month":"2-digit","day":"2-digit","numberingSystem":"deva"}
+802173812856	Sat, ०६/०३/१९९५
+@toLocaleDateString	en-US	{"timeZone":"Pacific/Easter","weekday":"short","year":"numeric","month":"2-digit","day":"2-digit","numberingSystem":"deva"}
+367912076116	Fri, ०८/२८/१९८१
+@toLocaleTimeString	en-US	{"timeZone":"Pacific/Easter","weekday":"short","year":"numeric","month":"2-digit","day":"2-digit","numberingSystem":"deva"}
+153755055258	Fri, ११/१५/१९७४, ७:४४:१५ AM
+@toLocaleString	es-CO	{"timeZone":"America/Fortaleza"}
+945026466831	12/12/1999, 5:21:06 p. m.
+@toLocaleDateString	es-CO	{"timeZone":"America/Fortaleza"}
+704849977114	2/5/1992
+@toLocaleTimeString	es-CO	{"timeZone":"America/Fortaleza"}
+1311271200000	3:00:00 p. m.
+@toLocaleString	pt-BR	{"timeZone":"Australia/Melbourne","dateStyle":"medium","timeStyle":"medium","hourCycle":"h24"}
+1449984853373	13 de dez. de 2015, 16:34:13
+@toLocaleDateString	pt-BR	{"timeZone":"Australia/Melbourne","dateStyle":"medium","timeStyle":"medium","hourCycle":"h24"}
+1422095076752	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	pt-BR	{"timeZone":"Australia/Melbourne","dateStyle":"medium","timeStyle":"medium","hourCycle":"h24"}
+2033743248810	!TypeError: Invalid option : dateStyle
+@toLocaleString	en-GB	{"timeZone":"Pacific/Tongatapu","hour":"2-digit"}
+-12892398298989	22
+@toLocaleDateString	en-GB	{"timeZone":"Pacific/Tongatapu","hour":"2-digit"}
+1342339906133	15/07/2012, 21
+@toLocaleTimeString	en-GB	{"timeZone":"Pacific/Tongatapu","hour":"2-digit"}
+2027953624062	05
+@toLocaleString	de-CH	{"timeZone":"America/Metlakatla","hourCycle":"h11"}
+-174783000155250	8.5.3570, 5:51:06 AM
+@toLocaleDateString	de-CH	{"timeZone":"America/Metlakatla","hourCycle":"h11"}
+1618960910955	20.4.2021
+@toLocaleTimeString	de-CH	{"timeZone":"America/Metlakatla","hourCycle":"h11"}
+1873972800000	4:00:00 AM
+@toLocaleString	es-US	{"timeZone":"Asia/Baku","dateStyle":"medium","timeStyle":"short"}
+1039450671122	9 dic 2002, 8:17 p.m.
+@toLocaleDateString	es-US	{"timeZone":"Asia/Baku","dateStyle":"medium","timeStyle":"short"}
+900694856728	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	es-US	{"timeZone":"Asia/Baku","dateStyle":"medium","timeStyle":"short"}
+1972635657726	!TypeError: Invalid option : dateStyle
+@toLocaleString	en-US	{"timeZone":"America/Rio_Branco"}
+1831763697843	1/17/2028, 6:14:57 PM
+@toLocaleDateString	en-US	{"timeZone":"America/Rio_Branco"}
+1017848755067	4/3/2002
+@toLocaleTimeString	en-US	{"timeZone":"America/Rio_Branco"}
+1375876800000	8:00:00 AM
+@toLocaleString	es	{"timeZone":"UTC","dateStyle":"full"}
+831430592788	martes, 7 de mayo de 1996
+@toLocaleDateString	es	{"timeZone":"UTC","dateStyle":"full"}
+228358708046	lunes, 28 de marzo de 1977
+@toLocaleTimeString	es	{"timeZone":"UTC","dateStyle":"full"}
+686347200000	!TypeError: Invalid option : dateStyle
+@toLocaleString	es-CL	{"timeZone":"America/Argentina/Rio_Gallegos","era":"short","dayPeriod":"narrow","hour":"2-digit","second":"numeric"}
+634091400000	d.C., 0 (hora: 22)
+@toLocaleDateString	es-CL	{"timeZone":"America/Argentina/Rio_Gallegos","era":"short","dayPeriod":"narrow","hour":"2-digit","second":"numeric"}
+714459027305	22/8/1992 d.C., 27 (hora: 01)
+@toLocaleTimeString	es-CL	{"timeZone":"America/Argentina/Rio_Gallegos","era":"short","dayPeriod":"narrow","hour":"2-digit","second":"numeric"}
+1759600800000	d.C., 0 (hora: 15)
+@toLocaleString	de	{"timeZone":"America/Fort_Nelson","weekday":"long","hour":"numeric","timeZoneName":"shortOffset","hour12":true}
+875141346967	Mittwoch, 3 PM GMT-7
+@toLocaleDateString	de	{"timeZone":"America/Fort_Nelson","weekday":"long","hour":"numeric","timeZoneName":"shortOffset","hour12":true}
+1855586883975	Donnerstag, 9 AM GMT-7
+@toLocaleTimeString	de	{"timeZone":"America/Fort_Nelson","weekday":"long","hour":"numeric","timeZoneName":"shortOffset","hour12":true}
+14327129433	Montag, 12 PM GMT-7
+@toLocaleString	fr-CH	{"timeZone":"Pacific/Pago_Pago","hourCycle":"h24"}
+1746059571366	30.04.2025 13:32:51
+@toLocaleDateString	fr-CH	{"timeZone":"Pacific/Pago_Pago","hourCycle":"h24"}
+28609905938	27.11.1970
+@toLocaleTimeString	fr-CH	{"timeZone":"Pacific/Pago_Pago","hourCycle":"h24"}
+1692502674187	16:37:54
+@toLocaleString	fr-CH	{"timeZone":"Europe/Kirov","dateStyle":"short","hour12":false,"numberingSystem":"nkoo"}
+323296593074	߃߁.߀߃.߈߀
+@toLocaleDateString	fr-CH	{"timeZone":"Europe/Kirov","dateStyle":"short","hour12":false,"numberingSystem":"nkoo"}
+-4531002950923	߀߂.߀߆.߂߆
+@toLocaleTimeString	fr-CH	{"timeZone":"Europe/Kirov","dateStyle":"short","hour12":false,"numberingSystem":"nkoo"}
+-54857775331568	!TypeError: Invalid option : dateStyle
+@toLocaleString	fr-CH	{"timeZone":"Asia/Beirut","hourCycle":"h11"}
+822734220116	27.01.1996 11:17:00 AM
+@toLocaleDateString	fr-CH	{"timeZone":"Asia/Beirut","hourCycle":"h11"}
+1186514644552	07.08.2007
+@toLocaleTimeString	fr-CH	{"timeZone":"Asia/Beirut","hourCycle":"h11"}
+2054373348570	1:15:48 PM
+@toLocaleString	fr-CA	{"timeZone":"America/Panama","hourCycle":"h24"}
+722121852631	1992-11-18 16 h 24 min 12 s
+@toLocaleDateString	fr-CA	{"timeZone":"America/Panama","hourCycle":"h24"}
+1109492961680	2005-02-27
+@toLocaleTimeString	fr-CA	{"timeZone":"America/Panama","hourCycle":"h24"}
+103844591869	16 h 43 min 11 s
+@toLocaleString	es-CO	{"timeZone":"UTC","hour":"numeric","minute":"2-digit","second":"numeric"}
+1474132835975	5:20:35 p. m.
+@toLocaleDateString	es-CO	{"timeZone":"UTC","hour":"numeric","minute":"2-digit","second":"numeric"}
+1554915199096	10/4/2019, 4:53:19 p. m.
+@toLocaleTimeString	es-CO	{"timeZone":"UTC","hour":"numeric","minute":"2-digit","second":"numeric"}
+482467938572	2:52:18 a. m.
+@toLocaleString	en-CA	{"timeZone":"Pacific/Fiji","year":"numeric","month":"numeric","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+1482611554597	2016-12-25, 09:32 a.m.
+@toLocaleDateString	en-CA	{"timeZone":"Pacific/Fiji","year":"numeric","month":"numeric","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+701332200000	1992-3-23, 06:30 p.m.
+@toLocaleTimeString	en-CA	{"timeZone":"Pacific/Fiji","year":"numeric","month":"numeric","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+2024641455350	2034-2-27, 08:24 p.m.
+@toLocaleString	es-ES	{"timeZone":"Pacific/Truk","timeStyle":"short","hourCycle":"h12"}
+549327950243	9:05 a. m.
+@toLocaleDateString	es-ES	{"timeZone":"Pacific/Truk","timeStyle":"short","hourCycle":"h12"}
+2069496563404	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	es-ES	{"timeZone":"Pacific/Truk","timeStyle":"short","hourCycle":"h12"}
+1207452345137	1:25 p. m.
+@toLocaleString	pt-BR	{"timeZone":"UTC","weekday":"short","dayPeriod":"long","minute":"numeric","fractionalSecondDigits":2}
+-1603841458322	sex., 29:01,67 ├AM/PM: da madrugada┤
+@toLocaleDateString	pt-BR	{"timeZone":"UTC","weekday":"short","dayPeriod":"long","minute":"numeric","fractionalSecondDigits":2}
+9940725611655	sáb., 40:11,65 ├AM/PM: da tarde┤
+@toLocaleTimeString	pt-BR	{"timeZone":"UTC","weekday":"short","dayPeriod":"long","minute":"numeric","fractionalSecondDigits":2}
+673489800000	seg., 30:00,00 ├AM/PM: da madrugada┤
+@toLocaleString	es-419	{"timeZone":"America/Cordoba"}
+211882629067	18/9/1976, 5:17:09 a.m.
+@toLocaleDateString	es-419	{"timeZone":"America/Cordoba"}
+1665316213753	9/10/2022
+@toLocaleTimeString	es-419	{"timeZone":"America/Cordoba"}
+157221209895	1:33:29 p.m.
+@toLocaleString	es-ES	{"timeZone":"Africa/Kinshasa","dateStyle":"long","timeStyle":"medium","hourCycle":"h24"}
+74229364507140	28 de marzo de 4322 a las 4:55:07
+@toLocaleDateString	es-ES	{"timeZone":"Africa/Kinshasa","dateStyle":"long","timeStyle":"medium","hourCycle":"h24"}
+892282473088	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	es-ES	{"timeZone":"Africa/Kinshasa","dateStyle":"long","timeStyle":"medium","hourCycle":"h24"}
+1308859201000	!TypeError: Invalid option : dateStyle
+@toLocaleString	fr-CH	{"timeZone":"Pacific/Bougainville","hourCycle":"h23"}
+1031815498019	12.09.2002 17:24:58
+@toLocaleDateString	fr-CH	{"timeZone":"Pacific/Bougainville","hourCycle":"h23"}
+1119988800000	29.06.2005
+@toLocaleTimeString	fr-CH	{"timeZone":"Pacific/Bougainville","hourCycle":"h23"}
+11290241294322	13:08:14
+@toLocaleString	es-ES	{"timeZone":"Africa/Tunis","day":"numeric","dayPeriod":"long","fractionalSecondDigits":2}
+1968811371249	22, 24 ├a. m./p. m.: de la madrugada┤
+@toLocaleDateString	es-ES	{"timeZone":"Africa/Tunis","day":"numeric","dayPeriod":"long","fractionalSecondDigits":2}
+-8080851728368	5, 63 ├a. m./p. m.: de la tarde┤
+@toLocaleTimeString	es-ES	{"timeZone":"Africa/Tunis","day":"numeric","dayPeriod":"long","fractionalSecondDigits":2}
+1475743566659	6, 65 ├a. m./p. m.: de la mañana┤
+@toLocaleString	pt-BR	{"timeZone":"America/Vancouver","hourCycle":"h24"}
+892187227269	09/04/1998, 22:47:07
+@toLocaleDateString	pt-BR	{"timeZone":"America/Vancouver","hourCycle":"h24"}
+268558686551	06/07/1978
+@toLocaleTimeString	pt-BR	{"timeZone":"America/Vancouver","hourCycle":"h24"}
+739994400000	11:00:00
+@toLocaleString	es-MX	{"timeZone":"Asia/Sakhalin"}
+1596952801000	9/8/2020, 5:00:01 p.m.
+@toLocaleDateString	es-MX	{"timeZone":"Asia/Sakhalin"}
+88917673474699	10/9/4787
+@toLocaleTimeString	es-MX	{"timeZone":"Asia/Sakhalin"}
+84421624462	1:27:04 p.m.
+@toLocaleString	pt-PT	{"timeZone":"UTC","dateStyle":"full","timeStyle":"short"}
+2022784144	sábado, 24 de janeiro de 1970 às 09:53
+@toLocaleDateString	pt-PT	{"timeZone":"UTC","dateStyle":"full","timeStyle":"short"}
+1677457184970	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	pt-PT	{"timeZone":"UTC","dateStyle":"full","timeStyle":"short"}
+1017009244756	!TypeError: Invalid option : dateStyle
+@toLocaleString	de	{"timeZone":"UTC","year":"numeric","month":"narrow","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+-195912499567354	12. O 4240, 05:13
+@toLocaleDateString	de	{"timeZone":"UTC","year":"numeric","month":"narrow","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+1591078995199	02. J 2020, 06:23
+@toLocaleTimeString	de	{"timeZone":"UTC","year":"numeric","month":"narrow","day":"2-digit","hour":"2-digit","minute":"2-digit"}
+1145041120272	14. A 2006, 18:58
+@toLocaleString	en	{"timeZone":"America/Sitka"}
+1966786202522	4/28/2032, 9:30:02 AM
+@toLocaleDateString	en	{"timeZone":"America/Sitka"}
+282505950673	12/14/1978
+@toLocaleTimeString	en	{"timeZone":"America/Sitka"}
+449246348641	5:39:08 AM
+@toLocaleString	en-US	{"timeZone":"UTC","year":"numeric","dayPeriod":"narrow"}
+742117895117	1993, in the morning
+@toLocaleDateString	en-US	{"timeZone":"UTC","year":"numeric","dayPeriod":"narrow"}
+1482587026520	2016, in the afternoon
+@toLocaleTimeString	en-US	{"timeZone":"UTC","year":"numeric","dayPeriod":"narrow"}
+1303353695783	2011, in the morning
+@toLocaleString	es	{"timeZone":"America/Belem","dateStyle":"full"}
+1456781938722	lunes, 29 de febrero de 2016
+@toLocaleDateString	es	{"timeZone":"America/Belem","dateStyle":"full"}
+2036154204871	lunes, 10 de julio de 2034
+@toLocaleTimeString	es	{"timeZone":"America/Belem","dateStyle":"full"}
+927796677489	!TypeError: Invalid option : dateStyle
+@toLocaleString	it	{"timeZone":"Asia/Jerusalem"}
+1768790363614	19/01/2026, 04:39:23
+@toLocaleDateString	it	{"timeZone":"Asia/Jerusalem"}
+860716800000	11/04/1997
+@toLocaleTimeString	it	{"timeZone":"Asia/Jerusalem"}
+-7098468475641	21:32:58
+@toLocaleString	en-GB	{"timeZone":"Africa/Kampala","timeStyle":"short"}
+691286400000	03:00
+@toLocaleDateString	en-GB	{"timeZone":"Africa/Kampala","timeStyle":"short"}
+-454092115647133	!TypeError: Invalid option : timeStyle
+@toLocaleTimeString	en-GB	{"timeZone":"Africa/Kampala","timeStyle":"short"}
+9188767708420	14:28
+@toLocaleString	es-419	{"timeZone":"Europe/Kiev"}
+1352880580933	14/11/2012, 10:09:40 a.m.
+@toLocaleDateString	es-419	{"timeZone":"Europe/Kiev"}
+1336248001000	5/5/2012
+@toLocaleTimeString	es-419	{"timeZone":"Europe/Kiev"}
+1991074492625	10:14:52 p.m.
+@toLocaleString	es	{"timeZone":"Foo/Bar"}
+0	!RangeError: Invalid time zone specified: Foo/Bar
+@toLocaleDateString	es	{"timeZone":"Foo/Bar"}
+0	!RangeError: Invalid time zone specified: Foo/Bar
+@toLocaleTimeString	es	{"timeZone":"Foo/Bar"}
+0	!RangeError: Invalid time zone specified: Foo/Bar
+@toLocaleString	es	{"timeZone":""}
+0	!RangeError: Invalid time zone specified: 
+@toLocaleDateString	es	{"timeZone":""}
+0	!RangeError: Invalid time zone specified: 
+@toLocaleTimeString	es	{"timeZone":""}
+0	!RangeError: Invalid time zone specified: 
+@toLocaleString	es	{"timeZone":"+25:00"}
+0	!RangeError: Invalid time zone specified: +25:00
+@toLocaleDateString	es	{"timeZone":"+25:00"}
+0	!RangeError: Invalid time zone specified: +25:00
+@toLocaleTimeString	es	{"timeZone":"+25:00"}
+0	!RangeError: Invalid time zone specified: +25:00
+@toLocaleString	es	{"timeZone":"utc"}
+0	1/1/1970, 0:00:00
+@toLocaleDateString	es	{"timeZone":"utc"}
+0	1/1/1970
+@toLocaleTimeString	es	{"timeZone":"utc"}
+0	0:00:00
+@toLocaleString	es	{"timeZone":"+05:30","timeZoneName":"long"}
+0	1/1/1970, 5:30:00 (GMT+05:30)
+@toLocaleDateString	es	{"timeZone":"+05:30","timeZoneName":"long"}
+0	1/1/1970, GMT+05:30
+@toLocaleTimeString	es	{"timeZone":"+05:30","timeZoneName":"long"}
+0	5:30:00 (GMT+05:30)
+@toLocaleString	es	{"timeZone":"UTC","calendar":"x"}
+0	!RangeError: Invalid calendar : x
+@toLocaleDateString	es	{"timeZone":"UTC","calendar":"x"}
+0	!RangeError: Invalid calendar : x
+@toLocaleTimeString	es	{"timeZone":"UTC","calendar":"x"}
+0	!RangeError: Invalid calendar : x
+@toLocaleString	es	{"timeZone":"UTC","numberingSystem":"a_b"}
+0	!RangeError: Invalid numberingSystem : a_b
+@toLocaleDateString	es	{"timeZone":"UTC","numberingSystem":"a_b"}
+0	!RangeError: Invalid numberingSystem : a_b
+@toLocaleTimeString	es	{"timeZone":"UTC","numberingSystem":"a_b"}
+0	!RangeError: Invalid numberingSystem : a_b
+@toLocaleString	es	{"timeZone":"UTC","fractionalSecondDigits":0}
+0	!RangeError: fractionalSecondDigits value is out of range.
+@toLocaleDateString	es	{"timeZone":"UTC","fractionalSecondDigits":0}
+0	!RangeError: fractionalSecondDigits value is out of range.
+@toLocaleTimeString	es	{"timeZone":"UTC","fractionalSecondDigits":0}
+0	!RangeError: fractionalSecondDigits value is out of range.
+@toLocaleString	es	{"timeZone":"UTC","fractionalSecondDigits":3.9}
+0	!RangeError: fractionalSecondDigits value is out of range.
+@toLocaleDateString	es	{"timeZone":"UTC","fractionalSecondDigits":3.9}
+0	!RangeError: fractionalSecondDigits value is out of range.
+@toLocaleTimeString	es	{"timeZone":"UTC","fractionalSecondDigits":3.9}
+0	!RangeError: fractionalSecondDigits value is out of range.
+@toLocaleString	es	{"timeZone":"UTC","dateStyle":"full","day":"numeric"}
+0	!TypeError: Invalid option : option
+@toLocaleDateString	es	{"timeZone":"UTC","dateStyle":"full","day":"numeric"}
+0	!TypeError: Invalid option : option
+@toLocaleTimeString	es	{"timeZone":"UTC","dateStyle":"full","day":"numeric"}
+0	!TypeError: Invalid option : option
+@toLocaleString	es	{"timeZone":"UTC","dateStyle":"full","era":"short"}
+0	!TypeError: Invalid option : option
+@toLocaleDateString	es	{"timeZone":"UTC","dateStyle":"full","era":"short"}
+0	!TypeError: Invalid option : option
+@toLocaleTimeString	es	{"timeZone":"UTC","dateStyle":"full","era":"short"}
+0	!TypeError: Invalid option : option
+@toLocaleString	es	{"timeZone":"UTC","timeStyle":"short","timeZoneName":"short"}
+0	!TypeError: Invalid option : option
+@toLocaleDateString	es	{"timeZone":"UTC","timeStyle":"short","timeZoneName":"short"}
+0	!TypeError: Invalid option : option
+@toLocaleTimeString	es	{"timeZone":"UTC","timeStyle":"short","timeZoneName":"short"}
+0	!TypeError: Invalid option : option

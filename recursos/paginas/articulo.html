@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faro marítimo · Rompeolas, enciclopedia del mar</title>
+<meta name="description" content="Historia, óptica y funcionamiento de los faros marítimos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b5563'/%3E%3Cpath d='M4 21q4-5 8 0t8 0t8 0' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M4 13q4-5 8 0t8 0t8 0' fill='none' stroke='%239fd3d6' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  html { color-scheme: light; scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #1c211f;
+    font: 15.5px/1.66 Helvetica, Arial, sans-serif;
+  }
+  a { color: #0b5f70; text-decoration-color: #9cc4c9; text-underline-offset: 2px; }
+  a:hover { color: #7a2f17; text-decoration-color: currentColor; }
+  a:visited { color: #5a4a80; }
+  :focus-visible { outline: 2px solid #c65a24; outline-offset: 2px; }
+
+  /* cabecera */
+  .cabecera { border-top: 5px solid #0b5563; border-bottom: 1px solid #cfd9d6; }
+  .cabecera > div, main, .pie > div { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .cabecera > div { display: flex; align-items: center; gap: 24px; height: 62px; }
+  .marca { font: bold 23px/1 Georgia, serif; letter-spacing: -.01em; color: #0b5563; text-decoration: none; }
+  .marca:visited, .marca:hover { color: #0b5563; }
+  .marca small { margin-left: 8px; font: italic 14px Georgia, serif; letter-spacing: 0; color: #5d6b67; }
+  .buscar { margin-left: auto; display: flex; }
+  .buscar input {
+    width: 230px; height: 34px; padding: 0 10px;
+    border: 1px solid #a9bab5; border-right: 0; border-radius: 0; background: #fff;
+    font: 14px Helvetica, Arial, sans-serif; color: inherit;
+  }
+  .buscar button {
+    height: 34px; padding: 0 14px; border: 1px solid #0b5563; border-radius: 0;
+    background: #0b5563; color: #fff; font: 14px Helvetica, Arial, sans-serif; cursor: pointer;
+  }
+  .guias { display: flex; justify-content: space-between; padding: 14px 0 0; font: italic 14px Georgia, serif; color: #6b7774; }
+
+  /* título */
+  h1 { margin: 10px 0 14px; padding-bottom: 12px; border-bottom: 3px double #9fb1ac; font: normal 42px/1.1 Georgia, serif; letter-spacing: -.012em; }
+  .aclaracion { margin: 0 0 18px; padding-left: 24px; font-style: italic; color: #4c5754; }
+  h2 { clear: left; overflow: hidden; margin: 38px 0 12px; padding-bottom: 5px; border-bottom: 1px solid #cfd9d6; font: normal 27px/1.25 Georgia, serif; scroll-margin-top: 14px; }
+  h3 { margin: 26px 0 6px; font: bold 17.5px/1.3 Georgia, serif; color: #24413f; scroll-margin-top: 14px; }
+  p { margin: 0 0 13px; }
+  .resultado { margin: 0 0 14px; padding: 7px 12px; background: #fff4d6; border-left: 4px solid #e0a63a; font-size: 14px; }
+  .resultado:empty { display: none; }
+  mark { background: #ffe08a; color: inherit; }
+
+  /* ficha */
+  .ficha {
+    float: right; clear: right; width: 292px; margin: 4px 0 22px 30px;
+    border-collapse: collapse; background: #f2f7f6; border: 1px solid #bccdc9;
+    font-size: 13.5px; line-height: 1.45;
+  }
+  .ficha caption { caption-side: top; padding: 8px 10px; background: #0b5563; color: #fff; font: bold 16px/1.3 Georgia, serif; }
+  .ficha th, .ficha td { padding: 6px 12px; vertical-align: top; text-align: left; border-top: 1px solid #d8e3e0; }
+  .ficha th { width: 38%; font-weight: bold; color: #35504d; }
+  .ficha .foto { padding: 12px 12px 4px; border: 0; text-align: center; color: #4c5754; font-size: 12.5px; }
+  .ficha .foto img { display: block; width: 100%; height: auto; margin-bottom: 7px; }
+  .ficha .titulillo { background: #dbe8e5; text-align: center; font: bold 13.5px Georgia, serif; }
+  .ficha ul { margin: 0; padding: 0; list-style: none; }
+  .luz { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border: 1px solid #55645f; border-radius: 50%; vertical-align: -1px; }
+
+  /* índice */
+  .indice { display: inline-block; min-width: 290px; margin: 8px 0 14px; padding: 12px 22px 14px 18px; background: #f8faf9; border: 1px solid #cfd9d6; font-size: 14px; }
+  .indice summary { font: bold 15.5px Georgia, serif; cursor: pointer; }
+  .indice ol { margin: 0; padding: 0; list-style: none; counter-reset: apartado; }
+  .indice > ol { margin-top: 8px; }
+  .indice ol ol { padding-left: 24px; }
+  .indice li { counter-increment: apartado; line-height: 1.7; }
+  .indice li::before { content: counters(apartado, ".") "  "; white-space: pre; color: #6b7774; }
+  .indice a { text-decoration: none; }
+  .indice a:hover { text-decoration: underline; }
+
+  /* figuras */
+  figure { margin: 6px 0 18px; padding: 10px; background: #f8faf9; border: 1px solid #cfd9d6; }
+  figure svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #e3eae8; }
+  figcaption { padding: 8px 2px 0; font-size: 13px; line-height: 1.45; color: #4c5754; }
+  .derecha { float: right; clear: right; width: 340px; margin-left: 28px; }
+  .izquierda { float: left; clear: left; width: 250px; margin-right: 28px; }
+  .rotulo { font: 13px Helvetica, Arial, sans-serif; fill: #33413e; }
+  .rotulo-i { font: italic 15px Georgia, serif; fill: #33413e; }
+
+  /* listas, citas, fórmulas */
+  ul, ol { padding-left: 26px; margin: 0 0 14px; }
+  main li { margin-bottom: 3px; }
+  main li > ul { margin: 3px 0 4px; list-style: circle; }
+  main li > ul ul { list-style: square; }
+  dl { margin: 0 0 14px; }
+  dt { font-weight: bold; }
+  dd { margin: 0 0 9px 24px; }
+  blockquote { overflow: hidden; margin: 18px 0; padding: 4px 0 4px 20px; border-left: 4px solid #9cc4c9; font: 17px/1.55 Georgia, serif; }
+  blockquote p { margin-bottom: 6px; }
+  blockquote cite { display: block; font: 13.5px Helvetica, Arial, sans-serif; color: #4c5754; }
+  blockquote cite::before { content: "— "; }
+  .formula { margin: 18px 0; text-align: center; font: 21px/1.4 Georgia, serif; }
+  .raiz { display: inline-block; padding: 0 3px 0 1px; border-top: 1.5px solid; line-height: 1; }
+  abbr { text-decoration: underline dotted #7d8c88; text-underline-offset: 3px; cursor: help; }
+
+  /* tablas */
+  .tabla { width: 100%; margin: 12px 0 20px; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+  .tabla caption { padding: 0 0 7px; text-align: left; font: bold 14.5px Georgia, serif; }
+  .tabla th, .tabla td { padding: 7px 10px; border: 1px solid #c6d3cf; text-align: left; vertical-align: top; }
+  .tabla thead th { background: #dbe8e5; font-weight: bold; vertical-align: bottom; }
+  .tabla tbody tr:nth-child(even) { background: #f6f9f8; }
+  .tabla .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tabla .siglo th { background: #eef4f2; font: italic 14px Georgia, serif; }
+  .tabla svg { display: block; width: 160px; height: 12px; margin-top: 4px; background: #22313a; }
+  .tabla.justa { width: auto; }
+  .marco { overflow-x: auto; }
+  code { padding: 1px 4px; background: #eef3f1; font: 13px Menlo, monospace; }
+
+  /* notas */
+  sup.nota { line-height: 0; font-size: 11.5px; vertical-align: super; }
+  sup.nota a { padding: 0 1px; text-decoration: none; }
+  .notas { font-size: 13.5px; line-height: 1.55; }
+  .notas li::marker { color: #6b7774; }
+  .notas li:target, sup.nota:target { background: #fff1c2; }
+  .vuelve { margin-right: 4px; text-decoration: none; }
+  .ademas { columns: 3 200px; column-gap: 32px; }
+  .materias { clear: both; margin: 34px 0 40px; padding: 9px 14px; border: 1px solid #cfd9d6; background: #f8faf9; font-size: 13.5px; }
+  .materias a:not(:last-child)::after { content: "·"; display: inline-block; width: 22px; text-align: center; color: #6b7774; }
+  .pie { background: #eef4f2; border-top: 1px solid #cfd9d6; font-size: 13px; color: #4c5754; }
+  .pie > div { padding-top: 18px; padding-bottom: 26px; }
+  .pie p { margin: 0; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .cabecera > div, main, .pie > div { padding-left: 16px; padding-right: 16px; }
+    .cabecera > div { flex-wrap: wrap; gap: 10px; height: auto; padding-top: 12px; padding-bottom: 12px; }
+    .buscar { margin: 0; width: 100%; }
+    .buscar input { flex: 1; width: auto; min-width: 0; }
+    h1 { font-size: 34px; }
+    .aclaracion { padding-left: 0; }
+    .ficha, .derecha, .izquierda { float: none; width: 100%; margin-left: 0; margin-right: 0; }
+    .ficha .foto img { width: 264px; margin-left: auto; margin-right: auto; }
+    .indice { display: block; }
+    .marco .tabla { min-width: 600px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div>
+    <a class="marca" href="articulo.html">Rompeolas<small>enciclopedia del mar</small></a>
+    <form class="buscar" id="buscar" role="search">
+      <input type="search" name="texto" aria-label="Buscar en este artículo" placeholder="Buscar en este artículo">
+      <button>Buscar</button>
+    </form>
+  </div>
+</header>
+
+<main id="articulo">
+  <div class="guias" aria-hidden="true"><span>Fanal</span><span>Farol</span></div>
+  <h1>Faro marítimo</h1>
+  <p class="aclaracion">Este artículo trata de la señal luminosa. Para el navegador web que lleva su nombre, véase la <a href="inicio.html">portada de Faro</a>.</p>
+  <p class="resultado" id="resultado" role="status"></p>
+
+  <table class="ficha">
+    <caption>Faro marítimo</caption>
+    <tr><td class="foto" colspan="2"><img src="img/faro-ocaso.png" width="528" height="640" alt="Torre blanca con dos franjas rojas sobre un cabo, encendida a la puesta de sol">Un faro de recalada a la hora de encender.</td></tr>
+    <tr><th scope="row">Función</th><td>Señal de situación y aviso de peligros</td></tr>
+    <tr><th scope="row">Nombre</th><td>De la isla de Faro, en Alejandría</td></tr>
+    <tr><th scope="row">En servicio desde</th><td>Hacia el 280 a. C.</td></tr>
+    <tr><th scope="row">Colores de luz</th><td>
+      <ul>
+        <li><span class="luz" style="background:#fff"></span>blanca</li>
+        <li><span class="luz" style="background:#d8412f"></span>roja</li>
+        <li><span class="luz" style="background:#1f9d63"></span>verde</li>
+        <li><span class="luz" style="background:#f2b632"></span>amarilla</li>
+      </ul></td></tr>
+    <tr><th class="titulillo" colspan="2">Plusmarcas</th></tr>
+    <tr><th scope="row">Más antiguo en uso</th><td>Torre de Hércules, La Coruña</td></tr>
+    <tr><th scope="row">Más alto</th><td>Luz de Yeda, 133 m</td></tr>
+    <tr><th class="titulillo" colspan="2">En la carta náutica</th></tr>
+    <tr><th scope="row">Símbolo</th><td>
+      <svg width="58" height="30" viewBox="0 0 58 30" role="img" aria-label="Estrella negra con una llama magenta">
+        <path d="M15 19Q30 4 52 3Q44 20 21 23z" fill="#c2338b"/>
+        <path d="m14 13 2 5.5 5.9.2-4.7 3.6 1.7 5.6-4.9-3.3-4.9 3.3 1.7-5.6-4.7-3.6 5.9-.2z" fill="#111"/>
+      </svg></td></tr>
+  </table>
+
+  <p>Un <strong>faro</strong> es una torre u otra construcción elevada que emite luz con un sistema de lámparas y lentes y que sirve de referencia a los navegantes. Señala costas, bajos y entradas de puerto, y permite situarse de noche: cada uno tiene un color y un ritmo propios, de modo que quien lo ve puede saber cuál es sin más ayuda que un reloj y una lista impresa.<sup class="nota" id="ref-1"><a href="#nota-1">[1]</a></sup></p>
+  <p>Durante más de dos mil años fue la principal ayuda a la navegación costera. Los sistemas de posicionamiento por satélite le han quitado ese papel, pero casi todos los países con costa mantienen encendida su red como respaldo independiente, y muchas torres se conservan hoy como monumentos.</p>
+
+  <details class="indice" open>
+    <summary>Índice</summary>
+    <ol>
+      <li><a href="#nombre">El nombre</a></li>
+      <li><a href="#historia">Historia</a>
+        <ol>
+          <li><a href="#antiguedad">Antigüedad</a></li>
+          <li><a href="#torres">Las torres en el mar</a></li>
+          <li><a href="#automatizacion">Electricidad y automatización</a></li>
+        </ol></li>
+      <li><a href="#construccion">Construcción</a></li>
+      <li><a href="#optica">Óptica</a>
+        <ol>
+          <li><a href="#lentes">Lentes escalonadas</a></li>
+          <li><a href="#ritmo">El ritmo de la luz</a></li>
+          <li><a href="#alcance">Alcance</a></li>
+        </ol></li>
+      <li><a href="#notables">Faros notables</a></li>
+      <li><a href="#notas">Notas</a></li>
+      <li><a href="#bibliografia">Bibliografía</a></li>
+    </ol>
+  </details>
+
+  <h2 id="nombre">El nombre</h2>
+  <p>La palabra viene del latín <i lang="la">pharus</i>, y esta del griego <i lang="grc">Φάρος</i>, la isla situada frente a Alejandría en la que se levantó la torre más famosa de la Antigüedad. La isla dio nombre a la torre, y la torre, a todas las demás. Homero ya la menciona, siglos antes de que hubiera en ella luz alguna:</p>
+  <blockquote>
+    <p lang="grc">νῆσος ἔπειτά τις ἔστι πολυκλύστῳ ἐνὶ πόντῳ<br>Αἰγύπτου προπάροιθε, Φάρον δέ ἑ κικλήσκουσι.</p>
+    <p>Hay además una isla en el mar de muchas olas,<br>delante de Egipto, y la llaman Faro.</p>
+    <cite>Homero, <i>Odisea</i>, canto IV, versos 354 y 355</cite>
+  </blockquote>
+  <p>Las lenguas europeas se reparten en dos grupos según lo que quisieron nombrar:</p>
+  <ul>
+    <li>Las que recuerdan la isla:
+      <ul>
+        <li>el italiano <i lang="it">faro</i>, el catalán <i lang="ca">far</i> y el francés <i lang="fr">phare</i>;</li>
+        <li>el portugués <i lang="pt">farol</i>, que en español se quedó en tierra para alumbrar calles.</li>
+      </ul></li>
+    <li>Las que describen lo que se ve:
+      <ul>
+        <li>por la luz:
+          <ul>
+            <li>el inglés <i lang="en">lighthouse</i>, «casa de luz»;</li>
+            <li>el alemán <i lang="de">Leuchtturm</i>, «torre luminosa»;</li>
+          </ul></li>
+        <li>por el fuego, el neerlandés <i lang="nl">vuurtoren</i>, «torre de fuego».</li>
+      </ul></li>
+  </ul>
+
+  <h2 id="historia">Historia</h2>
+  <h3 id="antiguedad">Antigüedad</h3>
+  <p>Las primeras señales fueron hogueras encendidas en lo alto de un cabo. La torre de Alejandría, levantada hacia el 280 a. C. y atribuida a Sóstrato de Cnido, convirtió esa costumbre en arquitectura: tenía tres cuerpos, superaba con toda probabilidad los cien metros y se mantuvo en pie, cada vez más dañada por los terremotos, hasta el siglo XIV. Con sus sillares se construyó en 1477 la fortaleza de Qaitbey, que ocupa el mismo lugar. Luciano de Samósata cuenta que llevaba esta dedicatoria:</p>
+  <blockquote>
+    <p>Sóstrato de Cnido, hijo de Dexífanes, a los dioses salvadores, por los que navegan.</p>
+    <cite>Luciano, <i>Cómo debe escribirse la historia</i>, 62</cite>
+  </blockquote>
+  <p>Roma sembró de torres el Mediterráneo y la costa atlántica. La única que sigue cumpliendo su función es la <a href="#hercules">Torre de Hércules</a>, en La Coruña, de finales del siglo&nbsp;I o comienzos del II. Lo que hoy se ve por fuera es el forro neoclásico que le puso Eustaquio Giannini entre 1788 y 1791; el núcleo, por dentro, es romano.</p>
+
+  <figure class="derecha torres">
+    <svg viewBox="0 0 320 210" role="img" aria-label="Siluetas de las cuatro torres que ha tenido el arrecife de Eddystone">
+      <path d="M0 178q20-6 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0v32H0z" fill="#cfe2e6"/>
+      <g fill="#7d8c88"><path d="M14 186l10-14 14-4 20 2 12 16zM94 186l10-14 14-4 20 2 12 16zM174 186l10-14 14-4 20 2 12 16zM254 186l10-14 14-4 20 2 12 16z"/></g>
+      <g fill="#3d5a57">
+        <path d="M26 170V120h30v50zM22 120v-5h38v5zM29 115V88h24v27zM25 88v-4h32v4zM34 84V66h14v18zM32 66l9-12 9 12zM40 54V40h2v14zM56 104h12v2H56zM14 96h15v2H14z"/>
+        <path d="M107 170l5-78h20l5 78zM108 92v-4h28v4zM115 88V72h14v16zM113 72l9-9 9 9zM121 63V52h2v11z"/>
+        <path d="M184 170q8-30 9-76h18q1 46 9 76zM189 94v-5h26v5zM195 89V72h14v17zM193 72q9-12 18 0zM201 63V54h2v9z"/>
+        <path d="M262 170v-13h36v13zM266 157q5-50 6-107h16q1 57 6 107zM267 50v-5h26v5zM273 45V28h14v17zM271 28q9-13 18 0zM279 19V9h2v10z"/>
+      </g>
+      <g class="rotulo" text-anchor="middle"><text x="42" y="203">1698</text><text x="122" y="203">1709</text><text x="202" y="203">1759</text><text x="282" y="203">1882</text></g>
+    </svg>
+    <figcaption>Las cuatro torres de Eddystone, con el año en que se encendió cada una. Croquis sin escala.</figcaption>
+  </figure>
+
+  <h3 id="torres">Las torres en el mar</h3>
+  <p>Construir en tierra firme es un problema de altura; construir sobre una roca que las olas cubren dos veces al día es un problema de supervivencia. El arrecife de <strong>Eddystone</strong>, a catorce millas de Plymouth, sirvió de escuela:</p>
+  <ol>
+    <li><strong>Henry Winstanley</strong> encendió en 1698 una torre de madera llena de adornos. Dijo que quería estar dentro durante la mayor tormenta posible. Lo consiguió: la de noviembre de 1703 se lo llevó con todo el edificio.</li>
+    <li><strong>John Rudyerd</strong> la sustituyó en 1709 por un cono liso de roble y piedra, como el casco de un barco. Duró hasta que ardió, en 1755.</li>
+    <li><strong>John Smeaton</strong> terminó en 1759 una torre de granito con dos ideas que se han copiado desde entonces:
+      <ul>
+        <li>un perfil ensanchado hacia la base, como el tronco de un roble;</li>
+        <li>sillares encajados en cola de milano y unidos con una cal que fraguaba bajo el agua.</li>
+      </ul>
+      Cuando hubo que retirarla no fue por la torre, sino por la roca, que el mar había socavado.</li>
+    <li><strong>James Douglass</strong> levantó al lado la actual, encendida en 1882. El muñón de la de Smeaton sigue allí.</li>
+  </ol>
+  <p>Con la misma receta se hicieron otras que parecían imposibles, como la de <a href="#bellrock">Bell Rock</a>, frente a la costa escocesa, sobre un escollo que solo asomaba unas horas al día.</p>
+
+  <h3 id="automatizacion">Electricidad y automatización</h3>
+  <figure class="izquierda">
+    <svg viewBox="0 0 230 172" role="img" aria-label="Esquema de una válvula solar de día y de noche">
+      <path d="M0 0h115v172H0z" fill="#fdf3d3"/><path d="M115 0h115v172H115z" fill="#22313a"/>
+      <circle cx="22" cy="22" r="9" fill="#e0a63a"/><path d="M22 4v5M22 35v5M4 22h5M35 22h5M9.3 9.3l3.5 3.5M31.2 31.2l3.5 3.5M34.7 9.3l-3.5 3.5M9.3 34.7l3.5-3.5" stroke="#e0a63a" stroke-width="2"/>
+      <path d="M208 12a11 11 0 1 0 6 18 9 9 0 0 1-6-18z" fill="#f3ead2"/>
+      <g fill="#d5dedd" stroke="#55645f"><path d="M34 44h7v72h-7zM74 44h7v72h-7zM149 44h7v72h-7zM189 44h7v72h-7z"/></g>
+      <path d="M52 44h11v82H52zM167 44h11v72h-11z" fill="#111"/>
+      <path d="M26 36h63v8H26zM141 36h63v8h-63z" fill="#7d8c88"/>
+      <g fill="none" stroke="#c65a24" stroke-width="2.5"><path d="M18 132h26M71 132h26" stroke="#8a8f7a"/><path d="M133 132h80M208 127l6 5-6 5"/></g>
+      <path d="M44 126h27v12H44z" fill="#7d8c88"/>
+      <g class="rotulo" text-anchor="middle"><text x="57" y="162">gas cortado</text><text x="172" y="162" style="fill:#f3ead2">gas abierto</text></g>
+    </svg>
+    <figcaption>Válvula solar. De día, la varilla negra se calienta más que las pulidas, se estira y cierra el paso.</figcaption>
+  </figure>
+  <p>El faro inglés de South Foreland probó la luz eléctrica en 1858. La novedad tardó en extenderse, porque una avería dejaba a oscuras a los barcos y las lámparas de vapor de petróleo eran fiables, baratas y casi igual de brillantes.</p>
+  <p>El cambio que vació las torres fue otro. En 1907 el ingeniero sueco Gustaf Dalén patentó la <dfn>válvula solar</dfn>, que abría el paso del gas al anochecer y lo cortaba con la luz del día sin que nadie tocara nada; en 1912 recibió el Premio Nobel de Física por sus reguladores automáticos para faros y boyas. Los últimos fareros con residencia obligada se marcharon a finales del siglo XX. Hoy un <abbr title="diodo emisor de luz">led</abbr> alimentado por una placa solar avisa él mismo cuando falla.<sup class="nota" id="ref-2"><a href="#nota-2">[2]</a></sup></p>
+
+  <h2 id="construccion">Construcción</h2>
+  <p>La forma depende de tres cosas: a qué altura tiene que estar la luz, sobre qué se apoya y cuánto mar va a recibir.</p>
+  <dl>
+    <dt>Torre de fábrica</dt>
+    <dd>De piedra, ladrillo u hormigón. En un acantilado basta con unos metros, porque la altura la pone el terreno; en una costa baja puede pasar de sesenta.</dd>
+    <dt>Pilotes de rosca</dt>
+    <dd>Patas de hierro que se atornillan en la arena y sostienen una cabaña. Las ideó el ingeniero irlandés Alexander Mitchell, que era ciego, y dejan pasar las olas en lugar de resistirlas.</dd>
+    <dt>Cajón</dt>
+    <dd>Un cilindro que se lleva flotando, se hunde y se rellena de hormigón. Es la base de casi todos los faros en aguas abiertas del último siglo.</dd>
+    <dt>Buque faro</dt>
+    <dd>Donde no se podía construir, se fondeaba un barco con una linterna en el palo. El primero se colocó en 1732 en el estuario del Támesis.</dd>
+  </dl>
+
+  <h2 id="optica">Óptica</h2>
+  <figure class="derecha">
+    <svg viewBox="0 0 340 232" role="img" aria-label="Comparación entre una lente maciza y una lente escalonada">
+      <g fill="none" stroke="#e0a63a" stroke-width="1.5">
+        <path d="M26 58 96 22H160M26 58 96 40H160M26 58H160M26 58 96 76H160M26 58 96 94H160"/>
+        <path d="M26 170 96 134H160M26 170 96 152H160M26 170H160M26 170 96 188H160M26 170 96 206H160"/>
+      </g>
+      <g fill="#a9cfd6" stroke="#2f6f7c" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M92 12v92Q138 58 92 12z"/>
+        <path d="M92 124v92h8q3-5 4-10H98q5-6 6-12h-7q6-8 7-14h-6q5-10 0-20h6q-1-6-7-14h7q-1-6-6-12h6q-1-5-4-10z"/>
+      </g>
+      <circle cx="26" cy="58" r="5" fill="#c65a24"/><circle cx="26" cy="170" r="5" fill="#c65a24"/>
+      <g class="rotulo"><text x="176" y="50">Lente maciza:</text><text x="176" y="67">gruesa, pesada y</text><text x="176" y="84">con mucha pérdida.</text>
+      <text x="176" y="154">Lente escalonada: la</text><text x="176" y="171">misma curva a trozos,</text><text x="176" y="188">sin el cristal que sobra.</text></g>
+    </svg>
+    <figcaption>Las dos doblan la luz igual, porque lo que cuenta es la inclinación de la superficie y no el grosor. En las lentes de verdad, unos prismas en los bordes recogen además la luz que se iría al techo y al suelo.</figcaption>
+  </figure>
+  <h3 id="lentes">Lentes escalonadas</h3>
+  <p>Una llama alumbra en todas las direcciones, y casi toda su luz se pierde en el cielo o contra el suelo. Los espejos mejoraron algo las cosas, pero el salto llegó en 1823, cuando el físico francés Augustin Fresnel instaló en el faro de <a href="#cordouan">Cordouan</a> una lente dividida en anillos. Cada anillo conserva la curvatura que le toca y prescinde del vidrio de detrás, de modo que se puede hacer del tamaño de una persona sin que pese varias toneladas ni absorba la luz.</p>
+  <p>Las lentes se clasificaron por <em>órdenes</em>, según la distancia de la llama al cristal:</p>
+  <table class="tabla justa">
+    <caption>Órdenes de las lentes de Fresnel</caption>
+    <thead><tr><th scope="col">Orden</th><th scope="col" class="n">Distancia focal</th><th scope="col">Uso habitual</th></tr></thead>
+    <tbody>
+      <tr><td>Primero</td><td class="n">920 mm</td><td>Grandes faros de recalada, los primeros que se ven al llegar de alta mar</td></tr>
+      <tr><td>Segundo</td><td class="n">700 mm</td><td>Cabos e islas importantes</td></tr>
+      <tr><td>Tercero</td><td class="n">500 mm</td><td>Costa intermedia</td></tr>
+      <tr><td>Cuarto</td><td class="n">250 mm</td><td>Bajos, estuarios y bahías</td></tr>
+      <tr><td>Quinto</td><td class="n">187,5 mm</td><td>Canales y ríos</td></tr>
+      <tr><td>Sexto</td><td class="n">150 mm</td><td>Muelles y espigones</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="ritmo">El ritmo de la luz</h3>
+  <p>Una luz fija se confunde con una farola, así que los faros parpadean. La combinación de ritmo, color y período se llama <dfn>característica</dfn> y se escribe abreviada junto al símbolo de la carta. Por ejemplo, <code>GpD(4) B 20s</code> quiere decir «grupos de cuatro destellos blancos cada veinte segundos».<sup class="nota" id="ref-3"><a href="#nota-3">[3]</a></sup></p>
+  <div class="marco">
+  <table class="tabla">
+    <caption>Ritmos más frecuentes, tal como se verían durante veinte segundos</caption>
+    <thead>
+      <tr><th scope="col" rowspan="2">Tipo</th><th scope="col" colspan="2">Abreviatura</th><th scope="col" rowspan="2">Descripción</th><th scope="col" rowspan="2">Aspecto</th></tr>
+      <tr><th scope="col">Española</th><th scope="col">Internacional</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Fija</td><td>F</td><td>F</td><td>Encendida sin interrupción</td><td><svg viewBox="0 0 160 12"><path d="M0 0h160v12H0z" fill="#ffe08a"/></svg></td></tr>
+      <tr><td>Ocultaciones</td><td>Oc</td><td>Oc</td><td>Dura más la luz que la oscuridad</td><td><svg viewBox="0 0 160 12"><path d="M0 0h32v12H0zM40 0h32v12H40zM80 0h32v12H80zM120 0h32v12h-32z" fill="#ffe08a"/></svg></td></tr>
+      <tr><td>Isofase</td><td>Iso</td><td>Iso</td><td>Luz y oscuridad, a partes iguales</td><td><svg viewBox="0 0 160 12"><path d="M0 0h16v12H0zM32 0h16v12H32zM64 0h16v12H64zM96 0h16v12H96zM128 0h16v12h-16z" fill="#ffe08a"/></svg></td></tr>
+      <tr><td>Destellos</td><td>D</td><td>Fl</td><td>Dura más la oscuridad que la luz</td><td><svg viewBox="0 0 160 12"><path d="M0 0h5v12H0zM40 0h5v12h-5zM80 0h5v12h-5zM120 0h5v12h-5z" fill="#ffe08a"/></svg></td></tr>
+      <tr><td>Grupos de destellos</td><td>GpD(3)</td><td>Fl(3)</td><td>Varios destellos seguidos y una pausa</td><td><svg viewBox="0 0 160 12"><path d="M0 0h5v12H0zM12 0h5v12h-5zM24 0h5v12h-5zM80 0h5v12h-5zM92 0h5v12h-5zM104 0h5v12h-5z" fill="#ffe08a"/></svg></td></tr>
+      <tr><td>Centelleante</td><td>Ct</td><td>Q</td><td>Unos sesenta destellos por minuto</td><td><svg viewBox="0 0 160 12"><path d="M0 6h160" stroke="#ffe08a" stroke-width="12" stroke-dasharray="3 5"/></svg></td></tr>
+      <tr><td>Morse</td><td>Mo(K)</td><td>Mo(K)</td><td>Una letra: aquí, raya, punto, raya</td><td><svg viewBox="0 0 160 12"><path d="M0 0h12v12H0zM16 0h4v12h-4zM24 0h12v12H24zM80 0h12v12H80zM96 0h4v12h-4zM104 0h12v12h-12z" fill="#ffe08a"/></svg></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="alcance">Alcance</h3>
+  <p>Que un faro se vea o no depende de su potencia, de la transparencia del aire y, por encima de todo, de la redondez de la Tierra: por muy brillante que sea, a partir de cierta distancia queda detrás del horizonte. Ese límite se llama <dfn>alcance geográfico</dfn> y se calcula, en millas náuticas, con la altura de la luz (<var>H</var>) y la de los ojos de quien mira (<var>h</var>), ambas en metros:</p>
+  <p class="formula"><var>d</var> ≈ 2,08 (√<span class="raiz"><var>H</var></span> + √<span class="raiz"><var>h</var></span>)</p>
+  <figure>
+    <svg viewBox="0 0 760 194" role="img" aria-label="El rayo de luz roza la superficie curva del mar entre el faro y el barco">
+      <path d="M0 185Q380 15 760 185V194H0z" fill="#cfe2e6"/><path d="M0 185Q380 15 760 185" fill="none" stroke="#2f6f7c" stroke-width="1.5"/>
+      <path d="M112 60 640 125.8" stroke="#e0a63a" stroke-width="2.5"/>
+      <path d="M102 144l4-74h12l4 72z" fill="#fff" stroke="#33413e" stroke-width="1.5"/><path d="M105 70V53h14v17zM102 53l10-10 10 10z" fill="#c65a24"/>
+      <path d="M610 134h60l-9 12h-42zM632 134v-17h15v17z" fill="#33413e"/><circle cx="640" cy="125.8" r="3.5" fill="#f2c14e"/>
+      <g fill="none" stroke="#33413e"><path d="M82 60v82M78 60h8M78 142h8"/><path d="M690 126v15M686 126h8M686 141h8"/><path d="M112 176h528" stroke-dasharray="5 4"/><path d="m118 172-6 4 6 4M634 172l6 4-6 4"/><path d="M486 84v20"/></g>
+      <g class="rotulo-i" text-anchor="middle"><text x="68" y="106">H</text><text x="706" y="139">h</text><text x="376" y="168">d</text></g>
+      <text class="rotulo" x="486" y="78" text-anchor="middle">horizonte</text>
+    </svg>
+    <figcaption>Alcance geográfico. La curvatura está muy exagerada.</figcaption>
+  </figure>
+  <p>Una luz a 100 metros sobre el mar, vista desde un puente situado a 4 metros, aparece a unas 2,08 × (10 + 2) ≈ 25 millas. Las listas de faros publican también el <dfn>alcance nominal</dfn>, el que tendría la luz con una visibilidad de diez millas, que es la forma de comparar unas con otras sin pensar en el horizonte.</p>
+
+  <h2 id="notables">Faros notables</h2>
+  <div class="marco">
+  <table class="tabla">
+    <caption>Selección por antigüedad. La altura es la de la torre, no la de la luz sobre el mar.</caption>
+    <thead><tr><th scope="col">Faro</th><th scope="col">Lugar</th><th scope="col" class="n">Año</th><th scope="col" class="n">Altura</th><th scope="col">Por qué se recuerda</th></tr></thead>
+    <tbody>
+      <tr class="siglo"><th colspan="5">Hasta el siglo XVIII</th></tr>
+      <tr id="hercules"><td>Torre de Hércules</td><td>La Coruña, España</td><td class="n">s. I–II</td><td class="n">55 m</td><td>El más antiguo en servicio. Patrimonio Mundial desde 2009</td></tr>
+      <tr><td>La Linterna</td><td>Génova, Italia</td><td class="n">1543</td><td class="n">76 m</td><td>Emblema de la ciudad</td></tr>
+      <tr id="cordouan"><td>Cordouan</td><td>Estuario de la Gironda, Francia</td><td class="n">1611</td><td class="n">68 m</td><td>La primera lente de Fresnel. Patrimonio Mundial desde 2021</td></tr>
+      <tr class="siglo"><th colspan="5">Siglo XIX</th></tr>
+      <tr id="bellrock"><td>Bell Rock</td><td>Angus, Escocia</td><td class="n">1811</td><td class="n">35 m</td><td>La torre en mar abierto más antigua que queda en pie</td></tr>
+      <tr><td>Cabo Hatteras</td><td>Carolina del Norte, Estados Unidos</td><td class="n">1870</td><td class="n">64 m</td><td>En 1999 se trasladó entera, tierra adentro, para salvarla del mar</td></tr>
+      <tr><td>Eddystone</td><td>Cornualles, Inglaterra</td><td class="n">1882</td><td class="n">49 m</td><td>La cuarta torre del mismo arrecife</td></tr>
+      <tr class="siglo"><th colspan="5">Siglo XX</th></tr>
+      <tr><td>Isla Virgen</td><td>Bretaña, Francia</td><td class="n">1902</td><td class="n">82,5 m</td><td>El más alto de Europa hecho de piedra</td></tr>
+      <tr><td>Les Éclaireurs</td><td>Canal Beagle, Argentina</td><td class="n">1920</td><td class="n">11 m</td><td>Despide a los barcos que salen de Ushuaia</td></tr>
+      <tr><td>Luz de Yeda</td><td>Yeda, Arabia Saudí</td><td class="n">1990</td><td class="n">133 m</td><td>El más alto del mundo</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="ademas">Véase también</h2>
+  <ul class="ademas">
+    <li><a href="svg.html">Láminas de dibujo náutico</a></li>
+    <li><a href="documentacion.html">Destello, una biblioteca para leer características</a></li>
+    <li><a href="blog.html">Ver de noche</a></li>
+    <li><a href="panel.html">Cuadro de mando de una red de faros</a></li>
+    <li><a href="juego.html">Luz de arribada, un juego</a></li>
+    <li><a href="efectos.html">Gabinete de óptica</a></li>
+  </ul>
+
+  <h2 id="notas">Notas</h2>
+  <ol class="notas">
+    <li id="nota-1"><a class="vuelve" href="#ref-1" aria-label="Volver al texto">↑</a>Es el «libro de faros», que publica el servicio hidrográfico de cada país y se corrige a mano con los avisos a los navegantes.</li>
+    <li id="nota-2"><a class="vuelve" href="#ref-2" aria-label="Volver al texto">↑</a>Algunos países conservan personal por otros motivos: vigilar la costa, dar el parte del tiempo o, sencillamente, cuidar el edificio.</li>
+    <li id="nota-3"><a class="vuelve" href="#ref-3" aria-label="Volver al texto">↑</a>El período se mide desde que empieza un grupo hasta que empieza el siguiente. En la práctica se cronometran varios seguidos y se divide.</li>
+  </ol>
+
+  <h2 id="bibliografia">Bibliografía</h2>
+  <ul class="notas">
+    <li>Bathurst, Bella. <cite lang="en">The Lighthouse Stevensons</cite>. HarperCollins, 1999.</li>
+    <li>Levitt, Theresa. <cite lang="en">A Short Bright Flash: Augustin Fresnel and the Birth of the Modern Lighthouse</cite>. W. W. Norton, 2013.</li>
+    <li>Smeaton, John. <cite lang="en">A Narrative of the Building and a Description of the Construction of the Edystone Lighthouse with Stone</cite>. Londres, 1791.</li>
+    <li>Stevenson, D. Alan. <cite lang="en">The World’s Lighthouses Before 1820</cite>. Oxford University Press, 1959.</li>
+  </ul>
+
+  <p class="materias"><strong>Materias:</strong> <a href="#optica">Óptica</a><a href="#construccion">Ingeniería marítima</a><a href="#historia">Historia de la navegación</a><a href="#notables">Patrimonio</a></p>
+</main>
+
+<footer class="pie"><div><p>Rompeolas es una enciclopedia imaginaria; lo que cuenta este artículo, no. Página de demostración del navegador <a href="inicio.html">Faro</a>.</p></div></footer>
+
+<script>
+  // Busca dentro del artículo y envuelve cada coincidencia en <mark>.
+  (function () {
+    var articulo = document.getElementById('articulo');
+    var resultado = document.getElementById('resultado');
+
+    function limpiar() {
+      Array.prototype.forEach.call(articulo.querySelectorAll('mark'), function (marca) {
+        var padre = marca.parentNode;
+        padre.replaceChild(document.createTextNode(marca.textContent), marca);
+        padre.normalize();
+      });
+    }
+    function resaltar(texto) {
+      var buscado = texto.toLowerCase(), nodos = [], cuenta = 0, nodo;
+      var paseo = document.createTreeWalker(articulo, NodeFilter.SHOW_TEXT);
+      while ((nodo = paseo.nextNode())) {
+        if (!nodo.parentNode.closest('svg, #resultado') && nodo.data.toLowerCase().indexOf(buscado) >= 0) nodos.push(nodo);
+      }
+      nodos.forEach(function (n) {
+        for (var i; (i = n.data.toLowerCase().indexOf(buscado)) >= 0; cuenta++) {
+          var hallado = n.splitText(i);
+          n = hallado.splitText(buscado.length);
+          var marca = document.createElement('mark');
+          hallado.parentNode.replaceChild(marca, hallado);
+          marca.appendChild(hallado);
+        }
+      });
+      return cuenta;
+    }
+    document.getElementById('buscar').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var texto = this.elements.texto.value.trim();
+      limpiar();
+      if (!texto) { resultado.textContent = ''; return; }
+      var n = resaltar(texto);
+      resultado.textContent = n === 0 ? '«' + texto + '» no aparece en este artículo.'
+        : n === 1 ? '«' + texto + '» aparece una vez.' : '«' + texto + '» aparece ' + n + ' veces.';
+      if (n) articulo.querySelector('mark').scrollIntoView({ block: 'center' });
+    });
+  })();
+</script>
+</body>
+</html>

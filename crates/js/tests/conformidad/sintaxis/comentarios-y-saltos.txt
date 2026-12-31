@@ -1,0 +1,8 @@
+— la inserción automática lo tiene en cuenta
+2 SyntaxError 2
+— // termina en cualquiera de los cuatro saltos
+1 2 3 4 undefined
+— no se anidan
+SyntaxError 2 3 4 5 SyntaxError
+— separan palabras
+1 number SyntaxError

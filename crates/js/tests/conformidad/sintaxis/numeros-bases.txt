@@ -1,0 +1,24 @@
+— hexadecimal, binario y octal
+255 255 2748 5 3 15 15 0 0
+— octales heredados: empiezan por cero y solo tienen cifras del 0 al 7
+8 15 0 511 7
+— con un 8 o un 9 dejan de ser octales
+8 9 18 189 8.5 9.25 800
+— un octal heredado no admite decimales ni exponente
+010.5 SyntaxError
+08.5 no lanza: 8.5
+010e1 SyntaxError
+08e1 no lanza: 80
+010.toFixed() no lanza: "8"
+08.0.toFixed(1) no lanza: "8.0"
+— bases mal escritas
+0x SyntaxError
+0b SyntaxError
+0b2 SyntaxError
+0o8 SyntaxError
+0xg SyntaxError
+0b12 SyntaxError
+0o18 SyntaxError
+0x1.8 SyntaxError
+— hexadecimales mayores que 2^53 se redondean al par
+9007199254740992 9007199254740996 9007199254740991 18446744073709552000 4294967295

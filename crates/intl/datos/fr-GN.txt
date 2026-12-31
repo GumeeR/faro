@@ -1,0 +1,6 @@
+[currency]
+GNF	FG|FG||francs guinéens|franc guinéen
+[place]
+clock	H
+plural	fr
+region	GN

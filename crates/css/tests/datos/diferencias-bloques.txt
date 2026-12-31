@@ -1,0 +1,3 @@
+# Bloques que quedan distintos que en Chromium: los pasos y el motivo.
+direction: rtl ¦ --x: 1 ¦ all: initial ¦ unicode-bidi: embed	chromium lee `--x: initial` después de un `all`, que no toca las variables, aunque en cssText sigue siendo 1
+font: Status-Bar ¦ font: small-caption ¦ font-feature-settings: "liga" off	con una letra del sistema las largas están pendientes y no tienen valor; chromium escribe `font-variant: normal`

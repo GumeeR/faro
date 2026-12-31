@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<script src="../registro.js"></script>
+<style>
+#a::before { content: "x"; color: red; width: 10px; display: block }
+#b { color: green; font-size: 20px }
+#c::before { content: none }
+#d::after { color: blue }
+</style>
+<p id=a>a</p><p id=b>b</p><p id=c>c</p><p id=d>d</p>
+<script>
+for (const [id, pseudo] of [['a', '::before'], ['b', '::before'], ['b', '::after'], ['c', '::before'], ['d', '::after'], ['b', ':before'], ['b', '::nada'], ['b', ':nada'], ['b', 'nada'], ['b', ''], ['b', '::before('], ['b', ':hover']]) {
+  const style = getComputedStyle(document.getElementById(id), pseudo);
+  log(id, pseudo, style.content, style.color, style.fontSize, style.opacity, style.length > 0, style.item(0) === '');
+}
+</script>

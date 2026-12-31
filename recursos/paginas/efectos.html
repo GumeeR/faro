@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabinete de óptica</title>
+<meta name="description" content="Degradados, filtros, mezclas, recortes, 3D y animaciones con CSS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcf33'/%3E%3Ccircle cx='13' cy='16' r='9' fill='%23ff5a4f'/%3E%3Ccircle cx='20' cy='16' r='9' fill='%232b3fe0' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+<style>
+  :root { --tinta: #14122b; --cobalto: #2b3fe0; --coral: #ff5a4f; --sol: #ffcf33; --menta: #2ed3a5; --lado: clamp(18px, 4.4vw, 60px); color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--tinta); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  h1, h2, p, figure { margin: 0; }
+  code { font: 13px/1.35 Menlo, Consolas, monospace; }
+  :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+  button, input { font: inherit; color: inherit; }
+
+  /* ------------------------------------------------ carta de ajuste con lentes que se arrastran */
+  .carta { position: relative; height: clamp(560px, 58vw, 760px); overflow: hidden; background: var(--sol); isolation: isolate; }
+  .forma { position: absolute; }
+  .f1 { right: 9%; top: 8%; width: clamp(190px, 27vw, 340px); aspect-ratio: 1; border-radius: 50%; background: var(--coral); }
+  .f2 { left: 0; bottom: 0; width: 34%; height: 25%; background: repeating-linear-gradient(90deg, var(--tinta) 0 14px, transparent 14px 28px); }
+  .f3 { left: 34%; bottom: 0; width: 30%; height: 25%; background: repeating-conic-gradient(#fff 0 25%, var(--menta) 0 50%) 0 0 / 56px 56px; }
+  .f4 { right: 0; bottom: 0; width: 36%; height: 42%; background: radial-gradient(circle at 100% 100%, #fff 0 22%, transparent 22.4%), radial-gradient(circle at 100% 100%, var(--cobalto) 0 71%, transparent 71.4%); }
+  .carta h1 { position: relative; padding: clamp(26px, 5vw, 64px) var(--lado) 0; font-size: clamp(52px, 12.4vw, 164px); line-height: .84; font-weight: 800; letter-spacing: -.065em; }
+  .carta p { position: relative; max-width: 21em; margin: clamp(16px, 2.2vw, 30px) var(--lado) 0; font-size: clamp(17px, 1.7vw, 20px); font-weight: 550; line-height: 1.36; }
+  .lente { position: absolute; left: var(--x); top: var(--y); width: clamp(112px, 17vw, 212px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .04); -webkit-backdrop-filter: var(--f); backdrop-filter: var(--f); box-shadow: 0 0 0 7px #f4f4f7, 0 0 0 8.5px rgba(20, 18, 43, .55), 0 18px 30px rgba(20, 18, 43, .42), inset 0 0 0 1.5px rgba(20, 18, 43, .5), inset 14px 16px 34px rgba(255, 255, 255, .42); cursor: grab; touch-action: none; }
+  .l1 { --x: 37%; --y: 11%; --f: invert(1); } .l2 { --x: 75%; --y: 27%; --f: hue-rotate(150deg) saturate(1.6); }
+  .l3 { --x: 51%; --y: 58%; --f: blur(9px); } .l4 { --x: 24%; --y: 63%; --f: grayscale(1) contrast(1.5); }
+  .lente:active { cursor: grabbing; }
+  .lente:focus-visible { outline: 4px solid var(--cobalto); outline-offset: 10px; }
+  .lente span { position: absolute; left: 50%; bottom: -15px; padding: 3px 10px 4px; border-radius: 99px; background: var(--tinta); color: #fff; font: 12.5px/1.3 Menlo, Consolas, monospace; white-space: nowrap; transform: translateX(-50%); }
+
+  /* ------------------------------------------------ salas */
+  .sala { padding: clamp(44px, 6vw, 82px) var(--lado); }
+  .sala > header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 40px; margin-bottom: 34px; }
+  h2 { font-size: clamp(34px, 5vw, 62px); line-height: .95; font-weight: 800; letter-spacing: -.05em; }
+  .sala > header p { max-width: 29em; }
+
+  .discos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px 26px; }
+  .disco { aspect-ratio: 1; border-radius: 50%; }
+  .discos figcaption { margin-top: 12px; text-align: center; }
+
+  .sombras { background: #e6e4f2; }
+  .piezas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 60px 40px; }
+  .pieza { display: grid; place-items: center; height: 150px; padding: 12px; border-radius: 18px; background: #e6e4f2; font-weight: 650; text-align: center; }
+  .s1 { background: #fff; box-shadow: 0 1px 2px rgba(38, 26, 92, .1), 0 4px 8px rgba(38, 26, 92, .1), 0 14px 28px rgba(38, 26, 92, .14), 0 34px 60px rgba(38, 26, 92, .16); }
+  .s2 { background: var(--sol); border: 3px solid var(--tinta); border-radius: 0; box-shadow: 9px 9px 0 var(--tinta); }
+  .s3 { box-shadow: inset 8px 8px 16px #bfbbd8, inset -8px -8px 16px #fff; }
+  .s4 { box-shadow: 9px 9px 18px #bfbbd8, -9px -9px 18px #fff; }
+  .s5 { background: var(--tinta); color: #9dfbe0; box-shadow: 0 0 0 2px #4ff0c4, 0 0 14px 2px #2ed3a5, 0 0 46px 8px rgba(46, 211, 165, .6), inset 0 0 22px rgba(46, 211, 165, .5); }
+  .s6 { border-radius: 50%; width: 150px; justify-self: center; background: var(--cobalto); color: #fff; box-shadow: 0 0 0 10px #fff, 0 0 0 20px var(--coral), 0 0 0 30px #fff, 0 0 0 33px var(--tinta); }
+  .s7 { background: none; filter: drop-shadow(0 14px 10px rgba(38, 26, 92, .45)); }
+  .s7 span { display: grid; place-items: center; width: 100%; height: 100%; background: var(--coral); clip-path: polygon(0 0, 100% 0, 100% 74%, 58% 74%, 50% 100%, 42% 74%, 0 74%); padding-bottom: 34px; }
+  .s8 { background: none; font-size: 50px; font-weight: 800; letter-spacing: -.04em; text-shadow: 1px 1px 0 #ff8a80, 2px 2px 0 #ff8a80, 3px 3px 0 #ff8a80, 4px 4px 0 #ff8a80, 5px 5px 0 #ff8a80, 6px 6px 0 #ff8a80, 12px 14px 14px rgba(38, 26, 92, .4); }
+
+  .filtros { background: var(--tinta); color: #fff; }
+  .regulador { display: grid; gap: 5px; width: min(100%, 320px); }
+  .regulador input { width: 100%; accent-color: var(--sol); }
+  .fotos { --k: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 18px; }
+  .fotos div { overflow: hidden; border-radius: 6px; }
+  .fotos .suelta { overflow: visible; }
+  .fotos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+  .fotos figcaption { margin-top: 8px; color: #d7d4ec; }
+
+  .mezclas { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 44px; }
+  .focos { position: relative; height: 262px; border-radius: 14px; isolation: isolate; overflow: hidden; }
+  .focos + .focos { margin-top: 18px; }
+  .focos i { position: absolute; width: 144px; height: 144px; left: calc(50% - 72px + var(--dx)); top: calc(50% - 72px + var(--dy)); border-radius: 50%; background: var(--c); }
+  .suma { background: #000; } .suma i { mix-blend-mode: screen; } .resta { background: #fff; box-shadow: inset 0 0 0 2px var(--tinta); } .resta i { mix-blend-mode: multiply; }
+  .modos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px; }
+  .modos div { height: 97px; border-radius: 8px; background: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta, red), linear-gradient(#14122b, #ff5a4f 50%, #fff); background-blend-mode: var(--m); }
+  .modos code { display: block; margin-top: 6px; font-size: 12.5px; }
+
+  .recortes { background: var(--sol); }
+  .siluetas { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 28px 24px; }
+  .silueta { aspect-ratio: 1; background: repeating-linear-gradient(135deg, var(--cobalto) 0 15px, var(--coral) 15px 30px, #fff 30px 45px); transition: clip-path .5s ease; }
+  .siluetas figcaption { margin-top: 9px; text-align: center; line-height: 1.3; }
+  .estrella { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+  .estrella:hover { clip-path: polygon(50% 0, 79% 10%, 98% 35%, 98% 66%, 79% 90%, 50% 100%, 21% 90%, 2% 66%, 2% 35%, 21% 10%); }
+  .mascaras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 52px; }
+  .mascaras div { height: 250px; }
+  .m1 { background: url(img/noche.png) center / cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent); }
+  .m2 { background: url(img/noche.png) center / cover; -webkit-mask: radial-gradient(circle, #000 38%, transparent 41%) center / 25% 62.5px; mask: radial-gradient(circle, #000 38%, transparent 41%) center / 25% 62.5px; }
+  .m3 { background: conic-gradient(from 210deg, var(--cobalto), var(--coral), #fff, var(--menta), var(--cobalto)); --faro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M46 114l6-66h16l6 66zM48 44h24v-5H48zM52 36V22h16v14zM50 19l10-12 10 12zM46 26 2 12v28l44-8zM74 26l44-14v28L74 32z'/%3E%3C/svg%3E"); -webkit-mask: var(--faro) center / contain no-repeat; mask: var(--faro) center / contain no-repeat; }
+  .mascaras figcaption { margin-top: 9px; }
+
+  /* ------------------------------------------------ transformaciones */
+  .giros { background: linear-gradient(160deg, #3c1f8f, #1b0f4a 70%); color: #fff; }
+  .planas { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 20px; }
+  .planas div { position: relative; height: 112px; }
+  .planas div::before, .planas b { content: ""; position: absolute; left: calc(50% - 34px); top: 22px; width: 68px; height: 68px; border-radius: 9px; }
+  .planas div::before { border: 1.5px dashed rgba(255, 255, 255, .6); }
+  .planas b { display: grid; place-items: center; background: var(--menta); color: var(--tinta); font-size: 35px; line-height: 1; opacity: .94; }
+  .planas code { display: block; text-align: center; color: #d9cffb; }
+  .espacio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 30px; margin-top: 48px; }
+  .escena { display: grid; place-items: center; height: 300px; perspective: 780px; }
+  .cubo { position: relative; width: 150px; height: 150px; transform-style: preserve-3d; transform: rotateX(var(--rx, -24deg)) rotateY(var(--ry, 34deg)); }
+  .cubo b { position: absolute; inset: 0; display: grid; place-items: center; border: 3px solid var(--tinta); background: var(--c); color: var(--tinta); font-size: 58px; font-weight: 800; }
+  .cubo b:nth-child(1) { transform: translateZ(75px); } .cubo b:nth-child(2) { transform: rotateY(90deg) translateZ(75px); } .cubo b:nth-child(3) { transform: rotateY(180deg) translateZ(75px); }
+  .cubo b:nth-child(4) { transform: rotateY(-90deg) translateZ(75px); } .cubo b:nth-child(5) { transform: rotateX(90deg) translateZ(75px); } .cubo b:nth-child(6) { transform: rotateX(-90deg) translateZ(75px); }
+  .naipe { position: relative; width: 170px; height: 236px; padding: 0; border: 0; background: none; transform-style: preserve-3d; transform: rotateY(-22deg); transition: transform .7s cubic-bezier(.3, 1.3, .5, 1); cursor: pointer; }
+  .naipe[aria-pressed="true"] { transform: rotateY(158deg); }
+  .naipe span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 13px; -webkit-backface-visibility: hidden; backface-visibility: hidden; font-size: 92px; font-weight: 800; }
+  .naipe .cara { background: #fff; color: var(--coral); box-shadow: inset 0 0 0 9px #fff, inset 0 0 0 11px var(--coral); }
+  .naipe .dorso { background: repeating-linear-gradient(45deg, var(--coral) 0 10px, #fff 10px 20px); border: 9px solid #fff; transform: rotateY(180deg); }
+  .persiana { display: flex; transform-style: preserve-3d; }
+  .persiana b { width: 46px; height: 190px; margin: 0 -3px; border-radius: 5px; background: hsl(calc(170 + var(--i) * 28) 80% 62%); transform: rotateY(calc(var(--i) * 15deg - 40deg)); }
+  .pie-escena { text-align: center; }
+  .pie-escena input { width: 170px; accent-color: var(--menta); }
+  .pie-escena label { display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+  /* ------------------------------------------------ movimiento: todo quieto hasta que se enciende */
+  .motor { background: var(--coral); }
+  .motor *, .motor *::before { animation-play-state: paused !important; }
+  .motor.encendido *, .motor.encendido *::before { animation-play-state: running !important; }
+  .interruptor { display: flex; align-items: center; gap: 13px; padding: 12px 24px 12px 16px; border: 0; border-radius: 99px; background: var(--tinta); color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .interruptor::before { content: ""; width: 46px; height: 26px; border-radius: 13px; background: radial-gradient(circle at 13px 50%, #fff 0 9px, transparent 9.6px) #6a668a; transition: background-position .2s; }
+  .interruptor[aria-pressed="true"]::before { background: radial-gradient(circle at 33px 50%, #fff 0 9px, transparent 9.6px) #21b98d; }
+  .maquinas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 26px; }
+  .maquina { position: relative; height: 238px; border-radius: 16px; background: #fff; overflow: hidden; }
+  .maquinas figcaption { margin-top: 9px; }
+  .carrera { display: grid; align-content: center; gap: 13px; padding: 0 22px; }
+  .carrera i { position: relative; display: block; height: 24px; border-bottom: 1.5px solid #cfccdf; font: 12px/24px Menlo, Consolas, monospace; color: #6a668a; text-align: center; }
+  .carrera i::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--cobalto); animation: carrera 2.4s var(--e) infinite alternate; }
+  @keyframes carrera { to { left: calc(100% - 24px); background: var(--coral); } }
+  .pendulo i { position: absolute; left: 50%; top: 0; width: 3px; height: 156px; margin-left: -1.5px; background: var(--tinta); transform-origin: top; transform: rotate(32deg); animation: pendulo 1.5s cubic-bezier(.45, .05, .55, .95) infinite alternate; }
+  .pendulo i::after { content: ""; position: absolute; left: -24px; bottom: -36px; width: 51px; height: 51px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0, var(--sol) 30%, #e09a00 100%); }
+  @keyframes pendulo { from { transform: rotate(32deg); } to { transform: rotate(-32deg); } }
+  .astros { background: var(--tinta); }
+  .astros::before { content: ""; position: absolute; left: calc(50% - 24px); top: calc(50% - 24px); width: 48px; height: 48px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 26px 6px rgba(255, 207, 51, .55); }
+  .astros i { position: absolute; left: calc(50% - var(--r)); top: calc(50% - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border: 1px solid rgba(255, 255, 255, .28); border-radius: 50%; transform: rotate(var(--a)); animation: orbita var(--t) linear infinite; }
+  .astros i::before { content: ""; position: absolute; left: calc(var(--d) / -2); top: calc(50% - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--c); }
+  @keyframes orbita { from { transform: rotate(var(--a)); } to { transform: rotate(calc(var(--a) + 360deg)); } }
+  .oleaje { display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .oleaje i { width: 13px; height: 150px; border-radius: 7px; background: linear-gradient(var(--cobalto), var(--menta)); transform: scaleY(.18); animation: oleaje 1.1s ease-in-out calc(var(--i) * -.13s) infinite alternate; }
+  @keyframes oleaje { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
+  .reloj { background: radial-gradient(circle, #fff 0 88px, var(--tinta) 88.5px 94px, #ffd9d5 94.5px); }
+  .reloj::before { content: ""; position: absolute; left: calc(50% - 82px); top: calc(50% - 82px); width: 164px; height: 164px; border-radius: 50%; background: repeating-conic-gradient(from -1.2deg, var(--tinta) 0 2.4deg, transparent 2.4deg 30deg); -webkit-mask-image: radial-gradient(circle, transparent 70px, #000 71px); mask-image: radial-gradient(circle, transparent 70px, #000 71px); }
+  .reloj i { position: absolute; left: calc(50% - 2px); bottom: 50%; width: 4px; height: 72px; background: var(--coral); transform-origin: bottom; animation: segundero 12s steps(12, end) infinite; }
+  .reloj i::after { content: ""; position: absolute; left: -6px; bottom: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--tinta); }
+  @keyframes segundero { to { transform: rotate(360deg); } }
+  .metamorfosis { display: grid; place-items: center; }
+  .metamorfosis i { width: 128px; height: 128px; background: var(--cobalto); animation: metamorfosis 6s ease-in-out infinite; }
+  @keyframes metamorfosis {
+    0%, 100% { border-radius: 0; background: var(--cobalto); transform: none; }
+    25% { border-radius: 50% 0; background: var(--menta); transform: rotate(90deg); }
+    50% { border-radius: 50%; background: var(--coral); transform: rotate(180deg) scale(1.2); }
+    75% { border-radius: 0 50%; background: var(--sol); transform: rotate(270deg) skewX(12deg); }
+  }
+
+  .fin { padding: 24px var(--lado) 40px; }
+  .fin a { color: var(--cobalto); }
+
+  @media (max-width: 900px) {
+    .fotos { grid-template-columns: repeat(auto-fill, minmax(min(46%, 150px), 1fr)); }
+    .mezclas { grid-template-columns: minmax(0, 1fr); }
+    .mascaras { grid-template-columns: minmax(0, 1fr); }
+    .discos, .siluetas, .planas { grid-template-columns: repeat(auto-fill, minmax(min(44%, 142px), 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .carta { height: 640px; }
+    .f1 { right: -8%; top: 37%; }
+    .carta p { max-width: 17em; margin-top: 34px; }
+    .l1 { --x: 45%; --y: 1.5%; } .l2 { --x: 58%; --y: 43%; } .l3 { --x: 44%; --y: 68%; } .l4 { --x: 6%; --y: 62%; }
+    .piezas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 30px; }
+    .s6 { width: 96px; height: 96px; align-self: center; font-size: 14px; } .s7 span { font-size: 15px; } .s8 { font-size: 42px; }
+    .f2, .f3 { height: 19%; } .f4 { height: 33%; width: 56%; } .f3 { display: none; } .f2 { width: 50%; }
+    .modos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .modos div { height: 76px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .naipe, .silueta { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="carta" id="carta">
+  <div class="forma f1"></div><div class="forma f2"></div><div class="forma f3"></div><div class="forma f4"></div>
+  <h1>Gabinete<br>de óptica</h1>
+  <p>Luz, color y movimiento sin una sola fotografía retocada: lo hace todo la hoja de estilo. Arrastra las lentes.</p>
+  <button type="button" class="lente l1"><span>invert</span></button>
+  <button type="button" class="lente l2"><span>hue-rotate</span></button>
+  <button type="button" class="lente l3"><span>blur</span></button>
+  <button type="button" class="lente l4"><span>grayscale</span></button>
+</header>
+
+<section class="sala">
+  <header><h2>Degradados</h2><p>Rectas, círculos y conos de color. Con paradas bruscas dejan de fundirse y dibujan.</p></header>
+  <div class="discos">
+    <figure><div class="disco" style="background: linear-gradient(135deg, #2b3fe0, #ff5a4f 55%, #ffcf33)"></div><figcaption><code>linear</code></figcaption></figure>
+    <figure><div class="disco" style="background: linear-gradient(20deg, #14122b 25%, #2b3fe0 25% 50%, #2ed3a5 50% 75%, #ffcf33 75%)"></div><figcaption><code>linear, sin fundir</code></figcaption></figure>
+    <figure><div class="disco" style="background: repeating-linear-gradient(60deg, #ff5a4f 0 12px, #fff 12px 18px, #ffcf33 18px 30px)"></div><figcaption><code>repeating-linear</code></figcaption></figure>
+    <figure><div class="disco" style="background: radial-gradient(circle at 32% 28%, #fff, #8fd9ff 18%, #2b3fe0 55%, #14122b)"></div><figcaption><code>radial, descentrado</code></figcaption></figure>
+    <figure><div class="disco" style="background: radial-gradient(closest-side ellipse at 50% 38%, #ffcf33, #ff5a4f 60%, #571a6b)"></div><figcaption><code>radial, elipse</code></figcaption></figure>
+    <figure><div class="disco" style="background: repeating-radial-gradient(circle at 50% 100%, #2ed3a5 0 9px, #14122b 9px 18px)"></div><figcaption><code>repeating-radial</code></figcaption></figure>
+    <figure><div class="disco" style="background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red)"></div><figcaption><code>conic</code></figcaption></figure>
+    <figure><div class="disco" style="background: repeating-conic-gradient(from 9deg, #ffcf33 0 18deg, #ff5a4f 18deg 36deg)"></div><figcaption><code>repeating-conic</code></figcaption></figure>
+    <figure><div class="disco" style="background: radial-gradient(at 20% 20%, #ff5a4f, transparent 55%), radial-gradient(at 80% 25%, #ffcf33, transparent 50%), radial-gradient(at 70% 85%, #2b3fe0, transparent 60%), #2ed3a5"></div><figcaption><code>cuatro superpuestos</code></figcaption></figure>
+    <figure><div class="disco" style="background: conic-gradient(from 90deg at 50% 50%, #14122b, #fff)"></div><figcaption><code>conic, de una vuelta</code></figcaption></figure>
+  </div>
+</section>
+
+<section class="sala sombras">
+  <header><h2>Sombras</h2><p>Se apilan, se hunden, se endurecen y hasta alumbran.</p></header>
+  <div class="piezas">
+    <div class="pieza s1">Cuatro capas</div><div class="pieza s2">Dura</div><div class="pieza s3">Hundida</div><div class="pieza s4">En relieve</div>
+    <div class="pieza s5">Encendida</div><div class="pieza s6">Anillos</div><div class="pieza s7"><span>Sigue la silueta</span></div><div class="pieza s8">Letra</div>
+  </div>
+</section>
+
+<section class="sala filtros">
+  <header><h2>Filtros</h2><label class="regulador">Intensidad<input type="range" id="intensidad" min="0" max="100" value="100"></label></header>
+  <div class="fotos" id="fotos">
+    <figure><div><img src="img/faro-ocaso.png" alt="Un faro al atardecer" style="filter: blur(calc(var(--k) * 5px))"></div><figcaption><code>blur</code></figcaption></figure>
+    <figure><div><img src="img/faro-ocaso.png" alt="" style="filter: brightness(calc(1 + var(--k) * .7))"></div><figcaption><code>brightness</code></figcaption></figure>
+    <figure><div><img src="img/faro-ocaso.png" alt="" style="filter: contrast(calc(1 + var(--k) * 1.2))"></div><figcaption><code>contrast</code></figcaption></figure>
+    <figure><div><img src="img/faro-ocaso.png" alt="" style="filter: grayscale(var(--k))"></div><figcaption><code>grayscale</code></figcaption></figure>
+    <figure><div><img src="img/faro-ocaso.png" alt="" style="filter: hue-rotate(calc(var(--k) * 150deg))"></div><figcaption><code>hue-rotate</code></figcaption></figure>
+    <figure><div><img src="img/faro-ocaso.png" alt="" style="filter: invert(var(--k))"></div><figcaption><code>invert</code></figcaption></figure>
+    <figure><div><img src="img/faro-ocaso.png" alt="" style="filter: saturate(calc(1 + var(--k) * 2.6))"></div><figcaption><code>saturate</code></figcaption></figure>
+    <figure><div><img src="img/faro-ocaso.png" alt="" style="filter: sepia(var(--k))"></div><figcaption><code>sepia</code></figcaption></figure>
+    <figure><div><img src="img/faro-ocaso.png" alt="" style="filter: opacity(calc(1 - var(--k) * .65))"></div><figcaption><code>opacity</code></figcaption></figure>
+    <figure><div class="suelta"><img src="img/faro-ocaso.png" alt="" style="filter: drop-shadow(calc(var(--k) * 9px) calc(var(--k) * 9px) 0 #ff5a4f)"></div><figcaption><code>drop-shadow</code></figcaption></figure>
+  </div>
+</section>
+
+<section class="sala">
+  <header><h2>Mezclas</h2><p>Tres focos suman hasta el blanco; tres tintas restan hasta el negro. Al lado, el arcoíris sobre un atardecer, con cada modo.</p></header>
+  <div class="mezclas">
+    <div>
+      <div class="focos suma"><i style="--dx: 0px; --dy: -42px; --c: #f00"></i><i style="--dx: -46px; --dy: 38px; --c: #0f0"></i><i style="--dx: 46px; --dy: 38px; --c: #00f"></i></div>
+      <div class="focos resta"><i style="--dx: 0px; --dy: -42px; --c: #0ff"></i><i style="--dx: -46px; --dy: 38px; --c: #f0f"></i><i style="--dx: 46px; --dy: 38px; --c: #ff0"></i></div>
+    </div>
+    <div class="modos" id="modos"></div>
+  </div>
+</section>
+
+<section class="sala recortes">
+  <header><h2>Recortes y máscaras</h2><p>La tijera corta en seco; la máscara, tan suave como se quiera. Pasa por encima de la estrella.</p></header>
+  <div class="siluetas">
+    <figure><div class="silueta" style="clip-path: circle(50%)"></div><figcaption><code>circle</code></figcaption></figure>
+    <figure><div class="silueta" style="clip-path: ellipse(50% 32% at 50% 50%)"></div><figcaption><code>ellipse</code></figcaption></figure>
+    <figure><div class="silueta" style="clip-path: inset(14% 6% 14% 6% round 34px 0)"></div><figcaption><code>inset round</code></figcaption></figure>
+    <figure><div class="silueta" style="clip-path: polygon(50% 4%, 100% 92%, 0 92%)"></div><figcaption><code>polygon</code></figcaption></figure>
+    <figure><div class="silueta estrella"></div><figcaption><code>estrella</code></figcaption></figure>
+    <figure><div class="silueta" style="clip-path: polygon(0 32%, 56% 32%, 56% 8%, 100% 50%, 56% 92%, 56% 68%, 0 68%)"></div><figcaption><code>flecha</code></figcaption></figure>
+    <figure><div class="silueta" style="clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 25% 25%, 75% 25%, 75% 75%, 25% 75%, 25% 25%)"></div><figcaption><code>polygon evenodd</code></figcaption></figure>
+  </div>
+  <div class="mascaras">
+    <figure><div class="m1"></div><figcaption><code>mask: linear-gradient</code></figcaption></figure>
+    <figure><div class="m2"></div><figcaption><code>mask: radial-gradient, repetida</code></figcaption></figure>
+    <figure><div class="m3"></div><figcaption><code>mask: url(faro.svg)</code></figcaption></figure>
+  </div>
+</section>
+
+<section class="sala giros">
+  <header><h2>Transformaciones</h2><p>Primero en el plano, con la silueta de partida en trazos. Después, con profundidad.</p></header>
+  <div class="planas">
+    <figure><div><b style="transform: translate(20px, -14px)">F</b></div><code>translate</code></figure>
+    <figure><div><b style="transform: rotate(28deg)">F</b></div><code>rotate</code></figure>
+    <figure><div><b style="transform: rotate(-24deg); transform-origin: 0 0">F</b></div><code>rotate, otro eje</code></figure>
+    <figure><div><b style="transform: scale(1.3, .7)">F</b></div><code>scale</code></figure>
+    <figure><div><b style="transform: scaleX(-1)">F</b></div><code>scaleX(-1)</code></figure>
+    <figure><div><b style="transform: skew(-18deg, 8deg)">F</b></div><code>skew</code></figure>
+    <figure><div><b style="transform: matrix(.9, .35, -.55, .8, 6, 0)">F</b></div><code>matrix</code></figure>
+  </div>
+  <div class="espacio">
+    <div><div class="escena"><div class="cubo" id="cubo"><b style="--c: #ffcf33">F</b><b style="--c: #ff5a4f">A</b><b style="--c: #2ed3a5">R</b><b style="--c: #8fd9ff">O</b><b style="--c: #fff">·</b><b style="--c: #b59cff">·</b></div></div><div class="pie-escena"><label>Girar <input type="range" id="giro" min="-180" max="180" value="34"></label></div></div>
+    <div><div class="escena"><button type="button" class="naipe" id="naipe" aria-pressed="false" aria-label="Dar la vuelta a la carta"><span class="cara">Ñ</span><span class="dorso"></span></button></div><p class="pie-escena">Púlsala para ver el dorso</p></div>
+    <div><div class="escena"><div class="persiana"><b style="--i: 0"></b><b style="--i: 1"></b><b style="--i: 2"></b><b style="--i: 3"></b><b style="--i: 4"></b><b style="--i: 5"></b></div></div><p class="pie-escena">Seis lamas, cada una con su giro</p></div>
+  </div>
+</section>
+
+<section class="sala motor" id="motor">
+  <header><h2>Movimiento</h2><button type="button" class="interruptor" id="interruptor" aria-pressed="false">Poner en marcha</button></header>
+  <div class="maquinas">
+    <figure><div class="maquina carrera"><i style="--e: linear">linear</i><i style="--e: ease">ease</i><i style="--e: ease-in">ease-in</i><i style="--e: ease-out">ease-out</i><i style="--e: cubic-bezier(.6, -.35, .3, 1.35)">cubic-bezier</i></div><figcaption>El mismo viaje con cinco ritmos</figcaption></figure>
+    <figure><div class="maquina pendulo"><i></i></div><figcaption>Ida y vuelta con <code>alternate</code></figcaption></figure>
+    <figure><div class="maquina astros"><i style="--r: 48px; --d: 13px; --c: #ff5a4f; --a: 20deg; --t: 3s"></i><i style="--r: 76px; --d: 20px; --c: #2ed3a5; --a: 150deg; --t: 5s"></i><i style="--r: 106px; --d: 16px; --c: #8fd9ff; --a: 255deg; --t: 9s"></i></div><figcaption>Órbitas con variables</figcaption></figure>
+    <figure><div class="maquina oleaje" id="oleaje"></div><figcaption>Un fotograma para todas, con retraso negativo</figcaption></figure>
+    <figure><div class="maquina reloj"><i></i></div><figcaption>A saltos, con <code>steps(12)</code></figcaption></figure>
+    <figure><div class="maquina metamorfosis"><i></i></div><figcaption>Cuatro paradas en un <code>@keyframes</code></figcaption></figure>
+  </div>
+</section>
+<p class="fin">El faro y la noche de las fotos están dibujados para esta demostración. <a href="inicio.html">Portada de Faro</a></p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  for (const m of 'normal multiply screen overlay darken lighten color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity'.split(' ')) {
+    const figura = document.createElement('figure'), muestra = document.createElement('div'), nombre = document.createElement('code');
+    muestra.style.setProperty('--m', m);
+    nombre.textContent = m;
+    figura.append(muestra, nombre);
+    $('modos').append(figura);
+  }
+  for (let i = 0; i < 13; i++) $('oleaje').appendChild(document.createElement('i')).style.setProperty('--i', i);
+
+  $('intensidad').addEventListener('input', (ev) => $('fotos').style.setProperty('--k', ev.target.value / 100));
+  $('giro').addEventListener('input', (ev) => $('cubo').style.setProperty('--ry', ev.target.value + 'deg'));
+  $('naipe').addEventListener('click', (ev) => { const n = ev.currentTarget; n.setAttribute('aria-pressed', String(n.getAttribute('aria-pressed') !== 'true')); });
+  $('interruptor').addEventListener('click', (ev) => {
+    const si = $('motor').classList.toggle('encendido');
+    ev.currentTarget.setAttribute('aria-pressed', String(si));
+    ev.currentTarget.textContent = si ? 'Parar' : 'Poner en marcha';
+  });
+
+  // Lentes: con el puntero o con las flechas, sin salirse de la carta.
+  const carta = $('carta');
+  const colocar = (lente, x, y) => {
+    const c = carta.getBoundingClientRect(), l = lente.offsetWidth;
+    lente.style.setProperty('--x', Math.min(c.width - l * .5, Math.max(-l * .5, x)) + 'px');
+    lente.style.setProperty('--y', Math.min(c.height - l * .5, Math.max(-l * .5, y)) + 'px');
+  };
+  for (const lente of document.querySelectorAll('.lente')) {
+    let agarre = null;
+    lente.addEventListener('pointerdown', (ev) => { agarre = [ev.clientX - lente.offsetLeft, ev.clientY - lente.offsetTop]; lente.setPointerCapture(ev.pointerId); carta.append(lente); });
+    lente.addEventListener('pointermove', (ev) => { if (agarre) colocar(lente, ev.clientX - agarre[0], ev.clientY - agarre[1]); });
+    for (const fin of ['pointerup', 'pointercancel']) lente.addEventListener(fin, () => { agarre = null; });
+    lente.addEventListener('keydown', (ev) => {
+      const paso = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] }[ev.key];
+      if (paso) { ev.preventDefault(); colocar(lente, lente.offsetLeft + paso[0], lente.offsetTop + paso[1]); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

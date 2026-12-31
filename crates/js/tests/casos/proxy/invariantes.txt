@@ -1,0 +1,74 @@
+get de una constante ! TypeError: 'get' on proxy: property 'constant' is a read-only and non-configurable data property on the proxy target but the proxy did not return its actual value (expected '1' but got '2')
+get de una constante, igual 1
+get sin getter ! TypeError: 'get' on proxy: property 'setterless' is a non-configurable accessor property on the proxy target and does not have a getter function, but the trap did not return 'undefined' (got '2')
+get sin getter, undefined undefined
+get de una escribible 2
+set de una constante ! TypeError: 'set' on proxy: trap returned truish for property 'constant' which exists in the proxy target as a non-configurable and non-writable data property with a different value
+set sin setter ! TypeError: 'set' on proxy: trap returned truish for property 'getterless' which exists in the proxy target as a non-configurable and non-writable accessor property without a setter
+set que dice que no ! TypeError: 'set' on proxy: trap returned falsish for property 'free'
+has que esconde una fija ! TypeError: 'has' on proxy: trap returned falsish for property 'constant' which exists in the proxy target as non-configurable
+has que esconde en uno cerrado ! TypeError: 'has' on proxy: trap returned falsish for property 'a' but the proxy target is not extensible
+has que esconde una libre false
+delete de una fija ! TypeError: 'deleteProperty' on proxy: trap returned truish for property 'constant' which is non-configurable in the proxy target
+delete en uno cerrado ! TypeError: 'deleteProperty' on proxy: trap returned truish for property 'a' but the proxy target is non-extensible
+delete que dice que no ! TypeError: 'deleteProperty' on proxy: trap returned falsish for property 'a'
+descriptor que esconde una fija ! TypeError: 'getOwnPropertyDescriptor' on proxy: trap returned undefined for property 'constant' which is non-configurable in the proxy target
+descriptor que esconde en uno cerrado ! TypeError: 'getOwnPropertyDescriptor' on proxy: trap returned undefined for property 'a' which exists in the non-extensible proxy target
+descriptor que esconde una libre undefined
+descriptor que no es un objeto ! TypeError: 'getOwnPropertyDescriptor' on proxy: trap returned neither object nor undefined for property 'free'
+descriptor null ! TypeError: 'getOwnPropertyDescriptor' on proxy: trap returned neither object nor undefined for property 'free'
+descriptor inventado y fijo ! TypeError: 'getOwnPropertyDescriptor' on proxy: trap reported non-configurability for property 'x' which is either non-existent or configurable in the proxy target
+descriptor inventado y libre { value: 1, writable: false, enumerable: false, configurable: true }
+descriptor inventado en uno cerrado ! TypeError: 'getOwnPropertyDescriptor' on proxy: trap returned descriptor for property 'x' that is incompatible with the existing property in the proxy target
+descriptor distinto ! TypeError: 'getOwnPropertyDescriptor' on proxy: trap returned descriptor for property 'constant' that is incompatible with the existing property in the proxy target
+descriptor que dice no escribible ! TypeError: 'getOwnPropertyDescriptor' on proxy: trap reported non-configurable and non-writable for property 'writable' which is non-configurable, writable in the proxy target
+descriptor completado {
+  get: undefined,
+  set: undefined,
+  enumerable: false,
+  configurable: true
+}
+definir en uno cerrado ! TypeError: 'defineProperty' on proxy: trap returned truish for adding property 'x'  to the non-extensible proxy target
+definir fija una que no existe ! TypeError: 'defineProperty' on proxy: trap returned truish for defining non-configurable property 'x' which is either non-existent or configurable in the proxy target
+definir libre una que no existe true
+definir otra cosa sobre una fija ! TypeError: 'defineProperty' on proxy: trap returned truish for adding property 'constant'  that is incompatible with the existing property in the proxy target
+definir no escribible ! TypeError: 'defineProperty' on proxy: trap returned truish for defining non-configurable property 'writable' which cannot be non-writable, unless there exists a corresponding non-configurable, non-writable own property of the target object.
+definir que dice que no ! TypeError: 'defineProperty' on proxy: trap returned falsish for property 'x'
+ownKeys sin una fija ! TypeError: 'ownKeys' on proxy: trap result did not include 'constant'
+ownKeys con repetidas ! TypeError: 'ownKeys' on proxy: trap returned duplicate entries
+ownKeys con números ! TypeError: 1 is not a valid property name
+ownKeys que no es un objeto ! TypeError: CreateListFromArrayLike called on non-object
+ownKeys parecido a un array [ 'x' ]
+ownKeys inventa en uno cerrado ! TypeError: 'ownKeys' on proxy: trap returned extra keys but proxy target is non-extensible
+ownKeys falta en uno cerrado ! TypeError: 'ownKeys' on proxy: trap result did not include 'a'
+ownKeys justo en uno cerrado [ 'a' ]
+ownKeys con símbolos [ Symbol(Symbol.iterator), 'z' ]
+ownKeys con null ! TypeError: null is not a valid property name
+getPrototypeOf falso en uno cerrado ! TypeError: 'getPrototypeOf' on proxy: proxy target is non-extensible but the trap did not return its actual prototype
+getPrototypeOf falso en uno abierto null
+getPrototypeOf que no es un objeto ! TypeError: 'getPrototypeOf' on proxy: trap returned neither object nor null
+setPrototypeOf en uno cerrado ! TypeError: 'setPrototypeOf' on proxy: trap returned truish for setting a new prototype on the non-extensible proxy target
+setPrototypeOf que dice que no ! TypeError: 'setPrototypeOf' on proxy: trap returned falsish for property 'undefined'
+isExtensible que miente ! TypeError: 'isExtensible' on proxy: trap result does not reflect extensibility of proxy target (which is 'true')
+preventExtensions que miente ! TypeError: 'preventExtensions' on proxy: trap returned truish but the proxy target is extensible
+preventExtensions que dice que no false
+construct que no da un objeto ! TypeError: 'construct' on proxy: trap returned non-object ('5')
+trampa que no es una función ! TypeError: '5' returned for property 'get' of object '#<Object>' is not a function
+trampa null 1
+revocado get ! TypeError: Cannot perform 'get' on a proxy that has been revoked
+revocado set ! TypeError: Cannot perform 'set' on a proxy that has been revoked
+revocado has ! TypeError: Cannot perform 'has' on a proxy that has been revoked
+revocado delete ! TypeError: Cannot perform 'deleteProperty' on a proxy that has been revoked
+revocado keys ! TypeError: Cannot perform 'ownKeys' on a proxy that has been revoked
+revocado proto ! TypeError: Cannot perform 'getPrototypeOf' on a proxy that has been revoked
+revocado instanceof ! TypeError: Cannot perform 'getPrototypeOf' on a proxy that has been revoked
+revocado array ! TypeError: Cannot perform 'IsArray' on a proxy that has been revoked
+revocado typeof object
+revocado descriptor ! TypeError: Cannot perform 'getOwnPropertyDescriptor' on a proxy that has been revoked
+revocado extensible ! TypeError: Cannot perform 'isExtensible' on a proxy that has been revoked
+revocado text ! TypeError: Cannot perform 'get' on a proxy that has been revoked
+revocado spread ! TypeError: Cannot perform 'ownKeys' on a proxy that has been revoked
+revocado json ! TypeError: Cannot perform 'get' on a proxy that has been revoked
+revocado again object
+revocado forIn ! TypeError: Cannot perform 'ownKeys' on a proxy that has been revoked
+revocado equals true

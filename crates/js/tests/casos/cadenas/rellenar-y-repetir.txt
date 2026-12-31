@@ -1,0 +1,9 @@
+005 abc    abc | abc    | 12121abc abc12121 abc abc   | ñ日ñx a a1234 nua
+ababab  abab abab   --------------------
+-1 RangeError Invalid count value: -1
+Infinity RangeError Invalid count value: Infinity
+-Infinity RangeError Invalid count value: -Infinity
+1073741824 RangeError Invalid string length
+NaN 0
+RangeError Invalid string length
+RangeError Invalid string length

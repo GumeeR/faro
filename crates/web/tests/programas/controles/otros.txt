@@ -1,0 +1,74 @@
+— valores de un deslizador
+{} 50 50 true
+{value: "200"} 100 100 true
+{value: "-5"} 0 0 true
+{value: "x"} 50 50 true
+{min: "10", max: "5"} 10 10 true
+{min: "10", max: "5", value: "7"} 10 10 true
+{step: "7"} 49 49 true
+{step: "7", value: "50"} 50 50 true
+{min: "1", max: "2", step: "0.3"} 1.6 1.6 true
+{step: "any", value: "33.333"} 33.333 33.333 true
+{min: "-50", max: "50"} 0 0 true
+{max: "0"} 0 0 true
+{min: "3", step: "10", value: "99"} 93 93 true
+{min: "0", max: "10", step: "20", value: "8"} 0 0 true
+{value: " 5"} 50 50 true
+{value: "+5"} 50 50 true
+{step: "0"} 50 50 true
+{step: "-3", value: "2.5"} 2.5 2.5 true
+60
+50
+— números
+5 → 5 5
++5 →  NaN
+ 5 →  NaN
+5. →  NaN
+.5 → .5 0.5
+-.5 → -.5 -0.5
+5e3 → 5e3 5000
+5e →  NaN
+1e999 →  NaN
+Infinity →  NaN
+0x10 →  NaN
+1,5 →  NaN
+00012 → 00012 12
+-0 → -0 0
+1 ["valid"]
+2 ["stepMismatch"]
+3 ["valid"]
+0 ["rangeUnderflow", "stepMismatch"]
+11 ["rangeOverflow"]
+12 ["rangeOverflow", "stepMismatch"]
+ ["valid"]
+1.5 1.5
+1e+21 1e+21
+1e-7 1e-7
+NaN 
+0.30000000000000004 0.30000000000000004
+-0 0
+— colores
+#ABCDEF → #abcdef
+#abc → #aabbcc
+red → #ff0000
+ → #000000
+#12345 → #000000
+#1234567 → #000000
+ #123456 → #123456
+no lanza: null InvalidStateError InvalidStateError NotAllowedError
+— listas
+l 2 ["uno/uno", "2/dos"]
+null
+null TypeError
+none NotAllowedError
+InvalidStateError
+— dos motivos a la vez
+true true false
+false
+ false true
+— details
+true list-item disclosure-open inside
+false disclosure-closed
+["closed>closed"]
+["closed>closed", "closed>open"]
+false true

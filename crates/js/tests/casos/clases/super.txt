@@ -1,0 +1,14 @@
+base 1! v1? 10 [ 'propio', 'd', 'd' ] d base 1 undefined undefined
+base 2!
+nuevo!
+A.stB A.mA.g A.st A.mcampo A.st [ 'A.m' ]
+Cannot read properties of undefined (reading 'y')
+(intermediate value).x is not a function
+ReferenceError Unsupported reference to 'super'
+TypeError Cannot read properties of null (reading 'x')
+[ 15, 5 ] 5
+[ 'C', 2 ] solo aquí undefined
+TypeError Cannot add property q, object is not extensible
+[ 'newProp' ]
+true Object qz
+A.m

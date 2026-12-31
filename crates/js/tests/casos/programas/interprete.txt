@@ -1,0 +1,13 @@
+5
+610
+3 1
+02tres4
+si 5
+42
+ReferenceError no existe x
+SourceError no esperaba «;» (en 8)
+SourceError no se puede asignar (en 4)
+SourceError texto sin cerrar (en 6)
+SourceError carácter raro «$» (en 8)
+TypeError no es una función
+2432902008176640000

@@ -1,0 +1,6 @@
+[calendar]
+period/format/abbreviated	midi|mat.||ap.m.||soir||matin
+[place]
+clock	H
+plural	fr
+region	RE

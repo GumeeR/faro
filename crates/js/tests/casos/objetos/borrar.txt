@@ -1,0 +1,28 @@
+true true true true {} true {} true true false object
+false true undefined number true false 1 false false
+true [ <2 empty items>, 3 ] true true 3
+TypeError Cannot delete property 'PI' of #<Object>
+TypeError Cannot delete property 'length' of [object Array]
+TypeError Cannot delete property '0' of [object Array]
+TypeError Cannot convert undefined or null to object
+TypeError Cannot convert undefined or null to object
+TypeError Cannot delete property '0' of [object String]
+true
+TypeError Cannot delete property 'prototype' of function Object() { [native code] }
+false 1 true undefined false 1
+[ 'sí' ]
+{
+  k0: 0,
+  k10: 10,
+  k20: 20,
+  k30: 30,
+  k40: 40,
+  k50: 50,
+  k60: 60,
+  k70: 70,
+  k80: 80,
+  k90: 90
+}
+10
+B { y: 2, x: 3 }
+false true true

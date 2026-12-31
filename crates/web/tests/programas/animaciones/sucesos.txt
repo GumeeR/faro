@@ -1,0 +1,42 @@
+— una animación entera
+["animationstart a k 0"]
+["animationiteration a k 100"]
+["animationiteration a k 200"]
+["animationend a k 300"]
+— de vuelta desde el final
+[]
+["animationstart a k 0"]
+["animationend a k 300"]
+["animationstart a k 300"]
+["animationiteration a k 100"]
+["animationiteration a k 100"]
+— se corta
+["animationcancel a k 42"]
+— dos a la vez
+["animationstart a otra 0", "animationstart a k 0"]
+["animationend a otra 100", "animationend a k 100"]
+[]
+— de un salto
+["animationstart a k 1", "animationend a k 1"]
+["animationstart a k 10"]
+["animationcancel a k 0.1"]
+— sin dibujarse
+["animationstart a k 0"]
+["animationcancel a k 0"]
+["animationstart a k 0"]
+["animationcancel a k 0"]
+— una transición entera
+["transitionrun t width 0", "transitionstart t width 0"]
+["transitionend t width 100"]
+— una transición que espera
+["transitionrun t width 0"]
+["transitionstart t width 0"]
+["transitioncancel t width 10", "transitionrun t width 0"]
+["transitioncancel t width 0"]
+— un pseudoelemento
+["animationstart p::before k 0"]
+["animationcancel p::before k 0"]
+— propiedades on…
+["AnimationEvent", "TransitionEvent", true, true, true, true, true]
+— las de los guiones no tienen
+[]

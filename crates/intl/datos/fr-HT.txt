@@ -1,0 +1,16 @@
+[currency]
+HTG	G|||gourdes haïtiennes|gourde haïtienne
+[unit]
+gram/short	{0}/g|{0}gr
+hectare/long	|{0}carreaux|{0}carreau
+[calendar]
+period/format/wide	midi|du matin||de l’après-midi||du soir||de la nuit
+[field]
+day/short	jr.
+hour/short	hr
+minute/short	min.
+second/narrow	sec.
+[place]
+clock	H
+plural	fr
+region	HT

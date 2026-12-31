@@ -1,0 +1,32 @@
+1 function true 0
+undefined undefined
+get ! TypeError: Cannot perform 'get' on a proxy that has been revoked
+set ! TypeError: Cannot perform 'set' on a proxy that has been revoked
+in ! TypeError: Cannot perform 'has' on a proxy that has been revoked
+delete ! TypeError: Cannot perform 'deleteProperty' on a proxy that has been revoked
+keys ! TypeError: Cannot perform 'ownKeys' on a proxy that has been revoked
+descriptor ! TypeError: Cannot perform 'getOwnPropertyDescriptor' on a proxy that has been revoked
+define ! TypeError: Cannot perform 'defineProperty' on a proxy that has been revoked
+getPrototypeOf ! TypeError: Cannot perform 'getPrototypeOf' on a proxy that has been revoked
+setPrototypeOf ! TypeError: Cannot perform 'setPrototypeOf' on a proxy that has been revoked
+isExtensible ! TypeError: Cannot perform 'isExtensible' on a proxy that has been revoked
+preventExtensions ! TypeError: Cannot perform 'preventExtensions' on a proxy that has been revoked
+isArray ! TypeError: Cannot perform 'IsArray' on a proxy that has been revoked
+typeof object
+=== true
+instanceof ! TypeError: Cannot perform 'getPrototypeOf' on a proxy that has been revoked
+texto ! TypeError: Cannot perform 'get' on a proxy that has been revoked
+Object.prototype.toString ! TypeError: Cannot perform 'Object.prototype.toString' on a proxy that has been revoked
+for in ! TypeError: Cannot perform 'ownKeys' on a proxy that has been revoked
+como clave de Map 1
+typeof función function
+llamar ! TypeError: Cannot perform 'apply' on a proxy that has been revoked
+new ! TypeError: Cannot perform 'construct' on a proxy that has been revoked
+new Proxy sobre uno revocado object
+manejador revocado object
+sin new ! TypeError: Constructor Proxy requires 'new'
+sin objeto ! TypeError: Cannot create proxy with a non-object as target or handler
+sin manejador ! TypeError: Cannot create proxy with a non-object as target or handler
+prototype undefined
+length y name 2,Proxy
+extends ! TypeError: Class extends value does not have valid prototype property undefined

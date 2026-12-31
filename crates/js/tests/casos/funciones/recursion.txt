@@ -1,0 +1,14 @@
+5000
+false true
+true Maximum call stack size exceeded true
+true Maximum call stack size exceeded true
+RangeError Maximum call stack size exceeded
+RangeError Maximum call stack size exceeded
+RangeError Maximum call stack size exceeded
+RangeError Maximum call stack size exceeded
+true
+RangeError -1
+6765
+21
+1023
+100

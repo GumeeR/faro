@@ -1,0 +1,24 @@
+1970-01-01T00:00:00.000Z 1969-12-31T23:59:59.999Z 1970-01-01T00:00:00.001Z 1969-12-31T23:59:59.999Z +275760-09-13T00:00:00.000Z no válida -271821-04-20T00:00:00.000Z no válida
+no válida no válida no válida 1970-01-01T00:00:00.000Z 1970-01-01T00:00:00.001Z no válida 2001-05-01T05:00:00.000Z 2020-01-01T05:00:00.000Z no válida
+1970-01-01T00:00:00.005Z no válida 2020-01-01T00:00:00.000Z 1970-01-01T00:00:00.007Z no válida 1970-01-01T00:00:00.000Z
+true true true
+1970-01-01T00:00:01.234Z 1970-01-01T00:00:00.099Z
+2020-01-01T05:00:00.000Z 2021-01-01T04:59:59.999Z 2021-01-01T05:00:00.000Z 2019-12-01T05:00:00.000Z 2019-12-31T05:00:00.000Z 2020-03-01T05:00:00.000Z 2020-01-02T07:02:02.001Z
+1900-01-01T04:56:16.000Z 1999-01-01T05:00:00.000Z 0100-01-01T04:56:16.000Z -000001-01-01T04:56:16.000Z 1999-01-01T05:00:00.000Z 1900-01-01T04:56:16.000Z 1970-06-03T05:00:00.000Z
+no válida no válida no válida no válida no válida no válida
++275760-09-13T00:00:00.000Z no válida -271821-04-20T00:00:00.000Z no válida +275760-09-12T05:00:00.000Z no válida
+2020-02-02T08:04:05.006Z 1970-01-01T00:00:00.008Z
+default,año,mes,día,hora,minuto,segundo,ms,solo
+NaN 1577836800000 915148800000 -62198755200000 -59011459200000 915148800000 NaN -2208988800000 NaN 8640000000000000 NaN
+1580518861001 a,b,c,d,e,f,g
+TypeError: Cannot convert a Symbol value to a number
+TypeError: Cannot convert a BigInt value to a number
+TypeError: Cannot convert a BigInt value to a number
+TypeError: Cannot convert a Symbol value to a number
+TypeError: Cannot convert a Symbol value to a number
+RangeError: mío
+TypeError: Cannot convert object to primitive value
+
+24 2 true [object Date] "2000-06-01T05:00:00.000Z" true
+1 5 true
+true

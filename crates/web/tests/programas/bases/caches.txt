@@ -1,0 +1,42 @@
+— todo
+has => true
+keys => true
+put => undefined
+true
+201|bien||default|false|a,b,content-type,text/x|hola|true
+match sin => undefined
+ign => Response {}
+post => undefined
+post ign => Response {}
+put post !! TypeError: Failed to execute 'put' on 'Cache': Request method 'POST' is unsupported
+put file !! TypeError: Failed to execute 'put' on 'Cache': Request scheme 'file' is unsupported
+put 206 !! TypeError: Failed to execute 'put' on 'Cache': Partial response (status code 206) is unsupported
+put vary !! TypeError: Failed to execute 'put' on 'Cache': Vary header contains *
+put usado !! TypeError: Failed to execute 'put' on 'Cache': Response body is already used
+put nada !! TypeError: Failed to execute 'put' on 'Cache': 2 arguments required, but only 1 present.
+put mal !! TypeError: Failed to execute 'put' on 'Cache': parameter 2 is not of type 'Response'.
+put bloqueado !! TypeError: Failed to execute 'put' on 'Cache': Response body is already used
+sin nada !! TypeError: Failed to execute 'put' on 'Cache': 2 arguments required, but only 0 present.
+match() !! TypeError: Failed to execute 'match' on 'Cache': 1 argument required, but only 0 present.
+vary => [false, true, true]
+keys => ["GET https://a.test/x?q=1#f ", "GET https://a.test/v k,2"]
+keys => ["https://a.test/v", "https://a.test/x?q=1#f"]
+keys v => 1
+all => ["v2", "otra"]
+all1 => 1
+caches.match => otra
+cacheName => undefined
+del => false
+del => true
+del => false
+del c => true
+del c => false
+tras => undefined
+tras put => true
+has => false
+open() !! TypeError: Failed to execute 'open' on 'CacheStorage': 1 argument required, but only 0 present.
+frag => [true, false, ""]
+addAll => undefined
+add data !! TypeError: Failed to execute 'add' on 'Cache': Request scheme 'data' is unsupported
+addAll() !! TypeError: Failed to execute 'addAll' on 'Cache': 1 argument required, but only 0 present.
+add post !! TypeError: Failed to execute 'add' on 'Cache': Request method 'POST' is unsupported

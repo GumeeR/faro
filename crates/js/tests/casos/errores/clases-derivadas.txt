@@ -1,0 +1,28 @@
+1 Error: 2 |     at clases-derivadas.js:7:20
+2 Error: 2 |     at clases-derivadas.js:9:20
+3 Error: 2 |     at clases-derivadas.js:11:20
+4 5: 2 |     at clases-derivadas.js:13:20
+5 E: 2 |     at clases-derivadas.js:15:20
+6 Error: 2 |     at clases-derivadas.js:17:20
+7 Error: 2 |     at clases-derivadas.js:19:20
+8 Error |     at clases-derivadas.js:21:20
+9 Error |     at clases-derivadas.js:23:20
+10 Error: 2 |     at clases-derivadas.js:25:21
+11 Error: 2 |     at clases-derivadas.js:27:21
+12 Error: x |     at clases-derivadas.js:29:21
+13 Error: 2 |     at clases-derivadas.js:31:21
+14 TypeError |     at clases-derivadas.js:33:21
+15 Error: x |     at new O (clases-derivadas.js:34:36) |     at clases-derivadas.js:35:21
+16 Error: 2 |     at clases-derivadas.js:37:21
+17 Error: 1 |     at clases-derivadas.js:39:21
+18 Error: 3 |     at clases-derivadas.js:41:21
+19 Error: x |     at clases-derivadas.js:43:21
+20 AggregateError: m |     at clases-derivadas.js:45:21
+21 Error: 2 |     at clases-derivadas.js:46:86
+22 Error: 2 |     at f (clases-derivadas.js:47:77) |     at clases-derivadas.js:48:21
+23 Error: 2 |     at eval (eval at <anonymous> (clases-derivadas.js:49:1), <anonymous>:1:75) |     at clases-derivadas.js:49:1
+24 Error: 2 |     at eval (eval at <anonymous> (clases-derivadas.js:50:1), <anonymous>:3:75) |     at clases-derivadas.js:50:108
+25 5: 2 |     at eval (eval at <anonymous> (clases-derivadas.js:51:1), <anonymous>:3:100) |     at clases-derivadas.js:54:2
+26 5: 2 |     at clases-derivadas.js:56:21
+27 Error: 2 |     at clases-derivadas.js:57:105
+28 5: 2 |     at clases-derivadas.js:65:21

@@ -1,0 +1,63 @@
+— todo
+vacío red 0, listo 0, parado NaN 0 0  null 0 0 1 false 1
+puesto red 3, listo 0, parado 
+loadstart red 2, listo 0, parado
+durationchange 
+resize 
+loadedmetadata 
+loadeddata 
+canplay 
+canplaythrough 
+medidas 160 90 1.20 160 90 1 0 1.20
+tras play red 2, listo sí, en marcha
+play red 2, listo sí, en marcha
+playing red 2, listo sí, en marcha
+promesa
+otra promesa
+avanza true
+tras pause red 2, listo sí, parado
+pause red 2, listo sí, parado
+quieto true
+salto red 2, listo 1, parado, saltando 0.5
+seeking red 2, listo 1, parado, saltando
+seeked red 2, listo sí, parado
+llega 0.5
+de más 1.20
+canplay 
+canplaythrough 
+seeking red 2, listo 1, parado, saltando
+seeked red 2, listo sí, parado, acabado
+canplay 
+canplaythrough 
+seeking red 2, listo 1, parado, saltando
+seeked red 2, listo sí, parado
+canplay 
+canplaythrough 
+play red 2, listo sí, en marcha
+playing red 2, listo sí, en marcha
+pause red 2, listo sí, parado, acabado
+ended red 2, listo sí, parado, acabado
+fin red 2, listo sí, parado, acabado 0.00
+seeking red 2, listo 1, en marcha, saltando
+play red 2, listo 1, en marcha, saltando
+seeked red 2, listo sí, en marcha
+canplay 
+playing red 2, listo sí, en marcha
+otra vez red 2, listo sí, en marcha true
+canplaythrough 
+volumechange red 2, listo sí, en marcha
+ratechange red 2, listo sí, en marcha
+volumechange red 2, listo sí, en marcha
+volumechange red 2, listo sí, en marcha
+cambia red 3, listo 0, parado
+abort red 3, listo 0, parado
+emptied red 3, listo 0, parado
+ratechange red 3, listo 0, parado
+loadstart red 2, listo 0, parado
+durationchange 
+resize 
+loadedmetadata 
+loadeddata 
+canplay 
+canplaythrough 
+160 vp9-opus.webm 1 0.5

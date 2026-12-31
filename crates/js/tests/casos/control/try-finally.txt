@@ -1,0 +1,25 @@
+retorno: da 1 try,fin
+retorno pisado: da 2 
+valor ya calculado: da 1 
+objeto mutado: da {"v":1}55 
+error tapado: da tapado 
+error cambiado: lanza b 
+catch y finally: da c a,fin
+error en catch: lanza en catch fin
+break: da x 0,f0,1,f1
+continue: da x 0,f0,f1,2,f2
+break en finally: da sí 
+continue en finally: da fin 0,1,2
+anidados: da r a,1,b,c
+tres niveles: da v 1,2,3
+etiqueta: da x 00,01,10
+etiqueta en finally: da sigue 
+retorno en bucle: da 2 f1,f2
+finally sin catch: da después t,f
+error y retorno: da try catch try catch finally
+sin parámetro: da capturado 
+lanzar cosas: da x true,true,true,true,true,true
+función interior: da dentro i,o
+switch: da x f
+generador: da 1,2,3 g
+orden: da ab a,b,c

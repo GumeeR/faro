@@ -1,0 +1,49 @@
+— leer lo que ya hay, en trozos del tamaño que se pida
+false Uint8Array [1,2,3] 0+3/3
+false Uint8Array [4,5,6,7] 2+4/8
+false Uint16Array [2312] 0+2/4
+-1
+false DataView [10,0,0,0] 0+1/4
+— el búfer se va con la petición
+0 0
+0
+false Uint8Array [1] 0+1/4 false
+— byobRequest
+pull Uint8Array [0, 0, 0]
+null null
+false Uint8Array [7,8] 0+2/3
+pull null
+false Uint8Array [1] 0+1/1
+— autoAllocateChunkSize
+5
+false Uint8Array [3] 0+1/5
+5
+false Uint8Array [3] 0+1/5
+— respondWithNewView
+sigue
+false Uint8Array [5,6] 0+2/4
+— min
+false
+false Uint8Array [1,2,3,4,5] 0+5/6
+— cerrar con alguien esperando
+0 undefined
+true Uint8Array [] 0+0/2 true Uint16Array [] 0+0/4
+true Uint8Array [] 0+0/1
+— cancelar, fallar y soltar con alguien esperando
+cancel ya
+{done: true, value: undefined}
+mal
+null
+TypeError
+false Uint8Array [9] 0+1/1
+— la estrategia cuenta octetos
+10
+6
+-14
+-14
+— tee de octetos
+pull 3
+false Uint8Array [1,2] 0+2/3 false Uint8Array [1,2] 0+2/2
+pull null
+false Uint8Array [3] 0+1/1
+false Uint8Array [3] 0+1/1 true Uint8Array [] 0+0/1 true undefined [] undefined+undefined/undefined

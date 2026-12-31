@@ -1,0 +1,32 @@
+1 síncrono
+2 async
+3 ejecutor
+4 tras resolver
+5 último síncrono
+micro 1
+then 1
+await 1
+promesa
+catch
+capturado e
+fin async
+p
+then propio
+valor
+micro 2
+then 2
+await 2
+finally
+thenable
+con await
+for await 1
+micro 3
+all 1,2
+race r1
+settled rejected
+any
+then 3
+anidada
+devuelta
+for await 2
+tras finally

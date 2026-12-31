@@ -1,0 +1,8 @@
+[currency]
+CDF	FC|||francs congolais|franc congolais
+[interval]
+y	|y – y
+[place]
+clock	H
+plural	fr
+region	CD

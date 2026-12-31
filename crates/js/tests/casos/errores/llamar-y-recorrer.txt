@@ -1,0 +1,55 @@
+{ [...n()]; } → TypeError: n is not a function or its return value is not iterable
+{ [...o.p()]; } → TypeError: o.p is not a function or its return value is not iterable
+{ [...new n()]; } → TypeError: n is not a constructor
+{ [...new o.p()]; } → TypeError: o.p is not a constructor
+{ for (const x of n()); } → TypeError: n is not a function or its return value is not iterable
+{ for (const x of o.p()); } → TypeError: o.p is not a function or its return value is not iterable
+{ for (const x of new n()); } → TypeError: n is not a constructor
+{ const [a] = n(); } → TypeError: n is not a function or its return value is not iterable
+{ const [a] = o.p(); } → TypeError: o.p is not a function or its return value is not iterable
+{ const [a] = new n(); } → TypeError: n is not a constructor
+{ let a; [a] = n(); } → TypeError: n is not a function or its return value is not iterable
+{ let a; [a] = o.p(); } → TypeError: o.p is not a function or its return value is not iterable
+{ const { x: [a] = n() } = {}; } → TypeError: n is not a function or its return value is not iterable
+{ const { x: [a] = o.p() } = {}; } → TypeError: o.p is not a function or its return value is not iterable
+{ Math.max(...n()); } → TypeError: n is not a function
+{ Math.max(...o.p()); } → TypeError: o.p is not a function
+{ new Array(...n()); } → TypeError: n is not a function
+{ [...n`x`]; } → TypeError: n is not a function or its return value is not iterable
+{ [...(n())]; } → TypeError: n is not a function or its return value is not iterable
+{ const [a] = (n()); } → TypeError: n is not a function or its return value is not iterable
+{ [...n()()]; } → TypeError: n is not a function
+{ [...o.p().x]; } → TypeError: o.p is not a function
+{ [...o.p().x()]; } → TypeError: o.p is not a function
+{ [...o?.p()]; } → TypeError: o?.p is not a function
+{ [...n?.()]; } → TypeError: n is not a function
+{ [...n() || 1]; } → TypeError: n is not a function
+{ const { x } = n(); } → TypeError: n is not a function
+{ const { x: [a] } = n(); } → TypeError: n is not a function
+{ (([a] = n()) => 1)(); } → TypeError: n is not a function
+{ for (const x of (n())); } → TypeError: n is not a function or its return value is not iterable
+{ for (const [x] of [n()]); } → TypeError: n is not a function
+{ [...super_()]; } → ReferenceError: super_ is not defined
+{ (function* () { yield* n(); })().next(); } → TypeError: yield* (intermediate value) is not iterable
+{ (function* () { yield* o.p(); })().next(); } → TypeError: yield* (intermediate value) is not iterable
+{ [...o.q.z.w()]; } → TypeError: Cannot read properties of undefined (reading 'w')
+{ [...o.q.z()]; } → TypeError: o.q.z is not a function or its return value is not iterable
+{ [...o['p']()]; } → TypeError: o.p is not a function or its return value is not iterable
+{ [...(() => 1)()()]; } → TypeError: (intermediate value) is not a function or its return value is not iterable
+{ const [a] = o.p.z(); } → TypeError: o.p.z is not a function or its return value is not iterable
+{ const [a = n()] = []; } → TypeError: n is not a function
+{ const [[a] = n()] = []; } → TypeError: n is not a function or its return value is not iterable
+{ [...n(), ...o.p()]; } → TypeError: n is not a function or its return value is not iterable
+{ const [a] = [...n()]; } → TypeError: n is not a function or its return value is not iterable
+{ const [a] = [n()]; } → TypeError: n is not a function
+{ var [a] = n(1, 2); } → TypeError: n is not a function or its return value is not iterable
+{ let [a] = n(...[1]); } → TypeError: n is not a function or its return value is not iterable
+{ [...n(...[1])]; } → TypeError: n is not a function or its return value is not iterable
+{ [...o.p(...[1])]; } → TypeError: o.p is not a function or its return value is not iterable
+{ for await (const x of n()); } n(...) is not a function or its return value is not async iterable
+{ for await (const x of o.p()); } o.p(...) is not a function or its return value is not async iterable
+{ for await (const x of new n()); } (intermediate value) is not a constructor
+{ const [a] = await n(); } n is not a function
+{ [...await n()]; } n is not a function
+on* () { yield* n(); } yield* (intermediate value) is not async iterable
+on* () { yield* o.p(); } yield* (intermediate value) is not async iterable

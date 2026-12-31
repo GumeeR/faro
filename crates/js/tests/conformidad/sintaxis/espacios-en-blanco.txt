@@ -1,0 +1,13 @@
+— caracteres que separan
+["9:no lanza: 1", "b:no lanza: 1", "c:no lanza: 1", "20:no lanza: 1", "a0:no lanza: 1", "feff:no lanza: 1", "1680:no lanza: 1", "2000:no lanza: 1", "2009:no lanza: 1", "202f:no lanza: 1", "205f:no lanza: 1", "3000:no lanza: 1"]
+— caracteres que parecen espacios y no lo son
+85 SyntaxError
+180e SyntaxError
+200b SyntaxError
+200c SyntaxError
+2060 SyntaxError
+0 SyntaxError
+— la marca de orden de bytes al principio y en medio
+1 2
+— los mismos caracteres cuentan para trim y Number
+x 12 NaN 2

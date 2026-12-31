@@ -1,0 +1,16 @@
+X dos uno dos X dos X dos uno dos uno dos -u-n-o- -d-o-s- -u-n-o- -d-o-s- -uno dos uno dos a a ba
+a[b][a][c][$][$1][$0][$<x>][$c a<a|cabc>ca<abca|c>c a$b$c $&ba
+uno ["dos",4,"uno dos uno dos"] uno dos uno015 dos uno815 dos undefined dos uno dos undefined dos uno dos null dos uno dos a x x2y
+TypeError String.prototype.replaceAll called on null or undefined
+TypeError String.prototype.replaceAll called with a non-global RegExp argument
+R R S M MA SE replace,abc,z,replace,abc,z,split,abc,3,match,abc,matchAll,abc,search,abc
+replace TypeError
+replaceAll TypeError
+includes true
+startsWith false
+endsWith false
+replace aX
+replaceAll TypeError
+includes TypeError
+startsWith TypeError
+endsWith TypeError

@@ -1,0 +1,117 @@
+## Declaraciones que se ponen en todos los elementos de `elementos.html` a la vez. Se pregunta por la última de cada línea, que no siempre
+## vale lo que dice: hay cosas que la página no puede cambiar en un control, en su texto de ejemplo o en lo que hay dentro de un ruby.
+## Además de estas, `css_elementos.mjs` prueba un valor de cada propiedad.
+##
+## Con `^` delante van solo en la raíz, y se pregunta por todas: así se ve quién no las hereda.
+display: inline
+display: inline-block
+display: block
+display: contents
+display: none
+display: list-item
+display: table
+display: inline-table
+display: table-cell
+display: table-row
+display: flex
+display: inline-flex
+display: grid
+display: inline-grid
+display: inline list-item
+display: table-caption
+display: ruby
+display: ruby-text
+display: -webkit-inline-box
+float: left; display: inline
+float: left; display: inline-table
+float: left; display: list-item
+position: absolute; display: inline
+position: absolute; display: list-item
+position: absolute; float: left
+position: relative
+position: static
+position: sticky
+position: fixed
+display: none; float: left
+float: right
+overflow: visible; overflow-x: scroll
+overflow: hidden; overflow-y: visible
+overflow: visible
+overflow: clip
+content-visibility: auto; contain-intrinsic-size: 10px none
+content-visibility: auto; contain-intrinsic-height: none
+overflow-clip-margin: 5px
+appearance: none; overflow: visible
+appearance: none; display: inline
+appearance: none; display: inline-table
+appearance: none; display: list-item
+appearance: none; display: table-cell
+appearance: none; display: block
+appearance: none; display: flex
+appearance: none; display: contents
+appearance: none; border-top: 3px dashed red
+appearance: none; padding-left: 7px
+appearance: none; border-top-left-radius: 5px
+appearance: none; line-height: 40px
+appearance: button; line-height: 40px
+appearance: menulist-button; line-height: 40px
+border: 1px solid red; line-height: 40px
+background-color: red; line-height: 40px
+line-height: 40px
+line-height: 2
+line-height: 40px !important
+border-top: 3px dashed red
+border-style: solid; border-top-width: 5px
+border-top-left-radius: 5px
+border-radius: 5px; border-bottom-right-radius: 5px
+padding-left: 7px
+padding-inline-start: 7px
+margin-top: 7px
+box-sizing: content-box
+box-sizing: border-box
+direction: rtl
+writing-mode: vertical-rl
+text-align: center
+text-overflow: clip
+white-space: normal
+white-space: pre-line
+text-indent: 5px
+letter-spacing: 3px
+text-transform: uppercase
+text-shadow: 1px 1px red
+cursor: pointer
+pointer-events: all
+user-select: all
+-webkit-user-modify: read-write
+-webkit-text-security: disc
+color: initial
+color: unset
+all: unset; color: red
+all: initial; display: block
+all: unset; line-height: 40px
+all: unset; border-top: 3px dashed red
+color-scheme: dark; color: revert
+color-scheme: dark; background-color: revert
+color-scheme: dark; border-top-color: revert
+font: 20px serif
+font-family: monospace
+font-size: 20px
+font-size: 5px
+font-weight: 300
+width: 50px
+width: auto
+height: 50px
+min-width: 50px
+vertical-align: top
+object-fit: cover
+column-count: 3
+content: "x"
+visibility: hidden
+opacity: 0.5
+^ font-family: monospace, serif; font-size: 30px; font-weight: 300; font-stretch: condensed; font-style: italic; font-variant-ligatures: none; font-variant-caps: small-caps; font-variant-numeric: lining-nums; font-variant-east-asian: jis78; font-variant-alternates: historical-forms; font-variant-position: sub; font-variant-emoji: text; font-kerning: none; font-optical-sizing: none; font-feature-settings: "liga" 0; font-variation-settings: "wght" 200; font-size-adjust: 0.5; font-language-override: "ESP"; font-palette: dark; font-synthesis-weight: none; font-synthesis-style: none; font-synthesis-small-caps: none; text-rendering: optimizelegibility; text-size-adjust: 90%; -webkit-font-smoothing: antialiased
+^ line-height: 2; text-align: center; text-align-last: right; text-justify: inter-character; text-indent: 5px; text-transform: uppercase; white-space-collapse: preserve; text-wrap-mode: nowrap; text-wrap-style: balance; word-break: break-all; overflow-wrap: anywhere; line-break: strict; hyphens: auto; hyphenate-character: "x"; hyphenate-limit-chars: 7 3 3; tab-size: 3; letter-spacing: 1px; word-spacing: 2px; text-spacing-trim: trim-start; text-autospace: normal; text-box-edge: cap alphabetic; orphans: 4; widows: 5
+^ text-shadow: 1px 1px red; text-decoration-skip-ink: none; text-underline-offset: 3px; text-underline-position: under; text-emphasis-style: dot; text-emphasis-position: under left; text-emphasis-color: red; -webkit-text-fill-color: red; -webkit-text-stroke-color: blue; -webkit-text-stroke-width: 1px; -webkit-text-security: disc; ruby-position: under; ruby-align: center; list-style-type: square; list-style-position: inside; list-style-image: url("a.png"); quotes: "a" "b"
+^ color: green; caret-color: red; caret-shape: block; caret-animation: manual; accent-color: red; scrollbar-color: red blue; forced-color-adjust: none; print-color-adjust: exact; visibility: hidden; cursor: pointer; pointer-events: none; interactivity: inert; -webkit-user-modify: read-write; -webkit-tap-highlight-color: red; interpolate-size: allow-keywords; speak: none; empty-cells: hide; border-collapse: collapse; border-spacing: 3px; caption-side: bottom; image-orientation: none; image-rendering: pixelated
+^ fill: red; fill-opacity: 0.5; fill-rule: evenodd; stroke: blue; stroke-opacity: 0.5; stroke-width: 3px; stroke-dasharray: 1px, 2px; stroke-dashoffset: 1px; stroke-linecap: round; stroke-linejoin: bevel; stroke-miterlimit: 7; paint-order: stroke; clip-rule: evenodd; marker-start: url("#a"); marker-mid: url("#b"); marker-end: url("#c"); color-interpolation: linearrgb; color-interpolation-filters: srgb; color-rendering: optimizespeed; shape-rendering: crispedges; text-anchor: end; dominant-baseline: central
+^ user-select: none; -webkit-rtl-ordering: visual
+^ writing-mode: vertical-rl; direction: rtl; text-orientation: upright; text-combine-upright: all; -webkit-locale: "en"

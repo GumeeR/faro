@@ -1,0 +1,310 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Espig&oacute;n: enlaces para gente de mar y de tierra</title>
+<link rel="icon" type="image/png" href="img/espigon.png">
+<style type="text/css">
+<!--
+html { color-scheme: light }
+body, td { font-family: Verdana, Geneva, sans-serif; font-size: 13px }
+a { text-decoration: none }
+a:hover { text-decoration: underline }
+a.barra:link, a.barra:visited { color: #0d2c3d }
+a.titulo:visited { color: #7a8587 }
+font a:link, font a:visited { color: #6b7a7c }
+form { margin: 0 }
+.caja td { font-size: 11px; line-height: 15px }
+@media (max-width: 720px) {
+  table.pagina { width: 100% }
+  td.lista, td.lado { display: block; width: auto !important }
+}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+function votar(id) {
+  var flecha = document.getElementById("v" + id), puntos = document.getElementById("p" + id);
+  if (flecha.style.visibility == "hidden") return false;
+  flecha.style.visibility = "hidden";
+  puntos.innerHTML = (parseInt(puntos.innerHTML, 10) + 1) + " puntos";
+  return false;
+}
+
+var votos = [208, 131, 77, 164];
+function opinar(f) {
+  var i, total = 0, elegida = -1;
+  for (i = 0; i < f.opcion.length; i++) if (f.opcion[i].checked) elegida = i;
+  if (elegida < 0) { document.getElementById("total").innerHTML = "Elige una respuesta primero."; return false; }
+  votos[elegida]++;
+  for (i = 0; i < votos.length; i++) total += votos[i];
+  for (i = 0; i < votos.length; i++) {
+    document.getElementById("barra" + i).width = Math.round(130 * votos[i] / votos[0]);
+    document.getElementById("tanto" + i).innerHTML = Math.round(100 * votos[i] / total) + "%";
+  }
+  document.getElementById("total").innerHTML = total + " votos, contando el tuyo";
+  f.boton.disabled = true;
+  return false;
+}
+//-->
+</script>
+</head>
+<body bgcolor="#c9d6d6" text="#10232b" link="#0d2c3d" vlink="#5c6b6e" alink="#c43424" topmargin="0" marginheight="0">
+<center>
+<table class="pagina" width="90%" border="0" cellpadding="0" cellspacing="0" bgcolor="#fbf8ec">
+
+<tr><td bgcolor="#e9b23c">
+  <table width="100%" border="0" cellpadding="4" cellspacing="0"><tr>
+  <td width="24"><a href="portada-noticias.html"><img src="img/espigon.png" width="20" height="20" border="0" align="absmiddle" alt="El Espig&oacute;n"></a></td>
+  <td><a class="barra" href="portada-noticias.html"><b>El&nbsp;Espig&oacute;n</b></a><img src="img/pixel.png" width="12" height="1" alt="">
+    <a class="barra" href="?ver=nuevo">nuevo</a> | <a class="barra" href="?ver=comentarios">comentarios</a> | <a class="barra" href="?ver=preguntas">preguntas</a> | <a class="barra" href="?ver=ense&ntilde;o">ense&ntilde;o</a> | <a class="barra" href="?ver=enviar">enviar</a></td>
+  <td align="right" nowrap><font size="1" color="#0d2c3d">martes 9 de noviembre de 2004</font></td>
+  </tr></table>
+</td></tr>
+<tr><td bgcolor="#0d2c3d"><img src="img/pixel.png" width="1" height="2" alt=""></td></tr>
+
+<tr><td>
+<table width="100%" border="0" cellpadding="10" cellspacing="0"><tr valign="top">
+<td class="lista">
+
+<table border="0" cellpadding="0" cellspacing="0">
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">1.</font></td>
+<td align=center><a href="#" onclick="return votar(8101)" title="Votar"><img id=v8101 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://cuadernodeana.example/">He escrito un navegador que solo entiende HTML 2.0, y me basta</a> <font size=1 color="#6b7a7c">(cuadernodeana.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8101>312 puntos</span>, enviado por <a href="portada-noticias.html?quien=tecla_escape">tecla_escape</a> hace 5 horas | <a href="portada-noticias.html?hilo=8101">148 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">2.</font></td>
+<td align=center><a href="#" onclick="return votar(8102)" title="Votar"><img id=v8102 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://tallerdeluz.example/">Cómo se repara una lente de Fresnel con resina de dentista</a> <font size=1 color="#6b7a7c">(tallerdeluz.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8102>241 puntos</span>, enviado por <a href="portada-noticias.html?quien=sextante">sextante</a> hace 7 horas | <a href="portada-noticias.html?hilo=8102">62 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">3.</font></td>
+<td align=center><a href="#" onclick="return votar(8103)" title="Votar"><img id=v8103 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="portada-noticias.html?hilo=8103">Pregunta al Espigón: ¿qué hacéis con los CD que ya no se leen?</a> <img src="img/nuevo.png" width=30 height=9 border=0 alt="nuevo"><br>
+<font size=1 color="#6b7a7c"><span id=p8103>97 puntos</span>, enviado por <a href="portada-noticias.html?quien=percebe32">percebe32</a> hace 3 horas | <a href="portada-noticias.html?hilo=8103">113 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">4.</font></td>
+<td align=center><a href="#" onclick="return votar(8104)" title="Votar"><img id=v8104 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://atlantico.example/">El cable submarino que mordió un tiburón: diario de una reparación</a> <font size=1 color="#6b7a7c">(atlantico.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8104>188 puntos</span>, enviado por <a href="portada-noticias.html?quien=cabotaje">cabotaje</a> hace 9 horas | <a href="portada-noticias.html?hilo=8104">41 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">5.</font></td>
+<td align=center><a href="#" onclick="return votar(8105)" title="Votar"><img id=v8105 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://mareas.example/">Calculadora de mareas en 300 líneas de C</a> <font size=1 color="#6b7a7c">(mareas.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8105>156 puntos</span>, enviado por <a href="portada-noticias.html?quien=mareagrama">mareagrama</a> hace 6 horas | <a href="portada-noticias.html?hilo=8105">37 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">6.</font></td>
+<td align=center><a href="#" onclick="return votar(8106)" title="Votar"><img id=v8106 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://cartoteca.example/">Mapas de 1890 encima de fotos aéreas de hoy</a> <font size=1 color="#6b7a7c">(cartoteca.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8106>134 puntos</span>, enviado por <a href="portada-noticias.html?quien=olga_m">olga_m</a> hace 8 horas | <a href="portada-noticias.html?hilo=8106">22 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">7.</font></td>
+<td align=center><a href="#" onclick="return votar(8107)" title="Votar"><img id=v8107 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://zumbido.example/">El ruido del módem, explicado pitido a pitido</a> <font size=1 color="#6b7a7c">(zumbido.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8107>402 puntos</span>, enviado por <a href="portada-noticias.html?quien=noray">noray</a> hace 14 horas | <a href="portada-noticias.html?hilo=8107">96 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">8.</font></td>
+<td align=center><a href="#" onclick="return votar(8108)" title="Votar"><img id=v8108 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://filologia.example/">Los colores del mar según los griegos</a> <font size=1 color="#6b7a7c">(filologia.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8108>73 puntos</span>, enviado por <a href="portada-noticias.html?quien=lupa">lupa</a> hace 4 horas | <a href="portada-noticias.html?hilo=8108">19 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">9.</font></td>
+<td align=center><a href="#" onclick="return votar(8109)" title="Votar"><img id=v8109 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://pantalan.example/">Enseño: un termómetro que publica la temperatura por RSS</a> <font size=1 color="#6b7a7c">(pantalan.example)</font> <img src="img/nuevo.png" width=30 height=9 border=0 alt="nuevo"><br>
+<font size=1 color="#6b7a7c"><span id=p8109>58 puntos</span>, enviado por <a href="portada-noticias.html?quien=pantalan">pantalan</a> hace 2 horas | <a href="portada-noticias.html?hilo=8109">14 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">10.</font></td>
+<td align=center><a href="#" onclick="return votar(8110)" title="Votar"><img id=v8110 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://segundero.example/">Por qué tu reloj de cuarzo se adelanta en verano</a> <font size=1 color="#6b7a7c">(segundero.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8110>119 puntos</span>, enviado por <a href="portada-noticias.html?quien=anzuelo">anzuelo</a> hace 10 horas | <a href="portada-noticias.html?hilo=8110">33 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">11.</font></td>
+<td align=center><a href="#" onclick="return votar(8111)" title="Votar"><img id=v8111 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://cuadernodeana.example/">Tildes en los nombres de archivo: guía de supervivencia</a> <font size=1 color="#6b7a7c">(cuadernodeana.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8111>205 puntos</span>, enviado por <a href="portada-noticias.html?quien=cuaderna">cuaderna</a> hace 12 horas | <a href="portada-noticias.html?hilo=8111">87 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">12.</font></td>
+<td align=center><a href="#" onclick="return votar(8112)" title="Votar"><img id=v8112 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://sotano.example/">Cuatro años sin reiniciar el servidor de mi padre</a> <font size=1 color="#6b7a7c">(sotano.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8112>267 puntos</span>, enviado por <a href="portada-noticias.html?quien=ruf0">ruf0</a> hace 15 horas | <a href="portada-noticias.html?hilo=8112">74 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">13.</font></td>
+<td align=center><a href="#" onclick="return votar(8113)" title="Votar"><img id=v8113 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://museodelacosta.example/">La maleta de un farero: inventario de 1932</a> <font size=1 color="#6b7a7c">(museodelacosta.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8113>91 puntos</span>, enviado por <a href="portada-noticias.html?quien=sextante">sextante</a> hace 11 horas | <a href="portada-noticias.html?hilo=8113">8 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">14.</font></td>
+<td align=center><a href="#" onclick="return votar(8114)" title="Votar"><img id=v8114 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://contaduria.example/">Un error de redondeo de un céntimo, y lo que costó encontrarlo</a> <font size=1 color="#6b7a7c">(contaduria.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8114>176 puntos</span>, enviado por <a href="portada-noticias.html?quien=olga_m">olga_m</a> hace 13 horas | <a href="portada-noticias.html?hilo=8114">59 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">15.</font></td>
+<td align=center><a href="#" onclick="return votar(8115)" title="Votar"><img id=v8115 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://bitsyletras.example/">Comprimir texto en español: la eñe sale barata</a> <font size=1 color="#6b7a7c">(bitsyletras.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8115>84 puntos</span>, enviado por <a href="portada-noticias.html?quien=tecla_escape">tecla_escape</a> hace 9 horas | <a href="portada-noticias.html?hilo=8115">26 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">16.</font></td>
+<td align=center><a href="#" onclick="return votar(8116)" title="Votar"><img id=v8116 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://horizonte.example/">Fotografiar el rayo verde con una cámara de 40 euros</a> <font size=1 color="#6b7a7c">(horizonte.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8116>143 puntos</span>, enviado por <a href="portada-noticias.html?quien=barlovento">barlovento</a> hace 16 horas | <a href="portada-noticias.html?hilo=8116">31 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">17.</font></td>
+<td align=center><a href="#" onclick="return votar(8117)" title="Votar"><img id=v8117 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://servilletas.example/">¿Cuánto pesa una nube? Un cálculo de servilleta</a> <font size=1 color="#6b7a7c">(servilletas.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8117>66 puntos</span>, enviado por <a href="portada-noticias.html?quien=lupa">lupa</a> hace 5 horas | <a href="portada-noticias.html?hilo=8117">45 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">18.</font></td>
+<td align=center><a href="#" onclick="return votar(8118)" title="Votar"><img id=v8118 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://derrota.example/">Cartas náuticas libres: quién las hace y quién las paga</a> <font size=1 color="#6b7a7c">(derrota.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8118>52 puntos</span>, enviado por <a href="portada-noticias.html?quien=cabotaje">cabotaje</a> hace 7 horas | <a href="portada-noticias.html?hilo=8118">28 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">19.</font></td>
+<td align=center><a href="#" onclick="return votar(8119)" title="Votar"><img id=v8119 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://cordeleria.example/">Tipos de nudo ordenados por lo fácil que es deshacerlos (PDF)</a> <font size=1 color="#6b7a7c">(cordeleria.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8119>109 puntos</span>, enviado por <a href="portada-noticias.html?quien=noray">noray</a> hace 18 horas | <a href="portada-noticias.html?hilo=8119">12 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">20.</font></td>
+<td align=center><a href="#" onclick="return votar(8120)" title="Votar"><img id=v8120 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://linea10.example/">Escribir un intérprete de BASIC en un fin de semana (largo)</a> <font size=1 color="#6b7a7c">(linea10.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8120>221 puntos</span>, enviado por <a href="portada-noticias.html?quien=ruf0">ruf0</a> hace 20 horas | <a href="portada-noticias.html?hilo=8120">65 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">21.</font></td>
+<td align=center><a href="#" onclick="return votar(8121)" title="Votar"><img id=v8121 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://diariodelpuerto.example/">Se apaga la última estación de Morse de Punta Larga</a> <font size=1 color="#6b7a7c">(diariodelpuerto.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8121>87 puntos</span>, enviado por <a href="portada-noticias.html?quien=mareagrama">mareagrama</a> hace 12 horas | <a href="portada-noticias.html?hilo=8121">17 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">22.</font></td>
+<td align=center><a href="#" onclick="return votar(8122)" title="Votar"><img id=v8122 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://enroque.example/">Mi abuela jugaba al ajedrez por correo: 211 postales</a> <font size=1 color="#6b7a7c">(enroque.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8122>338 puntos</span>, enviado por <a href="portada-noticias.html?quien=olga_m">olga_m</a> hace 22 horas | <a href="portada-noticias.html?hilo=8122">52 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">23.</font></td>
+<td align=center><a href="#" onclick="return votar(8123)" title="Votar"><img id=v8123 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://destornillador.example/">Cómo funciona un escáner, desmontando uno</a> <font size=1 color="#6b7a7c">(destornillador.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8123>128 puntos</span>, enviado por <a href="portada-noticias.html?quien=anzuelo">anzuelo</a> hace 17 horas | <a href="portada-noticias.html?hilo=8123">20 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">24.</font></td>
+<td align=center><a href="#" onclick="return votar(8124)" title="Votar"><img id=v8124 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://estiba.example/">El orden de los contenedores en un muelle es un problema de pilas</a> <font size=1 color="#6b7a7c">(estiba.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8124>95 puntos</span>, enviado por <a href="portada-noticias.html?quien=pantalan">pantalan</a> hace 19 horas | <a href="portada-noticias.html?hilo=8124">24 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">25.</font></td>
+<td align=center><a href="#" onclick="return votar(8125)" title="Votar"><img id=v8125 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://clacclac.example/">Enseño: un sintetizador hecho con cuatro relés</a> <font size=1 color="#6b7a7c">(clacclac.example)</font> <img src="img/nuevo.png" width=30 height=9 border=0 alt="nuevo"><br>
+<font size=1 color="#6b7a7c"><span id=p8125>41 puntos</span>, enviado por <a href="portada-noticias.html?quien=cuaderna">cuaderna</a> hace 1 hora | <a href="portada-noticias.html?hilo=8125">6 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">26.</font></td>
+<td align=center><a href="#" onclick="return votar(8126)" title="Votar"><img id=v8126 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://oidos.example/">Un atlas de sonidos de puertos</a> <font size=1 color="#6b7a7c">(oidos.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8126>63 puntos</span>, enviado por <a href="portada-noticias.html?quien=barlovento">barlovento</a> hace 14 horas | <a href="portada-noticias.html?hilo=8126">9 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">27.</font></td>
+<td align=center><a href="#" onclick="return votar(8127)" title="Votar"><img id=v8127 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://fogon.example/">Galleta de barco: la comida que aguantaba dos años</a> <font size=1 color="#6b7a7c">(fogon.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8127>78 puntos</span>, enviado por <a href="portada-noticias.html?quien=percebe32">percebe32</a> hace 21 horas | <a href="portada-noticias.html?hilo=8127">38 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">28.</font></td>
+<td align=center><a href="#" onclick="return votar(8128)" title="Votar"><img id=v8128 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://arenales.example/">El pueblo que cambió de sitio tres veces</a> <font size=1 color="#6b7a7c">(arenales.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8128>112 puntos</span>, enviado por <a href="portada-noticias.html?quien=lupa">lupa</a> hace 1 día | <a href="portada-noticias.html?hilo=8128">16 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">29.</font></td>
+<td align=center><a href="#" onclick="return votar(8129)" title="Votar"><img id=v8129 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://ondamedia.example/">Guía para entender el parte marítimo de la radio</a> <font size=1 color="#6b7a7c">(ondamedia.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8129>49 puntos</span>, enviado por <a href="portada-noticias.html?quien=sextante">sextante</a> hace 1 día | <a href="portada-noticias.html?hilo=8129">7 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr valign=top>
+<td align=right nowrap><font color="#6b7a7c">30.</font></td>
+<td align=center><a href="#" onclick="return votar(8130)" title="Votar"><img id=v8130 src="img/voto.png" width=10 height=10 border=0 vspace=3 hspace=3 alt="&uarr;"></a></td>
+<td><a class=titulo href="https://cuadernodeana.example/">Elogio de la página que no cambia</a> <font size=1 color="#6b7a7c">(cuadernodeana.example)</font><br>
+<font size=1 color="#6b7a7c"><span id=p8130>260 puntos</span>, enviado por <a href="portada-noticias.html?quien=noray">noray</a> hace 1 día | <a href="portada-noticias.html?hilo=8130">71 comentarios</a></font></td></tr>
+<tr><td colspan=3><img src="img/pixel.png" width=1 height=5 alt=""></td></tr>
+<tr><td colspan="2"></td><td><img src="img/pixel.png" width="1" height="8" alt=""><br><a href="?p=2"><b>M&aacute;s</b></a></td></tr>
+</table>
+
+</td>
+<td class="lado" width="196">
+
+<table class="caja" width="100%" border="0" cellpadding="1" cellspacing="0" bgcolor="#0d2c3d"><tr><td>
+  <table width="100%" border="0" cellpadding="5" cellspacing="0">
+  <tr><td bgcolor="#0d2c3d"><font color="#fbf8ec"><b>Encuesta</b></font></td></tr>
+  <tr><td bgcolor="#ffffff">
+    <form name="encuesta" onsubmit="return opinar(this)">
+    &iquest;Cu&aacute;ndo miras el parte del tiempo?
+    <table border="0" cellpadding="1" cellspacing="0" width="100%">
+    <tr><td valign="top"><input type="radio" name="opcion" id="o0"></td><td><label for="o0">Cada ma&ntilde;ana</label><br><img id="barra0" src="data:image/gif;base64,R0lGODlhAQABAIAAAEqOoAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" width="130" height="7" alt=""> <font size="1" id="tanto0">36%</font></td></tr>
+    <tr><td valign="top"><input type="radio" name="opcion" id="o1"></td><td><label for="o1">Cuando ya llueve</label><br><img id="barra1" src="data:image/gif;base64,R0lGODlhAQABAIAAAEqOoAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" width="82" height="7" alt=""> <font size="1" id="tanto1">23%</font></td></tr>
+    <tr><td valign="top"><input type="radio" name="opcion" id="o2"></td><td><label for="o2">Miro el mar</label><br><img id="barra2" src="data:image/gif;base64,R0lGODlhAQABAIAAAEqOoAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" width="48" height="7" alt=""> <font size="1" id="tanto2">13%</font></td></tr>
+    <tr><td valign="top"><input type="radio" name="opcion" id="o3"></td><td><label for="o3">&iquest;Hay otro tiempo que el del reloj?</label><br><img id="barra3" src="data:image/gif;base64,R0lGODlhAQABAIAAAEqOoAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" width="103" height="7" alt=""> <font size="1" id="tanto3">28%</font></td></tr>
+    <tr><td colspan="2" align="center"><input type="submit" name="boton" value="Votar"><br><font size="1" color="#6b7a7c" id="total">580 votos</font></td></tr>
+    </table>
+    </form>
+  </td></tr></table>
+</td></tr></table>
+
+<br>
+
+<table class="caja" width="100%" border="0" cellpadding="1" cellspacing="0" bgcolor="#0d2c3d"><tr><td>
+  <table width="100%" border="0" cellpadding="5" cellspacing="0">
+  <tr><td bgcolor="#0d2c3d"><font color="#fbf8ec"><b>Comentario del d&iacute;a</b></font></td></tr>
+  <tr><td bgcolor="#ffffff"><i>Mi m&oacute;dem no hac&iacute;a ruido. Ten&iacute;a a mi hermana descolgando el tel&eacute;fono, que es el mismo protocolo.</i>
+  <p align="right"><a href="?quien=ruf0">ruf0</a>, en <a href="?hilo=8107">El ruido del m&oacute;dem</a></td></tr></table>
+</td></tr></table>
+
+<br>
+
+<table class="caja" width="100%" border="0" cellpadding="1" cellspacing="0" bgcolor="#0d2c3d"><tr><td>
+  <table width="100%" border="0" cellpadding="5" cellspacing="0">
+  <tr><td bgcolor="#0d2c3d"><font color="#fbf8ec"><b>Vecinos de muelle</b></font></td></tr>
+  <tr><td bgcolor="#ffffff">
+  <ul type="square" style="margin: 0; padding-left: 16px">
+  <li><a href="inicio.html">Faro</a>
+  <li><a href="articulo.html">Rompeolas</a>
+  <li><a href="blog.html">Cuaderno de costa</a>
+  <li><a href="tienda.html">Barlovento</a>
+  <li><a href="documentacion.html">Destello</a>
+  </ul></td></tr></table>
+</td></tr></table>
+
+</td></tr></table>
+</td></tr>
+
+<tr><td bgcolor="#e9b23c"><img src="img/pixel.png" width="1" height="2" alt=""></td></tr>
+<tr><td align="center"><br>
+<form action="portada-noticias.html" method="get">Buscar: <input type="text" name="q" size="20"> <input type="submit" value="Ir"></form>
+<p><font size="1" color="#6b7a7c"><a href="?ver=normas">Normas</a> | <a href="?ver=rss">RSS</a> | <a href="?ver=contacto">Contacto</a> | <a href="inicio.html">Volver a la portada de Faro</a></font>
+<br clear="all"><br></td></tr>
+</table>
+</center>
+</body>
+</html>

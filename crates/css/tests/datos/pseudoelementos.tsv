@@ -1,0 +1,1392 @@
+::first-line	width	0	
+::first-line	text-indent	calc(1px + 2em)	
+::first-line	z-index	1	
+::first-line	order	1	
+::first-line	opacity	0	0
+::first-line	line-height	0	0px
+::first-line	stroke-miterlimit	0	
+::first-line	flex-grow	1	
+::first-line	transition-duration	1s	
+::first-line	transition-delay	1s	
+::first-line	animation-duration	1s	
+::first-line	animation-delay	1s	
+::first-line	rotate	45deg	
+::first-line	margin-top	auto	
+::first-line	margin-inline-end	auto	
+::first-line	padding-top	5px	
+::first-line	padding-inline-start	5px	
+::first-line	top	0	
+::first-line	inset-inline-start	0	
+::first-line	height	10px	
+::first-line	block-size	10px	
+::first-line	inline-size	10px	
+::first-line	min-width	10px	
+::first-line	min-height	10px	
+::first-line	min-inline-size	10px	
+::first-line	max-width	0	
+::first-line	max-height	0	
+::first-line	max-block-size	0	
+::first-line	box-sizing	border-box	
+::first-line	aspect-ratio	1	
+::first-line	display	none	
+::first-line	position	relative	
+::first-line	float	left	
+::first-line	clear	left	
+::first-line	visibility	hidden	hidden
+::first-line	overflow-x	hidden	
+::first-line	overflow-y	hidden	
+::first-line	overflow-block	hidden	
+::first-line	overflow-inline	hidden	
+::first-line	overflow-clip-margin	10px	
+::first-line	overflow-anchor	none	
+::first-line	box-decoration-break	clone	
+::first-line	-webkit-box-decoration-break	clone	
+::first-line	margin-trim	block	
+::first-line	contain-intrinsic-width	10px	
+::first-line	contain-intrinsic-block-size	10px	
+::first-line	object-fit	contain	
+::first-line	object-position	left	
+::first-line	object-view-box	inset(10px)	
+::first-line	zoom	2	
+::first-line	isolation	isolate	
+::first-line	mix-blend-mode	multiply	
+::first-line	flex-basis	content	
+::first-line	flex-direction	row-reverse	
+::first-line	flex-wrap	wrap	
+::first-line	flex-shrink	0	
+::first-line	align-self	normal	
+::first-line	justify-self	normal	
+::first-line	align-items	stretch	
+::first-line	align-content	stretch	
+::first-line	justify-content	stretch	
+::first-line	justify-items	stretch	
+::first-line	row-gap	10px	
+::first-line	column-gap	10px	
+::first-line	grid-template-columns	auto	
+::first-line	grid-template-rows	auto	
+::first-line	grid-template-areas	"a"	
+::first-line	grid-auto-columns	100px	
+::first-line	grid-auto-rows	100px	
+::first-line	grid-auto-flow	column	
+::first-line	grid-column-start	1	
+::first-line	grid-row-end	1	
+::first-line	font-family	Arial	Arial
+::first-line	font-size	16px	16px
+::first-line	font-size-adjust	0.5	0.5
+::first-line	font-style	italic	italic
+::first-line	font-weight	bold	700
+::first-line	font-stretch	ultra-condensed	50%
+::first-line	font-variant-caps	small-caps	small-caps
+::first-line	font-variant-ligatures	none	none
+::first-line	font-variant-numeric	lining-nums	lining-nums
+::first-line	font-variant-east-asian	jis78	jis78
+::first-line	font-variant-position	sub	sub
+::first-line	font-variant-emoji	text	text
+::first-line	font-variant-alternates	historical-forms	historical-forms
+::first-line	font-feature-settings	"liga"	"liga"
+::first-line	font-variation-settings	"wght" 700	"wght" 700
+::first-line	font-kerning	normal	normal
+::first-line	font-optical-sizing	none	none
+::first-line	font-synthesis-weight	none	none
+::first-line	font-synthesis-style	none	none
+::first-line	font-synthesis-small-caps	none	none
+::first-line	font-palette	light	light
+::first-line	font-language-override	"ENG"	
+::first-line	letter-spacing	1px	1px
+::first-line	word-spacing	1px	1px
+::first-line	text-align	-webkit-match-parent	
+::first-line	text-align-last	left	
+::first-line	text-transform	capitalize	capitalize
+::first-line	text-decoration-line	underline	underline
+::first-line	text-decoration-style	double	double
+::first-line	text-decoration-color	red	rgb(255, 0, 0)
+::first-line	text-decoration-thickness	from-font	from-font
+::first-line	text-decoration-skip-ink	none	none
+::first-line	text-underline-offset	2px	2px
+::first-line	text-underline-position	under	under
+::first-line	text-emphasis-style	filled	
+::first-line	text-emphasis-position	under	
+::first-line	text-shadow	1px 1px	rgb(10, 20, 30) 1px 1px 0px
+::first-line	text-overflow	ellipsis	
+::first-line	text-wrap-mode	nowrap	
+::first-line	text-wrap-style	balance	
+::first-line	white-space-collapse	preserve	
+::first-line	tab-size	0	
+::first-line	hyphens	none	
+::first-line	hyphenate-character	"-"	
+::first-line	hyphenate-limit-chars	5	
+::first-line	word-break	break-all	
+::first-line	overflow-wrap	break-word	
+::first-line	line-break	loose	
+::first-line	-webkit-line-break	loose	
+::first-line	text-justify	none	none
+::first-line	text-orientation	upright	
+::first-line	-webkit-text-orientation	upright	
+::first-line	text-combine-upright	all	
+::first-line	-webkit-text-combine	horizontal	
+::first-line	text-rendering	optimizeSpeed	
+::first-line	text-size-adjust	none	
+::first-line	text-spacing-trim	space-all	
+::first-line	text-autospace	normal	
+::first-line	text-box-trim	trim-start	
+::first-line	text-box-edge	text	
+::first-line	vertical-align	sub	sub
+::first-line	direction	rtl	
+::first-line	unicode-bidi	embed	
+::first-line	writing-mode	vertical-rl	
+::first-line	-webkit-writing-mode	vertical-rl	
+::first-line	quotes	none	
+::first-line	-webkit-text-fill-color	red	
+::first-line	-webkit-text-stroke-color	red	
+::first-line	-webkit-text-stroke-width	1px	
+::first-line	-webkit-text-security	disc	
+::first-line	-webkit-font-smoothing	none	none
+::first-line	-webkit-line-clamp	1	
+::first-line	-webkit-locale	auto	
+::first-line	orphans	1	
+::first-line	widows	1	
+::first-line	ruby-position	under	under
+::first-line	ruby-align	start	
+::first-line	initial-letter	3	
+::first-line	color	red	rgb(255, 0, 0)
+::first-line	background-color	red	rgb(255, 0, 0)
+::first-line	border-top-color	red	
+::first-line	outline-color	red	
+::first-line	fill	red	
+::first-line	caret-color	red	
+::first-line	accent-color	red	
+::first-line	text-emphasis-color	red	
+::first-line	-webkit-tap-highlight-color	red	
+::first-line	flood-color	red	
+::first-line	stop-color	red	
+::first-line	lighting-color	red	
+::first-line	column-rule-color	red	
+::first-line	scrollbar-color	red blue	
+::first-line	color-scheme	light	
+::first-line	forced-color-adjust	none	
+::first-line	print-color-adjust	exact	
+::first-line	background-image	url(a.png)	url("a.png")
+::first-line	background-position-x	right	100%
+::first-line	-webkit-mask-position-x	right	
+::first-line	background-position-y	bottom	100%
+::first-line	background-size	cover	cover
+::first-line	background-repeat	no-repeat	no-repeat
+::first-line	background-attachment	fixed	fixed
+::first-line	background-clip	padding-box	padding-box
+::first-line	background-origin	border-box	border-box
+::first-line	background-blend-mode	multiply	multiply
+::first-line	column-rule-width	0	
+::first-line	outline-width	0	
+::first-line	border-top-style	hidden	
+::first-line	column-rule-style	hidden	
+::first-line	outline-style	dotted	
+::first-line	border-top-left-radius	10px	
+::first-line	border-end-end-radius	10px	
+::first-line	border-image-source	url(a.png)	
+::first-line	border-image-slice	30	
+::first-line	border-image-width	auto	
+::first-line	border-image-outset	1	
+::first-line	border-image-repeat	repeat	
+::first-line	-webkit-border-image	url(a.png) 30	
+::first-line	border-collapse	collapse	
+::first-line	outline-offset	2px	
+::first-line	box-shadow	1px 1px	rgb(10, 20, 30) 1px 1px 0px 0px
+::first-line	corner-top-left-shape	squircle	
+::first-line	translate	10px	
+::first-line	scale	1	
+::first-line	transform-origin	left	
+::first-line	perspective-origin	left	
+::first-line	perspective	100px	
+::first-line	transform-box	content-box	
+::first-line	transform-style	preserve-3d	
+::first-line	backface-visibility	hidden	
+::first-line	filter	blur(5px)	
+::first-line	backdrop-filter	blur(5px)	
+::first-line	clip-path	inset(10px)	
+::first-line	shape-outside	circle(50%)	
+::first-line	shape-margin	10px	
+::first-line	shape-image-threshold	0.5	
+::first-line	clip	rect(1px, 2px, 3px, 4px)	
+::first-line	mask-image	url(a.png)	
+::first-line	mask-mode	alpha	
+::first-line	mask-composite	subtract	
+::first-line	mask-clip	content-box	
+::first-line	mask-origin	content-box	
+::first-line	mask-repeat	no-repeat	
+::first-line	mask-size	cover	
+::first-line	mask-type	alpha	
+::first-line	will-change	transform	
+::first-line	contain	strict	
+::first-line	content-visibility	hidden	
+::first-line	container-type	size	
+::first-line	container-name	foo	
+::first-line	offset-path	path("M0 0L10 10")	
+::first-line	offset-distance	10px	
+::first-line	offset-rotate	reverse	
+::first-line	offset-anchor	center	
+::first-line	offset-position	auto	
+::first-line	-webkit-box-reflect	below	
+::first-line	transition-property	none	
+::first-line	transition-timing-function	linear	
+::first-line	animation-timing-function	linear	
+::first-line	transition-behavior	allow-discrete	
+::first-line	animation-name	foo	
+::first-line	animation-iteration-count	infinite	
+::first-line	animation-direction	reverse	
+::first-line	animation-fill-mode	forwards	
+::first-line	animation-play-state	paused	
+::first-line	animation-composition	add	
+::first-line	animation-timeline	none	
+::first-line	animation-range-start	cover	
+::first-line	timeline-scope	--foo	
+::first-line	list-style-type	none	
+::first-line	list-style-image	url(a.png)	
+::first-line	list-style-position	inside	
+::first-line	content	"foo"	
+::first-line	counter-reset	foo	
+::first-line	counter-increment	foo	
+::first-line	counter-set	foo	
+::first-line	caption-side	bottom	
+::first-line	empty-cells	hide	
+::first-line	table-layout	fixed	
+::first-line	column-count	3	
+::first-line	column-width	100px	
+::first-line	column-fill	auto	
+::first-line	column-span	all	
+::first-line	break-before	avoid	
+::first-line	break-after	avoid	
+::first-line	break-inside	avoid	
+::first-line	cursor	default	
+::first-line	pointer-events	none	
+::first-line	user-select	none	
+::first-line	touch-action	none	
+::first-line	resize	both	
+::first-line	appearance	auto	
+::first-line	caret-shape	bar	
+::first-line	caret-animation	manual	
+::first-line	scrollbar-width	thin	
+::first-line	scrollbar-gutter	stable	
+::first-line	scroll-behavior	smooth	
+::first-line	scroll-snap-type	x	
+::first-line	scroll-snap-align	start	
+::first-line	scroll-snap-stop	always	
+::first-line	scroll-margin-top	10px	
+::first-line	scroll-margin-inline-end	10px	
+::first-line	scroll-padding-left	0	
+::first-line	scroll-padding-block-start	0	
+::first-line	overscroll-behavior-x	contain	
+::first-line	overscroll-behavior-inline	contain	
+::first-line	image-rendering	pixelated	
+::first-line	image-orientation	none	
+::first-line	interactivity	inert	
+::first-line	field-sizing	content	
+::first-line	interpolate-size	allow-keywords	
+::first-line	-webkit-user-drag	none	
+::first-line	-webkit-user-modify	read-write	
+::first-line	-webkit-box-align	start	
+::first-line	-webkit-box-pack	end	
+::first-line	-webkit-box-orient	vertical	
+::first-line	-webkit-box-direction	reverse	
+::first-line	-webkit-box-flex	1	
+::first-line	-webkit-box-ordinal-group	2	
+::first-line	-webkit-rtl-ordering	visual	
+::first-line	stroke	red	
+::first-line	fill-opacity	0	
+::first-line	stroke-opacity	0	
+::first-line	stop-opacity	0	
+::first-line	flood-opacity	0	
+::first-line	fill-rule	evenodd	
+::first-line	clip-rule	evenodd	
+::first-line	stroke-width	0	
+::first-line	stroke-dasharray	1	
+::first-line	stroke-dashoffset	1	
+::first-line	stroke-linecap	round	
+::first-line	stroke-linejoin	round	
+::first-line	paint-order	fill	
+::first-line	marker-start	url(#m)	
+::first-line	marker-mid	url(#m)	
+::first-line	text-anchor	middle	
+::first-line	dominant-baseline	middle	
+::first-line	alignment-baseline	baseline	
+::first-line	baseline-shift	sub	
+::first-line	baseline-source	first	
+::first-line	vector-effect	non-scaling-stroke	
+::first-line	shape-rendering	optimizeSpeed	
+::first-line	color-interpolation	auto	
+::first-line	color-interpolation-filters	auto	
+::first-line	color-rendering	optimizeSpeed	
+::first-line	cx	10px	
+::first-line	cy	10px	
+::first-line	x	10px	
+::first-line	y	10px	
+::first-line	r	10px	
+::first-line	rx	10px	
+::first-line	ry	10px	
+::first-line	d	path("M0 0L10 10")	
+::first-line	math-style	compact	
+::first-line	math-depth	1	
+::first-line	math-shift	compact	
+::first-line	anchor-name	--foo	
+::first-line	position-anchor	auto	
+::first-line	position-area	top	
+::first-line	position-try-order	most-width	
+::first-line	position-try-fallbacks	flip-block	
+::first-line	position-visibility	always	
+::first-line	view-transition-name	foo	
+::first-line	view-transition-class	foo	
+::first-line	page	foo	
+::first-line	speak	none	
+::first-line	text-decoration-inset	auto	auto
+::first-line	column-height	10px	
+::first-line	column-wrap	wrap	
+::first-line	dynamic-range-limit	standard	
+::first-line	reading-flow	flex-visual	
+::first-line	reading-order	1	
+::first-line	scroll-marker-group	before	
+::first-line	scroll-initial-target	nearest	
+::first-line	marker-end	url("a b.svg#m")	
+::first-line	--x	inherit inherit	inherit inherit
+::first-letter	width	0	
+::first-letter	text-indent	calc(1px + 2em)	
+::first-letter	z-index	1	
+::first-letter	order	1	
+::first-letter	opacity	0	0
+::first-letter	line-height	0	0px
+::first-letter	stroke-miterlimit	0	
+::first-letter	flex-grow	1	
+::first-letter	transition-duration	1s	
+::first-letter	transition-delay	1s	
+::first-letter	animation-duration	1s	
+::first-letter	animation-delay	1s	
+::first-letter	rotate	45deg	
+::first-letter	margin-top	auto	auto
+::first-letter	margin-inline-end	auto	auto
+::first-letter	padding-top	5px	5px
+::first-letter	padding-inline-start	5px	
+::first-letter	top	0	
+::first-letter	inset-inline-start	0	
+::first-letter	height	10px	
+::first-letter	block-size	10px	
+::first-letter	inline-size	10px	
+::first-letter	min-width	10px	
+::first-letter	min-height	10px	
+::first-letter	min-inline-size	10px	
+::first-letter	max-width	0	
+::first-letter	max-height	0	
+::first-letter	max-block-size	0	
+::first-letter	box-sizing	border-box	
+::first-letter	aspect-ratio	1	
+::first-letter	display	none	
+::first-letter	position	relative	
+::first-letter	float	left	left
+::first-letter	clear	left	
+::first-letter	visibility	hidden	hidden
+::first-letter	overflow-x	hidden	
+::first-letter	overflow-y	hidden	
+::first-letter	overflow-block	hidden	
+::first-letter	overflow-inline	hidden	
+::first-letter	overflow-clip-margin	10px	
+::first-letter	overflow-anchor	none	
+::first-letter	box-decoration-break	clone	
+::first-letter	-webkit-box-decoration-break	clone	
+::first-letter	margin-trim	block	
+::first-letter	contain-intrinsic-width	10px	
+::first-letter	contain-intrinsic-block-size	10px	
+::first-letter	object-fit	contain	
+::first-letter	object-position	left	
+::first-letter	object-view-box	inset(10px)	
+::first-letter	zoom	2	
+::first-letter	isolation	isolate	
+::first-letter	mix-blend-mode	multiply	
+::first-letter	flex-basis	content	
+::first-letter	flex-direction	row-reverse	
+::first-letter	flex-wrap	wrap	
+::first-letter	flex-shrink	0	
+::first-letter	align-self	normal	
+::first-letter	justify-self	normal	
+::first-letter	align-items	stretch	
+::first-letter	align-content	stretch	
+::first-letter	justify-content	stretch	
+::first-letter	justify-items	stretch	
+::first-letter	row-gap	10px	
+::first-letter	column-gap	10px	
+::first-letter	grid-template-columns	auto	
+::first-letter	grid-template-rows	auto	
+::first-letter	grid-template-areas	"a"	
+::first-letter	grid-auto-columns	100px	
+::first-letter	grid-auto-rows	100px	
+::first-letter	grid-auto-flow	column	
+::first-letter	grid-column-start	1	
+::first-letter	grid-row-end	1	
+::first-letter	font-family	Arial	Arial
+::first-letter	font-size	16px	16px
+::first-letter	font-size-adjust	0.5	0.5
+::first-letter	font-style	italic	italic
+::first-letter	font-weight	bold	700
+::first-letter	font-stretch	ultra-condensed	50%
+::first-letter	font-variant-caps	small-caps	small-caps
+::first-letter	font-variant-ligatures	none	none
+::first-letter	font-variant-numeric	lining-nums	lining-nums
+::first-letter	font-variant-east-asian	jis78	jis78
+::first-letter	font-variant-position	sub	sub
+::first-letter	font-variant-emoji	text	text
+::first-letter	font-variant-alternates	historical-forms	historical-forms
+::first-letter	font-feature-settings	"liga"	"liga"
+::first-letter	font-variation-settings	"wght" 700	"wght" 700
+::first-letter	font-kerning	normal	normal
+::first-letter	font-optical-sizing	none	none
+::first-letter	font-synthesis-weight	none	none
+::first-letter	font-synthesis-style	none	none
+::first-letter	font-synthesis-small-caps	none	none
+::first-letter	font-palette	light	light
+::first-letter	font-language-override	"ENG"	
+::first-letter	letter-spacing	1px	1px
+::first-letter	word-spacing	1px	1px
+::first-letter	text-align	-webkit-match-parent	
+::first-letter	text-align-last	left	
+::first-letter	text-transform	capitalize	capitalize
+::first-letter	text-decoration-line	underline	underline
+::first-letter	text-decoration-style	double	double
+::first-letter	text-decoration-color	red	rgb(255, 0, 0)
+::first-letter	text-decoration-thickness	from-font	from-font
+::first-letter	text-decoration-skip-ink	none	none
+::first-letter	text-underline-offset	2px	2px
+::first-letter	text-underline-position	under	under
+::first-letter	text-emphasis-style	filled	
+::first-letter	text-emphasis-position	under	
+::first-letter	text-shadow	1px 1px	rgb(10, 20, 30) 1px 1px 0px
+::first-letter	text-overflow	ellipsis	
+::first-letter	text-wrap-mode	nowrap	
+::first-letter	text-wrap-style	balance	
+::first-letter	white-space-collapse	preserve	
+::first-letter	tab-size	0	
+::first-letter	hyphens	none	
+::first-letter	hyphenate-character	"-"	
+::first-letter	hyphenate-limit-chars	5	
+::first-letter	word-break	break-all	
+::first-letter	overflow-wrap	break-word	
+::first-letter	line-break	loose	
+::first-letter	-webkit-line-break	loose	
+::first-letter	text-justify	none	none
+::first-letter	text-orientation	upright	
+::first-letter	-webkit-text-orientation	upright	
+::first-letter	text-combine-upright	all	
+::first-letter	-webkit-text-combine	horizontal	
+::first-letter	text-rendering	optimizeSpeed	
+::first-letter	text-size-adjust	none	
+::first-letter	text-spacing-trim	space-all	
+::first-letter	text-autospace	normal	
+::first-letter	text-box-trim	trim-start	
+::first-letter	text-box-edge	text	
+::first-letter	vertical-align	sub	sub
+::first-letter	direction	rtl	
+::first-letter	unicode-bidi	embed	
+::first-letter	writing-mode	vertical-rl	
+::first-letter	-webkit-writing-mode	vertical-rl	
+::first-letter	quotes	none	
+::first-letter	-webkit-text-fill-color	red	
+::first-letter	-webkit-text-stroke-color	red	
+::first-letter	-webkit-text-stroke-width	1px	
+::first-letter	-webkit-text-security	disc	
+::first-letter	-webkit-font-smoothing	none	none
+::first-letter	-webkit-line-clamp	1	
+::first-letter	-webkit-locale	auto	
+::first-letter	orphans	1	
+::first-letter	widows	1	
+::first-letter	ruby-position	under	
+::first-letter	ruby-align	start	
+::first-letter	initial-letter	3	3
+::first-letter	color	red	rgb(255, 0, 0)
+::first-letter	background-color	red	rgb(255, 0, 0)
+::first-letter	border-top-color	red	rgb(255, 0, 0)
+::first-letter	outline-color	red	
+::first-letter	fill	red	
+::first-letter	caret-color	red	
+::first-letter	accent-color	red	
+::first-letter	text-emphasis-color	red	
+::first-letter	-webkit-tap-highlight-color	red	
+::first-letter	flood-color	red	
+::first-letter	stop-color	red	
+::first-letter	lighting-color	red	
+::first-letter	column-rule-color	red	
+::first-letter	scrollbar-color	red blue	
+::first-letter	color-scheme	light	
+::first-letter	forced-color-adjust	none	
+::first-letter	print-color-adjust	exact	
+::first-letter	background-image	url(a.png)	url("a.png")
+::first-letter	background-position-x	right	100%
+::first-letter	-webkit-mask-position-x	right	
+::first-letter	background-position-y	bottom	100%
+::first-letter	background-size	cover	cover
+::first-letter	background-repeat	no-repeat	no-repeat
+::first-letter	background-attachment	fixed	fixed
+::first-letter	background-clip	padding-box	padding-box
+::first-letter	background-origin	border-box	border-box
+::first-letter	background-blend-mode	multiply	multiply
+::first-letter	column-rule-width	0	
+::first-letter	outline-width	0	
+::first-letter	border-top-style	hidden	hidden
+::first-letter	column-rule-style	hidden	
+::first-letter	outline-style	dotted	
+::first-letter	border-top-left-radius	10px	10px
+::first-letter	border-end-end-radius	10px	10px
+::first-letter	border-image-source	url(a.png)	url("a.png")
+::first-letter	border-image-slice	30	30
+::first-letter	border-image-width	auto	auto
+::first-letter	border-image-outset	1	1
+::first-letter	border-image-repeat	repeat	repeat
+::first-letter	-webkit-border-image	url(a.png) 30	url("a.png") 30 fill / 1 / 0 stretch
+::first-letter	border-collapse	collapse	
+::first-letter	outline-offset	2px	
+::first-letter	box-shadow	1px 1px	rgb(10, 20, 30) 1px 1px 0px 0px
+::first-letter	corner-top-left-shape	squircle	superellipse(2)
+::first-letter	translate	10px	
+::first-letter	scale	1	
+::first-letter	transform-origin	left	
+::first-letter	perspective-origin	left	
+::first-letter	perspective	100px	
+::first-letter	transform-box	content-box	
+::first-letter	transform-style	preserve-3d	
+::first-letter	backface-visibility	hidden	
+::first-letter	filter	blur(5px)	
+::first-letter	backdrop-filter	blur(5px)	
+::first-letter	clip-path	inset(10px)	
+::first-letter	shape-outside	circle(50%)	
+::first-letter	shape-margin	10px	
+::first-letter	shape-image-threshold	0.5	
+::first-letter	clip	rect(1px, 2px, 3px, 4px)	
+::first-letter	mask-image	url(a.png)	
+::first-letter	mask-mode	alpha	
+::first-letter	mask-composite	subtract	
+::first-letter	mask-clip	content-box	
+::first-letter	mask-origin	content-box	
+::first-letter	mask-repeat	no-repeat	
+::first-letter	mask-size	cover	
+::first-letter	mask-type	alpha	
+::first-letter	will-change	transform	
+::first-letter	contain	strict	
+::first-letter	content-visibility	hidden	
+::first-letter	container-type	size	
+::first-letter	container-name	foo	
+::first-letter	offset-path	path("M0 0L10 10")	
+::first-letter	offset-distance	10px	
+::first-letter	offset-rotate	reverse	
+::first-letter	offset-anchor	center	
+::first-letter	offset-position	auto	
+::first-letter	-webkit-box-reflect	below	
+::first-letter	transition-property	none	
+::first-letter	transition-timing-function	linear	
+::first-letter	animation-timing-function	linear	
+::first-letter	transition-behavior	allow-discrete	
+::first-letter	animation-name	foo	
+::first-letter	animation-iteration-count	infinite	
+::first-letter	animation-direction	reverse	
+::first-letter	animation-fill-mode	forwards	
+::first-letter	animation-play-state	paused	
+::first-letter	animation-composition	add	
+::first-letter	animation-timeline	none	
+::first-letter	animation-range-start	cover	
+::first-letter	timeline-scope	--foo	
+::first-letter	list-style-type	none	
+::first-letter	list-style-image	url(a.png)	
+::first-letter	list-style-position	inside	
+::first-letter	content	"foo"	
+::first-letter	counter-reset	foo	
+::first-letter	counter-increment	foo	
+::first-letter	counter-set	foo	
+::first-letter	caption-side	bottom	
+::first-letter	empty-cells	hide	
+::first-letter	table-layout	fixed	
+::first-letter	column-count	3	
+::first-letter	column-width	100px	
+::first-letter	column-fill	auto	
+::first-letter	column-span	all	
+::first-letter	break-before	avoid	
+::first-letter	break-after	avoid	
+::first-letter	break-inside	avoid	
+::first-letter	cursor	default	
+::first-letter	pointer-events	none	
+::first-letter	user-select	none	
+::first-letter	touch-action	none	
+::first-letter	resize	both	
+::first-letter	appearance	auto	
+::first-letter	caret-shape	bar	
+::first-letter	caret-animation	manual	
+::first-letter	scrollbar-width	thin	
+::first-letter	scrollbar-gutter	stable	
+::first-letter	scroll-behavior	smooth	
+::first-letter	scroll-snap-type	x	
+::first-letter	scroll-snap-align	start	
+::first-letter	scroll-snap-stop	always	
+::first-letter	scroll-margin-top	10px	
+::first-letter	scroll-margin-inline-end	10px	
+::first-letter	scroll-padding-left	0	
+::first-letter	scroll-padding-block-start	0	
+::first-letter	overscroll-behavior-x	contain	
+::first-letter	overscroll-behavior-inline	contain	
+::first-letter	image-rendering	pixelated	
+::first-letter	image-orientation	none	
+::first-letter	interactivity	inert	
+::first-letter	field-sizing	content	
+::first-letter	interpolate-size	allow-keywords	
+::first-letter	-webkit-user-drag	none	
+::first-letter	-webkit-user-modify	read-write	
+::first-letter	-webkit-box-align	start	
+::first-letter	-webkit-box-pack	end	
+::first-letter	-webkit-box-orient	vertical	
+::first-letter	-webkit-box-direction	reverse	
+::first-letter	-webkit-box-flex	1	
+::first-letter	-webkit-box-ordinal-group	2	
+::first-letter	-webkit-rtl-ordering	visual	
+::first-letter	stroke	red	
+::first-letter	fill-opacity	0	
+::first-letter	stroke-opacity	0	
+::first-letter	stop-opacity	0	
+::first-letter	flood-opacity	0	
+::first-letter	fill-rule	evenodd	
+::first-letter	clip-rule	evenodd	
+::first-letter	stroke-width	0	
+::first-letter	stroke-dasharray	1	
+::first-letter	stroke-dashoffset	1	
+::first-letter	stroke-linecap	round	
+::first-letter	stroke-linejoin	round	
+::first-letter	paint-order	fill	
+::first-letter	marker-start	url(#m)	
+::first-letter	marker-mid	url(#m)	
+::first-letter	text-anchor	middle	
+::first-letter	dominant-baseline	middle	
+::first-letter	alignment-baseline	baseline	
+::first-letter	baseline-shift	sub	
+::first-letter	baseline-source	first	
+::first-letter	vector-effect	non-scaling-stroke	
+::first-letter	shape-rendering	optimizeSpeed	
+::first-letter	color-interpolation	auto	
+::first-letter	color-interpolation-filters	auto	
+::first-letter	color-rendering	optimizeSpeed	
+::first-letter	cx	10px	
+::first-letter	cy	10px	
+::first-letter	x	10px	
+::first-letter	y	10px	
+::first-letter	r	10px	
+::first-letter	rx	10px	
+::first-letter	ry	10px	
+::first-letter	d	path("M0 0L10 10")	
+::first-letter	math-style	compact	
+::first-letter	math-depth	1	
+::first-letter	math-shift	compact	
+::first-letter	anchor-name	--foo	
+::first-letter	position-anchor	auto	
+::first-letter	position-area	top	
+::first-letter	position-try-order	most-width	
+::first-letter	position-try-fallbacks	flip-block	
+::first-letter	position-visibility	always	
+::first-letter	view-transition-name	foo	
+::first-letter	view-transition-class	foo	
+::first-letter	page	foo	
+::first-letter	speak	none	
+::first-letter	text-decoration-inset	auto	auto
+::first-letter	column-height	10px	
+::first-letter	column-wrap	wrap	
+::first-letter	dynamic-range-limit	standard	
+::first-letter	reading-flow	flex-visual	
+::first-letter	reading-order	1	
+::first-letter	scroll-marker-group	before	
+::first-letter	scroll-initial-target	nearest	
+::first-letter	marker-end	url("a b.svg#m")	
+::first-letter	--x	inherit inherit	inherit inherit
+::marker	width	0	
+::marker	text-indent	calc(1px + 2em)	
+::marker	z-index	1	
+::marker	order	1	
+::marker	opacity	0	
+::marker	line-height	0	0px
+::marker	stroke-miterlimit	0	
+::marker	flex-grow	1	
+::marker	transition-duration	1s	1s
+::marker	transition-delay	1s	1s
+::marker	animation-duration	1s	1s
+::marker	animation-delay	1s	1s
+::marker	rotate	45deg	
+::marker	margin-top	auto	
+::marker	margin-inline-end	auto	
+::marker	padding-top	5px	
+::marker	padding-inline-start	5px	
+::marker	top	0	
+::marker	inset-inline-start	0	
+::marker	height	10px	
+::marker	block-size	10px	
+::marker	inline-size	10px	
+::marker	min-width	10px	
+::marker	min-height	10px	
+::marker	min-inline-size	10px	
+::marker	max-width	0	
+::marker	max-height	0	
+::marker	max-block-size	0	
+::marker	box-sizing	border-box	
+::marker	aspect-ratio	1	
+::marker	display	none	
+::marker	position	relative	
+::marker	float	left	
+::marker	clear	left	
+::marker	visibility	hidden	
+::marker	overflow-x	hidden	
+::marker	overflow-y	hidden	
+::marker	overflow-block	hidden	
+::marker	overflow-inline	hidden	
+::marker	overflow-clip-margin	10px	
+::marker	overflow-anchor	none	
+::marker	box-decoration-break	clone	
+::marker	-webkit-box-decoration-break	clone	
+::marker	margin-trim	block	
+::marker	contain-intrinsic-width	10px	
+::marker	contain-intrinsic-block-size	10px	
+::marker	object-fit	contain	
+::marker	object-position	left	
+::marker	object-view-box	inset(10px)	
+::marker	zoom	2	
+::marker	isolation	isolate	
+::marker	mix-blend-mode	multiply	
+::marker	flex-basis	content	
+::marker	flex-direction	row-reverse	
+::marker	flex-wrap	wrap	
+::marker	flex-shrink	0	
+::marker	align-self	normal	
+::marker	justify-self	normal	
+::marker	align-items	stretch	
+::marker	align-content	stretch	
+::marker	justify-content	stretch	
+::marker	justify-items	stretch	
+::marker	row-gap	10px	
+::marker	column-gap	10px	
+::marker	grid-template-columns	auto	
+::marker	grid-template-rows	auto	
+::marker	grid-template-areas	"a"	
+::marker	grid-auto-columns	100px	
+::marker	grid-auto-rows	100px	
+::marker	grid-auto-flow	column	
+::marker	grid-column-start	1	
+::marker	grid-row-end	1	
+::marker	font-family	Arial	Arial
+::marker	font-size	16px	16px
+::marker	font-size-adjust	0.5	0.5
+::marker	font-style	italic	italic
+::marker	font-weight	bold	700
+::marker	font-stretch	ultra-condensed	50%
+::marker	font-variant-caps	small-caps	small-caps
+::marker	font-variant-ligatures	none	none
+::marker	font-variant-numeric	lining-nums	lining-nums
+::marker	font-variant-east-asian	jis78	jis78
+::marker	font-variant-position	sub	sub
+::marker	font-variant-emoji	text	text
+::marker	font-variant-alternates	historical-forms	historical-forms
+::marker	font-feature-settings	"liga"	"liga"
+::marker	font-variation-settings	"wght" 700	"wght" 700
+::marker	font-kerning	normal	normal
+::marker	font-optical-sizing	none	none
+::marker	font-synthesis-weight	none	none
+::marker	font-synthesis-style	none	none
+::marker	font-synthesis-small-caps	none	none
+::marker	font-palette	light	light
+::marker	font-language-override	"ENG"	
+::marker	letter-spacing	1px	1px
+::marker	word-spacing	1px	1px
+::marker	text-align	-webkit-match-parent	
+::marker	text-align-last	left	
+::marker	text-transform	capitalize	capitalize
+::marker	text-decoration-line	underline	
+::marker	text-decoration-style	double	
+::marker	text-decoration-color	red	
+::marker	text-decoration-thickness	from-font	
+::marker	text-decoration-skip-ink	none	none
+::marker	text-underline-offset	2px	
+::marker	text-underline-position	under	
+::marker	text-emphasis-style	filled	dot
+::marker	text-emphasis-position	under	under
+::marker	text-shadow	1px 1px	rgb(10, 20, 30) 1px 1px 0px
+::marker	text-overflow	ellipsis	
+::marker	text-wrap-mode	nowrap	
+::marker	text-wrap-style	balance	balance
+::marker	white-space-collapse	preserve	
+::marker	tab-size	0	0
+::marker	hyphens	none	none
+::marker	hyphenate-character	"-"	
+::marker	hyphenate-limit-chars	5	
+::marker	word-break	break-all	break-all
+::marker	overflow-wrap	break-word	break-word
+::marker	line-break	loose	loose
+::marker	-webkit-line-break	loose	
+::marker	text-justify	none	
+::marker	text-orientation	upright	upright
+::marker	-webkit-text-orientation	upright	upright
+::marker	text-combine-upright	all	all
+::marker	-webkit-text-combine	horizontal	
+::marker	text-rendering	optimizeSpeed	
+::marker	text-size-adjust	none	
+::marker	text-spacing-trim	space-all	
+::marker	text-autospace	normal	
+::marker	text-box-trim	trim-start	
+::marker	text-box-edge	text	
+::marker	vertical-align	sub	
+::marker	direction	rtl	rtl
+::marker	unicode-bidi	embed	embed
+::marker	writing-mode	vertical-rl	
+::marker	-webkit-writing-mode	vertical-rl	
+::marker	quotes	none	none
+::marker	-webkit-text-fill-color	red	
+::marker	-webkit-text-stroke-color	red	
+::marker	-webkit-text-stroke-width	1px	
+::marker	-webkit-text-security	disc	
+::marker	-webkit-font-smoothing	none	
+::marker	-webkit-line-clamp	1	
+::marker	-webkit-locale	auto	
+::marker	orphans	1	
+::marker	widows	1	
+::marker	ruby-position	under	
+::marker	ruby-align	start	
+::marker	initial-letter	3	
+::marker	color	red	rgb(255, 0, 0)
+::marker	background-color	red	
+::marker	border-top-color	red	
+::marker	outline-color	red	
+::marker	fill	red	
+::marker	caret-color	red	
+::marker	accent-color	red	
+::marker	text-emphasis-color	red	rgb(255, 0, 0)
+::marker	-webkit-tap-highlight-color	red	
+::marker	flood-color	red	
+::marker	stop-color	red	
+::marker	lighting-color	red	
+::marker	column-rule-color	red	
+::marker	scrollbar-color	red blue	
+::marker	color-scheme	light	
+::marker	forced-color-adjust	none	
+::marker	print-color-adjust	exact	
+::marker	background-image	url(a.png)	
+::marker	background-position-x	right	
+::marker	-webkit-mask-position-x	right	
+::marker	background-position-y	bottom	
+::marker	background-size	cover	
+::marker	background-repeat	no-repeat	
+::marker	background-attachment	fixed	
+::marker	background-clip	padding-box	
+::marker	background-origin	border-box	
+::marker	background-blend-mode	multiply	
+::marker	column-rule-width	0	
+::marker	outline-width	0	
+::marker	border-top-style	hidden	
+::marker	column-rule-style	hidden	
+::marker	outline-style	dotted	
+::marker	border-top-left-radius	10px	
+::marker	border-end-end-radius	10px	
+::marker	border-image-source	url(a.png)	
+::marker	border-image-slice	30	
+::marker	border-image-width	auto	
+::marker	border-image-outset	1	
+::marker	border-image-repeat	repeat	
+::marker	-webkit-border-image	url(a.png) 30	
+::marker	border-collapse	collapse	
+::marker	outline-offset	2px	
+::marker	box-shadow	1px 1px	
+::marker	corner-top-left-shape	squircle	
+::marker	translate	10px	
+::marker	scale	1	
+::marker	transform-origin	left	
+::marker	perspective-origin	left	
+::marker	perspective	100px	
+::marker	transform-box	content-box	
+::marker	transform-style	preserve-3d	
+::marker	backface-visibility	hidden	
+::marker	filter	blur(5px)	
+::marker	backdrop-filter	blur(5px)	
+::marker	clip-path	inset(10px)	
+::marker	shape-outside	circle(50%)	
+::marker	shape-margin	10px	
+::marker	shape-image-threshold	0.5	
+::marker	clip	rect(1px, 2px, 3px, 4px)	
+::marker	mask-image	url(a.png)	
+::marker	mask-mode	alpha	
+::marker	mask-composite	subtract	
+::marker	mask-clip	content-box	
+::marker	mask-origin	content-box	
+::marker	mask-repeat	no-repeat	
+::marker	mask-size	cover	
+::marker	mask-type	alpha	
+::marker	will-change	transform	
+::marker	contain	strict	
+::marker	content-visibility	hidden	
+::marker	container-type	size	
+::marker	container-name	foo	
+::marker	offset-path	path("M0 0L10 10")	
+::marker	offset-distance	10px	
+::marker	offset-rotate	reverse	
+::marker	offset-anchor	center	
+::marker	offset-position	auto	
+::marker	-webkit-box-reflect	below	
+::marker	transition-property	none	none
+::marker	transition-timing-function	linear	linear
+::marker	animation-timing-function	linear	linear
+::marker	transition-behavior	allow-discrete	allow-discrete
+::marker	animation-name	foo	foo
+::marker	animation-iteration-count	infinite	infinite
+::marker	animation-direction	reverse	reverse
+::marker	animation-fill-mode	forwards	forwards
+::marker	animation-play-state	paused	paused
+::marker	animation-composition	add	add
+::marker	animation-timeline	none	none
+::marker	animation-range-start	cover	cover
+::marker	timeline-scope	--foo	
+::marker	list-style-type	none	
+::marker	list-style-image	url(a.png)	
+::marker	list-style-position	inside	
+::marker	content	"foo"	"foo"
+::marker	counter-reset	foo	
+::marker	counter-increment	foo	
+::marker	counter-set	foo	
+::marker	caption-side	bottom	
+::marker	empty-cells	hide	
+::marker	table-layout	fixed	
+::marker	column-count	3	
+::marker	column-width	100px	
+::marker	column-fill	auto	
+::marker	column-span	all	
+::marker	break-before	avoid	
+::marker	break-after	avoid	
+::marker	break-inside	avoid	
+::marker	cursor	default	default
+::marker	pointer-events	none	
+::marker	user-select	none	
+::marker	touch-action	none	
+::marker	resize	both	
+::marker	appearance	auto	
+::marker	caret-shape	bar	
+::marker	caret-animation	manual	
+::marker	scrollbar-width	thin	
+::marker	scrollbar-gutter	stable	
+::marker	scroll-behavior	smooth	
+::marker	scroll-snap-type	x	
+::marker	scroll-snap-align	start	
+::marker	scroll-snap-stop	always	
+::marker	scroll-margin-top	10px	
+::marker	scroll-margin-inline-end	10px	
+::marker	scroll-padding-left	0	
+::marker	scroll-padding-block-start	0	
+::marker	overscroll-behavior-x	contain	
+::marker	overscroll-behavior-inline	contain	
+::marker	image-rendering	pixelated	
+::marker	image-orientation	none	
+::marker	interactivity	inert	
+::marker	field-sizing	content	
+::marker	interpolate-size	allow-keywords	
+::marker	-webkit-user-drag	none	
+::marker	-webkit-user-modify	read-write	
+::marker	-webkit-box-align	start	
+::marker	-webkit-box-pack	end	
+::marker	-webkit-box-orient	vertical	
+::marker	-webkit-box-direction	reverse	
+::marker	-webkit-box-flex	1	
+::marker	-webkit-box-ordinal-group	2	
+::marker	-webkit-rtl-ordering	visual	
+::marker	stroke	red	
+::marker	fill-opacity	0	
+::marker	stroke-opacity	0	
+::marker	stop-opacity	0	
+::marker	flood-opacity	0	
+::marker	fill-rule	evenodd	
+::marker	clip-rule	evenodd	
+::marker	stroke-width	0	
+::marker	stroke-dasharray	1	
+::marker	stroke-dashoffset	1	
+::marker	stroke-linecap	round	
+::marker	stroke-linejoin	round	
+::marker	paint-order	fill	
+::marker	marker-start	url(#m)	
+::marker	marker-mid	url(#m)	
+::marker	text-anchor	middle	
+::marker	dominant-baseline	middle	
+::marker	alignment-baseline	baseline	
+::marker	baseline-shift	sub	
+::marker	baseline-source	first	
+::marker	vector-effect	non-scaling-stroke	
+::marker	shape-rendering	optimizeSpeed	
+::marker	color-interpolation	auto	
+::marker	color-interpolation-filters	auto	
+::marker	color-rendering	optimizeSpeed	
+::marker	cx	10px	
+::marker	cy	10px	
+::marker	x	10px	
+::marker	y	10px	
+::marker	r	10px	
+::marker	rx	10px	
+::marker	ry	10px	
+::marker	d	path("M0 0L10 10")	
+::marker	math-style	compact	
+::marker	math-depth	1	
+::marker	math-shift	compact	
+::marker	anchor-name	--foo	
+::marker	position-anchor	auto	
+::marker	position-area	top	
+::marker	position-try-order	most-width	
+::marker	position-try-fallbacks	flip-block	
+::marker	position-visibility	always	
+::marker	view-transition-name	foo	
+::marker	view-transition-class	foo	
+::marker	page	foo	
+::marker	speak	none	
+::marker	text-decoration-inset	auto	
+::marker	column-height	10px	
+::marker	column-wrap	wrap	
+::marker	dynamic-range-limit	standard	
+::marker	reading-flow	flex-visual	
+::marker	reading-order	1	
+::marker	scroll-marker-group	before	
+::marker	scroll-initial-target	nearest	
+::marker	marker-end	url("a b.svg#m")	
+::marker	--x	inherit inherit	inherit inherit
+::selection	width	0	
+::selection	text-indent	calc(1px + 2em)	
+::selection	z-index	1	
+::selection	order	1	
+::selection	opacity	0	
+::selection	line-height	0	
+::selection	stroke-miterlimit	0	
+::selection	flex-grow	1	
+::selection	transition-duration	1s	
+::selection	transition-delay	1s	
+::selection	animation-duration	1s	
+::selection	animation-delay	1s	
+::selection	rotate	45deg	
+::selection	margin-top	auto	
+::selection	margin-inline-end	auto	
+::selection	padding-top	5px	
+::selection	padding-inline-start	5px	
+::selection	top	0	
+::selection	inset-inline-start	0	
+::selection	height	10px	
+::selection	block-size	10px	
+::selection	inline-size	10px	
+::selection	min-width	10px	
+::selection	min-height	10px	
+::selection	min-inline-size	10px	
+::selection	max-width	0	
+::selection	max-height	0	
+::selection	max-block-size	0	
+::selection	box-sizing	border-box	
+::selection	aspect-ratio	1	
+::selection	display	none	
+::selection	position	relative	
+::selection	float	left	
+::selection	clear	left	
+::selection	visibility	hidden	
+::selection	overflow-x	hidden	
+::selection	overflow-y	hidden	
+::selection	overflow-block	hidden	
+::selection	overflow-inline	hidden	
+::selection	overflow-clip-margin	10px	
+::selection	overflow-anchor	none	
+::selection	box-decoration-break	clone	
+::selection	-webkit-box-decoration-break	clone	
+::selection	margin-trim	block	
+::selection	contain-intrinsic-width	10px	
+::selection	contain-intrinsic-block-size	10px	
+::selection	object-fit	contain	
+::selection	object-position	left	
+::selection	object-view-box	inset(10px)	
+::selection	zoom	2	
+::selection	isolation	isolate	
+::selection	mix-blend-mode	multiply	
+::selection	flex-basis	content	
+::selection	flex-direction	row-reverse	
+::selection	flex-wrap	wrap	
+::selection	flex-shrink	0	
+::selection	align-self	normal	
+::selection	justify-self	normal	
+::selection	align-items	stretch	
+::selection	align-content	stretch	
+::selection	justify-content	stretch	
+::selection	justify-items	stretch	
+::selection	row-gap	10px	
+::selection	column-gap	10px	
+::selection	grid-template-columns	auto	
+::selection	grid-template-rows	auto	
+::selection	grid-template-areas	"a"	
+::selection	grid-auto-columns	100px	
+::selection	grid-auto-rows	100px	
+::selection	grid-auto-flow	column	
+::selection	grid-column-start	1	
+::selection	grid-row-end	1	
+::selection	font-family	Arial	
+::selection	font-size	16px	
+::selection	font-size-adjust	0.5	
+::selection	font-style	italic	
+::selection	font-weight	bold	
+::selection	font-stretch	ultra-condensed	
+::selection	font-variant-caps	small-caps	
+::selection	font-variant-ligatures	none	
+::selection	font-variant-numeric	lining-nums	
+::selection	font-variant-east-asian	jis78	
+::selection	font-variant-position	sub	
+::selection	font-variant-emoji	text	
+::selection	font-variant-alternates	historical-forms	
+::selection	font-feature-settings	"liga"	
+::selection	font-variation-settings	"wght" 700	
+::selection	font-kerning	normal	
+::selection	font-optical-sizing	none	
+::selection	font-synthesis-weight	none	
+::selection	font-synthesis-style	none	
+::selection	font-synthesis-small-caps	none	
+::selection	font-palette	light	
+::selection	font-language-override	"ENG"	
+::selection	letter-spacing	1px	
+::selection	word-spacing	1px	
+::selection	text-align	-webkit-match-parent	
+::selection	text-align-last	left	
+::selection	text-transform	capitalize	
+::selection	text-decoration-line	underline	underline
+::selection	text-decoration-style	double	double
+::selection	text-decoration-color	red	rgb(255, 0, 0)
+::selection	text-decoration-thickness	from-font	from-font
+::selection	text-decoration-skip-ink	none	none
+::selection	text-underline-offset	2px	2px
+::selection	text-underline-position	under	
+::selection	text-emphasis-style	filled	
+::selection	text-emphasis-position	under	
+::selection	text-shadow	1px 1px	rgb(10, 20, 30) 1px 1px 0px
+::selection	text-overflow	ellipsis	
+::selection	text-wrap-mode	nowrap	
+::selection	text-wrap-style	balance	
+::selection	white-space-collapse	preserve	
+::selection	tab-size	0	
+::selection	hyphens	none	
+::selection	hyphenate-character	"-"	
+::selection	hyphenate-limit-chars	5	
+::selection	word-break	break-all	
+::selection	overflow-wrap	break-word	
+::selection	line-break	loose	
+::selection	-webkit-line-break	loose	
+::selection	text-justify	none	
+::selection	text-orientation	upright	
+::selection	-webkit-text-orientation	upright	
+::selection	text-combine-upright	all	
+::selection	-webkit-text-combine	horizontal	
+::selection	text-rendering	optimizeSpeed	
+::selection	text-size-adjust	none	
+::selection	text-spacing-trim	space-all	
+::selection	text-autospace	normal	
+::selection	text-box-trim	trim-start	
+::selection	text-box-edge	text	
+::selection	vertical-align	sub	
+::selection	direction	rtl	
+::selection	unicode-bidi	embed	
+::selection	writing-mode	vertical-rl	
+::selection	-webkit-writing-mode	vertical-rl	
+::selection	quotes	none	
+::selection	-webkit-text-fill-color	red	
+::selection	-webkit-text-stroke-color	red	
+::selection	-webkit-text-stroke-width	1px	
+::selection	-webkit-text-security	disc	
+::selection	-webkit-font-smoothing	none	
+::selection	-webkit-line-clamp	1	
+::selection	-webkit-locale	auto	
+::selection	orphans	1	
+::selection	widows	1	
+::selection	ruby-position	under	
+::selection	ruby-align	start	
+::selection	initial-letter	3	
+::selection	color	red	rgb(255, 0, 0)
+::selection	background-color	red	rgb(255, 0, 0)
+::selection	border-top-color	red	
+::selection	outline-color	red	
+::selection	fill	red	rgb(255, 0, 0)
+::selection	caret-color	red	
+::selection	accent-color	red	
+::selection	text-emphasis-color	red	rgb(255, 0, 0)
+::selection	-webkit-tap-highlight-color	red	
+::selection	flood-color	red	
+::selection	stop-color	red	
+::selection	lighting-color	red	
+::selection	column-rule-color	red	
+::selection	scrollbar-color	red blue	
+::selection	color-scheme	light	
+::selection	forced-color-adjust	none	
+::selection	print-color-adjust	exact	
+::selection	background-image	url(a.png)	
+::selection	background-position-x	right	
+::selection	-webkit-mask-position-x	right	
+::selection	background-position-y	bottom	
+::selection	background-size	cover	
+::selection	background-repeat	no-repeat	
+::selection	background-attachment	fixed	
+::selection	background-clip	padding-box	
+::selection	background-origin	border-box	
+::selection	background-blend-mode	multiply	
+::selection	column-rule-width	0	
+::selection	outline-width	0	
+::selection	border-top-style	hidden	
+::selection	column-rule-style	hidden	
+::selection	outline-style	dotted	
+::selection	border-top-left-radius	10px	
+::selection	border-end-end-radius	10px	
+::selection	border-image-source	url(a.png)	
+::selection	border-image-slice	30	
+::selection	border-image-width	auto	
+::selection	border-image-outset	1	
+::selection	border-image-repeat	repeat	
+::selection	-webkit-border-image	url(a.png) 30	
+::selection	border-collapse	collapse	
+::selection	outline-offset	2px	
+::selection	box-shadow	1px 1px	
+::selection	corner-top-left-shape	squircle	
+::selection	translate	10px	
+::selection	scale	1	
+::selection	transform-origin	left	
+::selection	perspective-origin	left	
+::selection	perspective	100px	
+::selection	transform-box	content-box	
+::selection	transform-style	preserve-3d	
+::selection	backface-visibility	hidden	
+::selection	filter	blur(5px)	
+::selection	backdrop-filter	blur(5px)	
+::selection	clip-path	inset(10px)	
+::selection	shape-outside	circle(50%)	
+::selection	shape-margin	10px	
+::selection	shape-image-threshold	0.5	
+::selection	clip	rect(1px, 2px, 3px, 4px)	
+::selection	mask-image	url(a.png)	
+::selection	mask-mode	alpha	
+::selection	mask-composite	subtract	
+::selection	mask-clip	content-box	
+::selection	mask-origin	content-box	
+::selection	mask-repeat	no-repeat	
+::selection	mask-size	cover	
+::selection	mask-type	alpha	
+::selection	will-change	transform	
+::selection	contain	strict	
+::selection	content-visibility	hidden	
+::selection	container-type	size	
+::selection	container-name	foo	
+::selection	offset-path	path("M0 0L10 10")	
+::selection	offset-distance	10px	
+::selection	offset-rotate	reverse	
+::selection	offset-anchor	center	
+::selection	offset-position	auto	
+::selection	-webkit-box-reflect	below	
+::selection	transition-property	none	
+::selection	transition-timing-function	linear	
+::selection	animation-timing-function	linear	
+::selection	transition-behavior	allow-discrete	
+::selection	animation-name	foo	
+::selection	animation-iteration-count	infinite	
+::selection	animation-direction	reverse	
+::selection	animation-fill-mode	forwards	
+::selection	animation-play-state	paused	
+::selection	animation-composition	add	
+::selection	animation-timeline	none	
+::selection	animation-range-start	cover	
+::selection	timeline-scope	--foo	
+::selection	list-style-type	none	
+::selection	list-style-image	url(a.png)	
+::selection	list-style-position	inside	
+::selection	content	"foo"	
+::selection	counter-reset	foo	
+::selection	counter-increment	foo	
+::selection	counter-set	foo	
+::selection	caption-side	bottom	
+::selection	empty-cells	hide	
+::selection	table-layout	fixed	
+::selection	column-count	3	
+::selection	column-width	100px	
+::selection	column-fill	auto	
+::selection	column-span	all	
+::selection	break-before	avoid	
+::selection	break-after	avoid	
+::selection	break-inside	avoid	
+::selection	cursor	default	
+::selection	pointer-events	none	
+::selection	user-select	none	
+::selection	touch-action	none	
+::selection	resize	both	
+::selection	appearance	auto	
+::selection	caret-shape	bar	
+::selection	caret-animation	manual	
+::selection	scrollbar-width	thin	
+::selection	scrollbar-gutter	stable	
+::selection	scroll-behavior	smooth	
+::selection	scroll-snap-type	x	
+::selection	scroll-snap-align	start	
+::selection	scroll-snap-stop	always	
+::selection	scroll-margin-top	10px	
+::selection	scroll-margin-inline-end	10px	
+::selection	scroll-padding-left	0	
+::selection	scroll-padding-block-start	0	
+::selection	overscroll-behavior-x	contain	
+::selection	overscroll-behavior-inline	contain	
+::selection	image-rendering	pixelated	
+::selection	image-orientation	none	
+::selection	interactivity	inert	
+::selection	field-sizing	content	
+::selection	interpolate-size	allow-keywords	
+::selection	-webkit-user-drag	none	
+::selection	-webkit-user-modify	read-write	
+::selection	-webkit-box-align	start	
+::selection	-webkit-box-pack	end	
+::selection	-webkit-box-orient	vertical	
+::selection	-webkit-box-direction	reverse	
+::selection	-webkit-box-flex	1	
+::selection	-webkit-box-ordinal-group	2	
+::selection	-webkit-rtl-ordering	visual	
+::selection	stroke	red	rgb(255, 0, 0)
+::selection	fill-opacity	0	
+::selection	stroke-opacity	0	
+::selection	stop-opacity	0	
+::selection	flood-opacity	0	
+::selection	fill-rule	evenodd	
+::selection	clip-rule	evenodd	
+::selection	stroke-width	0	0px
+::selection	stroke-dasharray	1	
+::selection	stroke-dashoffset	1	
+::selection	stroke-linecap	round	
+::selection	stroke-linejoin	round	
+::selection	paint-order	fill	
+::selection	marker-start	url(#m)	
+::selection	marker-mid	url(#m)	
+::selection	text-anchor	middle	
+::selection	dominant-baseline	middle	
+::selection	alignment-baseline	baseline	
+::selection	baseline-shift	sub	
+::selection	baseline-source	first	
+::selection	vector-effect	non-scaling-stroke	
+::selection	shape-rendering	optimizeSpeed	
+::selection	color-interpolation	auto	
+::selection	color-interpolation-filters	auto	
+::selection	color-rendering	optimizeSpeed	
+::selection	cx	10px	
+::selection	cy	10px	
+::selection	x	10px	
+::selection	y	10px	
+::selection	r	10px	
+::selection	rx	10px	
+::selection	ry	10px	
+::selection	d	path("M0 0L10 10")	
+::selection	math-style	compact	
+::selection	math-depth	1	
+::selection	math-shift	compact	
+::selection	anchor-name	--foo	
+::selection	position-anchor	auto	
+::selection	position-area	top	
+::selection	position-try-order	most-width	
+::selection	position-try-fallbacks	flip-block	
+::selection	position-visibility	always	
+::selection	view-transition-name	foo	
+::selection	view-transition-class	foo	
+::selection	page	foo	
+::selection	speak	none	
+::selection	text-decoration-inset	auto	auto
+::selection	column-height	10px	
+::selection	column-wrap	wrap	
+::selection	dynamic-range-limit	standard	
+::selection	reading-flow	flex-visual	
+::selection	reading-order	1	
+::selection	scroll-marker-group	before	
+::selection	scroll-initial-target	nearest	
+::selection	marker-end	url("a b.svg#m")	
+::selection	--x	inherit inherit	inherit inherit

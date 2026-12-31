@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<video id=v></video><script>
+prueba('pistas', () => { const t = v.addTextTrack('metadata', 'M'); t.addCue(new VTTCue(3, 4, 'b')); t.addCue(new VTTCue(1, 2, '<i>a</i>')); log(v.textTracks.length, v.textTracks[0] === t, t.mode, t.cues.length, t.cues[0].text, t.cues[0].getCueAsHTML().textContent); t.mode = 'disabled'; log(t.cues); });
+prueba('errores', () => { log(lanza(() => v.addTextTrack('nada')), lanza(() => v.textTracks[0].removeCue(new VTTCue(0, 1, '')))); });
+</script>

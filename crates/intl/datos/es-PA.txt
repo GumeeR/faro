@@ -1,0 +1,41 @@
+[currency]
+PAB	B/.|||balboas panameños|balboa panameño
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+period/format/abbreviated	mediodía|de la madrugada|de la mañana|||de la tarde||de la noche
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|MM/dd/y|MM/dd/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[interval]
+MMMEd	||E d 'de' MMM~ 'al' |E d '~al' ~de' MMM
+MMMd	||d 'de' MMM~ 'al' |d – d 'de' MMM
+yM	|MM/y~ – |=
+yMMM	|MMM 'de' y~ 'a' |MMM~–~ y
+yMMMEd	|E d 'de' MMM 'de' y~ 'al' |E d 'de' MMM '~al' ~de' y|E d '~al' ~de' MMM 'de' y
+yMMMd	|d 'de' MMM 'de' y~ 'al' |d 'de' MMM '~al' ~de' y|d – d 'de' MMM 'de' y
+[language]
+bho	bhojpuri
+eu	euskera
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+tn	setswana
+wo	wolof
+zgh	tamazight marroquí estándar
+[region]
+BA	Bosnia y Herzegovina
+TL	Timor-Leste
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[available]
+MEd	E, MM/dd
+Md	MM/dd
+yM	MM/y
+yMEd	E MM/dd/y
+yMd	MM/dd/y
+[place]
+clock	h
+plural	es
+region	PA

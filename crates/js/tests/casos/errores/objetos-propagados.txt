@@ -1,0 +1,60 @@
+{ ({ ...o })(); } → TypeError: {(intermediate value)} is not a function
+{ ({ a: 1, ...o })(); } → TypeError: {(intermediate value)(intermediate value)} is not a function
+{ ({ ...o, a: 1 })(); } → TypeError: {(intermediate value)(intermediate value)} is not a function
+{ ({ ...o, ...n })(); } → TypeError: {(intermediate value)(intermediate value)} is not a function
+{ [...{ ...o }]; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { ...o }; } → TypeError: {(intermediate value)} is not iterable
+{ const [a] = { a: 1, ...o }; } → TypeError: {(intermediate value)(intermediate value)} is not iterable
+{ ({ ...o }).x(); } → TypeError: {(intermediate value)}.x is not a function
+{ const { x: { } } = { ...o }; } → TypeError: Cannot destructure property 'x' of '{(intermediate value)}' as it is undefined.
+{ new { ...o }(); } → TypeError: {(intermediate value)} is not a constructor
+{ Object.fromEntries(null); } → TypeError: undefined is not iterable
+{ Object.fromEntries(undefined); } → TypeError: undefined is not iterable
+{ ({ get a() { return 1; } })(); } → TypeError: {(intermediate value)} is not a function
+{ ({ a() { } })(); } → TypeError: {(intermediate value)} is not a function
+{ ({ __proto__: null })(); } → TypeError: {(intermediate value)} is not a function
+{ ({ [n]: null })(); } → TypeError: {(intermediate value)} is not a function
+{ const [a] = `${n}` - 1; } → TypeError: number 4 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ (`${n}`)(); } → TypeError: n is not a function
+{ (`a${n}b${u}`)(); } → TypeError: nu is not a function
+{ (`a`)(); } → TypeError: "a" is not a function
+{ (u`a`)(); } → TypeError: u is not a function
+{ (() => 1)()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (class { }).x(); } → TypeError: (intermediate value).x is not a function
+{ (class { })(); } → TypeError: Class constructors cannot be invoked without 'new'
+{ [1, 2](); } → TypeError: [1,2] is not a function
+{ [, 1](); } → TypeError: [,1] is not a function
+{ [...o.q](); } → TypeError: o.q is not iterable
+{ [...[]](); } → TypeError: [(...[])] is not a function
+{ [1, ...[]](); } → TypeError: [1,(...[])] is not a function
+{ (n = 5)(); } → TypeError: n is not a function
+{ (n += 5)(); } → TypeError: n is not a function
+{ (o.p = 5)(); } → TypeError: o.p is not a function
+{ (n++)(); } → TypeError: (n++) is not a function
+{ (++o.p)(); } → TypeError: (++o.p) is not a function
+{ ([n] = [5])(); } → TypeError: [n] is not a function
+{ ({ p: n } = { p: 5 })(); } → TypeError: {(intermediate value)} is not a function
+{ (o?.p)(); } → TypeError: (intermediate value) is not a function
+{ (o?.zz)?.y.z(); } → undefined
+{ o?.p?.(); } → TypeError: o?.p is not a function
+{ o?.['p'](); } → TypeError: o?.p is not a function
+{ o?.[n](); } → TypeError: o?.[n] is not a function
+{ delete o.p(); } → TypeError: o.p is not a function
+{ void o.p(); } → TypeError: o.p is not a function
+{ (void o.p)(); } → TypeError: (void o.p) is not a function
+{ (typeof o.p)(); } → TypeError: (typeof o.p) is not a function
+{ (delete o.zz)(); } → TypeError: (delete o.zz) is not a function
+{ new (o.p)(); } → TypeError: o.p is not a constructor
+{ new o.p; } → TypeError: o.p is not a constructor
+{ new (n + 1)(); } → TypeError: (n + 1) is not a constructor
+{ (this)(); } → TypeError: this is not a function
+{ new this(); } → TypeError: this is not a constructor
+{ (5).x(); } → TypeError: 5.x is not a function
+{ 'a'.x(); } → TypeError: "a".x is not a function
+{ 'a'['x'](); } → TypeError: "a".x is not a function
+{ 'a'[0](); } → TypeError: "a"[0] is not a function
+{ `a`.x(); } → TypeError: "a".x is not a function
+{ true.x(); } → TypeError: true.x is not a function
+{ 5..x(); } → TypeError: 5.x is not a function
+{ [1].x(); } → TypeError: [1].x is not a function

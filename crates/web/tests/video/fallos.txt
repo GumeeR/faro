@@ -1,0 +1,19 @@
+— todo
+fuente mala nada.mp4
+fuente mala no-existe.mp4
+elige h264-delante.mp4 null
+4 true 3 0
+play NotSupportedError 9
+4 3
+se olvida null
+interrumpido AbortError 20
+recargado AbortError 20
+volumen IndexSizeError 1
+tiempo TypeError 
+velocidad NotSupportedError 9
+intervalo IndexSizeError 1
+con sonido NotAllowedError 0
+solo false
+da la vuelta false false true
+fuera true
+dibuja true

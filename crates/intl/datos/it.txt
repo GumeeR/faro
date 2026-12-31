@@ -1,0 +1,1456 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|~
+[patterns]
+arab	
+latn	#,##0.###|#,##0%|#,##0.00 ¤|#,##0.00 ¤
+[range]
+latn	{0}-{1}
+[compact]
+long/decimal	0 mila|mille;00 mila;=;0 milioni|0 milione;00 milioni;=;0 miliardi|0 miliardo;00 miliardi;=;0 mila miliardi|0 mille miliardi;00 mila miliardi;=
+short/currency	0K ¤;=;=;0 Mln ¤;=;=;0 Mld ¤;=;=;0 Bln ¤;=;=
+short/decimal	0K;=;=;0 Mln;=;=;0 Mld;=;=;0 Bln;=;=
+[number]
+minimum-grouping	2
+[currency]
+AED	||dirham degli Emirati Arabi Uniti|dirham degli EAU
+AFN	|؋|afghani
+ALL	|||lekë albanesi|lek albanese
+AMD	|֏||dram armeni|dram armeno
+ANG	|||fiorini delle Antille olandesi|fiorino delle Antille olandesi
+AOA	|Kz||kwanzas angolani|kwanza angolano
+ARS	|$||pesos argentini|peso argentino
+ATS	||scellino austriaco
+AUD	A$|$||dollari australiani|dollaro australiano
+AWG	|||fiorini di Aruba|fiorino di Aruba
+AZN	|₼||manat azeri|manat azero
+BAM	|KM||marchi convertibili della Bosnia-Herzegovina|marco convertibile della Bosnia-Herzegovina
+BBD	|$||dollari di Barbados|dollaro di Barbados
+BDT	|৳|taka bangladese|taka bengalesi|taka bengalese
+BGN	|||leva bulgari|lev bulgaro
+BHD	|||dinari del Bahrein|dinaro del Bahrein
+BIF	|||franchi del Burundi|franco del Burundi
+BMD	|$||dollari delle Bermuda|dollaro delle Bermuda
+BND	|$||dollari del Brunei|dollaro del Brunei
+BOB	|Bs||boliviani|boliviano
+BRL	|R$||real brasiliani|real brasiliano
+BSD	|$||dollari delle Bahamas|dollaro delle Bahamas
+BTN	|||ngultrum bhutanesi|ngultrum bhutanese
+BWP	|P|pula del Botswana
+BYN	|Br||rubli bielorussi|rublo bielorusso
+BZD	|$||dollari del Belize|dollaro del Belize
+CAD	CA$|$||dollari canadesi|dollaro canadese
+CDF	|||franchi congolesi|franco congolese
+CHF	|Fr.||franchi svizzeri|franco svizzero
+CLP	|$||pesos cileni|peso cileno
+CNY	CN¥|¥||yuan cinesi|yuan cinese
+COP	|$||pesos colombiani|peso colombiano
+CRC	|₡||colón costaricani|colón costaricano
+CUC	|$||pesos cubani convertibili|peso cubano convertibile
+CUP	|$||pesos cubani|peso cubano
+CVE	|||escudos capoverdiani|escudo capoverdiano
+CZK	|Kč||corone ceche|corona ceca
+DEM	||marco tedesco
+DJF	|||franchi di Gibuti|franco di Gibuti
+DKK	|kr||corone danesi|corona danese
+DOP	|$||pesos dominicani|peso dominicano
+DZD	|||dinari algerini|dinaro algerino
+EGP	|£E||sterline egiziane|sterlina egiziana
+ERN	|||nakfa eritrei|nakfa eritreo
+ESP	|₧|peseta spagnola
+ETB	|||birr etiopi|birr etiope
+EUR	€|€|euro
+FJD	|$||dollari delle Figi|dollaro delle Figi
+FKP	|£||sterline delle Falkland|sterlina delle Falkland
+FRF	||franco francese
+GBP	£|£||sterline britanniche|sterlina britannica
+GEL	|₾||lari georgiani|lari georgiano
+GHS	|GH₵||cedi ghanesi|cedi ghanese
+GIP	|£||sterline di Gibilterra|sterlina di Gibilterra
+GMD	|||dalasi gambiani|dalasi gambiano
+GNF	|FG||franchi della Guinea|franco della Guinea
+GTQ	|Q||quetzal guatemaltechi|quetzal guatemalteco
+GYD	|$||dollari della Guyana|dollaro della Guyana
+HKD	|$||dollari di Hong Kong|dollaro di Hong Kong
+HNL	|L||lempire honduregne|lempira honduregna
+HRK	|kn||kune croate|kuna croata
+HTG	|||gourde haitiani|gourde haitiano
+HUF	|Ft||fiorini ungheresi|fiorino ungherese
+IDR	|Rp||rupie indonesiane|rupia indonesiana
+ILS	₪|₪||nuovi sicli israeliani|nuovo siclo israeliano
+INR	|₹||rupie indiane|rupia indiana
+IQD	|||dinari iracheni|dinaro iracheno
+IRR	|||rial iraniani|rial iraniano
+ISK	|kr||corone islandesi|corona islandese
+ITL	||lira italiana|lire italiane
+JMD	|$||dollari giamaicani|dollaro giamaicano
+JOD	|||dinari giordani|dinaro giordano
+JPY	|¥||yen giapponesi|yen giapponese
+KES	|||scellini kenioti|scellino keniota
+KGS	|⃀||som kirghisi|som kirghiso
+KHR	|៛||riel cambogiani|riel cambogiano
+KMF	|CF||franchi comoriani|franco comoriano
+KPW	|₩||won nordcoreani|won nordcoreano
+KRW	|₩||won sudcoreani|won sudcoreano
+KWD	|||dinari kuwaitiani|dinaro kuwaitiano
+KYD	|$||dollari delle Isole Cayman|dollaro delle Isole Cayman
+KZT	|₸||tenge kazaki|tenge kazako
+LAK	|₭||kip laotiani|kip laotiano
+LBP	|L£||lire libanesi|lira libanese
+LKR	|Rs||rupie di Sri Lanka|rupia di Sri Lanka
+LRD	|$||dollari liberiani|dollaro liberiano
+LSL	|||maloti del Lesotho|loti del Lesotho
+LYD	|||dinari libici|dinaro libico
+MAD	|||dirham marocchini|dirham marocchino
+MDL	|||lei moldavi|leu moldavo
+MGA	|Ar||ariary malgasci|ariary malgascio
+MKD	|||dinari macedoni|dinaro macedone
+MMK	|K|kyat di Myanmar
+MNT	|₮||tugrik mongoli|tugrik mongolo
+MOP	|||patacas di Macao|pataca di Macao
+MRU	||ouguiya della Mauritania
+MUR	|Rs||rupie mauriziane|rupia mauriziana
+MVR	||rufiyaa delle Maldive
+MWK	|||kwacha malawiani|kwacha malawiano
+MXN	|$||pesos messicani|peso messicano
+MYR	|RM||ringgit malesi|ringgit malese
+MZN	|||metical mozambicani|metical mozambicano
+NAD	|$||dollari namibiani|dollaro namibiano
+NGN	|₦||naire nigeriane|naira nigeriana
+NIO	|C$||córdoba nicaraguensi|córdoba nicaraguense
+NOK	|NKr||corone norvegesi|corona norvegese
+NPR	|Rs||rupie nepalesi|rupia nepalese
+NZD	NZ$|$||dollari neozelandesi|dollaro neozelandese
+OMR	|||rial omaniti|rial omanita
+PAB	|||balboa panamensi|balboa panamense
+PEN	|||sol peruviani|sol peruviano
+PGK	|||kina papuane|kina papuana
+PHP	₱|₱||pesos filippini|peso filippino
+PKR	|Rs||rupie pakistane|rupia pakistana
+PLN	|zł||zloty polacchi|zloty polacco
+PTE	||escudo portoghese
+PYG	|₲||guaraní paraguayani|guaraní paraguayano
+QAR	|||rial qatariani|rial qatariano
+RON	|lei||lei rumeni|leu rumeno
+RSD	|||dinara serbi|dinaro serbo
+RUB	|₽||rubli russi|rublo russo
+RWF	|RF||franchi ruandesi|franco ruandese
+SAR	|||riyal sauditi|riyal saudita
+SBD	|$||dollari delle Isole Salomone|dollaro delle Isole Salomone
+SCR	|||rupie delle Seychelles|rupia delle Seychelles
+SDG	|||sterline sudanesi|sterlina sudanese
+SEK	|kr||corone svedesi|corona svedese
+SGD	|$||dollari di Singapore|dollaro di Singapore
+SHP	|£||sterline di Sant’Elena|sterlina di Sant’Elena
+SLE	|||leoni della Sierra Leone|leone della Sierra Leone
+SLL	|||leoni della Sierra Leone (1964–2022)|leone della Sierra Leone (1964–2022)
+SOS	|||scellini somali|scellino somalo
+SRD	|$||dollari del Suriname|dollaro del Suriname
+SSP	|£||sterline sud-sudanesi|sterlina sud-sudanese
+STN	|Db|dobra di Sao Tomé e Príncipe
+SVC	||colón salvadoregno
+SYP	|£||lire siriane|lira siriana
+SZL	|||emalangeni|lilangeni
+THB	฿|฿||baht thailandesi|baht thailandese
+TJS	|||somoni tagiki|somoni tagiko
+TMT	|||manat turkmeni|manat turkmeno
+TND	|||dinari tunisini|dinaro tunisino
+TOP	|T$||paʻanga tongani|paʻanga tongano
+TRY	|₺||lire turche|lira turca
+TTD	|$||dollari di Trinidad e Tobago|dollaro di Trinidad e Tobago
+TWD	|NT$||nuovi dollari taiwanesi|nuovo dollaro taiwanese
+TZS	|||scellini della Tanzania|scellino della Tanzania
+UAH	|₴||grivnie ucraine|grivnia ucraina
+UGX	|||scellini ugandesi|scellino ugandese
+USD	|$||dollari statunitensi|dollaro statunitense
+UYU	|$||pesos uruguayani|peso uruguayano
+UZS	|||sum uzbechi|sum uzbeco
+VEF	|Bs||bolívares venezuelani (2008–2018)|bolívar venezuelano (2008–2018)
+VES	|||bolívares venezuelani|bolívar venezuelano
+VND	|₫||dong vietnamiti|dong vietnamita
+VUV	||vatu di Vanuatu
+WST	|||tala samoani|tala samoano
+XAF	FCFA|||franchi CFA BEAC|franco CFA BEAC
+XCD	EC$|$||dollari dei Caraibi orientali|dollaro dei Caraibi orientali
+XCG	Cf|||fiorini caraibici|fiorino caraibico
+XDR	||diritti speciali di incasso
+XOF	F CFA|||franchi CFA BCEAO|franco CFA BCEAO
+XPF	CFPF|||franchi CFP|franco CFP
+XXX	¤||valuta sconosciuta|(valute sconosciute)|(valuta sconosciuta)
+YER	||riyal yemenita|rial yemeniti|rial yemenita
+ZAR	|R||rand sudafricani|rand sudafricano
+ZMW	|ZK||kwacha zambiani|kwacha zambiano
+ZWG	||Zimbabwe Gold
+ZWL	||dollaro zimbabwiano (2009)
+[currency-pattern]
+ITL	¤ #,##0.00|,|.
+[unit]
+acre/long	|{0} acri|{0} acro
+acre/narrow	|{0}ac
+acre/short	|{0} ac
+bit/narrow	|{0}bit
+byte/narrow	|{0}B
+celsius/long	|{0} gradi Celsius|{0} grado Celsius
+celsius/narrow	|{0}°C
+celsius/short	|{0} °C
+centimeter/long	{0} per centimetro|{0} centimetri|{0} centimetro
+centimeter/narrow	{0}/cm|{0}cm
+centimeter/short	{0}/cm|{0} cm
+day/long	{0} al giorno|{0} giorni|{0} giorno
+day/narrow	{0}/g|{0}gg|{0}g
+day/short	{0}/giorno|{0} giorni|{0} giorno
+degree/long	|{0} gradi|{0} grado
+degree/short	|{0}°
+fahrenheit/long	|{0} gradi Fahrenheit|{0} grado Fahrenheit
+fahrenheit/narrow	|{0}°F
+fahrenheit/short	|{0} °F
+fluid-ounce/long	|{0} once liquide|{0} oncia liquida
+fluid-ounce/narrow	|{0}fl oz
+fluid-ounce/short	|{0} fl oz
+foot/long	{0} per piede|{0} piedi|{0} piede
+foot/narrow	{0}/ft|{0}ft
+foot/short	{0}/ft|{0} ft
+gallon/long	{0} per gallone|{0} galloni|{0} gallone
+gallon/narrow	{0}/gal|{0}gal
+gallon/short	{0}/gal|{0} gal
+gigabit/long	|{0} gigabit
+gigabit/narrow	|{0}Gb
+gigabit/short	|{0} Gb
+gigabyte/long	|{0} gigabyte
+gigabyte/narrow	|{0}GB
+gigabyte/short	|{0} GB
+gram/long	{0} per grammo|{0} grammi|{0} grammo
+gram/narrow	{0}/g|{0}g
+gram/short	{0}/g|{0} g
+hectare/long	|{0} ettari|{0} ettaro
+hectare/narrow	|{0}ha
+hectare/short	|{0} ha
+hour/long	{0} all’ora|{0} ore|{0} ora
+hour/narrow	{0}/h|{0}h
+hour/short	{0}/h|{0} h
+inch/long	{0} per pollice|{0} pollici|{0} pollice
+inch/narrow	{0}/in|{0}″
+inch/short	{0}/in|{0} in
+kilobit/long	|{0} kilobit
+kilobit/narrow	|{0}kb
+kilobit/short	|{0} kb
+kilobyte/long	|{0} kilobyte
+kilobyte/narrow	|{0}kB
+kilobyte/short	|{0} kB
+kilogram/long	{0} per chilogrammo|{0} chilogrammi|{0} chilogrammo
+kilogram/narrow	{0}/kg|{0}kg
+kilogram/short	{0}/kg|{0} kg
+kilometer-per-hour/long	|{0} chilometri orari|{0} chilometro orario
+kilometer-per-hour/narrow	|{0}km/h
+kilometer-per-hour/short	|{0} km/h
+kilometer/long	{0} per chilometro|{0} chilometri|{0} chilometro
+kilometer/narrow	{0}/km|{0}km
+kilometer/short	{0}/km|{0} km
+liter-per-kilometer/long	|{0} litri per chilometro|{0} litro per chilometro
+liter-per-kilometer/narrow	|{0}L/km
+liter-per-kilometer/short	|{0} L/km
+liter/long	{0} per litro|{0} litri|{0} litro
+liter/narrow	{0}/l|{0}l
+liter/short	{0}/l|{0} l
+megabit/long	|{0} megabit
+megabit/narrow	|{0}Mb
+megabit/short	|{0} Mb
+megabyte/long	|{0} megabyte
+megabyte/narrow	|{0}MB
+megabyte/short	|{0} MB
+meter-per-second/long	|{0} metri al secondo|{0} metro al secondo
+meter-per-second/narrow	|{0}m/s
+meter-per-second/short	|{0} m/s
+meter/long	{0} per metro|{0} metri|{0} metro
+meter/narrow	{0}/m|{0}m
+meter/short	{0}/m|{0} m
+microsecond/long	|{0} microsecondi|{0} microsecondo
+microsecond/narrow	|{0}μs
+microsecond/short	|{0} μs
+mile-per-gallon/long	|{0} miglia per gallone|{0} miglio per gallone
+mile-per-gallon/narrow	|{0}mpg
+mile-per-gallon/short	|{0} mpg
+mile-per-hour/long	|{0} miglia all’ora|{0} miglio all’ora
+mile-per-hour/narrow	|{0}mi/h
+mile-per-hour/short	|{0} mi/h
+mile-scandinavian/long	|{0} miglia scandinave|{0} miglio scandinavo
+mile-scandinavian/narrow	|{0}smi
+mile-scandinavian/short	|{0} smi
+mile/long	|{0} miglia|{0} miglio
+mile/narrow	|{0}mi
+mile/short	|{0} mi
+milliliter/long	|{0} millilitri|{0} millilitro
+milliliter/narrow	|{0}ml
+milliliter/short	|{0} ml
+millimeter/long	|{0} millimetri|{0} millimetro
+millimeter/narrow	|{0}mm
+millimeter/short	|{0} mm
+millisecond/long	|{0} millisecondi|{0} millisecondo
+millisecond/narrow	|{0}ms
+millisecond/short	|{0} ms
+minute/long	{0} al minuto|{0} minuti|{0} minuto
+minute/narrow	{0}/min|{0}min
+minute/short	{0}/min|{0} min
+month/long	{0} al mese|{0} mesi|{0} mese
+month/short	{0}/mese|{0} mesi|{0} mese
+nanosecond/long	|{0} nanosecondi|{0} nanosecondo
+nanosecond/narrow	|{0}ns
+nanosecond/short	|{0} ns
+ounce/long	{0} per oncia|{0} once|{0} oncia
+ounce/narrow	{0}/oz|{0}oz
+ounce/short	{0}/oz|{0} oz
+per/long	{0} al {1}
+per/short	{0}/{1}
+percent/long	|{0} percento
+percent/short	|{0}%
+petabyte/long	|{0} petabyte
+petabyte/narrow	|{0}PB
+petabyte/short	|{0} PB
+pound/long	{0} per libbra|{0} libbre|{0} libbra
+pound/narrow	{0}/lb|{0}lb
+pound/short	{0}/lb|{0} lb
+second/long	{0} al secondo|{0} secondi|{0} secondo
+second/narrow	{0}/s|{0}s
+second/short	{0}/s|{0} s
+stone/long	|{0} stone
+stone/narrow	|{0}st
+stone/short	|{0} st
+terabit/long	|{0} terabit
+terabit/narrow	|{0}Tb
+terabit/short	|{0} Tb
+terabyte/long	|{0} terabyte
+terabyte/narrow	|{0}TB
+terabyte/short	|{0} TB
+week/long	{0} alla settimana|{0} settimane|{0} settimana
+week/narrow	{0}/sett.|{0}sett.
+week/short	{0}/settimana|{0} sett.
+yard/long	|{0} iarde|{0} iarda
+yard/narrow	|{0}yd
+yard/short	|{0} yd
+year/long	{0} all’anno|{0} anni|{0} anno
+year/narrow	{0}/anno|{0}anni|{0}anno
+year/short	{0}/anno|{0} anni|{0} anno
+[calendar]
+ampm/narrow	m.|p.
+at-time	{1} 'alle' 'ore' {0}|{1} 'alle' 'ore' {0}|{1}, {0}|{1}, {0}
+day-periods	777777111111333333555555|x
+day/format/abbreviated	dom|lun|mar|mer|gio|ven|sab
+day/format/narrow	D|L|M|M|G|V|S
+day/format/wide	domenica|lunedì|martedì|mercoledì|giovedì|venerdì|sabato
+day/stand-alone/abbreviated	dom|lun|mar|mer|gio|ven|sab
+day/stand-alone/narrow	D|L|M|M|G|V|S
+day/stand-alone/wide	domenica|lunedì|martedì|mercoledì|giovedì|venerdì|sabato
+era/abbreviated	a.C.|d.C.
+era/narrow	aC|dC
+era/wide	avanti Cristo|dopo Cristo
+month/format/abbreviated	gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic
+month/format/narrow	G|F|M|A|M|G|L|A|S|O|N|D
+month/format/wide	gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre
+month/stand-alone/abbreviated	gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic
+month/stand-alone/narrow	G|F|M|A|M|G|L|A|S|O|N|D
+month/stand-alone/wide	gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre
+period/format/abbreviated	mezzogiorno|di mattina||di pomeriggio||di sera||di notte
+period/format/wide	mezzogiorno|di mattina||del pomeriggio||di sera||di notte
+period/stand-alone/abbreviated	|mattina||pomeriggio||sera||notte
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE d MMMM y|d MMMM y|d MMM y|dd/MM/yy|{1}, {0}|{1} {0}|{1} {0}|{1}, {0}|{1}, {0}
+[append]
+Era	{0} {1}
+[field]
+day/long	giorno
+day/short	g.
+dayperiod/long	AM/PM
+era/long	era
+hour/long	ora
+hour/short	h
+minute/long	minuto
+minute/short	min
+month/long	mese
+quarter/long	trimestre
+quarter/short	trim.
+second/long	secondo
+second/short	s
+week/long	settimana
+week/short	sett.
+weekday/long	giorno della settimana
+weekday/narrow	giorno sett.
+weekday/short	giorno settimana
+year/long	anno
+zone/long	fuso orario
+zone/short	fuso
+[interval]
+Bh	||||h B~ – ||h – h B
+Bhm	||||h:mm B~ – ||h:mm~ – ~ B||=
+Gy	y G~ – |y – y G
+GyM	MM/y GGGGG~ – |MM/y~ – ~ GGGGG|=
+GyMEd	E dd/MM/y GGGGG~ – |E dd/MM/y~ – ~ GGGGG|=|=
+GyMMM	MMM y G~ – |MMM y~ – ~ G|MMM~ – ~ y G
+GyMMMEd	E d MMM y G~ – |E d MMM y~ – ~ G|E d MMM~ – ~ y G|=
+GyMMMd	d MMM y G~ – |d MMM y~ – ~ G|d MMM~ – ~ y G|d – d MMM y G
+GyMd	dd/MM/y GGGGG~ – |dd/MM/y~ – ~ GGGGG|=|=
+M	||M–M
+MEd	||E dd/MM~ – |=
+MMM	||MMM~–
+MMMEd	||E dd MMM~ – |E dd~ – ~ MMM
+MMMMd	||d MMMM~ – |d–d MMMM
+MMMd	||dd MMM~ – |dd–dd MMM
+Md	||dd/MM~ – |=
+hm	|||||h:mm a~ – |h:mm~–~ a||=
+hmv	|||||h:mm a~ – ~ v|h:mm~–~ a v||=
+yM	|MM/y~ – |=
+yMEd	|E dd/MM/y~ – |=|=
+yMMM	|MMM y~ – |MMM~–~ y
+yMMMEd	|E d MMM y~ – |E d MMM~ – ~ y|E d~ – ~ MMM y
+yMMMM	|MMMM y~ – |MMMM~–~ y
+yMMMd	|dd MMM y~ – |dd MMM~ – ~ y|dd–dd MMM y
+yMd	|dd/MM/y~ – |=|=
+[relative]
+day/auto/long	l’altro ieri|ieri|oggi|domani|dopodomani
+day/future/long	tra {0} giorni|tra {0} giorno
+day/future/short	tra {0} gg|tra {0} g
+day/past/long	{0} giorni fa|{0} giorno fa
+day/past/short	{0} gg fa|{0} g fa
+hour/auto/long	||quest’ora
+hour/future/long	tra {0} ore|tra {0} ora
+hour/future/short	tra {0} h
+hour/past/long	{0} ore fa|{0} ora fa
+hour/past/short	{0} h fa
+minute/auto/long	||questo minuto
+minute/future/long	tra {0} minuti|tra {0} minuto
+minute/future/short	tra {0} min
+minute/past/long	{0} minuti fa|{0} minuto fa
+minute/past/short	{0} min fa
+month/auto/long	|mese scorso|questo mese|mese prossimo
+month/future/long	tra {0} mesi|tra {0} mese
+month/past/long	{0} mesi fa|{0} mese fa
+quarter/auto/long	|trimestre scorso|questo trimestre|trimestre prossimo
+quarter/auto/short	|trim. scorso|questo trim.|trim. prossimo
+quarter/future/long	tra {0} trimestri|tra {0} trimestre
+quarter/future/short	tra {0} trim.
+quarter/past/long	{0} trimestri fa|{0} trimestre fa
+quarter/past/short	{0} trim. fa
+second/auto/long	||ora
+second/future/long	tra {0} secondi|tra {0} secondo
+second/future/narrow	tra {0} s
+second/future/short	tra {0} sec.
+second/past/long	{0} secondi fa|{0} secondo fa
+second/past/narrow	{0} s fa
+second/past/short	{0} sec. fa
+week/auto/long	|settimana scorsa|questa settimana|settimana prossima
+week/auto/short	|sett. scorsa|questa sett.|sett. prossima
+week/future/long	tra {0} settimane|tra {0} settimana
+week/future/short	tra {0} sett.
+week/past/long	{0} settimane fa|{0} settimana fa
+week/past/short	{0} sett. fa
+year/auto/long	|anno scorso|quest’anno|anno prossimo
+year/future/long	tra {0} anni|tra {0} anno
+year/past/long	{0} anni fa|{0} anno fa
+[list]
+conjunction/long	{0} e {1}|{0}, {1}|{0}, {1}|{0} e {1}
+disjunction/long	{0} o {1}|{0}, {1}|{0}, {1}|{0} o {1}
+unit/long	{0} e {1}|{0}, {1}|{0}, {1}|{0} e {1}
+unit/narrow	{0} {1}|{0} {1}|{0} {1}|{0} {1}
+[city]
+Africa/Addis_Ababa	Addis Abeba
+Africa/Algiers	Algeri
+Africa/Cairo	Il Cairo
+Africa/Djibouti	Gibuti
+Africa/El_Aaiun	El Ayun
+Africa/Juba	Giuba
+Africa/Khartoum	Khartum
+Africa/Mogadishu	Mogadiscio
+Africa/Tunis	Tunisi
+America/Cayenne	Caienna
+America/Guadeloupe	Guadalupa
+America/Havana	L’Avana
+America/Jamaica	Giamaica
+America/Martinique	Martinica
+America/Mexico_City	Città del Messico
+America/North_Dakota/Beulah	Beulah, Dakota del nord
+America/North_Dakota/Center	Center, Dakota del nord
+America/North_Dakota/New_Salem	New Salem, Dakota del nord
+America/Puerto_Rico	Portorico
+America/Sao_Paulo	San Paolo
+America/St_Barthelemy	Saint-Barthélemy
+America/St_Lucia	Santa Lucia
+America/St_Thomas	Saint Thomas
+America/St_Vincent	Saint Vincent
+Asia/Anadyr	Anadyr’
+Asia/Aqtobe	Aqtöbe
+Asia/Bahrain	Bahrein
+Asia/Calcutta	
+Asia/Chita	Čita
+Asia/Damascus	Damasco
+Asia/Dhaka	Dacca
+Asia/Famagusta	Famagosta
+Asia/Jakarta	Giacarta
+Asia/Jerusalem	Gerusalemme
+Asia/Khandyga	Chandyga
+Asia/Krasnoyarsk	Krasnojarsk
+Asia/Muscat	Mascate
+Asia/Novokuznetsk	Novokuzneck
+Asia/Rangoon	
+Asia/Riyadh	Riyad
+Asia/Sakhalin	Sachalin
+Asia/Samarkand	Samarcanda
+Asia/Seoul	Seul
+Asia/Tehran	Teheran
+Asia/Ulaanbaatar	Ulan Bator
+Asia/Ust-Nera	Ust’-Nera
+Asia/Yakutsk	Jakutsk
+Asia/Yekaterinburg	Ekaterinburg
+Atlantic/Azores	Azzorre
+Atlantic/Canary	Canarie
+Atlantic/Cape_Verde	Capo Verde
+Atlantic/Faeroe	Isole Fær Øer
+Atlantic/Reykjavik	Reykjavík
+Atlantic/South_Georgia	Georgia del Sud
+Atlantic/St_Helena	Sant’Elena
+Etc/Unknown	Città sconosciuta
+Europe/Athens	Atene
+Europe/Belgrade	Belgrado
+Europe/Berlin	Berlino
+Europe/Brussels	Bruxelles
+Europe/Bucharest	Bucarest
+Europe/Copenhagen	Copenaghen
+Europe/Dublin	Dublino
+Europe/Gibraltar	Gibilterra
+Europe/Isle_of_Man	Isola di Man
+Europe/Kiev	
+Europe/Lisbon	Lisbona
+Europe/Ljubljana	Lubiana
+Europe/London	Londra
+Europe/Luxembourg	Lussemburgo
+Europe/Moscow	Mosca
+Europe/Paris	Parigi
+Europe/Prague	Praga
+Europe/Rome	Roma
+Europe/Simferopol	Sinferopoli
+Europe/Stockholm	Stoccolma
+Europe/Vatican	Città del Vaticano
+Europe/Warsaw	Varsavia
+Europe/Zagreb	Zagabria
+Europe/Zurich	Zurigo
+Indian/Comoro	Comore
+Indian/Maldives	Maldive
+Indian/Reunion	La Riunione
+Pacific/Easter	Pasqua
+Pacific/Fiji	Figi
+Pacific/Marquesas	Marchesi
+[zone]
+Etc/UTC	|Tempo coordinato universale|||UTC
+[metazone]
+Acre	Ora __dell’Acre|standard |legale 
+Afghanistan	|Ora dell’Afghanistan
+Africa_Central	|Ora dell’Africa centrale
+Africa_Eastern	|Ora dell’Africa orientale
+Africa_Southern	|Ora dell’Africa meridionale
+Africa_Western	|Ora dell’Africa occidentale
+Alaska	Ora __dell’Alaska|standard |legale 
+Amazon	Ora __dell’Amazzonia|standard |legale 
+America_Central	Ora __centrale USA|standard |legale 
+America_Eastern	Ora __orientale USA|standard |legale 
+America_Mountain	Ora __Montagne Rocciose USA|standard |legale 
+America_Pacific	Ora __del Pacifico USA|standard |legale 
+Anadyr	Ora __di Anadyr|standard |legale 
+Apia	Ora __delle Samoa occidentali|standard |legale 
+Arabian	Ora __araba|standard |legale 
+Argentina	Ora __dell’Argentina|standard |legale 
+Argentina_Western	Ora __dell’Argentina occidentale|standard |legale 
+Armenia	Ora __dell’Armenia|standard |legale 
+Atlantic	Ora __dell’Atlantico|standard |legale 
+Australia_Central	Ora __dell’Australia centrale|standard |legale 
+Australia_CentralWestern	Ora __dell’Australia centroccidentale|standard |legale 
+Australia_Eastern	Ora __dell’Australia orientale|standard |legale 
+Australia_Western	Ora __dell’Australia occidentale|standard |legale 
+Azerbaijan	Ora __dell’Azerbaigian|standard |legale 
+Azores	Ora __delle Azzorre|standard |legale 
+Bangladesh	Ora __del Bangladesh|standard |legale 
+Bhutan	|Ora del Bhutan
+Bolivia	|Ora della Bolivia
+Brasilia	Ora __di Brasilia|standard |legale 
+British	Ora del Regno Unito||Ora legale del Regno Unito
+Brunei	|Ora del Brunei Darussalam
+Cape_Verde	Ora __di Capo Verde|standard |legale 
+Chamorro	|Ora di Chamorro
+Chatham	Ora __delle Chatham|standard |legale 
+Chile	Ora __del Cile|standard |legale 
+China	Ora __della Cina|standard |legale 
+Christmas	|Ora dell’Isola Christmas
+Cocos	|Ora delle Isole Cocos
+Colombia	Ora __della Colombia|standard |legale 
+Cook	Ora __delle isole Cook|standard |legale media 
+Cuba	Ora __di Cuba|standard |legale 
+Davis	|Ora di Davis
+DumontDUrville	|Ora di Dumont-d’Urville
+East_Timor	|Ora di Timor Est
+Easter	Ora __dell’Isola di Pasqua|standard |legale 
+Ecuador	|Ora dell’Ecuador
+Europe_Central	Ora __dell’Europa centrale|standard |legale |CET|CET|CEST
+Europe_Eastern	Ora __dell’Europa orientale|standard |legale |EET|EET|EEST
+Europe_Further_Eastern	|Ora dell’Europa orientale (Kaliningrad)
+Europe_Western	Ora __dell’Europa occidentale|standard |legale |WET|WET|WEST
+Falkland	Ora __delle Isole Falkland|standard |legale 
+Fiji	Ora __delle Figi|standard |legale 
+French_Guiana	|Ora della Guiana francese
+French_Southern	|Ora delle Terre australi e antartiche francesi
+GMT	|Ora del meridiano di Greenwich
+Galapagos	|Ora delle Galapagos
+Gambier	|Ora di Gambier
+Georgia	Ora __della Georgia|standard |legale 
+Gilbert_Islands	|Ora delle isole Gilbert
+Greenland	Ora __della Groenlandia|standard |legale 
+Greenland_Eastern	Ora __della Groenlandia orientale|standard |legale 
+Greenland_Western	Ora __della Groenlandia occidentale|standard |legale 
+Gulf	|Ora del Golfo
+Guyana	|Ora della Guyana
+Hawaii	|Ora standard delle Hawaii
+Hawaii_Aleutian	Ora _delle i_sole Hawaii-Aleutine|standard delle I|legale delle I
+Hong_Kong	Ora __di Hong Kong|standard |legale 
+Hovd	Ora __di Hovd|standard |legale 
+India	|Ora standard dell’India
+Indian_Ocean	|Ora dell’Oceano Indiano
+Indochina	|Ora dell’Indocina
+Indonesia_Central	|Ora dell’Indonesia centrale
+Indonesia_Eastern	|Ora dell’Indonesia orientale
+Indonesia_Western	|Ora dell’Indonesia occidentale
+Iran	Ora __dell’Iran|standard |legale 
+Irish	Ora dell’Irlanda||Ora legale dell’Irlanda
+Irkutsk	Ora __di Irkutsk|standard |legale 
+Israel	Ora __di Israele|standard |legale 
+Japan	Ora __del Giappone|standard |legale 
+Kamchatka	Ora __della Kamchatka|standard |legale 
+Kazakhstan	|Ora del Kazakistan
+Kazakhstan_Eastern	|Ora del Kazakistan orientale
+Kazakhstan_Western	|Ora del Kazakistan occidentale
+Korea	Ora __coreana|standard |legale 
+Kosrae	|Ora del Kosrae
+Krasnoyarsk	Ora __di Krasnoyarsk|standard |legale 
+Kyrgystan	|Ora del Kirghizistan
+Line_Islands	|Ora delle Sporadi equatoriali
+Lord_Howe	Ora __di Lord Howe|standard |legale 
+Magadan	Ora __di Magadan|standard |legale 
+Malaysia	|Ora della Malesia
+Maldives	|Ora delle Maldive
+Marquesas	|Ora delle Marchesi
+Marshall_Islands	|Ora delle Isole Marshall
+Mauritius	Ora __delle Mauritius|standard |legale 
+Mawson	|Ora di Mawson
+Mexico_Pacific	Ora __del Pacifico (Messico)|standard |legale 
+Mongolia	Ora __di Ulan Bator|standard |legale 
+Moscow	Ora __di Mosca|standard |legale 
+Myanmar	|Ora della Birmania
+Nauru	|Ora di Nauru
+Nepal	|Ora del Nepal
+New_Caledonia	Ora __della Nuova Caledonia|standard |legale 
+New_Zealand	Ora __della Nuova Zelanda|standard |legale 
+Newfoundland	Ora __di Terranova|standard |legale 
+Niue	|Ora di Niue
+Norfolk	Ora __delle Isole Norfolk|standard |legale 
+Noronha	Ora __di Fernando de Noronha|standard |legale 
+Novosibirsk	Ora __di Novosibirsk|standard |legale 
+Omsk	Ora __di Omsk|standard |legale 
+Pakistan	Ora __del Pakistan|standard |legale 
+Palau	|Ora di Palau
+Papua_New_Guinea	|Ora della Papua Nuova Guinea
+Paraguay	Ora __del Paraguay|standard |legale 
+Peru	Ora __del Perù|standard |legale 
+Philippines	Ora __delle Filippine|standard |legale 
+Phoenix_Islands	|Ora delle Isole della Fenice
+Pierre_Miquelon	Ora __di Saint-Pierre e Miquelon|standard |legale 
+Pitcairn	|Ora delle Pitcairn
+Ponape	|Ora di Pohnpei
+Pyongyang	|Ora di Pyongyang
+Reunion	|Ora di Riunione
+Rothera	|Ora di Rothera
+Sakhalin	Ora __di Sakhalin|standard |legale 
+Samara	Ora __di Samara|standard |legale 
+Samoa	|Ora standard di Samoa
+Seychelles	|Ora delle Seychelles
+Singapore	|Ora di Singapore
+Solomon	|Ora delle Isole Salomone
+South_Georgia	|Ora della Georgia del Sud
+Suriname	|Ora del Suriname
+Syowa	|Ora di Syowa
+Tahiti	|Ora di Tahiti
+Taipei	Ora __di Taipei|standard |legale 
+Tajikistan	|Ora del Tagikistan
+Tokelau	|Ora di Tokelau
+Tonga	Ora __di Tonga|standard |legale 
+Truk	|Ora del Chuuk
+Turkey	Ora __della Turchia|standard |legale 
+Turkmenistan	Ora __del Turkmenistan|standard |legale 
+Tuvalu	|Ora di Tuvalu
+Uruguay	Ora __dell’Uruguay|standard |legale 
+Urumqi	|Ora di Ürümqi
+Uzbekistan	Ora __dell’Uzbekistan|standard |legale 
+Vanuatu	Ora __del Vanuatu|standard |legale 
+Venezuela	|Ora del Venezuela
+Vladivostok	Ora __di Vladivostok|standard |legale 
+Volgograd	Ora __di Volgograd|standard |legale 
+Vostok	|Ora di Vostok
+Wake	|Ora dell’Isola di Wake
+Wallis	|Ora di Wallis e Futuna
+Yakutsk	Ora __di Yakutsk|standard |legale 
+Yekaterinburg	Ora __di Ekaterinburg|standard |legale 
+Yukon	|Ora dello Yukon
+[zone-pattern]
+regionFormat	Ora {0}
+regionFormatDaylight	Ora legale: {0}
+regionFormatStandard	Ora standard: {0}
+[language]
+aa	afar
+ab	abcaso
+ae	avestan
+af	afrikaans
+agq	aghem
+ak	akan
+akk	accado
+am	amarico
+an	aragonese
+ang	inglese antico
+ar	arabo
+ar-001	arabo moderno standard
+arn	mapudungun
+ars	arabo najd
+as	assamese
+asa	asu
+ast	asturiano
+av	avaro
+ay	aymara
+az	azerbaigiano
+ba	baschiro
+ban	balinese
+bas	basa
+be	bielorusso
+bem	wemba
+bez	bena
+bg	bulgaro
+bgc	haryanvi
+bho	bhojpuri
+bi	bislama
+blo	anii
+bm	bambara
+bn	bengalese
+bo	tibetano
+br	bretone
+brx	bodo
+bs	bosniaco
+bua	buriat
+ca	catalano
+ccp	chakma
+ce	ceceno
+ceb	cebuano
+cgg	chiga
+ch	chamorro
+chr	cherokee
+ckb	curdo centrale
+co	corso
+cr	cree
+cs	ceco
+csw	cree delle paludi
+cu	slavo ecclesiastico
+cv	ciuvascio
+cy	gallese
+da	danese
+dav	taita
+de	tedesco
+de-AT	tedesco austriaco
+de-CH	alto tedesco svizzero
+dje	zarma
+doi	dogri
+dsb	basso sorabo
+dua	duala
+dv	divehi
+dyo	jola-fony
+dz	dzongkha
+ebu	embu
+ee	ewe
+egy	egiziano antico
+el	greco
+en	inglese
+en-AU	inglese australiano
+en-CA	inglese canadese
+en-GB	inglese britannico
+en-US	inglese americano
+enm	inglese medio
+eo	esperanto
+es	spagnolo
+es-419	spagnolo latinoamericano
+es-ES	spagnolo europeo
+es-MX	spagnolo messicano
+et	estone
+eu	basco
+ewo	ewondo
+fa	persiano
+fa-AF	dari
+ff	fulah
+fi	finlandese
+fil	filippino
+fj	figiano
+fo	faroese
+fr	francese
+fr-CA	francese canadese
+fr-CH	francese svizzero
+fro	francese antico
+fur	friulano
+fy	frisone occidentale
+ga	irlandese
+gaa	ga
+gd	gaelico scozzese
+gl	galiziano
+gn	guaraní
+got	gotico
+grc	greco antico
+gsw	tedesco svizzero
+gu	gujarati
+guz	gusii
+gv	mannese
+ha	hausa
+hak	hakka
+haw	hawaiano
+he	ebraico
+hi	hindi
+ho	hiri motu
+hr	croato
+hsb	alto sorabo
+ht	creolo haitiano
+hu	ungherese
+hy	armeno
+hz	herero
+ia	interlingua
+id	indonesiano
+ie	interlingue
+ig	igbo
+ii	sichuan yi
+ik	inupiak
+ilo	ilocano
+io	ido
+is	islandese
+it	italiano
+iu	inuktitut
+ja	giapponese
+jbo	lojban
+jgo	ngamambo
+jmc	machame
+jv	giavanese
+ka	georgiano
+kab	cabilo
+kam	kamba
+kde	makonde
+kea	capoverdiano
+kg	kongo
+kgp	kaingang
+khq	koyra chiini
+ki	kikuyu
+kj	kuanyama
+kk	kazako
+kkj	kako
+kl	groenlandese
+kln	kalenjin
+km	khmer
+kn	kannada
+ko	coreano
+kok	konkani
+kr	kanuri
+ks	kashmiri
+ksb	shambala
+ksf	bafia
+ksh	coloniese
+ku	curdo
+kv	komi
+kw	cornico
+kxv	kuvi
+ky	kirghiso
+la	latino
+lag	langi
+lb	lussemburghese
+lg	ganda
+li	limburghese
+lij	ligure
+lkt	lakota
+lmo	lombardo
+ln	lingala
+lo	lao
+lrc	luri settentrionale
+lt	lituano
+lu	luba-katanga
+luy	luyia
+lv	lettone
+mad	madurese
+mai	maithili
+mas	masai
+mer	meru
+mfe	creolo mauriziano
+mg	malgascio
+mgh	makhuwa-meetto
+mgo	meta’
+mh	marshallese
+mi	maori
+min	menangkabau
+mk	macedone
+ml	malayalam
+mn	mongolo
+mni	manipuri
+mr	marathi
+ms	malese
+mt	maltese
+mua	mundang
+mul	multilingua
+my	birmano
+mzn	mazandarani
+na	nauru
+nan	min nan
+naq	nama
+nb	norvegese bokmål
+nd	ndebele del nord
+nds	basso tedesco
+nds-NL	basso tedesco olandese
+ne	nepalese
+ng	ndonga
+nl	olandese
+nl-BE	fiammingo
+nmg	kwasio
+nn	norvegese nynorsk
+nnh	ngiemboon
+no	norvegese
+non	norse antico
+nqo	n’ko
+nr	ndebele del sud
+nso	sotho del nord
+nus	nuer
+nv	navajo
+ny	nyanja
+nyn	nyankole
+oc	occitano
+oj	ojibwa
+om	oromo
+or	odia
+os	ossetico
+pa	punjabi
+pam	pampanga
+pap	papiamento
+pcm	pidgin nigeriano
+pi	pali
+pl	polacco
+pms	piemontese
+prg	prussiano
+pro	provenzale antico
+ps	pashto
+pt	portoghese
+pt-BR	portoghese brasiliano
+pt-PT	portoghese europeo
+qu	quechua
+raj	rajasthani
+rm	romancio
+rn	rundi
+ro	rumeno
+ro-MD	moldavo
+rof	rombo
+ru	russo
+rw	kinyarwanda
+rwk	rwa
+sa	sanscrito
+sah	sacha
+saq	samburu
+sat	santali
+sbp	sangu
+sc	sardo
+scn	siciliano
+sco	scozzese
+sd	sindhi
+se	sami del nord
+seh	sena
+ses	koyraboro senni
+sg	sango
+sh	serbo-croato
+shi	tashelhit
+shn	shan
+si	singalese
+sk	slovacco
+sl	sloveno
+sm	samoano
+smn	sami di Inari
+sn	shona
+so	somalo
+sq	albanese
+sr	serbo
+ss	swati
+st	sotho del sud
+su	sundanese
+sux	sumero
+sv	svedese
+sw	swahili
+sw-CD	swahili del Congo
+syc	siriaco classico
+syr	siriaco
+szl	slesiano
+ta	tamil
+te	telugu
+teo	teso
+tet	tetum
+tg	tagico
+th	thailandese
+ti	tigrino
+tk	turcomanno
+tl	tagalog
+tlh	klingon
+tn	tswana
+to	tongano
+tok	toki pona
+tr	turco
+ts	tsonga
+tt	tataro
+tw	ci
+twq	tasawaq
+ty	taitiano
+tyv	tuvinian
+tzm	tamazight
+ug	uiguro
+uk	ucraino
+ur	urdu
+uz	uzbeco
+ve	venda
+vec	veneto
+vi	vietnamita
+vmw	macua
+vo	volapük
+vun	vunjo
+wa	vallone
+wae	walser
+war	waray
+wo	wolof
+wuu	wu
+xh	xhosa
+xnr	kangri
+xog	soga
+yav	yangben
+yi	yiddish
+yo	yoruba
+yrl	nheengatu
+yue	cantonese
+za	zhuang
+zgh	tamazight del Marocco standard
+zh	cinese
+zh-Hans	cinese semplificato
+zh-Hant	cinese tradizionale
+zu	zulu
+zxx	nessun contenuto linguistico
+[language-short]
+az	azero
+en-GB	inglese (GB)
+en-US	inglese (USA)
+[script]
+Arab	arabo
+Armn	armeno
+Beng	bengalese
+Brai	braille
+Copt	copto
+Cyrl	cirillico
+Deva	devanagari
+Egyp	geroglifici egiziani
+Ethi	etiope
+Geor	georgiano
+Grek	greco
+Gujr	gujarati
+Guru	gurmukhi
+Hang	hangul
+Hani	han
+Hans	semplificato
+Hant	tradizionale
+Hebr	ebraico
+Hira	hiragana
+Jpan	giapponese
+Kana	katakana
+Khmr	khmer
+Knda	kannada
+Kore	coreano
+Laoo	lao
+Latf	variante fraktur del latino
+Latn	latino
+Mlym	malayalam
+Mong	mongolo
+Mymr	birmano
+Orya	oriya
+Runr	runico
+Sinh	singalese
+Taml	tamil
+Telu	telugu
+Tfng	tifinagh
+Thaa	thaana
+Thai	thailandese
+Tibt	tibetano
+Zmth	notazione matematica
+Zsye	emoji
+Zsym	simboli
+Zxxx	non scritto
+Zyyy	comune
+Zzzz	scrittura sconosciuta
+[region]
+001	Mondo
+002	Africa
+003	Nord America
+005	America del Sud
+009	Oceania
+011	Africa occidentale
+013	America Centrale
+014	Africa orientale
+015	Nordafrica
+017	Africa centrale
+018	Africa del Sud
+019	Americhe
+021	America del Nord
+029	Caraibi
+030	Asia orientale
+034	Asia del Sud
+035	Sud-est asiatico
+039	Europa meridionale
+053	Australasia
+054	Melanesia
+057	Regione micronesiana
+061	Polinesia
+142	Asia
+143	Asia centrale
+145	Asia occidentale
+150	Europa
+151	Europa orientale
+154	Europa settentrionale
+155	Europa occidentale
+202	Africa subsahariana
+419	America Latina
+AC	Isola Ascensione
+AD	Andorra
+AE	Emirati Arabi Uniti
+AF	Afghanistan
+AG	Antigua e Barbuda
+AI	Anguilla
+AL	Albania
+AM	Armenia
+AO	Angola
+AQ	Antartide
+AR	Argentina
+AS	Samoa Americane
+AT	Austria
+AU	Australia
+AW	Aruba
+AX	Isole Åland
+AZ	Azerbaigian
+BA	Bosnia ed Erzegovina
+BB	Barbados
+BD	Bangladesh
+BE	Belgio
+BF	Burkina Faso
+BG	Bulgaria
+BH	Bahrein
+BI	Burundi
+BJ	Benin
+BL	Saint-Barthélemy
+BM	Bermuda
+BN	Brunei
+BO	Bolivia
+BQ	Caraibi Olandesi
+BR	Brasile
+BS	Bahamas
+BT	Bhutan
+BV	Isola Bouvet
+BW	Botswana
+BY	Bielorussia
+BZ	Belize
+CA	Canada
+CC	Isole Cocos (Keeling)
+CD	Congo - Kinshasa
+CF	Repubblica Centrafricana
+CG	Congo-Brazzaville
+CH	Svizzera
+CI	Costa d’Avorio
+CK	Isole Cook
+CL	Cile
+CM	Camerun
+CN	Cina
+CO	Colombia
+CP	Isola di Clipperton
+CQ	Sark
+CR	Costa Rica
+CU	Cuba
+CV	Capo Verde
+CW	Curaçao
+CX	Isola Christmas
+CY	Cipro
+CZ	Cechia
+DE	Germania
+DG	Diego Garcia
+DJ	Gibuti
+DK	Danimarca
+DM	Dominica
+DO	Repubblica Dominicana
+DZ	Algeria
+EA	Ceuta e Melilla
+EC	Ecuador
+EE	Estonia
+EG	Egitto
+EH	Sahara Occidentale
+ER	Eritrea
+ES	Spagna
+ET	Etiopia
+EU	Unione europea
+EZ	Eurozona
+FI	Finlandia
+FJ	Figi
+FK	Isole Falkland
+FM	Micronesia
+FO	Isole Fær Øer
+FR	Francia
+GA	Gabon
+GB	Regno Unito
+GD	Grenada
+GE	Georgia
+GF	Guyana Francese
+GG	Guernsey
+GH	Ghana
+GI	Gibilterra
+GL	Groenlandia
+GM	Gambia
+GN	Guinea
+GP	Guadalupa
+GQ	Guinea Equatoriale
+GR	Grecia
+GS	Georgia del Sud e Sandwich Australi
+GT	Guatemala
+GU	Guam
+GW	Guinea-Bissau
+GY	Guyana
+HK	RAS di Hong Kong
+HM	Isole Heard e McDonald
+HN	Honduras
+HR	Croazia
+HT	Haiti
+HU	Ungheria
+IC	Isole Canarie
+ID	Indonesia
+IE	Irlanda
+IL	Israele
+IM	Isola di Man
+IN	India
+IO	Territorio Britannico dell’Oceano Indiano
+IQ	Iraq
+IR	Iran
+IS	Islanda
+IT	Italia
+JE	Jersey
+JM	Giamaica
+JO	Giordania
+JP	Giappone
+KE	Kenya
+KG	Kirghizistan
+KH	Cambogia
+KI	Kiribati
+KM	Comore
+KN	Saint Kitts e Nevis
+KP	Corea del Nord
+KR	Corea del Sud
+KW	Kuwait
+KY	Isole Cayman
+KZ	Kazakistan
+LA	Laos
+LB	Libano
+LC	Saint Lucia
+LI	Liechtenstein
+LK	Sri Lanka
+LR	Liberia
+LS	Lesotho
+LT	Lituania
+LU	Lussemburgo
+LV	Lettonia
+LY	Libia
+MA	Marocco
+MC	Monaco
+MD	Moldavia
+ME	Montenegro
+MF	Saint Martin
+MG	Madagascar
+MH	Isole Marshall
+MK	Macedonia del Nord
+ML	Mali
+MM	Myanmar (Birmania)
+MN	Mongolia
+MO	RAS di Macao
+MP	Isole Marianne Settentrionali
+MQ	Martinica
+MR	Mauritania
+MS	Montserrat
+MT	Malta
+MU	Mauritius
+MV	Maldive
+MW	Malawi
+MX	Messico
+MY	Malaysia
+MZ	Mozambico
+NA	Namibia
+NC	Nuova Caledonia
+NE	Niger
+NF	Isola Norfolk
+NG	Nigeria
+NI	Nicaragua
+NL	Paesi Bassi
+NO	Norvegia
+NP	Nepal
+NR	Nauru
+NU	Niue
+NZ	Nuova Zelanda
+OM	Oman
+PA	Panama
+PE	Perù
+PF	Polinesia Francese
+PG	Papua Nuova Guinea
+PH	Filippine
+PK	Pakistan
+PL	Polonia
+PM	Saint-Pierre e Miquelon
+PN	Isole Pitcairn
+PR	Portorico
+PS	Territori Palestinesi
+PT	Portogallo
+PW	Palau
+PY	Paraguay
+QA	Qatar
+QO	Oceania lontana
+RE	Riunione
+RO	Romania
+RS	Serbia
+RU	Russia
+RW	Ruanda
+SA	Arabia Saudita
+SB	Isole Salomone
+SC	Seychelles
+SD	Sudan
+SE	Svezia
+SG	Singapore
+SH	Sant’Elena
+SI	Slovenia
+SJ	Svalbard e Jan Mayen
+SK	Slovacchia
+SL	Sierra Leone
+SM	San Marino
+SN	Senegal
+SO	Somalia
+SR	Suriname
+SS	Sud Sudan
+ST	São Tomé e Príncipe
+SV	El Salvador
+SX	Sint Maarten
+SY	Siria
+SZ	Eswatini
+TA	Tristan da Cunha
+TC	Isole Turks e Caicos
+TD	Ciad
+TF	Terre Australi Francesi
+TG	Togo
+TH	Thailandia
+TJ	Tagikistan
+TK	Tokelau
+TL	Timor Est
+TM	Turkmenistan
+TN	Tunisia
+TO	Tonga
+TR	Turchia
+TT	Trinidad e Tobago
+TV	Tuvalu
+TW	Taiwan
+TZ	Tanzania
+UA	Ucraina
+UG	Uganda
+UM	Isole Minori Esterne degli Stati Uniti
+UN	Nazioni Unite
+US	Stati Uniti
+UY	Uruguay
+UZ	Uzbekistan
+VA	Città del Vaticano
+VC	Saint Vincent e Grenadine
+VE	Venezuela
+VG	Isole Vergini Britanniche
+VI	Isole Vergini Americane
+VN	Vietnam
+VU	Vanuatu
+WF	Wallis e Futuna
+WS	Samoa
+XA	Pseudo-accenti
+XB	Pseudo-bidi
+XK	Kosovo
+YE	Yemen
+YT	Mayotte
+ZA	Sudafrica
+ZM	Zambia
+ZW	Zimbabwe
+ZZ	Regione sconosciuta
+[region-short]
+GB	UK
+HK	Hong Kong
+MO	Macao
+PS	Palestina
+UN	ONU
+US	USA
+[calendar-name]
+buddhist	Calendario buddista
+chinese	Calendario cinese
+coptic	Calendario copto
+dangi	Calendario dangi
+ethioaa	Calendario etiope Amete Alem
+ethiopic	Calendario etiope
+gregory	Calendario gregoriano
+hebrew	Calendario ebraico
+indian	calendario nazionale indiano
+islamic	Calendario Hijri
+islamic-civil	Calendario Hijri (tabulare, epoca civile)
+islamic-umalqura	Calendario Hijri (Umm al-Qura)
+iso8601	Calendario ISO-8601
+japanese	Calendario giapponese
+persian	Calendario persiano
+roc	Calendario minguo
+[variant]
+1901	ortografia tradizionale tedesca
+1996	ortografia tedesca del 1996
+arevela	armeno orientale
+fonipa	alfabeto fonetico internazionale IPA
+monoton	monotonico
+pinyin	romanizzazione Pinyin
+polyton	politonico
+posix	computer
+revised	ortografia revisionata
+scotland	inglese scozzese standard
+valencia	valenziano
+wadegile	romanizzazione Wade-Giles
+[available]
+Ed	E d
+Ehm	E h:mm a
+Ehms	E h:mm:ss a
+Gy	y G
+GyM	MM/y G
+GyMEd	E dd/MM/y G
+GyMMM	MMM y G
+GyMMMEd	E d MMM y G
+GyMMMM	MMMM y G
+GyMMMMEd	E d MMMM y G
+GyMMMMd	d MMMM y G
+GyMMMd	d MMM y G
+GyMd	dd/MM/y G
+MEd	E dd/MM
+MMMEd	E d MMM
+MMMMEd	E d MMMM
+MMMMd	d MMMM
+MMMd	d MMM
+Md	dd/MM
+hm	h:mm a
+hms	h:mm:ss a
+hmsv	h:mm:ss a v
+hmv	h:mm a v
+yM	MM/y
+yMEd	E dd/MM/y
+yMMM	MMM y
+yMMMEd	E d MMM y
+yMMMM	MMMM y
+yMMMMEd	E d MMMM y
+yMMMMd	d MMMM y
+yMMMd	d MMM y
+yMd	dd/MM/y
+[place]
+clock	H
+plural	it
+region	IT

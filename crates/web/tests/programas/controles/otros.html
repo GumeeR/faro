@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><script src="../registro.js"></script>
+<body>
+<script>
+// El tipo se pone al final: así los límites ya están cuando se ajusta el valor.
+const de = (type, attrs = {}) => { const e = document.createElement('input'); for (const k in attrs) e.setAttribute(k, attrs[k]); e.type = type; document.body.append(e); return e; };
+const lanza = (f) => { try { return 'no lanza: ' + JSON.stringify(f()); } catch (e) { return e.name; } };
+prueba('valores de un deslizador', () => {
+  for (const a of [{}, { value: '200' }, { value: '-5' }, { value: 'x' }, { min: '10', max: '5' }, { min: '10', max: '5', value: '7' }, { step: '7' }, { step: '7', value: '50' }, { min: '1', max: '2', step: '0.3' }, { step: 'any', value: '33.333' }, { min: '-50', max: '50' }, { max: '0' }, { min: '3', step: '10', value: '99' }, { min: '0', max: '10', step: '20', value: '8' }, { value: ' 5' }, { value: '+5' }, { step: '0' }, { step: '-3', value: '2.5' }]) {
+    const e = de('range', a); log(a, e.value, e.valueAsNumber, e.validity.valid);
+  }
+  const e = de('range'); e.value = 70; e.max = 60; log(e.value); e.step = 25; log(e.value);
+});
+prueba('números', () => {
+  for (const v of ['5', '+5', ' 5', '5.', '.5', '-.5', '5e3', '5e', '1e999', 'Infinity', '0x10', '1,5', '00012', '-0']) { const e = de('number', { value: v }); log(v, '→', e.value, e.valueAsNumber); }
+  const e = de('number', { min: '1', max: '10', step: '2' });
+  for (const v of ['1', '2', '3', '0', '11', '12', '']) { e.value = v; const m = []; for (const k in e.validity) if (e.validity[k]) m.push(k); log(v, m); }
+  for (const v of [1.5, 1e21, 1e-7, NaN, 0.1 + 0.2, -0]) { e.valueAsNumber = v; log(v, e.value); }
+});
+prueba('colores', () => {
+  for (const v of ['#ABCDEF', '#abc', 'red', '', '#12345', '#1234567', ' #123456']) { const e = de('color', { value: v }); log(v, '→', e.value); }
+  const e = de('color'); log(lanza(() => e.valueAsNumber), lanza(() => { e.valueAsNumber = 1; }), lanza(() => e.stepUp()), lanza(() => e.showPicker()));
+});
+prueba('listas', () => {
+  document.body.insertAdjacentHTML('beforeend', '<datalist id=l><option>uno<option value=2 label=dos>x</datalist><div id=k></div>');
+  const e = de('text', { list: 'l' }); log(e.list?.id, e.list.options.length, [...e.list.options].map((o) => o.value + '/' + o.label));
+  e.setAttribute('list', 'k'); log(e.list); e.removeAttribute('list'); log(e.list, lanza(() => { 'use strict'; e.list = 'l'; return e.getAttribute('list'); }));
+  log(getComputedStyle(document.getElementById('l')).display, lanza(() => e.showPicker()));
+  e.disabled = true; log(lanza(() => e.showPicker()));
+});
+prueba('dos motivos a la vez', () => {
+  const e = de('text', { pattern: 'a+', value: 'b' }); e.setCustomValidity('mal'); log(e.validity.customError, e.validity.patternMismatch, e.validity.valid); e.setCustomValidity(''); log(e.validity.valid);
+  e.type = 'number'; log(e.value, e.validity.patternMismatch, e.validity.valid);
+});
+prueba('details', async () => {
+  document.body.insertAdjacentHTML('beforeend', '<details id=d><summary id=s>título</summary>dentro</details><details name=g id=g1 open></details><details name=g id=g2><summary>x</summary></details>');
+  const d = document.getElementById('d'), s = document.getElementById('s'), otros = [];
+  d.ontoggle = (e) => otros.push(e.oldState + '>' + e.newState);
+  s.click(); log(d.open, getComputedStyle(s).display, getComputedStyle(s).listStyleType, getComputedStyle(s).listStylePosition); s.click(); log(d.open, getComputedStyle(s).listStyleType);
+  await new Promise((r) => setTimeout(r, 20)); log(otros); s.click(); await new Promise((r) => setTimeout(r, 20)); log(otros);
+  document.querySelector('#g2 summary').click(); log(document.getElementById('g1').open, document.getElementById('g2').open);
+});
+</script>

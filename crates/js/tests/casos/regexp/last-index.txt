@@ -1,0 +1,189 @@
+"" 0 [ 'a', 1 ] 0
+"" 1 [ 'a', 1 ] 1
+"" 2 [ 'a', 1 ] 2
+"" 5 [ 'a', 1 ] 5
+"" 6 [ 'a', 1 ] 6
+"" 7 [ 'a', 1 ] 7
+"" -1 [ 'a', 1 ] -1
+"" NaN [ 'a', 1 ] NaN
+"" 1.9 [ 'a', 1 ] 1.9
+"" 2 [ 'a', 1 ] 2
+"" null [ 'a', 1 ] null
+"" undefined [ 'a', 1 ] undefined
+"" Infinity [ 'a', 1 ] Infinity
+"g" 0 [ 'a', 1 ] 2
+"g" 1 [ 'a', 1 ] 2
+"g" 2 [ 'a', 2 ] 3
+"g" 5 [ 'a', 5 ] 6
+"g" 6 null 0
+"g" 7 null 0
+"g" -1 [ 'a', 1 ] 2
+"g" NaN [ 'a', 1 ] 2
+"g" 1.9 [ 'a', 1 ] 2
+"g" 2 [ 'a', 2 ] 3
+"g" null [ 'a', 1 ] 2
+"g" undefined [ 'a', 1 ] 2
+"g" Infinity null 0
+"y" 0 null 0
+"y" 1 [ 'a', 1 ] 2
+"y" 2 [ 'a', 2 ] 3
+"y" 5 [ 'a', 5 ] 6
+"y" 6 null 0
+"y" 7 null 0
+"y" -1 null 0
+"y" NaN null 0
+"y" 1.9 [ 'a', 1 ] 2
+"y" 2 [ 'a', 2 ] 3
+"y" null null 0
+"y" undefined null 0
+"y" Infinity null 0
+"gy" 0 null 0
+"gy" 1 [ 'a', 1 ] 2
+"gy" 2 [ 'a', 2 ] 3
+"gy" 5 [ 'a', 5 ] 6
+"gy" 6 null 0
+"gy" 7 null 0
+"gy" -1 null 0
+"gy" NaN null 0
+"gy" 1.9 [ 'a', 1 ] 2
+"gy" 2 [ 'a', 2 ] 3
+"gy" null null 0
+"gy" undefined null 0
+"gy" Infinity null 0
+"u" 0 [ 'a', 1 ] 0
+"u" 1 [ 'a', 1 ] 1
+"u" 2 [ 'a', 1 ] 2
+"u" 5 [ 'a', 1 ] 5
+"u" 6 [ 'a', 1 ] 6
+"u" 7 [ 'a', 1 ] 7
+"u" -1 [ 'a', 1 ] -1
+"u" NaN [ 'a', 1 ] NaN
+"u" 1.9 [ 'a', 1 ] 1.9
+"u" 2 [ 'a', 1 ] 2
+"u" null [ 'a', 1 ] null
+"u" undefined [ 'a', 1 ] undefined
+"u" Infinity [ 'a', 1 ] Infinity
+"gu" 0 [ 'a', 1 ] 2
+"gu" 1 [ 'a', 1 ] 2
+"gu" 2 [ 'a', 2 ] 3
+"gu" 5 [ 'a', 5 ] 6
+"gu" 6 null 0
+"gu" 7 null 0
+"gu" -1 [ 'a', 1 ] 2
+"gu" NaN [ 'a', 1 ] 2
+"gu" 1.9 [ 'a', 1 ] 2
+"gu" 2 [ 'a', 2 ] 3
+"gu" null [ 'a', 1 ] 2
+"gu" undefined [ 'a', 1 ] 2
+"gu" Infinity null 0
+"yu" 0 null 0
+"yu" 1 [ 'a', 1 ] 2
+"yu" 2 [ 'a', 2 ] 3
+"yu" 5 [ 'a', 5 ] 6
+"yu" 6 null 0
+"yu" 7 null 0
+"yu" -1 null 0
+"yu" NaN null 0
+"yu" 1.9 [ 'a', 1 ] 2
+"yu" 2 [ 'a', 2 ] 3
+"yu" null null 0
+"yu" undefined null 0
+"yu" Infinity null 0
+"gyu" 0 null 0
+"gyu" 1 [ 'a', 1 ] 2
+"gyu" 2 [ 'a', 2 ] 3
+"gyu" 5 [ 'a', 5 ] 6
+"gyu" 6 null 0
+"gyu" 7 null 0
+"gyu" -1 null 0
+"gyu" NaN null 0
+"gyu" 1.9 [ 'a', 1 ] 2
+"gyu" 2 [ 'a', 2 ] 3
+"gyu" null null 0
+"gyu" undefined null 0
+"gyu" Infinity null 0
+"v" 0 [ 'a', 1 ] 0
+"v" 1 [ 'a', 1 ] 1
+"v" 2 [ 'a', 1 ] 2
+"v" 5 [ 'a', 1 ] 5
+"v" 6 [ 'a', 1 ] 6
+"v" 7 [ 'a', 1 ] 7
+"v" -1 [ 'a', 1 ] -1
+"v" NaN [ 'a', 1 ] NaN
+"v" 1.9 [ 'a', 1 ] 1.9
+"v" 2 [ 'a', 1 ] 2
+"v" null [ 'a', 1 ] null
+"v" undefined [ 'a', 1 ] undefined
+"v" Infinity [ 'a', 1 ] Infinity
+g 0 [ 'a', 0 ] 1
+g 1 [ '%uD83D', 1 ] 2
+g 2 [ '%uDCA9', 2 ] 3
+g 3 [ 'b', 3 ] 4
+g 4 [ '%uD83D', 4 ] 5
+g 5 [ '%uDCA9', 5 ] 6
+gu 0 [ 'a', 0 ] 1
+gu 1 [ '%uD83D%uDCA9', 1 ] 3
+gu 2 [ '%uD83D%uDCA9', 1 ] 3
+gu 3 [ 'b', 3 ] 4
+gu 4 [ '%uD83D%uDCA9', 4 ] 6
+gu 5 [ '%uD83D%uDCA9', 4 ] 6
+y 0 [ 'a', 0 ] 1
+y 1 [ '%uD83D', 1 ] 2
+y 2 [ '%uDCA9', 2 ] 3
+y 3 [ 'b', 3 ] 4
+y 4 [ '%uD83D', 4 ] 5
+y 5 [ '%uDCA9', 5 ] 6
+yu 0 [ 'a', 0 ] 1
+yu 1 [ '%uD83D%uDCA9', 1 ] 3
+yu 2 [ '%uD83D%uDCA9', 1 ] 3
+yu 3 [ 'b', 3 ] 4
+yu 4 [ '%uD83D%uDCA9', 4 ] 6
+yu 5 [ '%uD83D%uDCA9', 4 ] 6
+gv 0 [ 'a', 0 ] 1
+gv 1 [ '%uD83D%uDCA9', 1 ] 3
+gv 2 [ '%uD83D%uDCA9', 1 ] 3
+gv 3 [ 'b', 3 ] 4
+gv 4 [ '%uD83D%uDCA9', 4 ] 6
+gv 5 [ '%uD83D%uDCA9', 4 ] 6
+4 3 true -💩-a-
+[ '', '', '', '' ] [ 'aa', '', '' ] [aa][]b[] []aab []b[aa][]
+[ 0, 1, 2, 3 ] [ 0, 2 ] [ 0, 1, 2 ]
+se lee sin g [ 0, 1, 'object' ]
+se lee con g [ 1, 1, 2 ]
+símbolo TypeError: Cannot convert a Symbol value to a number
+bigint TypeError: Cannot convert a BigInt value to a number
+match lo pone a cero [ [ 'a', 'a' ], 0 ]
+search lo conserva [ 1, true ]
+search y -0 [ -1, true ]
+search con y [ -1, 1 ]
+replace con y [ 'a_a2', 'aa_3', 'aaa0', '_aa1' ]
+replace sin g no lo toca [ '_a', 5 ]
+split no lo toca [ [ 'a', 'b', 'c' ], 2 ]
+matchAll lo copia [ [ 1, 2 ], 1 ]
+congelada  exec [ 'a', index: 1, input: 'ba', groups: undefined ]
+congelada  test false
+congelada  match [ 'a', index: 1, input: 'ba', groups: undefined ]
+congelada  replace bx
+congelada  search 1
+congelada  split [ 'b', 'c' ]
+congelada  replaceAll TypeError: String.prototype.replaceAll called with a non-global RegExp argument
+congelada g exec TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada g test TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada g match TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada g replace TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada g search TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada g split [ 'b', 'c' ]
+congelada g replaceAll TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada y exec TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada y test TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada y match TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada y replace TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada y search TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+congelada y split [ 'b', 'c' ]
+congelada y replaceAll TypeError: String.prototype.replaceAll called with a non-global RegExp argument
+{
+  lastIndex: { value: 0, writable: true, enumerable: false, configurable: false }
+} [] false {}
+estricto TypeError: Cannot delete property 'lastIndex' of [object RegExp]
+solo lectura TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'
+compile TypeError: Cannot assign to read only property 'lastIndex' of object '[object RegExp]'

@@ -1,0 +1,232 @@
+(width > 250px)	(width > 250px)	sí	sí
+(width >= 300px)	(width >= 300px)	sí	sí
+(width > 300px)	(width > 300px)	no	sí
+(width = 300px)	(width = 300px)	sí	no
+(width: 300px)	(width: 300px)	sí	no
+(width < 301px)	(width < 301px)	sí	no
+(width <= 299.99px)	(width <= 299.99px)	sí	no
+(min-width: 300px)	(min-width: 300px)	sí	sí
+(max-width: 300px)	(max-width: 300px)	sí	no
+(min-width: 400px)	(min-width: 400px)	no	sí
+(width)	(width)	sí	sí
+(height)	(height)	sí	sí
+(height: 100px)	(height: 100px)	sí	no
+(height > 50px)	(height > 50px)	sí	sí
+(height > 150px)	(height > 150px)	no	no
+(min-height: 100px)	(min-height: 100px)	sí	sí
+(inline-size > 250px)	(inline-size > 250px)	sí	no
+(inline-size > 200px)	(inline-size > 200px)	sí	no
+(inline-size: 150px)	(inline-size: 150px)	no	sí
+(inline-size)	(inline-size)	sí	sí
+(block-size > 50px)	(block-size > 50px)	sí	sí
+(block-size: 100px)	(block-size: 100px)	sí	sí
+(block-size: 300px)	(block-size: 300px)	no	no
+(block-size)	(block-size)	sí	sí
+(aspect-ratio > 1)	(aspect-ratio > 1 / 1)	sí	sí
+(aspect-ratio: 5 / 1)	(aspect-ratio: 5 / 1)	sí	sí
+(aspect-ratio: 5)	(aspect-ratio: 5 / 1)	sí	sí
+(aspect-ratio: 10/2)	(aspect-ratio: 10 / 2)	sí	sí
+(min-aspect-ratio: 4)	(min-aspect-ratio: 4 / 1)	sí	sí
+(aspect-ratio)	(aspect-ratio)	sí	sí
+(orientation: landscape)	(orientation: landscape)	sí	sí
+(orientation: portrait)	(orientation: portrait)	no	no
+(orientation)	(orientation)	sí	sí
+(250px < width)	(250px < width)	sí	sí
+(250px < width < 350px)	(250px < width < 350px)	sí	no
+(250px <= width <= 300px)	(250px <= width <= 300px)	sí	no
+(350px > width > 250px)	(350px > width > 250px)	sí	no
+(400px < width < 600px)	(400px < width < 600px)	no	sí
+(100px < width > 50px)	(100px < width > 50px)	no	no
+(300px = width)	(300px = width)	sí	no
+(100px < height < 150px)	(100px < height < 150px)	no	no
+(width > 10em)	(width > 10em)	sí	sí
+(width > 15em)	(width > 15em)	no	sí
+(width > 20em)	(width > 20em)	no	sí
+(width: 15em)	(width: 15em)	sí	no
+(width > 18rem)	(width > 18rem)	sí	sí
+(width > 19rem)	(width > 19rem)	no	sí
+(width > 50vw)	(width > 50vw)	no	sí
+(width > 35vw)	(width > 35vw)	sí	sí
+(width > 50cqw)	(width > 50cqw)	sí	sí
+(width > 1ex)	(width > 1ex)	sí	sí
+(width > calc(100px + 10em))	(width > calc(10em + 100px))	no	sí
+(width > calc(100px * 2))	(width > calc(200px))	sí	sí
+(width > max(100px, 20em))	(width > max(100px, 20em))	no	sí
+(width > 0)	(width > 0)	sí	sí
+(width: 0)	(width: 0)	no	no
+(width > 250)	(width > 250)	no	no
+(width > -1px)	(width > -1px)	sí	sí
+(width > 50%)	(width > 50%)	no	no
+(width > red)	(width > red)	no	no
+(width > 1fr)	(width > 1fr)	no	no
+(width > 1deg)	(width > 1deg)	no	no
+(width >)	(width >)	no	no
+(width > )	(width > )	no	no
+(> 250px)	(> 250px)	no	no
+(width => 250px)	(width => 250px)	no	no
+(width > = 250px)	(width > = 250px)	no	no
+(width < = 350px)	(width < = 350px)	no	no
+(width == 300px)	(width == 300px)	no	no
+(min-width > 250px)	(min-width > 250px)	no	no
+(max-width)	(max-width)	no	no
+(min-width)	(min-width)	no	no
+(min-width = 300px)	(min-width = 300px)	no	no
+(min-orientation: landscape)	(min-orientation: landscape)	no	no
+(color)	(color)	no	no
+(resolution > 1dppx)	(resolution > 1dppx)	no	no
+(foo)	(foo)	no	no
+(foo: bar)	(foo: bar)	no	no
+(foo > 1)	(foo > 1)	no	no
+(width > 250px) and (height > 50px)	(width > 250px) and (height > 50px)	sí	sí
+(width > 250px) and (inline-size > 250px)	(width > 250px) and (inline-size > 250px)	sí	sí
+(width > 250px) and (height > 500px)	(width > 250px) and (height > 500px)	no	no
+(width > 250px) or (height > 500px)	(width > 250px) or (height > 500px)	sí	sí
+(width > 350px) or (width < 320px)	(width > 350px) or (width < 320px)	sí	sí
+(width > 350px) or (height > 50px)	(width > 350px) or (height > 50px)	sí	sí
+not (width > 250px)	not (width > 250px)	no	no
+not (width > 350px)	not (width > 350px)	sí	no
+not (height > 50px)	not (height > 50px)	no	no
+not (height > 500px)	not (height > 500px)	sí	sí
+not (foo)	not (foo)	no	no
+not not (width > 250px)		no	no
+not (not (width > 250px))	not (not (width > 250px))	sí	sí
+(not (width > 250px))	(not (width > 250px))	no	no
+((width > 250px))	((width > 250px))	sí	sí
+(((width > 250px)))	(((width > 250px)))	sí	sí
+(width > 250px) and (not (width > 350px))	(width > 250px) and (not (width > 350px))	sí	no
+(width > 250px) and not (width > 350px)		no	no
+(width > 250px) and (width < 400px) and (width > 10px)	(width > 250px) and (width < 400px) and (width > 10px)	sí	no
+(width > 250px) and (width < 400px) or (width > 10px)		no	no
+((width > 250px) and (width < 400px)) or (width > 1000px)	((width > 250px) and (width < 400px)) or (width > 1000px)	sí	no
+(width > 250px) AND (width < 400px)	(width > 250px) and (width < 400px)	sí	no
+NOT (width > 350px)	not (width > 350px)	sí	no
+(WIDTH > 250PX)	(width > 250px)	sí	sí
+(Min-Width: 250px)	(min-width: 250px)	sí	sí
+(width > 250px) and (foo)	(width > 250px) and (foo)	no	no
+(width > 250px) or (foo)	(width > 250px) or (foo)	no	no
+(foo) or (width > 250px)	(foo) or (width > 250px)	no	no
+(foo) and (width > 250px)	(foo) and (width > 250px)	no	no
+(width > 250px)and (width < 400px)	(width > 250px) and (width < 400px)	sí	no
+(width > 250px) and(width < 400px)		no	no
+(width>250px)	(width > 250px)	sí	sí
+( width > 250px )	(width > 250px)	sí	sí
+(width/**/>/**/250px)	(width > 250px)	sí	sí
+(250px<width<350px)	(250px < width < 350px)	sí	no
+(width > 250px), (height > 50px)	(width > 250px), (height > 50px)	sí	sí
+width > 250px		no	no
+cerca	cerca	sí	no
+lejos	lejos	sí	sí
+lejana	lejana	sí	no
+medio	medio	sí	no
+nadie	nadie	no	no
+CERCA	CERCA	no	no
+cerca (width > 250px)	cerca (width > 250px)	sí	no
+cerca (height > 50px)	cerca (height > 50px)	no	no
+lejos (width > 250px)	lejos (width > 250px)	sí	sí
+lejos (width > 550px)	lejos (width > 550px)	no	no
+lejos (height > 50px)	lejos (height > 50px)	sí	sí
+lejos (block-size > 50px)	lejos (block-size > 50px)	sí	sí
+lejana (width > 250px)	lejana (width > 250px)	sí	no
+medio (width > 0px)	medio (width > 0px)	no	no
+medio (width)	medio (width)	no	no
+nadie (width > 0px)	nadie (width > 0px)	no	no
+cerca not (width > 350px)	cerca not (width > 350px)	sí	no
+cerca (width > 250px) and (width < 400px)	cerca (width > 250px) and (width < 400px)	sí	no
+cerca and (width > 250px)		no	no
+cerca or (width > 250px)		no	no
+cerca lejos (width > 250px)		no	no
+cerca, lejos	cerca, lejos	sí	sí
+cerca (width > 350px), lejos (width > 350px)	cerca (width > 350px), lejos (width > 350px)	sí	sí
+not cerca (width > 250px)		no	no
+and (width > 250px)		no	no
+none (width > 250px)		no	no
+none		no	no
+auto (width > 250px)	auto (width > 250px)	no	no
+normal (width > 250px)	normal (width > 250px)	no	no
+default (width > 250px)		no	no
+inherit (width > 250px)		no	no
+"cerca" (width > 250px)		no	no
+--cerca (width > 250px)	--cerca (width > 250px)	no	no
+\\63 erca (width > 250px)	cerca (width > 250px)	sí	no
+style(--tema)	style(--tema)	sí	sí
+style(--tema: noche)	style(--tema: noche)	sí	sí
+style(--tema:noche)	style(--tema: noche)	sí	sí
+style(--tema: dia)	style(--tema: dia)	no	no
+style(--tema: NOCHE)	style(--tema: NOCHE)	no	no
+style(--nada)	style(--nada)	no	no
+style(--vacia)	style(--vacia)	sí	sí
+style(--vacia:)	style(--vacia: )	sí	sí
+style(--n)	style(--n)	sí	sí
+style(--n: 3)	style(--n: 3)	sí	no
+style(--n: 1)	style(--n: 1)	no	sí
+style(--n: 3.0)	style(--n: 3.0)	no	no
+style(--n: calc(3))	style(--n: calc(3))	no	no
+lejos style(--n: 1)	lejos style(--n: 1)	sí	sí
+cerca style(--n: 1)	cerca style(--n: 1)	no	no
+medio style(--n: 3)	medio style(--n: 3)	sí	no
+style(--tema: noche) and (width > 250px)	style(--tema: noche) and (width > 250px)	sí	sí
+style(--tema: noche) and (width > 350px)	style(--tema: noche) and (width > 350px)	no	sí
+(width > 250px) and style(--tema: noche)	(width > 250px) and style(--tema: noche)	sí	sí
+style(--tema: noche) and style(--n: 3)	style(--tema: noche) and style(--n: 3)	sí	no
+style(--tema: dia) or style(--n: 3)	style(--tema: dia) or style(--n: 3)	sí	no
+not style(--tema: dia)	not style(--tema: dia)	sí	sí
+not style(--tema)	not style(--tema)	no	no
+style(not (--tema: dia))	style(not (--tema: dia))	sí	sí
+style((--tema: noche))	style((--tema: noche))	sí	sí
+style((--tema: noche) and (--n: 3))	style((--tema: noche) and (--n: 3))	sí	no
+style((--tema: noche) and (--n: 1))	style((--tema: noche) and (--n: 1))	no	sí
+style((--tema: dia) or (--n: 3))	style((--tema: dia) or (--n: 3))	sí	no
+style(--tema: noche) and (height > 50px)	style(--tema: noche) and (height > 50px)	sí	sí
+style((--tema: noche) and (not (--n: 1)))	style((--tema: noche) and (not (--n: 1)))	sí	no
+(style(--tema: noche))	(style(--tema: noche))	sí	sí
+((style(--tema: noche)) or (width > 1000px))	((style(--tema: noche)) or (width > 1000px))	sí	sí
+style(--dos: a  b)	style(--dos: a  b)	no	no
+style(--dos: a b)	style(--dos: a b)	sí	sí
+style(--dos: b a)	style(--dos: b a)	no	no
+style(--lista: 1, 2)	style(--lista: 1, 2)	sí	sí
+style(--lista: 1,2)	style(--lista: 1,2)	no	no
+style(--texto: "x")	style(--texto: "x")	no	no
+style(--texto: 'x')	style(--texto: 'x')	sí	sí
+style(--tema: var(--otro-tema))	style(--tema: var(--otro-tema))	sí	no
+style(--tema: var(--nada, noche))	style(--tema: var(--nada, noche))	sí	sí
+style(--n: var(--n))	style(--n: var(--n))	sí	sí
+style(--otra: initial)	style(--otra: initial)	sí	sí
+style(--nada: initial)	style(--nada: initial)	sí	sí
+style(--tema: inherit)	style(--tema: inherit)	sí	sí
+style(--tema: unset)	style(--tema: unset)	sí	sí
+style(--tema: noche !important)	style(--tema: noche)	sí	sí
+style(--medida: 10px)	style(--medida: 10px)	sí	sí
+style(--medida: 1em)	style(--medida: 1em)	no	sí
+style(--medida: calc(5px * 2))	style(--medida: calc(5px * 2))	sí	sí
+style(--medida: 10PX)	style(--medida: 10PX)	sí	sí
+style(--color: red)	style(--color: red)	sí	sí
+style(--color: #f00)	style(--color: #f00)	sí	sí
+style(--color: rgb(255, 0, 0))	style(--color: rgb(255, 0, 0))	sí	sí
+style(--color: blue)	style(--color: blue)	no	no
+style(--color: tomate)	style(--color: tomate)	no	no
+style()	style()	no	no
+style(foo)	style(foo)	no	no
+style(foo: bar)	style(foo: bar)	no	no
+STYLE(--tema: noche)	style(--tema: noche)	sí	sí
+style (--tema: noche)	style (--tema: noche)	no	no
+scroll-state(stuck: top)	scroll-state(stuck: top)	no	no
+foo(bar)	foo(bar)	no	no
+foo(bar) or (width > 250px)	foo(bar) or (width > 250px)	no	no
+not foo(bar)	not foo(bar)	no	no
+()	()	no	no
+( )	( )	no	no
+(,)	(,)	no	no
+(width > 250px) (height > 50px)		no	no
+(width > 250px) foo		no	no
+[width > 250px]		no	no
+(width: 4 300px)	(width: 4 300px)	no	no
+(width > 2 50px)	(width > 2 50px)	no	no
+(width] > 250px) or (width)		no	no
+style(--n: 3) or (wid}th)		no	no
+style(--nada: Unset)	style(--nada: unset)	sí	sí
+style(--tema: INHERIT)	style(--tema: inherit)	sí	sí
+not (foo) or (width)		no	no
+style((--x:1) and (-))	style((--x: 1) and (-))	no	no
+style((--x:1) or (foo))	style((--x: 1) or (foo))	no	no
+style((--n: 3) or (foo)) or (width)	style((--n: 3) or (foo)) or (width)	no	no
+style((:1) and (--y:2))	style((:1) and (--y: 2))	no	no

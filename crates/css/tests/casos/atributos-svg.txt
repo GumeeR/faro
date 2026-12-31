@@ -1,0 +1,124 @@
+## Atributos de presentación de SVG, donde los números sueltos son longitudes. Mismo formato que los demás casos.
+## `width`, `height`, `rx` y `ry` se leen antes con las reglas de SVG y no con las de CSS: un valor que no se entiende es un cero. De eso
+## se ocupa quien da los atributos, y aquí solo están los que se entienden. Tampoco se comprueba aquí qué atributos son de presentación.
+[width height rx ry]
+5
+0
++5
+1e1
+.5
+5px
+50%
+1em
+calc(5)
+calc(5px + 1%)
+min(5, 6)
+[transform-origin]
+5
+5 6
+5 6 7
+5px 6
+1em
+calc(5)
+5,6
+5abc
+[x y stroke-width stroke-dashoffset stroke-dasharray font-size letter-spacing word-spacing baseline-shift mask text-decoration]
+5
+-5
+0
++5
+1e1
+.5
+5px
+50%
+1em
+5 6
+5,6
+5 %
+5abc
+5q
+#5
+calc(5)
+calc(5px + 1%)
+calc(5 + 1px)
+min(5, 6)
+none
+inherit
+auto
+[stroke-dasharray]
+5,6 7
+5, 6, 7px
+5 -6
+5 6%
+[font-size]
+larger
+small
+[clip]
+rect(1 2 3 4)
+rect(1, 2, 3, 4)
+[clip-path]
+rect(1 2 3 4)
+circle(5)
+circle(5 at 6 7)
+polygon(1 2, 3 4)
+inset(5 round 6)
+url(#a)
+[fill stroke color stop-color flood-color lighting-color]
+red
+#f00
+ff0000
+123
+none
+url(#a)
+url(#a) red
+currentColor
+rgb(1 2 3)
+[fill-opacity stroke-opacity opacity stop-opacity flood-opacity]
+.5
+50%
+-5
+2
+[stroke-miterlimit font-weight]
+5
+-5
+.5
+700
+bold
+[stroke-linecap stroke-linejoin fill-rule clip-rule text-anchor dominant-baseline alignment-baseline shape-rendering text-rendering vector-effect pointer-events visibility overflow cursor direction writing-mode]
+round
+evenodd
+middle
+central
+hidden
+none
+rtl
+non-scaling-stroke
+geometricPrecision
+optimizeSpeed
+crispEdges
+pointer
+tb
+lr-tb
+tb-rl
+vertical-rl
+[filter]
+url(#a)
+blur(5)
+blur(5px)
+drop-shadow(1 2 3 red)
+hue-rotate(5)
+[marker-start marker-mid marker-end mask]
+url(#a)
+none
+[font-family]
+Arial
+'Times New Roman', serif
+5
+[paint-order]
+stroke
+5
+[transform]
+translate(5)
+[font]
+5
+20 serif

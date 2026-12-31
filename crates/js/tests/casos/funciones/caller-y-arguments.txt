@@ -1,0 +1,21 @@
+[ 'length', 'name', 'prototype' ] undefined undefined
+null null
+[Function: calls]
+[Arguments] { '0': 1, '1': 2 }
+null true [ 'length', 'name', 'prototype' ]
+[
+  'length',      'name',
+  'constructor', 'apply',
+  'bind',        'call',
+  'toString',    'arguments',
+  'caller'
+] {
+  get: [Function: get caller],
+  set: [Function: set caller],
+  enumerable: false,
+  configurable: true
+}
+[ 'length', 'name', 'prototype' ] [ 'length', 'name' ] [ 'length', 'name' ] [ 'length', 'name', 'prototype' ] [ 'length', 'name' ] [ 'length', 'name', 'prototype' ]
+'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them
+'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them
+'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them

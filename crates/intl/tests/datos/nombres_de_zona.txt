@@ -1,0 +1,912 @@
+@zone	es-CO	short
+America/Bahia 1700000000000	GMT-3
+America/Bahia 310060207801	GMT-3
+Europe/Prague 1700000000000	GMT+1
+Europe/Prague 678889217636	GMT+2
+Asia/Kamchatka 1700000000000	GMT+12
+Asia/Kamchatka -708884944968	GMT+12
+America/Santiago 1700000000000	GMT-3
+America/Santiago 1317444976519	GMT-3
+Asia/Karachi 1700000000000	GMT+5
+Asia/Karachi 1804801014971	GMT+5
+Asia/Hong_Kong 1700000000000	GMT+8
+Asia/Hong_Kong 1566607515116	GMT+8
+Pacific/Apia 1700000000000	GMT+13
+Pacific/Apia -664496062584	GMT-11:30
+America/St_Johns 1700000000000	GMT-3:30
+America/St_Johns 1062581434564	GMT-2:30
+Pacific/Apia 1700000000000	GMT+13
+Pacific/Apia -195859168386	GMT-11
+@zone	es-CO	long
+America/Antigua 1700000000000	hora estándar del Atlántico
+America/Antigua -146550479352	GMT-04:00
+America/Antigua 1700000000000	hora estándar del Atlántico
+America/Antigua 164126201698	hora estándar del Atlántico
+America/Cancun 1700000000000	hora estándar oriental
+America/Cancun 1213253009266	hora de verano central
+Asia/Manila 1700000000000	hora estándar de Filipinas
+Asia/Manila -225617762148	GMT+08:00
+Africa/Tripoli 1700000000000	hora estándar de Europa del Este
+Africa/Tripoli -708867670569	GMT+01:00
+Europe/Tirane 1700000000000	hora estándar de Europa central
+Europe/Tirane 1387917496185	hora estándar de Europa central
+Africa/Cairo 1700000000000	hora estándar de Europa del Este
+Africa/Cairo 193428750789	hora estándar de Europa del Este
+Asia/Tehran 1700000000000	hora estándar de Irán
+Asia/Tehran -292164166394	GMT+03:30
+America/Juneau 1700000000000	hora estándar de Alaska
+America/Juneau 1504889940894	hora de verano de Alaska
+@zone	es-CO	shortOffset
+America/Noronha 1700000000000	GMT-2
+America/Noronha 1441616033513	GMT-2
+Africa/Conakry 1700000000000	GMT+0
+Africa/Conakry 1651656449358	GMT+0
+America/Argentina/Rio_Gallegos 1700000000000	GMT-3
+America/Argentina/Rio_Gallegos 1520381577935	GMT-3
+America/Antigua 1700000000000	GMT-4
+America/Antigua 971328327813	GMT-4
+Asia/Nicosia 1700000000000	GMT+2
+Asia/Nicosia 210795199060	GMT+3
+Asia/Srednekolymsk 1700000000000	GMT+11
+Asia/Srednekolymsk 1117514306318	GMT+12
+Europe/London 1700000000000	GMT+0
+Europe/London 1105847342293	GMT+0
+Pacific/Apia 1700000000000	GMT+13
+Pacific/Apia 99539032289	GMT-11
+America/Santiago 1700000000000	GMT-3
+America/Santiago -704650903323	GMT-4
+@zone	es-CO	longOffset
+America/Cayenne 1700000000000	GMT-03:00
+America/Cayenne -119785429730	GMT-04:00
+Asia/Yekaterinburg 1700000000000	GMT+05:00
+Asia/Yekaterinburg 48238203342	GMT+05:00
+Asia/Hong_Kong 1700000000000	GMT+08:00
+Asia/Hong_Kong 1593561407624	GMT+08:00
+America/Boa_Vista 1700000000000	GMT-04:00
+America/Boa_Vista -658593024991	GMT-04:00
+America/Paramaribo 1700000000000	GMT-03:00
+America/Paramaribo -336004096434	GMT-03:30
+America/Santo_Domingo 1700000000000	GMT-04:00
+America/Santo_Domingo -170502930495	GMT-05:00
+America/New_York 1700000000000	GMT-05:00
+America/New_York 1110713903219	GMT-05:00
+Asia/Tehran 1700000000000	GMT+03:30
+Asia/Tehran 232072729451	GMT+04:30
+Asia/Kolkata 1700000000000	GMT+05:30
+Asia/Kolkata 1726034943245	GMT+05:30
+@zone	es-CO	shortGeneric
+Europe/Kaliningrad 1700000000000	hora de Kaliningrado
+Europe/Kaliningrad -736973465554	hora de Kaliningrado
+Africa/Blantyre 1700000000000	hora de Malaui
+Africa/Blantyre -652865735793	hora de Malaui
+Africa/Tunis 1700000000000	hora de Túnez
+Africa/Tunis 88695711893	hora de Túnez
+Australia/Broken_Hill 1700000000000	hora de Broken Hill
+Australia/Broken_Hill 566784245308	hora de Broken Hill
+Europe/Jersey 1700000000000	hora de Jersey
+Europe/Jersey -378410522352	hora de Jersey
+Asia/Bishkek 1700000000000	hora de Kirguistán
+Asia/Bishkek 1777926660534	hora de Kirguistán
++05:30 1700000000000	GMT+5:30
++05:30 1658903754990	GMT+5:30
+America/Mexico_City 1700000000000	hora de Ciudad de México
+America/Mexico_City -505966943133	hora de Ciudad de México
+Asia/Kolkata 1700000000000	hora de India
+Asia/Kolkata 1314589059370	hora de India
+@zone	es-CO	longGeneric
+America/Tegucigalpa 1700000000000	hora estándar central
+America/Tegucigalpa -800804643449	hora de Honduras
+America/North_Dakota/Center 1700000000000	hora central
+America/North_Dakota/Center 614185114216	hora de la montaña
+Antarctica/Davis 1700000000000	hora de Davis
+Antarctica/Davis -81080604566	hora de Davis
+Pacific/Norfolk 1700000000000	hora de la Isla Norfolk
+Pacific/Norfolk -177778981233	hora de Isla Norfolk
+Pacific/Niue 1700000000000	hora de Niue
+Pacific/Niue 1762304505147	hora de Niue
+Africa/Luanda 1700000000000	hora de África occidental
+Africa/Luanda 249785579314	hora de África occidental
+Pacific/Kwajalein 1700000000000	hora de las Islas Marshall
+Pacific/Kwajalein -177394290011	hora de Kwajalein
+Europe/London 1700000000000	hora británica
+Europe/London 1736407071280	hora británica
+America/Bogota 1700000000000	hora estándar de Colombia
+America/Bogota 1114452715887	hora estándar de Colombia
+@zone	en	short
+America/Whitehorse 1700000000000	GMT-7
+America/Whitehorse 701632937133	PST
+America/Iqaluit 1700000000000	EST
+America/Iqaluit 617004644004	EDT
+Africa/Juba 1700000000000	GMT+2
+Africa/Juba 1608579578452	GMT+3
+Asia/Hong_Kong 1700000000000	GMT+8
+Asia/Hong_Kong 1731996035854	GMT+8
+America/Asuncion 1700000000000	GMT-3
+America/Asuncion 810657507114	GMT-4
+America/Caracas 1700000000000	GMT-4
+America/Caracas -725178981943	GMT-4:30
+America/St_Johns 1700000000000	GMT-3:30
+America/St_Johns 1494879776883	GMT-2:30
+America/New_York 1700000000000	EST
+America/New_York 45745729036	EDT
+America/Bogota 1700000000000	GMT-5
+America/Bogota 1644842045617	GMT-5
+@zone	en	long
+Asia/Atyrau 1700000000000	West Kazakhstan Time
+Asia/Atyrau 462544810155	GMT+06:00
+Asia/Damascus 1700000000000	GMT+03:00
+Asia/Damascus -300591280737	GMT+02:00
+America/Toronto 1700000000000	Eastern Standard Time
+America/Toronto 643009854543	Eastern Daylight Time
+Pacific/Kiritimati 1700000000000	Line Islands Time
+Pacific/Kiritimati 385512297023	Line Islands Time
+Africa/Lagos 1700000000000	West Africa Time
+Africa/Lagos 372073107791	West Africa Time
+Antarctica/Casey 1700000000000	Australian Western Standard Time
+Antarctica/Casey 1653632933443	Australian Western Standard Time
+America/Juneau 1700000000000	Alaska Standard Time
+America/Juneau 609269092477	Alaska Daylight Time
+Africa/Cairo 1700000000000	Eastern European Standard Time
+Africa/Cairo 1683494907808	Eastern European Summer Time
+Asia/Manila 1700000000000	Philippine Standard Time
+Asia/Manila 984955114266	Philippine Standard Time
+@zone	en	shortOffset
+Asia/Irkutsk 1700000000000	GMT+8
+Asia/Irkutsk 18630031219	GMT+8
+America/Godthab 1700000000000	GMT-2
+America/Godthab -53322585459	GMT-3
+Pacific/Rarotonga 1700000000000	GMT-10
+Pacific/Rarotonga 1389681065642	GMT-10
+Pacific/Truk 1700000000000	GMT+10
+Pacific/Truk -354822648352	GMT+10
+Asia/Aqtau 1700000000000	GMT+5
+Asia/Aqtau -730535890246	GMT+5
+America/Guatemala 1700000000000	GMT-6
+America/Guatemala 382864908367	GMT-6
+Antarctica/Troll 1700000000000	GMT+0
+Antarctica/Troll -991279763657	GMT+0
+America/Sao_Paulo 1700000000000	GMT-3
+America/Sao_Paulo 924190271491	GMT-3
+America/Argentina/San_Luis 1700000000000	GMT-3
+America/Argentina/San_Luis 189002032225	GMT-3
+@zone	en	longOffset
+Arctic/Longyearbyen 1700000000000	GMT+01:00
+Arctic/Longyearbyen 523659838125	GMT+02:00
+America/Argentina/Ushuaia 1700000000000	GMT-03:00
+America/Argentina/Ushuaia 1122157652907	GMT-03:00
+Europe/Tirane 1700000000000	GMT+01:00
+Europe/Tirane 365351460027	GMT+02:00
+Europe/Sofia 1700000000000	GMT+02:00
+Europe/Sofia 73432400275	GMT+02:00
+Asia/Krasnoyarsk 1700000000000	GMT+07:00
+Asia/Krasnoyarsk -134836887522	GMT+07:00
+Atlantic/Reykjavik 1700000000000	GMT+00:00
+Atlantic/Reykjavik 851553546925	GMT+00:00
+Pacific/Kwajalein 1700000000000	GMT+12:00
+Pacific/Kwajalein -790051134673	GMT+11:00
+UTC 1700000000000	GMT+00:00
+UTC -535863615101	GMT+00:00
+America/Argentina/San_Luis 1700000000000	GMT-03:00
+America/Argentina/San_Luis 171458367953	GMT-03:00
+@zone	en	shortGeneric
+America/Ojinaga 1700000000000	CT
+America/Ojinaga 577176582089	CST
+America/Mazatlan 1700000000000	Mazatlán Time
+America/Mazatlan 422653633889	Mazatlán Time
+America/St_Vincent 1700000000000	AST
+America/St_Vincent 861367741963	AST
+Asia/Baku 1700000000000	Azerbaijan Time
+Asia/Baku 1749977707449	Azerbaijan Time
+America/Chihuahua 1700000000000	CST
+America/Chihuahua -122739997150	Chihuahua Time
+America/Indianapolis 1700000000000	ET
+America/Indianapolis 1508178307153	ET
+America/New_York 1700000000000	ET
+America/New_York -673701770396	New York Time
+Europe/Madrid 1700000000000	Spain Time
+Europe/Madrid 1277579967724	Spain Time
+Africa/Monrovia 1700000000000	GMT
+Africa/Monrovia -719034980631	Liberia Time
+@zone	en	longGeneric
+Europe/Ljubljana 1700000000000	Central European Time
+Europe/Ljubljana 397948834202	Central European Standard Time
+America/Costa_Rica 1700000000000	Central Standard Time
+America/Costa_Rica 1367727393728	Central Standard Time
+America/Costa_Rica 1700000000000	Central Standard Time
+America/Costa_Rica -766960883497	Costa Rica Time
+Asia/Muscat 1700000000000	Gulf Standard Time
+Asia/Muscat 1014317027392	Gulf Standard Time
+America/Aruba 1700000000000	Atlantic Standard Time
+America/Aruba -19686641242	Aruba Time
+Asia/Urumqi 1700000000000	Ürümqi Time
+Asia/Urumqi 897909703394	Ürümqi Time
++05:30 1700000000000	GMT+05:30
++05:30 -453289901107	GMT+05:30
++05:30 1700000000000	GMT+05:30
++05:30 -66322531802	GMT+05:30
+Africa/Cairo 1700000000000	Eastern European Time
+Africa/Cairo -84254339482	Egypt Time
+@zone	en-GB	short
+Asia/Anadyr 1700000000000	GMT+12
+Asia/Anadyr 935778035369	GMT+13
+Antarctica/Syowa 1700000000000	GMT+3
+Antarctica/Syowa 639417409581	GMT+3
+America/Cuiaba 1700000000000	GMT-4
+America/Cuiaba -154084015358	GMT-3
+America/Maceio 1700000000000	GMT-3
+America/Maceio 1536013316298	GMT-3
+Atlantic/Cape_Verde 1700000000000	GMT-1
+Atlantic/Cape_Verde 1369408421942	GMT-1
+Africa/Conakry 1700000000000	GMT
+Africa/Conakry -614872817658	GMT+0
+America/Caracas 1700000000000	GMT-4
+America/Caracas -814182426607	GMT-4:30
+Africa/Cairo 1700000000000	EET
+Africa/Cairo 1039589966106	EET
+Antarctica/Troll 1700000000000	GMT
+Antarctica/Troll 1151608516553	GMT+2
+@zone	en-GB	long
+America/Chicago 1700000000000	Central Standard Time
+America/Chicago -849553201966	GMT-05:00
+Indian/Antananarivo 1700000000000	East Africa Time
+Indian/Antananarivo 497337567221	East Africa Time
+Atlantic/Cape_Verde 1700000000000	Cape Verde Standard Time
+Atlantic/Cape_Verde 1513166809756	Cape Verde Standard Time
+Australia/Sydney 1700000000000	Australian Eastern Daylight Time
+Australia/Sydney 1820681584419	Australian Eastern Standard Time
+America/Indianapolis 1700000000000	Eastern Standard Time
+America/Indianapolis 849616008595	Eastern Standard Time
+America/Chicago 1700000000000	Central Standard Time
+America/Chicago -701414267839	GMT-06:00
+Asia/Tehran 1700000000000	Iran Standard Time
+Asia/Tehran 495482786253	Iran Standard Time
+America/New_York 1700000000000	Eastern Standard Time
+America/New_York -533637900576	GMT-05:00
+America/Argentina/San_Luis 1700000000000	Argentina Standard Time
+America/Argentina/San_Luis -365088570586	GMT-03:00
+@zone	en-GB	shortOffset
+Africa/Cairo 1700000000000	GMT+2
+Africa/Cairo 1158723251959	GMT+3
+Africa/Harare 1700000000000	GMT+2
+Africa/Harare -38990248233	GMT+2
+Asia/Kamchatka 1700000000000	GMT+12
+Asia/Kamchatka 828384216243	GMT+13
+Africa/Luanda 1700000000000	GMT+1
+Africa/Luanda -933003675480	GMT+1
+America/Punta_Arenas 1700000000000	GMT-3
+America/Punta_Arenas -47039395120	GMT-4
+Asia/Ashgabat 1700000000000	GMT+5
+Asia/Ashgabat 839711230819	GMT+5
+America/Sao_Paulo 1700000000000	GMT-3
+America/Sao_Paulo 997359704963	GMT-3
+Asia/Manila 1700000000000	GMT+8
+Asia/Manila 482797852617	GMT+8
+America/Argentina/San_Luis 1700000000000	GMT-3
+America/Argentina/San_Luis -86601456471	GMT-4
+@zone	en-GB	longOffset
+Pacific/Pago_Pago 1700000000000	GMT-11:00
+Pacific/Pago_Pago -491558593154	GMT-11:00
+Europe/Vilnius 1700000000000	GMT+02:00
+Europe/Vilnius 394819392566	GMT+04:00
+Pacific/Tahiti 1700000000000	GMT-10:00
+Pacific/Tahiti 17494347966	GMT-10:00
+Asia/Tbilisi 1700000000000	GMT+04:00
+Asia/Tbilisi -778596801422	GMT+03:00
+Europe/Vaduz 1700000000000	GMT+01:00
+Europe/Vaduz 1280829708948	GMT+02:00
+America/Campo_Grande 1700000000000	GMT-04:00
+America/Campo_Grande 1022724175785	GMT-04:00
+UTC 1700000000000	GMT+00:00
+UTC -58026046081	GMT+00:00
+America/Santiago 1700000000000	GMT-03:00
+America/Santiago 1128383817160	GMT-04:00
+Asia/Pyongyang 1700000000000	GMT+09:00
+Asia/Pyongyang -305951498320	GMT+09:00
+@zone	en-GB	shortGeneric
+Pacific/Truk 1700000000000	Chuuk Time
+Pacific/Truk 775252034614	Chuuk Time
+Europe/Jersey 1700000000000	Jersey Time
+Europe/Jersey 1311208197395	Jersey Time
+Africa/Lubumbashi 1700000000000	Lubumbashi Time
+Africa/Lubumbashi 577518318085	Lubumbashi Time
+Pacific/Kwajalein 1700000000000	Kwajalein Atoll Time
+Pacific/Kwajalein 152472995425	Kwajalein Atoll Time
+America/Tortola 1700000000000	British Virgin Islands Time
+America/Tortola 130847071876	British Virgin Islands Time
+America/Eirunepe 1700000000000	Eirunepé Time
+America/Eirunepe 562720192779	Eirunepé Time
+Europe/London 1700000000000	United Kingdom Time
+Europe/London 1838146364160	United Kingdom Time
+America/Mexico_City 1700000000000	Mexico City Time
+America/Mexico_City 1508888836941	Mexico City Time
+Pacific/Apia 1700000000000	Samoa Time
+Pacific/Apia -843293947041	Samoa Time
+@zone	en-GB	longGeneric
+America/Montevideo 1700000000000	Uruguay Standard Time
+America/Montevideo -537854057992	Uruguay Time
+America/Porto_Velho 1700000000000	Amazon Standard Time
+America/Porto_Velho 806935514533	Amazon Standard Time
+Asia/Ashgabat 1700000000000	Turkmenistan Standard Time
+Asia/Ashgabat 907983371181	Turkmenistan Standard Time
+America/Montevideo 1700000000000	Uruguay Standard Time
+America/Montevideo 1666894671600	Uruguay Standard Time
+America/Argentina/Salta 1700000000000	Argentina Standard Time
+America/Argentina/Salta 226874615410	Argentina Standard Time
+Asia/Beirut 1700000000000	Eastern European Time
+Asia/Beirut 515169313518	Eastern European Time (Lebanon)
+America/New_York 1700000000000	Eastern Time
+America/New_York 1111344553297	Eastern Time
+Africa/Casablanca 1700000000000	Morocco Time
+Africa/Casablanca -658967689578	Morocco Time
+Europe/Dublin 1700000000000	Irish Time
+Europe/Dublin 344951906981	Irish Time
+@zone	fr	short
+America/Mexico_City 1700000000000	UTC−6
+America/Mexico_City 1470896380107	UTC−5
+America/St_Thomas 1700000000000	UTC−4
+America/St_Thomas -856663634712	UTC−3
+America/Indiana/Marengo 1700000000000	UTC−5
+America/Indiana/Marengo 1561192229167	UTC−4
+Indian/Christmas 1700000000000	UTC+7
+Indian/Christmas 1828936403398	UTC+7
+Africa/Khartoum 1700000000000	UTC+2
+Africa/Khartoum -691667781359	UTC+2
+Europe/Vatican 1700000000000	UTC+1
+Europe/Vatican 1082562535183	UTC+2
+Pacific/Apia 1700000000000	UTC+13
+Pacific/Apia 1174155062488	UTC−11
+America/Juneau 1700000000000	UTC−9
+America/Juneau -135368234608	UTC−8
+Asia/Pyongyang 1700000000000	UTC+9
+Asia/Pyongyang 1349385511098	UTC+9
+@zone	fr	long
+Europe/Vilnius 1700000000000	heure normale d’Europe de l’Est
+Europe/Vilnius -212183842576	UTC+03:00
+Asia/Barnaul 1700000000000	heure normale de Krasnoïarsk
+Asia/Barnaul -619519184360	UTC+07:00
+Asia/Krasnoyarsk 1700000000000	heure normale de Krasnoïarsk
+Asia/Krasnoyarsk 581911116928	heure d’été de Krasnoïarsk
+America/Grenada 1700000000000	heure normale de l’Atlantique
+America/Grenada 1725329097359	heure normale de l’Atlantique
+Africa/Gaborone 1700000000000	heure normale d’Afrique centrale
+Africa/Gaborone 804289496631	heure normale d’Afrique centrale
+America/Cambridge_Bay 1700000000000	heure normale des Rocheuses
+America/Cambridge_Bay 1821901760322	heure d’été des Rocheuses
+America/New_York 1700000000000	heure normale de l’Est nord-américain
+America/New_York -232919637628	UTC−04:00
+Antarctica/Troll 1700000000000	heure moyenne de Greenwich
+Antarctica/Troll -779047340402	UTC+00:00
+America/Juneau 1700000000000	heure normale de l’Alaska
+America/Juneau 291804865271	heure normale du Pacifique nord-américain
+@zone	fr	shortOffset
+Asia/Baku 1700000000000	UTC+4
+Asia/Baku -988554475702	UTC+3
+Pacific/Saipan 1700000000000	UTC+10
+Pacific/Saipan -801726290916	UTC+10
+Europe/Volgograd 1700000000000	UTC+3
+Europe/Volgograd 170125461945	UTC+4
+Asia/Chita 1700000000000	UTC+9
+Asia/Chita -911259425053	UTC+9
+Australia/Melbourne 1700000000000	UTC+11
+Australia/Melbourne 1509594094357	UTC+11
+Europe/Kirov 1700000000000	UTC+3
+Europe/Kirov 1727842310920	UTC+3
+Asia/Kolkata 1700000000000	UTC+5:30
+Asia/Kolkata 1388869891139	UTC+5:30
+America/Argentina/San_Luis 1700000000000	UTC−3
+America/Argentina/San_Luis -440530988434	UTC−3
+Australia/Lord_Howe 1700000000000	UTC+11
+Australia/Lord_Howe 1133734134035	UTC+11
+@zone	fr	longOffset
+America/Campo_Grande 1700000000000	UTC−04:00
+America/Campo_Grande -853945733827	UTC−04:00
+Atlantic/Faeroe 1700000000000	UTC+00:00
+Atlantic/Faeroe 821027458980	UTC+00:00
+Europe/Ulyanovsk 1700000000000	UTC+04:00
+Europe/Ulyanovsk -553902958583	UTC+04:00
+Atlantic/St_Helena 1700000000000	UTC+00:00
+Atlantic/St_Helena 569016056938	UTC+00:00
+Pacific/Midway 1700000000000	UTC−11:00
+Pacific/Midway 217811851250	UTC−11:00
+Asia/Baghdad 1700000000000	UTC+03:00
+Asia/Baghdad -518465026220	UTC+03:00
+America/Caracas 1700000000000	UTC−04:00
+America/Caracas 129356169407	UTC−04:00
+Asia/Pyongyang 1700000000000	UTC+09:00
+Asia/Pyongyang 268800563855	UTC+09:00
+America/Juneau 1700000000000	UTC−09:00
+America/Juneau -461766953826	UTC−08:00
+@zone	fr	shortGeneric
+Europe/Simferopol 1700000000000	heure : Simferopol
+Europe/Simferopol 960088620785	heure : Simferopol
+America/Regina 1700000000000	heure : Regina
+America/Regina 379819399647	heure : Regina
+America/North_Dakota/Beulah 1700000000000	heure : Beulah (Dakota du Nord)
+America/North_Dakota/Beulah 471994271284	heure : Beulah (Dakota du Nord)
+America/Lima 1700000000000	heure : Pérou
+America/Lima 110832314481	heure : Pérou
+America/Chicago 1700000000000	heure : Chicago
+America/Chicago 527920191772	heure : Chicago
+Europe/Malta 1700000000000	heure : Malte
+Europe/Malta -449756287132	heure : Malte
+Australia/Lord_Howe 1700000000000	heure : Lord Howe
+Australia/Lord_Howe 1452599466493	heure : Lord Howe
+Europe/Dublin 1700000000000	heure : Irlande
+Europe/Dublin 520695345244	heure : Irlande
+Africa/Monrovia 1700000000000	GMT
+Africa/Monrovia 230967405347	GMT
+@zone	fr	longGeneric
+Asia/Taipei 1700000000000	heure normale de Taipei
+Asia/Taipei -305128763691	heure : Taïwan
+Australia/Darwin 1700000000000	heure normale du centre de l’Australie
+Australia/Darwin 1504218359380	heure normale du centre de l’Australie
+Asia/Omsk 1700000000000	heure normale de Omsk
+Asia/Omsk -197756980858	heure : Omsk
+Atlantic/South_Georgia 1700000000000	heure de Géorgie du Sud
+Atlantic/South_Georgia -297099014340	heure : Géorgie du Sud-et-les Îles Sandwich du Sud
+America/Miquelon 1700000000000	heure de Saint-Pierre-et-Miquelon
+America/Miquelon 383288744662	heure normale de Saint-Pierre-et-Miquelon
+Asia/Ashgabat 1700000000000	heure normale du Turkménistan
+Asia/Ashgabat -667896416142	heure : Turkménistan
+America/Mexico_City 1700000000000	heure normale du centre nord-américain
+America/Mexico_City 430195209711	heure normale du centre nord-américain
+America/St_Johns 1700000000000	heure de Terre-Neuve
+America/St_Johns 862418710532	heure de Terre-Neuve
+Africa/Cairo 1700000000000	heure d’Europe de l’Est
+Africa/Cairo -835368177313	heure : Égypte
+@zone	de	short
+Africa/Luanda 1700000000000	GMT+1
+Africa/Luanda -669993543367	GMT+1
+Asia/Thimphu 1700000000000	GMT+6
+Asia/Thimphu 1164740524375	GMT+6
+Africa/Tunis 1700000000000	MEZ
+Africa/Tunis 1878747837203	MEZ
+America/Guadeloupe 1700000000000	GMT-4
+America/Guadeloupe 302046275343	GMT-4
+Europe/Warsaw 1700000000000	MEZ
+Europe/Warsaw -497282880836	GMT+1
+Africa/Maputo 1700000000000	GMT+2
+Africa/Maputo 689481036613	GMT+2
+Africa/Cairo 1700000000000	OEZ
+Africa/Cairo 26240342014	OEZ
+UTC 1700000000000	UTC
+UTC -570443168220	UTC
+Asia/Tehran 1700000000000	GMT+3:30
+Asia/Tehran 1836973706845	GMT+3:30
+@zone	de	long
+Europe/Paris 1700000000000	Mitteleuropäische Normalzeit
+Europe/Paris -583343877202	GMT+01:00
+America/Chicago 1700000000000	Nordamerikanische Zentral-Normalzeit
+America/Chicago 1164304558861	Nordamerikanische Zentral-Normalzeit
+Asia/Katmandu 1700000000000	Nepalesische Zeit
+Asia/Katmandu 1889357559737	Nepalesische Zeit
+America/Hermosillo 1700000000000	Mexikanische Pazifik-Normalzeit
+America/Hermosillo 313384820152	Mexikanische Pazifik-Normalzeit
+Europe/Mariehamn 1700000000000	Osteuropäische Normalzeit
+Europe/Mariehamn 174541230264	Osteuropäische Normalzeit
+America/Blanc-Sablon 1700000000000	Atlantik-Normalzeit
+America/Blanc-Sablon -361894135156	GMT-04:00
+Asia/Manila 1700000000000	Philippinische Normalzeit
+Asia/Manila -649795371078	GMT+08:00
+America/New_York 1700000000000	Nordamerikanische Ostküsten-Normalzeit
+America/New_York 38521747700	Nordamerikanische Ostküsten-Normalzeit
+Australia/Lord_Howe 1700000000000	Lord-Howe-Sommerzeit
+Australia/Lord_Howe 342391531587	Ostaustralische Normalzeit
+@zone	de	shortOffset
+America/Creston 1700000000000	GMT-7
+America/Creston 1784631315958	GMT-7
+Asia/Vladivostok 1700000000000	GMT+10
+Asia/Vladivostok -919251115283	GMT+10
+Africa/Algiers 1700000000000	GMT+1
+Africa/Algiers 1252432093332	GMT+1
+Africa/Banjul 1700000000000	GMT+0
+Africa/Banjul 1006531145965	GMT+0
+America/Puerto_Rico 1700000000000	GMT-4
+America/Puerto_Rico -84550772199	GMT-4
+America/Indiana/Winamac 1700000000000	GMT-5
+America/Indiana/Winamac -666686507676	GMT-6
+Antarctica/Troll 1700000000000	GMT+0
+Antarctica/Troll -257509556559	GMT+0
+Asia/Kolkata 1700000000000	GMT+5:30
+Asia/Kolkata 810982238054	GMT+5:30
+America/Santiago 1700000000000	GMT-3
+America/Santiago 920781274409	GMT-3
+@zone	de	longOffset
+America/St_Johns 1700000000000	GMT-03:30
+America/St_Johns 1049148437574	GMT-03:30
+Antarctica/Davis 1700000000000	GMT+07:00
+Antarctica/Davis -107819792554	GMT+00:00
+America/Santo_Domingo 1700000000000	GMT-04:00
+America/Santo_Domingo 871196686835	GMT-04:00
+Europe/Kiev 1700000000000	GMT+02:00
+Europe/Kiev -14998884289	GMT+03:00
+Asia/Qyzylorda 1700000000000	GMT+05:00
+Asia/Qyzylorda 301830498951	GMT+05:00
+Asia/Dushanbe 1700000000000	GMT+05:00
+Asia/Dushanbe -900642502107	GMT+06:00
+Asia/Pyongyang 1700000000000	GMT+09:00
+Asia/Pyongyang 293583076292	GMT+09:00
+America/Caracas 1700000000000	GMT-04:00
+America/Caracas -593049744188	GMT-04:30
+Europe/Dublin 1700000000000	GMT+00:00
+Europe/Dublin 1698983396405	GMT+00:00
+@zone	de	shortGeneric
+Africa/Libreville 1700000000000	Gabun (Ortszeit)
+Africa/Libreville -634702332147	Gabun (Ortszeit)
+America/Phoenix 1700000000000	Phoenix (Ortszeit)
+America/Phoenix 529106264378	Phoenix (Ortszeit)
+Asia/Yakutsk 1700000000000	Jakutsk (Ortszeit)
+Asia/Yakutsk -369258083512	Jakutsk (Ortszeit)
+America/Guayaquil 1700000000000	Ecuador (Ortszeit)
+America/Guayaquil 77356437114	Ecuador (Ortszeit)
+Africa/Lagos 1700000000000	Nigeria (Ortszeit)
+Africa/Lagos 124390237756	Nigeria (Ortszeit)
+Asia/Tbilisi 1700000000000	Georgien (Ortszeit)
+Asia/Tbilisi -671885069210	Georgien (Ortszeit)
+Asia/Manila 1700000000000	Philippinen (Ortszeit)
+Asia/Manila 1782149399876	Philippinen (Ortszeit)
+Antarctica/Troll 1700000000000	Troll (Ortszeit)
+Antarctica/Troll 768810168071	Troll (Ortszeit)
+America/New_York 1700000000000	New York (Ortszeit)
+America/New_York 1421900873767	New York (Ortszeit)
+@zone	de	longGeneric
+Europe/Paris 1700000000000	Mitteleuropäische Zeit
+Europe/Paris 231692201428	Mitteleuropäische Zeit (Frankreich)
+Africa/Kinshasa 1700000000000	Westafrikanische Zeit
+Africa/Kinshasa 1106766138386	Westafrikanische Zeit
+America/Campo_Grande 1700000000000	Amazonas-Normalzeit
+America/Campo_Grande -467535039878	Campo Grande (Ortszeit)
+Africa/Lagos 1700000000000	Westafrikanische Zeit
+Africa/Lagos 481182268273	Westafrikanische Zeit
+Asia/Vientiane 1700000000000	Indochina-Zeit
+Asia/Vientiane -883639591130	Laos (Ortszeit)
+Asia/Macau 1700000000000	Chinesische Normalzeit
+Asia/Macau 1512586090994	Chinesische Normalzeit
+America/New_York 1700000000000	Nordamerikanische Ostküstenzeit
+America/New_York 1618989200909	Nordamerikanische Ostküstenzeit
+America/Bogota 1700000000000	Kolumbianische Normalzeit
+America/Bogota 1398467302169	Kolumbianische Normalzeit
+America/Argentina/San_Luis 1700000000000	Argentinische Normalzeit
+America/Argentina/San_Luis 1465672716369	Argentinische Normalzeit
+@zone	pt	short
+Antarctica/Syowa 1700000000000	+3 GMT
+Antarctica/Syowa -539023382264	+3 GMT
+America/Recife 1700000000000	BRT
+America/Recife 379677307109	BRT
+America/North_Dakota/Beulah 1700000000000	-6 GMT
+America/North_Dakota/Beulah -411192765910	-7 GMT
+America/Ojinaga 1700000000000	-6 GMT
+America/Ojinaga -110896911565	-6 GMT
+America/Juneau 1700000000000	-9 GMT
+America/Juneau 1228363381260	-9 GMT
+Pacific/Easter 1700000000000	-5 GMT
+Pacific/Easter -711025546343	-7 GMT
+America/Caracas 1700000000000	-4 GMT
+America/Caracas -553054549790	-4:30 GMT
+America/Santiago 1700000000000	-3 GMT
+America/Santiago -852935082891	-4 GMT
+Asia/Manila 1700000000000	+8 GMT
+Asia/Manila 589247902180	+8 GMT
+@zone	pt	long
+Europe/Malta 1700000000000	Horário Padrão da Europa Central
+Europe/Malta 1816632590964	Horário de Verão da Europa Central
+Australia/Melbourne 1700000000000	Horário de Verão da Austrália Oriental
+Australia/Melbourne -736335897119	+10:00 GMT
+America/Regina 1700000000000	Horário Padrão Central
+America/Regina -22106539834	-06:00 GMT
+America/Menominee 1700000000000	Horário Padrão Central
+America/Menominee 298053411317	Horário de Verão Central
+Asia/Dhaka 1700000000000	Horário Padrão de Bangladesh
+Asia/Dhaka -616842824123	+06:30 GMT
+Asia/Manila 1700000000000	Horário Padrão das Filipinas
+Asia/Manila 44525962854	Horário Padrão das Filipinas
+Australia/Lord_Howe 1700000000000	Horário de Verão de Lord Howe
+Australia/Lord_Howe 664660469130	Horário de Verão de Lord Howe
+Asia/Tehran 1700000000000	Horário Padrão do Irã
+Asia/Tehran -508597580126	+03:30 GMT
+UTC 1700000000000	Horário Universal Coordenado
+UTC -426304194702	Horário Universal Coordenado
+@zone	pt	shortOffset
+America/Edmonton 1700000000000	-7 GMT
+America/Edmonton -619807539087	-7 GMT
+America/Puerto_Rico 1700000000000	-4 GMT
+America/Puerto_Rico -15045408587	-4 GMT
+America/Mazatlan 1700000000000	-7 GMT
+America/Mazatlan 676014713199	-7 GMT
+Africa/Harare 1700000000000	+2 GMT
+Africa/Harare 1314131516643	+2 GMT
+Atlantic/St_Helena 1700000000000	+0 GMT
+Atlantic/St_Helena 1445875329121	+0 GMT
+America/Iqaluit 1700000000000	-5 GMT
+America/Iqaluit 1405731311551	-4 GMT
+Africa/Casablanca 1700000000000	+1 GMT
+Africa/Casablanca -529766169661	+0 GMT
+America/Bogota 1700000000000	-5 GMT
+America/Bogota -127967236551	-5 GMT
+America/Caracas 1700000000000	-4 GMT
+America/Caracas 810469309085	-4 GMT
+@zone	pt	longOffset
+Africa/Banjul 1700000000000	+00:00 GMT
+Africa/Banjul 772818923968	+00:00 GMT
+Europe/Chisinau 1700000000000	+02:00 GMT
+Europe/Chisinau 377782155522	+03:00 GMT
+America/Indiana/Winamac 1700000000000	-05:00 GMT
+America/Indiana/Winamac 1464781218476	-04:00 GMT
+Europe/Berlin 1700000000000	+01:00 GMT
+Europe/Berlin 289295657843	+01:00 GMT
+Australia/Adelaide 1700000000000	+10:30 GMT
+Australia/Adelaide 1021591086737	+09:30 GMT
+America/Swift_Current 1700000000000	-06:00 GMT
+America/Swift_Current 1263769422998	-06:00 GMT
+Asia/Tehran 1700000000000	+03:30 GMT
+Asia/Tehran -777240506514	+03:30 GMT
++05:30 1700000000000	+05:30 GMT
++05:30 -76612043920	+05:30 GMT
+Africa/Cairo 1700000000000	+02:00 GMT
+Africa/Cairo 766513070335	+02:00 GMT
+@zone	pt	shortGeneric
+Asia/Baku 1700000000000	Horário Azerbaijão
+Asia/Baku -486355145952	Horário Azerbaijão
+Asia/Bishkek 1700000000000	Horário Quirguistão
+Asia/Bishkek 1872957263376	Horário Quirguistão
+Atlantic/St_Helena 1700000000000	Horário Santa Helena
+Atlantic/St_Helena -544480549743	Horário Santa Helena
+Asia/Anadyr 1700000000000	Horário Anadyr
+Asia/Anadyr 102838073053	Horário Anadyr
+Asia/Dhaka 1700000000000	Horário Bangladesh
+Asia/Dhaka 1150549399765	Horário Bangladesh
+Asia/Chita 1700000000000	Horário Chita
+Asia/Chita 1649199496405	Horário Chita
+Africa/Cairo 1700000000000	Horário Egito
+Africa/Cairo 1770666409904	Horário Egito
++05:30 1700000000000	+5:30 GMT
++05:30 929412088180	+5:30 GMT
+America/Bogota 1700000000000	Horário Colômbia
+America/Bogota -954757259774	Horário Colômbia
+@zone	pt	longGeneric
+Asia/Macau 1700000000000	Horário Padrão da China
+Asia/Macau 1193910190016	Horário Padrão da China
+Europe/Athens 1700000000000	Horário da Europa Oriental
+Europe/Athens 1008508696907	Horário da Europa Oriental
+America/Cancun 1700000000000	Horário Padrão do Leste
+America/Cancun 946738901605	Horário Central
+Antarctica/Troll 1700000000000	Horário Troll
+Antarctica/Troll 1481420130631	Horário Troll
+America/Cambridge_Bay 1700000000000	Horário das Montanhas
+America/Cambridge_Bay 594407301123	Horário das Montanhas
+America/Santarem 1700000000000	Horário Padrão de Brasília
+America/Santarem 1060886739124	Horário Padrão do Amazonas
++05:30 1700000000000	+05:30 GMT
++05:30 10019874274	+05:30 GMT
+America/Argentina/San_Luis 1700000000000	Horário Padrão da Argentina
+America/Argentina/San_Luis 1704888804312	Horário Padrão da Argentina
+Asia/Pyongyang 1700000000000	Horário Padrão da Coreia
+Asia/Pyongyang 323541082746	Horário Padrão da Coreia
+@zone	it	short
+Asia/Srednekolymsk 1700000000000	GMT+11
+Asia/Srednekolymsk 1030242659574	GMT+12
+America/Toronto 1700000000000	GMT-5
+America/Toronto 775676254391	GMT-4
+Europe/Tallinn 1700000000000	EET
+Europe/Tallinn 288178788619	GMT+3
+America/Detroit 1700000000000	GMT-5
+America/Detroit 318807728466	GMT-5
+Europe/Kiev 1700000000000	EET
+Europe/Kiev 200635913083	GMT+3
+Asia/Singapore 1700000000000	GMT+8
+Asia/Singapore -126688405285	GMT+7:30
++05:30 1700000000000	GMT+5:30
++05:30 1031632215429	GMT+5:30
+Australia/Lord_Howe 1700000000000	GMT+11
+Australia/Lord_Howe 520037347640	GMT+10:30
+Pacific/Apia 1700000000000	GMT+13
+Pacific/Apia 117537951651	GMT-11
+@zone	it	long
+Africa/Lubumbashi 1700000000000	Ora dell’Africa centrale
+Africa/Lubumbashi 36183472018	Ora dell’Africa centrale
+Africa/Abidjan 1700000000000	Ora del meridiano di Greenwich
+Africa/Abidjan -430256351476	GMT+00:00
+Africa/Khartoum 1700000000000	Ora dell’Africa centrale
+Africa/Khartoum 1290159637672	Ora dell’Africa orientale
+Europe/Bratislava 1700000000000	Ora standard dell’Europa centrale
+Europe/Bratislava 583763670479	Ora legale dell’Europa centrale
+America/Chicago 1700000000000	Ora standard centrale USA
+America/Chicago 1496094665799	Ora legale centrale USA
+Europe/Tallinn 1700000000000	Ora standard dell’Europa orientale
+Europe/Tallinn -788610732871	GMT+03:00
+America/Caracas 1700000000000	Ora del Venezuela
+America/Caracas -990213637893	GMT-04:30
+America/Mexico_City 1700000000000	Ora standard centrale USA
+America/Mexico_City 1720747154448	Ora standard centrale USA
+Asia/Tehran 1700000000000	Ora standard dell’Iran
+Asia/Tehran 1554346336049	Ora legale dell’Iran
+@zone	it	shortOffset
+America/Hermosillo 1700000000000	GMT-7
+America/Hermosillo 502383722750	GMT-7
+America/Guyana 1700000000000	GMT-4
+America/Guyana 62365390644	GMT-3:45
+America/Guyana 1700000000000	GMT-4
+America/Guyana 1303336873841	GMT-4
+Africa/Gaborone 1700000000000	GMT+2
+Africa/Gaborone 1682720517834	GMT+2
+Europe/Chisinau 1700000000000	GMT+2
+Europe/Chisinau -580331676711	GMT+3
+America/Havana 1700000000000	GMT-5
+America/Havana -826435646710	GMT-5
+America/St_Johns 1700000000000	GMT-3:30
+America/St_Johns 616905231567	GMT-2:30
+Asia/Pyongyang 1700000000000	GMT+9
+Asia/Pyongyang -493114267390	GMT+9
+Europe/Madrid 1700000000000	GMT+1
+Europe/Madrid 247045446595	GMT+1
+@zone	it	longOffset
+Asia/Bahrain 1700000000000	GMT+03:00
+Asia/Bahrain -722574097463	GMT+04:00
+Asia/Qatar 1700000000000	GMT+03:00
+Asia/Qatar 962845089515	GMT+03:00
+Asia/Krasnoyarsk 1700000000000	GMT+07:00
+Asia/Krasnoyarsk -41406222635	GMT+07:00
+America/Coyhaique 1700000000000	GMT-03:00
+America/Coyhaique 1431278929411	GMT-03:00
+Asia/Pontianak 1700000000000	GMT+07:00
+Asia/Pontianak 1022402613418	GMT+07:00
+Asia/Barnaul 1700000000000	GMT+07:00
+Asia/Barnaul 1617696194030	GMT+07:00
++05:30 1700000000000	GMT+05:30
++05:30 -368685411084	GMT+05:30
+America/Santiago 1700000000000	GMT-03:00
+America/Santiago 1774580784196	GMT-03:00
+America/Caracas 1700000000000	GMT-04:00
+America/Caracas 1382454227824	GMT-04:30
+@zone	it	shortGeneric
+America/Anguilla 1700000000000	Ora Anguilla
+America/Anguilla 1509284323356	Ora Anguilla
+Pacific/Norfolk 1700000000000	Ora Isola Norfolk
+Pacific/Norfolk 86894963923	Ora Isola Norfolk
+America/Juneau 1700000000000	Ora Juneau
+America/Juneau -850122464012	Ora Juneau
+America/Cancun 1700000000000	Ora Cancún
+America/Cancun -839747056317	Ora Cancún
+Pacific/Easter 1700000000000	Ora Pasqua
+Pacific/Easter 37154979400	Ora Pasqua
+America/Chihuahua 1700000000000	Ora Chihuahua
+America/Chihuahua 1424831884233	Ora Chihuahua
+Africa/Monrovia 1700000000000	Ora Liberia
+Africa/Monrovia 130741902782	Ora Liberia
+America/Mexico_City 1700000000000	Ora Città del Messico
+America/Mexico_City -190169367943	Ora Città del Messico
+UTC 1700000000000	GMT+0
+UTC 775812402761	GMT+0
+@zone	it	longGeneric
+America/Santiago 1700000000000	Ora del Cile
+America/Santiago 1232774568746	Ora del Cile
+Europe/Athens 1700000000000	Ora dell’Europa orientale
+Europe/Athens -374621927229	Ora Grecia
+Pacific/Kosrae 1700000000000	Ora del Kosrae
+Pacific/Kosrae -142969417672	Ora Kosrae
+America/Sao_Paulo 1700000000000	Ora standard di Brasilia
+America/Sao_Paulo -322303393714	Ora San Paolo
+Africa/Khartoum 1700000000000	Ora dell’Africa centrale
+Africa/Khartoum 1617021277024	Ora dell’Africa centrale
+America/Miquelon 1700000000000	Ora di Saint-Pierre e Miquelon
+America/Miquelon 1188347965076	Ora di Saint-Pierre e Miquelon
+America/Santiago 1700000000000	Ora del Cile
+America/Santiago -82291465643	Ora Cile
+America/Santiago 1700000000000	Ora del Cile
+America/Santiago 1876290221901	Ora del Cile
+Africa/Casablanca 1700000000000	Ora Marocco
+Africa/Casablanca 435361921707	Ora standard dell’Europa occidentale
+@zone	es	short
+Africa/Douala 1700000000000	GMT+1
+Africa/Douala 624460703906	GMT+1
+Atlantic/Bermuda 1700000000000	GMT-4
+Atlantic/Bermuda 777807491189	GMT-3
+Africa/Brazzaville 1700000000000	GMT+1
+Africa/Brazzaville 1893459755868	GMT+1
+Europe/Riga 1700000000000	EET
+Europe/Riga -819452631462	GMT+1
+Asia/Macau 1700000000000	GMT+8
+Asia/Macau 1160311864108	GMT+8
+America/Panama 1700000000000	GMT-5
+America/Panama 329119148888	GMT-5
++05:30 1700000000000	GMT+5:30
++05:30 -905976431828	GMT+5:30
+Asia/Tehran 1700000000000	GMT+3:30
+Asia/Tehran -502232122673	GMT+3:30
+America/Mexico_City 1700000000000	GMT-6
+America/Mexico_City 1181499418904	GMT-5
+@zone	es	long
+Asia/Dili 1700000000000	hora de Timor Oriental
+Asia/Dili 38773256265	hora de Timor Oriental
+Europe/Jersey 1700000000000	GMT+00:00
+Europe/Jersey 1337426219477	hora de verano británica
+America/Kentucky/Monticello 1700000000000	hora estándar oriental
+America/Kentucky/Monticello -285155422582	GMT-06:00
+Asia/Yerevan 1700000000000	hora estándar de Armenia
+Asia/Yerevan -325721474178	GMT+04:00
+America/Sitka 1700000000000	hora estándar de Alaska
+America/Sitka 1746956183099	hora de verano de Alaska
+Africa/Maseru 1700000000000	hora de Sudáfrica
+Africa/Maseru 1475125739369	hora de Sudáfrica
+Asia/Pyongyang 1700000000000	hora estándar de Corea
+Asia/Pyongyang 303404924069	hora estándar de Corea
+America/Caracas 1700000000000	hora de Venezuela
+America/Caracas 129680389290	hora de Venezuela
++05:30 1700000000000	GMT+05:30
++05:30 1467600338527	GMT+05:30
+@zone	es	shortOffset
+Asia/Qyzylorda 1700000000000	GMT+5
+Asia/Qyzylorda 81485354352	GMT+5
+Africa/Algiers 1700000000000	GMT+1
+Africa/Algiers 1030551718117	GMT+1
+Europe/Zagreb 1700000000000	GMT+1
+Europe/Zagreb -158728787418	GMT+1
+Asia/Vladivostok 1700000000000	GMT+10
+Asia/Vladivostok 1703278134966	GMT+10
+America/Indiana/Tell_City 1700000000000	GMT-6
+America/Indiana/Tell_City 1213450249127	GMT-5
+Asia/Qyzylorda 1700000000000	GMT+5
+Asia/Qyzylorda 1342818295185	GMT+6
+America/Sao_Paulo 1700000000000	GMT-3
+America/Sao_Paulo 900490414997	GMT-3
+America/New_York 1700000000000	GMT-5
+America/New_York -730181396070	GMT-5
+America/Argentina/San_Luis 1700000000000	GMT-3
+America/Argentina/San_Luis 1392064608168	GMT-3
+@zone	es	longOffset
+America/Glace_Bay 1700000000000	GMT-04:00
+America/Glace_Bay 583457062641	GMT-03:00
+America/Indiana/Marengo 1700000000000	GMT-05:00
+America/Indiana/Marengo 408802196889	GMT-05:00
+Pacific/Easter 1700000000000	GMT-05:00
+Pacific/Easter 1168105753536	GMT-05:00
+America/Nassau 1700000000000	GMT-05:00
+America/Nassau 1693592530247	GMT-04:00
+Asia/Aqtobe 1700000000000	GMT+05:00
+Asia/Aqtobe 1471086930529	GMT+05:00
+America/Scoresbysund 1700000000000	GMT-01:00
+America/Scoresbysund 707860461434	GMT+00:00
+Africa/Cairo 1700000000000	GMT+02:00
+Africa/Cairo -329145864867	GMT+03:00
+Asia/Manila 1700000000000	GMT+08:00
+Asia/Manila 1771047313232	GMT+08:00
+America/Bogota 1700000000000	GMT-05:00
+America/Bogota 261579239277	GMT-05:00
+@zone	es	shortGeneric
+America/Guadeloupe 1700000000000	hora de Guadalupe
+America/Guadeloupe 1719374409120	hora de Guadalupe
+Asia/Qyzylorda 1700000000000	hora de Kyzylorda
+Asia/Qyzylorda 827303061756	hora de Kyzylorda
+Asia/Rangoon 1700000000000	hora de Myanmar (Birmania)
+Asia/Rangoon 1565089699203	hora de Myanmar (Birmania)
+Asia/Hebron 1700000000000	EET
+Asia/Hebron 1618618995386	EET
+Pacific/Kiritimati 1700000000000	hora de Kiritimati
+Pacific/Kiritimati 1101818247647	hora de Kiritimati
+America/Manaus 1700000000000	hora de Manaos
+America/Manaus 1674484526907	hora de Manaos
+America/Caracas 1700000000000	hora de Venezuela
+America/Caracas 386250043871	hora de Venezuela
+Europe/Madrid 1700000000000	CET
+Europe/Madrid 1780271130855	CET
+Asia/Tehran 1700000000000	hora de Irán
+Asia/Tehran 1869686360043	hora de Irán
+@zone	es	longGeneric
+America/Fort_Nelson 1700000000000	hora estándar de las Montañas Rocosas
+America/Fort_Nelson -402299542099	hora de Fort Nelson
+America/Cayenne 1700000000000	hora de la Guayana Francesa
+America/Cayenne -995601259715	hora de Guayana Francesa
+America/Argentina/San_Juan 1700000000000	hora estándar de Argentina
+America/Argentina/San_Juan 1876414267029	hora estándar de Argentina
+Asia/Magadan 1700000000000	hora estándar de Magadán
+Asia/Magadan -418822692033	hora de Magadán
+Asia/Tokyo 1700000000000	hora estándar de Japón
+Asia/Tokyo 934187775544	hora estándar de Japón
+Africa/Lusaka 1700000000000	hora de África central
+Africa/Lusaka 112105276569	hora de África central
+Asia/Pyongyang 1700000000000	hora estándar de Corea
+Asia/Pyongyang 1093600551752	hora estándar de Corea
+Antarctica/Troll 1700000000000	hora de Troll
+Antarctica/Troll -765906898324	hora de Troll
+UTC 1700000000000	GMT+00:00
+UTC -157012336770	GMT+00:00

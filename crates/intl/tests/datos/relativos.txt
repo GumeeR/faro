@@ -1,0 +1,2400 @@
+@relative	es	{"style":"long","numeric":"always"}
+-2 month	hace 2 meses
+-1 month	hace 1 mes
+-0 month	hace 0 meses
+0 month	dentro de 0 meses
+parts 1234.5 month	literal:dentro de |integer:1234|decimal:,|fraction:5|literal: meses
+-2 year	hace 2 años
+-1 year	hace 1 año
+-0 year	hace 0 años
+0 year	dentro de 0 años
+parts 3 year	literal:dentro de |integer:3|literal: años
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	hace 0 horas
+0 hour	dentro de 0 horas
+parts 3 hour	literal:dentro de |integer:3|literal: horas
+@relative	es	{"style":"long","numeric":"auto"}
+-2 quarter	hace 2 trimestres
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 1 quarter	literal:el próximo trimestre
+-2 quarter	hace 2 trimestres
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts -1 quarter	literal:el trimestre pasado
+-2 second	hace 2 segundos
+-1 second	hace 1 segundo
+-0 second	ahora
+0 second	ahora
+parts 0 second	literal:ahora
+@relative	es	{"style":"short","numeric":"always"}
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	hace 0 min
+0 minute	dentro de 0 min
+parts 3 minute	literal:dentro de |integer:3|literal: min
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 1 month	literal:dentro de |integer:1|literal: m
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	hace 0 min
+0 minute	dentro de 0 min
+parts 1 minute	literal:dentro de |integer:1|literal: min
+@relative	es	{"style":"short","numeric":"auto"}
+-2 month	hace 2 m
+-1 month	el mes pasado
+-0 month	este mes
+0 month	este mes
+parts 3 month	literal:dentro de |integer:3|literal: m
+-2 quarter	hace 2 trim.
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts -1 quarter	literal:el trimestre pasado
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 0 year	literal:este año
+@relative	es	{"style":"narrow","numeric":"always"}
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts -1 year	literal:hace |integer:1|literal: a
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 1 year	literal:dentro de |integer:1|literal: a
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	hace 0 s
+0 second	dentro de 0 s
+parts 1234.5 second	literal:dentro de |integer:1234|decimal:,|fraction:5|literal: s
+@relative	es	{"style":"narrow","numeric":"auto"}
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 1 hour	literal:dentro de |integer:1|literal: h
+-2 month	hace 2 m
+-1 month	el mes pasado
+-0 month	este mes
+0 month	este mes
+parts 3 month	literal:dentro de |integer:3|literal: m
+-2 day	anteayer
+-1 day	ayer
+-0 day	hoy
+0 day	hoy
+parts -1 day	literal:ayer
+@relative	es-419	{"style":"long","numeric":"always"}
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	hace 0 horas
+0 hour	dentro de 0 horas
+parts 0 hour	literal:dentro de |integer:0|literal: horas
+-2 second	hace 2 segundos
+-1 second	hace 1 segundo
+-0 second	hace 0 segundos
+0 second	dentro de 0 segundos
+parts 1234.5 second	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: segundos
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	hace 0 horas
+0 hour	dentro de 0 horas
+parts 0 hour	literal:dentro de |integer:0|literal: horas
+@relative	es-419	{"style":"long","numeric":"auto"}
+-2 week	hace 2 semanas
+-1 week	la semana pasada
+-0 week	esta semana
+0 week	esta semana
+parts 1234.5 week	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: semanas
+-2 minute	hace 2 minutos
+-1 minute	hace 1 minuto
+-0 minute	este minuto
+0 minute	este minuto
+parts 0 minute	literal:este minuto
+-2 year	hace 2 años
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 1234.5 year	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: años
+@relative	es-419	{"style":"short","numeric":"always"}
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	hace 0 h
+0 hour	dentro de 0 h
+parts -1 hour	literal:hace |integer:1|literal: h
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	hace 0 s
+0 second	dentro de 0 s
+parts -1 second	literal:hace |integer:1|literal: s
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 1234.5 year	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: a
+@relative	es-419	{"style":"short","numeric":"auto"}
+-2 day	anteayer
+-1 day	ayer
+-0 day	hoy
+0 day	hoy
+parts 0 day	literal:hoy
+-2 day	anteayer
+-1 day	ayer
+-0 day	hoy
+0 day	hoy
+parts 0 day	literal:hoy
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts -1 year	literal:el año pasado
+@relative	es-419	{"style":"narrow","numeric":"always"}
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	hace 0 s
+0 second	dentro de 0 s
+parts 3 second	literal:dentro de |integer:3|literal: s
+-2 day	hace 2 días
+-1 day	hace 1 día
+-0 day	hace 0 días
+0 day	dentro de 0 días
+parts 1 day	literal:dentro de |integer:1|literal: día
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	hace 0 s
+0 second	dentro de 0 s
+parts 1234.5 second	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: s
+@relative	es-419	{"style":"narrow","numeric":"auto"}
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 0 hour	literal:esta hora
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	este minuto
+0 minute	este minuto
+parts -1 minute	literal:hace |integer:1|literal: min
+-2 month	hace 2 m
+-1 month	el mes pasado
+-0 month	este mes
+0 month	este mes
+parts 3 month	literal:dentro de |integer:3|literal: m
+@relative	es-CO	{"style":"long","numeric":"always"}
+-2 year	hace 2 años
+-1 year	hace 1 año
+-0 year	hace 0 años
+0 year	dentro de 0 años
+parts 0 year	literal:dentro de |integer:0|literal: años
+-2 week	hace 2 semanas
+-1 week	hace 1 semana
+-0 week	hace 0 semanas
+0 week	dentro de 0 semanas
+parts 3 week	literal:dentro de |integer:3|literal: semanas
+-2 day	hace 2 días
+-1 day	hace 1 día
+-0 day	hace 0 días
+0 day	dentro de 0 días
+parts 1 day	literal:dentro de |integer:1|literal: día
+@relative	es-CO	{"style":"long","numeric":"auto"}
+-2 second	hace 2 segundos
+-1 second	hace 1 segundo
+-0 second	ahora
+0 second	ahora
+parts -1 second	literal:hace |integer:1|literal: segundo
+-2 week	hace 2 semanas
+-1 week	la semana pasada
+-0 week	esta semana
+0 week	esta semana
+parts 3 week	literal:dentro de |integer:3|literal: semanas
+-2 week	hace 2 semanas
+-1 week	la semana pasada
+-0 week	esta semana
+0 week	esta semana
+parts 1 week	literal:la próxima semana
+@relative	es-CO	{"style":"short","numeric":"always"}
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	hace 0 s
+0 second	dentro de 0 s
+parts 0 second	literal:dentro de |integer:0|literal: s
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	hace 0 min
+0 minute	dentro de 0 min
+parts 0 minute	literal:dentro de |integer:0|literal: min
+-2 day	hace 2 días
+-1 day	hace 1 día
+-0 day	hace 0 días
+0 day	dentro de 0 días
+parts 0 day	literal:dentro de |integer:0|literal: días
+@relative	es-CO	{"style":"short","numeric":"auto"}
+-2 day	anteayer
+-1 day	ayer
+-0 day	hoy
+0 day	hoy
+parts -1 day	literal:ayer
+-2 week	hace 2 sem.
+-1 week	sem. pas.
+-0 week	esta sem.
+0 week	esta sem.
+parts -1 week	literal:sem. pas.
+-2 week	hace 2 sem.
+-1 week	sem. pas.
+-0 week	esta sem.
+0 week	esta sem.
+parts -1 week	literal:sem. pas.
+@relative	es-CO	{"style":"narrow","numeric":"always"}
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 1234.5 year	literal:dentro de |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: a
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 1 year	literal:dentro de |integer:1|literal: a
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	hace 0 s
+0 second	dentro de 0 s
+parts 0 second	literal:dentro de |integer:0|literal: s
+@relative	es-CO	{"style":"narrow","numeric":"auto"}
+-2 day	anteayer
+-1 day	ayer
+-0 day	hoy
+0 day	hoy
+parts -1 day	literal:ayer
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	ahora
+0 second	ahora
+parts -1 second	literal:hace |integer:1|literal: s
+-2 week	hace 2 sem.
+-1 week	sem. pas.
+-0 week	esta sem.
+0 week	esta sem.
+parts 1234.5 week	literal:dentro de |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: sem.
+@relative	es-MX	{"style":"long","numeric":"always"}
+-2 week	hace 2 semanas
+-1 week	hace 1 semana
+-0 week	hace 0 semanas
+0 week	dentro de 0 semanas
+parts 1234.5 week	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: semanas
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	hace 0 horas
+0 hour	dentro de 0 horas
+parts 3 hour	literal:dentro de |integer:3|literal: horas
+-2 year	hace 2 años
+-1 year	hace 1 año
+-0 year	hace 0 años
+0 year	dentro de 0 años
+parts -1 year	literal:hace |integer:1|literal: año
+@relative	es-MX	{"style":"long","numeric":"auto"}
+-2 month	hace 2 meses
+-1 month	el mes pasado
+-0 month	este mes
+0 month	este mes
+parts 0 month	literal:este mes
+-2 quarter	hace 2 trimestres
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 1234.5 quarter	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: trimetres
+-2 second	hace 2 segundos
+-1 second	hace 1 segundo
+-0 second	ahora
+0 second	ahora
+parts 3 second	literal:dentro de |integer:3|literal: segundos
+@relative	es-MX	{"style":"short","numeric":"always"}
+-2 quarter	hace 2 trim.
+-1 quarter	hace 1 trim.
+-0 quarter	hace 0 trim.
+0 quarter	en 0 trim
+parts 3 quarter	literal:en |integer:3|literal: trim
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	en 0 a
+parts 3 year	literal:en |integer:3|literal: a
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	hace 0 min
+0 minute	dentro de 0 min
+parts -1 minute	literal:hace |integer:1|literal: min
+@relative	es-MX	{"style":"short","numeric":"auto"}
+-2 week	hace 2 sem.
+-1 week	sem. pas.
+-0 week	esta sem.
+0 week	esta sem.
+parts 1234.5 week	literal:en |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: sem.
+-2 quarter	hace 2 trim.
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 0 quarter	literal:este trimestre
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 1 year	literal:el año próximo
+@relative	es-MX	{"style":"narrow","numeric":"always"}
+-2 quarter	hace 2 trim.
+-1 quarter	hace 1 trim.
+-0 quarter	hace 0 trim.
+0 quarter	en 0 trim.
+parts -1 quarter	literal:hace |integer:1|literal: trim.
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	en 0 a
+parts 3 year	literal:en |integer:3|literal: a
+-2 week	hace 2 sem.
+-1 week	hace 1 sem.
+-0 week	hace 0 sem.
+0 week	en 0 sem.
+parts -1 week	literal:hace |integer:1|literal: sem.
+@relative	es-MX	{"style":"narrow","numeric":"auto"}
+-2 quarter	hace 2 trim.
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 1 quarter	literal:el próximo trimestre
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 0 year	literal:este año
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 1 year	literal:el año próximo
+@relative	es-AR	{"style":"long","numeric":"always"}
+-2 quarter	hace 2 trimestres
+-1 quarter	hace 1 trimestre
+-0 quarter	hace 0 trimestres
+0 quarter	dentro de 0 trimestres
+parts 3 quarter	literal:dentro de |integer:3|literal: trimestres
+-2 second	hace 2 segundos
+-1 second	hace 1 segundo
+-0 second	hace 0 segundos
+0 second	dentro de 0 segundos
+parts -1 second	literal:hace |integer:1|literal: segundo
+-2 month	hace 2 meses
+-1 month	hace 1 mes
+-0 month	hace 0 meses
+0 month	dentro de 0 meses
+parts 1 month	literal:dentro de |integer:1|literal: mes
+@relative	es-AR	{"style":"long","numeric":"auto"}
+-2 minute	hace 2 minutos
+-1 minute	hace 1 minuto
+-0 minute	este minuto
+0 minute	este minuto
+parts -1 minute	literal:hace |integer:1|literal: minuto
+-2 second	hace 2 segundos
+-1 second	hace 1 segundo
+-0 second	ahora
+0 second	ahora
+parts 3 second	literal:dentro de |integer:3|literal: segundos
+-2 quarter	hace 2 trimestres
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 1234.5 quarter	literal:dentro de |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: trimestres
+@relative	es-AR	{"style":"short","numeric":"always"}
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 3 year	literal:dentro de |integer:3|literal: a
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 0 year	literal:dentro de |integer:0|literal: a
+-2 day	hace 2 días
+-1 day	hace 1 días
+-0 day	hace 0 días
+0 day	dentro de 0 días
+parts 1 day	literal:dentro de |integer:1|literal: días
+@relative	es-AR	{"style":"short","numeric":"auto"}
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 3 hour	literal:dentro de |integer:3|literal: h
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts -1 hour	literal:hace |integer:1|literal: h
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 1234.5 year	literal:dentro de |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: a
+@relative	es-AR	{"style":"narrow","numeric":"always"}
+-2 week	hace 2 sem.
+-1 week	hace 1 sem.
+-0 week	hace 0 sem.
+0 week	dentro de 0 sem.
+parts 0 week	literal:dentro de |integer:0|literal: sem.
+-2 quarter	hace 2 trim.
+-1 quarter	hace 1 trim.
+-0 quarter	hace 0 trim.
+0 quarter	dentro de 0 trim.
+parts 3 quarter	literal:dentro de |integer:3|literal: trim.
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	hace 0 h
+0 hour	dentro de 0 h
+parts 1234.5 hour	literal:dentro de |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: h
+@relative	es-AR	{"style":"narrow","numeric":"auto"}
+-2 quarter	hace 2 trim.
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 1234.5 quarter	literal:dentro de |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: trim.
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 0 hour	literal:esta hora
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 0 year	literal:este año
+@relative	es-CL	{"style":"long","numeric":"always"}
+-2 day	hace 2 días
+-1 day	hace 1 día
+-0 day	hace 0 días
+0 day	dentro de 0 días
+parts 3 day	literal:dentro de |integer:3|literal: días
+-2 week	hace 2 semanas
+-1 week	hace 1 semana
+-0 week	hace 0 semanas
+0 week	dentro de 0 semanas
+parts 0 week	literal:dentro de |integer:0|literal: semanas
+-2 month	hace 2 meses
+-1 month	hace 1 mes
+-0 month	hace 0 meses
+0 month	dentro de 0 meses
+parts 0 month	literal:dentro de |integer:0|literal: meses
+@relative	es-CL	{"style":"long","numeric":"auto"}
+-2 quarter	hace 2 trimestres
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 3 quarter	literal:dentro de |integer:3|literal: trimestres
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	esta hora
+0 hour	esta hora
+parts 3 hour	literal:dentro de |integer:3|literal: horas
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	esta hora
+0 hour	esta hora
+parts 3 hour	literal:dentro de |integer:3|literal: horas
+@relative	es-CL	{"style":"short","numeric":"always"}
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	hace 0 h
+0 hour	dentro de 0 h
+parts -1 hour	literal:hace |integer:1|literal: h
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	hace 0 s
+0 second	dentro de 0 s
+parts 3 second	literal:dentro de |integer:3|literal: s
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 3 year	literal:dentro de |integer:3|literal: a
+@relative	es-CL	{"style":"short","numeric":"auto"}
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 1234.5 year	literal:dentro de |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: a
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	este minuto
+0 minute	este minuto
+parts 1 minute	literal:dentro de |integer:1|literal: min
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	ahora
+0 second	ahora
+parts 0 second	literal:ahora
+@relative	es-CL	{"style":"narrow","numeric":"always"}
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 0 month	literal:dentro de |integer:0|literal: m
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 0 month	literal:dentro de |integer:0|literal: m
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 1 month	literal:dentro de |integer:1|literal: m
+@relative	es-CL	{"style":"narrow","numeric":"auto"}
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 0 year	literal:este año
+-2 month	hace 2 m
+-1 month	el mes pasado
+-0 month	este mes
+0 month	este mes
+parts -1 month	literal:el mes pasado
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 1 year	literal:el próximo año
+@relative	es-PE	{"style":"long","numeric":"always"}
+-2 month	hace 2 meses
+-1 month	hace 1 mes
+-0 month	hace 0 meses
+0 month	dentro de 0 meses
+parts 1234.5 month	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: meses
+-2 second	hace 2 segundos
+-1 second	hace 1 segundo
+-0 second	hace 0 segundos
+0 second	dentro de 0 segundos
+parts 0 second	literal:dentro de |integer:0|literal: segundos
+-2 month	hace 2 meses
+-1 month	hace 1 mes
+-0 month	hace 0 meses
+0 month	dentro de 0 meses
+parts 3 month	literal:dentro de |integer:3|literal: meses
+@relative	es-PE	{"style":"long","numeric":"auto"}
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	esta hora
+0 hour	esta hora
+parts 3 hour	literal:dentro de |integer:3|literal: horas
+-2 quarter	hace 2 trimestres
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 3 quarter	literal:dentro de |integer:3|literal: trimestres
+-2 second	hace 2 segundos
+-1 second	hace 1 segundo
+-0 second	ahora
+0 second	ahora
+parts 0 second	literal:ahora
+@relative	es-PE	{"style":"short","numeric":"always"}
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 1234.5 year	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: a
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 1234.5 month	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: m
+-2 day	hace 2 días
+-1 day	hace 1 día
+-0 day	hace 0 días
+0 day	dentro de 0 días
+parts 3 day	literal:dentro de |integer:3|literal: días
+@relative	es-PE	{"style":"short","numeric":"auto"}
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 1234.5 hour	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: h
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	este minuto
+0 minute	este minuto
+parts 3 minute	literal:dentro de |integer:3|literal: min
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts -1 year	literal:el año pasado
+@relative	es-PE	{"style":"narrow","numeric":"always"}
+-2 day	hace 2 días
+-1 day	hace 1 día
+-0 day	hace 0 días
+0 day	dentro de 0 días
+parts 0 day	literal:dentro de |integer:0|literal: días
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 1 month	literal:dentro de |integer:1|literal: m
+-2 second	hace 2 s
+-1 second	hace 1 s
+-0 second	hace 0 s
+0 second	dentro de 0 s
+parts 3 second	literal:dentro de |integer:3|literal: s
+@relative	es-PE	{"style":"narrow","numeric":"auto"}
+-2 quarter	hace 2 trim.
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 3 quarter	literal:dentro de |integer:3|literal: trim.
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 1234.5 hour	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: h
+-2 year	hace 2 a
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts -1 year	literal:el año pasado
+@relative	es-US	{"style":"long","numeric":"always"}
+-2 minute	hace 2 minutos
+-1 minute	hace 1 minuto
+-0 minute	hace 0 minutos
+0 minute	dentro de 0 minutos
+parts 3 minute	literal:dentro de |integer:3|literal: minutos
+-2 minute	hace 2 minutos
+-1 minute	hace 1 minuto
+-0 minute	hace 0 minutos
+0 minute	dentro de 0 minutos
+parts 3 minute	literal:dentro de |integer:3|literal: minutos
+-2 quarter	hace 2 trimestres
+-1 quarter	hace 1 trimestre
+-0 quarter	hace 0 trimestres
+0 quarter	dentro de 0 trimestres
+parts -1 quarter	literal:hace |integer:1|literal: trimestre
+@relative	es-US	{"style":"long","numeric":"auto"}
+-2 day	anteayer
+-1 day	ayer
+-0 day	hoy
+0 day	hoy
+parts -1 day	literal:ayer
+-2 quarter	hace 2 trimestres
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 0 quarter	literal:este trimestre
+-2 day	anteayer
+-1 day	ayer
+-0 day	hoy
+0 day	hoy
+parts 0 day	literal:hoy
+@relative	es-US	{"style":"short","numeric":"always"}
+-2 quarter	hace 2 trim.
+-1 quarter	hace 1 trim.
+-0 quarter	hace 0 trim.
+0 quarter	dentro de 0 trim.
+parts 1234.5 quarter	literal:dentro de |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: trim.
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	hace 0 min
+0 minute	dentro de 0 min
+parts -1 minute	literal:hace |integer:1|literal: min
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 3 year	literal:dentro de |integer:3|literal: a
+@relative	es-US	{"style":"short","numeric":"auto"}
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 1 hour	literal:dentro de |integer:1|literal: h
+-2 minute	hace 2 min
+-1 minute	hace 1 min
+-0 minute	este minuto
+0 minute	este minuto
+parts 3 minute	literal:dentro de |integer:3|literal: min
+-2 month	hace 2 m
+-1 month	el mes pasado
+-0 month	este mes
+0 month	este mes
+parts -1 month	literal:el mes pasado
+@relative	es-US	{"style":"narrow","numeric":"always","numberingSystem":"telu"}
+-2 day	hace ౨ días
+-1 day	hace ౧ día
+-0 day	hace ౦ días
+0 day	dentro de ౦ días
+parts 1 day	literal:dentro de |integer:౧|literal: día
+-2 month	hace ౨ m
+-1 month	hace ౧ m
+-0 month	hace ౦ m
+0 month	dentro de ౦ m
+parts 1 month	literal:dentro de |integer:౧|literal: m
+-2 quarter	hace ౨ trim.
+-1 quarter	hace ౧ trim.
+-0 quarter	hace ౦ trim.
+0 quarter	dentro de ౦ trim.
+parts 0 quarter	literal:dentro de |integer:౦|literal: trim.
+@relative	es-US	{"style":"narrow","numeric":"auto"}
+-2 week	hace 2 sem.
+-1 week	sem. pasada
+-0 week	esta sem.
+0 week	esta sem.
+parts 1 week	literal:próxima sem.
+-2 quarter	hace 2 trim.
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 1 quarter	literal:el próximo trimestre
+-2 week	hace 2 sem.
+-1 week	sem. pasada
+-0 week	esta sem.
+0 week	esta sem.
+parts 0 week	literal:esta sem.
+@relative	es-ES	{"style":"long","numeric":"always"}
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	hace 0 horas
+0 hour	dentro de 0 horas
+parts 3 hour	literal:dentro de |integer:3|literal: horas
+-2 year	hace 2 años
+-1 year	hace 1 año
+-0 year	hace 0 años
+0 year	dentro de 0 años
+parts 0 year	literal:dentro de |integer:0|literal: años
+-2 week	hace 2 semanas
+-1 week	hace 1 semana
+-0 week	hace 0 semanas
+0 week	dentro de 0 semanas
+parts 3 week	literal:dentro de |integer:3|literal: semanas
+@relative	es-ES	{"style":"long","numeric":"auto"}
+-2 year	hace 2 años
+-1 year	el año pasado
+-0 year	este año
+0 year	este año
+parts 1 year	literal:el próximo año
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	esta hora
+0 hour	esta hora
+parts -1 hour	literal:hace |integer:1|literal: hora
+-2 hour	hace 2 horas
+-1 hour	hace 1 hora
+-0 hour	esta hora
+0 hour	esta hora
+parts 1 hour	literal:dentro de |integer:1|literal: hora
+@relative	es-ES	{"style":"short","numeric":"always"}
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	hace 0 h
+0 hour	dentro de 0 h
+parts 1 hour	literal:dentro de |integer:1|literal: h
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 0 month	literal:dentro de |integer:0|literal: m
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 1 month	literal:dentro de |integer:1|literal: m
+@relative	es-ES	{"style":"short","numeric":"auto","numberingSystem":"latn"}
+-2 month	hace 2 m
+-1 month	el mes pasado
+-0 month	este mes
+0 month	este mes
+parts -1 month	literal:el mes pasado
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts -1 hour	literal:hace |integer:1|literal: h
+-2 week	hace 2 sem.
+-1 week	sem. ant.
+-0 week	esta sem.
+0 week	esta sem.
+parts -1 week	literal:sem. ant.
+@relative	es-ES	{"style":"narrow","numeric":"always"}
+-2 year	hace 2 a
+-1 year	hace 1 a
+-0 year	hace 0 a
+0 year	dentro de 0 a
+parts 3 year	literal:dentro de |integer:3|literal: a
+-2 quarter	hace 2 trim.
+-1 quarter	hace 1 trim.
+-0 quarter	hace 0 trim.
+0 quarter	dentro de 0 trim.
+parts 1234.5 quarter	literal:dentro de |integer:1234|decimal:,|fraction:5|literal: trim.
+-2 month	hace 2 m
+-1 month	hace 1 m
+-0 month	hace 0 m
+0 month	dentro de 0 m
+parts 0 month	literal:dentro de |integer:0|literal: m
+@relative	es-ES	{"style":"narrow","numeric":"auto"}
+-2 quarter	hace 2 trim.
+-1 quarter	el trimestre pasado
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 1234.5 quarter	literal:dentro de |integer:1234|decimal:,|fraction:5|literal: trim.
+-2 hour	hace 2 h
+-1 hour	hace 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 3 hour	literal:dentro de |integer:3|literal: h
+-2 day	anteayer
+-1 day	ayer
+-0 day	hoy
+0 day	hoy
+parts 1234.5 day	literal:dentro de |integer:1234|decimal:,|fraction:5|literal: d
+@relative	en	{"style":"long","numeric":"always"}
+-2 hour	2 hours ago
+-1 hour	1 hour ago
+-0 hour	0 hours ago
+0 hour	in 0 hours
+parts 1 hour	literal:in |integer:1|literal: hour
+-2 second	2 seconds ago
+-1 second	1 second ago
+-0 second	0 seconds ago
+0 second	in 0 seconds
+parts 3 second	literal:in |integer:3|literal: seconds
+-2 week	2 weeks ago
+-1 week	1 week ago
+-0 week	0 weeks ago
+0 week	in 0 weeks
+parts -1 week	integer:1|literal: week ago
+@relative	en	{"style":"long","numeric":"auto"}
+-2 year	2 years ago
+-1 year	last year
+-0 year	this year
+0 year	this year
+parts 1234.5 year	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: years
+-2 quarter	2 quarters ago
+-1 quarter	last quarter
+-0 quarter	this quarter
+0 quarter	this quarter
+parts 3 quarter	literal:in |integer:3|literal: quarters
+-2 second	2 seconds ago
+-1 second	1 second ago
+-0 second	now
+0 second	now
+parts 0 second	literal:now
+@relative	en	{"style":"short","numeric":"always"}
+-2 minute	2 min. ago
+-1 minute	1 min. ago
+-0 minute	0 min. ago
+0 minute	in 0 min.
+parts -1 minute	integer:1|literal: min. ago
+-2 second	2 sec. ago
+-1 second	1 sec. ago
+-0 second	0 sec. ago
+0 second	in 0 sec.
+parts 0 second	literal:in |integer:0|literal: sec.
+-2 year	2 yr. ago
+-1 year	1 yr. ago
+-0 year	0 yr. ago
+0 year	in 0 yr.
+parts 1234.5 year	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: yr.
+@relative	en	{"style":"short","numeric":"auto"}
+-2 quarter	2 qtrs. ago
+-1 quarter	last qtr.
+-0 quarter	this qtr.
+0 quarter	this qtr.
+parts 0 quarter	literal:this qtr.
+-2 month	2 mo. ago
+-1 month	last mo.
+-0 month	this mo.
+0 month	this mo.
+parts 3 month	literal:in |integer:3|literal: mo.
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts 1 day	literal:tomorrow
+@relative	en	{"style":"narrow","numeric":"always"}
+-2 year	2y ago
+-1 year	1y ago
+-0 year	0y ago
+0 year	in 0y
+parts 1234.5 year	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal:y
+-2 year	2y ago
+-1 year	1y ago
+-0 year	0y ago
+0 year	in 0y
+parts 1 year	literal:in |integer:1|literal:y
+-2 second	2s ago
+-1 second	1s ago
+-0 second	0s ago
+0 second	in 0s
+parts 0 second	literal:in |integer:0|literal:s
+@relative	en	{"style":"narrow","numeric":"auto"}
+-2 hour	2h ago
+-1 hour	1h ago
+-0 hour	this hour
+0 hour	this hour
+parts 0 hour	literal:this hour
+-2 second	2s ago
+-1 second	1s ago
+-0 second	now
+0 second	now
+parts 3 second	literal:in |integer:3|literal:s
+-2 year	2y ago
+-1 year	last yr.
+-0 year	this yr.
+0 year	this yr.
+parts 1 year	literal:next yr.
+@relative	en-US	{"style":"long","numeric":"always"}
+-2 day	2 days ago
+-1 day	1 day ago
+-0 day	0 days ago
+0 day	in 0 days
+parts 1 day	literal:in |integer:1|literal: day
+-2 minute	2 minutes ago
+-1 minute	1 minute ago
+-0 minute	0 minutes ago
+0 minute	in 0 minutes
+parts 1 minute	literal:in |integer:1|literal: minute
+-2 month	2 months ago
+-1 month	1 month ago
+-0 month	0 months ago
+0 month	in 0 months
+parts 1 month	literal:in |integer:1|literal: month
+@relative	en-US	{"style":"long","numeric":"auto"}
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts 3 day	literal:in |integer:3|literal: days
+-2 year	2 years ago
+-1 year	last year
+-0 year	this year
+0 year	this year
+parts -1 year	literal:last year
+-2 hour	2 hours ago
+-1 hour	1 hour ago
+-0 hour	this hour
+0 hour	this hour
+parts 3 hour	literal:in |integer:3|literal: hours
+@relative	en-US	{"style":"short","numeric":"always"}
+-2 hour	2 hr. ago
+-1 hour	1 hr. ago
+-0 hour	0 hr. ago
+0 hour	in 0 hr.
+parts 1234.5 hour	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: hr.
+-2 quarter	2 qtrs. ago
+-1 quarter	1 qtr. ago
+-0 quarter	0 qtrs. ago
+0 quarter	in 0 qtrs.
+parts 3 quarter	literal:in |integer:3|literal: qtrs.
+-2 month	2 mo. ago
+-1 month	1 mo. ago
+-0 month	0 mo. ago
+0 month	in 0 mo.
+parts 1 month	literal:in |integer:1|literal: mo.
+@relative	en-US	{"style":"short","numeric":"auto"}
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts 3 day	literal:in |integer:3|literal: days
+-2 quarter	2 qtrs. ago
+-1 quarter	last qtr.
+-0 quarter	this qtr.
+0 quarter	this qtr.
+parts -1 quarter	literal:last qtr.
+-2 hour	2 hr. ago
+-1 hour	1 hr. ago
+-0 hour	this hour
+0 hour	this hour
+parts 1234.5 hour	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: hr.
+@relative	en-US	{"style":"narrow","numeric":"always"}
+-2 quarter	2q ago
+-1 quarter	1q ago
+-0 quarter	0q ago
+0 quarter	in 0q
+parts 3 quarter	literal:in |integer:3|literal:q
+-2 quarter	2q ago
+-1 quarter	1q ago
+-0 quarter	0q ago
+0 quarter	in 0q
+parts -1 quarter	integer:1|literal:q ago
+-2 year	2y ago
+-1 year	1y ago
+-0 year	0y ago
+0 year	in 0y
+parts 3 year	literal:in |integer:3|literal:y
+@relative	en-US	{"style":"narrow","numeric":"auto"}
+-2 day	2d ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts 0 day	literal:today
+-2 minute	2m ago
+-1 minute	1m ago
+-0 minute	this minute
+0 minute	this minute
+parts 3 minute	literal:in |integer:3|literal:m
+-2 second	2s ago
+-1 second	1s ago
+-0 second	now
+0 second	now
+parts 1 second	literal:in |integer:1|literal:s
+@relative	en-GB	{"style":"long","numeric":"always"}
+-2 quarter	2 quarters ago
+-1 quarter	1 quarter ago
+-0 quarter	0 quarters ago
+0 quarter	in 0 quarters
+parts 0 quarter	literal:in |integer:0|literal: quarters
+-2 day	2 days ago
+-1 day	1 day ago
+-0 day	0 days ago
+0 day	in 0 days
+parts -1 day	integer:1|literal: day ago
+-2 second	2 seconds ago
+-1 second	1 second ago
+-0 second	0 seconds ago
+0 second	in 0 seconds
+parts 3 second	literal:in |integer:3|literal: seconds
+@relative	en-GB	{"style":"long","numeric":"auto"}
+-2 week	2 weeks ago
+-1 week	last week
+-0 week	this week
+0 week	this week
+parts -1 week	literal:last week
+-2 week	2 weeks ago
+-1 week	last week
+-0 week	this week
+0 week	this week
+parts 1 week	literal:next week
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts 3 day	literal:in |integer:3|literal: days
+@relative	en-GB	{"style":"short","numeric":"always"}
+-2 month	2 mo ago
+-1 month	1 mo ago
+-0 month	0 mo ago
+0 month	in 0 mo
+parts 1234.5 month	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: mo
+-2 week	2 wk ago
+-1 week	1 wk ago
+-0 week	0 wk ago
+0 week	in 0 wk
+parts 0 week	literal:in |integer:0|literal: wk
+-2 week	2 wk ago
+-1 week	1 wk ago
+-0 week	0 wk ago
+0 week	in 0 wk
+parts 0 week	literal:in |integer:0|literal: wk
+@relative	en-GB	{"style":"short","numeric":"auto"}
+-2 month	2 mo ago
+-1 month	last mo
+-0 month	this mo
+0 month	this mo
+parts 1234.5 month	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: mo
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts -1 day	literal:yesterday
+-2 hour	2 hr ago
+-1 hour	1 hr ago
+-0 hour	this hour
+0 hour	this hour
+parts 0 hour	literal:this hour
+@relative	en-GB	{"style":"narrow","numeric":"always"}
+-2 day	2 days ago
+-1 day	1 day ago
+-0 day	0 days ago
+0 day	in 0 days
+parts 0 day	literal:in |integer:0|literal: days
+-2 minute	2 min ago
+-1 minute	1 min ago
+-0 minute	0 min ago
+0 minute	in 0 min
+parts 1234.5 minute	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: min
+-2 hour	2 hr ago
+-1 hour	1 hr ago
+-0 hour	0 hr ago
+0 hour	in 0 hr
+parts 0 hour	literal:in |integer:0|literal: hr
+@relative	en-GB	{"style":"narrow","numeric":"auto"}
+-2 hour	2 hr ago
+-1 hour	1 hr ago
+-0 hour	this hour
+0 hour	this hour
+parts 3 hour	literal:in |integer:3|literal: hr
+-2 year	2 yr ago
+-1 year	last yr
+-0 year	this yr
+0 year	this yr
+parts 1234.5 year	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: yr
+-2 hour	2 hr ago
+-1 hour	1 hr ago
+-0 hour	this hour
+0 hour	this hour
+parts 3 hour	literal:in |integer:3|literal: hr
+@relative	en-CA	{"style":"long","numeric":"always"}
+-2 week	2 weeks ago
+-1 week	1 week ago
+-0 week	0 weeks ago
+0 week	in 0 weeks
+parts 1234.5 week	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: weeks
+-2 quarter	2 quarters ago
+-1 quarter	1 quarter ago
+-0 quarter	0 quarters ago
+0 quarter	in 0 quarters
+parts 1234.5 quarter	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: quarters
+-2 quarter	2 quarters ago
+-1 quarter	1 quarter ago
+-0 quarter	0 quarters ago
+0 quarter	in 0 quarters
+parts 3 quarter	literal:in |integer:3|literal: quarters
+@relative	en-CA	{"style":"long","numeric":"auto"}
+-2 minute	2 minutes ago
+-1 minute	1 minute ago
+-0 minute	this minute
+0 minute	this minute
+parts -1 minute	integer:1|literal: minute ago
+-2 week	2 weeks ago
+-1 week	last week
+-0 week	this week
+0 week	this week
+parts -1 week	literal:last week
+-2 quarter	2 quarters ago
+-1 quarter	last quarter
+-0 quarter	this quarter
+0 quarter	this quarter
+parts 3 quarter	literal:in |integer:3|literal: quarters
+@relative	en-CA	{"style":"short","numeric":"always"}
+-2 year	2 yrs ago
+-1 year	1 yr ago
+-0 year	0 yrs ago
+0 year	in 0 yrs
+parts 1234.5 year	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: yrs
+-2 week	2 wks ago
+-1 week	1 wk ago
+-0 week	0 wks ago
+0 week	in 0 wks
+parts 0 week	literal:in |integer:0|literal: wks
+-2 year	2 yrs ago
+-1 year	1 yr ago
+-0 year	0 yrs ago
+0 year	in 0 yrs
+parts 1234.5 year	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: yrs
+@relative	en-CA	{"style":"short","numeric":"auto"}
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts 3 day	literal:in |integer:3|literal: days
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts -1 day	literal:yesterday
+-2 minute	2 mins ago
+-1 minute	1 min ago
+-0 minute	this minute
+0 minute	this minute
+parts 3 minute	literal:in |integer:3|literal: mins
+@relative	en-CA	{"style":"narrow","numeric":"always"}
+-2 minute	2 mins ago
+-1 minute	1 min ago
+-0 minute	0 mins ago
+0 minute	in 0 mins
+parts 1234.5 minute	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: mins
+-2 quarter	2 qtrs ago
+-1 quarter	1 qtr ago
+-0 quarter	0 qtrs ago
+0 quarter	in 0 qtrs
+parts -1 quarter	integer:1|literal: qtr ago
+-2 year	2 yrs ago
+-1 year	1 yr ago
+-0 year	0 yrs ago
+0 year	in 0 yrs
+parts 3 year	literal:in |integer:3|literal: yrs
+@relative	en-CA	{"style":"narrow","numeric":"auto"}
+-2 month	2 mos ago
+-1 month	last mo
+-0 month	this mo
+0 month	this mo
+parts 1234.5 month	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: mos
+-2 hour	2 hrs ago
+-1 hour	1 hr ago
+-0 hour	this hour
+0 hour	this hour
+parts 1234.5 hour	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: hrs
+-2 week	2 wks ago
+-1 week	last wk
+-0 week	this wk
+0 week	this wk
+parts 3 week	literal:in |integer:3|literal: wks
+@relative	en-AU	{"style":"long","numeric":"always"}
+-2 hour	2 hours ago
+-1 hour	1 hour ago
+-0 hour	0 hours ago
+0 hour	in 0 hours
+parts 1 hour	literal:in |integer:1|literal: hour
+-2 week	2 weeks ago
+-1 week	1 week ago
+-0 week	0 weeks ago
+0 week	in 0 weeks
+parts -1 week	integer:1|literal: week ago
+-2 hour	2 hours ago
+-1 hour	1 hour ago
+-0 hour	0 hours ago
+0 hour	in 0 hours
+parts 1234.5 hour	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: hours
+@relative	en-AU	{"style":"long","numeric":"auto","numberingSystem":"orya"}
+-2 week	୨ weeks ago
+-1 week	last week
+-0 week	this week
+0 week	this week
+parts -1 week	literal:last week
+-2 second	୨ seconds ago
+-1 second	୧ second ago
+-0 second	now
+0 second	now
+parts 0 second	literal:now
+-2 second	୨ seconds ago
+-1 second	୧ second ago
+-0 second	now
+0 second	now
+parts 1234.5 second	literal:in |integer:୧|group:,|integer:୨୩୪|decimal:.|fraction:୫|literal: seconds
+@relative	en-AU	{"style":"short","numeric":"always"}
+-2 second	2 secs ago
+-1 second	1 sec ago
+-0 second	0 secs ago
+0 second	in 0 secs
+parts 1 second	literal:in |integer:1|literal: sec
+-2 week	2 wks ago
+-1 week	1 wk ago
+-0 week	0 wks ago
+0 week	in 0 wks
+parts 0 week	literal:in |integer:0|literal: wks
+-2 month	2 mo ago
+-1 month	1 mo ago
+-0 month	0 mo ago
+0 month	in 0 mo
+parts 1234.5 month	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: mo
+@relative	en-AU	{"style":"short","numeric":"auto","numberingSystem":"telu"}
+-2 year	౨ yrs ago
+-1 year	last yr
+-0 year	this yr
+0 year	this yr
+parts 3 year	literal:in |integer:౩|literal: yrs
+-2 year	౨ yrs ago
+-1 year	last yr
+-0 year	this yr
+0 year	this yr
+parts 0 year	literal:this yr
+-2 hour	౨ hrs ago
+-1 hour	౧ hr ago
+-0 hour	this hour
+0 hour	this hour
+parts 1 hour	literal:in |integer:౧|literal: hr
+@relative	en-AU	{"style":"narrow","numeric":"always"}
+-2 second	2 secs ago
+-1 second	1 sec ago
+-0 second	0 secs ago
+0 second	in 0 secs
+parts -1 second	integer:1|literal: sec ago
+-2 quarter	2 qtrs ago
+-1 quarter	1 qtr ago
+-0 quarter	0 qtrs ago
+0 quarter	in 0 qtrs
+parts 3 quarter	literal:in |integer:3|literal: qtrs
+-2 second	2 secs ago
+-1 second	1 sec ago
+-0 second	0 secs ago
+0 second	in 0 secs
+parts 3 second	literal:in |integer:3|literal: secs
+@relative	en-AU	{"style":"narrow","numeric":"auto"}
+-2 minute	2 mins ago
+-1 minute	1 min ago
+-0 minute	this minute
+0 minute	this minute
+parts -1 minute	integer:1|literal: min ago
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts 3 day	literal:in |integer:3|literal: days
+-2 week	2 wks ago
+-1 week	last wk
+-0 week	this wk
+0 week	this wk
+parts 0 week	literal:this wk
+@relative	en-IN	{"style":"long","numeric":"always"}
+-2 day	2 days ago
+-1 day	1 day ago
+-0 day	0 days ago
+0 day	in 0 days
+parts 0 day	literal:in |integer:0|literal: days
+-2 hour	2 hours ago
+-1 hour	1 hour ago
+-0 hour	0 hours ago
+0 hour	in 0 hours
+parts 1234.5 hour	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: hours
+-2 month	2 months ago
+-1 month	1 month ago
+-0 month	0 months ago
+0 month	in 0 months
+parts 1234.5 month	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: months
+@relative	en-IN	{"style":"long","numeric":"auto"}
+-2 hour	2 hours ago
+-1 hour	1 hour ago
+-0 hour	this hour
+0 hour	this hour
+parts 1234.5 hour	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: hours
+-2 day	2 days ago
+-1 day	yesterday
+-0 day	today
+0 day	today
+parts 1 day	literal:tomorrow
+-2 hour	2 hours ago
+-1 hour	1 hour ago
+-0 hour	this hour
+0 hour	this hour
+parts 1234.5 hour	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: hours
+@relative	en-IN	{"style":"short","numeric":"always"}
+-2 year	2 yr ago
+-1 year	1 yr ago
+-0 year	0 yr ago
+0 year	in 0 yr
+parts 3 year	literal:in |integer:3|literal: yr
+-2 second	2 sec ago
+-1 second	1 sec ago
+-0 second	0 sec ago
+0 second	in 0 sec
+parts 1 second	literal:in |integer:1|literal: sec
+-2 year	2 yr ago
+-1 year	1 yr ago
+-0 year	0 yr ago
+0 year	in 0 yr
+parts 1234.5 year	literal:in |integer:1|group:,|integer:234|decimal:.|fraction:5|literal: yr
+@relative	en-IN	{"style":"short","numeric":"auto"}
+-2 minute	2 min ago
+-1 minute	1 min ago
+-0 minute	this minute
+0 minute	this minute
+parts 1 minute	literal:in |integer:1|literal: min
+-2 week	2 wk ago
+-1 week	last wk
+-0 week	this wk
+0 week	this wk
+parts 0 week	literal:this wk
+-2 hour	2 hr ago
+-1 hour	1 hr ago
+-0 hour	this hour
+0 hour	this hour
+parts 1 hour	literal:in |integer:1|literal: hr
+@relative	en-IN	{"style":"narrow","numeric":"always"}
+-2 month	2 mo ago
+-1 month	1 mo ago
+-0 month	0 mo ago
+0 month	in 0 mo
+parts 0 month	literal:in |integer:0|literal: mo
+-2 week	2 wk ago
+-1 week	1 wk ago
+-0 week	0 wk ago
+0 week	in 0 wk
+parts -1 week	integer:1|literal: wk ago
+-2 minute	2 min ago
+-1 minute	1 min ago
+-0 minute	0 min ago
+0 minute	in 0 min
+parts 3 minute	literal:in |integer:3|literal: min
+@relative	en-IN	{"style":"narrow","numeric":"auto"}
+-2 month	2 mo ago
+-1 month	last mo
+-0 month	this mo
+0 month	this mo
+parts 1 month	literal:next mo
+-2 year	2 yr ago
+-1 year	last yr
+-0 year	this yr
+0 year	this yr
+parts 1 year	literal:next yr
+-2 second	2 sec ago
+-1 second	1 sec ago
+-0 second	now
+0 second	now
+parts 1 second	literal:in |integer:1|literal: sec
+@relative	fr	{"style":"long","numeric":"always"}
+-2 day	il y a 2 jours
+-1 day	il y a 1 jour
+-0 day	il y a 0 jour
+0 day	dans 0 jour
+parts 3 day	literal:dans |integer:3|literal: jours
+-2 year	il y a 2 ans
+-1 year	il y a 1 an
+-0 year	il y a 0 an
+0 year	dans 0 an
+parts 3 year	literal:dans |integer:3|literal: ans
+-2 hour	il y a 2 heures
+-1 hour	il y a 1 heure
+-0 hour	il y a 0 heure
+0 hour	dans 0 heure
+parts 3 hour	literal:dans |integer:3|literal: heures
+@relative	fr	{"style":"long","numeric":"auto"}
+-2 day	avant-hier
+-1 day	hier
+-0 day	aujourd’hui
+0 day	aujourd’hui
+parts -1 day	literal:hier
+-2 month	il y a 2 mois
+-1 month	le mois dernier
+-0 month	ce mois-ci
+0 month	ce mois-ci
+parts -1 month	literal:le mois dernier
+-2 month	il y a 2 mois
+-1 month	le mois dernier
+-0 month	ce mois-ci
+0 month	ce mois-ci
+parts 3 month	literal:dans |integer:3|literal: mois
+@relative	fr	{"style":"short","numeric":"always","numberingSystem":"wcho"}
+-2 day	il y a 𞋲 j
+-1 day	il y a 𞋱 j
+-0 day	il y a 𞋰 j
+0 day	dans 𞋰 j
+parts 3 day	literal:dans |integer:𞋳|literal: j
+-2 week	il y a 𞋲 sem.
+-1 week	il y a 𞋱 sem.
+-0 week	il y a 𞋰 sem.
+0 week	dans 𞋰 sem.
+parts -1 week	literal:il y a |integer:𞋱|literal: sem.
+-2 day	il y a 𞋲 j
+-1 day	il y a 𞋱 j
+-0 day	il y a 𞋰 j
+0 day	dans 𞋰 j
+parts -1 day	literal:il y a |integer:𞋱|literal: j
+@relative	fr	{"style":"short","numeric":"auto"}
+-2 second	il y a 2 s
+-1 second	il y a 1 s
+-0 second	maintenant
+0 second	maintenant
+parts 1 second	literal:dans |integer:1|literal: s
+-2 year	il y a 2 a
+-1 year	l’an dernier
+-0 year	cette année
+0 year	cette année
+parts 0 year	literal:cette année
+-2 week	il y a 2 sem.
+-1 week	la semaine dernière
+-0 week	cette semaine
+0 week	cette semaine
+parts 1234.5 week	literal:dans |integer:1|group: |integer:234|decimal:,|fraction:5|literal: sem.
+@relative	fr	{"style":"narrow","numeric":"always"}
+-2 second	-2 s
+-1 second	-1 s
+-0 second	-0 s
+0 second	+0 s
+parts 1 second	literal:+|integer:1|literal: s
+-2 minute	-2 min
+-1 minute	-1 min
+-0 minute	-0 min
+0 minute	+0 min
+parts 3 minute	literal:+|integer:3|literal: min
+-2 minute	-2 min
+-1 minute	-1 min
+-0 minute	-0 min
+0 minute	+0 min
+parts 0 minute	literal:+|integer:0|literal: min
+@relative	fr	{"style":"narrow","numeric":"auto"}
+-2 day	avant-hier
+-1 day	hier
+-0 day	aujourd’hui
+0 day	aujourd’hui
+parts 1234.5 day	literal:+|integer:1|group: |integer:234|decimal:,|fraction:5|literal: j
+-2 hour	-2 h
+-1 hour	-1 h
+-0 hour	cette heure-ci
+0 hour	cette heure-ci
+parts 3 hour	literal:+|integer:3|literal: h
+-2 minute	-2 min
+-1 minute	-1 min
+-0 minute	cette minute-ci
+0 minute	cette minute-ci
+parts 1 minute	literal:+|integer:1|literal: min
+@relative	fr-CA	{"style":"long","numeric":"always"}
+-2 second	il y a 2 secondes
+-1 second	il y a 1 seconde
+-0 second	il y a 0 seconde
+0 second	dans 0 seconde
+parts 1 second	literal:dans |integer:1|literal: seconde
+-2 quarter	il y a 2 trimestres
+-1 quarter	il y a 1 trimestre
+-0 quarter	il y a 0 trimestre
+0 quarter	dans 0 trimestre
+parts 1 quarter	literal:dans |integer:1|literal: trimestre
+-2 second	il y a 2 secondes
+-1 second	il y a 1 seconde
+-0 second	il y a 0 seconde
+0 second	dans 0 seconde
+parts -1 second	literal:il y a |integer:1|literal: seconde
+@relative	fr-CA	{"style":"long","numeric":"auto"}
+-2 hour	il y a 2 heures
+-1 hour	il y a 1 heure
+-0 hour	cette heure-ci
+0 hour	cette heure-ci
+parts 1234.5 hour	literal:dans |integer:1|group: |integer:234|decimal:,|fraction:5|literal: heures
+-2 second	il y a 2 secondes
+-1 second	il y a 1 seconde
+-0 second	maintenant
+0 second	maintenant
+parts 0 second	literal:maintenant
+-2 minute	il y a 2 minutes
+-1 minute	il y a 1 minute
+-0 minute	cette minute-ci
+0 minute	cette minute-ci
+parts 0 minute	literal:cette minute-ci
+@relative	fr-CA	{"style":"short","numeric":"always"}
+-2 second	il y a 2 s
+-1 second	il y a 1 s
+-0 second	il y a 0 s
+0 second	dans 0 s
+parts 1 second	literal:dans |integer:1|literal: s
+-2 day	il y a 2 j
+-1 day	il y a 1 j
+-0 day	il y a 0 j
+0 day	dans 0 j
+parts 1234.5 day	literal:dans |integer:1|group: |integer:234|decimal:,|fraction:5|literal: j
+-2 minute	il y a 2 min
+-1 minute	il y a 1 min
+-0 minute	il y a 0 min
+0 minute	dans 0 min
+parts 0 minute	literal:dans |integer:0|literal: min
+@relative	fr-CA	{"style":"short","numeric":"auto"}
+-2 minute	il y a 2 min
+-1 minute	il y a 1 min
+-0 minute	cette minute-ci
+0 minute	cette minute-ci
+parts 3 minute	literal:dans |integer:3|literal: min
+-2 year	il y a 2 a
+-1 year	l’an dernier
+-0 year	cette année
+0 year	cette année
+parts 1234.5 year	literal:dans |integer:1|group: |integer:234|decimal:,|fraction:5|literal: a
+-2 week	il y a 2 sem.
+-1 week	la semaine dernière
+-0 week	cette semaine
+0 week	cette semaine
+parts 1234.5 week	literal:dans |integer:1|group: |integer:234|decimal:,|fraction:5|literal: sem.
+@relative	fr-CA	{"style":"narrow","numeric":"always"}
+-2 month	-2 m.
+-1 month	-1 m.
+-0 month	-0 m.
+0 month	+0 m.
+parts 3 month	literal:+|integer:3|literal: m.
+-2 hour	-2 h
+-1 hour	-1 h
+-0 hour	-0 h
+0 hour	+0 h
+parts -1 hour	literal:-|integer:1|literal: h
+-2 quarter	-2 trim.
+-1 quarter	-1 trim.
+-0 quarter	-0 trim.
+0 quarter	+0 trim.
+parts 3 quarter	literal:+|integer:3|literal: trim.
+@relative	fr-CA	{"style":"narrow","numeric":"auto"}
+-2 month	-2 m.
+-1 month	le mois dernier
+-0 month	ce mois-ci
+0 month	ce mois-ci
+parts 1 month	literal:le mois prochain
+-2 year	-2 a
+-1 year	l’an dernier
+-0 year	cette année
+0 year	cette année
+parts -1 year	literal:l’an dernier
+-2 year	-2 a
+-1 year	l’an dernier
+-0 year	cette année
+0 year	cette année
+parts 0 year	literal:cette année
+@relative	fr-CH	{"style":"long","numeric":"always"}
+-2 month	il y a 2 mois
+-1 month	il y a 1 mois
+-0 month	il y a 0 mois
+0 month	dans 0 mois
+parts 1234.5 month	literal:dans |integer:1|group:'|integer:234|decimal:,|fraction:5|literal: mois
+-2 day	il y a 2 jours
+-1 day	il y a 1 jour
+-0 day	il y a 0 jour
+0 day	dans 0 jour
+parts 1 day	literal:dans |integer:1|literal: jour
+-2 week	il y a 2 semaines
+-1 week	il y a 1 semaine
+-0 week	il y a 0 semaine
+0 week	dans 0 semaine
+parts 1 week	literal:dans |integer:1|literal: semaine
+@relative	fr-CH	{"style":"long","numeric":"auto"}
+-2 day	avant-hier
+-1 day	hier
+-0 day	aujourd’hui
+0 day	aujourd’hui
+parts 0 day	literal:aujourd’hui
+-2 month	il y a 2 mois
+-1 month	le mois dernier
+-0 month	ce mois-ci
+0 month	ce mois-ci
+parts 3 month	literal:dans |integer:3|literal: mois
+-2 quarter	il y a 2 trimestres
+-1 quarter	le trimestre dernier
+-0 quarter	ce trimestre
+0 quarter	ce trimestre
+parts 3 quarter	literal:dans |integer:3|literal: trimestres
+@relative	fr-CH	{"style":"short","numeric":"always"}
+-2 day	il y a 2 j
+-1 day	il y a 1 j
+-0 day	il y a 0 j
+0 day	dans 0 j
+parts 1234.5 day	literal:dans |integer:1|group:'|integer:234|decimal:,|fraction:5|literal: j
+-2 day	il y a 2 j
+-1 day	il y a 1 j
+-0 day	il y a 0 j
+0 day	dans 0 j
+parts 3 day	literal:dans |integer:3|literal: j
+-2 minute	il y a 2 min
+-1 minute	il y a 1 min
+-0 minute	il y a 0 min
+0 minute	dans 0 min
+parts 3 minute	literal:dans |integer:3|literal: min
+@relative	fr-CH	{"style":"short","numeric":"auto"}
+-2 month	il y a 2 m.
+-1 month	le mois dernier
+-0 month	ce mois-ci
+0 month	ce mois-ci
+parts 1 month	literal:le mois prochain
+-2 day	avant-hier
+-1 day	hier
+-0 day	aujourd’hui
+0 day	aujourd’hui
+parts 1 day	literal:demain
+-2 minute	il y a 2 min
+-1 minute	il y a 1 min
+-0 minute	cette minute-ci
+0 minute	cette minute-ci
+parts 3 minute	literal:dans |integer:3|literal: min
+@relative	fr-CH	{"style":"narrow","numeric":"always"}
+-2 second	-2 s
+-1 second	-1 s
+-0 second	-0 s
+0 second	+0 s
+parts -1 second	literal:-|integer:1|literal: s
+-2 quarter	-2 trim.
+-1 quarter	-1 trim.
+-0 quarter	-0 trim.
+0 quarter	+0 trim.
+parts 1 quarter	literal:+|integer:1|literal: trim.
+-2 month	-2 m.
+-1 month	-1 m.
+-0 month	-0 m.
+0 month	+0 m.
+parts 1234.5 month	literal:+|integer:1|group:'|integer:234|decimal:,|fraction:5|literal: m.
+@relative	fr-CH	{"style":"narrow","numeric":"auto","numberingSystem":"gonm"}
+-2 minute	-𑵒 min
+-1 minute	-𑵑 min
+-0 minute	cette minute-ci
+0 minute	cette minute-ci
+parts 3 minute	literal:+|integer:𑵓|literal: min
+-2 week	-𑵒 sem.
+-1 week	la semaine dernière
+-0 week	cette semaine
+0 week	cette semaine
+parts 1 week	literal:la semaine prochaine
+-2 week	-𑵒 sem.
+-1 week	la semaine dernière
+-0 week	cette semaine
+0 week	cette semaine
+parts 0 week	literal:cette semaine
+@relative	de	{"style":"long","numeric":"always"}
+-2 week	vor 2 Wochen
+-1 week	vor 1 Woche
+-0 week	vor 0 Wochen
+0 week	in 0 Wochen
+parts 3 week	literal:in |integer:3|literal: Wochen
+-2 month	vor 2 Monaten
+-1 month	vor 1 Monat
+-0 month	vor 0 Monaten
+0 month	in 0 Monaten
+parts 3 month	literal:in |integer:3|literal: Monaten
+-2 hour	vor 2 Stunden
+-1 hour	vor 1 Stunde
+-0 hour	vor 0 Stunden
+0 hour	in 0 Stunden
+parts 3 hour	literal:in |integer:3|literal: Stunden
+@relative	de	{"style":"long","numeric":"auto"}
+-2 minute	vor 2 Minuten
+-1 minute	vor 1 Minute
+-0 minute	in dieser Minute
+0 minute	in dieser Minute
+parts 0 minute	literal:in dieser Minute
+-2 day	vorgestern
+-1 day	gestern
+-0 day	heute
+0 day	heute
+parts 0 day	literal:heute
+-2 second	vor 2 Sekunden
+-1 second	vor 1 Sekunde
+-0 second	jetzt
+0 second	jetzt
+parts 0 second	literal:jetzt
+@relative	de	{"style":"short","numeric":"always"}
+-2 week	vor 2 Wochen
+-1 week	vor 1 Woche
+-0 week	vor 0 Wochen
+0 week	in 0 Wochen
+parts -1 week	literal:vor |integer:1|literal: Woche
+-2 month	vor 2 Monaten
+-1 month	vor 1 Monat
+-0 month	vor 0 Monaten
+0 month	in 0 Monaten
+parts 0 month	literal:in |integer:0|literal: Monaten
+-2 quarter	vor 2 Quart.
+-1 quarter	vor 1 Quart.
+-0 quarter	vor 0 Quart.
+0 quarter	in 0 Quart.
+parts 1234.5 quarter	literal:in |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: Quart.
+@relative	de	{"style":"short","numeric":"auto"}
+-2 second	vor 2 Sek.
+-1 second	vor 1 Sek.
+-0 second	jetzt
+0 second	jetzt
+parts 1234.5 second	literal:in |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: Sek.
+-2 second	vor 2 Sek.
+-1 second	vor 1 Sek.
+-0 second	jetzt
+0 second	jetzt
+parts 3 second	literal:in |integer:3|literal: Sek.
+-2 quarter	vor 2 Quart.
+-1 quarter	letztes Quartal
+-0 quarter	dieses Quartal
+0 quarter	dieses Quartal
+parts 1 quarter	literal:nächstes Quartal
+@relative	de	{"style":"narrow","numeric":"always"}
+-2 year	vor 2 Jahren
+-1 year	vor 1 Jahr
+-0 year	vor 0 Jahren
+0 year	in 0 Jahren
+parts 1 year	literal:in |integer:1|literal: Jahr
+-2 second	vor 2 s
+-1 second	vor 1 s
+-0 second	vor 0 s
+0 second	in 0 s
+parts 1 second	literal:in |integer:1|literal: s
+-2 month	vor 2 Monaten
+-1 month	vor 1 Monat
+-0 month	vor 0 Monaten
+0 month	in 0 Monaten
+parts 0 month	literal:in |integer:0|literal: Monaten
+@relative	de	{"style":"narrow","numeric":"auto"}
+-2 year	vor 2 Jahren
+-1 year	letztes Jahr
+-0 year	dieses Jahr
+0 year	dieses Jahr
+parts 3 year	literal:in |integer:3|literal: Jahren
+-2 hour	vor 2 Std.
+-1 hour	vor 1 Std.
+-0 hour	in dieser Stunde
+0 hour	in dieser Stunde
+parts 3 hour	literal:in |integer:3|literal: Std.
+-2 month	vor 2 Monaten
+-1 month	letzten Monat
+-0 month	diesen Monat
+0 month	diesen Monat
+parts 3 month	literal:in |integer:3|literal: Monaten
+@relative	de-AT	{"style":"long","numeric":"always","numberingSystem":"arab"}
+-2 week	vor ٢ Wochen
+-1 week	vor ١ Woche
+-0 week	vor ٠ Wochen
+0 week	in ٠ Wochen
+parts 1 week	literal:in |integer:١|literal: Woche
+-2 week	vor ٢ Wochen
+-1 week	vor ١ Woche
+-0 week	vor ٠ Wochen
+0 week	in ٠ Wochen
+parts 3 week	literal:in |integer:٣|literal: Wochen
+-2 hour	vor ٢ Stunden
+-1 hour	vor ١ Stunde
+-0 hour	vor ٠ Stunden
+0 hour	in ٠ Stunden
+parts 0 hour	literal:in |integer:٠|literal: Stunden
+@relative	de-AT	{"style":"long","numeric":"auto"}
+-2 minute	vor 2 Minuten
+-1 minute	vor 1 Minute
+-0 minute	in dieser Minute
+0 minute	in dieser Minute
+parts 0 minute	literal:in dieser Minute
+-2 second	vor 2 Sekunden
+-1 second	vor 1 Sekunde
+-0 second	jetzt
+0 second	jetzt
+parts 3 second	literal:in |integer:3|literal: Sekunden
+-2 year	vor 2 Jahren
+-1 year	letztes Jahr
+-0 year	dieses Jahr
+0 year	dieses Jahr
+parts 1 year	literal:nächstes Jahr
+@relative	de-AT	{"style":"short","numeric":"always"}
+-2 minute	vor 2 Min.
+-1 minute	vor 1 Min.
+-0 minute	vor 0 Min.
+0 minute	in 0 Min.
+parts 3 minute	literal:in |integer:3|literal: Min.
+-2 year	vor 2 Jahren
+-1 year	vor 1 Jahr
+-0 year	vor 0 Jahren
+0 year	in 0 Jahren
+parts -1 year	literal:vor |integer:1|literal: Jahr
+-2 minute	vor 2 Min.
+-1 minute	vor 1 Min.
+-0 minute	vor 0 Min.
+0 minute	in 0 Min.
+parts -1 minute	literal:vor |integer:1|literal: Min.
+@relative	de-AT	{"style":"short","numeric":"auto","numberingSystem":"modi"}
+-2 month	vor 𑙒 Monaten
+-1 month	letzten Monat
+-0 month	diesen Monat
+0 month	diesen Monat
+parts -1 month	literal:letzten Monat
+-2 second	vor 𑙒 Sek.
+-1 second	vor 𑙑 Sek.
+-0 second	jetzt
+0 second	jetzt
+parts -1 second	literal:vor |integer:𑙑|literal: Sek.
+-2 minute	vor 𑙒 Min.
+-1 minute	vor 𑙑 Min.
+-0 minute	in dieser Minute
+0 minute	in dieser Minute
+parts -1 minute	literal:vor |integer:𑙑|literal: Min.
+@relative	de-AT	{"style":"narrow","numeric":"always"}
+-2 minute	vor 2 m
+-1 minute	vor 1 m
+-0 minute	vor 0 m
+0 minute	in 0 m
+parts 1 minute	literal:in |integer:1|literal: m
+-2 quarter	vor 2 Q
+-1 quarter	vor 1 Q
+-0 quarter	vor 0 Q
+0 quarter	in 0 Q
+parts 0 quarter	literal:in |integer:0|literal: Q
+-2 quarter	vor 2 Q
+-1 quarter	vor 1 Q
+-0 quarter	vor 0 Q
+0 quarter	in 0 Q
+parts 3 quarter	literal:in |integer:3|literal: Q
+@relative	de-AT	{"style":"narrow","numeric":"auto"}
+-2 hour	vor 2 Std.
+-1 hour	vor 1 Std.
+-0 hour	in dieser Stunde
+0 hour	in dieser Stunde
+parts 1 hour	literal:in |integer:1|literal: Std.
+-2 second	vor 2 s
+-1 second	vor 1 s
+-0 second	jetzt
+0 second	jetzt
+parts 1234.5 second	literal:in |integer:1|group: |integer:234|decimal:,|fraction:5|literal: s
+-2 quarter	vor 2 Q
+-1 quarter	letztes Quartal
+-0 quarter	dieses Quartal
+0 quarter	dieses Quartal
+parts 1234.5 quarter	literal:in |integer:1|group: |integer:234|decimal:,|fraction:5|literal: Q
+@relative	de-CH	{"style":"long","numeric":"always"}
+-2 second	vor 2 Sekunden
+-1 second	vor 1 Sekunde
+-0 second	vor 0 Sekunden
+0 second	in 0 Sekunden
+parts 1234.5 second	literal:in |integer:1|group:'|integer:234|decimal:.|fraction:5|literal: Sekunden
+-2 quarter	vor 2 Quartalen
+-1 quarter	vor 1 Quartal
+-0 quarter	vor 0 Quartalen
+0 quarter	in 0 Quartalen
+parts 1234.5 quarter	literal:in |integer:1|group:'|integer:234|decimal:.|fraction:5|literal: Quartalen
+-2 month	vor 2 Monaten
+-1 month	vor 1 Monat
+-0 month	vor 0 Monaten
+0 month	in 0 Monaten
+parts 0 month	literal:in |integer:0|literal: Monaten
+@relative	de-CH	{"style":"long","numeric":"auto"}
+-2 minute	vor 2 Minuten
+-1 minute	vor 1 Minute
+-0 minute	in dieser Minute
+0 minute	in dieser Minute
+parts 0 minute	literal:in dieser Minute
+-2 month	vor 2 Monaten
+-1 month	letzten Monat
+-0 month	diesen Monat
+0 month	diesen Monat
+parts 1 month	literal:nächsten Monat
+-2 hour	vor 2 Stunden
+-1 hour	vor 1 Stunde
+-0 hour	in dieser Stunde
+0 hour	in dieser Stunde
+parts -1 hour	literal:vor |integer:1|literal: Stunde
+@relative	de-CH	{"style":"short","numeric":"always"}
+-2 month	vor 2 Monaten
+-1 month	vor 1 Monat
+-0 month	vor 0 Monaten
+0 month	in 0 Monaten
+parts 3 month	literal:in |integer:3|literal: Monaten
+-2 year	vor 2 Jahren
+-1 year	vor 1 Jahr
+-0 year	vor 0 Jahren
+0 year	in 0 Jahren
+parts -1 year	literal:vor |integer:1|literal: Jahr
+-2 week	vor 2 Wochen
+-1 week	vor 1 Woche
+-0 week	vor 0 Wochen
+0 week	in 0 Wochen
+parts 3 week	literal:in |integer:3|literal: Wochen
+@relative	de-CH	{"style":"short","numeric":"auto"}
+-2 quarter	vor 2 Quart.
+-1 quarter	letztes Quartal
+-0 quarter	dieses Quartal
+0 quarter	dieses Quartal
+parts 1234.5 quarter	literal:in |integer:1|group:'|integer:234|decimal:.|fraction:5|literal: Quart.
+-2 hour	vor 2 Std.
+-1 hour	vor 1 Std.
+-0 hour	in dieser Stunde
+0 hour	in dieser Stunde
+parts 1 hour	literal:in |integer:1|literal: Std.
+-2 year	vor 2 Jahren
+-1 year	letztes Jahr
+-0 year	dieses Jahr
+0 year	dieses Jahr
+parts 1234.5 year	literal:in |integer:1|group:'|integer:234|decimal:.|fraction:5|literal: Jahren
+@relative	de-CH	{"style":"narrow","numeric":"always"}
+-2 minute	vor 2 m
+-1 minute	vor 1 m
+-0 minute	vor 0 m
+0 minute	in 0 m
+parts 3 minute	literal:in |integer:3|literal: m
+-2 year	vor 2 Jahren
+-1 year	vor 1 Jahr
+-0 year	vor 0 Jahren
+0 year	in 0 Jahren
+parts 3 year	literal:in |integer:3|literal: Jahren
+-2 hour	vor 2 Std.
+-1 hour	vor 1 Std.
+-0 hour	vor 0 Std.
+0 hour	in 0 Std.
+parts -1 hour	literal:vor |integer:1|literal: Std.
+@relative	de-CH	{"style":"narrow","numeric":"auto"}
+-2 hour	vor 2 Std.
+-1 hour	vor 1 Std.
+-0 hour	in dieser Stunde
+0 hour	in dieser Stunde
+parts 3 hour	literal:in |integer:3|literal: Std.
+-2 month	vor 2 Monaten
+-1 month	letzten Monat
+-0 month	diesen Monat
+0 month	diesen Monat
+parts 1234.5 month	literal:in |integer:1|group:'|integer:234|decimal:.|fraction:5|literal: Monaten
+-2 hour	vor 2 Std.
+-1 hour	vor 1 Std.
+-0 hour	in dieser Stunde
+0 hour	in dieser Stunde
+parts 1234.5 hour	literal:in |integer:1|group:'|integer:234|decimal:.|fraction:5|literal: Std.
+@relative	pt	{"style":"long","numeric":"always"}
+-2 hour	há 2 horas
+-1 hour	há 1 hora
+-0 hour	há 0 hora
+0 hour	em 0 hora
+parts -1 hour	literal:há |integer:1|literal: hora
+-2 quarter	há 2 trimestres
+-1 quarter	há 1 trimestre
+-0 quarter	há 0 trimestre
+0 quarter	em 0 trimestre
+parts 0 quarter	literal:em |integer:0|literal: trimestre
+-2 month	há 2 meses
+-1 month	há 1 mês
+-0 month	há 0 mês
+0 month	em 0 mês
+parts 1234.5 month	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: meses
+@relative	pt	{"style":"long","numeric":"auto"}
+-2 quarter	há 2 trimestres
+-1 quarter	último trimestre
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 0 quarter	literal:este trimestre
+-2 week	há 2 semanas
+-1 week	semana passada
+-0 week	esta semana
+0 week	esta semana
+parts 1234.5 week	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: semanas
+-2 minute	há 2 minutos
+-1 minute	há 1 minuto
+-0 minute	este minuto
+0 minute	este minuto
+parts 3 minute	literal:em |integer:3|literal: minutos
+@relative	pt	{"style":"short","numeric":"always"}
+-2 hour	há 2 h
+-1 hour	há 1 h
+-0 hour	há 0 h
+0 hour	em 0 h
+parts 0 hour	literal:em |integer:0|literal: h
+-2 hour	há 2 h
+-1 hour	há 1 h
+-0 hour	há 0 h
+0 hour	em 0 h
+parts 3 hour	literal:em |integer:3|literal: h
+-2 day	há 2 dias
+-1 day	há 1 dia
+-0 day	há 0 dia
+0 day	em 0 dia
+parts 3 day	literal:em |integer:3|literal: dias
+@relative	pt	{"style":"short","numeric":"auto"}
+-2 week	há 2 sem.
+-1 week	semana passada
+-0 week	esta semana
+0 week	esta semana
+parts 1234.5 week	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: sem.
+-2 week	há 2 sem.
+-1 week	semana passada
+-0 week	esta semana
+0 week	esta semana
+parts 3 week	literal:em |integer:3|literal: sem.
+-2 minute	há 2 min.
+-1 minute	há 1 min.
+-0 minute	este minuto
+0 minute	este minuto
+parts 1 minute	literal:em |integer:1|literal: min.
+@relative	pt	{"style":"narrow","numeric":"always"}
+-2 hour	há 2 h
+-1 hour	há 1 h
+-0 hour	há 0 h
+0 hour	em 0 h
+parts 1 hour	literal:em |integer:1|literal: h
+-2 hour	há 2 h
+-1 hour	há 1 h
+-0 hour	há 0 h
+0 hour	em 0 h
+parts 0 hour	literal:em |integer:0|literal: h
+-2 hour	há 2 h
+-1 hour	há 1 h
+-0 hour	há 0 h
+0 hour	em 0 h
+parts 1234.5 hour	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: h
+@relative	pt	{"style":"narrow","numeric":"auto","numberingSystem":"orya"}
+-2 second	há ୨ seg.
+-1 second	há ୧ seg.
+-0 second	agora
+0 second	agora
+parts 3 second	literal:em |integer:୩|literal: seg.
+-2 year	há ୨ anos
+-1 year	ano passado
+-0 year	este ano
+0 year	este ano
+parts 3 year	literal:em |integer:୩|literal: anos
+-2 quarter	há ୨ trim.
+-1 quarter	último trimestre
+-0 quarter	este trimestre
+0 quarter	este trimestre
+parts 0 quarter	literal:este trimestre
+@relative	pt-BR	{"style":"long","numeric":"always"}
+-2 month	há 2 meses
+-1 month	há 1 mês
+-0 month	há 0 mês
+0 month	em 0 mês
+parts 3 month	literal:em |integer:3|literal: meses
+-2 hour	há 2 horas
+-1 hour	há 1 hora
+-0 hour	há 0 hora
+0 hour	em 0 hora
+parts 1 hour	literal:em |integer:1|literal: hora
+-2 month	há 2 meses
+-1 month	há 1 mês
+-0 month	há 0 mês
+0 month	em 0 mês
+parts -1 month	literal:há |integer:1|literal: mês
+@relative	pt-BR	{"style":"long","numeric":"auto"}
+-2 day	anteontem
+-1 day	ontem
+-0 day	hoje
+0 day	hoje
+parts -1 day	literal:ontem
+-2 week	há 2 semanas
+-1 week	semana passada
+-0 week	esta semana
+0 week	esta semana
+parts 1234.5 week	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: semanas
+-2 day	anteontem
+-1 day	ontem
+-0 day	hoje
+0 day	hoje
+parts 1 day	literal:amanhã
+@relative	pt-BR	{"style":"short","numeric":"always"}
+-2 second	há 2 seg.
+-1 second	há 1 seg.
+-0 second	há 0 seg.
+0 second	em 0 seg.
+parts 1 second	literal:em |integer:1|literal: seg.
+-2 second	há 2 seg.
+-1 second	há 1 seg.
+-0 second	há 0 seg.
+0 second	em 0 seg.
+parts 1234.5 second	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: seg.
+-2 minute	há 2 min.
+-1 minute	há 1 min.
+-0 minute	há 0 min.
+0 minute	em 0 min.
+parts 1 minute	literal:em |integer:1|literal: min.
+@relative	pt-BR	{"style":"short","numeric":"auto"}
+-2 month	há 2 meses
+-1 month	mês passado
+-0 month	este mês
+0 month	este mês
+parts 0 month	literal:este mês
+-2 month	há 2 meses
+-1 month	mês passado
+-0 month	este mês
+0 month	este mês
+parts 1 month	literal:próximo mês
+-2 year	há 2 anos
+-1 year	ano passado
+-0 year	este ano
+0 year	este ano
+parts 1234.5 year	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: anos
+@relative	pt-BR	{"style":"narrow","numeric":"always"}
+-2 quarter	há 2 trim.
+-1 quarter	há 1 trim.
+-0 quarter	há 0 trim.
+0 quarter	em 0 trim.
+parts 3 quarter	literal:em |integer:3|literal: trim.
+-2 month	há 2 meses
+-1 month	há 1 mês
+-0 month	há 0 mês
+0 month	em 0 mês
+parts -1 month	literal:há |integer:1|literal: mês
+-2 quarter	há 2 trim.
+-1 quarter	há 1 trim.
+-0 quarter	há 0 trim.
+0 quarter	em 0 trim.
+parts 1234.5 quarter	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: trim.
+@relative	pt-BR	{"style":"narrow","numeric":"auto"}
+-2 minute	há 2 min.
+-1 minute	há 1 min.
+-0 minute	este minuto
+0 minute	este minuto
+parts 3 minute	literal:em |integer:3|literal: min.
+-2 year	há 2 anos
+-1 year	ano passado
+-0 year	este ano
+0 year	este ano
+parts 1234.5 year	literal:em |integer:1|group:.|integer:234|decimal:,|fraction:5|literal: anos
+-2 year	há 2 anos
+-1 year	ano passado
+-0 year	este ano
+0 year	este ano
+parts 3 year	literal:em |integer:3|literal: anos
+@relative	pt-PT	{"style":"long","numeric":"always"}
+-2 week	há 2 semanas
+-1 week	há 1 semana
+-0 week	há 0 semanas
+0 week	dentro de 0 semanas
+parts 1 week	literal:dentro de |integer:1|literal: semana
+-2 month	há 2 meses
+-1 month	há 1 mês
+-0 month	há 0 meses
+0 month	dentro de 0 meses
+parts 0 month	literal:dentro de |integer:0|literal: meses
+-2 day	há 2 dias
+-1 day	há 1 dia
+-0 day	há 0 dias
+0 day	dentro de 0 dias
+parts 1234.5 day	literal:dentro de |integer:1234|decimal:,|fraction:5|literal: dias
+@relative	pt-PT	{"style":"long","numeric":"auto"}
+-2 week	há 2 semanas
+-1 week	semana passada
+-0 week	esta semana
+0 week	esta semana
+parts 3 week	literal:dentro de |integer:3|literal: semanas
+-2 day	anteontem
+-1 day	ontem
+-0 day	hoje
+0 day	hoje
+parts 1 day	literal:amanhã
+-2 month	há 2 meses
+-1 month	mês passado
+-0 month	este mês
+0 month	este mês
+parts 0 month	literal:este mês
+@relative	pt-PT	{"style":"short","numeric":"always"}
+-2 year	há 2 anos
+-1 year	há 1 ano
+-0 year	há 0 anos
+0 year	dentro de 0 anos
+parts 1234.5 year	literal:dentro de |integer:1234|decimal:,|fraction:5|literal: anos
+-2 quarter	há 2 trim.
+-1 quarter	há 1 trim.
+-0 quarter	há 0 trim.
+0 quarter	dentro de 0 trim.
+parts 3 quarter	literal:dentro de |integer:3|literal: trim.
+-2 year	há 2 anos
+-1 year	há 1 ano
+-0 year	há 0 anos
+0 year	dentro de 0 anos
+parts 3 year	literal:dentro de |integer:3|literal: anos
+@relative	pt-PT	{"style":"short","numeric":"auto"}
+-2 hour	há 2 h
+-1 hour	há 1 h
+-0 hour	esta hora
+0 hour	esta hora
+parts 0 hour	literal:esta hora
+-2 day	anteontem
+-1 day	ontem
+-0 day	hoje
+0 day	hoje
+parts -1 day	literal:ontem
+-2 second	há 2 s
+-1 second	há 1 s
+-0 second	agora
+0 second	agora
+parts 0 second	literal:agora
+@relative	pt-PT	{"style":"narrow","numeric":"always","numberingSystem":"wara"}
+-2 quarter	-𑣢 trim.
+-1 quarter	-𑣡 trim.
+-0 quarter	-𑣠 trim.
+0 quarter	+𑣠 trim.
+parts 1 quarter	literal:+|integer:𑣡|literal: trim.
+-2 month	-𑣢 meses
+-1 month	-𑣡 mês
+-0 month	-𑣠 meses
+0 month	+𑣠 meses
+parts 3 month	literal:+|integer:𑣣|literal: meses
+-2 quarter	-𑣢 trim.
+-1 quarter	-𑣡 trim.
+-0 quarter	-𑣠 trim.
+0 quarter	+𑣠 trim.
+parts 3 quarter	literal:+|integer:𑣣|literal: trim.
+@relative	pt-PT	{"style":"narrow","numeric":"auto","numberingSystem":"latn"}
+-2 minute	-2 min
+-1 minute	-1 min
+-0 minute	este minuto
+0 minute	este minuto
+parts 3 minute	literal:+|integer:3|literal: min
+-2 second	-2 s
+-1 second	-1 s
+-0 second	agora
+0 second	agora
+parts 1 second	literal:+|integer:1|literal: s
+-2 second	-2 s
+-1 second	-1 s
+-0 second	agora
+0 second	agora
+parts 1 second	literal:+|integer:1|literal: s
+@relative	it	{"style":"long","numeric":"always"}
+-2 year	2 anni fa
+-1 year	1 anno fa
+-0 year	0 anni fa
+0 year	tra 0 anni
+parts 1 year	literal:tra |integer:1|literal: anno
+-2 year	2 anni fa
+-1 year	1 anno fa
+-0 year	0 anni fa
+0 year	tra 0 anni
+parts 3 year	literal:tra |integer:3|literal: anni
+-2 minute	2 minuti fa
+-1 minute	1 minuto fa
+-0 minute	0 minuti fa
+0 minute	tra 0 minuti
+parts 1 minute	literal:tra |integer:1|literal: minuto
+@relative	it	{"style":"long","numeric":"auto"}
+-2 day	l’altro ieri
+-1 day	ieri
+-0 day	oggi
+0 day	oggi
+parts 3 day	literal:tra |integer:3|literal: giorni
+-2 day	l’altro ieri
+-1 day	ieri
+-0 day	oggi
+0 day	oggi
+parts 1234.5 day	literal:tra |integer:1234|decimal:,|fraction:5|literal: giorni
+-2 hour	2 ore fa
+-1 hour	1 ora fa
+-0 hour	quest’ora
+0 hour	quest’ora
+parts 0 hour	literal:quest’ora
+@relative	it	{"style":"short","numeric":"always"}
+-2 minute	2 min fa
+-1 minute	1 min fa
+-0 minute	0 min fa
+0 minute	tra 0 min
+parts -1 minute	integer:1|literal: min fa
+-2 quarter	2 trim. fa
+-1 quarter	1 trim. fa
+-0 quarter	0 trim. fa
+0 quarter	tra 0 trim.
+parts -1 quarter	integer:1|literal: trim. fa
+-2 hour	2 h fa
+-1 hour	1 h fa
+-0 hour	0 h fa
+0 hour	tra 0 h
+parts 1 hour	literal:tra |integer:1|literal: h
+@relative	it	{"style":"short","numeric":"auto"}
+-2 quarter	2 trim. fa
+-1 quarter	trim. scorso
+-0 quarter	questo trim.
+0 quarter	questo trim.
+parts 1234.5 quarter	literal:tra |integer:1234|decimal:,|fraction:5|literal: trim.
+-2 year	2 anni fa
+-1 year	anno scorso
+-0 year	quest’anno
+0 year	quest’anno
+parts 3 year	literal:tra |integer:3|literal: anni
+-2 minute	2 min fa
+-1 minute	1 min fa
+-0 minute	questo minuto
+0 minute	questo minuto
+parts 1 minute	literal:tra |integer:1|literal: min
+@relative	it	{"style":"narrow","numeric":"always"}
+-2 day	2 gg fa
+-1 day	1 g fa
+-0 day	0 gg fa
+0 day	tra 0 gg
+parts 3 day	literal:tra |integer:3|literal: gg
+-2 quarter	2 trim. fa
+-1 quarter	1 trim. fa
+-0 quarter	0 trim. fa
+0 quarter	tra 0 trim.
+parts 0 quarter	literal:tra |integer:0|literal: trim.
+-2 quarter	2 trim. fa
+-1 quarter	1 trim. fa
+-0 quarter	0 trim. fa
+0 quarter	tra 0 trim.
+parts -1 quarter	integer:1|literal: trim. fa
+@relative	it	{"style":"narrow","numeric":"auto"}
+-2 hour	2 h fa
+-1 hour	1 h fa
+-0 hour	quest’ora
+0 hour	quest’ora
+parts 3 hour	literal:tra |integer:3|literal: h
+-2 day	l’altro ieri
+-1 day	ieri
+-0 day	oggi
+0 day	oggi
+parts 1234.5 day	literal:tra |integer:1234|decimal:,|fraction:5|literal: gg
+-2 quarter	2 trim. fa
+-1 quarter	trim. scorso
+-0 quarter	questo trim.
+0 quarter	questo trim.
+parts 1234.5 quarter	literal:tra |integer:1234|decimal:,|fraction:5|literal: trim.

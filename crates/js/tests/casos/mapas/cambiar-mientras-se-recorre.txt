@@ -1,0 +1,9 @@
+[ 'a1', 'c3', 'd4', 'a5' ] [ [ 'c', 3 ], [ 'a', 5 ] ]
+[ 2, 4, 5, 7, 8 ] [ 1, 2, 4, 5, 7, 8 ]
+[ 1, 2, 9, 2 ] [ 9, 2 ]
+[ 9, 2 ] 3 { value: undefined, done: true }
+{ value: undefined, done: true } 1 { value: undefined, done: true }
+119 49500extra0extra1extra2extra3extra4extra5extra6extra7extra8extra9extra10extra20extra30extra40extra50extra60extra70extra80extra90 119
+4990,4991,4992,4993,4994,4995,4996,4997,4998,4999
+z z true true
+{ value: undefined, done: true } { value: undefined, done: true }

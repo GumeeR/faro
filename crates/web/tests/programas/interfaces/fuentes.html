@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Las fuentes desde un guion: `FontFace` y `document.fonts`</title>
+<script src="../registro.js"></script>
+<style>
+@font-face { font-family: Hoja; src: url(data:font/woff2;base64,d09GMgABAAAAAAI8AAsAAAAAHNQAAAHtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAsHAKgmiBJgE2AiRDLBcTGAswAAQgBYFQByAbDhsAHgfO+SamD90CipVGQNlqPTf7iOhgvjyuluERkYZ4aBp9SOVf+RbxEVILGdtuG/8gwUAwmIzJPvkJ5ff/33x9twkU4DOvQDuBZ2uCFHhgWQEmGGXxpCiQyBNMPBrrA3/z1u4kS5lRG/VKNEIWi/CQGlRuez0WWWXYqjYMZfAC6ubOWLnMdKncGrlRjEdM6hBAqPorJAGCEDQzOu1GkmRw1ZvKsqys+dtgYSJtzc0f5a8oD5dvynJrWSJ57l1Ufxr0Sq1Snstn5C112BtlKEs6V/CpV83GNhrdaH+jz6toPLvx7yaHm/Zum9r36NgNgYWcxTbzBsBs+JdwJWIt8rYWcHE4X9jmv6IEP8ySs+LtsS9wlnx53PwCAADWsSlBBzSBgRgLyIAAQdysRGbrBg2aQ2vU0q/W6+hCMq0rF0NTMYVeXaGaTlSJAq2PfS2+zga3/FRQLar63Vq5u253FhSuUyzEgz4d2NZy8j8xFtzI/y/K8VUf30MjJgj4b1FiVRALASOaRmuMRaimqKyPRU19LND1RoB2AmmgsV2OJ0BTi4EK9mrgFylrTA5zbLeD45XwcEzE5bF4evvsNNcOJx2TrLbHKaettMc+ZxyOpuWUS0YaLsdCa+1x0ikHHHNUrlqzhu0SRk6qfKwWAAA=); font-weight: 300 700; unicode-range: U+0-FF; }
+@font-face { font-family: "De sobra"; src: url(data:font/woff2;base64,AAAA); font-style: italic; }
+</style>
+<body><p id="p">texto</p>
+<script>
+const done = registro.espera(), F = "data:font/woff2;base64,d09GMgABAAAAAAI8AAsAAAAAHNQAAAHtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAsHAKgmiBJgE2AiRDLBcTGAswAAQgBYFQByAbDhsAHgfO+SamD90CipVGQNlqPTf7iOhgvjyuluERkYZ4aBp9SOVf+RbxEVILGdtuG/8gwUAwmIzJPvkJ5ff/33x9twkU4DOvQDuBZ2uCFHhgWQEmGGXxpCiQyBNMPBrrA3/z1u4kS5lRG/VKNEIWi/CQGlRuez0WWWXYqjYMZfAC6ubOWLnMdKncGrlRjEdM6hBAqPorJAGCEDQzOu1GkmRw1ZvKsqys+dtgYSJtzc0f5a8oD5dvynJrWSJ57l1Ufxr0Sq1Snstn5C112BtlKEs6V/CpV83GNhrdaH+jz6toPLvx7yaHm/Zum9r36NgNgYWcxTbzBsBs+JdwJWIt8rYWcHE4X9jmv6IEP8ySs+LtsS9wlnx53PwCAADWsSlBBzSBgRgLyIAAQdysRGbrBg2aQ2vU0q/W6+hCMq0rF0NTMYVeXaGaTlSJAq2PfS2+zga3/FRQLar63Vq5u253FhSuUyzEgz4d2NZy8j8xFtzI/y/K8VUf30MjJgj4b1FiVRALASOaRmuMRaimqKyPRU19LND1RoB2AmmgsV2OJ0BTi4EK9mrgFylrTA5zbLeD45XwcEzE5bF4evvsNNcOJx2TrLbHKaettMc+ZxyOpuWUS0YaLsdCa+1x0ikHHHNUrlqzhu0SRk6qfKwWAAA=";
+const show = (f) => [f.family, f.style, f.weight, f.stretch, f.unicodeRange, f.variant, f.featureSettings, f.display, f.ascentOverride, f.sizeAdjust, f.status].join(' | ');
+const fails = (what, f) => { try { log(what, 'bien', f()); } catch (e) { log(what, e.name); } };
+const width = (font, text = 'AAAA') => { const s = document.createElement('span'); s.style.font = font; s.textContent = text; document.body.append(s); const w = s.getBoundingClientRect().width; s.remove(); return Math.round(w * 100) / 100; };
+(async () => {
+  const set = document.fonts;
+  log(String(set), set.size, set.status, [...set].map(show).join(' // '), typeof set.ready.then, set[Symbol.iterator] === set.values);
+  const raw = Uint8Array.from(atob(F.split(',')[1]), (c) => c.charCodeAt(0));
+  const a = new FontFace('Una', `url(${F})`, { weight: '700', style: 'italic', unicodeRange: 'U+41-5A, U+61' });
+  log(show(a), set.has(a), String(a));
+  const b = new FontFace('Dos', raw.buffer), c = new FontFace('Mala', new Uint8Array(20)), d = new FontFace("Con espacios", 'url(x.woff2)');
+  log(b.status, c.status, d.family, d.status);
+  c.loaded.catch((e) => log('mala', e.name, c.status));
+  await b.loaded.then((f) => log('dos', f === b, b.status));
+  const bad = new FontFace('Peor', 'esto no es'); log('peor', bad.status); await bad.loaded.catch((e) => log('peor', e.name, bad.status));
+  const w1 = width('20px Dos, monospace');
+  log(set.add(b) === set, set.has(b), set.size, set.check('20px Dos'), set.check('20px Nada'), set.check('20px Una'), set.check('20px Hoja'));
+  const w2 = width('20px Dos, monospace'); log('cambia el ancho', w1 !== w2, w2);
+  set.add(a); log(set.size, a.status, set.check('italic 700 20px Una', 'A'), set.check('italic 700 20px Una', 'z'), set.check('20px Una', 'A'));
+  const events = []; for (const n of ['loading', 'loadingdone', 'loadingerror']) set.addEventListener(n, (e) => { events.push(n + ':' + e.fontfaces.map((f) => f.family)); });
+  const got = await set.load('italic 700 20px Una', 'A'); log('load', got.length, got[0] === a, a.status, set.status);
+  await set.ready; log('ready', set.status); await new Promise((r) => setTimeout(r, 50)); log(events.join(' '));
+  log((await set.load('20px Una', 'z')).length, (await set.load('20px Nadie')).length, (await set.load('20px serif')).length);
+  await set.load('esto no').catch((e) => log('load', e.name)); fails('check', () => set.check('tampoco'));
+  const sheet = await set.load('500 20px Hoja'); log('hoja', sheet.length, show(sheet[0]), set.has(sheet[0]), [...set].includes(sheet[0]));
+  fails('delete css', () => set.delete(sheet[0])); fails('add css', () => set.add(sheet[0]) === set);
+  log(set.delete(b), set.delete(b), set.has(b), width('20px Dos, monospace') === w1);
+  set.add(b); a.family = 'Otra'; a.weight = '400'; log(show(a), set.check('italic 20px Otra', 'A'));
+  fails('peso', () => (a.weight = 'gordo')); fails('sin nada', () => new FontFace()); fails('uno', () => new FontFace('x')); fails('mal descriptor', () => new FontFace('x', raw, { weight: 'zzz' }).status);
+  const e = new FontFace('x', raw, { weight: 'zzz' }); await e.loaded.catch((x) => log('descriptor', x.name, e.status));
+  let n = ''; set.forEach((f, g, s) => { n += f.family + (f === g) + (s === set) + ' '; }); log(n, [...set.keys()].length, [...set.entries()][0].length);
+  set.clear(); log(set.size, set.has(a)); fails('sin new', () => FontFaceSet()); fails('new', () => new FontFaceSet([]).size);
+  const ev = new FontFaceSetLoadEvent('x', { fontfaces: [b] }); log(ev.type, ev.fontfaces[0] === b, Object.isFrozen(ev.fontfaces), ev instanceof Event);
+  done();
+})().catch((e) => { log('FALLO', String(e)); done(); });
+</script>

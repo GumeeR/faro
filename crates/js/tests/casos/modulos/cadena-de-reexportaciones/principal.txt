@@ -1,0 +1,24 @@
+[
+  'Class',  'conflict',
+  'extra',  'first',
+  'medio',  'only',
+  'second', 'set',
+  'value'
+] [
+  'Class',  'extra',
+  'first',  'only',
+  'second', 'set',
+  'value'
+]
+1 1 1 Named gana el propio false false true
+2 2 2 2 2 2
+{ value: 2, writable: true, enumerable: true, configurable: false } Symbol(Symbol.toStringTag) Module
+[ true, 'extra', 'solo aquí' ]
+Cannot assign to property 'value' of [object Module]
+Class
+extra
+first
+medio
+only
+set
+value

@@ -1,0 +1,20 @@
+[package]
+name = "faro-http"
+description = "Cliente HTTP/1.1 y HTTP/2: conexiones, caché, cookies, redirecciones y compresión"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-url.workspace = true
+faro-compress.workspace = true
+faro-crypto.workspace = true
+faro-tls.workspace = true
+
+[dev-dependencies]
+faro-base.workspace = true
+
+[lints]
+workspace = true

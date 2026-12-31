@@ -1,0 +1,6 @@
+true false false
+5; antes de lanzar a; antes de lanzar b; de otra ficha; dos veces, 1; dos veces, 2; ficha de sí mismo; mapa; símbolo; undefined
+true
+1 true
+undefined
+undefined

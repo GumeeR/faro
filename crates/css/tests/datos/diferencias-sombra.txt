@@ -1,0 +1,5 @@
+# Reglas con árboles de sombra en las que Faro no hace lo mismo que Chromium: las tres hojas y el motivo.
+:host(:has(h2)) { z-index: 1 } ⟶ :host(:has(h2)) { z-index: 2 } ⟶ :host(:has(h2)) { z-index: 3 }	chromium no admite `:has()` dentro de `:host()`; la norma, sí
+:is(:host, div):has(p) { z-index: 1 } ⟶ :is(:host, div):has(p) { z-index: 2 } ⟶ :is(:host, div):has(p) { z-index: 3 }	chromium solo mira dentro del anfitrión si `:host` va suelto
+ ⟶ @scope (:host) { & { z-index: 2 } } ⟶ 	en chromium `&` no es `:scope` cuando la raíz es el anfitrión
+ ⟶ @scope (:host) { & > div { z-index: 2 } } ⟶ 	lo mismo

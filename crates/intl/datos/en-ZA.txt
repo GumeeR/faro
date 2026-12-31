@@ -1,0 +1,24 @@
+[symbols]
+latn	,| |-|+|%|E|∞|NaN|~
+[currency]
+ZAR	R|R|South African Rand|South African rand
+[calendar]
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, dd MMMM y|dd MMMM y|dd MMM y|y/MM/dd|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[metazone]
+Africa_Central	|Central Africa Time|||CAT
+Africa_Eastern	|East Africa Time|||EAT
+Africa_Southern	|South Africa Standard Time|||SAST
+Africa_Western	|West Africa Time||WAT|WAT|WAST
+[available]
+MEd	E, MM/dd
+MMMEd	E, dd MMM
+MMMd	dd MMM
+Md	MM/dd
+yMEd	E, y/MM/dd
+yMMMEd	E, dd MMM y
+yMMMd	dd MMM y
+yMd	y/MM/dd
+[place]
+clock	H
+plural	en
+region	ZA

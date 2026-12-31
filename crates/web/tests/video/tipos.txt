@@ -1,0 +1,23 @@
+— todo
+video/mp4 «maybe»
+video/webm «maybe»
+audio/mp4 «maybe»
+video/mp4; codecs="avc1.42E01E, mp4a.40.2" «probably»
+video/webm; codecs="vp9, opus" «probably»
+video/webm; codecs="vp09.00.10.08" «probably»
+video/mp4; codecs="av01.0.05M.08" «probably»
+video/mp4; codecs="vp09.00.10.08" «probably»
+video/mp4; codecs="nada" «»
+video/webm; codecs="avc1.42E01E" «»
+audio/webm; codecs=opus «probably»
+audio/mp4; codecs="mp4a.40.2" «probably»
+text/html «»
+ «»
+video/quicktime «»
+VIDEO/MP4 «maybe»
+video 300 150 inline
+audio 0 0 none
+audio 300 54 inline
+video 200 100 inline
+4 3 auto true true
+false false false false null 1 true null 0 false 

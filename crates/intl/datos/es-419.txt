@@ -1,0 +1,191 @@
+[symbols]
+latn	.|,|-|+|%|E|∞|NaN|~
+[patterns]
+arab	||#,##0.00 ¤|#,##0.00 ¤
+latn	#,##0.###|#,##0%|¤#,##0.00|¤#,##0.00
+[compact]
+short/currency	¤0 K;¤00 k;=;¤0 M;=;=;=;¤00 mil M;=;¤0 B;=;=
+short/decimal	0 K;00 k;=;0 M;=;=;=;00 mil M;=;0 B;=;=
+[number]
+minimum-grouping	1
+[currency]
+ANG	|||florines de las Antillas Neerlandesas|florín de las Antillas Neerlandesas
+BMD	|$||dólares de Bermudas|dólar de Bermudas
+EGP	|E£||libras egipcias|libra egipcia
+EUR	|€||euros|euro
+FKP	|FK£||libras malvinenses|libra malvinense
+HTG	|||gourdes haitianos|gourde haitiano
+KZT	|₸||tengues kazajos|tenge kazajo
+NIO	|C$||córdobas nicaragüenses|córdoba nicaragüense
+SLE	|||leones|leone
+SLL	||leones (1964—2022)|leones (1964—2022)|leone (1964—2022)
+SSP	|SD£||libras sursudanesas|libra sursudanesa
+SYP	|S£||libras sirias|libra siria
+THB	|฿||bahts tailandeses|baht tailandes
+USD	|$||dólares estadounidenses|dólar estadounidense
+UZS	|||soms uzbekos|som uzbeko
+VEF	|BsF||bolívares venezolanos (2008–2018)|bolívar venezolano (2008–2018)
+VND	|₫||dongs vietnamitas|dong vietnamita
+XXX	¤||moneda desconocida|(moneda desconocida)|(unidad de moneda desconocida)
+[unit]
+byte/short	|{0} byte
+day/narrow	{0}/d.|{0}dd.|{0}d.
+day/short	{0}/d.|{0} dd.|{0} d.
+fluid-ounce/long	|{0} onzas fluidas|{0} onza fluida
+mile-scandinavian/narrow	|{0}mi esc.
+milliliter/narrow	|{0}ml
+month/narrow	{0}/m.|{0}mm.|{0}m.
+month/short	{0}/m.|{0} mm.|{0} m.
+percent/narrow	
+percent/short	|{0}%
+week/narrow	{0}/sem.|{0}sems.|{0}sem.
+week/short	{0}/sem.|{0} sems.|{0} sem.
+year/narrow	{0}/a.|{0}aa.|{0}a.
+year/short	{0}/a.|{0} aa.|{0} a.
+[calendar]
+ampm/abbreviated	a.m.|p.m.
+ampm/narrow	a.m.|p.m.
+ampm/wide	a.m.|p.m.
+day/format/narrow	D|L|M|M|J|V|S
+day/stand-alone/narrow	D|L|M|M|J|V|S
+era/abbreviated	a.C.|d.C.
+era/narrow	a.C.|d.C.
+month/format/abbreviated	ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic
+month/stand-alone/abbreviated	ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d MMM y|d/M/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	a.m./p.m.
+[interval]
+GyM	MM/y GGGGG~ – |MM/y~ – ~ GGGGG|=
+GyMEd	E, dd/MM/y GGGGG~ – |E, dd/MM/y~ – ~ GGGGG|=|=
+GyMMMEd	E d MMM 'de' y G~ – |E d MMM 'de' y~ – ~ G|E d MMM~ – ~ 'de' y G|=
+GyMMMd	d MMM 'de' y G~ – |d MMM 'de' y~ – ~ G|d MMM~ – ~ 'de' y G|d–d MMM 'de' y G
+GyMd	dd/MM/y GGGGG~ – |dd/MM/y~ – ~ GGGGG|=|=
+MEd	||E, d/M~–|=
+MMMEd	||E, d 'de' MMM~ – |=
+MMMd	||d 'de' MMM~ – |d – d 'de' MMM
+Md	||d/M~–|=
+hv	|||||h a~–~ v|h–h a v
+yM	|M/y~–|=
+yMEd	|E, d/M/y~–|=|=
+yMMM	|MMM 'de' y~ – |MMM~–~ y
+yMMMEd	|E, d 'de' MMM 'de' y~ – |E, d 'de' MMM~ – ~ 'de' y|=
+yMMMM	|MMMM 'de' y~–|MMMM~–~ 'de' y
+yMMMd	|d 'de' MMM 'de' y~ – |d 'de' MMM~ – ~ 'de' y|d – d 'de' MMM 'de' y
+yMd	|d/M/y~–|=|=
+[relative]
+day/future/short	
+day/past/short	
+week/auto/short	|sem. pas.|esta sem.|próx. sem.
+[city]
+Africa/Kinshasa	Kinsasa
+Africa/Mbabane	Babane
+Africa/Porto-Novo	Porto Novo
+America/Fort_Nelson	Fuerte Nelson
+America/Nassau	Nasáu
+America/Santiago	
+America/St_Thomas	Santo Tomás
+Asia/Bishkek	Biskek
+Asia/Khandyga	
+Asia/Rangoon	Rangún
+Atlantic/Canary	Islas Canarias
+Europe/Guernsey	
+Pacific/Wake	Isla Wake
+Pacific/Wallis	Wallis y Futuna
+[zone]
+Etc/UTC	|hora universal coordinada|||UTC
+[metazone]
+Africa_Southern	|hora estándar de Sudáfrica
+America_Mountain	hora __de la montaña|estándar |de verano 
+Cook	hora __de las Islas Cook|estándar |de verano 
+Easter	hora _de la_ Isla de Pascua|estándar de|de verano de la
+Europe_Central	hora __de Europa central|estándar |de verano 
+Europe_Eastern	hora __de Europa del Este|estándar |de verano 
+Europe_Further_Eastern	|hora del lejano este de Europa
+Europe_Western	hora __de Europa del Oeste|estándar |de verano 
+Falkland	hora __de las Islas Malvinas|estándar |de verano 
+French_Southern	|hora de las Tierras Australes y Antárticas Francesas
+GMT	|hora del meridiano de Greenwich
+Gilbert_Islands	|hora de Islas Gilbert
+Hawaii	|hora de Hawái
+Myanmar	|hora de Myanmar (Birmania)
+Norfolk	hora __de la Isla Norfolk|estándar |de verano 
+Pyongyang	|hora de Pionyang
+Samoa	|hora de Samoa Americana
+Singapore	|hora estándar de Singapur
+Wake	|hora de Isla Wake
+[zone-pattern]
+regionFormatDaylight	hora de verano de {0}
+regionFormatStandard	hora estándar de {0}
+[language]
+ars	árabe de Néyed
+eu	vasco
+grc	griego clásico
+hi-Latn	hindi (latino)
+ht	haitiano
+lij	genovés
+ml	malabar
+mni	manipuri
+nr	ndebele del sur
+nso	sesotho del norte
+raj	rayastani
+st	sesotho del sur
+sw-CD	swahili (Congo)
+syr	siríaco
+tet	tetun
+tyv	tuvano
+vec	véneto
+wuu	wu
+[script]
+Latn	latín
+Mlym	malabar
+[region]
+001	mundo
+011	África del Oeste
+014	África del Este
+015	África del Norte
+018	África del Sur
+030	Asia del Este
+034	Asia del Sur
+035	Asia sudoriental
+039	Europa del Sur
+145	Asia del Oeste
+151	Europa del Este
+154	Europa del Norte
+155	Europa del Oeste
+AC	Isla Ascensión
+AX	Islas Åland
+BA	Bosnia-Herzegovina
+CI	Costa de Marfil
+EZ	Eurozona
+GS	Islas Georgia del Sur y Sándwich del Sur
+IC	Islas Canarias
+QO	Islas Ultramarinas
+RO	Rumania
+SA	Arabia Saudita
+TL	Timor Oriental
+UM	Islas Ultramarinas de EE.UU.
+VI	Islas Vírgenes de EE.UU.
+[region-short]
+GB	R.U.
+US	EE.UU.
+[calendar-name]
+islamic-rgsa	calendario islámico (Arabia Saudita)
+islamic-tbla	calendario islámico tabular
+[available]
+EHm	E, HH:mm
+EHms	E, HH:mm:ss
+GyMMMd	d 'de' MMM 'de' y G
+H	HH
+Hm	HH:mm
+Hms	HH:mm:ss
+Hmsv	HH:mm:ss v
+Hmsvvvv	HH:mm:ss vvvv
+Hmv	HH:mm v
+Hv	HH v
+MMMdd	dd-MMM
+yMEd	E d/M/y
+[place]
+clock	h
+plural	es
+region	419

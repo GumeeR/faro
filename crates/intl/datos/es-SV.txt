@@ -1,0 +1,22 @@
+[currency]
+USD	$|$||dólares estadounidenses|dólar estadounidense
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+[field]
+dayperiod/long	a. m./p. m.
+[relative]
+day/auto/long	antier|ayer|hoy|mañana|pasado mañana
+[language]
+bho	bhojpuri
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+wo	wolof
+[region]
+UM	Islas menores alejadas de EE. UU.
+[place]
+clock	h
+plural	es
+region	SV

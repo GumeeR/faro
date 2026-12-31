@@ -1,0 +1,54 @@
+— PBKDF2 y HKDF
+sign hmac => 051fb211966088602205f09ede94534fe75f7b50d452a64a8103e3a2c0b1affc
+verify hmac => [true, false]
+pbkdf2 bits 160 => 8024f0c4d6bf4c7fe2c41663df3abd79f9f73f72
+hkdf bits 160 => 151e911e77217cd805994b482f303029acd33dec
+hkdf bits 41000 !! OperationError The length provided for HKDF is too large.
+pbkdf2 bits 8 => 80
+hkdf bits 8 => 15
+hkdf bits 41000 !! OperationError The length provided for HKDF is too large.
+pbkdf2 bits 7 !! OperationError Length for PBKDF2 key derivation must be a multiple of 8 bits.
+hkdf bits 7 !! OperationError The length provided for HKDF is not a multiple of 8 bits.
+hkdf bits 41000 !! OperationError The length provided for HKDF is too large.
+pbkdf2 bits 0 => 
+hkdf bits 0 => 
+hkdf bits 41000 !! OperationError The length provided for HKDF is too large.
+pbkdf2 bits null !! OperationError No length was specified for the PBKDF2 Derive Bits operation.
+hkdf bits null !! OperationError No length was specified for the HKDF Derive Bits operation.
+hkdf bits 41000 !! OperationError The length provided for HKDF is too large.
+pbkdf2 bits undefined !! OperationError No length was specified for the PBKDF2 Derive Bits operation.
+hkdf bits undefined !! OperationError No length was specified for the HKDF Derive Bits operation.
+hkdf bits 41000 !! OperationError The length provided for HKDF is too large.
+pbkdf2 bits 40000 => 8024f0c4d6bf4c7fe2c41663df3abd79f9f73f72
+hkdf bits 40000 => 151e911e77217cd805994b482f303029acd33dec
+hkdf bits 41000 !! OperationError The length provided for HKDF is too large.
+pbkdf2 0it !! OperationError PBKDF2 requires iterations > 0
+pbkdf2 noit !! TypeError Failed to execute 'deriveBits' on 'SubtleCrypto': Pbkdf2Params: iterations: Is not a number
+pbkdf2 nosalt !! TypeError Failed to execute 'deriveBits' on 'SubtleCrypto': Pbkdf2Params: salt: Not a BufferSource
+hkdf noinfo !! TypeError Failed to execute 'deriveBits' on 'SubtleCrypto': HkdfParams: info: Not a BufferSource
+— ECDH y X25519
+P-256 256 => 4df6456f2b548b0bbf3016dccfea4d01ee7aecf052a197c2ee4897e9760e2acf
+P-256 100 => 4df6456f2b548b0bbf3016dcc0
+P-256 9 => 4d80
+P-256 8 => 4d
+P-256 0 => 
+P-256 null => 4df6456f2b548b0bbf3016dccfea4d01ee7aecf052a197c2ee4897e9760e2acf
+P-256 undefined => 4df6456f2b548b0bbf3016dccfea4d01ee7aecf052a197c2ee4897e9760e2acf
+P-256 257 !! OperationError Length specified for ECDH key derivation is too large. Maximum allowed is 256 bits
+P-256 264 !! OperationError Length specified for ECDH key derivation is too large. Maximum allowed is 256 bits
+P-384 => d45840347a2454adba5bac10bf88e0c81a199dc25d323cd71b5bc49b36931c6f07eff650514b5e4ec85c456bef0bb64b
+P-384 null => d45840347a2454adba5bac10bf88e0c81a199dc25d323cd71b5bc49b36931c6f07eff650514b5e4ec85c456bef0bb64b
+X25519 256 => 33b082c5d8349d185c1fe590d871dd17dbefcd3e8992443870f09e60281e096e
+X25519 33 => 33b082c580
+X25519 null => 33b082c5d8349d185c1fe590d871dd17dbefcd3e8992443870f09e60281e096e
+X25519 300 !! OperationError The length provided for X25519 is too large.
+cruzadas !! InvalidAccessError The public parameter for ECDH key derivation is for a different named curve
+privada !! InvalidAccessError The public parameter for ECDH key derivation is not a public EC key
+de base la pública !! InvalidAccessError key.usages does not permit this operation
+nada !! TypeError Failed to execute 'deriveBits' on 'SubtleCrypto': EcdhKeyDeriveParams: public: Missing required property
+{} !! TypeError Failed to execute 'deriveBits' on 'SubtleCrypto': EcdhKeyDeriveParams: public: Must be a CryptoKey
+de otra cosa !! InvalidAccessError The public parameter for ECDH key derivation is not a public EC key
+X con ECDH !! InvalidAccessError The public parameter for X25519 key derivation must be for X25519
+todo ceros !! OperationError 
+una de AES => secret true {"name":"AES-GCM","length":256} [encrypt]4df6456f2b548b0bbf3016dccfea4d01ee7aecf052a197c2ee4897e9760e2acf
+una de HMAC !! OperationError Length specified for ECDH key derivation is too large. Maximum allowed is 256 bits

@@ -1,0 +1,1565 @@
+@list	es	{"type":"conjunction","style":"long"}
+["11","ocho"]	11 y ocho
+[]	
+["8","8","O","Iñaki"]	8, 8, O e Iñaki
+[]	
+["uva","uva","O","hijo","O"]	uva, uva, O, hijo y O
+@list	es	{"type":"conjunction","style":"short"}
+["8","í","8","111"]	8, í, 8 y 111
+["í","hijo","111"]	í, hijo y 111
+parts ["í","hijo","111"]	element:í|literal:, |element:hijo|literal: y |element:111
+["hielo","hijo","11"]	hielo, hijo y 11
+parts ["hielo","hijo","11"]	element:hielo|literal:, |element:hijo|literal: y |element:11
+["111","111","ocho"]	111, 111 y ocho
+[]	
+@list	es	{"type":"conjunction","style":"narrow"}
+[]	
+["í","pan","yo"]	í, pan y yo
+["uva","O","hora"]	uva, O y hora
+[]	
+["O"]	O
+@list	es	{"type":"disjunction","style":"long"}
+[]	
+["uva","111"]	uva o 111
+[]	
+[""]	
+[]	
+parts []	
+@list	es	{"type":"disjunction","style":"short"}
+["8","111","ocho"]	8, 111 u ocho
+["Iñaki","Iñaki"]	Iñaki o Iñaki
+parts ["Iñaki","Iñaki"]	element:Iñaki|literal: o |element:Iñaki
+[]	
+["Iñaki"]	Iñaki
+parts ["Iñaki"]	element:Iñaki
+["hielo","hijo"]	hielo o hijo
+@list	es	{"type":"disjunction","style":"narrow"}
+["yo","í","O","11","hiato"]	yo, í, O, 11 o hiato
+parts ["yo","í","O","11","hiato"]	element:yo|literal:, |element:í|literal:, |element:O|literal:, |element:11|literal: o |element:hiato
+["pan","hora"]	pan u hora
+["Iñaki","ocho","Iñaki"]	Iñaki, ocho o Iñaki
+["uva","hiato","pan","í"]	uva, hiato, pan o í
+parts ["uva","hiato","pan","í"]	element:uva|literal:, |element:hiato|literal:, |element:pan|literal: o |element:í
+["O"]	O
+@list	es	{"type":"unit","style":"long"}
+["uva","í","O","pan"]	uva, í, O y pan
+["í"]	í
+[]	
+["O"]	O
+[]	
+parts []	
+@list	es	{"type":"unit","style":"short"}
+["8","hiato","hijo"]	8, hiato, hijo
+parts ["8","hiato","hijo"]	element:8|literal:, |element:hiato|literal:, |element:hijo
+["11","hiato","yo","111"]	11, hiato, yo, 111
+["hielo","hora","11","yo"]	hielo, hora, 11, yo
+["hiato","yo","111","ocho","Iñaki"]	hiato, yo, 111, ocho, Iñaki
+["í","hiato","yo","hijo","hijo"]	í, hiato, yo, hijo, hijo
+parts ["í","hiato","yo","hijo","hijo"]	element:í|literal:, |element:hiato|literal:, |element:yo|literal:, |element:hijo|literal:, |element:hijo
+@list	es	{"type":"unit","style":"narrow"}
+["hiato","11"]	hiato 11
+parts ["hiato","11"]	element:hiato|literal: |element:11
+["hielo","í","Iñaki"]	hielo í Iñaki
+["ocho","11","í","uva","í"]	ocho 11 í uva í
+["111","pan"]	111 pan
+[]	
+parts []	
+@list	es-419	{"type":"conjunction","style":"long"}
+["Iñaki"]	Iñaki
+["O","hora","111","","hiato"]	O, hora, 111,  y hiato
+["111"]	111
+["111","","hora","11"]	111, , hora y 11
+parts ["111","","hora","11"]	element:111|literal:, , |element:hora|literal: y |element:11
+["ocho","Iñaki","hijo","yo","hora"]	ocho, Iñaki, hijo, yo y hora
+parts ["ocho","Iñaki","hijo","yo","hora"]	element:ocho|literal:, |element:Iñaki|literal:, |element:hijo|literal:, |element:yo|literal: y |element:hora
+@list	es-419	{"type":"conjunction","style":"short"}
+["yo","111","8","uva"]	yo, 111, 8 y uva
+parts ["yo","111","8","uva"]	element:yo|literal:, |element:111|literal:, |element:8|literal: y |element:uva
+["O","hijo"]	O e hijo
+["8","ocho","hijo"]	8, ocho e hijo
+["yo"]	yo
+[]	
+@list	es-419	{"type":"conjunction","style":"narrow"}
+["hielo","uva","Iñaki",""]	hielo, uva, Iñaki y 
+["hiato"]	hiato
+[]	
+["uva","8","pan","hijo"]	uva, 8, pan e hijo
+["hielo","pan","","hora","pan"]	hielo, pan, , hora y pan
+@list	es-419	{"type":"disjunction","style":"long"}
+["pan","hora","hielo","Iñaki"]	pan, hora, hielo o Iñaki
+["111","8","ocho"]	111, 8 u ocho
+["O","hora"]	O u hora
+[""]	
+["yo","","111"]	yo,  o 111
+parts ["yo","","111"]	element:yo|literal:,  o |element:111
+@list	es-419	{"type":"disjunction","style":"short"}
+["pan","pan","í","111"]	pan, pan, í o 111
+["","11"]	 u 11
+parts ["","11"]	literal: u |element:11
+["uva"]	uva
+parts ["uva"]	element:uva
+["111","hora"]	111 u hora
+[]	
+@list	es-419	{"type":"disjunction","style":"narrow"}
+[]	
+parts []	
+["uva","hiato"]	uva o hiato
+["pan","hijo","uva","pan","111"]	pan, hijo, uva, pan o 111
+[]	
+[]	
+@list	es-419	{"type":"unit","style":"long"}
+["","","yo","Iñaki"]	, , yo e Iñaki
+parts ["","","yo","Iñaki"]	literal:, , |element:yo|literal: e |element:Iñaki
+["11","Iñaki"]	11 e Iñaki
+["pan"]	pan
+["11","hora","8"]	11, hora y 8
+[]	
+@list	es-419	{"type":"unit","style":"short"}
+[]	
+[]	
+["O","uva","11"]	O, uva, 11
+[]	
+["111","uva","uva"]	111, uva, uva
+parts ["111","uva","uva"]	element:111|literal:, |element:uva|literal:, |element:uva
+@list	es-419	{"type":"unit","style":"narrow"}
+["11","hielo"]	11 hielo
+parts ["11","hielo"]	element:11|literal: |element:hielo
+["111","hora","Iñaki","111","uva"]	111 hora Iñaki 111 uva
+["111","Iñaki","hiato"]	111 Iñaki hiato
+["hielo","8","hielo","ocho","hielo"]	hielo 8 hielo ocho hielo
+["hiato"]	hiato
+@list	es-CO	{"type":"conjunction","style":"long"}
+["í"]	í
+[""]	
+["11","8"]	11 y 8
+["","O","","111","pan"]	, O, , 111 y pan
+[]	
+@list	es-CO	{"type":"conjunction","style":"short"}
+["yo","ocho","uva"]	yo, ocho y uva
+[]	
+["hiato","11","hijo","Iñaki"]	hiato, 11, hijo e Iñaki
+["8","pan","hiato","11","Iñaki"]	8, pan, hiato, 11 e Iñaki
+[]	
+@list	es-CO	{"type":"conjunction","style":"narrow"}
+["Iñaki","Iñaki"]	Iñaki e Iñaki
+parts ["Iñaki","Iñaki"]	element:Iñaki|literal: e |element:Iñaki
+["8","8"]	8 y 8
+["111","ocho"]	111 y ocho
+["","","uva"]	,  y uva
+["í","pan"]	í y pan
+@list	es-CO	{"type":"disjunction","style":"long"}
+["pan","Iñaki","111",""]	pan, Iñaki, 111 o 
+["ocho","pan","í","ocho","8"]	ocho, pan, í, ocho u 8
+parts ["ocho","pan","í","ocho","8"]	element:ocho|literal:, |element:pan|literal:, |element:í|literal:, |element:ocho|literal: u |element:8
+["hijo","Iñaki","hora"]	hijo, Iñaki u hora
+["hiato"]	hiato
+[""]	
+@list	es-CO	{"type":"disjunction","style":"short"}
+["pan","11","Iñaki","hijo","uva"]	pan, 11, Iñaki, hijo o uva
+["ocho","pan","í"]	ocho, pan o í
+["uva","111","hielo","11"]	uva, 111, hielo u 11
+parts ["uva","111","hielo","11"]	element:uva|literal:, |element:111|literal:, |element:hielo|literal: u |element:11
+[]	
+["hora","O","yo","pan","hijo"]	hora, O, yo, pan o hijo
+@list	es-CO	{"type":"disjunction","style":"narrow"}
+["uva","Iñaki","pan","í"]	uva, Iñaki, pan o í
+["O","","8"]	O,  u 8
+["8","hielo","yo"]	8, hielo o yo
+["hiato","hijo","í"]	hiato, hijo o í
+["hijo"]	hijo
+parts ["hijo"]	element:hijo
+@list	es-CO	{"type":"unit","style":"long"}
+["uva","pan","pan","ocho"]	uva, pan, pan y ocho
+["hijo","pan","hielo"]	hijo, pan y hielo
+["í"]	í
+["hora","","Iñaki","hora"]	hora, , Iñaki y hora
+["hielo","Iñaki","hielo","11","hielo"]	hielo, Iñaki, hielo, 11 y hielo
+@list	es-CO	{"type":"unit","style":"short"}
+["hijo","111","O","8","111"]	hijo, 111, O, 8, 111
+parts ["hijo","111","O","8","111"]	element:hijo|literal:, |element:111|literal:, |element:O|literal:, |element:8|literal:, |element:111
+["pan","hora","pan"]	pan, hora, pan
+["uva"]	uva
+["yo","ocho","hiato"]	yo, ocho, hiato
+["uva","yo","yo"]	uva, yo, yo
+@list	es-CO	{"type":"unit","style":"narrow"}
+["111","Iñaki","hora"]	111 Iñaki hora
+[]	
+["11","uva","hora","í","hora"]	11 uva hora í hora
+["8","hijo","hijo"]	8 hijo hijo
+[]	
+parts []	
+@list	es-MX	{"type":"conjunction","style":"long"}
+[]	
+parts []	
+["pan","11","","Iñaki","Iñaki"]	pan, 11, , Iñaki e Iñaki
+["","pan","ocho"]	, pan y ocho
+["hielo"]	hielo
+["8","11","uva","11","í"]	8, 11, uva, 11 y í
+@list	es-MX	{"type":"conjunction","style":"short"}
+[]	
+["8","hora","Iñaki","hiato"]	8, hora, Iñaki y hiato
+["hielo","Iñaki","111"]	hielo, Iñaki y 111
+parts ["hielo","Iñaki","111"]	element:hielo|literal:, |element:Iñaki|literal: y |element:111
+["Iñaki","hielo","8"]	Iñaki, hielo y 8
+["hijo","8","uva","hijo","uva"]	hijo, 8, uva, hijo y uva
+@list	es-MX	{"type":"conjunction","style":"narrow"}
+["hijo","ocho","O"]	hijo, ocho y O
+[]	
+["pan","uva","hiato"]	pan, uva y hiato
+["yo","111","8","í",""]	yo, 111, 8, í y 
+["ocho","hielo"]	ocho y hielo
+parts ["ocho","hielo"]	element:ocho|literal: y |element:hielo
+@list	es-MX	{"type":"disjunction","style":"long"}
+["","hijo"]	 o hijo
+["yo","111"]	yo o 111
+["í","Iñaki","uva"]	í, Iñaki o uva
+parts ["í","Iñaki","uva"]	element:í|literal:, |element:Iñaki|literal: o |element:uva
+["Iñaki","hielo","hora","ocho","yo"]	Iñaki, hielo, hora, ocho o yo
+["hiato"]	hiato
+@list	es-MX	{"type":"disjunction","style":"short"}
+["11","hora","","hijo"]	11, hora,  o hijo
+["í","uva","11","yo"]	í, uva, 11 o yo
+[]	
+["hijo","hijo","í"]	hijo, hijo o í
+parts ["hijo","hijo","í"]	element:hijo|literal:, |element:hijo|literal: o |element:í
+["í","uva"]	í o uva
+@list	es-MX	{"type":"disjunction","style":"narrow"}
+["yo","í"]	yo o í
+[]	
+["í","111","yo"]	í, 111 o yo
+["hora","Iñaki","hiato","8"]	hora, Iñaki, hiato u 8
+["hiato","hijo"]	hiato o hijo
+@list	es-MX	{"type":"unit","style":"long"}
+["uva","O","yo","uva"]	uva, O, yo y uva
+["hiato","O"]	hiato y O
+["hijo","hielo"]	hijo y hielo
+["hielo","8","O","ocho"]	hielo, 8, O y ocho
+parts ["hielo","8","O","ocho"]	element:hielo|literal:, |element:8|literal:, |element:O|literal: y |element:ocho
+["hora","111","yo"]	hora, 111 y yo
+@list	es-MX	{"type":"unit","style":"short"}
+["8"]	8
+["hijo","í","111","11","ocho"]	hijo, í, 111, 11, ocho
+["O","Iñaki"]	O e Iñaki
+parts ["O","Iñaki"]	element:O|literal: e |element:Iñaki
+[]	
+parts []	
+["111","111","11","O","111"]	111, 111, 11, O, 111
+parts ["111","111","11","O","111"]	element:111|literal:, |element:111|literal:, |element:11|literal:, |element:O|literal:, |element:111
+@list	es-MX	{"type":"unit","style":"narrow"}
+["","O"]	 O
+[]	
+["pan"]	pan
+parts ["pan"]	element:pan
+[]	
+["hijo","11","11"]	hijo 11 11
+@list	es-AR	{"type":"conjunction","style":"long"}
+["pan","ocho","ocho","yo","8"]	pan, ocho, ocho, yo y 8
+["hora","uva","8"]	hora, uva y 8
+parts ["hora","uva","8"]	element:hora|literal:, |element:uva|literal: y |element:8
+["8","hielo","hielo"]	8, hielo y hielo
+parts ["8","hielo","hielo"]	element:8|literal:, |element:hielo|literal: y |element:hielo
+["11"]	11
+[]	
+@list	es-AR	{"type":"conjunction","style":"short"}
+["hielo","O","","8"]	hielo, O,  y 8
+["Iñaki","hora","hijo"]	Iñaki, hora e hijo
+["pan","pan","pan","uva"]	pan, pan, pan y uva
+parts ["pan","pan","pan","uva"]	element:pan|literal:, |element:pan|literal:, |element:pan|literal: y |element:uva
+[]	
+parts []	
+["í","uva","O","8"]	í, uva, O y 8
+parts ["í","uva","O","8"]	element:í|literal:, |element:uva|literal:, |element:O|literal: y |element:8
+@list	es-AR	{"type":"conjunction","style":"narrow"}
+["O","hiato","8","O"]	O, hiato, 8 y O
+["í","8","","Iñaki"]	í, 8,  e Iñaki
+parts ["í","8","","Iñaki"]	element:í|literal:, |element:8|literal:,  e |element:Iñaki
+["111","pan","Iñaki","í","Iñaki"]	111, pan, Iñaki, í e Iñaki
+["111"]	111
+["hora","11","uva","hiato"]	hora, 11, uva y hiato
+@list	es-AR	{"type":"disjunction","style":"long"}
+["Iñaki","ocho"]	Iñaki u ocho
+parts ["Iñaki","ocho"]	element:Iñaki|literal: u |element:ocho
+["hiato","11"]	hiato u 11
+parts ["hiato","11"]	element:hiato|literal: u |element:11
+[]	
+["Iñaki","O","hiato","Iñaki","8"]	Iñaki, O, hiato, Iñaki u 8
+["O","111","8",""]	O, 111, 8 o 
+@list	es-AR	{"type":"disjunction","style":"short"}
+[]	
+["í","hora","Iñaki"]	í, hora o Iñaki
+["hora","hiato"]	hora o hiato
+parts ["hora","hiato"]	element:hora|literal: o |element:hiato
+["Iñaki","yo","hiato","hiato"]	Iñaki, yo, hiato o hiato
+parts ["Iñaki","yo","hiato","hiato"]	element:Iñaki|literal:, |element:yo|literal:, |element:hiato|literal: o |element:hiato
+["yo","O","111","hora"]	yo, O, 111 u hora
+@list	es-AR	{"type":"disjunction","style":"narrow"}
+["uva","uva","yo","yo"]	uva, uva, yo o yo
+["hiato","ocho","O"]	hiato, ocho u O
+[]	
+["hora","111","111"]	hora, 111 o 111
+parts ["hora","111","111"]	element:hora|literal:, |element:111|literal: o |element:111
+["Iñaki","hijo"]	Iñaki o hijo
+@list	es-AR	{"type":"unit","style":"long"}
+["Iñaki","ocho","11","Iñaki"]	Iñaki, ocho, 11 e Iñaki
+["hiato","8"]	hiato y 8
+["yo","hielo","Iñaki","8"]	yo, hielo, Iñaki y 8
+["Iñaki","","hijo"]	Iñaki,  e hijo
+["hijo"]	hijo
+@list	es-AR	{"type":"unit","style":"short"}
+["pan","í","hielo","ocho"]	pan, í, hielo, ocho
+["í","","hijo","yo"]	í, , hijo, yo
+["","111","yo","hiato"]	, 111, yo, hiato
+["","hiato","hielo","11"]	, hiato, hielo, 11
+[]	
+@list	es-AR	{"type":"unit","style":"narrow"}
+["hielo","hielo","111","O"]	hielo hielo 111 O
+parts ["hielo","hielo","111","O"]	element:hielo|literal: |element:hielo|literal: |element:111|literal: |element:O
+["í","pan","hijo"]	í pan hijo
+["uva","hiato","hielo","11"]	uva hiato hielo 11
+["uva",""]	uva 
+["uva","ocho","Iñaki"]	uva ocho Iñaki
+@list	es-CL	{"type":"conjunction","style":"long"}
+[]	
+["hijo"]	hijo
+parts ["hijo"]	element:hijo
+["hielo","hiato"]	hielo y hiato
+["O","hijo"]	O e hijo
+[]	
+parts []	
+@list	es-CL	{"type":"conjunction","style":"short"}
+[]	
+["O"]	O
+["Iñaki","111"]	Iñaki y 111
+["pan","8"]	pan y 8
+["O","ocho","8","hiato"]	O, ocho, 8 y hiato
+@list	es-CL	{"type":"conjunction","style":"narrow"}
+["Iñaki","pan","","ocho","hielo"]	Iñaki, pan, , ocho y hielo
+["111","11"]	111 y 11
+["hielo","111","111"]	hielo, 111 y 111
+[]	
+[]	
+@list	es-CL	{"type":"disjunction","style":"long"}
+["111","hijo","pan"]	111, hijo o pan
+[]	
+["8","yo","uva"]	8, yo o uva
+["O"]	O
+["11","111"]	11 o 111
+@list	es-CL	{"type":"disjunction","style":"short"}
+["O","hora","","Iñaki"]	O, hora,  o Iñaki
+[]	
+["í","8","uva","11"]	í, 8, uva u 11
+parts ["í","8","uva","11"]	element:í|literal:, |element:8|literal:, |element:uva|literal: u |element:11
+["hora","hora","11","yo","yo"]	hora, hora, 11, yo o yo
+["hora",""]	hora o 
+@list	es-CL	{"type":"disjunction","style":"narrow"}
+["11"]	11
+parts ["11"]	element:11
+["pan","hielo","ocho"]	pan, hielo u ocho
+["Iñaki","í"]	Iñaki o í
+["hora","pan","111"]	hora, pan o 111
+["Iñaki","pan"]	Iñaki o pan
+parts ["Iñaki","pan"]	element:Iñaki|literal: o |element:pan
+@list	es-CL	{"type":"unit","style":"long"}
+["8","111","111","hiato","í"]	8, 111, 111, hiato y í
+["í","hora","hijo","ocho","hora"]	í, hora, hijo, ocho y hora
+parts ["í","hora","hijo","ocho","hora"]	element:í|literal:, |element:hora|literal:, |element:hijo|literal:, |element:ocho|literal: y |element:hora
+["í","11","hiato"]	í, 11 y hiato
+["hiato","11","yo"]	hiato, 11 y yo
+["hijo","8"]	hijo y 8
+@list	es-CL	{"type":"unit","style":"short"}
+["8"]	8
+["ocho","pan"]	ocho y pan
+["11","8"]	11 y 8
+parts ["11","8"]	element:11|literal: y |element:8
+["O","hiato","í"]	O, hiato, í
+["í","ocho","11"]	í, ocho, 11
+@list	es-CL	{"type":"unit","style":"narrow"}
+["uva","hielo"]	uva hielo
+["111"]	111
+["yo","hiato","111"]	yo hiato 111
+parts ["yo","hiato","111"]	element:yo|literal: |element:hiato|literal: |element:111
+["Iñaki","11",""]	Iñaki 11 
+[]	
+@list	es-PE	{"type":"conjunction","style":"long"}
+["11","111","11","í"]	11, 111, 11 y í
+["uva","hiato","hielo"]	uva, hiato y hielo
+[]	
+parts []	
+["ocho","í","hiato","hora"]	ocho, í, hiato y hora
+["O","hielo"]	O y hielo
+@list	es-PE	{"type":"conjunction","style":"short"}
+["ocho","yo"]	ocho y yo
+["O","O","ocho","O","O"]	O, O, ocho, O y O
+["yo"]	yo
+["hiato","í","O"]	hiato, í y O
+["O","yo","yo"]	O, yo y yo
+parts ["O","yo","yo"]	element:O|literal:, |element:yo|literal: y |element:yo
+@list	es-PE	{"type":"conjunction","style":"narrow"}
+["ocho","uva","uva",""]	ocho, uva, uva y 
+["111","hielo","Iñaki","hijo","yo"]	111, hielo, Iñaki, hijo y yo
+["hijo","hielo","","111","hielo"]	hijo, hielo, , 111 y hielo
+[]	
+["11"]	11
+@list	es-PE	{"type":"disjunction","style":"long"}
+["8","8","hielo","8","uva"]	8, 8, hielo, 8 o uva
+["111"]	111
+["111","O","111","11","hielo"]	111, O, 111, 11 o hielo
+["8","yo"]	8 o yo
+["pan","ocho","pan","hielo"]	pan, ocho, pan o hielo
+@list	es-PE	{"type":"disjunction","style":"short"}
+["pan","hiato","uva","pan"]	pan, hiato, uva o pan
+[]	
+["8"]	8
+["","11","","hijo"]	, 11,  o hijo
+["pan","111","hijo","O"]	pan, 111, hijo u O
+@list	es-PE	{"type":"disjunction","style":"narrow"}
+["pan","yo","hijo","Iñaki"]	pan, yo, hijo o Iñaki
+["hiato","yo","Iñaki"]	hiato, yo o Iñaki
+["8","Iñaki","yo"]	8, Iñaki o yo
+["yo","11","hora"]	yo, 11 u hora
+["8","Iñaki","uva","hora","111"]	8, Iñaki, uva, hora o 111
+@list	es-PE	{"type":"unit","style":"long"}
+["11","111","","í"]	11, 111,  y í
+["pan"]	pan
+["Iñaki","í"]	Iñaki y í
+parts ["Iñaki","í"]	element:Iñaki|literal: y |element:í
+["pan","ocho"]	pan y ocho
+parts ["pan","ocho"]	element:pan|literal: y |element:ocho
+["ocho"]	ocho
+@list	es-PE	{"type":"unit","style":"short"}
+["hielo","uva","11","11"]	hielo, uva, 11, 11
+["","","yo","",""]	, , yo, , 
+["hora","pan","ocho","8","111"]	hora, pan, ocho, 8, 111
+parts ["hora","pan","ocho","8","111"]	element:hora|literal:, |element:pan|literal:, |element:ocho|literal:, |element:8|literal:, |element:111
+["í","yo"]	í y yo
+["hijo"]	hijo
+@list	es-PE	{"type":"unit","style":"narrow"}
+["í","","yo","Iñaki","Iñaki"]	í  yo Iñaki Iñaki
+["hielo","í","hora"]	hielo í hora
+["uva"]	uva
+["8","yo","pan"]	8 yo pan
+parts ["8","yo","pan"]	element:8|literal: |element:yo|literal: |element:pan
+["ocho","","11","ocho"]	ocho  11 ocho
+@list	es-US	{"type":"conjunction","style":"long"}
+["hiato","yo","pan","yo"]	hiato, yo, pan y yo
+["hijo","111","uva","111"]	hijo, 111, uva y 111
+["uva","uva",""]	uva, uva y 
+["hiato"]	hiato
+parts ["hiato"]	element:hiato
+["yo","hora","hielo","hora","uva"]	yo, hora, hielo, hora y uva
+@list	es-US	{"type":"conjunction","style":"short"}
+["111","hora","111","8","111"]	111, hora, 111, 8 y 111
+["í","uva","8"]	í, uva y 8
+["111","yo"]	111 y yo
+["ocho","","O","11"]	ocho, , O y 11
+parts ["ocho","","O","11"]	element:ocho|literal:, , |element:O|literal: y |element:11
+["hielo","111"]	hielo y 111
+@list	es-US	{"type":"conjunction","style":"narrow"}
+[]	
+["11","hora"]	11 y hora
+["hiato","ocho","uva"]	hiato, ocho y uva
+[]	
+[]	
+@list	es-US	{"type":"disjunction","style":"long"}
+["í"]	í
+[]	
+[]	
+[]	
+parts []	
+["í"]	í
+@list	es-US	{"type":"disjunction","style":"short"}
+["yo","yo","hora","hielo"]	yo, yo, hora o hielo
+["hiato"]	hiato
+[]	
+parts []	
+["í"]	í
+["11","11","hora","hijo","hielo"]	11, 11, hora, hijo o hielo
+@list	es-US	{"type":"disjunction","style":"narrow"}
+["í","yo","ocho","uva"]	í, yo, ocho o uva
+["hijo","yo","hiato","yo","hiato"]	hijo, yo, hiato, yo o hiato
+["yo","hora","hijo"]	yo, hora o hijo
+["O","pan"]	O o pan
+["yo"]	yo
+@list	es-US	{"type":"unit","style":"long"}
+["hielo"]	hielo
+["ocho","hora","111","O","111"]	ocho, hora, 111, O y 111
+["ocho","ocho","hora","hiato","8"]	ocho, ocho, hora, hiato y 8
+["Iñaki"]	Iñaki
+["Iñaki",""]	Iñaki y 
+@list	es-US	{"type":"unit","style":"short"}
+["uva","uva"]	uva y uva
+["111","","8","hielo","Iñaki"]	111, , 8, hielo e Iñaki
+["8"]	8
+["","yo"]	 y yo
+["8","í"]	8 y í
+@list	es-US	{"type":"unit","style":"narrow"}
+["11"]	11
+["hijo","í","O","pan","pan"]	hijo í O pan pan
+["ocho",""]	ocho 
+["hielo","hiato","Iñaki","111"]	hielo hiato Iñaki 111
+["hielo","8","uva",""]	hielo 8 uva 
+@list	es-ES	{"type":"conjunction","style":"long"}
+[]	
+[]	
+[]	
+parts []	
+["11","hielo"]	11 y hielo
+["pan","ocho"]	pan y ocho
+@list	es-ES	{"type":"conjunction","style":"short"}
+["11","11","hielo","hielo","8"]	11, 11, hielo, hielo y 8
+["í"]	í
+["yo","hora","hielo","111","hielo"]	yo, hora, hielo, 111 y hielo
+["ocho"]	ocho
+["hijo","","uva"]	hijo,  y uva
+@list	es-ES	{"type":"conjunction","style":"narrow"}
+["hora","8","í","","Iñaki"]	hora, 8, í,  e Iñaki
+[]	
+["uva","uva","pan"]	uva, uva y pan
+["","yo"]	 y yo
+["ocho","111","hora",""]	ocho, 111, hora y 
+@list	es-ES	{"type":"disjunction","style":"long"}
+["111","uva","uva","111","hijo"]	111, uva, uva, 111 o hijo
+["O","Iñaki","yo","hora","hiato"]	O, Iñaki, yo, hora o hiato
+["Iñaki","hora","yo"]	Iñaki, hora o yo
+["11","ocho","í"]	11, ocho o í
+["8","ocho"]	8 u ocho
+@list	es-ES	{"type":"disjunction","style":"short"}
+["111","hiato","Iñaki","11","8"]	111, hiato, Iñaki, 11 u 8
+["yo"]	yo
+["hielo"]	hielo
+["","yo","hiato","hiato",""]	, yo, hiato, hiato o 
+["hiato"]	hiato
+@list	es-ES	{"type":"disjunction","style":"narrow"}
+["111"]	111
+["í","ocho","11"]	í, ocho u 11
+parts ["í","ocho","11"]	element:í|literal:, |element:ocho|literal: u |element:11
+["hora"]	hora
+["hijo","yo"]	hijo o yo
+["pan","hiato"]	pan o hiato
+@list	es-ES	{"type":"unit","style":"long"}
+["ocho","hijo"]	ocho e hijo
+["8","111",""]	8, 111 y 
+["hielo","Iñaki","hora","í","yo"]	hielo, Iñaki, hora, í y yo
+[]	
+["O","hijo"]	O e hijo
+@list	es-ES	{"type":"unit","style":"short"}
+["í"]	í
+parts ["í"]	element:í
+[]	
+[]	
+[]	
+["uva","O","uva"]	uva, O, uva
+@list	es-ES	{"type":"unit","style":"narrow"}
+[""]	
+["ocho","hora","8","hijo","11"]	ocho hora 8 hijo 11
+["ocho"]	ocho
+["uva"]	uva
+parts ["uva"]	element:uva
+[]	
+@list	en	{"type":"conjunction","style":"long"}
+[]	
+["hiato"]	hiato
+["O","yo"]	O and yo
+["í","11","8"]	í, 11, and 8
+["8","uva","11"]	8, uva, and 11
+@list	en	{"type":"conjunction","style":"short"}
+[]	
+parts []	
+["hijo","11","111"]	hijo, 11, & 111
+parts ["hijo","11","111"]	element:hijo|literal:, |element:11|literal:, & |element:111
+["pan","hielo"]	pan & hielo
+["hijo"]	hijo
+parts ["hijo"]	element:hijo
+[]	
+@list	en	{"type":"conjunction","style":"narrow"}
+["O","8","O"]	O, 8, O
+["pan","pan","Iñaki","hijo"]	pan, pan, Iñaki, hijo
+parts ["pan","pan","Iñaki","hijo"]	element:pan|literal:, |element:pan|literal:, |element:Iñaki|literal:, |element:hijo
+["8","O"]	8, O
+["Iñaki"]	Iñaki
+["111","O","hijo","O"]	111, O, hijo, O
+@list	en	{"type":"disjunction","style":"long"}
+["hielo","8","ocho"]	hielo, 8, or ocho
+["hiato","ocho","11","","O"]	hiato, ocho, 11, , or O
+parts ["hiato","ocho","11","","O"]	element:hiato|literal:, |element:ocho|literal:, |element:11|literal:, , or |element:O
+["8","11","111","111","pan"]	8, 11, 111, 111, or pan
+["hielo","uva"]	hielo or uva
+["O","","hiato"]	O, , or hiato
+@list	en	{"type":"disjunction","style":"short"}
+[]	
+["hiato","hora"]	hiato or hora
+["11",""]	11 or 
+["hora",""]	hora or 
+["uva"]	uva
+@list	en	{"type":"disjunction","style":"narrow"}
+["uva","yo"]	uva or yo
+["O",""]	O or 
+["8","hiato","hielo","O","ocho"]	8, hiato, hielo, O, or ocho
+["O","í","11","O","hora"]	O, í, 11, O, or hora
+["í"]	í
+@list	en	{"type":"unit","style":"long"}
+[]	
+["í","11","O","hielo"]	í, 11, O, hielo
+["hielo","hiato","11","111"]	hielo, hiato, 11, 111
+[]	
+["O"]	O
+@list	en	{"type":"unit","style":"short"}
+["hora"]	hora
+["O"]	O
+["í","hiato","hielo","í","ocho"]	í, hiato, hielo, í, ocho
+parts ["í","hiato","hielo","í","ocho"]	element:í|literal:, |element:hiato|literal:, |element:hielo|literal:, |element:í|literal:, |element:ocho
+["í","11","8"]	í, 11, 8
+["11","O","ocho","yo","11"]	11, O, ocho, yo, 11
+@list	en	{"type":"unit","style":"narrow"}
+["í"]	í
+parts ["í"]	element:í
+["O","í"]	O í
+["hora","hielo","hora","111"]	hora hielo hora 111
+["pan","11","hora","hijo"]	pan 11 hora hijo
+["111","11"]	111 11
+parts ["111","11"]	element:111|literal: |element:11
+@list	en-US	{"type":"conjunction","style":"long"}
+["11"]	11
+["hora","í"]	hora and í
+parts ["hora","í"]	element:hora|literal: and |element:í
+["O","hielo","11",""]	O, hielo, 11, and 
+["hijo","Iñaki","ocho","","hora"]	hijo, Iñaki, ocho, , and hora
+[]	
+@list	en-US	{"type":"conjunction","style":"short"}
+["pan","","O"]	pan, , & O
+["O","hora","yo"]	O, hora, & yo
+["8","yo","111"]	8, yo, & 111
+["yo","hora","8","hielo"]	yo, hora, 8, & hielo
+[]	
+@list	en-US	{"type":"conjunction","style":"narrow"}
+[]	
+["ocho","8","11","hijo"]	ocho, 8, 11, hijo
+["í","yo"]	í, yo
+["111"]	111
+["ocho"]	ocho
+parts ["ocho"]	element:ocho
+@list	en-US	{"type":"disjunction","style":"long"}
+[]	
+["hielo","hora"]	hielo or hora
+["hijo","111","hiato","11","uva"]	hijo, 111, hiato, 11, or uva
+parts ["hijo","111","hiato","11","uva"]	element:hijo|literal:, |element:111|literal:, |element:hiato|literal:, |element:11|literal:, or |element:uva
+[]	
+["8","hora","hielo","í","uva"]	8, hora, hielo, í, or uva
+@list	en-US	{"type":"disjunction","style":"short"}
+["ocho","O","hiato"]	ocho, O, or hiato
+["hielo"]	hielo
+[]	
+[]	
+["hijo","11","uva"]	hijo, 11, or uva
+parts ["hijo","11","uva"]	element:hijo|literal:, |element:11|literal:, or |element:uva
+@list	en-US	{"type":"disjunction","style":"narrow"}
+[""]	
+["yo","uva","111","111"]	yo, uva, 111, or 111
+["hora","hiato","hiato","hielo","hora"]	hora, hiato, hiato, hielo, or hora
+["Iñaki","pan","","","uva"]	Iñaki, pan, , , or uva
+["Iñaki"]	Iñaki
+parts ["Iñaki"]	element:Iñaki
+@list	en-US	{"type":"unit","style":"long"}
+[]	
+["hora","pan"]	hora, pan
+["","í","11","hijo"]	, í, 11, hijo
+["uva","hora","yo","uva"]	uva, hora, yo, uva
+[]	
+parts []	
+@list	en-US	{"type":"unit","style":"short"}
+["hora","8","111","","í"]	hora, 8, 111, , í
+["í","hiato"]	í, hiato
+parts ["í","hiato"]	element:í|literal:, |element:hiato
+["Iñaki","pan","ocho"]	Iñaki, pan, ocho
+["pan","ocho"]	pan, ocho
+["hora","hielo","hora","Iñaki"]	hora, hielo, hora, Iñaki
+@list	en-US	{"type":"unit","style":"narrow"}
+["","Iñaki","yo","pan",""]	 Iñaki yo pan 
+parts ["","Iñaki","yo","pan",""]	literal: |element:Iñaki|literal: |element:yo|literal: |element:pan|literal: 
+[]	
+["hiato","11","hora","11"]	hiato 11 hora 11
+["yo","yo","ocho","hiato"]	yo yo ocho hiato
+["hijo","yo","hiato","hijo"]	hijo yo hiato hijo
+@list	en-GB	{"type":"conjunction","style":"long"}
+["hiato","hijo"]	hiato and hijo
+["hora","11","hiato","hielo","ocho"]	hora, 11, hiato, hielo and ocho
+[]	
+["Iñaki","yo","í"]	Iñaki, yo and í
+["111","uva","8","ocho"]	111, uva, 8 and ocho
+parts ["111","uva","8","ocho"]	element:111|literal:, |element:uva|literal:, |element:8|literal: and |element:ocho
+@list	en-GB	{"type":"conjunction","style":"short"}
+[]	
+["pan","111"]	pan and 111
+["Iñaki"]	Iñaki
+[]	
+["pan","yo","hiato","yo"]	pan, yo, hiato and yo
+@list	en-GB	{"type":"conjunction","style":"narrow"}
+["Iñaki","111","pan"]	Iñaki, 111, pan
+["yo","í","hora","pan","O"]	yo, í, hora, pan, O
+parts ["yo","í","hora","pan","O"]	element:yo|literal:, |element:í|literal:, |element:hora|literal:, |element:pan|literal:, |element:O
+["hielo","","8",""]	hielo, , 8, 
+["hielo"]	hielo
+["hijo","pan"]	hijo, pan
+parts ["hijo","pan"]	element:hijo|literal:, |element:pan
+@list	en-GB	{"type":"disjunction","style":"long"}
+["hora"]	hora
+[]	
+["hora","hiato"]	hora or hiato
+["pan","11"]	pan or 11
+[]	
+@list	en-GB	{"type":"disjunction","style":"short"}
+["ocho","í","hiato","hiato"]	ocho, í, hiato or hiato
+["hijo","hiato"]	hijo or hiato
+parts ["hijo","hiato"]	element:hijo|literal: or |element:hiato
+["í"]	í
+parts ["í"]	element:í
+["yo","O"]	yo or O
+["í","í","pan","uva"]	í, í, pan or uva
+@list	en-GB	{"type":"disjunction","style":"narrow"}
+["yo","hora"]	yo or hora
+["hielo"]	hielo
+["O"]	O
+parts ["O"]	element:O
+["hora"]	hora
+["hijo"]	hijo
+@list	en-GB	{"type":"unit","style":"long"}
+["pan","O","yo","yo"]	pan, O, yo, yo
+["","Iñaki","11"]	, Iñaki, 11
+["hielo","ocho"]	hielo, ocho
+[]	
+["ocho","í"]	ocho, í
+parts ["ocho","í"]	element:ocho|literal:, |element:í
+@list	en-GB	{"type":"unit","style":"short"}
+["8","hora","yo","O"]	8, hora, yo, O
+["uva"]	uva
+parts ["uva"]	element:uva
+["hora","hijo","pan"]	hora, hijo, pan
+[]	
+parts []	
+["","Iñaki","O","í","11"]	, Iñaki, O, í, 11
+@list	en-GB	{"type":"unit","style":"narrow"}
+["Iñaki","ocho"]	Iñaki ocho
+["hora","uva"]	hora uva
+["O","ocho","uva","111"]	O ocho uva 111
+["ocho","uva","yo","Iñaki","Iñaki"]	ocho uva yo Iñaki Iñaki
+["uva","hijo","111","",""]	uva hijo 111  
+@list	en-CA	{"type":"conjunction","style":"long"}
+[]	
+["í"]	í
+["111","yo",""]	111, yo and 
+[]	
+["uva","8","yo"]	uva, 8 and yo
+@list	en-CA	{"type":"conjunction","style":"short"}
+["111","hijo","hijo","pan",""]	111, hijo, hijo, pan and 
+["Iñaki","","11"]	Iñaki,  and 11
+[]	
+parts []	
+["yo"]	yo
+["ocho","ocho","O","Iñaki"]	ocho, ocho, O and Iñaki
+@list	en-CA	{"type":"conjunction","style":"narrow"}
+["","uva","111","uva"]	, uva, 111, uva
+parts ["","uva","111","uva"]	literal:, |element:uva|literal:, |element:111|literal:, |element:uva
+["hielo","8","11","11"]	hielo, 8, 11, 11
+["hijo"]	hijo
+[""]	
+["í"]	í
+@list	en-CA	{"type":"disjunction","style":"long"}
+["hora","","hiato","111"]	hora, , hiato or 111
+["í","hora"]	í or hora
+["hijo","uva","11","11"]	hijo, uva, 11 or 11
+[""]	
+parts [""]	
+["hielo","111","Iñaki","í","Iñaki"]	hielo, 111, Iñaki, í or Iñaki
+parts ["hielo","111","Iñaki","í","Iñaki"]	element:hielo|literal:, |element:111|literal:, |element:Iñaki|literal:, |element:í|literal: or |element:Iñaki
+@list	en-CA	{"type":"disjunction","style":"short"}
+["111","","uva","11"]	111, , uva or 11
+parts ["111","","uva","11"]	element:111|literal:, , |element:uva|literal: or |element:11
+["Iñaki","hijo"]	Iñaki or hijo
+["","hielo"]	 or hielo
+["hielo","",""]	hielo,  or 
+["hiato","111","11"]	hiato, 111 or 11
+@list	en-CA	{"type":"disjunction","style":"narrow"}
+["pan","","11","Iñaki"]	pan, , 11 or Iñaki
+parts ["pan","","11","Iñaki"]	element:pan|literal:, , |element:11|literal: or |element:Iñaki
+["pan","","","í"]	pan, ,  or í
+parts ["pan","","","í"]	element:pan|literal:, ,  or |element:í
+["111","uva"]	111 or uva
+parts ["111","uva"]	element:111|literal: or |element:uva
+[]	
+parts []	
+[]	
+@list	en-CA	{"type":"unit","style":"long"}
+["pan","111","11","hielo"]	pan, 111, 11, hielo
+["hora","11","Iñaki","pan","hora"]	hora, 11, Iñaki, pan, hora
+["hora"]	hora
+["uva","yo"]	uva, yo
+["","pan"]	, pan
+@list	en-CA	{"type":"unit","style":"short"}
+["","hijo","hiato","yo"]	, hijo, hiato, yo
+["111","11","hijo"]	111, 11, hijo
+["Iñaki","í","11","O"]	Iñaki, í, 11, O
+["Iñaki","Iñaki","í"]	Iñaki, Iñaki, í
+["Iñaki","hielo","yo","hijo","O"]	Iñaki, hielo, yo, hijo, O
+@list	en-CA	{"type":"unit","style":"narrow"}
+["yo","11","Iñaki"]	yo 11 Iñaki
+["hijo"]	hijo
+parts ["hijo"]	element:hijo
+["111","11","O","hijo"]	111 11 O hijo
+[""]	
+["8","í"]	8 í
+@list	en-AU	{"type":"conjunction","style":"long"}
+["8","ocho","pan","yo","yo"]	8, ocho, pan, yo and yo
+["hiato","Iñaki","uva","ocho"]	hiato, Iñaki, uva and ocho
+["Iñaki","hiato","yo","O"]	Iñaki, hiato, yo and O
+["hora","hiato"]	hora and hiato
+["pan","8","pan","hijo"]	pan, 8, pan and hijo
+@list	en-AU	{"type":"conjunction","style":"short"}
+["8","hora"]	8 and hora
+parts ["8","hora"]	element:8|literal: and |element:hora
+["hora","hora"]	hora and hora
+["ocho","í","yo"]	ocho, í and yo
+[]	
+["í","8"]	í and 8
+parts ["í","8"]	element:í|literal: and |element:8
+@list	en-AU	{"type":"conjunction","style":"narrow"}
+["O"]	O
+["uva"]	uva
+["hora","hielo","O","uva","Iñaki"]	hora, hielo, O, uva, Iñaki
+[]	
+["í"]	í
+@list	en-AU	{"type":"disjunction","style":"long"}
+["O","8"]	O or 8
+["pan","í","","","hijo"]	pan, í, ,  or hijo
+["111","111","í","Iñaki",""]	111, 111, í, Iñaki or 
+[]	
+[""]	
+@list	en-AU	{"type":"disjunction","style":"short"}
+["O","8","pan","yo"]	O, 8, pan or yo
+parts ["O","8","pan","yo"]	element:O|literal:, |element:8|literal:, |element:pan|literal: or |element:yo
+["hora"]	hora
+["yo","111","hiato","hielo","Iñaki"]	yo, 111, hiato, hielo or Iñaki
+["ocho","ocho","Iñaki","pan"]	ocho, ocho, Iñaki or pan
+["í","hielo","ocho","hijo","hora"]	í, hielo, ocho, hijo or hora
+parts ["í","hielo","ocho","hijo","hora"]	element:í|literal:, |element:hielo|literal:, |element:ocho|literal:, |element:hijo|literal: or |element:hora
+@list	en-AU	{"type":"disjunction","style":"narrow"}
+["í"]	í
+["Iñaki","pan","11"]	Iñaki, pan or 11
+parts ["Iñaki","pan","11"]	element:Iñaki|literal:, |element:pan|literal: or |element:11
+["yo","hora"]	yo or hora
+["8","ocho"]	8 or ocho
+parts ["8","ocho"]	element:8|literal: or |element:ocho
+["hiato"]	hiato
+@list	en-AU	{"type":"unit","style":"long"}
+[]	
+["Iñaki","pan"]	Iñaki, pan
+[]	
+[]	
+["uva","O","O"]	uva, O, O
+@list	en-AU	{"type":"unit","style":"short"}
+["hielo"]	hielo
+["8","Iñaki","hielo","hiato","O"]	8, Iñaki, hielo, hiato, O
+[]	
+["hijo","uva"]	hijo, uva
+["111"]	111
+@list	en-AU	{"type":"unit","style":"narrow"}
+[]	
+["hiato","","O","hijo"]	hiato  O hijo
+["hiato","hiato"]	hiato hiato
+["hiato","","pan","8"]	hiato  pan 8
+parts ["hiato","","pan","8"]	element:hiato|literal:  |element:pan|literal: |element:8
+["Iñaki","Iñaki","pan","111","Iñaki"]	Iñaki Iñaki pan 111 Iñaki
+@list	en-IN	{"type":"conjunction","style":"long"}
+["yo","O"]	yo and O
+["","hielo","hora"]	, hielo and hora
+["uva","uva","hielo","hora"]	uva, uva, hielo and hora
+["","uva","ocho","ocho","í"]	, uva, ocho, ocho and í
+["ocho","ocho","","pan","yo"]	ocho, ocho, , pan and yo
+@list	en-IN	{"type":"conjunction","style":"short"}
+["í","uva","pan"]	í, uva and pan
+[]	
+parts []	
+["ocho","hielo","pan"]	ocho, hielo and pan
+["hijo","","hiato","Iñaki","ocho"]	hijo, , hiato, Iñaki and ocho
+[]	
+@list	en-IN	{"type":"conjunction","style":"narrow"}
+[]	
+["Iñaki"]	Iñaki
+["í"]	í
+parts ["í"]	element:í
+["ocho","ocho","yo","111",""]	ocho, ocho, yo, 111, 
+["yo","hiato","uva","111","hijo"]	yo, hiato, uva, 111, hijo
+@list	en-IN	{"type":"disjunction","style":"long"}
+[]	
+[]	
+["yo","8","hiato","hora"]	yo, 8, hiato or hora
+["Iñaki"]	Iñaki
+parts ["Iñaki"]	element:Iñaki
+["8"]	8
+@list	en-IN	{"type":"disjunction","style":"short"}
+[]	
+[]	
+[]	
+["uva","hielo"]	uva or hielo
+["Iñaki"]	Iñaki
+@list	en-IN	{"type":"disjunction","style":"narrow"}
+["Iñaki",""]	Iñaki or 
+["Iñaki","8","í"]	Iñaki, 8 or í
+["",""]	 or 
+["uva","O"]	uva or O
+parts ["uva","O"]	element:uva|literal: or |element:O
+["Iñaki","O","hielo"]	Iñaki, O or hielo
+@list	en-IN	{"type":"unit","style":"long"}
+["","O","hijo"]	, O, hijo
+["hielo","","hora","hora"]	hielo, , hora, hora
+[]	
+parts []	
+["pan","hijo","hijo","í","uva"]	pan, hijo, hijo, í, uva
+["O","O",""]	O, O, 
+parts ["O","O",""]	element:O|literal:, |element:O|literal:, 
+@list	en-IN	{"type":"unit","style":"short"}
+["yo"]	yo
+["yo","O"]	yo, O
+parts ["yo","O"]	element:yo|literal:, |element:O
+["hiato","í"]	hiato, í
+parts ["hiato","í"]	element:hiato|literal:, |element:í
+[]	
+parts []	
+["11"]	11
+@list	en-IN	{"type":"unit","style":"narrow"}
+["hijo","11","O"]	hijo 11 O
+["Iñaki","í","11","Iñaki","í"]	Iñaki í 11 Iñaki í
+[]	
+parts []	
+["ocho","111","11"]	ocho 111 11
+["yo","í","ocho","hielo"]	yo í ocho hielo
+@list	fr	{"type":"conjunction","style":"long"}
+["í","","11","8","hielo"]	í, , 11, 8 et hielo
+[]	
+["yo","hora","yo"]	yo, hora et yo
+["Iñaki","pan","Iñaki","Iñaki"]	Iñaki, pan, Iñaki et Iñaki
+["yo","yo","hiato"]	yo, yo et hiato
+parts ["yo","yo","hiato"]	element:yo|literal:, |element:yo|literal: et |element:hiato
+@list	fr	{"type":"conjunction","style":"short"}
+["","Iñaki"]	 et Iñaki
+["ocho","hielo","í"]	ocho, hielo et í
+parts ["ocho","hielo","í"]	element:ocho|literal:, |element:hielo|literal: et |element:í
+["yo","í","hijo"]	yo, í et hijo
+[]	
+["hijo","yo"]	hijo et yo
+@list	fr	{"type":"conjunction","style":"narrow"}
+[]	
+[]	
+["pan"]	pan
+parts ["pan"]	element:pan
+["Iñaki","uva","í"]	Iñaki, uva, í
+[]	
+@list	fr	{"type":"disjunction","style":"long"}
+["hielo","hielo"]	hielo ou hielo
+["Iñaki","8","pan","8"]	Iñaki, 8, pan ou 8
+["O"]	O
+parts ["O"]	element:O
+["11","hiato","pan"]	11, hiato ou pan
+["11","í","hiato",""]	11, í, hiato ou 
+@list	fr	{"type":"disjunction","style":"short"}
+["Iñaki"]	Iñaki
+["111"]	111
+["yo","Iñaki"]	yo ou Iñaki
+["","8"]	 ou 8
+parts ["","8"]	literal: ou |element:8
+["Iñaki","8"]	Iñaki ou 8
+parts ["Iñaki","8"]	element:Iñaki|literal: ou |element:8
+@list	fr	{"type":"disjunction","style":"narrow"}
+["hijo"]	hijo
+parts ["hijo"]	element:hijo
+["8","uva","hijo"]	8, uva ou hijo
+[]	
+[]	
+parts []	
+["hijo","yo","pan","í","hijo"]	hijo, yo, pan, í ou hijo
+@list	fr	{"type":"unit","style":"long"}
+[]	
+["Iñaki","O","í","uva","hiato"]	Iñaki, O, í, uva et hiato
+["uva","uva","hora",""]	uva, uva, hora et 
+["hiato","O","11","í"]	hiato, O, 11 et í
+["hielo","O","Iñaki","hora","Iñaki"]	hielo, O, Iñaki, hora et Iñaki
+@list	fr	{"type":"unit","style":"short"}
+["","yo","11","","11"]	, yo, 11,  et 11
+["pan","hiato","111","111"]	pan, hiato, 111 et 111
+["hielo","hijo","hora","pan"]	hielo, hijo, hora et pan
+["O","í"]	O et í
+[]	
+@list	fr	{"type":"unit","style":"narrow"}
+["hora","8"]	hora 8
+[]	
+["Iñaki"]	Iñaki
+parts ["Iñaki"]	element:Iñaki
+["111",""]	111 
+["","hielo","ocho","8"]	 hielo ocho 8
+@list	fr-CA	{"type":"conjunction","style":"long"}
+["111","hora","hora"]	111, hora et hora
+["111","yo"]	111 et yo
+[]	
+["O"]	O
+parts ["O"]	element:O
+["Iñaki","hijo","ocho"]	Iñaki, hijo et ocho
+@list	fr-CA	{"type":"conjunction","style":"short"}
+["hijo","hiato","hijo"]	hijo, hiato et hijo
+["í","8","í"]	í, 8 et í
+["hijo","hiato","8","yo"]	hijo, hiato, 8 et yo
+[]	
+["hora"]	hora
+@list	fr-CA	{"type":"conjunction","style":"narrow"}
+["hielo","í"]	hielo, í
+[]	
+["111","ocho"]	111, ocho
+["Iñaki","í","pan","hora"]	Iñaki, í, pan, hora
+["hielo","8","uva","Iñaki"]	hielo, 8, uva, Iñaki
+@list	fr-CA	{"type":"disjunction","style":"long"}
+["í","hiato","uva","hielo","O"]	í, hiato, uva, hielo ou O
+parts ["í","hiato","uva","hielo","O"]	element:í|literal:, |element:hiato|literal:, |element:uva|literal:, |element:hielo|literal: ou |element:O
+["yo","pan","111","8"]	yo, pan, 111 ou 8
+["O"]	O
+["","hiato","yo","hijo"]	, hiato, yo ou hijo
+["hiato","uva","hijo","hiato"]	hiato, uva, hijo ou hiato
+parts ["hiato","uva","hijo","hiato"]	element:hiato|literal:, |element:uva|literal:, |element:hijo|literal: ou |element:hiato
+@list	fr-CA	{"type":"disjunction","style":"short"}
+["8","8"]	8 ou 8
+[]	
+parts []	
+["uva"]	uva
+parts ["uva"]	element:uva
+["ocho","yo","111"]	ocho, yo ou 111
+["11","ocho","pan",""]	11, ocho, pan ou 
+@list	fr-CA	{"type":"disjunction","style":"narrow"}
+["í","hielo","í"]	í, hielo ou í
+[]	
+parts []	
+["Iñaki","8","hiato","hijo","O"]	Iñaki, 8, hiato, hijo ou O
+parts ["Iñaki","8","hiato","hijo","O"]	element:Iñaki|literal:, |element:8|literal:, |element:hiato|literal:, |element:hijo|literal: ou |element:O
+["","í","","11","hiato"]	, í, , 11 ou hiato
+["hijo"]	hijo
+@list	fr-CA	{"type":"unit","style":"long"}
+["8"]	8
+["hiato","","hielo","uva","8"]	hiato, , hielo, uva et 8
+["111","11","hiato","ocho","8"]	111, 11, hiato, ocho et 8
+["yo","hijo","hiato"]	yo, hijo et hiato
+["pan","Iñaki","111"]	pan, Iñaki et 111
+@list	fr-CA	{"type":"unit","style":"short"}
+["11"]	11
+["ocho","hiato","hora","pan"]	ocho, hiato, hora et pan
+["hora"]	hora
+[""]	
+["yo"]	yo
+@list	fr-CA	{"type":"unit","style":"narrow"}
+[]	
+parts []	
+[]	
+[]	
+["Iñaki","pan"]	Iñaki pan
+["hiato","hielo","hijo"]	hiato hielo hijo
+@list	fr-CH	{"type":"conjunction","style":"long"}
+[]	
+["yo","ocho","ocho","hielo","ocho"]	yo, ocho, ocho, hielo et ocho
+["ocho","Iñaki","í"]	ocho, Iñaki et í
+parts ["ocho","Iñaki","í"]	element:ocho|literal:, |element:Iñaki|literal: et |element:í
+["yo","hijo","hijo"]	yo, hijo et hijo
+["pan","hiato","yo","í"]	pan, hiato, yo et í
+parts ["pan","hiato","yo","í"]	element:pan|literal:, |element:hiato|literal:, |element:yo|literal: et |element:í
+@list	fr-CH	{"type":"conjunction","style":"short"}
+["8","ocho","hiato"]	8, ocho et hiato
+["hijo","Iñaki","hiato"]	hijo, Iñaki et hiato
+["hielo","hijo","hora","uva"]	hielo, hijo, hora et uva
+parts ["hielo","hijo","hora","uva"]	element:hielo|literal:, |element:hijo|literal:, |element:hora|literal: et |element:uva
+["uva","hiato","í","8"]	uva, hiato, í et 8
+["yo","Iñaki","í"]	yo, Iñaki et í
+@list	fr-CH	{"type":"conjunction","style":"narrow"}
+["hiato"]	hiato
+["11"]	11
+parts ["11"]	element:11
+["hiato","hiato","8"]	hiato, hiato, 8
+["uva","Iñaki","hielo","8"]	uva, Iñaki, hielo, 8
+[]	
+@list	fr-CH	{"type":"disjunction","style":"long"}
+["pan","pan",""]	pan, pan ou 
+["hiato","í","O","8"]	hiato, í, O ou 8
+parts ["hiato","í","O","8"]	element:hiato|literal:, |element:í|literal:, |element:O|literal: ou |element:8
+["Iñaki","8","uva","8","Iñaki"]	Iñaki, 8, uva, 8 ou Iñaki
+[]	
+parts []	
+["hijo","8","hielo","hora","8"]	hijo, 8, hielo, hora ou 8
+@list	fr-CH	{"type":"disjunction","style":"short"}
+["hora","ocho"]	hora ou ocho
+["hielo"]	hielo
+["hora","uva","Iñaki","uva"]	hora, uva, Iñaki ou uva
+["ocho","hiato","uva","hora","hijo"]	ocho, hiato, uva, hora ou hijo
+parts ["ocho","hiato","uva","hora","hijo"]	element:ocho|literal:, |element:hiato|literal:, |element:uva|literal:, |element:hora|literal: ou |element:hijo
+["11","í","hora","yo"]	11, í, hora ou yo
+parts ["11","í","hora","yo"]	element:11|literal:, |element:í|literal:, |element:hora|literal: ou |element:yo
+@list	fr-CH	{"type":"disjunction","style":"narrow"}
+[]	
+["hijo","","pan","yo","hielo"]	hijo, , pan, yo ou hielo
+["8","8","O"]	8, 8 ou O
+[]	
+["ocho","111","hijo","í","hiato"]	ocho, 111, hijo, í ou hiato
+@list	fr-CH	{"type":"unit","style":"long"}
+[]	
+["hielo"]	hielo
+["","ocho","","Iñaki"]	, ocho,  et Iñaki
+["pan","ocho"]	pan et ocho
+parts ["pan","ocho"]	element:pan|literal: et |element:ocho
+["hora","hora","í","uva"]	hora, hora, í et uva
+parts ["hora","hora","í","uva"]	element:hora|literal:, |element:hora|literal:, |element:í|literal: et |element:uva
+@list	fr-CH	{"type":"unit","style":"short"}
+[]	
+["hielo"]	hielo
+[]	
+["hora","8","8","hiato"]	hora, 8, 8 et hiato
+parts ["hora","8","8","hiato"]	element:hora|literal:, |element:8|literal:, |element:8|literal: et |element:hiato
+["hiato","uva","","hielo","pan"]	hiato, uva, , hielo et pan
+parts ["hiato","uva","","hielo","pan"]	element:hiato|literal:, |element:uva|literal:, , |element:hielo|literal: et |element:pan
+@list	fr-CH	{"type":"unit","style":"narrow"}
+["hielo","","pan","ocho","uva"]	hielo  pan ocho uva
+[""]	
+["11","Iñaki","111","111","í"]	11 Iñaki 111 111 í
+parts ["11","Iñaki","111","111","í"]	element:11|literal: |element:Iñaki|literal: |element:111|literal: |element:111|literal: |element:í
+["pan","yo","111","ocho"]	pan yo 111 ocho
+parts ["pan","yo","111","ocho"]	element:pan|literal: |element:yo|literal: |element:111|literal: |element:ocho
+["hielo","11","hielo"]	hielo 11 hielo
+@list	de	{"type":"conjunction","style":"long"}
+[]	
+["í","8","","hora"]	í, 8,  und hora
+["111","hora","ocho","hielo","hiato"]	111, hora, ocho, hielo und hiato
+["hora","hiato","8","hijo"]	hora, hiato, 8 und hijo
+parts ["hora","hiato","8","hijo"]	element:hora|literal:, |element:hiato|literal:, |element:8|literal: und |element:hijo
+["uva","ocho","hielo"]	uva, ocho und hielo
+@list	de	{"type":"conjunction","style":"short"}
+["hielo","O","O","yo"]	hielo, O, O und yo
+["11"]	11
+["yo","í"]	yo und í
+[]	
+["Iñaki","O","11","hiato","O"]	Iñaki, O, 11, hiato und O
+@list	de	{"type":"conjunction","style":"narrow"}
+["í","8"]	í und 8
+["hora","hijo","11","8","pan"]	hora, hijo, 11, 8 und pan
+[]	
+[]	
+["Iñaki","hijo","hielo"]	Iñaki, hijo und hielo
+@list	de	{"type":"disjunction","style":"long"}
+["hora","hora","O","Iñaki","11"]	hora, hora, O, Iñaki oder 11
+["11","111"]	11 oder 111
+["ocho","111","ocho","Iñaki"]	ocho, 111, ocho oder Iñaki
+["8","111","111","uva","Iñaki"]	8, 111, 111, uva oder Iñaki
+parts ["8","111","111","uva","Iñaki"]	element:8|literal:, |element:111|literal:, |element:111|literal:, |element:uva|literal: oder |element:Iñaki
+[]	
+@list	de	{"type":"disjunction","style":"short"}
+["hijo","uva","uva","ocho"]	hijo, uva, uva oder ocho
+parts ["hijo","uva","uva","ocho"]	element:hijo|literal:, |element:uva|literal:, |element:uva|literal: oder |element:ocho
+[]	
+parts []	
+["O","pan","hijo","O","hora"]	O, pan, hijo, O oder hora
+["uva","111","hiato","pan"]	uva, 111, hiato oder pan
+["O"]	O
+parts ["O"]	element:O
+@list	de	{"type":"disjunction","style":"narrow"}
+["í","11"]	í oder 11
+["í","pan","ocho"]	í, pan oder ocho
+[]	
+["O"]	O
+parts ["O"]	element:O
+["11","í","hielo","yo","8"]	11, í, hielo, yo oder 8
+@list	de	{"type":"unit","style":"long"}
+["O","í"]	O, í
+["í","yo"]	í, yo
+["yo","","í"]	yo,  und í
+["pan","hijo"]	pan, hijo
+parts ["pan","hijo"]	element:pan|literal:, |element:hijo
+[]	
+@list	de	{"type":"unit","style":"short"}
+[]	
+[]	
+["111","hijo","hiato","11","O"]	111, hijo, hiato, 11 und O
+["hielo","pan","hora","hora"]	hielo, pan, hora und hora
+["í","pan","í","hiato"]	í, pan, í und hiato
+@list	de	{"type":"unit","style":"narrow"}
+["11","ocho"]	11, ocho
+parts ["11","ocho"]	element:11|literal:, |element:ocho
+["11","í","8","hijo","111"]	11, í, 8, hijo und 111
+["11","11","111","í"]	11, 11, 111 und í
+["111","hijo","hora","hielo"]	111, hijo, hora und hielo
+[""]	
+@list	de-AT	{"type":"conjunction","style":"long"}
+["uva"]	uva
+["hijo","hielo"]	hijo und hielo
+["O","hijo","O"]	O, hijo und O
+["ocho","Iñaki"]	ocho und Iñaki
+parts ["ocho","Iñaki"]	element:ocho|literal: und |element:Iñaki
+["ocho","11","8","ocho","ocho"]	ocho, 11, 8, ocho und ocho
+parts ["ocho","11","8","ocho","ocho"]	element:ocho|literal:, |element:11|literal:, |element:8|literal:, |element:ocho|literal: und |element:ocho
+@list	de-AT	{"type":"conjunction","style":"short"}
+[]	
+["111","pan"]	111 und pan
+["uva","yo","Iñaki"]	uva, yo und Iñaki
+["O","hiato"]	O und hiato
+["Iñaki"]	Iñaki
+@list	de-AT	{"type":"conjunction","style":"narrow"}
+["11","11","11","O"]	11, 11, 11 und O
+parts ["11","11","11","O"]	element:11|literal:, |element:11|literal:, |element:11|literal: und |element:O
+["hora","Iñaki","11","111","í"]	hora, Iñaki, 11, 111 und í
+["111","í","hora","ocho","í"]	111, í, hora, ocho und í
+["O","11",""]	O, 11 und 
+["Iñaki","hora","11"]	Iñaki, hora und 11
+@list	de-AT	{"type":"disjunction","style":"long"}
+["hora","11"]	hora oder 11
+parts ["hora","11"]	element:hora|literal: oder |element:11
+["8","uva"]	8 oder uva
+[]	
+parts []	
+["pan","uva","111","8"]	pan, uva, 111 oder 8
+["uva"]	uva
+parts ["uva"]	element:uva
+@list	de-AT	{"type":"disjunction","style":"short"}
+["111","","uva","hielo"]	111, , uva oder hielo
+parts ["111","","uva","hielo"]	element:111|literal:, , |element:uva|literal: oder |element:hielo
+["111","uva","í","8"]	111, uva, í oder 8
+["hiato","hielo","O","uva"]	hiato, hielo, O oder uva
+["O","hiato","hiato","yo"]	O, hiato, hiato oder yo
+[]	
+@list	de-AT	{"type":"disjunction","style":"narrow"}
+[]	
+["hijo"]	hijo
+["yo","hiato","","111","pan"]	yo, hiato, , 111 oder pan
+["111","pan","8","yo","pan"]	111, pan, 8, yo oder pan
+["11"]	11
+@list	de-AT	{"type":"unit","style":"long"}
+[]	
+parts []	
+["8"]	8
+["pan","hora","O","hielo","O"]	pan, hora, O, hielo und O
+["hijo","11","uva","pan","11"]	hijo, 11, uva, pan und 11
+["hora","8","8","hijo","ocho"]	hora, 8, 8, hijo und ocho
+@list	de-AT	{"type":"unit","style":"short"}
+["í","uva","yo"]	í, uva und yo
+parts ["í","uva","yo"]	element:í|literal:, |element:uva|literal: und |element:yo
+["uva","yo","hielo"]	uva, yo und hielo
+[]	
+["O","ocho","hijo","11"]	O, ocho, hijo und 11
+["í","hiato","yo","hora"]	í, hiato, yo und hora
+parts ["í","hiato","yo","hora"]	element:í|literal:, |element:hiato|literal:, |element:yo|literal: und |element:hora
+@list	de-AT	{"type":"unit","style":"narrow"}
+["hiato","pan","11","yo"]	hiato, pan, 11 und yo
+["Iñaki","hijo"]	Iñaki, hijo
+["hielo","pan"]	hielo, pan
+["8","í"]	8, í
+["í","111","hijo","uva"]	í, 111, hijo und uva
+@list	de-CH	{"type":"conjunction","style":"long"}
+["Iñaki"]	Iñaki
+parts ["Iñaki"]	element:Iñaki
+["11","hielo","11","Iñaki","hiato"]	11, hielo, 11, Iñaki und hiato
+parts ["11","hielo","11","Iñaki","hiato"]	element:11|literal:, |element:hielo|literal:, |element:11|literal:, |element:Iñaki|literal: und |element:hiato
+["","yo","8"]	, yo und 8
+["8","ocho"]	8 und ocho
+["hora","O","11"]	hora, O und 11
+@list	de-CH	{"type":"conjunction","style":"short"}
+[]	
+parts []	
+[]	
+["hiato"]	hiato
+["ocho","11","8",""]	ocho, 11, 8 und 
+parts ["ocho","11","8",""]	element:ocho|literal:, |element:11|literal:, |element:8|literal: und 
+["Iñaki","Iñaki","ocho","hijo","8"]	Iñaki, Iñaki, ocho, hijo und 8
+@list	de-CH	{"type":"conjunction","style":"narrow"}
+["í","8","Iñaki"]	í, 8 und Iñaki
+parts ["í","8","Iñaki"]	element:í|literal:, |element:8|literal: und |element:Iñaki
+["O","uva","yo","hielo"]	O, uva, yo und hielo
+[]	
+["","ocho"]	 und ocho
+["hiato","","uva","hiato","11"]	hiato, , uva, hiato und 11
+@list	de-CH	{"type":"disjunction","style":"long"}
+["í","uva","pan","ocho"]	í, uva, pan oder ocho
+["hiato"]	hiato
+parts ["hiato"]	element:hiato
+["8","í","11"]	8, í oder 11
+["111","hiato","í","Iñaki","hijo"]	111, hiato, í, Iñaki oder hijo
+[]	
+@list	de-CH	{"type":"disjunction","style":"short"}
+["hijo"]	hijo
+[]	
+["í"]	í
+["pan","uva","","í","yo"]	pan, uva, , í oder yo
+parts ["pan","uva","","í","yo"]	element:pan|literal:, |element:uva|literal:, , |element:í|literal: oder |element:yo
+["hielo","8","yo","hijo"]	hielo, 8, yo oder hijo
+@list	de-CH	{"type":"disjunction","style":"narrow"}
+[]	
+parts []	
+["111","O","8","pan","hora"]	111, O, 8, pan oder hora
+["ocho"]	ocho
+["í","hielo","","hora","hora"]	í, hielo, , hora oder hora
+["hiato","hora"]	hiato oder hora
+@list	de-CH	{"type":"unit","style":"long"}
+[]	
+["8","uva","Iñaki","11"]	8, uva, Iñaki und 11
+["pan"]	pan
+["Iñaki"]	Iñaki
+[]	
+@list	de-CH	{"type":"unit","style":"short"}
+["111","hiato"]	111, hiato
+["Iñaki"]	Iñaki
+["Iñaki","Iñaki"]	Iñaki, Iñaki
+parts ["Iñaki","Iñaki"]	element:Iñaki|literal:, |element:Iñaki
+["O","11","hiato"]	O, 11 und hiato
+["hiato","8"]	hiato, 8
+@list	de-CH	{"type":"unit","style":"narrow"}
+["11","Iñaki","","111","O"]	11, Iñaki, , 111 und O
+["yo","yo","hijo","8"]	yo, yo, hijo und 8
+["","í","Iñaki","hielo","8"]	, í, Iñaki, hielo und 8
+["hielo","","hijo","yo"]	hielo, , hijo und yo
+parts ["hielo","","hijo","yo"]	element:hielo|literal:, , |element:hijo|literal: und |element:yo
+["pan","111","8"]	pan, 111 und 8
+@list	pt	{"type":"conjunction","style":"long"}
+["Iñaki","","O","O","pan"]	Iñaki, , O, O e pan
+["uva","O"]	uva e O
+["11","hora","uva","","hora"]	11, hora, uva,  e hora
+["hielo","pan","O"]	hielo, pan e O
+parts ["hielo","pan","O"]	element:hielo|literal:, |element:pan|literal: e |element:O
+["111","hiato"]	111 e hiato
+@list	pt	{"type":"conjunction","style":"short"}
+["hijo","hora","hielo","uva"]	hijo, hora, hielo e uva
+parts ["hijo","hora","hielo","uva"]	element:hijo|literal:, |element:hora|literal:, |element:hielo|literal: e |element:uva
+["8","í","hora"]	8, í e hora
+[]	
+["111","111"]	111 e 111
+["11","yo","111","",""]	11, yo, 111,  e 
+@list	pt	{"type":"conjunction","style":"narrow"}
+["O","hora","O"]	O, hora, O
+["","uva"]	, uva
+["11","uva","yo",""]	11, uva, yo, 
+["hijo","111","111","hijo"]	hijo, 111, 111, hijo
+["hiato","hielo"]	hiato, hielo
+parts ["hiato","hielo"]	element:hiato|literal:, |element:hielo
+@list	pt	{"type":"disjunction","style":"long"}
+["Iñaki","pan","hiato","ocho","O"]	Iñaki, pan, hiato, ocho ou O
+["111","111","111","O","í"]	111, 111, 111, O ou í
+parts ["111","111","111","O","í"]	element:111|literal:, |element:111|literal:, |element:111|literal:, |element:O|literal: ou |element:í
+[]	
+parts []	
+[]	
+parts []	
+["pan","Iñaki","uva"]	pan, Iñaki ou uva
+@list	pt	{"type":"disjunction","style":"short"}
+["11","","hielo","111","8"]	11, , hielo, 111 ou 8
+parts ["11","","hielo","111","8"]	element:11|literal:, , |element:hielo|literal:, |element:111|literal: ou |element:8
+["yo","","uva",""]	yo, , uva ou 
+parts ["yo","","uva",""]	element:yo|literal:, , |element:uva|literal: ou 
+["pan","11"]	pan ou 11
+[]	
+parts []	
+["uva","hora"]	uva ou hora
+parts ["uva","hora"]	element:uva|literal: ou |element:hora
+@list	pt	{"type":"disjunction","style":"narrow"}
+["","8"]	 ou 8
+["hora","11","O"]	hora, 11 ou O
+["hiato","O","ocho","ocho","hijo"]	hiato, O, ocho, ocho ou hijo
+["","ocho"]	 ou ocho
+["yo","hiato","uva"]	yo, hiato ou uva
+@list	pt	{"type":"unit","style":"long"}
+["11","8","ocho","hora","111"]	11, 8, ocho, hora e 111
+["","111"]	 e 111
+parts ["","111"]	literal: e |element:111
+[]	
+[""]	
+[]	
+@list	pt	{"type":"unit","style":"short"}
+[]	
+[]	
+["11","pan","pan",""]	11, pan, pan e 
+[]	
+[]	
+@list	pt	{"type":"unit","style":"narrow"}
+["ocho","11"]	ocho 11
+["hielo","í","Iñaki","11","í"]	hielo í Iñaki 11 í
+["","hijo","ocho"]	 hijo ocho
+["O","Iñaki","hielo","hora"]	O Iñaki hielo hora
+[]	
+@list	pt-BR	{"type":"conjunction","style":"long"}
+[]	
+["hora"]	hora
+["11","O"]	11 e O
+[]	
+[]	
+parts []	
+@list	pt-BR	{"type":"conjunction","style":"short"}
+[]	
+["í","Iñaki","pan","pan"]	í, Iñaki, pan e pan
+parts ["í","Iñaki","pan","pan"]	element:í|literal:, |element:Iñaki|literal:, |element:pan|literal: e |element:pan
+["yo"]	yo
+["8","yo","111",""]	8, yo, 111 e 
+["","111","pan","8","pan"]	, 111, pan, 8 e pan
+@list	pt-BR	{"type":"conjunction","style":"narrow"}
+["O","11","hijo"]	O, 11, hijo
+parts ["O","11","hijo"]	element:O|literal:, |element:11|literal:, |element:hijo
+["pan","hora","uva"]	pan, hora, uva
+["uva","hora","11","í"]	uva, hora, 11, í
+["hielo","hijo","Iñaki"]	hielo, hijo, Iñaki
+["hielo"]	hielo
+@list	pt-BR	{"type":"disjunction","style":"long"}
+[]	
+[]	
+parts []	
+["111","Iñaki"]	111 ou Iñaki
+["8","Iñaki","uva","Iñaki","hiato"]	8, Iñaki, uva, Iñaki ou hiato
+["Iñaki","hora","ocho"]	Iñaki, hora ou ocho
+@list	pt-BR	{"type":"disjunction","style":"short"}
+["11","Iñaki","11","uva"]	11, Iñaki, 11 ou uva
+["yo","yo","11","uva",""]	yo, yo, 11, uva ou 
+["Iñaki","hiato","11","O"]	Iñaki, hiato, 11 ou O
+parts ["Iñaki","hiato","11","O"]	element:Iñaki|literal:, |element:hiato|literal:, |element:11|literal: ou |element:O
+["yo","yo","8","hielo","uva"]	yo, yo, 8, hielo ou uva
+["11"]	11
+@list	pt-BR	{"type":"disjunction","style":"narrow"}
+["ocho","","pan","hora","11"]	ocho, , pan, hora ou 11
+["í","hiato"]	í ou hiato
+["hielo"]	hielo
+parts ["hielo"]	element:hielo
+["uva","Iñaki","pan","pan","í"]	uva, Iñaki, pan, pan ou í
+["í"]	í
+parts ["í"]	element:í
+@list	pt-BR	{"type":"unit","style":"long"}
+[]	
+[]	
+[]	
+["uva","í","í"]	uva, í e í
+["O"]	O
+@list	pt-BR	{"type":"unit","style":"short"}
+["","yo"]	 e yo
+["hielo","í","yo","ocho"]	hielo, í, yo e ocho
+["yo","hiato","hiato","pan"]	yo, hiato, hiato e pan
+["11","111","hiato","hijo"]	11, 111, hiato e hijo
+["Iñaki","hora","hielo","uva","uva"]	Iñaki, hora, hielo, uva e uva
+@list	pt-BR	{"type":"unit","style":"narrow"}
+["","hielo","hora"]	 hielo hora
+["hijo","111","hora"]	hijo 111 hora
+["yo","ocho","í","hiato","111"]	yo ocho í hiato 111
+["hijo"]	hijo
+["í","hielo"]	í hielo
+@list	pt-PT	{"type":"conjunction","style":"long"}
+["","í"]	 e í
+["8","11","yo","yo"]	8, 11, yo e yo
+["","8"]	 e 8
+[]	
+["yo"]	yo
+@list	pt-PT	{"type":"conjunction","style":"short"}
+["O","11","hiato","Iñaki"]	O, 11, hiato e Iñaki
+["","8","hielo"]	, 8 e hielo
+["8","O"]	8 e O
+[]	
+["111","11"]	111 e 11
+@list	pt-PT	{"type":"conjunction","style":"narrow"}
+["hielo","hijo","Iñaki","hielo"]	hielo, hijo, Iñaki, hielo
+[]	
+["ocho"]	ocho
+["pan","","8","Iñaki"]	pan, , 8, Iñaki
+["hora","","pan","8","í"]	hora, , pan, 8, í
+parts ["hora","","pan","8","í"]	element:hora|literal:, , |element:pan|literal:, |element:8|literal:, |element:í
+@list	pt-PT	{"type":"disjunction","style":"long"}
+["í","Iñaki","pan"]	í, Iñaki ou pan
+["yo","í","Iñaki"]	yo, í ou Iñaki
+["O"]	O
+["8"]	8
+["uva","yo"]	uva ou yo
+@list	pt-PT	{"type":"disjunction","style":"short"}
+[]	
+parts []	
+[]	
+parts []	
+["pan"]	pan
+["í"]	í
+["yo","11","111","hijo",""]	yo, 11, 111, hijo ou 
+@list	pt-PT	{"type":"disjunction","style":"narrow"}
+[]	
+["hora",""]	hora ou 
+["hielo",""]	hielo ou 
+["hielo"]	hielo
+["yo"]	yo
+@list	pt-PT	{"type":"unit","style":"long"}
+["hiato","8","","pan"]	hiato, 8,  e pan
+["hielo"]	hielo
+["8","uva","yo","hielo","uva"]	8, uva, yo, hielo e uva
+[]	
+[]	
+@list	pt-PT	{"type":"unit","style":"short"}
+["hiato","yo"]	hiato e yo
+["ocho"]	ocho
+["","111"]	 e 111
+parts ["","111"]	literal: e |element:111
+["","pan","hora","","yo"]	, pan, hora,  e yo
+["hijo","hora"]	hijo e hora
+@list	pt-PT	{"type":"unit","style":"narrow"}
+["hielo"]	hielo
+["í","ocho","pan","11"]	í, ocho, pan e 11
+["pan"]	pan
+["11","","O"]	11,  e O
+["uva",""]	uva e 
+parts ["uva",""]	element:uva|literal: e 
+@list	it	{"type":"conjunction","style":"long"}
+["Iñaki","111","111"]	Iñaki, 111 e 111
+parts ["Iñaki","111","111"]	element:Iñaki|literal:, |element:111|literal: e |element:111
+["hora","ocho","O","hora"]	hora, ocho, O e hora
+["O","8","ocho","hiato","í"]	O, 8, ocho, hiato e í
+[]	
+["O","Iñaki","hijo","ocho","8"]	O, Iñaki, hijo, ocho e 8
+@list	it	{"type":"conjunction","style":"short"}
+[]	
+["hielo"]	hielo
+["pan","hielo","11"]	pan, hielo e 11
+parts ["pan","hielo","11"]	element:pan|literal:, |element:hielo|literal: e |element:11
+["í","111","O","pan","hielo"]	í, 111, O, pan e hielo
+["O","8"]	O e 8
+@list	it	{"type":"conjunction","style":"narrow"}
+["í","pan","Iñaki","Iñaki"]	í, pan, Iñaki e Iñaki
+["hijo"]	hijo
+["111","hijo",""]	111, hijo e 
+["pan","8","Iñaki"]	pan, 8 e Iñaki
+[]	
+@list	it	{"type":"disjunction","style":"long"}
+["O","hiato","uva","pan","O"]	O, hiato, uva, pan o O
+[]	
+["í","hora"]	í o hora
+["111"]	111
+parts ["111"]	element:111
+["hijo","8"]	hijo o 8
+@list	it	{"type":"disjunction","style":"short"}
+[]	
+parts []	
+["uva"]	uva
+["hora"]	hora
+parts ["hora"]	element:hora
+["hora","8","hora",""]	hora, 8, hora o 
+["11"]	11
+@list	it	{"type":"disjunction","style":"narrow"}
+["Iñaki"]	Iñaki
+parts ["Iñaki"]	element:Iñaki
+["hielo","hiato","8"]	hielo, hiato o 8
+["yo","hora"]	yo o hora
+parts ["yo","hora"]	element:yo|literal: o |element:hora
+["yo"]	yo
+[""]	
+parts [""]	
+@list	it	{"type":"unit","style":"long"}
+[]	
+["","hora","pan","8","111"]	, hora, pan, 8 e 111
+["yo","í","hielo"]	yo, í e hielo
+["ocho","8"]	ocho e 8
+["uva","yo"]	uva e yo
+@list	it	{"type":"unit","style":"short"}
+[]	
+["hora","í","11","Iñaki"]	hora, í, 11 e Iñaki
+["hijo","hora","111","8"]	hijo, hora, 111 e 8
+["hora","hiato","hora"]	hora, hiato e hora
+parts ["hora","hiato","hora"]	element:hora|literal:, |element:hiato|literal: e |element:hora
+["í"]	í
+@list	it	{"type":"unit","style":"narrow"}
+["ocho","11"]	ocho 11
+[""]	
+[]	
+["","í"]	 í
+["8"]	8

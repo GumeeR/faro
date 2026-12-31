@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<b id=b style="top:1px"></b><script>
+prueba('cssText', () => { const s = b.style; s.cssText = 'left:3px;float:left'; log(b.getAttribute('style'), s.length, s[0]); s.cssText = ''; log(b.getAttribute('style'), s.length); b.style = 'top:2px'; log(s.cssText); });
+prueba('nombres', () => { const s = b.style; s.cssFloat = 'right'; log(s.float, s.cssFloat, s.getPropertyValue('float')); s['background-color'] = 'red'; log(s.backgroundColor, s.webkitTransform, 'cssFloat' in s, 'nada' in s); });
+prueba('lo que no es de CSS', () => { const s = b.style; s.nada = 5; log(s.nada + 1, Object.hasOwn(s, 'nada'), s.cssText); s.color = 'esto no'; log(s.color); });
+prueba('sin tocar el documento', () => { const e = document.createElement('i'); e.style.cssText = 'top:1px;opacity:.55'; log(e.outerHTML); });
+prueba('pantalla sin tacto', () => log('ontouchstart' in window, 'ontouchstart' in b));
+</script>

@@ -1,0 +1,16 @@
+undefined function undefined
+1 f g
+undefined
+undefined
+2 1
+2
+3
+1 [Function: y]
+function
+nuevo
+undefined function
+7
+object
+1
+p
+function

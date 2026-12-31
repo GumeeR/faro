@@ -1,0 +1,65 @@
+# Lo que manda Web IDL («legacy platform objects») donde Chromium hace otra cosa. Faro sigue la norma.
+
+# Una propiedad que `getOwnPropertyDescriptor` dice que es enumerable lo es también para `propertyIsEnumerable`.
+list.0 enumerable = true
+list.2 enumerable = true
+list.1 enumerable = true
+list con más.0 enumerable = true
+coll.0 enumerable = true
+coll.1 enumerable = true
+
+# No escribir algo de solo lectura, o no definirlo, se dice con un `false`. V8 dice que sí aunque no lo haga.
+list.0 Reflect.set = [false,#first]
+list.0 define = [false,#first]
+list.0 define solo valor = [false,#first]
+list.0 define get = [false,#first]
+list.3 Reflect.set = [false,undefined]
+list.3 define = [false,undefined]
+list.3 define solo valor = [false,undefined]
+list.3 define get = [false,undefined]
+map.a define get = [false,'9']
+map.nueva define get = [false,'9']
+map.0 define get = [false,'9']
+map.valueOf define get = [false,'9']
+map.constructor define get = [false,'9']
+coll.second Reflect.set = [false,#second]
+coll.second define = [false,#second]
+coll.second define solo valor = [false,#second]
+coll.second define get = [false,#second]
+coll.0 Reflect.set = [false,#first]
+coll.0 define = [false,#first]
+coll.0 define solo valor = [false,#first]
+coll.0 define get = [false,#first]
+store.clave define get = [false,'9']
+store.7 define get = [false,'9']
+
+# Un índice de solo lectura del prototipo impide crear el mismo en el hijo, como con cualquier objeto.
+list.0 desde un hijo = [false,#first,#first]
+list.0 otro receptor = [false,undefined,#first]
+list como prototipo = [['9'],#first,#second]
+coll.0 desde un hijo = [false,#first,#first]
+coll.0 otro receptor = [false,undefined,#first]
+
+# Un nombre tapado por el prototipo no es una propiedad del objeto, y no sale entre sus claves.
+coll ownKeys = ['0','1','2','first','second']
+coll con más ownKeys = ['0','1','2','first','second']
+
+# Un nombre que existe no se puede definir aunque esté tapado, y si se puede escribir se guarda sin que se vea.
+coll.item = 5 = [función,undefined,['0','1','2']]
+coll.item = 6 estricto = ! TypeError
+coll.item queda = [función,undefined,['0','1','2']]
+coll.item Reflect.set = [false,función]
+coll.item define = [false,función]
+coll.item define solo valor = [false,función]
+coll.item define get = [false,función]
+coll.item defineProperty = ! TypeError
+coll.item desde un hijo = [true,'hijo',función]
+coll.item otro receptor = [true,'otro',función]
+store.getItem = 5 = [función,undefined,[]]
+store.getItem queda = [función,undefined,[]]
+store.getItem Reflect.set = [true,función]
+store.getItem define = [true,función]
+store.getItem define solo valor = [true,función]
+store.getItem define get = [false,función]
+store.getItem desde un hijo = [true,'hijo',función]
+store.getItem otro receptor = [true,'otro',función]

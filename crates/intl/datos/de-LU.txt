@@ -1,0 +1,11 @@
+[currency]
+LUF	F
+[currency-pattern]
+LUF	#,##0.00 ¤|.|,
+[available]
+h	h a
+[place]
+clock	H
+plural	en
+region	LU
+week	2|4

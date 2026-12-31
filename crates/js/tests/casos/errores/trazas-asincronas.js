@@ -1,0 +1,42 @@
+// Las funciones asíncronas que esperan salen en la traza, aunque se llegue a ellas a través de varias promesas.
+const show = e => console.log(e.stack.split('\n').slice(1, 9).map(line => {
+  const text = line.trim(), start = text.indexOf('/');
+  return start < 0 ? text : text.slice(0, start) + text.slice(text.lastIndexOf('/') + 1);
+}).filter(line => !line.includes('node:')).join(' | '));
+const fail = async m => { await null; throw new Error(m); };
+const run = async (name, f) => { try { await f(); console.log(name, 'nada'); } catch (e) { console.log(name); show(e.errors?.[0] ?? e); } };
+(async () => {
+  await run('directa', async function a() { await fail('x'); });
+  await run('return', async function a() { return fail('x'); });
+  await run('then', async function a() { await fail('x').then(x => x); });
+  await run('then doble', async function a() { await fail('x').then(x => x).then(x => x); });
+  await run('catch', async function a() { await fail('x').catch(e => { throw e; }); });
+  await run('finally', async function a() { await fail('x').finally(() => { }); });
+  await run('all', async function a() { await Promise.all([1, fail('x')]); });
+  await run('all anidado', async function a() { await Promise.all([1, Promise.all([fail('x')])]); });
+  await run('allSettled', async function a() { const [r] = await Promise.allSettled([fail('x')]); throw r.reason; });
+  await run('any', async function a() { await Promise.any([fail('x'), fail('y')]); });
+  await run('race', async function a() { await Promise.race([fail('x')]); });
+  await run('new Promise', async function a() { await new Promise(r => r(fail('x'))); });
+  await run('new Promise then', async function a() { await new Promise((r, n) => fail('x').then(r, n)); });
+  await run('Promise.resolve', async function a() { await Promise.resolve(fail('x')); });
+  await run('Promise.try', async function a() { await Promise.try(() => fail('x')); });
+  await run('for await', async function a() { for await (const x of (async function* g() { await null; throw new Error('x'); })()) ; });
+  await run('for await de array', async function a() { for await (const x of [fail('x')]) ; });
+  await run('for await yield', async function a() { for await (const x of (async function* g() { yield fail('x'); })()) ; });
+  await run('yield*', async function a() { for await (const x of (async function* g() { yield* (async function* h() { await null; throw new Error('x'); })(); })()) ; });
+  await run('next', async function a() { await (async function* g() { await null; throw new Error('x'); })().next(); });
+  await run('método', async function a() { await ({ async m() { await fail('x'); } }).m(); });
+  await run('clase', async function a() { await new class K { async m() { await fail('x'); } static async s() { } }().m(); });
+  await run('estático', async function a() { await class K { static async s() { await fail('x'); } }.s(); });
+  await run('fromAsync', async function a() { await Array.fromAsync([fail('x')]); });
+  await run('fromAsync 2', async function a() { await Array.fromAsync((async function* g() { await null; throw new Error('x'); })()); });
+  await run('dos await', async function a() { const p = fail('x'); await null; await p; });
+  await run('en then', async function a() { await Promise.resolve().then(() => { throw new Error('x'); }); });
+  await run('en then 2', async function a() { await Promise.resolve().then(() => { throw new Error('x'); }).then(x => x); });
+  await run('then async', async function a() { await Promise.resolve().then(async () => { await null; throw new Error('x'); }); });
+  await run('thenable', async function a() { await { async then(a, b) { await null; try { throw new Error('x'); } catch (e) { b(e); } } }; });
+  await run('subclase', async function a() { class P extends Promise { } await P.resolve(fail('x')); });
+  await run('withResolvers', async function a() { const w = Promise.withResolvers(); fail('x').then(w.resolve, w.reject); await w.promise; });
+  await run('dos esperan', async function a() { const p = fail('x'); const b = async () => { await p; }; b().catch(() => { }); await p; });
+})();

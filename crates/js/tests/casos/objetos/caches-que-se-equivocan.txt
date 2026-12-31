@@ -1,0 +1,26 @@
+tapar proto propia propia true proto otra otra true undefined
+desde arriba de Object.prototype de Object.prototype de Object.prototype de Object.prototype de Object.prototype de Object.prototype
+y quitada undefined undefined undefined
+dato a getter getter 2
+solo lectura 3
+congelado 2
+heredado A.x A.m
+método nuevo en medio B.m
+dato que tapa a un getter B.x
+y se escribe propia [ 'x' ]
+cambio de prototipo otro prototipo
+prototipo sin padre B.m B.x undefined
+método cambiado true
+ya no es una función o.m is not a function
+setter que aparece [ 'a' ] [ 1 ] [ 'a', 'x' ]
+heredada de solo lectura [ 'a' ]
+no ampliable [ 'a' ]
+muchas formas 2580 40
+y sin ella 0 0
+longitudes [ 2, 3, 9, 0, 2, 7, undefined ]
+array que encoge 1 10
+primitivos texto número undefined
+primitivos después undefined número
+otro orden 1 1 {"x":1,"y":2} {"y":2,"x":1}
+borrar y poner 3 {"y":2,"x":3} [ 'y', 'x' ]
+mezclado con un proxy [ 3, 'trampa x', 1, 'trampa x' ]

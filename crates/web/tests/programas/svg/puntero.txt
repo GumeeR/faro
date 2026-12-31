@@ -1,0 +1,9 @@
+— de delante hacia atrás
+10 10 → r s body html
+100 25 → s body html
+100 6 → c s body html
+20 74 → t s body html
+150 20 → o s body html
+150 60 → s body html
+199 99 → s body html
+199 120 → html

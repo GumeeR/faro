@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<!-- Qué transiciones empiezan, por dónde pasan y qué queda al cambiar a mitad de camino. -->
+<style>
+div { width: 100px; height: 20px; transition: width 1s linear }
+#dos { transition: width 1s linear, opacity 2s ease-in 500ms } #todo { transition: all 1s linear; color: rgb(0, 0, 0) }
+#corta { transition: margin 1s linear } #nada { transition: width 0s } #neg { transition: width 1s linear -500ms }
+#disc { transition: text-align 1s linear; } #disc2 { transition: text-align 1s linear allow-discrete, width 1s linear }
+#varia { transition: --n 1s linear, --libre 1s linear; } @property --n { syntax: '<number>'; inherits: false; initial-value: 0 }
+#auto { transition: width 1s linear; width: auto } #atajo { transition: width 1s linear, width 3s linear }
+</style>
+<div id=a></div><div id=dos></div><div id=todo><span id=hijo>x</span></div><div id=corta></div><div id=nada></div><div id=neg></div><div id=disc></div><div id=disc2></div><div id=varia></div><div id=auto></div><div id=atajo></div><div id=logica style="transition: inline-size 1s linear"></div>
+<script>
+const css = (e, p) => getComputedStyle(e).getPropertyValue(p), list = (e) => e.getAnimations().map((x) => x.transitionProperty).sort();
+const go = (e, p, v) => { css(e, p); e.style.setProperty(p, v); css(e, p); }, at = (e, t) => e.getAnimations().forEach((x) => { x.pause(); x.currentTime = t; });
+prueba('de un valor a otro', () => { go(a, 'width', '200px'); log(list(a), css(a, 'width'), a.style.width); for (const t of [0, 250, 999]) { at(a, t); log(t, css(a, 'width')); } a.getAnimations()[0].finish(); log(css(a, 'width'), list(a)); });
+prueba('vuelta a mitad de camino', () => { go(a, 'width', '100px'); at(a, 250); log(css(a, 'width')); go(a, 'width', '200px'); const [x] = a.getAnimations(), t = x.effect.getTiming(); log(t.duration, t.delay, css(a, 'width')); at(a, t.duration / 2); log(css(a, 'width')); go(a, 'width', '100px'); log(a.getAnimations()[0].effect.getTiming().duration); });
+prueba('cambio de rumbo a mitad de camino', () => { a.getAnimations()[0].finish(); go(a, 'width', '300px'); at(a, 500); log(css(a, 'width')); go(a, 'width', '0px'); const [x] = a.getAnimations(); log(x.effect.getTiming().duration, css(a, 'width')); at(a, 500); log(css(a, 'width')); x.finish(); });
+prueba('dos propiedades', () => { css(dos, 'width'); dos.style.cssText = 'width:200px;opacity:0'; css(dos, 'width'); log(list(dos)); for (const x of dos.getAnimations()) log(x.transitionProperty, x.effect.getTiming()); at(dos, 750); log(css(dos, 'width'), css(dos, 'opacity')); });
+prueba('todas', () => { css(todo, 'color'); todo.style.cssText = 'color:rgb(100,0,0);margin:10px;display:flex;border-top:3px solid'; css(todo, 'color'); log(list(todo)); at(todo, 500); log(css(todo, 'color'), css(todo, 'margin-top'), css(hijo, 'color'), css(todo, 'display')); });
+prueba('una abreviada son varias', () => { go(corta, 'margin', '10px 20px'); log(list(corta)); });
+prueba('sin tiempo no hay', () => { go(nada, 'width', '7px'); log(list(nada), css(nada, 'width')); });
+prueba('retardo negativo', () => { go(neg, 'width', '200px'); log(css(neg, 'width'), neg.getAnimations()[0].currentTime, neg.getAnimations()[0].effect.getTiming().delay); });
+prueba('lo que no tiene término medio', () => { go(disc, 'text-align', 'right'); log(list(disc)); go(disc2, 'text-align', 'right'); log(list(disc2)); at(disc2, 499); log(css(disc2, 'text-align')); at(disc2, 500); log(css(disc2, 'text-align')); });
+prueba('variables', () => { css(varia, '--n'); varia.style.setProperty('--n', '10'); varia.style.setProperty('--libre', 'x'); css(varia, '--n'); log(list(varia)); at(varia, 250); log(css(varia, '--n'), css(varia, '--libre')); });
+prueba('hacia y desde auto no', () => { go(auto, 'width', '50px'); log(list(auto), css(auto, 'width')); });
+prueba('la misma dos veces', () => { go(atajo, 'width', '1px'); log(list(atajo), atajo.getAnimations()[0].effect.getTiming().duration); });
+prueba('por su nombre lógico', () => { go(logica, 'width', '1px'); log(list(logica)); });
+prueba('si deja de nombrarse se corta', () => { go(a, 'width', '100px'); log(list(a)); a.style.transitionProperty = 'height'; css(a, 'width'); log(list(a), css(a, 'width')); a.style.transitionProperty = ''; css(a, 'width'); log(list(a)); });
+prueba('cancelarla deja el valor final', () => { go(a, 'width', '400px'); const [x] = a.getAnimations(); x.cancel(); log(css(a, 'width'), list(a), x.playState); });
+prueba('lo recién llegado no parte de nada', () => { const n = document.createElement('div'); n.style.width = '10px'; document.body.append(n); log(list(n), css(n, 'width')); n.style.width = '20px'; log(list(n)); n.remove(); log(n.getAnimations().length); });
+prueba('fotogramas de una transición', () => { go(a, 'width', '500px'); const [x] = a.getAnimations(); log(x.effect.getKeyframes(), x.effect.getTiming()); log(x instanceof CSSTransition, x.effect instanceof KeyframeEffect, x.effect.target); });
+prueba('tiempos y ritmos que cambian después', () => { a.style.transition = 'width 9s'; css(a, 'width'); log(a.getAnimations()[0].effect.getTiming().duration); a.style.transition = ''; });
+</script>

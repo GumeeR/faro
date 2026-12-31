@@ -1,0 +1,548 @@
+[transform -webkit-transform]
+none
+translate(10px)
+translate(10px, 20px)
+translate(10px, 0)
+translate(10px 20px)
+translate(50%, -50%)
+translate(calc(50% + 1px), 0)
+translate()
+translate(1px, 2px, 3px)
+translateX(10px)
+translatex(10px)
+translateX(10%)
+translateY(1em)
+translateZ(10px)
+translateZ(10%)
+translate3d(1px, 2px, 3px)
+translate3d(1px, 2px)
+translate3d(1px, 2%, 3px)
+scale(2)
+scale(2, 3)
+scale(2, 2)
+scale(200%)
+scale(-1, 0.5)
+scale(2px)
+scaleX(2)
+scaleY(0)
+scaleZ(3)
+scale3d(1, 2, 3)
+rotate(45deg)
+rotate(0)
+rotate(45)
+rotate(0.5turn)
+rotate(1rad)
+rotate(calc(1turn / 8))
+rotateX(45deg)
+rotateY(45deg)
+rotateZ(45deg)
+rotate3d(1, 1, 1, 45deg)
+rotate3d(0, 0, 0, 45deg)
+rotate3d(1, 1, 45deg)
+skew(10deg)
+skew(10deg, 20deg)
+skew(10deg, 0)
+skewX(10deg)
+skewY(20deg)
+matrix(1, 2, 3, 4, 5, 6)
+matrix(1 2 3 4 5 6)
+matrix(1, 2, 3, 4, 5)
+matrix(1, 0, 0, 1, 10px, 0)
+matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 10, 20, 30, 1)
+matrix3d(1, 2, 3)
+perspective(100px)
+perspective(none)
+perspective(0)
+perspective(-1px)
+perspective(500px) rotateY(45deg)
+translate(10px) rotate(45deg) scale(2)
+rotate(45deg) translate(10px)
+translate(10px), rotate(45deg)
+translate(10px)rotate(45deg)
+none translate(10px)
+rotate(45deg) none
+foo(1)
+translate(10px) foo
+scale(1.5) translate3d(0, 0, 0)
+rotate(90deg)
+rotate(180deg)
+rotate(33.333deg) scale(1.23456789)
+scale(0)
+translate(1e10px)
+translate(1cm)
+TRANSLATE(1PX)
+[translate]
+none
+10px
+10px 20px
+10px 0
+10px 20px 30px
+10px 0 0
+50%
+50% 10px
+10px 0px
+10px 0px 5px
+10px 20px 10%
+0
+auto
+10px, 20px
+[scale]
+none
+1
+2
+2 3
+2 2
+1 2 3
+2 2 1
+50%
+50% 100%
+-1
+1px
+2, 3
+0
+[transform-origin -webkit-transform-origin]
+center
+left
+top
+top left
+left top
+10px 20px
+10px 20px 30px
+50% 50%
+50% 50% 0
+left 10px
+10px
+10px 20px 10%
+right bottom 5px
+center center center
+left 10px top 20px
+0 0
+top 10px
+1em 2em
+[perspective-origin]
+center
+left
+10px 20px
+top left
+50%
+10px 20px 30px
+[perspective]
+none
+100px
+0
+-1px
+10%
+1em
+0.5px
+[transform-box]
+content-box
+border-box
+fill-box
+stroke-box
+view-box
+padding-box
+[transform-style -webkit-transform-style]
+flat
+preserve-3d
+none
+[backface-visibility -webkit-backface-visibility]
+visible
+hidden
+none
+[filter -webkit-filter backdrop-filter]
+none
+blur(5px)
+blur()
+blur(0)
+blur(-1px)
+blur(10%)
+blur(1em)
+brightness(0.5)
+brightness(50%)
+brightness()
+brightness(-1)
+brightness(200%)
+contrast(2)
+contrast(200%)
+drop-shadow(1px 2px)
+drop-shadow(1px 2px 3px)
+drop-shadow(1px 2px 3px red)
+drop-shadow(red 1px 2px 3px)
+drop-shadow(1px 2px 3px 4px)
+drop-shadow(inset 1px 2px)
+drop-shadow(1px)
+grayscale(1)
+grayscale(100%)
+grayscale(2)
+grayscale()
+hue-rotate(90deg)
+hue-rotate(0)
+hue-rotate(1turn)
+hue-rotate()
+invert(75%)
+invert(1.5)
+opacity(25%)
+opacity(2)
+saturate(3)
+sepia(60%)
+sepia(2)
+blur(5px) brightness(0.5)
+blur(5px), brightness(0.5)
+url(#foo)
+url("a.svg#foo") blur(1px)
+none blur(1px)
+foo(1)
+blur(calc(1px + 1em))
+contrast(calc(1 + 1))
+[clip-path -webkit-clip-path]
+none
+inset(10px)
+inset(10px 20px 30px 40px)
+inset(10px 20px)
+inset(10px round 5px)
+inset(10px round 5px 10px / 20px)
+inset(10px round -5px)
+inset(-10px)
+inset(5% 10px)
+inset()
+circle()
+circle(50%)
+circle(10px at 20px 30px)
+circle(at center)
+circle(closest-side)
+circle(farthest-side at 10px 20%)
+circle(-1px)
+circle(50% at left top)
+circle(closest-corner)
+ellipse()
+ellipse(10px 20px)
+ellipse(10px 20px at 50% 50%)
+ellipse(closest-side farthest-side)
+ellipse(10px)
+ellipse(at right 5px bottom 10px)
+polygon(0 0, 100% 0, 100% 100%)
+polygon(evenodd, 0 0, 100% 0, 100% 100%)
+polygon(nonzero, 0 0, 100% 0, 100% 100%)
+polygon(0 0 100% 0)
+polygon()
+polygon(0 0)
+polygon(50% 0%, 0% calc(100% - 1em), 1em 1px)
+polygon(round 5px, 0 0, 10px 0, 10px 10px)
+path("M0 0L10 10")
+path("M 0,0 L 10,10 z")
+path(evenodd, "M0 0h10v10h-10z")
+path(nonzero, "M0 0h10v10h-10z")
+path("m0 0c1 2 3 4 5 6s7 8 9 10q1 2 3 4t5 6a1 2 3 0 1 5 6")
+path("")
+path("foo")
+path("M0 0 L")
+path(M0 0)
+rect(10px 20px 30px 40px)
+rect(auto auto auto auto)
+rect(10px 20px 30px 40px round 5px)
+xywh(10px 20px 30px 40px)
+xywh(10px 20px 30px 40px round 5px)
+xywh(10px 20px -30px 40px)
+shape(from 0 0, line to 10px 10px)
+shape(from 0px 0px, line to 100% 0, vline by 10px, hline to left, close)
+shape(evenodd from 10% 10px, curve to 10px 20px with 5px 5px / 6px 6px, smooth to 1px 2px, arc to 5px 5px of 10px cw large rotate 10deg)
+shape(from center, line to right)
+shape(from left 10px top 20%, line by 1em 2em)
+shape(from 10px, line to 10px)
+shape(nonzero from 0 0, move to 1px 1px, move by 1px 1px, close)
+shape(from 0 0, curve by 10px 10px with 5px 5px)
+shape(from 0 0, curve to 10px 10px with 5px 5px from start / 5px 5px from end)
+shape(from 0 0, curve to 10px 10px with 5px 5px from start / 5px 5px from origin)
+shape(from 0 0, curve by 10px 10px with 5px 5px / 6px 6px from start)
+shape(from 0 0, curve to 10px 10px with center / left top)
+shape(from 0 0, curve by 10px 10px with 5px 5px from origin / center)
+shape(from 0 0, curve to 10px 10px with 5px 5px from nada)
+shape(from 0 0, curve to 10px 10px)
+shape(from 0 0, smooth by 10px 10px with 5px 5px from end)
+shape(from 0 0, arc to 10px 10px of 5px 6px)
+shape(from 0 0, arc to 10px 10px of 5px 5px small ccw)
+shape(from 0 0, arc to 10px 10px rotate 10deg small cw of 5px)
+shape(from 0 0, arc to 10px 10px rotate 0deg of 10%)
+shape(from 0 0, arc by 10px 10px of 5px cw cw)
+shape(from 0 0, arc to 10px 10px)
+shape(from 0 0, hline to center, vline to bottom, hline to x-start, vline to y-end, hline by -5px)
+shape(from 0 0, hline to top)
+shape(from 0 0, hline to 5px left)
+shape(from 0 0, hline 5px)
+shape(from 0 0, line to calc(1em + 2%) 10px) content-box
+shape(from 0 0, line to 10px 10px, close, )
+shape(from 0 0, line to 10px 10px,, close)
+shape(from 0 0)
+shape(from 0 0,)
+shape(line to 0 0)
+shape(evenodd, from 0 0, close)
+polygon(evenodd round 5px, 0 0)
+polygon(round 1em, 0 0)
+polygon(round 5px evenodd, 0 0)
+polygon(round 5%, 0 0)
+polygon(round -5px, 0 0)
+polygon(round 5px 0 0)
+url(#foo)
+url("a.svg#c")
+border-box
+padding-box
+content-box
+margin-box
+fill-box
+stroke-box
+view-box
+circle(50%) border-box
+border-box circle(50%)
+circle(50%) padding-box
+circle(50%) margin-box content-box
+border-box border-box
+circle() circle()
+[shape-outside -webkit-shape-outside]
+none
+circle(50%)
+margin-box
+circle() margin-box
+circle() border-box
+url(a.png)
+linear-gradient(red, blue)
+polygon(0 0, 100% 0, 100% 100%)
+inset(10px)
+path("M0 0h1")
+url(a.png) border-box
+[shape-margin]
+0
+10px
+10%
+-1px
+[shape-image-threshold]
+0
+0.5
+1
+2
+-1
+50%
+[clip]
+auto
+rect(1px, 2px, 3px, 4px)
+rect(1px 2px 3px 4px)
+rect(auto, auto, auto, auto)
+rect(1px, auto, 3px, auto)
+rect(1px, 2px, 3px)
+rect(0, 0, 0, 0)
+rect(1px, 2px 3px, 4px)
+rect(1em, 10%, 3px, 4px)
+rect(-1px, 0, 0, 0)
+circle()
+[mask -webkit-mask]
+none
+url(a.png)
+url(a.png) no-repeat
+url(a.png) center / contain no-repeat
+url(a.png) border-box
+url(a.png) content-box border-box
+url(a.png) no-clip
+url(a.png) add
+url(a.png) subtract luminance
+linear-gradient(red, blue), url(b.png)
+alpha
+alpha, luminance
+5px, 6px
+5px, url(b.png)
+none, none
+url(#m)
+red
+url(a.png) 10px 20px
+url(a.png) 10px 20px / 30px 40px repeat-x padding-box content-box intersect alpha
+inherit
+exclude
+[mask-image -webkit-mask-image]
+none
+url(a.png)
+url(#foo)
+linear-gradient(#000, transparent)
+url(a.png), none
+red
+[mask-mode]
+alpha
+luminance
+match-source
+alpha, luminance
+[mask-composite -webkit-mask-composite]
+add
+subtract
+intersect
+exclude
+add, subtract
+source-over
+xor
+source-in
+[mask-clip -webkit-mask-clip]
+border-box
+content-box
+padding-box
+no-clip
+text
+fill-box
+margin-box
+view-box
+border-box, no-clip
+[mask-origin -webkit-mask-origin]
+border-box
+content-box
+padding-box
+fill-box
+stroke-box
+view-box
+text
+[mask-repeat -webkit-mask-repeat]
+repeat
+no-repeat
+repeat-x
+space round
+[mask-size -webkit-mask-size]
+auto
+cover
+contain
+10px
+10px 20px
+[mask-position -webkit-mask-position]
+center
+left top
+10px 20px
+right 10px bottom 5px
+[mask-type]
+luminance
+alpha
+none
+[will-change]
+auto
+transform
+transform, opacity
+scroll-position
+contents
+foo
+--x
+all
+will-change
+none
+initial
+inherit
+auto, transform
+top, left , foo
+[contain]
+none
+strict
+content
+size
+layout
+style
+paint
+inline-size
+layout paint
+paint layout
+size layout paint style
+layout layout
+inline-size layout style paint
+size inline-size
+block-size
+strict layout
+[content-visibility]
+visible
+hidden
+auto
+none
+[container-type]
+normal
+size
+inline-size
+scroll-state
+size scroll-state
+inline-size scroll-state
+none
+block-size
+[container-name]
+none
+foo
+foo bar
+foo, bar
+foo foo
+none foo
+and
+normal
+default
+"foo"
+[container]
+foo
+foo / size
+foo / inline-size
+none
+none / size
+foo bar / inline-size
+/ size
+size
+foo /
+foo / size / bar
+foo / normal
+inherit
+[offset-path]
+none
+path("M0 0L10 10")
+ray(45deg)
+ray(45deg closest-side)
+ray(45deg closest-side contain)
+ray(sides contain 45deg)
+ray(45deg at 10px 20px)
+ray(45deg farthest-corner at center)
+ray()
+circle(50%)
+url(#foo)
+border-box
+circle(50%) content-box
+[offset-distance]
+0
+10px
+50%
+-10px
+[offset-rotate]
+auto
+reverse
+45deg
+auto 45deg
+45deg auto
+reverse 45deg
+auto reverse
+[offset-anchor]
+auto
+center
+10px 20px
+[offset-position]
+normal
+auto
+center
+10px 20px
+right 10px top 5px
+[offset]
+none
+path("M0 0L10 10") 50%
+path("M0 0L10 10") 50% auto
+path("M0 0L10 10") 10px 45deg / center
+10px 20px path("M0 0L10 10")
+auto none
+[-webkit-box-reflect]
+none
+below
+above 10px
+left 10%
+right 5px linear-gradient(red, blue)
+foo
+[clip-path]
+SHAPE(EVENODD FROM 10% 10PX, ARC TO 5PX 5PX OF 10PX CW LARGE ROTATE 10DEG)
+shape(from 0 0, arc to 5px 5px of 10px cw cw)
+shape(from 0 0, arc to 5px 5px of 10px cw ccw)
+shape(from 0 0, arc to 5px 5px of 10px large small)
+shape(from 0 0, arc to 5px 5px of 10px small rotate 3deg ccw)
+[-webkit-perspective]
+calc(2 * 50)
+calc(-2 * 50)
+-1
+mod(18, 5)

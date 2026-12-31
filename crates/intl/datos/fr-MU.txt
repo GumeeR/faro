@@ -1,0 +1,6 @@
+[currency]
+MUR	Rs|Rs||roupies mauriciennes|roupie mauricienne
+[place]
+clock	H
+plural	fr
+region	MU

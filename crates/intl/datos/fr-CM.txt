@@ -1,0 +1,21 @@
+[calendar]
+ampm/abbreviated	mat.|soir
+ampm/narrow	mat.|soir
+ampm/wide	matin|soir
+[interval]
+h	|||||h – h|=
+hm	|||||h:mm~ – |=||=
+hmv	|||||h:mm~ – ~ v|=||=
+hv	|||||h – h v|=
+[available]
+Ehm	E h:mm
+Ehms	E h:mm:ss
+h	h
+hm	h:mm
+hms	h:mm:ss
+hmsv	h:mm:ss v
+hmv	h:mm v
+[place]
+clock	H
+plural	fr
+region	CM

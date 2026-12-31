@@ -1,0 +1,100 @@
+## Lo que cambia en modo de compatibilidad: longitudes sin unidad y colores sin almohadilla. Mismo formato que los demás casos.
+[color background-color border-top-color border-right-color border-bottom-color border-left-color border-color]
+ff0000
+f00
+FF0000
+123
+1234
+123456
++123456
+-123456
+0001ff
+00f
+0f0
+1e3
+12e3
+1e1
+000000
+0
+1000000
+ff
+ff00
+ff00000
+ff0000ff
+bed
+12.5
+1234.0
+#f00
+red
+\66 00
+color-mix(in srgb, ff0000, blue)
+light-dark(ff0000, blue)
+rgb(from ff0000 r g b)
+"ff0000"
+[border-color]
+ff0000 0f0
+f00 0f0 00f 123
+[border-block-start-color border-inline-color outline-color text-decoration-color caret-color column-rule-color fill stroke -webkit-text-fill-color accent-color]
+ff0000
+123
+[background]
+ff0000
+5 6
+url(a) 5 6
+[border border-top outline]
+1px solid ff0000
+5 solid
+[box-shadow text-shadow]
+1px 1px ff0000
+1 1 red
+[background-image]
+linear-gradient(ff0000, blue)
+[width height min-width min-height max-width max-height top right bottom left margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left margin padding font-size letter-spacing word-spacing text-indent vertical-align border-top-width border-left-width border-width border-spacing line-height]
+5
+0
+-5
++5
+5.5
+1e1
+.5
+calc(5)
+calc(5 + 1px)
+5 6
+5px
+5q
+fit-content(5)
+min(5, 6px)
+[margin padding border-width]
+1 2 3 4
+1 2px 3
+1 2 3 4 5
+[background-position mask-position]
+5
+5 6
+-5 6px
+left 5 top 6
+5, 6 7
+[background-position-x background-position-y mask-position-x]
+5
+[clip]
+rect(1 2 3 4)
+rect(1, 2, 3, 4)
+rect(1, auto, 3, 4)
+[clip-path]
+rect(1 2 3 4)
+circle(5)
+[inset margin-inline-start margin-block padding-inline inline-size block-size inset-inline-start border-radius border-top-left-radius outline-width outline-offset column-width column-gap row-gap gap flex-basis translate perspective tab-size scroll-margin-top text-underline-offset text-decoration-thickness -webkit-text-stroke-width border-image-width shape-margin contain-intrinsic-width object-position transform-origin background-size mask-size columns grid-template-columns grid-auto-rows border-block-width border-inline-start-width]
+5
+[transform]
+translate(5)
+translate(5, 6)
+perspective(5)
+[font]
+20 serif
+20/5 serif
+[flex]
+1 1 5
+[x y cx cy r rx ry stroke-width stroke-dasharray stroke-dashoffset]
+5
+[-webkit-perspective -webkit-transform-origin -webkit-column-width -webkit-border-radius]
+5

@@ -1,0 +1,62 @@
+Symbol(Symbol.toStringTag),apply,construct,defineProperty,deleteProperty,get,getOwnPropertyDescriptor,getPrototypeOf,has,isExtensible,ownKeys,preventExtensions,set,setPrototypeOf
+[object Reflect] object
+new Reflect ! TypeError: Reflect is not a constructor
+get(1) ! TypeError: Reflect.get called on non-object
+get 2
+has(1) ! TypeError: Reflect.has called on non-object
+has 2
+ownKeys(1) ! TypeError: Reflect.ownKeys called on non-object
+ownKeys 1
+getPrototypeOf(1) ! TypeError: Reflect.getPrototypeOf called on non-object
+getPrototypeOf 1
+isExtensible(1) ! TypeError: Reflect.isExtensible called on non-object
+isExtensible 1
+preventExtensions(1) ! TypeError: Reflect.preventExtensions called on non-object
+preventExtensions 1
+defineProperty(1) ! TypeError: Reflect.defineProperty called on non-object
+defineProperty 3
+deleteProperty(1) ! TypeError: Reflect.deleteProperty called on non-object
+deleteProperty 2
+getOwnPropertyDescriptor(1) ! TypeError: Reflect.getOwnPropertyDescriptor called on non-object
+getOwnPropertyDescriptor 2
+set(1) ! TypeError: Reflect.set called on non-object
+set 3
+setPrototypeOf(1) ! TypeError: Reflect.setPrototypeOf called on non-object
+setPrototypeOf 2
+apply(1) ! TypeError: Function.prototype.apply was called on 1, which is a number and not a function
+apply 3
+construct(1) ! TypeError: 1 is not a constructor
+construct 2
+get 1
+get con receptor otro
+get con índice y
+get de nada undefined
+has true,true,false
+ownKeys 1,2,z,a,Symbol(Symbol.iterator)
+ownKeys de array 0,2,length
+ownKeys de función length,name,prototype
+ownKeys de clase length,name,prototype,m,x
+ownKeys de texto 0,1,length
+getPrototypeOf true
+setPrototypeOf true
+setPrototypeOf en ciclo false
+setPrototypeOf en uno cerrado false
+setPrototypeOf con el mismo true
+setPrototypeOf(…, 1) ! TypeError: Object prototype may only be an Object or null: 1
+isExtensible true,false
+preventExtensions true,false
+defineProperty true,false
+defineProperty mal ! TypeError: Invalid property descriptor. Cannot both specify accessors and a value or writable attribute, #<Object>
+defineProperty sin descriptor ! TypeError: Property description must be an object: undefined
+deleteProperty true,false,true
+getOwnPropertyDescriptor {"value":1,"writable":true,"enumerable":true,"configurable":true}
+getOwnPropertyDescriptor de nada undefined
+apply yo:a,,c
+apply sin lista ! TypeError: CreateListFromArrayLike called on non-object
+apply con número ! TypeError: CreateListFromArrayLike called on non-object
+apply de nada ! TypeError: Function.prototype.apply was called on #<Object>, which is an object and not a function
+construct [2,3]
+construct de una flecha ! TypeError: () => { } is not a constructor
+construct con newTarget malo ! TypeError: () => { } is not a constructor
+construct sin lista ! TypeError: CreateListFromArrayLike called on non-object
+construct con otro true,false,true

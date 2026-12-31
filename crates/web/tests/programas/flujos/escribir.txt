@@ -1,0 +1,57 @@
+— una escritura detrás de otra, y luego close
+true 1
+-1
+start fuera >1 listo <1 >2 r1 <2 close0 r2 rc cerrado 0
+— ready cambia con la presión
+2
+1 true
+0 false
+false
+true 1 true
+2
+— orden de las microtareas
+wa wb 1 a 2 b ready 3 4 5 6
+— un error al escribir lo estropea todo
+["bien", "dos", "dos", "dos", "dos"]
+ready dos
+dos
+TypeError
+null
+undefined
+— error desde el controlador
+fuera
+fuera
+null
+start
+luego
+luego
+— abort espera a lo que está en marcha
+w1 señal ya - abort ya r1 e2 ya abortado cerrado ya
+undefined
+— abort que falla, y sin empezar
+no
+x
+sin empezar
+abort pronto
+undefined false
+pronto
+— close que falla y close dos veces
+no
+no
+TypeError
+undefined
+undefined undefined 0
+TypeError
+— soltar el escritor
+true
+false undefined
+TypeError
+TypeError
+undefined
+— size y tamaños
+5
+2
+-4
+5
+mal
+RangeError Failed to execute 'write' on 'WritableStreamDefaultWriter': The return value of a queuing strategy's size function must be a finite, non-NaN, non-negative number

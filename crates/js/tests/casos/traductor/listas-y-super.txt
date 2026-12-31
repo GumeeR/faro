@@ -1,0 +1,11 @@
+302 302 299
+12497500 -1 12497569
+299,9,4999
+304 304 3 true
+C,x,y,z
+299 2
+ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor TypeError: Derived constructors may only return object or undefined Thrower { x: 299, y: undefined } 199
+2
+TypeError: target is not a function
+TypeError
+RangeError 299

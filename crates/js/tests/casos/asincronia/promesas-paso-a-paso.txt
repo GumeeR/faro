@@ -1,0 +1,40 @@
+sin new ! TypeError: Promise constructor cannot be invoked without 'new'
+sin función ! TypeError: Promise resolver undefined is not a function
+con un número ! TypeError: Promise resolver 5 is not a function
+then sin promesa ! TypeError: Method Promise.prototype.then called on incompatible receiver #<Object>
+catch genérico undefined,x
+finally genérico functionfunction
+finally sin objeto ! TypeError: Promise.prototype.finally called on non-object
+true false [object Promise]
+false true true false Mine
+species Promise
+resolve sin this ! TypeError: PromiseResolve called on non-object
+resolve con otro constructor 7
+constructor que no llama ! TypeError: Promise resolve or reject function is not callable
+constructor que llama dos veces ! TypeError: Promise executor has already been invoked with non-undefined arguments
+1 "" undefined
+promise,resolve,reject Promise { <pending> }
+try sin función no lanza
+Promise { 1 } 0 Promise { <pending> } [ Promise { { a: 1 } } ]
+[object Promise] 1 2
+solo la primera cumplida 1
+lanza rechazada TypeError: al construir
+then que lanza al leerse rechazada RangeError: al leer then
+then que no es función { then: 5 }
+withResolvers cumplida desde fuera
+try cumplida 3
+try que lanza rechazada 5
+try rechaza number 1 is not a function
+a sí misma rechazada TypeError: Chaining cycle detected for promise #<Promise>
+then que lanza rechazada RangeError: en then
+then que lanza tarde cumplida 1
+función cumplida función con then
+rechazo que atraviesa rechazada 1
+finally que lanza rechazada 3
+finally sin nada cumplida 5
+finally con número cumplida 6
+1,2,3
+argumentos que no son funciones cumplida 1
+finally no cambia cumplida 1
+finally tras rechazo rechazada 1
+finally que rechaza rechazada 4

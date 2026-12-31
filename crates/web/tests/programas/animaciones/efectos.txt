@@ -1,0 +1,75 @@
+— listas de fotogramas
+[{offset: null, easing: "linear", composite: "auto", opacity: "0", computedOffset: 0}, {offset: null, easing: "linear", composite: "auto", opacity: "1", computedOffset: 1}]
+[{offset: null, easing: "linear", composite: "auto", opacity: "0", computedOffset: 0}, {offset: 0.2, easing: "linear", composite: "auto", opacity: "0.3", computedOffset: 0.2}, {offset: null, easing: "linear", composite: "auto", opacity: "0.5", computedOffset: 0.4666666666666667}, {offset: null, easing: "linear", composite: "auto", opacity: "0.7", computedOffset: 0.7333333333333334}, {offset: null, easing: "linear", composite: "auto", opacity: "1", computedOffset: 1}]
+[{offset: null, easing: "linear", composite: "auto", opacity: "1", computedOffset: 1}]
+[]
+[]
+[{offset: null, easing: "linear", composite: "auto", computedOffset: 1}]
+— un objeto con listas
+[{offset: null, easing: "linear", composite: "auto", opacity: "0", computedOffset: 0}, {offset: null, easing: "linear", composite: "auto", opacity: "0.5", computedOffset: 0.5}, {offset: null, easing: "linear", composite: "auto", left: "3px", opacity: "1", computedOffset: 1}]
+[{offset: null, easing: "ease-in", composite: "add", opacity: "0", computedOffset: 0}, {offset: null, easing: "ease-out", composite: "add", opacity: "1", computedOffset: 1}]
+[{offset: 0, easing: "linear", composite: "auto", marginTop: "1px", computedOffset: 0}, {offset: 0.1, easing: "linear", composite: "auto", marginTop: "2px", computedOffset: 0.1}, {offset: null, easing: "linear", composite: "auto", marginTop: "3px", computedOffset: 1}]
+— nombres
+[{offset: null, easing: "linear", composite: "auto", backgroundColor: "red", cssFloat: "left", --mia: "3", computedOffset: 1}]
+— ritmos escritos de otra manera
+["ease-in", "cubic-bezier(0, 0, 1, 1)", "steps(3)", "linear(0 0%, 1 100%)"]
+— errores
+[{offset: -1}] TypeError
+[{offset: 0.5}, {offset: 0.2}] TypeError
+[{easing: ""}] TypeError
+[{composite: "x"}] TypeError
+3 TypeError
+"x" TypeError
+[3] TypeError
+-1 TypeError
+NaN TypeError
+"x" TypeError
+{iterations: -1} TypeError
+{iterations: NaN} TypeError
+{iterationStart: -1} TypeError
+{delay: NaN} TypeError
+{delay: Infinity} TypeError
+{easing: "x"} TypeError
+{direction: "x"} TypeError
+{fill: "x"} TypeError
+{composite: "x"} TypeError
+{pseudoElement: "before"} SyntaxError
+TypeError
+— tiempos
+{delay: 10, direction: "alternate", duration: 100, easing: "ease", endDelay: 20, fill: "both", iterationStart: 0.5, iterations: 2.5}
+{delay: 10, direction: "alternate", duration: 100, easing: "ease", endDelay: 20, fill: "both", iterationStart: 0.5, iterations: 2.5, activeDuration: 250, currentIteration: null, endTime: 280, localTime: null, progress: null}
+1 10
+{delay: 0, direction: "normal", duration: "auto", easing: "linear", endDelay: 0, fill: "auto", iterationStart: 0, iterations: 1}
+— valores a mitad
+["25px", "50px", "75px"]
+["28.75px", "52.5px", "76.25px"]
+["9.34647px", "31.5357px", "62.1862px"]
+["37.8138px", "68.4643px", "90.6535px"]
+["50px", "75px", "99.9px", "0px", "90px", "100px"]
+— esperas
+["5px", "5px", "0px", "50px", "99.9px", "100px", "100px"]
+— sumas
+["30px", "55px", "80px"]
+["28.75px", "52.5px", "76.25px"]
+["matrix(1, 0, 0, 1, 15, 0)"]
+— saltos en el mismo momento
+["5px", "9.98px", "50px", "75px"]
+["0px", "5px", "9.99px", "99px"]
+— largas y abreviadas
+["60px"]
+— cambiar los fotogramas en marcha
+50px
+5px
+2.5px
+7.5px
+5px 2.5px
+0px
+— una copia
+<div#a> add 5 2 true
+— una de las reglas
+k  paused CSSAnimation
+{delay: 1000, direction: "alternate", duration: 2000, easing: "linear", endDelay: 0, fill: "both", iterationStart: 0, iterations: Infinity}
+20px
+6.307
+4000
+running

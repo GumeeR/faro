@@ -1,0 +1,6 @@
+undefined
+function anonymous(a
+) {
+return typeof anonymous
+}
+Cannot set property x of #<A> which has only a getter

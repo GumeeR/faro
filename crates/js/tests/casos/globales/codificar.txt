@@ -1,0 +1,99 @@
+encodeURI "%00%01%02%03%04%05%06%07%08%09%0A%0B%0C%0D%0E%0F%10%11%12%13%14%15%16%17%18%19%1A%1B%1C%1D%1E%1F%20!%22#$%25&'()*+,-./0123456789:;%3C=%3E?@ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%7F"
+encodeURI "%C3%B1%E2%82%AC%F0%9F%98%80%C3%BF%C4%80%DF%BF%E0%A0%80%EF%BF%BF"
+encodeURI "undefined"
+encodeURI "null1.5%5Bobject%20Object%5D"
+encodeURIComponent "%00%01%02%03%04%05%06%07%08%09%0A%0B%0C%0D%0E%0F%10%11%12%13%14%15%16%17%18%19%1A%1B%1C%1D%1E%1F%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%7F"
+encodeURIComponent "%C3%B1%E2%82%AC%F0%9F%98%80%C3%BF%C4%80%DF%BF%E0%A0%80%EF%BF%BF"
+encodeURIComponent "undefined"
+encodeURIComponent "null1.5%5Bobject%20Object%5D"
+escape "%00%01%02%03%04%05%06%07%08%09%0A%0B%0C%0D%0E%0F%10%11%12%13%14%15%16%17%18%19%1A%1B%1C%1D%1E%1F%20%21%22%23%24%25%26%27%28%29*+%2C-./0123456789%3A%3B%3C%3D%3E%3F@ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D%7E%7F"
+escape "%F1%u20AC%uD83D%uDE00%FF%u0100%u07FF%u0800%uFFFF"
+escape "undefined"
+escape "null1.5%5Bobject%20Object%5D"
+encodeURI %uD800 ! URIError: URI malformed
+encodeURIComponent %uD800 ! URIError: URI malformed
+encodeURI %uDC00 ! URIError: URI malformed
+encodeURIComponent %uDC00 ! URIError: URI malformed
+encodeURI a%uD800b ! URIError: URI malformed
+encodeURIComponent a%uD800b ! URIError: URI malformed
+encodeURI %uD83D ! URIError: URI malformed
+encodeURIComponent %uD83D ! URIError: URI malformed
+encodeURI %uDE00%uD83D ! URIError: URI malformed
+encodeURIComponent %uDE00%uD83D ! URIError: URI malformed
+decodeURI %41 "A"
+decodeURIComponent %41 "A"
+unescape %41 "A"
+decodeURI %C3%B1 "ñ"
+decodeURIComponent %C3%B1 "ñ"
+unescape %C3%B1 "Ã±"
+decodeURI %E2%82%AC "€"
+decodeURIComponent %E2%82%AC "€"
+unescape %E2%82%AC "â¬"
+decodeURI %F0%9F%98%80 "😀"
+decodeURIComponent %F0%9F%98%80 "😀"
+unescape %F0%9F%98%80 "ð"
+decodeURI %23%24%26%2B%2C%2F%3A%3B%3D%3F%40 "%23%24%26%2B%2C%2F%3A%3B%3D%3F%40"
+decodeURIComponent %23%24%26%2B%2C%2F%3A%3B%3D%3F%40 "#$&+,/:;=?@"
+unescape %23%24%26%2B%2C%2F%3A%3B%3D%3F%40 "#$&+,/:;=?@"
+decodeURI % ! URIError: URI malformed
+decodeURIComponent % ! URIError: URI malformed
+unescape % "%"
+decodeURI %4 ! URIError: URI malformed
+decodeURIComponent %4 ! URIError: URI malformed
+unescape %4 "%4"
+decodeURI %zz ! URIError: URI malformed
+decodeURIComponent %zz ! URIError: URI malformed
+unescape %zz "%zz"
+decodeURI %C3 ! URIError: URI malformed
+decodeURIComponent %C3 ! URIError: URI malformed
+unescape %C3 "Ã"
+decodeURI %C3%41 ! URIError: URI malformed
+decodeURIComponent %C3%41 ! URIError: URI malformed
+unescape %C3%41 "ÃA"
+decodeURI %C0%80 ! URIError: URI malformed
+decodeURIComponent %C0%80 ! URIError: URI malformed
+unescape %C0%80 "À"
+decodeURI %E0%80%80 ! URIError: URI malformed
+decodeURIComponent %E0%80%80 ! URIError: URI malformed
+unescape %E0%80%80 "à"
+decodeURI %ED%A0%80 ! URIError: URI malformed
+decodeURIComponent %ED%A0%80 ! URIError: URI malformed
+unescape %ED%A0%80 "í "
+decodeURI %F4%90%80%80 ! URIError: URI malformed
+decodeURIComponent %F4%90%80%80 ! URIError: URI malformed
+unescape %F4%90%80%80 "ô"
+decodeURI %F8%88%80%80%80 ! URIError: URI malformed
+decodeURIComponent %F8%88%80%80%80 ! URIError: URI malformed
+unescape %F8%88%80%80%80 "ø"
+decodeURI %80 ! URIError: URI malformed
+decodeURIComponent %80 ! URIError: URI malformed
+unescape %80 ""
+decodeURI %FF ! URIError: URI malformed
+decodeURIComponent %FF ! URIError: URI malformed
+unescape %FF "ÿ"
+decodeURI a%20b+c "a b+c"
+decodeURIComponent a%20b+c "a b+c"
+unescape a%20b+c "a b+c"
+decodeURI 3%b1
+decodeURIComponent 3%b1
+unescape 3%b1
+decodeURI ñ "ñ"
+decodeURIComponent ñ "ñ"
+unescape ñ "ñ"
+decodeURI %E2%82 ! URIError: URI malformed
+decodeURIComponent %E2%82 ! URIError: URI malformed
+unescape %E2%82 "â"
+decodeURI %00 "\u0000"
+decodeURIComponent %00 "\u0000"
+unescape %00 "\u0000"
+decodeURI %u0041 ! URIError: URI malformed
+decodeURIComponent %u0041 ! URIError: URI malformed
+unescape %u0041 "A"
+decodeURI %25%34%31 "%41"
+decodeURIComponent %25%34%31 "%41"
+unescape %25%34%31 "%41"
+unescape %u "€ñ%u1%uzzzz%u12ÑÑ%"
+ida y vuelta true
+símbolo ! TypeError: Cannot convert a Symbol value to a string
+largo 60000
+length [1,1,1,1]

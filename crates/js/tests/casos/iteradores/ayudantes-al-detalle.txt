@@ -1,0 +1,101 @@
+  lee next
+map [ 0, 11, 22 ]
+  lee next
+filter [ 1, 3 ]
+  lee next
+  cierra en 2
+take [ 0, 1 ]
+  lee next
+  cierra en 0
+take 0 []
+  lee next
+take de más [ 0, 1 ]
+  lee next
+drop [ 3, 4 ]
+  lee next
+drop de más []
+  lee next
+flatMap [ 0, [ 0 ], 1, [ 1 ], 2, [ 2 ] ]
+  lee next
+  cierra en 1
+flatMap con texto ! TypeError: Iterator.prototype.flatMap called on non-object
+  lee next
+flatMap con String [ 'a', 'b', 'a', 'b' ]
+  lee next
+reduce 10
+  lee next
+reduce con inicial x0011223344
+  lee next
+reduce vacío ! TypeError: Reduce of a done iterator with no initial value
+  lee next
+  cierra en 3
+some true
+  lee next
+  cierra en 3
+every false
+  lee next
+  cierra en 4
+find 3
+  lee next
+find sin suerte undefined
+  lee next
+toArray [ 0, 1, 2, 3, 4 ]
+  lee next
+  visto 0 0
+  visto 1 1
+forEach undefined
+  cierra en 0
+take(number NaN) ! RangeError: NaN must be positive
+  cierra en 0
+take(number -1) ! RangeError: -1 must be positive
+  cierra en 0
+take(string x) ! RangeError: x must be positive
+  cierra en 0
+take(undefined undefined) ! RangeError: undefined must be positive
+  lee next
+take(number Infinity) [ 0, 1, 2 ]
+  lee next
+  cierra en 1
+take(number 1.9) [ 0 ]
+  lee next
+  cierra en 0
+take(object null) []
+  cierra en 0
+take(bigint 2) ! TypeError: Cannot convert a BigInt value to a number
+  cierra en 0
+drop(NaN) ! RangeError: NaN must be positive
+  cierra en 0
+map sin función ! TypeError: number 5 is not a function
+  lee next
+  cierra en 1
+map que falla ! Error: función
+  lee next
+  cierra en 1
+some que falla ! Error: función
+receptor que no es un objeto ! TypeError: Iterator.prototype.map called on non-object
+receptor sin next ! TypeError: undefined is not a function
+  lee next
+creado
+  calcula 0
+  cierra en 1
+{ value: 0, done: false } { value: undefined, done: true } { value: undefined, done: true } { value: undefined, done: true }
+  lee next
+  cierra en 0
+{ value: undefined, done: true } { value: undefined, done: true }
+  lee next
+  cierra en 8
+[ 9, 25, 49 ] [object Iterator Helper] undefined
+  lee next
+true
+  lee next
+  cierra en 1
+reentrar ! TypeError: Generator is already running
+true [ 1, 1 ] { value: undefined, done: true }
+[ 1, 2 ] [ 'a', 'b' ] [ [ 1, 2 ] ]
+Iterator.from ! TypeError: Iterator.from called on non-object
+Iterator.from ! TypeError: Iterator.from called on non-object
+Iterator.from ! TypeError: Iterator.from called on non-object
+Iterator.from ! TypeError: undefined is not a function
+Iterator.from ! TypeError: Iterator.from called on non-object
+Iterator ! TypeError: Abstract class Iterator not directly constructable
+true [] Own

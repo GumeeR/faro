@@ -1,0 +1,324 @@
+antes [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+exec contado [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+16
+exec nulo [
+  false, 0,
+  null,  'abab',
+  -1,    [ 'xabx' ],
+  0,     '/a(b)?/g',
+  'ab'
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+exec no función [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+global falso TypeError: String.prototype.matchAll called with a non-global RegExp argument
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+flags con y [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/gy',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+unicode cierto [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/gu',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+source [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/otra/g',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+Symbol.replace [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'cambiado',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  'cambiado'
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+Symbol.match TypeError: undefined is not a function
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+Symbol.split [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'mío', 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+species [ true, 2, [ 'ab', 'ab' ], 'xx', 0, [ 'xa', 'x' ], 2, '/a(b)?/g', '' ]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+constructor [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+una propiedad nueva [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+lastIndex en el prototipo [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+RegExp.nueva [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+  y después [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]
+durante replace bbbaaa
+durante toString aaa
+otro prototipo [ [ 'a', 'a' ], 'bb', /a/g ]
+sin prototipo TypeError: Cannot convert object to primitive value
+sin prototipo exec [ 'a', index: 0, input: 'a', groups: undefined ]
+después de todo [
+  true,
+  2,
+  [ 'ab', 'ab' ],
+  'xx',
+  0,
+  [ 'x', 'b', 'x' ],
+  2,
+  '/a(b)?/g',
+  ''
+]

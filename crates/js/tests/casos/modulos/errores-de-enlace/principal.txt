@@ -1,0 +1,14 @@
+falta.mjs: SyntaxError The requested module './base.mjs' does not provide an export named 'noEsta'
+ambigua.mjs: SyntaxError The requested module './base.mjs' contains conflicting star exports for name 'dos'
+ciclo-de-estrellas.mjs: SyntaxError The requested module './ciclo-de-estrellas.mjs' does not provide an export named 'x'
+duplicada.mjs: SyntaxError Duplicate export of 'a'
+sin-declarar.mjs: SyntaxError Export 'nada' is not defined in module
+indirecta.mjs: SyntaxError The requested module './base.mjs' does not provide an export named 'falta'
+por-defecto.mjs: SyntaxError The requested module './base.mjs' does not provide an export named 'default'
+arguments.mjs: SyntaxError Unexpected eval or arguments in strict mode
+with.mjs: SyntaxError Strict mode code may not include a with statement
+await-id.mjs: SyntaxError Unexpected reserved word
+import-dentro.mjs: SyntaxError Unexpected string
+repetido.mjs: SyntaxError Identifier 'a' has already been declared
+octal.mjs: SyntaxError Octal literals are not allowed in strict mode.
+borra.mjs: SyntaxError Delete of an unqualified identifier in strict mode.

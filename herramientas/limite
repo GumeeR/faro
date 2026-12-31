@@ -1,0 +1,9 @@
+#!/usr/bin/perl
+# Ejecuta una orden con un límite de segundos (macOS no trae `timeout`).
+#   herramientas/limite 20 orden argumento…
+# Si se pasa del límite termina con el código 142; si la orden no se puede ejecutar, con el 127.
+use strict;
+my $segundos = shift // die "uso: limite SEGUNDOS orden…\n";
+alarm $segundos;
+# La forma `exec {programa} lista` no pasa por la consola ni trocea una ruta con espacios.
+exec { $ARGV[0] } @ARGV or do { print STDERR "limite: no se puede ejecutar «$ARGV[0]»: $!\n"; exit 127 };

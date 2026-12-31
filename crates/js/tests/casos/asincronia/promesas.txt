@@ -1,0 +1,31 @@
+TypeError Promise constructor cannot be invoked without 'new'
+TypeError Promise resolver undefined is not a function
+TypeError Promise resolver 5 is not a function
+TypeError PromiseResolve called on non-object
+TypeError Method Promise.prototype.then called on incompatible receiver #<Object>
+TypeError Promise resolver #<Object> is not a function
+TypeError Promise.all called on non-object
+true true [object Promise] Promise { 1 } Promise { <pending> } 1 [ 'constructor', 'then', 'catch', 'finally' ] true
+[ 2, 'function1""', 'function1""' ]
+primera 1
+ejecutor
+segundo r
+{ then: 5 }
+withResolvers ok
+try 3
+try x
+resuelta fuera x
+recuperado
+no función 1
+pasa 2
+de finally
+TypeError Chaining cycle detected for promise #<Promise>
+then getter
+una vez 1
+antes
+dos niveles
+as
+a,b
+finally 1
+cambia 2
+1

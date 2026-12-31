@@ -1,0 +1,154 @@
+[compact]
+short/currency	¤0 K;=;=;¤0 M;=;=;=;¤00 mil M;=;¤0 B;=;=
+short/decimal	0 K;=;=;0 M;=;=;=;00 mil M;=;0 B;=;=
+[currency]
+BTN	|||gultrums bultaneses|ngultrum butanés
+ETB	|||birres|birr
+FKP	|£||libras malvinenses|libra malvinense
+JPY	¥|¥||yenes japoneses|yen japonés
+RON	|lei||leus rumanos|leu rumano
+SSP	|£||libras sursudanesas|libra sursudanesa
+SYP	|£||libras sirias|libra siria
+THB	|฿||bats|bat
+USD	$|$||dólares estadounidenses|dólar estadounidense
+UZS	|||sums|sum
+VEF	|Bs||bolívares venezolanos (2008–2018)|bolívar venezolano (2008–2018)
+XAF	|||francos CFA de África central|franco CFA de África central
+ZMW	|ZK||kwachas zambianos|kwacha zambiano
+ZWG	|||oro de Zimbabue
+[unit]
+day/narrow	{0}/d|{0}d
+day/short	{0}/d|{0} días|{0} día
+fahrenheit/narrow	|{0}°
+kilometer/narrow	{0}/km|{0}km|{0} km
+mile-scandinavian/narrow	|{0}mil
+mile-scandinavian/short	|{0} mil
+millimeter/narrow	|{0}mm|{0} mm
+month/narrow	{0}/m.|{0}m
+month/short	{0}/m.|{0} mm.|{0} m
+year/narrow	{0}/a|{0}a
+year/short	{0}/a|{0} aa.|{0} a
+[calendar]
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d MMM y|d/M/y|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	a. m./p. m.
+[interval]
+H	|||||||HH~–
+Hm	|||||||HH:mm~–|=
+Hmv	|||||||HH:mm~–~ v|=
+Hv	|||||||HH–HH v
+MEd	||E, d/M~ – |=
+MMMd	||d 'de' MMM~ – |d–d 'de' MMM
+hm	|||||h:mm a~ – |h:mm~–~ a||=
+hv	|||||h a~ – ~ v|h–h a v
+yMEd	|E, d/M/y~ – |=|=
+yMMM	|MMM 'de' y~ – |MMM~–~ 'de' y
+yMMMM	|MMMM 'de' y~ – |MMMM~–~ 'de' y
+yMMMd	|d 'de' MMM 'de' y~ – |d 'de' MMM~ – ~ y|d–d 'de' MMM 'de' y
+[relative]
+week/auto/short	|sem. pasada|esta sem.|próxima sem.
+[list]
+unit/short	
+[city]
+Africa/Djibouti	Yibutí
+America/Fort_Nelson	
+America/Nassau	
+America/St_Thomas	St. Thomas
+Asia/Pyongyang	Pionyang
+Europe/Astrakhan	
+Europe/Kirov	
+Europe/Ulyanovsk	
+Pacific/Honolulu	
+Pacific/Wake	
+[metazone]
+Alaska	hora __de Alaska|estándar |de verano |AKT|AKST|AKDT
+America_Central	hora __central|estándar |de verano |CT|CST|CDT
+America_Eastern	hora __oriental|estándar |de verano |ET|EST|EDT
+America_Mountain	hora __de las Montañas Rocosas|estándar |de verano |MT|MST|MDT
+America_Pacific	hora __del Pacífico|estándar |de verano |PT|PST|PDT
+Apia	hora __de Apia|estándar |de verano 
+Atlantic	hora __del Atlántico|estándar |de verano |AT|AST|ADT
+Chamorro	|hora de Chamorro
+Cook	hora __de las Islas Cook|estándar |de verano media 
+Easter	hora __de la isla de Pascua|estándar |de verano 
+Europe_Eastern	hora __de Europa oriental|estándar |de verano 
+Europe_Further_Eastern	|hora del extremo oriental de Europa
+Europe_Western	hora __de Europa occidental|estándar |de verano 
+Falkland	hora __de las islas Malvinas|estándar |de verano 
+Gilbert_Islands	|hora de las islas Gilbert
+Hawaii	|hora de Hawái|||HST
+Hawaii_Aleutian	hora __de Hawái-Aleutianas|estándar |de verano |HAT|HAST|HADT
+Indian_Ocean	|hora del Océano Índico
+Marquesas	|hora de las islas Marquesas
+Norfolk	hora __de la isla Norfolk|estándar |de verano 
+Phoenix_Islands	|hora de las islas Fénix
+Pyongyang	|hora de Pyongyang
+Wake	|hora de la isla Wake
+[language]
+ars	árabe najdi
+bgc	hariana
+bho	bhojpuri
+blo	ani
+bua	buriat
+enm	inglés medieval
+eu	euskera
+grc	griego antiguo
+gu	gurayatí
+ht	criollo haitiano
+kab	cabilio
+lij	ligur
+lrc	lorí del norte
+nd	ndebele del norte
+nr	ndebele meridional
+se	sami del norte
+smn	sami de Inari
+ss	siswati
+sw-CD	swahili del Congo
+syr	siriaco
+tet	tetún
+tyv	tuviniano
+xnr	dogrí
+[script]
+Zzzz	letra desconocida
+[region]
+011	África occidental
+014	África oriental
+015	África septentrional
+018	África meridional
+030	Asia oriental
+034	Asia meridional
+035	Sudeste asiático
+039	Europa meridional
+145	Asia occidental
+151	Europa oriental
+154	Europa septentrional
+155	Europa occidental
+AC	Isla de la Ascensión
+BA	Bosnia y Herzegovina
+EH	Sahara Occidental
+GG	Guernsey
+QO	Territorios alejados de Oceanía
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[calendar-name]
+dangi	calendario coreano
+[available]
+EHm	E HH:mm
+EHms	E HH:mm:ss
+Ehm	E h:mm a
+Ehms	E h:mm:ss a
+GyM	MM-y G
+GyMEd	E, dd-MM-y G
+GyMMMd	d MMM y G
+Hmsvvvv	HH:mm:ss (vvvv)
+MMMEd	E, d 'de' MMM
+MMd	d/MM
+MMdd	dd/MM
+yMEd	E, d/M/y
+yMM	MM/y
+yMMMEd	EEE, d 'de' MMM 'de' y
+[place]
+clock	h
+plural	es
+region	US

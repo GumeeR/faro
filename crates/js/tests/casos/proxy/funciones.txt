@@ -1,0 +1,35 @@
+llamar undefined|1,2|3
+call yo|3,4|7
+apply null|5,6|11
+Reflect.apply 7|8,9|17
+como método obj|1,1|2
+bind ligado|1,2|3
+map [ 'undefined|1,0,1,2|1', 'undefined|2,1,1,2|3' ]
+new de una flecha ! TypeError: loud is not a constructor
+sin trampas 5
+typeof functionfunctionobject
+name y length add,2
+construct true [ 1, 2 ] true Point
+new {"x":1,"y":2,"target":"Point"}
+construct true [ 1, 2 ] true Point
+instanceof true
+construct true [ 3, 4 ] true Point
+norm 7
+construct true [ 5, 6 ] false Child
+super {"x":5,"y":6,"target":"Child","z":7}
+construct true [ 5, 6 ] false Child
+construct true [ 5, 6 ] false Child
+Child instanceof true,true
+clase sin new ! TypeError: Class constructor Point cannot be invoked without 'new'
+construct a otro objeto 1
+Reflect.construct con newTarget Raro
+get prototype
+get prototype
+prototype desde la trampa get true
+un objeto no se puede llamar ! TypeError: (intermediate value) is not a function
+apply hereda del manejador heredada
+Function.prototype.toString function () { [native code] }
+Object.prototype.toString [object Function]
+anidados 5
+generadora [ 1 ]
+asíncrona 1

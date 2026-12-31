@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+
+<script>
+const calls=[];
+class A extends HTMLElement{ constructor(){super();calls.push('ctor')} connectedCallback(){calls.push('con:'+this.isConnected)} disconnectedCallback(){calls.push('dis')} }
+customElements.define('x-a',A);
+</script>
+<x-a id=p>hola</x-a>
+<x-b id=q>b</x-b>
+<div id=d></div>
+<script>
+const say=(n)=>{log(n+': '+calls.join(' '));calls.length=0};
+say('parser');
+customElements.define('x-b',class extends HTMLElement{ constructor(){super();calls.push('ctor')} connectedCallback(){calls.push('con')}});say('upgrade');
+d.innerHTML='<x-a>1</x-a>';say('innerHTML');
+const e=document.createElement('x-a');say('create');d.append(e);say('append');d.prepend(e);say('move');
+const f=document.createDocumentFragment();f.append(new A());say('frag');d.append(f);say('fragin');
+const t=document.createElement('template');t.innerHTML='<x-a></x-a>';say('tmpl');d.append(t.content.cloneNode(true));say('clone');d.append(document.importNode(t.content,true));say('import');
+d.insertAdjacentHTML('beforeend','<p><x-a></x-a></p>');say('adj');
+class C extends HTMLElement{connectedCallback(){calls.push('C');if(!this.n){this.n=1;const s=this.nextSibling;}}}
+const h=document.createElement('x-c');d.append(h);customElements.define('x-c',C);say('late');
+d.replaceChildren(h);say('replace');
+</script>

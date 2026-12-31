@@ -1,0 +1,11 @@
+5 55357 56832 128512 56832 55357 ["a","😀","b","\ud83d"] false "a😀b�" true [ 'fffd', 'fffd' ]
+[ 72, 105, 62976, 65, 65535, 0 ] 5  
+RangeError Invalid code point -1
+RangeError Invalid code point 1.5
+RangeError Invalid code point 1114112
+RangeError Invalid code point NaN
+RangeError Invalid code point NaN
+RangeError Invalid code point Infinity
+a\n1\u00412 x0y1z ab p-q 
+5 continúa a'b"c`d [ 11, 12, 8, 9 ] aq-
+b b undefined undefined undefined 3 true false [ '0', '1' ] [ '0', '1', 'length' ] { value: 'a', writable: false, enumerable: true, configurable: false } { value: 2, writable: false, enumerable: false, configurable: false }

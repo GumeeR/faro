@@ -1,0 +1,10 @@
+1 1 2 2 1 2 1 true [ '', 'class', 'default', 'if', 'un nombre con espacios', '😀' ]
+[
+  'cara',
+  'default',
+  'otro nombre',
+  'todo junto',
+  'while',
+  Symbol(Symbol.toStringTag)
+] 2 1 1
+1 [ 'a b' ]

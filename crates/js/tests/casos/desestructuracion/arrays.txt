@@ -1,0 +1,35 @@
+1 def [ 4, 5 ]
+def 1
+0 1 2
+a [ 'b', 'c' ]
+1 2 4
+undefined null null
+{ a: 1, b: 2, c: [ 3, 4 ] }
+[ 2, 2, 1 ]
+[ 'x', 'y', 'z' ] 3
+[ 7, 8, 9 ] 7 8 3
+[ 'k', 'v' ]
+1 undefined
+6 13 3
+a 1
+b 2
+xy 2
+0 1 3
+número: TypeError 1 is not iterable
+undefined: TypeError undefined is not iterable
+null: TypeError object null is not iterable (cannot read property Symbol(Symbol.iterator))
+objeto: TypeError {} is not iterable
+anidado: TypeError object null is not iterable (cannot read property Symbol(Symbol.iterator))
+función: TypeError undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+const: TypeError Assignment to constant variable.
+defecto: Error def
+fnv
+ar
+ar
+1 2
+5 6
+2
+[ 3, 1, 2 ]
+55
+7 8
+h [ 1, undefined, 2 ]

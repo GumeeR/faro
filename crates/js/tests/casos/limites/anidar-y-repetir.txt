@@ -1,0 +1,15 @@
+lógica 7
+else if 1499
+variables capturadas 499
+sentencias 20000
+funciones 1999
+clases con métodos 999
+plantilla 2000
+desestructurar último
+cadena de asignaciones 6
+números distintos 4500000
+textos distintos 13890
+bloques 1
+unarios 4
+bucles 4096
+sigue en pie

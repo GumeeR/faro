@@ -1,0 +1,136 @@
+:root { --back: #e4e5ea; --bar: #f8f8fa; --text: #1d1d1f; --soft: #6b6b73; --line: #d4d5db; --field: #ebebef; --hover: #0000000f; --panel: #fff; --accent: #0a6cff; --error: #c4262e; --warn: #96650a }
+.dark { --back: #18181b; --bar: #2a2a2e; --text: #f1f1f3; --soft: #9b9ba4; --line: #3c3c42; --field: #1d1d20; --hover: #ffffff17; --panel: #303035; --accent: #5aa2ff; --error: #ff8078; --warn: #f0c060 }
+* { box-sizing: border-box; user-select: none; cursor: default }
+[hidden] { display: none !important }
+html, body { height: 100%; margin: 0; overflow: hidden }
+body { font: 13px/1.4 system-ui, sans-serif; color: var(--text) }
+button { display: grid; place-items: center; border: 0; background: none; color: inherit; font: inherit; padding: 0; border-radius: 7px }
+button:hover { background: var(--hover) }
+button:disabled { opacity: .3; background: none }
+svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+input { border: 0; outline: none; background: none; color: inherit; font: inherit; padding: 0; cursor: text; user-select: text }
+input::placeholder { color: var(--soft) }
+
+header { position: absolute; inset: 0 0 auto; height: 84px; background: var(--back) }
+#strip { height: 40px; padding: 6px 10px 0 80px; display: flex; gap: 4px }
+#tabs { display: flex; min-width: 0; gap: 2px; overflow: hidden }
+.tab { display: flex; align-items: center; gap: 8px; flex: 0 1 220px; width: 220px; min-width: 44px; height: 34px; padding: 0 8px 0 12px; border-radius: 10px 10px 0 0; overflow: hidden; color: var(--soft) }
+.tab:hover { background: var(--hover) }
+.tab.on { background: var(--bar); color: var(--text) }
+.tab img, .tab i { width: 16px; height: 16px; flex: none; border-radius: 3px }
+.tab i { border-radius: 50%; border: 2px solid var(--line) }
+.tab.asleep img, .tab.asleep i, .tab.asleep span { opacity: .5 }
+.tab.busy i { border-top-color: var(--accent) }
+.tab span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.tab button { width: 18px; height: 18px; flex: none; border-radius: 5px }
+.tab button svg { width: 10px; height: 10px; stroke-width: 2 }
+#add { width: 28px; height: 28px; margin-top: 2px; flex: none; color: var(--soft) }
+#bar { height: 44px; padding: 0 10px; display: flex; align-items: center; gap: 4px; background: var(--bar); border-bottom: 1px solid var(--line) }
+#bar > button { width: 32px; height: 30px; flex: none }
+#cross { display: none }
+.busy #cross { display: inline }
+.busy #arrow { display: none }
+#more svg { fill: currentColor; stroke: none }
+#field { position: relative; flex: 1; min-width: 0; height: 30px; margin: 0 6px; padding: 0 4px 0 10px; display: flex; align-items: center; gap: 8px; border-radius: 9px; background: var(--field); border: 1.5px solid transparent }
+#field.on { background: var(--panel); border-color: var(--accent) }
+#lock { width: 13px; height: 13px; flex: none; color: var(--soft) }
+#lock.open { color: var(--error) }
+#address { flex: 1; min-width: 0; height: 100% }
+#shown { position: absolute; left: 31px; right: 36px; top: 0; line-height: 27px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; color: var(--soft) }
+#shown b { font-weight: 400; color: var(--text) }
+#field.on #shown { display: none }
+#field:not(.on) #address { color: transparent }
+#field.full:not(.on) #address::placeholder { color: transparent }
+#star { width: 26px; height: 22px; flex: none; color: var(--soft) }
+#star.on { color: #f0a500 }
+#star.on svg { fill: currentColor }
+#progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent) }
+
+.panel { position: absolute; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 8px 28px #00000038; padding: 5px }
+#suggestions { top: 80px; left: 120px; right: 60px }
+.row { display: flex; gap: 10px; align-items: baseline; padding: 6px 11px; border-radius: 7px; white-space: nowrap; overflow: hidden }
+.row.on { background: var(--accent); color: #fff }
+.row span { min-width: 0; overflow: hidden; text-overflow: ellipsis }
+.row small { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--soft) }
+.row.on small { color: inherit; opacity: .8 }
+#find { top: 92px; right: 16px; display: flex; align-items: center; gap: 4px; padding: 5px 6px 5px 12px }
+#query { width: 190px; height: 24px }
+#count { min-width: 56px; text-align: right; padding-right: 6px; color: var(--soft); font-size: 12px }
+#find button { width: 26px; height: 24px }
+#status { position: absolute; left: 0; bottom: 0; max-width: 60%; padding: 3px 10px; border-radius: 0 7px 0 0; background: var(--panel); border: 1px solid var(--line); border-width: 1px 1px 0 0; color: var(--soft); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#notice button { display: inline; margin-left: 12px; color: var(--accent) }
+#notice { left: 50%; bottom: 28px; transform: translateX(-50%); padding: 9px 16px; max-width: 80% }
+
+#menu { min-width: 190px; max-width: 460px; max-height: calc(100vh - 20px); overflow: auto }
+.item { display: flex; gap: 24px; padding: 5px 12px; border-radius: 6px; white-space: nowrap }
+.item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis }
+.item small { color: var(--soft); font-size: 12px }
+.item.on { background: var(--accent); color: #fff }
+.item.on small { color: inherit }
+.item.off { opacity: .4 }
+.item.in { padding-left: 24px }
+.item.mark span::before { content: '✓ ' }
+#menu hr { border: 0; border-top: 1px solid var(--line); margin: 5px 10px }
+#menu h6 { margin: 6px 12px 2px; font-size: 12px; color: var(--soft) }
+
+#offers { max-width: 460px; max-height: 260px; overflow: auto }
+#offers .item:hover:not(.on) { background: var(--hover) }
+#picker { padding: 10px }
+#picker .main { display: flex; gap: 10px }
+#picker nav { display: flex; align-items: center; margin-bottom: 6px }
+#picker nav button { width: 28px; height: 26px; font-size: 17px }
+#picker nav .title { flex: 1; width: auto; justify-content: start; padding: 0 8px; font-size: 13px; font-weight: 600; opacity: 1 }
+#picker .days { display: grid; grid-template-columns: repeat(7, 32px); gap: 2px }
+#picker .weeks { grid-template-columns: 40px repeat(7, 32px) }
+#picker .days small { text-align: center; font-size: 11px; color: var(--soft); padding: 3px 0 }
+#picker .days button { height: 28px }
+#picker .days .far, #picker .days .number { color: var(--soft) }
+#picker .months { display: grid; grid-template-columns: repeat(4, 58px); gap: 4px }
+#picker .months button { height: 38px }
+#picker .today { box-shadow: inset 0 0 0 1px var(--accent) }
+#picker .main .on { background: var(--accent); color: #fff }
+#picker .times { display: flex; gap: 4px }
+#picker .times > div { height: 226px; overflow: auto; padding-right: 2px }
+#picker .times button { width: 42px; height: 28px }
+#picker footer { display: flex; justify-content: space-between; margin-top: 8px }
+#picker footer button { padding: 4px 10px; color: var(--accent) }
+#picker .offers { display: flex; flex-direction: column; max-height: 130px; overflow: auto; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line) }
+#picker .offers button { justify-content: start; padding: 4px 8px; flex: none }
+#picker .square { position: relative; width: 232px; height: 140px; border-radius: 6px; background-image: linear-gradient(to top, #000, #0000), linear-gradient(to right, #fff, #fff0) }
+#picker .square i { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #0008 }
+#picker .hue { position: relative; height: 14px; margin: 10px 0; border-radius: 7px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00) }
+#picker .hue i { position: absolute; top: -2px; width: 8px; height: 18px; margin-left: -4px; border-radius: 4px; border: 2px solid #fff; box-shadow: 0 0 0 1px #0008 }
+#picker .row2 { display: flex; gap: 8px; align-items: center }
+#picker .row2 b { width: 30px; height: 26px; border-radius: 6px; border: 1px solid var(--line) }
+#picker .row2 input { flex: 1; min-width: 0; height: 26px; padding: 0 8px; border-radius: 6px; background: var(--field) }
+#picker .swatches { display: flex; flex-wrap: wrap; gap: 5px; width: 232px; max-height: 90px; overflow: auto; margin-top: 10px }
+#picker .swatches button { width: 24px; height: 24px; border: 1px solid var(--line) }
+
+#veil { position: absolute; inset: 84px 0 0; background: #00000040 }
+#dialog { width: 400px; max-width: 90%; margin: 0; left: 50%; top: 18px; transform: translateX(-50%); padding: 18px }
+#dialog p { margin: 6px 0 14px; max-height: min(240px, 100vh - 270px); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere }
+#dialog input { width: 100%; height: 30px; padding: 0 10px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 7px }
+#dialog div { display: flex; justify-content: flex-end; gap: 8px }
+#dialog button { padding: 6px 16px; border: 1px solid var(--line) }
+#dialog #accept { background: var(--accent); border-color: var(--accent); color: #fff }
+
+#tools { position: absolute; inset: auto 0 0; height: 280px; display: flex; flex-direction: column; background: var(--bar); border-top: 1px solid var(--line) }
+#tools nav { height: 32px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid var(--line) }
+#tools nav i { flex: 1 }
+#tools nav button { height: 24px; padding: 0 10px; color: var(--soft) }
+#tools nav .on { background: var(--hover); color: var(--text) }
+#console, #tree { flex: 1; min-height: 0; overflow: auto; font: 12px/1.5 Menlo, monospace }
+#log > div { padding: 3px 12px; border-bottom: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; cursor: text }
+#log .error { color: var(--error) }
+#log .warn { color: var(--warn) }
+#log .in { color: var(--soft) }
+#console label { display: flex; gap: 8px; padding: 5px 12px }
+#console label b { color: var(--accent) }
+#code { flex: 1; font: inherit }
+#tree { padding: 6px 0 }
+#tree div { display: flex; padding: 0 12px; white-space: nowrap }
+#tree div:hover { background: var(--hover) }
+#tree span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; user-select: text }
+#tree b { font-weight: 400; color: var(--accent) }
+#tree em { font-style: normal; color: var(--soft) }
+#tree small { color: var(--soft); padding-left: 16px }

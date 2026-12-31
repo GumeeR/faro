@@ -1,0 +1,65 @@
+sitio intermedia|raiz|ejemplo.test|1782864000|bien|bien
+sitio intermedia|raiz|www.ejemplo.test|1782864000|bien|bien
+sitio intermedia|raiz|127.0.0.1|1782864000|bien|bien
+sitio intermedia|raiz|::1|1782864000|bien|bien
+sitio intermedia|raiz|a.b.ejemplo.test|1782864000|hostname mismatch|WrongName
+sitio intermedia|raiz|127.0.0.2|1782864000|IP address mismatch|WrongName
+sitio raiz desconocida intermedia-dos intermedia|raiz|ejemplo.test|1782864000|bien|bien
+sitio intermedia intermedia sitio|raiz|ejemplo.test|1782864000|bien|bien
+sitio|raiz|ejemplo.test|1782864000|unable to get local issuer certificate|IncompleteChain
+sitio desconocida intermedia-dos|raiz|ejemplo.test|1782864000|unable to get local issuer certificate|IncompleteChain
+sitio intermedia-cruzada intermedia|raiz raiz-caducada|ejemplo.test|1782864000|certificate has expired|bien
+sitio intermedia intermedia-cruzada|raiz raiz-caducada|ejemplo.test|1782864000|bien|bien
+sitio intermedia-cruzada|raiz-caducada|ejemplo.test|1782864000|certificate has expired|Expired
+sitio intermedia raiz|raiz-rsa|ejemplo.test|1782864000|self-signed certificate in certificate chain|UnknownRoot
+sitio-rsa|raiz-rsa|ejemplo.test|1782864000|bien|bien
+sitio-p384|raiz-p384|ejemplo.test|1782864000|bien|bien
+sitio-ed25519|raiz-ed25519|ejemplo.test|1782864000|bien|bien
+firma-rsa-sha384|raiz-rsa|ejemplo.test|1782864000|bien|bien
+firma-rsa-sha512|raiz-rsa|ejemplo.test|1782864000|bien|bien
+firma-ecdsa-sha384|raiz|ejemplo.test|1782864000|bien|bien
+firma-ecdsa-sha512|raiz|ejemplo.test|1782864000|bien|bien
+firma-ecdsa384-sha256|raiz-p384|ejemplo.test|1782864000|bien|bien
+firma-pss-sha256|raiz-rsa|ejemplo.test|1782864000|bien|bien
+firma-pss-sha384|raiz-rsa|ejemplo.test|1782864000|bien|bien
+firma-pss-sha512|raiz-rsa|ejemplo.test|1782864000|bien|bien
+firma-sha1|raiz-rsa|ejemplo.test|1782864000|CA signature digest algorithm too weak|ObsoleteSignature
+firma-md5|raiz-rsa|ejemplo.test|1782864000|CA signature digest algorithm too weak|ObsoleteSignature
+firma-sha224|raiz-rsa|ejemplo.test|1782864000|bien|UnsupportedSignature
+caducado|raiz|ejemplo.test|1782864000|certificate has expired|Expired
+caducado|raiz|ejemplo.test|1772368496|bien|bien
+caducado|raiz|ejemplo.test|1772368497|certificate has expired|Expired
+futuro|raiz|ejemplo.test|1782864000|certificate is not yet valid or the system clock is incorrect|NotYetValid
+sitio intermedia|raiz|ejemplo.test|1767225599|certificate is not yet valid or the system clock is incorrect|NotYetValid
+lejano|raiz|ejemplo.test|1782864000|bien|bien
+otro|raiz|ejemplo.test|1782864000|hostname mismatch|WrongName
+sin-nombres|raiz|ejemplo.test|1782864000|hostname mismatch|WrongName
+comodin-pais|raiz|ejemplo.test|1782864000|hostname mismatch|WrongName
+comodin-parcial|raiz|www.ejemplo.test|1782864000|bien|WrongName
+debil|raiz|ejemplo.test|1782864000|EE certificate key too weak|WeakKey
+curva-rara|raiz|ejemplo.test|1782864000|bien|UnsupportedKey
+para-clientes|raiz|ejemplo.test|1782864000|unsuitable certificate purpose|NotForServers
+solo-descifrar|raiz-rsa|ejemplo.test|1782864000|bien|NotForServers
+critica-rara|raiz|ejemplo.test|1782864000|unhandled critical extension|UnknownCriticalExtension
+rara-no-critica|raiz|ejemplo.test|1782864000|bien|bien
+autofirmado|raiz|ejemplo.test|1782864000|self-signed certificate|SelfSigned
+autofirmado|autofirmado|ejemplo.test|1782864000|bien|bien
+de-desconocida desconocida|raiz|ejemplo.test|1782864000|self-signed certificate in certificate chain|UnknownRoot
+de-desconocida|raiz|ejemplo.test|1782864000|unable to get local issuer certificate|IncompleteChain
+de-suplantada|raiz|ejemplo.test|1782864000|certificate signature failure|BadSignature
+de-suplantada raiz-suplantada|raiz|ejemplo.test|1782864000|certificate signature failure|BadSignature
+firma-alterada|raiz|ejemplo.test|1782864000|certificate signature failure|BadSignature
+fecha-alterada|raiz|ejemplo.test|1782864000|certificate signature failure|BadSignature
+de-larga intermedia-larga|raiz|ejemplo.test|1782864000|bien|bien
+de-dos intermedia-larga intermedia-dos|raiz|ejemplo.test|1782864000|bien|bien
+de-de-mas intermedia-de-mas intermedia|raiz|ejemplo.test|1782864000|path length constraint exceeded|ChainTooLong
+de-caducada intermedia-caducada|raiz|ejemplo.test|1782864000|certificate has expired|Expired
+de-debil intermedia-debil|raiz|ejemplo.test|1782864000|CA certificate key too weak|WeakKey
+de-sin-permiso intermedia-sin-permiso|raiz|ejemplo.test|1782864000|invalid CA certificate|NotAnAuthority
+de-sin-basic intermedia-sin-basic|raiz|ejemplo.test|1782864000|invalid CA certificate|NotAnAuthority
+de-sin-firmar intermedia-sin-firmar|raiz|ejemplo.test|1782864000|invalid CA certificate|NotAnAuthority
+de-correo intermedia-correo|raiz|ejemplo.test|1782864000|unsuitable certificate purpose|NotForServers
+de-limitada intermedia-limitada|raiz|ejemplo.test|1782864000|bien|bien
+de-limitada-otro intermedia-limitada|raiz|ejemplo.test|1782864000|permitted subtree violation|NameNotAllowed
+de-excluida intermedia-excluida|raiz|ejemplo.test|1782864000|excluded subtree violation|NameNotAllowed
+sitio intermedia|desconocida|ejemplo.test|1782864000|unable to get local issuer certificate|IncompleteChain

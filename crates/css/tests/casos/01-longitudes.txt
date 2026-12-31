@@ -1,0 +1,455 @@
+## Longitudes, porcentajes y funciones matemáticas, sobre `width` y otras propiedades que las aceptan.
+[width]
+auto
+AUTO
+0
+-0
+0px
++0px
+1px
+1PX
+1.5px
+.5px
++.5px
+5.px
+-5px
+-0.0px
+1e3px
+1e-3px
+1e-7px
+1E3PX
+1e
+1e3
+1000000px
+1234567px
+123456.789px
+0.1234567px
+33554431px
+99999999999px
+1e39px
+1cm
+1mm
+1q
+1Q
+1in
+1pt
+1pc
+2em
+2rem
+1ex
+1rex
+1ch
+1rch
+1cap
+1rcap
+1ic
+1ric
+1lh
+1rlh
+1vw
+1vh
+1vi
+1vb
+1vmin
+1vmax
+1svw
+1svh
+1lvw
+1lvh
+1dvw
+1dvh
+1svi
+1lvb
+1dvmin
+1lvmax
+1cqw
+1cqh
+1cqi
+1cqb
+1cqmin
+1cqmax
+10
+10%
+150%
+-10%
+0%
+10foo
+10deg
+10s
+10fr
+10dppx
+min-content
+max-content
+fit-content
+fit-content(20%)
+fit-content(10px)
+fit-content(-1px)
+fit-content()
+stretch
+-webkit-fill-available
+-webkit-fit-content
+-webkit-min-content
+intrinsic
+min-intrinsic
+none
+content
+contain
+auto auto
+1px 2px
+"1px"
+url(a)
+var
+calc-size(auto, size)
+calc-size(auto, size + 10px)
+calc-size(min-content, size * 2)
+calc-size(fit-content, round(up, size, 20px))
+calc-size(50%, size + 1px)
+calc-size(any, 10px)
+calc-size(auto)
+[width text-indent]
+calc(1px + 2em)
+calc(1em + 1px + 2%)
+calc(50% + 10px)
+calc(10px + 50%)
+calc(50% - 10px)
+calc(-10px + 50%)
+calc(-10px)
+calc(1px*2)
+calc(2*1px)
+calc(1px + 2px)
+calc(1in + 1px)
+calc(1in)
+calc(1cm + 1mm)
+calc(1cm)
+calc(50%)
+calc(100%/3)
+calc(100%/3 - 2 * 1em - 2 * 1px)
+calc(1px+2px)
+calc(1px +2px)
+calc(1px+ 2px)
+calc(1px -2px)
+calc(1px  -  2px)
+calc(1 + 2px)
+calc(1px * 1px)
+calc(1px / 1px)
+calc(1px / 2)
+calc(2 / 1px)
+calc()
+calc( )
+calc(1)
+calc(1px 2px)
+calc(1px,2px)
+calc(1px + )
+calc(+ 1px)
+calc(- 1px)
+calc(-1px)
+calc(-(1px + 1em))
+calc((1px))
+calc(((1px + 50%)))
+calc((1px + 2px) * (3 + 4))
+calc(1px - (2em - 3px))
+calc(1px - (2em - (3px - 4%)))
+calc(2 * (50% + 10px))
+calc((50% + 10px) * 2)
+calc((50% + 10px) / 3)
+calc((50% + 10px) / -3)
+calc(1px + (2px + 50%))
+calc(calc(1px + 2px) + 50%)
+-calc(1px)
+CALC(1PX + 1EM)
+calc(1em + 1rem + 1vw + 1vh + 1ex + 1ch + 1px + 1%)
+calc(1vmin + 1vmax + 1lh + 1rlh + 1cqw + 1q)
+calc(1em + 2em)
+calc(1em - 1em)
+calc(1em - 1em + 5px)
+calc(0px + 50%)
+calc(0% + 5px)
+calc(0em + 5px)
+calc(1px * infinity)
+calc(1px * -infinity)
+calc(1px * INFINITY)
+calc(1px * NaN)
+calc(1px / 0)
+calc(-1px / 0)
+calc(0px / 0)
+calc(1% * infinity)
+calc(1px * infinity + 10%)
+calc(10px * pi)
+calc(10px * e)
+calc(e * 1px + pi * 1%)
+calc(10px / 2px * 1px)
+calc(1em / 1px * 1px)
+calc(1px * (1em / 1px))
+calc(1em * 1px / 1px)
+calc(1px * 1px / 1px)
+calc(100% / 1px * 1px)
+calc(10px * 2 * 3)
+calc(10px / 2 / 5)
+calc(2 * 3 * 1em)
+calc(1em * 2 * 3)
+calc(min(50%, 10px) + 5px)
+calc(5px + min(50%, 10px))
+calc(5px - min(50%, 10px))
+calc(2 * min(50%, 10px))
+calc(min(50%, 10px) * 2)
+calc(min(50%, 10px) / 2)
+calc(1px + min(50%, 10px + 1em) * 2)
+calc(1px - min(50%, 10px + 1em) * 2 + 3%)
+calc(min(50%, 10px) * min(2, 3))
+calc(min(50%, 10px) + max(1em, 3%))
+calc(-1 * min(50%, 10px))
+calc(-min(50%, 10px))
+min(50%, 10px)
+min(10px, 50%)
+min(5em, 10px)
+min(1px)
+min(1px, 2px)
+min(1px 2px)
+min()
+min(1px,)
+min(1px, 1)
+min(1px, 2em, 3%, 4vw)
+min(1px, 2px, 50%)
+min(10px, calc(5px + 1em), 5%)
+min(min(1px, 2%), 3px)
+max(1px, 2px, 3px)
+max(1px + 2px, 50% - 1px)
+max(1em, 1rem)
+clamp(1px, 50%, 3px)
+clamp(none, 50%, 3px)
+clamp(1px, 50%, none)
+clamp(none, 50%, none)
+clamp(1px, 2em, 3px)
+clamp(5px, 1px, 3px)
+clamp(1px, 2px)
+clamp(1px, 2px, 3px, 4px)
+clamp(1rem, 2vw + 1rem, 3rem)
+clamp(1rem, 10% + 5px, 3rem)
+round(10px, 3px)
+round(10px, 0px)
+round(5px)
+round(5.5)
+round(up, 10%, 3px)
+round(nearest, 10%, 3px)
+round(up, 10px, 3px)
+round(down, -10px, 3px)
+round(to-zero, -10px, 3px)
+round(1em, 5px)
+round(up, 1em, 0.3em)
+round(foo, 1px, 2px)
+round(1px, 2)
+round(infinity * 1px, 2px)
+round(2px, infinity * 1px)
+mod(10px, 3px)
+mod(-10px, 3px)
+mod(10px, -3px)
+mod(10%, 3px)
+mod(10px, 0px)
+rem(-10px, 3px)
+rem(10px, -3px)
+rem(10%, 3px)
+calc(sin(30deg) * 10px)
+calc(sin(0.5) * 10px)
+calc(cos(60deg) * 10px)
+calc(tan(45deg) * 10px)
+calc(sin(1px) * 10px)
+calc(tan(90deg) * 1px)
+hypot(3px, 4px)
+hypot(3%, 4px)
+hypot(3%, 4%)
+hypot(1em, 2px)
+calc(sqrt(4) * 1px)
+sqrt(4px)
+calc(pow(2, 3) * 1px)
+calc(pow(2, -1) * 1px)
+calc(log(8, 2) * 1px)
+calc(log(e) * 1px)
+calc(exp(1) * 1px)
+calc(exp(1px) * 1px)
+abs(-5px)
+abs(5px - 10px)
+abs(-5%)
+abs(50% - 10px)
+abs(1em - 30px)
+calc(sign(-5px) * 1px)
+calc(sign(1em - 30px) * 1px)
+calc(sign(10%) * 1px)
+calc(sign(0px) * 1px)
+calc(progress(5px, 0px, 10px) * 10px)
+calc(progress(5, 0, 10) * 10px)
+calc(progress(1em, 0px, 10px) * 10px)
+calc(sibling-index() * 1px)
+calc(sibling-count() * 1px)
+calc(1px * calc(2 * calc(3)))
+calc(1px + 1deg)
+calc(1px + 1s)
+calc(50% + 10%)
+calc(5px + 50% - 5px)
+calc(5px + 50% + 5px + 25%)
+calc(1px + 1in + 1cm)
+calc(1px + /* comentario */ 2px)
+calc(1px/**/+/**/2px)
+calc( 1px + 2px )
+calc(1px + 2px
+calc((1px + 2px
+calc(1px + 2px))
+[z-index order]
+1
+-1
++1
+0
+-0
+1.0
+1.5
+1e3
+99999999999
+-99999999999
+2147483647
+2147483648
+calc(1)
+calc(1.4)
+calc(1.5)
+calc(1.6)
+calc(-1.5)
+calc(2.5)
+calc(1 + 2)
+calc(3/2)
+calc(1/0)
+calc(NaN)
+calc(1em/1px)
+calc(1px)
+round(2.5)
+auto
+1 2
+1px
+[opacity flex-grow line-height stroke-miterlimit]
+0
+1
+.5
+-.5
++0.5
+50%
+150%
+-50%
+2
+1e2
+1e-10
+calc(0.5 + 0.1)
+calc(50% + 10%)
+calc(0.5 + 10%)
+calc(2)
+calc(-1)
+calc(1em/1px)
+calc(1px/1em)
+calc(infinity)
+min(0.3, 0.5)
+max(0.3, 0.5, 2%)
+sin(90deg)
+cos(pi)
+sign(5)
+0.123456789
+123456789
+0.000001234
+1px
+calc(1px)
+auto
+0 0
+[transition-duration transition-delay animation-duration animation-delay]
+0s
+1s
+200ms
+.5s
+-1s
+0
+1
+1S
+200MS
+0ms
+1e3ms
+calc(1s + 200ms)
+calc(1s * 2)
+calc(100ms)
+calc(-1s)
+min(1s, 200ms)
+1s, 2s
+1s,2s , 300ms
+1s,
+,1s
+1s 2s
+auto
+1px
+calc(1s + 1px)
+inherit, 1s
+[rotate]
+45deg
+-45deg
+100grad
+1rad
+1turn
+0
+90
+0deg
+.25turn
+370deg
+calc(1turn - 30deg)
+calc(45deg + 1rad)
+calc(1rad)
+calc(1turn)
+calc(0.5turn)
+atan2(1px, 1px)
+atan2(1, -1)
+atan(1)
+asin(1)
+acos(2)
+min(1turn, 45deg)
+none
+x 45deg
+y 45deg
+45deg x
+z 45deg
+1 0 0 45deg
+0 1 0 45deg
+0 0 1 45deg
+0 0 0 45deg
+1 1 1 45deg
+45deg 1 2 3
+2 0 0 45deg
+0 0 5 45deg
+1 0 45deg
+1deg 2deg
+1px
+## Un porcentaje dentro de una función que da un número: solo vale si la propiedad es un número o admite porcentajes.
+[width border-top-width rotate transition-delay line-height flex-grow tab-size opacity scale order font-weight]
+calc(1px * sign(10%))
+calc(1deg * sign(10%))
+calc(1s * sign(10%))
+sign(10%)
+calc(10% / 5%)
+calc(100 * (10% / 5%))
+## Medidas que Chromium guarda con menos precisión de la que se escribe.
+[outline-offset outline-width border-top-width column-rule-width border-spacing overflow-clip-margin -webkit-text-stroke-width letter-spacing margin-top]
+0.1px
+0.999px
+1.5px
+10.3px
+-0.1px
+-2.7px
+calc(-2.7px)
+[font-weight font-stretch]
+3.7
+349.99
+350.7
+33.33333%
+99.9%
+[font-style]
+oblique 10.3deg
+oblique -10.3deg
+[overflow-clip-margin]
+calc(5px)
+content-box calc(5px)
+max(1px, 5px)
+0
+content-box 0
+content-box calc(-5px)
+content-box -5px
+calc(5px) content-box

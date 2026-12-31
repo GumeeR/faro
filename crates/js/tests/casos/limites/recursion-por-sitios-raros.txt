@@ -1,0 +1,41 @@
+getter RangeError: Maximum call stack size exceeded
+setter RangeError: Maximum call stack size exceeded
+toString RangeError: Maximum call stack size exceeded
+valueOf RangeError: Maximum call stack size exceeded
+toPrimitive RangeError: Maximum call stack size exceeded
+toJSON RangeError: Maximum call stack size exceeded
+proxy que se tiene por prototipo RangeError: Maximum call stack size exceeded
+trampa get RangeError: Maximum call stack size exceeded
+trampa has RangeError: Maximum call stack size exceeded
+trampa ownKeys RangeError: Maximum call stack size exceeded
+trampa apply RangeError: Maximum call stack size exceeded
+trampa construct RangeError: Maximum call stack size exceeded
+constructor RangeError: Maximum call stack size exceeded
+constructor derivado RangeError: Maximum call stack size exceeded
+sort RangeError: Maximum call stack size exceeded
+map RangeError: Maximum call stack size exceeded
+reduce RangeError: Maximum call stack size exceeded
+replace RangeError: Maximum call stack size exceeded
+forEach de un Map RangeError: Maximum call stack size exceeded
+JSON.parse con función RangeError: Maximum call stack size exceeded
+call RangeError: Maximum call stack size exceeded
+apply RangeError: Maximum call stack size exceeded
+bind RangeError: Maximum call stack size exceeded
+Reflect.apply RangeError: Maximum call stack size exceeded
+Reflect.construct RangeError: Maximum call stack size exceeded
+generador RangeError: Maximum call stack size exceeded
+iterador RangeError: Maximum call stack size exceeded
+desestructurar RangeError: Maximum call stack size exceeded
+plantilla etiquetada RangeError: Maximum call stack size exceeded
+eval RangeError: Maximum call stack size exceeded
+new Function RangeError: Maximum call stack size exceeded
+instanceof RangeError: Maximum call stack size exceeded
+species RangeError: Maximum call stack size exceeded
+concat RangeError: Maximum call stack size exceeded
+flat de un array que se contiene RangeError: Maximum call stack size exceeded
+join de un array que se contiene termina string
+Error con stack RangeError: Maximum call stack size exceeded
+igualdad RangeError: Maximum call stack size exceeded
+mensaje de error RangeError: Maximum call stack size exceeded
+true true
+RangeError true

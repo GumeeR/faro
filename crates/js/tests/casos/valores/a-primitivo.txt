@@ -1,0 +1,32 @@
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value sv
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value sv
+ReferenceError Date_ is not defined 
+TypeError Cannot convert object to primitive value sv
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value sv
+TypeError Cannot convert object to primitive value sv
+TypeError Cannot convert object to primitive value sv
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value vs
+TypeError Cannot convert object to primitive value sv
+número 5 string default! true
+texto 7 string default! true
+nulo 0 string default! true
+indefinido NaN string default! true
+booleano 1 string default! true
+enorme Cannot convert a BigInt value to a number string default! true
+TypeError number 1 is not a function
+TypeError object is not a function
+TypeError string "a" is not a function
+ts
+ts
+Cannot convert object to primitive value
+Cannot convert object to primitive value
+Cannot convert object to primitive value
+sin capturar: TypeError: Cannot convert a Symbol value to a string

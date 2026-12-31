@@ -1,0 +1,47 @@
+Mine(3) [ 3, 1, 2 ] 
+map true false 3 llamadas: 3
+filter true false 2 llamadas: 0
+slice true false 2 llamadas: 2
+splice true false 1 llamadas: 1
+concat true false 4 llamadas: 0
+flat true false 3 llamadas: 0
+flatMap true false 3 llamadas: 0
+toSorted false false 3 llamadas: 
+toReversed false false 3 llamadas: 
+toSpliced false false 2 llamadas: 
+with false false 3 llamadas: 
+reverse true true 3 llamadas: 
+sort true true 3 llamadas: 
+fill true true 3 llamadas: 
+copyWithin true true 3 llamadas: 
+undefined [ 2, 3, 4 ] true
+null [ 2, 3, 4 ] true
+Object [Number: 3] { '0': 2, '1': 3, '2': 4 } false
+flecha TypeError: object.constructor[Symbol.species] is not a constructor
+número TypeError: object.constructor[Symbol.species] is not a constructor
+otro objeto { '0': 2, '1': 3, '2': 4, length: 3, propio: true } false
+congelado TypeError: Cannot define property 0, object is not extensible
+de sobra [ 2, 3, 4, 9, 9 ] true
+undefined [ 1, 2, 3 ]
+object TypeError: object.constructor[Symbol.species] is not a constructor
+number TypeError: object.constructor[Symbol.species] is not a constructor
+string TypeError: object.constructor[Symbol.species] is not a constructor
+object [ 1, 2, 3 ]
+function [ 1, 2, 3 ]
+Array Array
+Mine(2) [ 1, 2 ] 2
+Thing { '0': 1, '1': 2, given: undefined, length: 2 }
+Thing { '0': 'a', '1': undefined, given: 2, length: 2 }
+[ 1 ] [ 1 ] [ 7 ]
+[
+  0,
+  'a',
+  'b',
+  [ 1, 2, Symbol(Symbol.isConcatSpreadable): false ],
+  { '0': 'no', length: 1 },
+  [ 3 ],
+  'xy',
+  null
+]
+[ <1 empty item>, 'x', <1 empty item> ] [ 1, <1 empty item>, 2 ]
+[ [Number: 1], 2 ] [ [String: 'ab'], 'c' ]

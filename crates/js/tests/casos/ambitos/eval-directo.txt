@@ -1,0 +1,38 @@
+6
+10 20
+sí 10
+undefined undefined undefined
+TypeError Assignment to constant variable.
+true 2 undefined
+bloque
+bloque
+true undefined
+local local global
+undefined
+1 undefined
+undefined
+dentro global global global global global
+5 true undefined undefined null undefined
+1 + → SyntaxError: Unexpected end of input
+let a; let a; → SyntaxError: Identifier 'a' has already been declared
+return 1 → SyntaxError: Illegal return statement
+break; → SyntaxError: Illegal break statement
+var 1x → SyntaxError: Invalid or unexpected token
+new.target → SyntaxError: new.target expression is not allowed here
+super.x → SyntaxError: 'super' keyword unexpected here
+await 1 → SyntaxError: await is only valid in async functions and the top level bodies of modules
+({a:1,b}) → ReferenceError: b is not defined
+"use strict"; with({}){} → SyntaxError: Strict mode code may not include a with statement
+{ → SyntaxError: Unexpected end of input
+yield 1 → SyntaxError: Unexpected number
+let let = 1 → SyntaxError: let is disallowed as a lexically bound name
+for(;; → SyntaxError: Unexpected end of input
+SyntaxError Identifier 'x' has already been declared
+pisado pisado
+1 number number
+9
+campo A true 5
+01
+stringcierra
+1
+mío 1

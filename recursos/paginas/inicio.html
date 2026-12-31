@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faro</title>
+<meta name="description" content="Portada de Faro, un navegador web escrito desde cero en Rust.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306121c'/%3E%3Cpath d='M16 9 0 3v12zM16 9l16-6v12z' fill='%23ffd27a'/%3E%3Cpath d='M12 12h8l2 18H10z' fill='%23f3ead7'/%3E%3Cpath d='M11.6 17h8.9l.5 5h-10z' fill='%23c8452f'/%3E%3Cpath d='M12 5h8v7h-8z' fill='%23fff4d8'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --noche: #06121c;
+    --noche-alta: #04090f;
+    --hondo: #081a27;
+    --horizonte: #17506a;
+    --espuma: #dbe8e6;
+    --niebla: #8fb1ba;
+    --linea: rgba(143, 177, 186, .2);
+    --luz: #ffd27a;
+    --luz-viva: #fff4d8;
+    --rojo: #ff7d63;
+    --verde: #6fdca6;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: Menlo, Consolas, monospace;
+    --margen: clamp(1.25rem, 6vw, 5.5rem);
+    --torre: clamp(230px, 32vw, 400px);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--noche);
+    color: var(--espuma);
+    font: 1rem/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--luz); outline-offset: 3px; }
+  ::selection { background: var(--luz); color: var(--noche); }
+
+  /* ------------------------------------------------------------ la noche */
+  .noche {
+    position: relative;
+    height: clamp(580px, 68vh, 780px);
+    overflow: hidden;
+    background: linear-gradient(var(--noche-alta) 0%, #071b2b 38%, #0d3347 68%, var(--horizonte) 86%);
+  }
+  .estrellas { position: absolute; inset: 0; width: 100%; height: 80%; }
+
+  /* Un punto sin tamaño en la lámpara: los haces cuelgan de él y giran a su alrededor. */
+  .lampara {
+    position: absolute;
+    right: calc(7vw + var(--torre) * .5);
+    bottom: calc(var(--torre) * 1.0725);
+    width: 0;
+    height: 0;
+    animation: barrido 14s 4s cubic-bezier(.45, 0, .55, 1) infinite;
+  }
+  .haz { position: absolute; height: 460px; top: -230px; }
+  .haz-largo {
+    right: 0;
+    width: 1500px;
+    clip-path: polygon(100% 48.6%, 100% 51.4%, 0 92%, 0 0);
+    background: linear-gradient(to left, rgba(255, 240, 204, .95), rgba(255, 227, 164, .74) 9%, rgba(255, 219, 145, .56) 20%, rgba(255, 212, 128, .4) 34%, rgba(255, 208, 118, .25) 52%, rgba(255, 205, 112, .12) 74%, rgba(255, 205, 112, .04));
+  }
+  .haz-corto {
+    left: 0;
+    width: 900px;
+    clip-path: polygon(0 48.6%, 0 51.4%, 100% 84%, 100% 8%);
+    background: linear-gradient(to right, rgba(255, 240, 204, .95), rgba(255, 227, 164, .68) 14%, rgba(255, 216, 138, .45) 34%, rgba(255, 208, 118, .24) 60%, rgba(255, 205, 112, .06));
+  }
+  @keyframes barrido {
+    0%, 12%, 88%, 100% { transform: scaleX(1); opacity: 1; }
+    30% { transform: scaleX(.05); opacity: .55; }
+    50% { transform: scaleX(-1); opacity: 1; }
+    70% { transform: scaleX(-.05); opacity: .55; }
+  }
+
+  .torre {
+    position: absolute;
+    right: 7vw;
+    bottom: 0;
+    width: var(--torre);
+    height: calc(var(--torre) * 1.4);
+  }
+  .mar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--torre) * .21);
+    background: linear-gradient(#0e3b50, var(--noche) 92%);
+  }
+  .mar::before, .mar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='14'%3E%3Cpath d='M0 7q20-9 40 0t40 0t40 0t40 0v7H0z' fill='%230e3b50'/%3E%3C/svg%3E") 0 0 repeat-x;
+  }
+  .mar::before { top: -13px; }
+  .mar::after {
+    top: 34%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='14'%3E%3Cpath d='M0 8q20-9 40 0t40 0t40 0t40 0' fill='none' stroke='%232f7189' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-position-x: 46px;
+    opacity: .7;
+  }
+  .reflejo {
+    position: absolute;
+    right: calc(7vw + var(--torre) * .27);
+    bottom: 0;
+    width: calc(var(--torre) * .46);
+    height: calc(var(--torre) * .19);
+  }
+
+  .portada {
+    position: relative;
+    max-width: 39rem;
+    margin-left: var(--margen);
+    padding-top: clamp(2.5rem, 8vh, 6.5rem);
+  }
+  h1 {
+    margin: 0 0 .12em -.045em;
+    font: 400 clamp(5.25rem, 15vw, 11.5rem)/.86 var(--serif);
+    letter-spacing: -.035em;
+    color: var(--luz-viva);
+    text-shadow: 0 0 70px rgba(255, 210, 122, .45);
+  }
+  .lema {
+    margin: 0 0 clamp(1.25rem, 3.4vh, 2.25rem);
+    max-width: 25em;
+    font: 1.25rem/1.45 var(--serif);
+    color: #f0ead9;
+  }
+
+  /* ------------------------------------------------------------ la dirección */
+  .direccion { position: relative; z-index: 2; margin: 0; max-width: 34rem; }
+  .campo { position: relative; }
+  .direccion label { display: block; margin-bottom: .5rem; font-size: .875rem; color: #c5d8da; }
+  .caja {
+    display: flex;
+    border: 1px solid rgba(255, 210, 122, .55);
+    border-radius: 5px;
+    background: rgba(4, 13, 21, .78);
+    box-shadow: 0 14px 40px rgba(0, 8, 16, .45);
+  }
+  .caja:focus-within { border-color: var(--luz); box-shadow: 0 0 0 3px rgba(255, 210, 122, .25), 0 14px 40px rgba(0, 8, 16, .45); }
+  .caja input {
+    flex: 1;
+    min-width: 0;
+    padding: .95rem 1rem;
+    border: 0;
+    background: none;
+    color: var(--luz-viva);
+    font: 1rem/1.3 var(--mono);
+    outline: 0;
+  }
+  .caja input::placeholder { color: #7f9ea8; opacity: 1; }
+  .caja button {
+    margin: 5px;
+    padding: 0 1.35rem;
+    border: 0;
+    border-radius: 3px;
+    background: var(--luz);
+    color: #231a06;
+    font: 600 1rem var(--sans);
+    cursor: pointer;
+  }
+  .caja button:hover { background: #ffe2a6; }
+  #sugerencias {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid rgba(143, 177, 186, .35);
+    border-radius: 5px;
+    background: #0a2130;
+    box-shadow: 0 20px 50px rgba(0, 5, 10, .6);
+  }
+  #sugerencias[hidden] { display: none; }
+  #sugerencias li { display: flex; gap: .75rem; align-items: baseline; padding: .5rem .65rem; border-radius: 3px; cursor: pointer; }
+  #sugerencias li[aria-selected="true"], #sugerencias li:hover { background: rgba(255, 210, 122, .16); }
+  #sugerencias b { font: 1.0625rem var(--serif); color: var(--luz-viva); white-space: nowrap; }
+  #sugerencias span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8125rem; color: var(--niebla); }
+  .aviso { min-height: 1.5em; margin: .6rem 0 0; font-size: .875rem; color: var(--luz); }
+
+  /* ------------------------------------------------------------ el libro de faros */
+  main { padding: clamp(1.75rem, 3.5vw, 3rem) var(--margen) 4rem; }
+  .entrada { display: flex; flex-wrap: wrap; gap: .75rem 3rem; align-items: baseline; justify-content: space-between; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .entrada p { margin: 0; max-width: 37rem; color: var(--niebla); }
+  .entrada .clave { max-width: 23rem; font-size: .875rem; }
+  code { font: .8125em var(--mono); color: var(--luz); white-space: nowrap; }
+
+  .grupo {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+    gap: 0 clamp(1.5rem, 4vw, 4rem);
+    padding: 1.75rem 0 2.25rem;
+    border-top: 1px solid var(--linea);
+  }
+  .grupo h2 { margin: .3rem 0 .35rem; font: 400 1.75rem/1.15 var(--serif); color: var(--luz-viva); }
+  .grupo > div p { margin: 0; max-width: 17rem; font-size: .9375rem; color: var(--niebla); }
+
+  .luces { margin: 0; padding: 0; list-style: none; }
+  .luces a {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(9rem, 13.5rem) minmax(0, 1fr) auto;
+    gap: 0 1rem;
+    align-items: baseline;
+    padding: .8rem .75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color .2s;
+  }
+  .luces a:hover, .luces a:focus-visible { background: linear-gradient(90deg, rgba(255, 210, 122, .17), rgba(255, 210, 122, 0) 75%); }
+  .punto {
+    --c: var(--luz);
+    align-self: start;
+    justify-self: center;
+    margin-top: .55rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 12px 2px var(--c);
+    opacity: .95;
+  }
+  .roja .punto { --c: var(--rojo); }
+  .verde .punto { --c: var(--verde); }
+  .blanca .punto { --c: #f4f8ff; }
+  .luces a:hover .punto, .luces a:focus-visible .punto { animation: var(--ritmo) var(--periodo) linear infinite; }
+  .nombre { font: 1.25rem/1.3 var(--serif); color: var(--luz-viva); }
+  .detalle { color: #b9ced2; }
+  .senal { font: .75rem var(--mono); color: var(--niebla); white-space: nowrap; }
+
+  /* Ritmos de luz: grupos de destellos, isofase, ocultaciones, fija y centelleante. */
+  @keyframes d    { 0%, 12% { opacity: 1; } 18%, 94% { opacity: .08; } 100% { opacity: 1; } }
+  @keyframes gpd2 { 0%, 6%, 22%, 28% { opacity: 1; } 10%, 18%, 32%, 96% { opacity: .08; } 100% { opacity: 1; } }
+  @keyframes gpd3 { 0%, 5%, 17%, 22%, 34%, 39% { opacity: 1; } 8%, 14%, 25%, 31%, 42%, 97% { opacity: .08; } 100% { opacity: 1; } }
+  @keyframes gpd4 { 0%, 3%, 12%, 15%, 24%, 27%, 36%, 39% { opacity: 1; } 5%, 10%, 17%, 22%, 29%, 34%, 41%, 98% { opacity: .08; } 100% { opacity: 1; } }
+  @keyframes iso  { 0%, 49% { opacity: 1; } 51%, 99% { opacity: .08; } 100% { opacity: 1; } }
+  @keyframes oc   { 0%, 76% { opacity: 1; } 79%, 96% { opacity: .08; } 100% { opacity: 1; } }
+
+  /* ------------------------------------------------------------ la derrota */
+  .derrota { padding: 2.75rem var(--margen) 3.5rem; background: var(--hondo); border-top: 1px solid var(--linea); }
+  .derrota h2 { margin: 0 0 .4rem; font: 400 1.75rem/1.2 var(--serif); color: var(--luz-viva); }
+  .derrota > p { margin: 0 0 2.25rem; max-width: 40rem; color: var(--niebla); }
+  .derrota ol { display: grid; grid-template-columns: repeat(8, 1fr); margin: 0; padding: 0; list-style: none; }
+  .derrota li { position: relative; padding: 1.75rem .9rem 0 0; font-size: .875rem; line-height: 1.45; color: #b9ced2; }
+  .derrota li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; border-top: 2px dashed rgba(255, 210, 122, .45); }
+  .derrota li::after { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border: 2px solid var(--luz); border-radius: 50%; background: var(--hondo); }
+  .derrota li:last-child::before { display: none; }
+  .derrota li:last-child::after { background: var(--luz); box-shadow: 0 0 18px var(--luz); }
+  .derrota b { display: block; margin-bottom: .2rem; font: 700 .9375rem var(--mono); color: var(--luz-viva); }
+
+  footer { display: flex; flex-wrap: wrap; gap: 1rem 4rem; justify-content: space-between; padding: 2rem var(--margen) 3rem; background: var(--noche-alta); font-size: .875rem; color: var(--niebla); }
+  footer p { margin: 0; max-width: 38rem; }
+  footer strong { color: var(--espuma); font-weight: 600; }
+
+  /* ------------------------------------------------------------ pantallas estrechas */
+  @media (max-width: 1040px) {
+    .derrota ol { grid-template-columns: repeat(4, 1fr); row-gap: 2rem; }
+  }
+  @media (max-width: 860px) {
+    .grupo { grid-template-columns: 1fr; gap: 1rem; }
+    .grupo > div p { max-width: none; }
+    .luces { margin: 0 -.75rem; }
+    .luces a { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+    .detalle { grid-column: 2 / -1; font-size: .9375rem; }
+    .senal { grid-column: 3; grid-row: 1; }
+  }
+  @media (max-width: 620px) {
+    .noche { height: 720px; }
+    .portada { margin-right: var(--margen); padding-top: 2.5rem; }
+    .lema { font-size: 1.125rem; }
+    .torre { right: 4vw; }
+    .lampara { right: calc(4vw + var(--torre) * .5); }
+    .reflejo { right: calc(4vw + var(--torre) * .27); }
+    .haz { height: 620px; top: -400px; }
+    .haz-largo { width: 760px; clip-path: polygon(100% 63.6%, 100% 65.4%, 0 78%, 0 0); }
+    .haz-corto { clip-path: polygon(0 63.6%, 0 65.4%, 100% 90%, 100% 20%); }
+    .caja button { padding: 0 1rem; }
+    .derrota ol { grid-template-columns: 1fr; row-gap: 0; }
+    .derrota li { padding: 0 0 1.4rem 2rem; }
+    .derrota li::before { top: 8px; bottom: -8px; left: 5px; right: auto; border-top: 0; border-left: 2px dashed rgba(255, 210, 122, .45); }
+    .derrota li::after { top: 4px; }
+    .derrota li:last-child { padding-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lampara { animation: none; }
+    .luces a:hover .punto, .luces a:focus-visible .punto { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="noche">
+  <svg class="estrellas" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <g fill="#e9f3ff" opacity=".9"><circle cx="1479" cy="77" r="2.1"/><circle cx="572" cy="29" r="1.4"/><circle cx="404" cy="71" r="1.4"/><circle cx="1238" cy="40" r="1.4"/><circle cx="536" cy="21" r="1.4"/><circle cx="1453" cy="30" r="1.4"/><circle cx="685" cy="128" r="1.4"/><circle cx="335" cy="93" r="2.1"/><circle cx="1562" cy="147" r="2.1"/><circle cx="424" cy="14" r="1.4"/><circle cx="853" cy="418" r="1.4"/><circle cx="391" cy="78" r="2.1"/><circle cx="286" cy="58" r="1.4"/><circle cx="1249" cy="40" r="1.4"/><circle cx="1358" cy="90" r="2.1"/></g>
+    <g fill="#e9f3ff" opacity=".6"><circle cx="739" cy="138" r=".9"/><circle cx="1545" cy="68" r=".9"/><circle cx="939" cy="138" r=".9"/><circle cx="464" cy="185" r=".9"/><circle cx="1479" cy="33" r="1.4"/><circle cx="6" cy="156" r=".9"/><circle cx="665" cy="113" r=".9"/><circle cx="1397" cy="239" r=".9"/><circle cx="683" cy="160" r="1.4"/><circle cx="907" cy="145" r=".9"/><circle cx="86" cy="185" r="1.4"/><circle cx="1067" cy="212" r=".9"/><circle cx="766" cy="46" r="1.4"/><circle cx="1324" cy="264" r="1.4"/><circle cx="359" cy="28" r="1.4"/><circle cx="1552" cy="15" r=".9"/><circle cx="1099" cy="169" r=".9"/><circle cx="1533" cy="109" r=".9"/><circle cx="19" cy="133" r=".9"/><circle cx="857" cy="234" r=".9"/><circle cx="576" cy="119" r=".9"/><circle cx="872" cy="386" r=".9"/><circle cx="1159" cy="219" r=".9"/><circle cx="1023" cy="201" r=".9"/><circle cx="1197" cy="121" r=".9"/><circle cx="1510" cy="11" r=".9"/><circle cx="55" cy="82" r=".9"/><circle cx="304" cy="181" r=".9"/><circle cx="143" cy="188" r=".9"/><circle cx="367" cy="92" r=".9"/><circle cx="63" cy="28" r=".9"/><circle cx="138" cy="20" r=".9"/><circle cx="428" cy="272" r=".9"/><circle cx="1131" cy="309" r="1.4"/><circle cx="30" cy="84" r=".9"/></g>
+    <g fill="#e9f3ff" opacity=".35"><circle cx="608" cy="224" r=".9"/><circle cx="514" cy="258" r=".9"/><circle cx="409" cy="63" r=".9"/><circle cx="1015" cy="414" r=".9"/><circle cx="377" cy="221" r=".9"/><circle cx="440" cy="265" r=".9"/><circle cx="93" cy="153" r=".9"/><circle cx="444" cy="87" r=".9"/><circle cx="1111" cy="107" r=".9"/><circle cx="797" cy="42" r=".9"/><circle cx="988" cy="9" r=".9"/><circle cx="1407" cy="259" r=".9"/><circle cx="762" cy="59" r=".9"/><circle cx="1306" cy="185" r=".9"/><circle cx="987" cy="38" r=".9"/><circle cx="44" cy="48" r=".9"/><circle cx="923" cy="215" r=".9"/><circle cx="1197" cy="225" r=".9"/><circle cx="1340" cy="30" r=".9"/><circle cx="831" cy="40" r=".9"/><circle cx="1499" cy="62" r=".9"/><circle cx="942" cy="119" r=".9"/><circle cx="563" cy="282" r=".9"/><circle cx="126" cy="16" r=".9"/><circle cx="826" cy="378" r=".9"/><circle cx="237" cy="102" r=".9"/><circle cx="1155" cy="349" r=".9"/><circle cx="1585" cy="259" r=".9"/><circle cx="1255" cy="104" r=".9"/><circle cx="1112" cy="292" r=".9"/><circle cx="1105" cy="111" r=".9"/><circle cx="21" cy="135" r=".9"/><circle cx="145" cy="240" r=".9"/><circle cx="772" cy="52" r=".9"/><circle cx="1277" cy="90" r=".9"/><circle cx="819" cy="173" r=".9"/><circle cx="138" cy="296" r=".9"/><circle cx="1502" cy="197" r=".9"/><circle cx="1335" cy="289" r=".9"/><circle cx="580" cy="100" r=".9"/><circle cx="1416" cy="367" r=".9"/><circle cx="127" cy="286" r=".9"/><circle cx="326" cy="52" r=".9"/><circle cx="1019" cy="45" r=".9"/><circle cx="85" cy="298" r=".9"/><circle cx="460" cy="128" r=".9"/><circle cx="1317" cy="9" r=".9"/><circle cx="1581" cy="150" r=".9"/><circle cx="1260" cy="394" r=".9"/><circle cx="1576" cy="222" r=".9"/><circle cx="53" cy="96" r=".9"/><circle cx="1038" cy="16" r=".9"/><circle cx="722" cy="65" r=".9"/><circle cx="62" cy="216" r=".9"/><circle cx="1586" cy="141" r=".9"/><circle cx="413" cy="35" r=".9"/><circle cx="170" cy="58" r=".9"/><circle cx="1158" cy="47" r=".9"/><circle cx="491" cy="115" r=".9"/><circle cx="178" cy="129" r=".9"/></g>
+  </svg>
+
+  <div class="lampara" aria-hidden="true">
+    <div class="haz haz-largo"></div>
+    <div class="haz haz-corto"></div>
+  </div>
+
+  <svg class="torre" viewBox="0 0 400 560" role="img" aria-label="Un faro encendido sobre un islote, de noche">
+    <defs>
+      <linearGradient id="sombra" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#06121c" stop-opacity=".08"/>
+        <stop offset=".35" stop-color="#06121c" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#06121c" stop-opacity=".78"/>
+      </linearGradient>
+      <radialGradient id="halo">
+        <stop offset="0" stop-color="#ffe3a3" stop-opacity=".9"/>
+        <stop offset=".3" stop-color="#ffd584" stop-opacity=".4"/>
+        <stop offset=".62" stop-color="#ffcf75" stop-opacity=".12"/>
+        <stop offset="1" stop-color="#ffcf75" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="brillo">
+        <stop offset="0" stop-color="#fffaf0"/>
+        <stop offset=".3" stop-color="#ffefc4" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#ffdf9a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="200" cy="130.5" r="130" fill="url(#halo)"/>
+    <!-- islote -->
+    <path d="M8 560 34 512l26-10 14-24 34-12 16-22 40-8 78 0 46 12 38 26 14 26 34 14 20 46z" fill="#0a1a25"/>
+    <path d="m74 478 34-12 16-22 40-8-22 40-40 22-34 6z" fill="#17384a"/>
+    <path d="m164 436 78 0-14 34-50 14-36-8z" fill="#112a39"/>
+    <path d="m34 512 26-10 34-4-18 34-44 16z" fill="#133041"/>
+    <path d="m288 448 38 26 14 26-40-8-26-24z" fill="#0f2634"/>
+    <!-- casa del farero -->
+    <path d="M250 404h66v40h-66z" fill="#5d6f76"/>
+    <path d="m244 406 12-22h54l12 22z" fill="#7a2c22"/>
+    <path d="M264 416h11v13h-11zM291 416h11v13h-11z" fill="#ffd27a"/>
+    <!-- torre -->
+    <path d="M176 172h48l14 270h-76z" fill="#f3ead7"/>
+    <path d="M173.8 214h52.4l2.6 50h-57.6zM168.3 320h63.4l2.6 50h-68.6z" fill="#c8452f"/>
+    <path d="M176 172h48l14 270h-76z" fill="url(#sombra)"/>
+    <path d="M196 284h9v16h-9z" fill="#10222e"/>
+    <path d="M195 390h9v16h-9z" fill="#ffd27a"/>
+    <path d="M190 442v-15a9.5 9.5 0 0 1 19 0v15z" fill="#10222e"/>
+    <!-- balcón y linterna -->
+    <path d="m172 172-8-11h72l-8 11z" fill="#233d4b"/>
+    <path d="M166 161v-15h68v15M177.3 161v-15M188.6 161v-15M200 161v-15M211.3 161v-15M222.6 161v-15" fill="none" stroke="#3c5b69" stroke-width="2"/>
+    <path d="M182 112h36v36h-36z" fill="#ffeebf"/>
+    <path d="M182 112v36M194 112v36M206 112v36M218 112v36M182 130h36" fill="none" stroke="#1b2f3a" stroke-width="2"/>
+    <path d="M175 113a25 23 0 0 1 50 0z" fill="#a63a28"/>
+    <path d="M200 91V72" stroke="#3c5b69" stroke-width="3"/>
+    <circle cx="200" cy="89" r="4" fill="#a63a28"/>
+    <circle cx="200" cy="130.5" r="44" fill="url(#brillo)"/>
+  </svg>
+
+  <div class="mar" aria-hidden="true"></div>
+  <svg class="reflejo" viewBox="0 0 184 76" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#ffd98f" stroke-linecap="round" stroke-width="3">
+      <path d="M62 10h60" opacity=".7"/><path d="M36 22h40M88 22h58" opacity=".55"/>
+      <path d="M54 35h70M136 35h22" opacity=".42"/><path d="M26 48h36M78 48h54" opacity=".3"/>
+      <path d="M50 61h30M96 61h50" opacity=".18"/>
+    </g>
+  </svg>
+
+  <div class="portada">
+    <h1>Faro</h1>
+    <p class="lema">Un navegador web escrito desde cero en Rust, sin una sola dependencia.</p>
+    <form class="direccion" id="direccion" action="#paginas">
+      <label for="dir">Escribe una dirección o el nombre de una página de esta guía</label>
+      <div class="campo"><div class="caja">
+        <input id="dir" name="dir" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="https://" role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list">
+        <button type="submit">Abrir</button>
+      </div>
+      <ul id="sugerencias" role="listbox" aria-label="Páginas que coinciden" hidden></ul></div>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </div>
+</header>
+
+<main id="paginas">
+  <div class="entrada">
+    <p>Quince páginas hechas para poner a prueba el navegador. Cada una tiene su propia luz, como los faros de verdad: pasa el cursor por encima para ver el ritmo.</p>
+    <p class="clave"><code>GpD(4) B 20 s</code> se lee «grupos de cuatro destellos blancos cada veinte segundos».</p>
+  </div>
+
+  <section class="grupo">
+    <div><h2>Para leer</h2><p>Texto largo, tablas, flotantes y maquetas de tres épocas.</p></div>
+    <ul class="luces">
+      <li><a class="blanca" href="articulo.html" style="--ritmo: gpd4; --periodo: 10s"><i class="punto"></i><span class="nombre">Faro marítimo</span><span class="detalle">Artículo de enciclopedia con ficha, índice, tablas y notas al pie</span><span class="senal">GpD(4) B 20 s</span></a></li>
+      <li><a href="portada-noticias.html" style="--ritmo: d; --periodo: 5s"><i class="punto"></i><span class="nombre">El Espigón</span><span class="detalle">Un foro de enlaces de 2004, con tablas dentro de tablas</span><span class="senal">D Am 5 s</span></a></li>
+      <li><a class="verde" href="documentacion.html" style="--ritmo: iso; --periodo: 4s"><i class="punto"></i><span class="nombre">Destello</span><span class="detalle">Manual de una biblioteca, con índice que te sigue y pestañas</span><span class="senal">Iso V 4 s</span></a></li>
+      <li><a class="roja" href="blog.html" style="--ritmo: oc; --periodo: 6s"><i class="punto"></i><span class="nombre">Cuaderno de costa</span><span class="detalle">Una entrada de blog con letra capital, notas al margen y modo oscuro</span><span class="senal">Oc R 6 s</span></a></li>
+    </ul>
+  </section>
+
+  <section class="grupo">
+    <div><h2>Para usar</h2><p>Aplicaciones pequeñas: estado, sucesos y formularios.</p></div>
+    <ul class="luces">
+      <li><a href="tienda.html" style="--ritmo: gpd2; --periodo: 6s"><i class="punto"></i><span class="nombre">Barlovento</span><span class="detalle">Tienda con filtros, estrellas y un carrito que hace cuentas</span><span class="senal">GpD(2) Am 6 s</span></a></li>
+      <li><a class="blanca" href="panel.html" style="--ritmo: gpd3; --periodo: 8s"><i class="punto"></i><span class="nombre">Red de faros</span><span class="detalle">Panel de datos con gráficas en SVG y minigráficas en canvas</span><span class="senal">GpD(3) B 8 s</span></a></li>
+      <li><a href="tareas.html" style="--ritmo: iso; --periodo: 2s"><i class="punto"></i><span class="nombre">A bordo</span><span class="detalle">Lista de tareas que se guarda sola y se maneja con el teclado</span><span class="senal">Iso Am 2 s</span></a></li>
+      <li><a class="verde" href="componentes.html" style="--ritmo: gpd3; --periodo: 10s"><i class="punto"></i><span class="nombre">Cuadrante de guardias</span><span class="detalle">Aplicación reactiva con su propio DOM virtual, en JavaScript de hoy</span><span class="senal">GpD(3) V 10 s</span></a></li>
+      <li><a class="roja" href="formulario.html" style="--ritmo: d; --periodo: 3s"><i class="punto"></i><span class="nombre">Impreso F-12</span><span class="detalle">Todos los controles de formulario, con validación y acuse de recibo</span><span class="senal">D R 3 s</span></a></li>
+    </ul>
+  </section>
+
+  <section class="grupo">
+    <div><h2>Para jugar</h2><p>Canvas, bucles de animación y aritmética sin descanso.</p></div>
+    <ul class="luces">
+      <li><a href="juego.html" style="--ritmo: gpd2; --periodo: 5s"><i class="punto"></i><span class="nombre">Luz de arribada</span><span class="detalle">Guía a los barcos entre las rocas con el haz del faro</span><span class="senal">GpD(2) Am 5 s</span></a></li>
+      <li><a class="verde" href="simulacion.html" style="--ritmo: iso; --periodo: 1s"><i class="punto"></i><span class="nombre">Plancton</span><span class="detalle">Juego de la vida bioluminiscente, píxel a píxel</span><span class="senal">Ct V</span></a></li>
+    </ul>
+  </section>
+
+  <section class="grupo">
+    <div><h2>Para mirar</h2><p>Lo que un motor de dibujo tiene que saber pintar.</p></div>
+    <ul class="luces">
+      <li><a class="blanca" href="tipografia.html" style="--ritmo: oc; --periodo: 8s"><i class="punto"></i><span class="nombre">Muestrario de letras</span><span class="detalle">Ocho escrituras, dos direcciones, emoji y todas las decoraciones</span><span class="senal">Oc B 8 s</span></a></li>
+      <li><a class="roja" href="svg.html" style="--ritmo: gpd2; --periodo: 7s"><i class="punto"></i><span class="nombre">Láminas</span><span class="detalle">Galería de SVG: trazados, máscaras, patrones, símbolos y texto</span><span class="senal">GpD(2) R 7 s</span></a></li>
+      <li><a href="efectos.html" style="--ritmo: gpd4; --periodo: 12s"><i class="punto"></i><span class="nombre">Gabinete de óptica</span><span class="detalle">Degradados, filtros, mezclas, recortes, 3D y animaciones</span><span class="senal">GpD(4) Am 12 s</span></a></li>
+    </ul>
+  </section>
+
+  <section class="grupo">
+    <div><h2>Para examinar</h2><p>El reto: o sale entero, o se nota.</p></div>
+    <ul class="luces">
+      <li><a class="blanca" href="prueba.html" style="--ritmo: d; --periodo: 2s"><i class="punto"></i><span class="nombre">La prueba del faro</span><span class="detalle">Un dibujo hecho con las reglas más difíciles de CSS y cien comprobaciones</span><span class="senal">D B 2 s</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<section class="derrota">
+  <h2>De la dirección al píxel</h2>
+  <p>Lo que hace Faro desde que pulsas «Abrir» hasta que ves la página. Cada escala es una pieza del proyecto.</p>
+  <ol>
+    <li><b>url</b> Entiende lo que has escrito y decide a quién preguntar.</li>
+    <li><b>tls</b> Comprueba con quién habla y cifra la conversación.</li>
+    <li><b>http</b> Pide la página y la recibe, casi siempre comprimida.</li>
+    <li><b>html</b> Convierte los bytes en un árbol, aunque estén mal escritos.</li>
+    <li><b>js</b> Ejecuta los guiones, que cambian el árbol sobre la marcha.</li>
+    <li><b>style</b> Decide qué regla gana para cada elemento.</li>
+    <li><b>layout</b> Calcula dónde cae cada caja y cada letra.</li>
+    <li><b>paint</b> Lo dibuja todo, de atrás hacia delante.</li>
+  </ol>
+</section>
+
+<footer>
+  <p><strong>Faro es un proyecto para aprender.</strong> No está auditado: no lo uses para iniciar sesión en ningún sitio.</p>
+  <p>Estas páginas no piden nada a la red.</p>
+</footer>
+
+<script>
+(() => {
+  const formulario = document.getElementById('direccion');
+  const campo = document.getElementById('dir');
+  const lista = document.getElementById('sugerencias');
+  const aviso = document.getElementById('aviso');
+
+  const plano = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const paginas = Array.from(document.querySelectorAll('.luces a'), (a) => {
+    const nombre = a.querySelector('.nombre').textContent;
+    const detalle = a.querySelector('.detalle').textContent;
+    const archivo = a.getAttribute('href');
+    return { nombre, detalle, archivo, busca: plano(`${nombre} ${archivo} ${detalle}`) };
+  });
+
+  let halladas = [];
+  let elegida = -1;
+
+  const cerrar = () => {
+    lista.hidden = true;
+    elegida = -1;
+    campo.setAttribute('aria-expanded', 'false');
+    campo.removeAttribute('aria-activedescendant');
+  };
+  const marcar = (n) => {
+    elegida = n;
+    [...lista.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === n)));
+    if (n < 0) campo.removeAttribute('aria-activedescendant');
+    else campo.setAttribute('aria-activedescendant', lista.children[n].id);
+  };
+  const sugerir = () => {
+    const texto = plano(campo.value);
+    aviso.textContent = '';
+    halladas = texto && !texto.includes('://') ? paginas.filter((p) => p.busca.includes(texto)).slice(0, 5) : [];
+    lista.replaceChildren(...halladas.map((p, i) => {
+      const li = document.createElement('li');
+      li.id = 'sugerencia-' + i;
+      li.setAttribute('role', 'option');
+      li.dataset.archivo = p.archivo;
+      const nombre = document.createElement('b');
+      nombre.textContent = p.nombre;
+      const detalle = document.createElement('span');
+      detalle.textContent = p.detalle;
+      li.append(nombre, detalle);
+      return li;
+    }));
+    if (!halladas.length) return cerrar();
+    lista.hidden = false;
+    campo.setAttribute('aria-expanded', 'true');
+    marcar(-1);
+  };
+
+  // Lo escrito puede ser una dirección completa, un dominio suelto o el nombre de una página.
+  const resolver = (escrito) => {
+    const texto = escrito.trim();
+    if (!texto) return null;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(texto) && !/^[^/]*:\d+(\/|$)/.test(texto)) return texto;
+    const exacta = paginas.find((p) => plano(p.nombre) === plano(texto) || p.archivo.replace('.html', '') === plano(texto) || p.archivo === texto);
+    if (exacta) return exacta.archivo;
+    if (/^(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(texto)) return 'http://' + texto;
+    if (!/\s/.test(texto) && /^[^/]+\.[^/.]{2,}(:\d+)?(\/|$)/.test(texto)) return 'https://' + texto;
+    return halladas.length ? halladas[0].archivo : null;
+  };
+
+  campo.addEventListener('input', sugerir);
+  campo.addEventListener('focus', sugerir);
+  campo.addEventListener('blur', cerrar);
+  campo.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') return cerrar();
+    if (lista.hidden || (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp')) return;
+    ev.preventDefault();
+    const n = halladas.length, paso = ev.key === 'ArrowDown' ? 1 : -1;
+    marcar(elegida < 0 ? (paso > 0 ? 0 : n - 1) : (elegida + paso + n) % n);
+  });
+  // «mousedown» y no «click»: al pulsar, el campo pierde el foco y la lista ya se habría cerrado.
+  lista.addEventListener('mousedown', (ev) => {
+    const li = ev.target.closest('li');
+    if (!li) return;
+    ev.preventDefault();
+    location.href = li.dataset.archivo;
+  });
+  formulario.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const destino = elegida >= 0 ? halladas[elegida].archivo : resolver(campo.value);
+    if (destino) { location.href = destino; return; }
+    aviso.textContent = campo.value.trim()
+      ? `«${campo.value.trim()}» no parece una dirección ni una página de esta guía.`
+      : 'Escribe algo primero: una dirección o, por ejemplo, «tienda».';
+  });
+})();
+</script>
+</body>
+</html>

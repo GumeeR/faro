@@ -1,0 +1,23 @@
+undefined undefined undefined
+function undefined
+string
+string
+a null
+let
+parámetro
+function 1
+s
+0
+sin llaves
+etiquetada
+undefined
+function
+2
+1
+undefined undefined
+undefined
+1
+asigna al parámetro
+undefined
+5
+function

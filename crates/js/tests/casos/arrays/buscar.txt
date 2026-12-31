@@ -1,0 +1,18 @@
+1 0 6 true
+a 1 1 true
+NaN -1 -1 true
+null 4 4 true
+undefined 5 5 true
+0 7 7 true
+-0 7 7 true
+2n 9 9 true
+2 -1 -1 false
+b -1 -1 false
+{} -1 -1 false
+3 3 -1 0 0 0 -1 false true true -1 false -1 1
+5 7 undefined undefined 6 6 5 5 undefined
+5 5 -1 0 undefined 1
+3000000 3000000 3000001
+1 z true [ 'z' ]
+3 ,g,,nuevo,
+123726

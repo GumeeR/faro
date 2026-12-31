@@ -1,0 +1,14 @@
+{
+  nombre: 'faro',
+  lista: [ 1, 2, { x: null } ],
+  default: 'no soy el export'
+} [Module: null prototype] {
+  default: {
+    nombre: 'faro',
+    lista: [ 1, 2, [Object] ],
+    default: 'no soy el export'
+  }
+} solo un texto true true [ 'default' ]
+true 1
+mal escrito ! SyntaxError  true
+otra vez mal escrito ! SyntaxError  true

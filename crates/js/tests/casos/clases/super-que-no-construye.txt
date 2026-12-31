@@ -1,0 +1,6 @@
+Super constructor null of A is not a constructor
+Super constructor null of anonymous class is not a constructor
+Super constructor #<Object> of C is not a constructor
+Super constructor null of D is not a constructor
+Super constructor null of E is not a constructor
+Super constructor #<Object> of F is not a constructor

@@ -1,0 +1,19 @@
+— al llenar la sombra
+síncrono
+  cambia a 1 true false false
+— al añadir y quitar hijos
+  cambia - 2 true false false
+  cambia - 1 true false false
+— al cambiar de ranura
+  cambia a 0 true false false
+  cambia - 2 true false false
+— un cambio de texto no cuenta
+— varios cambios, un aviso
+  cambia - 7 true false false
+— al cambiar el nombre de la ranura
+  cambia - 6 true false false
+  cambia z 1 true false false
+z true
+— con onslotchange y a mano
+  a mano 1
+true

@@ -1,0 +1,19 @@
+[package]
+name = "faro-svg"
+description = "Dibujo de SVG"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-base.workspace = true
+faro-dom.workspace = true
+faro-css.workspace = true
+faro-font.workspace = true
+faro-gfx.workspace = true
+faro-image.workspace = true
+
+[lints]
+workspace = true

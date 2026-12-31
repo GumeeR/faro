@@ -1,0 +1,16 @@
+2 var del bloque undefined 5  true
+7
+en bloque
+[class D] { same: true, caught: true, i0: 0, i1: 1 }
+class X { static { return; } } SyntaxError Illegal return statement
+class X { static { await 1; } } SyntaxError Unexpected reserved word
+class X { static { arguments; } } SyntaxError 'arguments' is not allowed in class field initializer or static initialization block
+class X { static { let a; var a; } } SyntaxError Identifier 'a' has already been declared
+class X { static { (() => arguments)(); } } SyntaxError 'arguments' is not allowed in class field initializer or static initialization block
+ok
+class X { static { yield; } } SyntaxError Unexpected strict mode reserved word
+class X { static { super(); } } SyntaxError 'super' keyword unexpected here
+true false undefined
+Inner
+a,bloque 1,b,bloque 2
+

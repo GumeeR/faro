@@ -1,0 +1,6 @@
+— evaluar y convertir, uno por uno
+<a-b> ["evalúa a", "convierte a", "evalúa b", "convierte b"]
+— si la primera conversión lanza, la segunda expresión no se evalúa
+Error: basta []
+— en una etiqueta no se convierte nada
+true

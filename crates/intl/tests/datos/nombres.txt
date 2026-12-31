@@ -1,0 +1,1667 @@
+@names	es	{"type":"region","style":"short","languageDisplay":"dialect"}
+XM	XM
+HV	Burkina Faso
+UU	UU
+UU none	undefined
+AG	Antigua y Barbuda
+NS	NS
+JY	JY
+AC	Isla de la Ascensión
+@names	es	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+de-1996	alemán (Ortografía alemana de 1996)
+nl-BE	flamenco
+tr	turco
+es-419	español latinoamericano
+de-AT	alemán austríaco
+	!RangeError: invalid_argument
+ay	aimara
+ay none	aimara
+@names	es	{"type":"language","style":"narrow","languageDisplay":"standard"}
+sw-CD	suajili (República Democrática del Congo)
+zh-Hant-TW	chino (tradicional, Taiwán)
+de-CH	alemán (Suiza)
+de-1996	alemán (Ortografía alemana de 1996)
+qu	quechua
+cmn-Hans	chino (simplificado)
+cmn-Hans none	chino (simplificado)
+de-CH	alemán (Suiza)
+@names	es	{"type":"currency","style":"short","languageDisplay":"dialect"}
+KYD	dólar de las Islas Caimán
+NZD	dólar neozelandés
+JPY	yen japonés
+EUR	euro
+CZK	corona checa
+GNF	franco guineano
+KHR	riel camboyano
+@names	es	{"type":"script","style":"short","languageDisplay":"dialect"}
+Cyrl	cirílico
+Hans	simplificado
+Hebr	hebreo
+Jpan	japonés
+Jpan none	japonés
+Latn	latino
+	
+Arab	árabe
+@names	es	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+x	!RangeError: invalid_argument
+gregory	calendario gregoriano
+x	!RangeError: invalid_argument
+islamic-civil	calendario hijri (tabular, época civil)
+chinese	calendario chino
+islamic-civil	calendario hijri (tabular, época civil)
+islamic-civil none	calendario hijri (tabular, época civil)
+hebrew	calendario hebreo
+@names	es	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+quarter	trim.
+timeZoneName	zona
+weekday	día de sem.
+quarter	trim.
+year	a
+quarter	trim.
+x	!RangeError: invalid_argument
+@names	es-419	{"type":"region","style":"narrow","languageDisplay":"dialect"}
+SL	Sierra Leona
+SL none	Sierra Leona
+SQ	SQ
+SQ none	undefined
+BI	Burundi
+ED	ED
+WO	WO
+EV	EV
+AY	AY
+AY none	undefined
+@names	es-419	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+es-latn	español (latín)
+es	español
+fil	filipino
+pt-PT	portugués de Portugal
+nl	neerlandés
+cmn-Hans	chino simplificado
+es-419	español latinoamericano
+@names	es-419	{"type":"language","style":"narrow","languageDisplay":"standard"}
+bn	bengalí
+nl-BE	neerlandés (Bélgica)
+yue	cantonés
+es-419	español (Latinoamérica)
+zh-TW	chino (Taiwán)
+zh-TW	chino (Taiwán)
+de-foobar	alemán (FOOBAR)
+@names	es-419	{"type":"currency","style":"long","languageDisplay":"dialect"}
+XDR	derechos especiales de giro
+DOP	peso dominicano
+GHS	cedi ghanés
+IDR	rupia indonesia
+UZS	som uzbeko
+UZS none	som uzbeko
+BWP	pula botsuano
+BWP none	pula botsuano
+NOK	corona noruega
+@names	es-419	{"type":"script","style":"long","languageDisplay":"dialect"}
+Lat	!RangeError: invalid_argument
+Abcd	Abcd
+Hebr	hebreo
+Hebr none	hebreo
+Lat	!RangeError: invalid_argument
+Lat none	!RangeError: invalid_argument
+Lat	!RangeError: invalid_argument
+Lat	!RangeError: invalid_argument
+Lat	!RangeError: invalid_argument
+@names	es-419	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+indian	calendario nacional hindú
+indian none	calendario nacional hindú
+islamic-tbla	calendario islámico tabular
+coptic	calendario cóptico
+roc	calendario de la República de China
+ethiopic	calendario etíope
+coptic	calendario cóptico
+gregory	calendario gregoriano
+@names	es-419	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+minute	min
+minute none	min
+year	a
+era	era
+dayPeriod	a.m./p.m.
+dayPeriod none	a.m./p.m.
+year	a
+era	era
+second	s
+second none	s
+@names	es-CO	{"type":"region","style":"long","languageDisplay":"dialect"}
+TN	Túnez
+ZX	ZX
+YC	YC
+YC none	undefined
+SD	Sudán
+EK	EK
+NH	Vanuatu
+DL	DL
+DL none	undefined
+@names	es-CO	{"type":"language","style":"long","languageDisplay":"dialect"}
+th	tailandés
+vi	vietnamita
+ru	ruso
+ru none	ruso
+gl	gallego
+pt-PT	portugués de Portugal
+pt-PT none	portugués de Portugal
+pt-BR	portugués de Brasil
+cmn-Hans	chino simplificado
+cmn-Hans none	chino simplificado
+@names	es-CO	{"type":"language","style":"long","languageDisplay":"standard"}
+es-CO	español (Colombia)
+de-AT	alemán (Austria)
+no	noruego
+en-Latn-US	inglés (latín, Estados Unidos)
+no	noruego
+de-CH	alemán (Suiza)
+iw	hebreo
+iw none	hebreo
+@names	es-CO	{"type":"currency","style":"short","languageDisplay":"dialect"}
+PEN	sol peruano
+BHD	dinar bareiní
+XYZ	XYZ
+LRD	dólar liberiano
+BSD	dólar bahameño
+HRK	kuna croata
+GBP	libra esterlina
+@names	es-CO	{"type":"script","style":"long","languageDisplay":"dialect"}
+Hans	simplificado
+Hans none	simplificado
+Zzzz	alfabeto desconocido
+Latn	latín
+latn	latn
+latn none	undefined
+Hant	tradicional
+Arab	árabe
+Arab none	árabe
+Arab	árabe
+@names	es-CO	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+indian	calendario nacional hindú
+islamic-umalqura	calendario hijri (Umm al-Qura)
+ethiopic	calendario etíope
+islamic-tbla	calendario islámico tabular
+islamic-tbla none	calendario islámico tabular
+japanese	calendario japonés
+islamic-tbla	calendario islámico tabular
+islamic-tbla none	calendario islámico tabular
+islamic-umalqura	calendario hijri (Umm al-Qura)
+@names	es-CO	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+hour	hora
+quarter	trimestre
+weekOfYear	semana
+weekday	día de la semana
+weekday none	día de la semana
+month	mes
+timeZoneName	zona horaria
+second	segundo
+@names	es-MX	{"type":"region","style":"long","languageDisplay":"dialect"}
+JQ	JQ
+BX	BX
+IR	Irán
+FR	Francia
+KA	KA
+YU	Serbia
+EI	EI
+@names	es-MX	{"type":"language","style":"short","languageDisplay":"dialect"}
+es-419	español latinoamericano
+sr-Latn	serbio (latín)
+zh-HK	chino (Hong Kong)
+en-US-posix	inglés (EE. UU.) (Ordenador)
+en-US-posix none	inglés (EE. UU.) (Ordenador)
+zh-TW	chino (Taiwán)
+en-Latn-US	inglés (latín, EE.UU.)
+fil	filipino
+@names	es-MX	{"type":"language","style":"short","languageDisplay":"standard"}
+cmn-Hans	chino (simplificado)
+no	noruego
+nah	nah
+es-CO	español (Colombia)
+th	tailandés
+th none	tailandés
+en-Latn-US	inglés (latín, EE.UU.)
+uk	ucraniano
+@names	es-MX	{"type":"currency","style":"long","languageDisplay":"dialect"}
+MKD	dinar macedonio
+MZN	metical mozambiqueño
+HKD	dólar hongkonés
+AED	dírham de los Emiratos Árabes Unidos
+ERN	nakfa eritreo
+ERN none	nakfa eritreo
+PLN	esloti polaco
+XAF	franco CFA de África Central
+@names	es-MX	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+Lat	!RangeError: invalid_argument
+Jpan	japonés
+Arab	árabe
+latn	latn
+Arab	árabe
+Hebr	hebreo
+Jpan	japonés
+@names	es-MX	{"type":"calendar","style":"short","languageDisplay":"dialect"}
+gregory	calendario gregoriano
+japanese	calendario japonés
+coptic	calendario cóptico
+dangi	calendario dangi
+islamic-civil	calendario hijri (tabular, época civil)
+islamic	calendario hijri
+islamic-rgsa	calendario islámico (Arabia Saudita)
+@names	es-MX	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+second	s
+month	m
+quarter	trim.
+quarter none	trim.
+x	!RangeError: invalid_argument
+day	d
+day none	d
+era	era
+era none	era
+second	s
+@names	es-AR	{"type":"region","style":"long","languageDisplay":"dialect"}
+HU	Hungría
+DL	DL
+OV	OV
+PZ	PZ
+QO	Islas Ultramarinas
+202	África subsahariana
+SS	Sudán del Sur
+@names	es-AR	{"type":"language","style":"long","languageDisplay":"dialect"}
+ko	coreano
+he	hebreo
+ja	japonés
+es	español
+en-GB	inglés británico
+de-AT	alemán austríaco
+mo	rumano
+@names	es-AR	{"type":"language","style":"long","languageDisplay":"standard"}
+en-US-posix	inglés (Estados Unidos, Ordenador)
+en-US	inglés (Estados Unidos)
+en-US none	inglés (Estados Unidos)
+nah	nah
+fr-CA	francés (Canadá)
+tr	turco
+tr none	turco
+gn	guaraní
+es-latn	español (latín)
+@names	es-AR	{"type":"currency","style":"long","languageDisplay":"dialect"}
+KYD	dólar de las Islas Caimán
+COP	peso colombiano
+RON	leu rumano
+XCG	florín caribeño
+HNL	lempira hondureño
+HNL none	lempira hondureño
+AZN	manat azerbaiyano
+AZN none	manat azerbaiyano
+LAK	kip laosiano
+@names	es-AR	{"type":"script","style":"short","languageDisplay":"dialect"}
+Latn	latín
+Latn none	latín
+Cyrl	cirílico
+Hant	tradicional
+Lat	!RangeError: invalid_argument
+Lat none	!RangeError: invalid_argument
+Hans	simplificado
+Abcd	Abcd
+Hebr	hebreo
+@names	es-AR	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+dangi	calendario dangi
+hebrew	calendario hebreo
+hebrew none	calendario hebreo
+indian	calendario nacional hindú
+indian none	calendario nacional hindú
+ethiopic	calendario etíope
+japanese	calendario japonés
+japanese none	calendario japonés
+chinese	calendario chino
+chinese none	calendario chino
+islamic-umalqura	calendario hijri (Umm al-Qura)
+@names	es-AR	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+day	día
+dayPeriod	a. m./p. m.
+weekOfYear	semana
+weekOfYear none	semana
+second	segundo
+dayPeriod	a. m./p. m.
+weekday	día de la semana
+year	año
+year none	año
+@names	es-CL	{"type":"region","style":"narrow","languageDisplay":"dialect"}
+VB	VB
+MD	Moldavia
+IX	IX
+BI	Burundi
+BI none	Burundi
+OL	OL
+OL none	undefined
+OI	OI
+VX	VX
+@names	es-CL	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+uk	ucraniano
+uk none	ucraniano
+fr-CA	francés canadiense
+qu	quechua
+es-CO	español (Colombia)
+eu	euskera
+eu none	euskera
+es-latn	español (latín)
+es-latn none	español (latín)
+de-foobar	alemán (FOOBAR)
+@names	es-CL	{"type":"language","style":"narrow","languageDisplay":"standard"}
+qu	quechua
+he	hebreo
+ro-MD	rumano (Moldavia)
+ro-MD none	rumano (Moldavia)
+th	tailandés
+de-CH	alemán (Suiza)
+zh-Hans	chino (simplificado)
+sr-Latn	serbio (latín)
+@names	es-CL	{"type":"currency","style":"long","languageDisplay":"dialect"}
+EGP	libra egipcia
+NIO	córdoba nicaragüense
+DOP	peso dominicano
+KWD	dinar kuwaití
+UZS	som uzbeko
+UZS none	som uzbeko
+TJS	somoni tayiko
+GIP	libra gibraltareña
+@names	es-CL	{"type":"script","style":"short","languageDisplay":"dialect"}
+Abcd	Abcd
+Hebr	hebreo
+	
+Zzzz	alfabeto desconocido
+Zzzz none	alfabeto desconocido
+Jpan	japonés
+Jpan	japonés
+Hant	tradicional
+@names	es-CL	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+gregory	calendario gregoriano
+gregory none	calendario gregoriano
+ethiopic	calendario etíope
+dangi	calendario dangi
+dangi none	calendario dangi
+ethiopic	calendario etíope
+ethiopic none	calendario etíope
+islamic	calendario hijri
+islamic none	calendario hijri
+islamic-umalqura	calendario hijri (Umm al-Qura)
+dangi	calendario dangi
+@names	es-CL	{"type":"dateTimeField","style":"short","languageDisplay":"dialect"}
+era	era
+month	m
+month none	m
+month	m
+month none	m
+timeZoneName	zona
+year	a
+weekOfYear	sem.
+weekday	día de sem.
+@names	es-PE	{"type":"region","style":"short","languageDisplay":"dialect"}
+RH	Zimbabue
+IG	IG
+PZ	PZ
+NS	NS
+NS none	undefined
+DG	Diego García
+BM	Bermudas
+HY	HY
+@names	es-PE	{"type":"language","style":"short","languageDisplay":"dialect"}
+iw	hebreo
+pl	polaco
+zh-Hant-TW	chino (tradicional, Taiwán)
+sv	sueco
+sv none	sueco
+sh	serbio (latín)
+pl	polaco
+de-1996	alemán (Ortografía alemana de 1996)
+@names	es-PE	{"type":"language","style":"short","languageDisplay":"standard"}
+chr	cheroqui
+hi	hindi
+bn	bengalí
+az-Arab	azerí (árabe)
+az-Arab none	azerí (árabe)
+el	griego
+en-u-nu-latn	!RangeError: invalid_argument
+sr-Latn	serbio (latín)
+@names	es-PE	{"type":"currency","style":"short","languageDisplay":"dialect"}
+SLE	leone
+MUR	rupia mauriciana
+STN	dobra santotomense
+DOP	peso dominicano
+LAK	kip laosiano
+LAK none	kip laosiano
+YER	rial yemení
+NIO	córdoba nicaragüense
+@names	es-PE	{"type":"script","style":"long","languageDisplay":"dialect"}
+Jpan	japonés
+Latn	latín
+Hebr	hebreo
+Hans	simplificado
+Lat	!RangeError: invalid_argument
+Lat none	!RangeError: invalid_argument
+Abcd	Abcd
+Latn	latín
+@names	es-PE	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+persian	calendario persa
+japanese	calendario japonés
+islamic-umalqura	calendario hijri (Umm al-Qura)
+persian	calendario persa
+indian	calendario nacional hindú
+islamic-civil	calendario hijri (tabular, época civil)
+indian	calendario nacional hindú
+@names	es-PE	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+era	era
+minute	minuto
+year	año
+quarter	trimestre
+weekOfYear	semana
+minute	minuto
+minute none	minuto
+second	segundo
+@names	es-US	{"type":"region","style":"short","languageDisplay":"dialect"}
+IR	Irán
+XG	XG
+US	EE.UU.
+WL	WL
+VF	VF
+NP	Nepal
+VG	Islas Vírgenes Británicas
+@names	es-US	{"type":"language","style":"short","languageDisplay":"dialect"}
+en-US	inglés (EE. UU.)
+en-US none	inglés (EE. UU.)
+mo	rumano
+mo none	rumano
+sh	serbio (latín)
+sh none	serbio (latín)
+ar-001	árabe estándar moderno
+ca-valencia	catalán (Valenciano)
+he	hebreo
+az	azerí
+@names	es-US	{"type":"language","style":"short","languageDisplay":"standard"}
+nl	neerlandés
+es-419	español (Latinoamérica)
+ja	japonés
+ES	español
+ko	coreano
+ko	coreano
+ko none	coreano
+es-CO	español (Colombia)
+@names	es-US	{"type":"currency","style":"long","languageDisplay":"dialect"}
+AFN	afgani afgano
+ZMW	kwacha zambiano
+KRW	won surcoreano
+MVR	rufiya maldiva
+USD	dólar estadounidense
+SBD	dólar salomonense
+RWF	franco ruandés
+@names	es-US	{"type":"script","style":"long","languageDisplay":"dialect"}
+Abcd	Abcd
+Abcd none	undefined
+Hebr	hebreo
+Abcd	Abcd
+latn	latn
+Cyrl	cirílico
+Abcd	Abcd
+Hans	simplificado
+@names	es-US	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+ethiopic	calendario etíope
+GREGORY	GREGORY
+chinese	calendario chino
+chinese	calendario chino
+gregory	calendario gregoriano
+ethioaa	calendario etíope Amete Alem
+islamic	calendario hijri
+@names	es-US	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+hour	h
+x	!RangeError: invalid_argument
+x none	!RangeError: invalid_argument
+second	s
+quarter	trim.
+weekday	día de sem.
+weekOfYear	sem.
+hour	h
+hour none	h
+@names	es-ES	{"type":"region","style":"long","languageDisplay":"dialect"}
+QZ	QZ
+QZ none	undefined
+WI	WI
+NP	Nepal
+NP none	Nepal
+KC	KC
+XV	XV
+RM	RM
+KC	KC
+@names	es-ES	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+de-foobar	alemán (FOOBAR)
+xx	xx
+ca-valencia	catalán (Valenciano)
+de-foobar	alemán (FOOBAR)
+de-foobar none	undefined
+ja	japonés
+ja none	japonés
+ro-MD	moldavo
+bn	bengalí
+@names	es-ES	{"type":"language","style":"narrow","languageDisplay":"standard"}
+sv	sueco
+en-GB	inglés (RU)
+sw-CD	suajili (República Democrática del Congo)
+sw-CD none	suajili (República Democrática del Congo)
+de-AT	alemán (Austria)
+de-AT none	alemán (Austria)
+fr-CH	francés (Suiza)
+en-AU	inglés (Australia)
+de-AT	alemán (Austria)
+@names	es-ES	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+ALL	lek albanés
+GIP	libra gibraltareña
+HNL	lempira hondureño
+AWG	florín arubeño
+BMD	dólar bermudeño
+AWG	florín arubeño
+MKD	dinar macedonio
+@names	es-ES	{"type":"script","style":"long","languageDisplay":"dialect"}
+Arab	árabe
+Arab none	árabe
+Hans	simplificado
+Hans none	simplificado
+Hans	simplificado
+	
+Hant	tradicional
+Lat	!RangeError: invalid_argument
+Hant	tradicional
+Hant none	tradicional
+@names	es-ES	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+roc	calendario de la República de China
+buddhist	calendario budista
+gregory	calendario gregoriano
+gregory none	calendario gregoriano
+gregory	calendario gregoriano
+ethioaa	calendario etíope Amete Alem
+ethioaa none	calendario etíope Amete Alem
+dangi	calendario dangi
+dangi none	calendario dangi
+coptic	calendario cóptico
+@names	es-ES	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+day	d
+day none	d
+dayPeriod	a. m./p. m.
+dayPeriod	a. m./p. m.
+weekday	día de sem.
+hour	h
+weekday	día de sem.
+weekday	día de sem.
+@names	en	{"type":"region","style":"long","languageDisplay":"dialect"}
+LG	LG
+CD	Congo - Kinshasa
+XW	XW
+XO	XO
+XO none	undefined
+SW	SW
+GI	Gibraltar
+OQ	OQ
+@names	en	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+ES	Spanish
+zh-Hans	Simplified Chinese
+el	Greek
+en-US-posix	US English (Computer)
+ay	Aymara
+ay none	Aymara
+sh	Serbian (Latin)
+es-CO-XX	!RangeError: invalid_argument
+@names	en	{"type":"language","style":"narrow","languageDisplay":"standard"}
+he	Hebrew
+de-CH	German (Switzerland)
+es-latn	Spanish (Latin)
+es-latn none	Spanish (Latin)
+sr-Latn	Serbian (Latin)
+en-u-nu-latn	!RangeError: invalid_argument
+es-419	Spanish (Latin America)
+es-419 none	Spanish (Latin America)
+gl	Galician
+@names	en	{"type":"currency","style":"long","languageDisplay":"dialect"}
+SSP	South Sudanese Pound
+IDR	Indonesian Rupiah
+LSL	Lesotho Loti
+LSL none	Lesotho Loti
+ILS	Israeli New Shekel
+CDF	Congolese Franc
+IDR	Indonesian Rupiah
+XCG	Caribbean guilder
+@names	en	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+	
+Hebr	Hebrew
+Zzzz	Unknown Script
+Cyrl	Cyrillic
+Hant	Traditional
+Hant none	Traditional
+Hebr	Hebrew
+Zzzz	Unknown Script
+@names	en	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+islamic-umalqura	Hijri Calendar (Umm al-Qura)
+ethioaa	Ethiopic Amete Alem Calendar
+islamic-tbla	Hijri Calendar (tabular, astronomical epoch)
+ethioaa	Ethiopic Amete Alem Calendar
+buddhist	Buddhist Calendar
+buddhist none	Buddhist Calendar
+islamic-tbla	Hijri Calendar (tabular, astronomical epoch)
+ethioaa	Ethiopic Amete Alem Calendar
+@names	en	{"type":"dateTimeField","style":"short","languageDisplay":"dialect"}
+dayPeriod	AM/PM
+year	yr.
+year none	yr.
+weekOfYear	wk.
+x	!RangeError: invalid_argument
+x	!RangeError: invalid_argument
+second	sec.
+second none	sec.
+timeZoneName	zone
+timeZoneName none	zone
+@names	en-US	{"type":"region","style":"short","languageDisplay":"dialect"}
+SA	Saudi Arabia
+HF	HF
+CE	CE
+CE none	undefined
+MQ	Martinique
+MQ none	Martinique
+NU	Niue
+CY	Cyprus
+ZX	ZX
+ZX none	undefined
+@names	en-US	{"type":"language","style":"long","languageDisplay":"dialect"}
+pt-BR	Brazilian Portuguese
+tr	Turkish
+ro-MD	Moldavian
+ro-MD none	Moldavian
+vi	Vietnamese
+zh-Hant-TW	Chinese (Traditional, Taiwan)
+zh-Hant-TW none	Chinese (Traditional, Taiwan)
+tlh	Klingon
+pt-PT	European Portuguese
+@names	en-US	{"type":"language","style":"long","languageDisplay":"standard"}
+qu	Quechua
+qu none	Quechua
+chr	Cherokee
+chr none	Cherokee
+de-AT	German (Austria)
+mo	Romanian
+mo none	Romanian
+ko	Korean
+ko none	Korean
+sw-CD	Swahili (Congo - Kinshasa)
+mo	Romanian
+@names	en-US	{"type":"currency","style":"short","languageDisplay":"dialect"}
+JOD	Jordanian Dinar
+ETB	Ethiopian Birr
+TND	Tunisian Dinar
+TJS	Tajikistani Somoni
+DOP	Dominican Peso
+HNL	Honduran Lempira
+HNL	Honduran Lempira
+HNL none	Honduran Lempira
+@names	en-US	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+Zzzz	Unknown Script
+Lat	!RangeError: invalid_argument
+Arab	Arabic
+latn	latn
+Arab	Arabic
+Hebr	Hebrew
+Lat	!RangeError: invalid_argument
+Lat none	!RangeError: invalid_argument
+@names	en-US	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+islamic-civil	Hijri Calendar (tabular, civil epoch)
+persian	Persian Calendar
+persian	Persian Calendar
+japanese	Japanese Calendar
+japanese none	Japanese Calendar
+japanese	Japanese Calendar
+GREGORY	GREGORY
+roc	Minguo Calendar
+@names	en-US	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+weekOfYear	wk
+x	!RangeError: invalid_argument
+hour	hr
+dayPeriod	AM/PM
+dayPeriod none	AM/PM
+dayPeriod	AM/PM
+year	yr
+era	era
+@names	en-GB	{"type":"region","style":"short","languageDisplay":"dialect"}
+XK	Kosovo
+MY	Malaysia
+PM	St Pierre & Miquelon
+AN	Curaçao
+OI	OI
+XQ	XQ
+HT	Haiti
+@names	en-GB	{"type":"language","style":"short","languageDisplay":"dialect"}
+	!RangeError: invalid_argument
+de-foobar	German (FOOBAR)
+mo	Romanian
+es	Spanish
+ro-MD	Moldavian
+sh	Serbian (Latin)
+ko	Korean
+@names	en-GB	{"type":"language","style":"short","languageDisplay":"standard"}
+no	Norwegian
+tlh	Klingon
+gl	Galician
+gl none	Galician
+qu	Quechua
+qu none	Quechua
+en-Latn-US	English (Latin, US)
+th	Thai
+th none	Thai
+pl	Polish
+@names	en-GB	{"type":"currency","style":"short","languageDisplay":"dialect"}
+TND	Tunisian Dinar
+ETB	Ethiopian Birr
+ETB none	Ethiopian Birr
+ZAR	South African Rand
+ZAR none	South African Rand
+SEK	Swedish Krona
+SRD	Surinamese Dollar
+RWF	Rwandan Franc
+EUR	Euro
+@names	en-GB	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+Jpan	Japanese
+Zzzz	Unknown Script
+	
+Zzzz	Unknown Script
+Zzzz none	Unknown Script
+Hant	Traditional
+Cyrl	Cyrillic
+Cyrl none	Cyrillic
+Hebr	Hebrew
+@names	en-GB	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+ethioaa	Ethiopic Amete Alem Calendar
+GREGORY	GREGORY
+islamic-umalqura	Hijri Calendar (Umm al-Qura)
+GREGORY	GREGORY
+gregory	Gregorian Calendar
+dangi	Dangi Calendar
+islamic-umalqura	Hijri Calendar (Umm al-Qura)
+@names	en-GB	{"type":"dateTimeField","style":"short","languageDisplay":"dialect"}
+x	!RangeError: invalid_argument
+x	!RangeError: invalid_argument
+dayPeriod	am/pm
+day	day
+day	day
+timeZoneName	zone
+x	!RangeError: invalid_argument
+x none	!RangeError: invalid_argument
+@names	en-CA	{"type":"region","style":"short","languageDisplay":"dialect"}
+WA	WA
+WA none	undefined
+KQ	KQ
+PH	Philippines
+UQ	UQ
+OW	OW
+HJ	HJ
+JP	Japan
+@names	en-CA	{"type":"language","style":"long","languageDisplay":"dialect"}
+pt-BR	Brazilian Portuguese
+de-AT	Austrian German
+de-1996	German (German orthography of 1996)
+ru	Russian
+tr	Turkish
+	!RangeError: invalid_argument
+es	Spanish
+@names	en-CA	{"type":"language","style":"long","languageDisplay":"standard"}
+ca-valencia	Catalan (Valencian)
+hi	Hindi
+qu	Quechua
+nl	Dutch
+bn	Bengali
+bn none	Bengali
+de-AT	German (Austria)
+haw	Hawaiian
+haw none	Hawaiian
+@names	en-CA	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+GMD	Gambian Dalasi
+GMD none	Gambian Dalasi
+LYD	Libyan Dinar
+ETB	Ethiopian Birr
+PKR	Pakistani Rupee
+CNY	Chinese Yuan
+KGS	Kyrgyz Som
+KGS none	Kyrgyz Som
+SOS	Somali Shilling
+@names	en-CA	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+	
+ none	undefined
+Lat	!RangeError: invalid_argument
+Arab	Arabic
+Hans	Simplified
+Arab	Arabic
+Arab none	Arabic
+Hant	Traditional
+Cyrl	Cyrillic
+@names	en-CA	{"type":"calendar","style":"short","languageDisplay":"dialect"}
+buddhist	Buddhist calendar
+islamic-rgsa	Hijri Calendar (Saudi Arabia, sighting)
+japanese	Japanese calendar
+x	!RangeError: invalid_argument
+islamic-tbla	Hijri calendar (tabular, astronomical epoch)
+islamic	Hijri calendar
+islamic-rgsa	Hijri Calendar (Saudi Arabia, sighting)
+islamic-rgsa none	Hijri Calendar (Saudi Arabia, sighting)
+@names	en-CA	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+quarter	quarter
+weekOfYear	week
+minute	minute
+minute none	minute
+quarter	quarter
+year	year
+hour	hour
+year	year
+@names	en-AU	{"type":"region","style":"long","languageDisplay":"dialect"}
+LS	Lesotho
+EZ	Eurozone
+WP	WP
+VI	US Virgin Islands
+UF	UF
+WY	WY
+RQ	RQ
+@names	en-AU	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+ar-001	Modern Standard Arabic
+pt-BR	Brazilian Portuguese
+eu	Basque
+pt-PT	European Portuguese
+en-AU	Australian English
+en-AU none	Australian English
+cmn-Hans	Simplified Chinese
+bn	Bengali
+bn none	Bengali
+@names	en-AU	{"type":"language","style":"narrow","languageDisplay":"standard"}
+de-1996	German (German orthography of 1996)
+yue	Cantonese
+pl	Polish
+bn	Bengali
+ru	Russian
+tr	Turkish
+en-GB	English (UK)
+en-GB none	English (UK)
+@names	en-AU	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+CO	!RangeError: invalid_argument
+CO none	!RangeError: invalid_argument
+COP	Colombian Peso
+COP none	Colombian Peso
+CAD	Canadian Dollar
+SBD	Solomon Islands Dollar
+SBD none	Solomon Islands Dollar
+GYD	Guyanaese Dollar
+CNY	Chinese Yuan
+CNY none	Chinese Yuan
+IRR	Iranian Rial
+IRR none	Iranian Rial
+@names	en-AU	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+Cyrl	Cyrillic
+Hans	Simplified
+Jpan	Japanese
+latn	latn
+Latn	Latin
+Lat	!RangeError: invalid_argument
+Arab	Arabic
+@names	en-AU	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+iso8601	Gregorian Calendar (ISO 8601 Weeks)
+dangi	Korean Calendar
+ethioaa	Ethiopic Amete Alem Calendar
+persian	Persian Calendar
+ethioaa	Ethiopic Amete Alem Calendar
+chinese	Chinese Calendar
+gregory	Gregorian Calendar
+@names	en-AU	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+minute	min
+minute none	min
+day	day
+weekOfYear	wk
+weekOfYear none	wk
+era	era
+quarter	qtr
+second	sec
+second	sec
+@names	en-IN	{"type":"region","style":"narrow","languageDisplay":"dialect"}
+XY	XY
+CZ	Czechia
+DR	DR
+DR none	undefined
+LP	LP
+MY	Malaysia
+MY none	Malaysia
+CW	Curaçao
+CW none	Curaçao
+XL	XL
+@names	en-IN	{"type":"language","style":"short","languageDisplay":"dialect"}
+pt-PT	European Portuguese
+de-foobar	German (FOOBAR)
+ar-001	Modern Standard Arabic
+nah	nah
+en-AU	Australian English
+az-Arab	Azeri (Arabic)
+xx	xx
+@names	en-IN	{"type":"language","style":"short","languageDisplay":"standard"}
+xx	xx
+el	Greek
+el none	Greek
+de-1996	German (German orthography of 1996)
+en-AU	English (Australia)
+es-latn	Spanish (Latin)
+ay	Aymara
+ay none	Aymara
+th	Thai
+@names	en-IN	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+TRY	Turkish Lira
+TRY none	Turkish Lira
+USD	US Dollar
+ISK	Icelandic Króna
+CDF	Congolese Franc
+INR	Indian Rupee
+INR none	Indian Rupee
+TTD	Trinidad & Tobago Dollar
+TTD none	Trinidad & Tobago Dollar
+BRL	Brazilian Real
+@names	en-IN	{"type":"script","style":"short","languageDisplay":"dialect"}
+Hant	Traditional
+Hant	Traditional
+latn	latn
+Hans	Simplified
+Zzzz	Unknown Script
+Lat	!RangeError: invalid_argument
+Hant	Traditional
+Hant none	Traditional
+@names	en-IN	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+coptic	Coptic Calendar
+japanese	Japanese Calendar
+chinese	Chinese Calendar
+x	!RangeError: invalid_argument
+GREGORY	GREGORY
+GREGORY	GREGORY
+GREGORY	GREGORY
+@names	en-IN	{"type":"dateTimeField","style":"short","languageDisplay":"dialect"}
+timeZoneName	zone
+weekday	day of wk
+second	sec
+timeZoneName	zone
+dayPeriod	am/pm
+x	!RangeError: invalid_argument
+second	sec
+second none	sec
+@names	fr	{"type":"region","style":"short","languageDisplay":"dialect"}
+LS	Lesotho
+KY	Îles Caïmans
+KY none	Îles Caïmans
+FF	FF
+FF none	undefined
+TO	Tonga
+IK	IK
+IK none	undefined
+DJ	Djibouti
+JQ	JQ
+@names	fr	{"type":"language","style":"short","languageDisplay":"dialect"}
+und	root
+und none	undefined
+qu	quechua
+es-419	espagnol d’Amérique latine
+zh-HK	chinois (Hong Kong)
+ES	espagnol
+ES none	espagnol
+es	espagnol
+es none	espagnol
+gn	guarani
+@names	fr	{"type":"language","style":"short","languageDisplay":"standard"}
+qu	quechua
+pl	polonais
+uk	ukrainien
+fil	filipino
+ru	russe
+ja	japonais
+de-AT	allemand (Autriche)
+@names	fr	{"type":"currency","style":"short","languageDisplay":"dialect"}
+CLP	peso chilien
+CLP none	peso chilien
+EGP	livre égyptienne
+VES	bolivar vénézuélien
+VES none	bolivar vénézuélien
+CZK	couronne tchèque
+BIF	franc burundais
+NPR	roupie népalaise
+LSL	loti lesothan
+LSL none	loti lesothan
+@names	fr	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+latn	latn
+Zzzz	écriture inconnue
+Zzzz none	écriture inconnue
+Arab	arabe
+Arab none	arabe
+Jpan	japonais
+Hebr	hébreu
+Arab	arabe
+Jpan	japonais
+@names	fr	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+islamic-rgsa	islamic-rgsa
+gregory	calendrier grégorien
+islamic-tbla	calendrier hégirien (tabulaire, époque astronomique)
+ethiopic	calendrier éthiopien
+ethiopic none	calendrier éthiopien
+ethioaa	calendrier éthiopien Amete Alem
+ethioaa	calendrier éthiopien Amete Alem
+gregory	calendrier grégorien
+gregory none	calendrier grégorien
+@names	fr	{"type":"dateTimeField","style":"short","languageDisplay":"dialect"}
+x	!RangeError: invalid_argument
+month	m.
+era	ère
+day	j
+weekOfYear	sem.
+year	an
+year none	an
+second	s
+@names	fr-CA	{"type":"region","style":"short","languageDisplay":"dialect"}
+YJ	YJ
+SM	Saint-Marin
+SM none	Saint-Marin
+LY	Libye
+OP	OP
+AB	AB
+WX	WX
+WX none	undefined
+IN	Inde
+@names	fr-CA	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+en-GB	anglais (R.-U.)
+uk	ukrainien
+uk none	ukrainien
+und	root
+es_CO	!RangeError: invalid_argument
+es_CO none	!RangeError: invalid_argument
+zh-Hant-TW	chinois (idéogrammes han traditionnels, Taïwan)
+en-US-posix	anglais (É.-U.) (informatique)
+gl	galicien
+@names	fr-CA	{"type":"language","style":"narrow","languageDisplay":"standard"}
+hi	hindi
+ja	japonais
+qu	quechua
+qu none	quechua
+no	norvégien
+no none	norvégien
+qu	quechua
+ar-001	arabe (Monde)
+haw	hawaïen
+@names	fr-CA	{"type":"currency","style":"short","languageDisplay":"dialect"}
+TMT	nouveau manat turkmène
+MXN	peso mexicain
+NOK	couronne norvégienne
+NOK none	couronne norvégienne
+BIF	franc burundais
+BIF none	franc burundais
+CVE	escudo cap-verdien
+AOA	kwanza angolais
+AMD	dram arménien
+AMD none	dram arménien
+@names	fr-CA	{"type":"script","style":"short","languageDisplay":"dialect"}
+Hans	idéogrammes han simplifiés
+Jpan	japonais
+	
+Latn	latin
+Latn none	latin
+Hant	idéogrammes han traditionnels
+Hant	idéogrammes han traditionnels
+Hebr	hébreu
+Hebr none	hébreu
+@names	fr-CA	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+islamic	calendrier hégirien
+chinese	calendrier chinois
+chinese none	calendrier chinois
+islamic-rgsa	islamic-rgsa
+ethiopic	calendrier éthiopien
+ethiopic none	calendrier éthiopien
+gregory	calendrier grégorien
+gregory none	calendrier grégorien
+coptic	calendrier copte
+indian	calendrier indien
+@names	fr-CA	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+minute	min
+x	!RangeError: invalid_argument
+era	ère
+era none	ère
+quarter	trim.
+era	ère
+dayPeriod	cadran
+timeZoneName	fuseau horaire
+@names	fr-CH	{"type":"region","style":"long","languageDisplay":"dialect"}
+UJ	UJ
+EW	EW
+PC	PC
+PC none	undefined
+CN	Chine
+BI	Burundi
+BI none	Burundi
+VJ	VJ
+TX	TX
+@names	fr-CH	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+und-CO	root (Colombie)
+und-CO none	undefined
+az	azéri
+az none	azéri
+ar-001	arabe standard moderne
+ar-001	arabe standard moderne
+yue	cantonais
+sh	serbe (latin)
+nl	néerlandais
+nl none	néerlandais
+@names	fr-CH	{"type":"language","style":"narrow","languageDisplay":"standard"}
+ko	coréen
+ko none	coréen
+pt-PT	portugais (Portugal)
+ru	russe
+en-u-nu-latn	!RangeError: invalid_argument
+pl	polonais
+hi	hindi
+yue	cantonais
+@names	fr-CH	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+CRC	colón costaricain
+MXN	peso mexicain
+MXN none	peso mexicain
+BSD	dollar bahaméen
+MYR	ringgit malais
+SVC	colón salvadorien
+AOA	kwanza angolais
+GHS	cédi ghanéen
+GHS none	cédi ghanéen
+@names	fr-CH	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+Abcd	Abcd
+Hant	traditionnel
+	
+Latn	latin
+Hebr	hébreu
+Hebr none	hébreu
+Abcd	Abcd
+Hebr	hébreu
+@names	fr-CH	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+ethioaa	calendrier éthiopien Amete Alem
+islamic-umalqura	calendrier hégirien (Umm al-Qura)
+x	!RangeError: invalid_argument
+x	!RangeError: invalid_argument
+ethiopic	calendrier éthiopien
+islamic-umalqura	calendrier hégirien (Umm al-Qura)
+ethiopic	calendrier éthiopien
+@names	fr-CH	{"type":"dateTimeField","style":"short","languageDisplay":"dialect"}
+x	!RangeError: invalid_argument
+x none	!RangeError: invalid_argument
+weekday	j (sem.)
+weekday none	j (sem.)
+dayPeriod	cadran
+timeZoneName	fuseau horaire
+x	!RangeError: invalid_argument
+x none	!RangeError: invalid_argument
+weekday	j (sem.)
+weekOfYear	sem.
+weekOfYear none	sem.
+@names	de	{"type":"region","style":"long","languageDisplay":"dialect"}
+AH	AH
+QZ	QZ
+HK	Sonderverwaltungsregion Hongkong
+SC	Seychellen
+UA	Ukraine
+QZ	QZ
+MB	MB
+@names	de	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+cmn-Hans	Chinesisch (vereinfacht)
+sh	Serbisch (Lateinisch)
+nah	nah
+nah none	undefined
+eu	Baskisch
+eu none	Baskisch
+ay	Aymara
+az	Aserbaidschanisch
+az none	Aserbaidschanisch
+ja	Japanisch
+@names	de	{"type":"language","style":"narrow","languageDisplay":"standard"}
+en-u-nu-latn	!RangeError: invalid_argument
+en-US-posix	Englisch (USA, Posix)
+en-US-posix none	Englisch (USA, Posix)
+hi	Hindi
+hi none	Hindi
+eu	Baskisch
+he	Hebräisch
+he none	Hebräisch
+hi	Hindi
+sv	Schwedisch
+@names	de	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+CAD	Kanadischer Dollar
+KWD	Kuwait-Dinar
+KWD none	Kuwait-Dinar
+SHP	St.-Helena-Pfund
+SHP none	St.-Helena-Pfund
+GNF	Guinea-Franc
+GNF none	Guinea-Franc
+PLN	Polnischer Złoty
+SZL	Swasiländischer Lilangeni
+USD	US-Dollar
+@names	de	{"type":"script","style":"short","languageDisplay":"dialect"}
+Abcd	Abcd
+Zzzz	Unbekannte Schrift
+Zzzz none	Unbekannte Schrift
+Lat	!RangeError: invalid_argument
+Lat	!RangeError: invalid_argument
+Lat none	!RangeError: invalid_argument
+Cyrl	Kyrillisch
+Latn	Lateinisch
+Latn none	Lateinisch
+Lat	!RangeError: invalid_argument
+@names	de	{"type":"calendar","style":"short","languageDisplay":"dialect"}
+islamic	Hidschra-Kalender
+hebrew	Jüdischer Kalender
+ethioaa	Äthiopischer Amätä-Aläm-Kalender
+islamic	Hidschra-Kalender
+chinese	Chinesischer Kalender
+gregory	Gregorianischer Kalender
+indian	Indischer Nationalkalender
+@names	de	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+dayPeriod	Tageshälfte
+timeZoneName	Zeitzone
+quarter	Quartal
+hour	Stunde
+timeZoneName	Zeitzone
+timeZoneName none	Zeitzone
+day	Tag
+day none	Tag
+timeZoneName	Zeitzone
+@names	de-AT	{"type":"region","style":"long","languageDisplay":"dialect"}
+TM	Turkmenistan
+CT	CT
+ET	Äthiopien
+CW	Curaçao
+XX	XX
+ZT	ZT
+OX	OX
+@names	de-AT	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+pt-BR	Portugiesisch (Brasilien)
+pt-BR none	Portugiesisch (Brasilien)
+zh-Hant-TW	Chinesisch (Traditionell, Taiwan)
+yue	Kantonesisch
+de-1996	Deutsch (Neue deutsche Rechtschreibung)
+el	Griechisch
+el none	Griechisch
+de-AT	Österreichisches Deutsch
+no	Norwegisch
+@names	de-AT	{"type":"language","style":"narrow","languageDisplay":"standard"}
+ES	Spanisch
+haw	Hawaiianisch
+sv	Schwedisch
+es	Spanisch
+es none	Spanisch
+en-u-nu-latn	!RangeError: invalid_argument
+de-AT	Deutsch (Österreich)
+sr-Latn	Serbisch (Lateinisch)
+@names	de-AT	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+PGK	Papua-neuguineischer Kina
+TND	Tunesischer Dinar
+RUB	Russischer Rubel
+KPW	Nordkoreanischer Won
+ZWG	Simbabwe-Gold
+TJS	Tadschikistan-Somoni
+DOP	Dominikanischer Peso
+DOP none	Dominikanischer Peso
+@names	de-AT	{"type":"script","style":"short","languageDisplay":"dialect"}
+Arab	Arabisch
+Hebr	Hebräisch
+Hebr	Hebräisch
+Hebr	Hebräisch
+Hebr none	Hebräisch
+Latn	Lateinisch
+Zzzz	Unbekannte Schrift
+Hebr	Hebräisch
+@names	de-AT	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+islamic-tbla	islamic-tbla
+islamic-umalqura	Hidschra-Kalender (Umm al-Qura)
+roc	Minguo-Kalender
+roc none	Minguo-Kalender
+roc	Minguo-Kalender
+roc none	Minguo-Kalender
+ethiopic	Äthiopischer Kalender
+gregory	Gregorianischer Kalender
+coptic	Koptischer Kalender
+@names	de-AT	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+x	!RangeError: invalid_argument
+minute	Minute
+era	Epoche
+timeZoneName	Zeitzone
+weekOfYear	Woche
+hour	Stunde
+hour none	Stunde
+hour	Stunde
+hour none	Stunde
+@names	de-CH	{"type":"region","style":"long","languageDisplay":"dialect"}
+OG	OG
+OG none	undefined
+KL	KL
+BO	Bolivien
+BQ	Karibische Niederlande
+BH	Bahrain
+BH none	Bahrain
+ON	ON
+ON none	undefined
+OA	OA
+@names	de-CH	{"type":"language","style":"long","languageDisplay":"dialect"}
+es	Spanisch
+pl	Polnisch
+ca-valencia	Katalanisch (Valencianisch)
+xx	xx
+xx none	undefined
+en-US-posix	Englisch (Vereinigte Staaten, Posix)
+xx	xx
+tlh	Klingonisch
+@names	de-CH	{"type":"language","style":"long","languageDisplay":"standard"}
+zh-Hant-TW	Chinesisch (Traditionell, Taiwan)
+pt-PT	Portugiesisch (Portugal)
+ar-001	Arabisch (Welt)
+ES	Spanisch
+ES none	Spanisch
+	!RangeError: invalid_argument
+fr-CA	Französisch (Kanada)
+zh-TW	Chinesisch (Taiwan)
+@names	de-CH	{"type":"currency","style":"long","languageDisplay":"dialect"}
+ETB	Äthiopischer Birr
+SHP	St.-Helena-Pfund
+SHP none	St.-Helena-Pfund
+USD	US-Dollar
+COP	Kolumbianischer Peso
+COP none	Kolumbianischer Peso
+MUR	Mauritius-Rupie
+HRK	Kroatischer Kuna
+HRK none	Kroatischer Kuna
+MRU	Mauretanischer Ouguiya
+@names	de-CH	{"type":"script","style":"short","languageDisplay":"dialect"}
+Cyrl	Kyrillisch
+Zzzz	Unbekannte Schrift
+Cyrl	Kyrillisch
+Hant	Traditionell
+Jpan	Japanisch
+Jpan none	Japanisch
+Hans	Vereinfacht
+Cyrl	Kyrillisch
+Cyrl none	Kyrillisch
+@names	de-CH	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+dangi	Dangi-Kalender
+islamic	Hidschra-Kalender
+islamic none	Hidschra-Kalender
+coptic	Koptischer Kalender
+roc	Minguo-Kalender
+islamic-rgsa	islamic-rgsa
+buddhist	Buddhistischer Kalender
+buddhist none	Buddhistischer Kalender
+islamic	Hidschra-Kalender
+@names	de-CH	{"type":"dateTimeField","style":"narrow","languageDisplay":"dialect"}
+day	Tag
+day	Tag
+timeZoneName	Zeitz.
+second	Sek.
+hour	Std.
+x	!RangeError: invalid_argument
+weekOfYear	W
+@names	pt	{"type":"region","style":"narrow","languageDisplay":"dialect"}
+SU	Rússia
+RU	Rússia
+EB	EB
+EB none	undefined
+VV	VV
+LD	LD
+LD none	undefined
+LK	Sri Lanka
+EK	EK
+@names	pt	{"type":"language","style":"long","languageDisplay":"dialect"}
+pt-PT	português (Portugal)
+gl	galego
+qu	quíchua
+zh-Hans	chinês simplificado
+en-GB	inglês (Reino Unido)
+de-AT	alemão (Áustria)
+es-CO-XX	!RangeError: invalid_argument
+@names	pt	{"type":"language","style":"long","languageDisplay":"standard"}
+az-Arab	azerbaijano (árabe)
+az-Arab none	azerbaijano (árabe)
+es-419	espanhol (América Latina)
+ES	espanhol
+yue	cantonês
+vi	vietnamita
+ES	espanhol
+es	espanhol
+@names	pt	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+BBD	Dólar barbadense
+EGP	Libra egípcia
+NZD	Dólar neozelandês
+SVC	Colom salvadorenho
+IRR	Rial iraniano
+TJS	Somoni tadjique
+MVR	Rupia maldivana
+MVR none	Rupia maldivana
+@names	pt	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+Arab	árabe
+Jpan	japonês
+Hebr	hebraico
+Hant	tradicional
+latn	latn
+Hant	tradicional
+Latn	latim
+@names	pt	{"type":"calendar","style":"short","languageDisplay":"dialect"}
+hebrew	Calendário Hebraico
+islamic-umalqura	Calendário Hegírico (Umm al‑Qura)
+chinese	Calendário Chinês
+chinese none	Calendário Chinês
+dangi	Calendário Dangi
+x	!RangeError: invalid_argument
+GREGORY	GREGORY
+hebrew	Calendário Hebraico
+@names	pt	{"type":"dateTimeField","style":"short","languageDisplay":"dialect"}
+hour	h
+minute	min.
+weekOfYear	sem.
+month	mês
+dayPeriod	AM/PM
+month	mês
+weekday	dia da sem.
+@names	pt-BR	{"type":"region","style":"narrow","languageDisplay":"dialect"}
+LP	LP
+BC	BC
+BC none	undefined
+PL	Polônia
+IV	IV
+SV	El Salvador
+XX	XX
+XX none	undefined
+BR	Brasil
+BR none	Brasil
+@names	pt-BR	{"type":"language","style":"narrow","languageDisplay":"dialect"}
+mo	romeno
+bn	bengali
+bn none	bengali
+de-AT	alemão (Áustria)
+de-AT none	alemão (Áustria)
+zh-Hans	chinês simplificado
+zh-HK	chinês (Hong Kong)
+zh-HK	chinês (Hong Kong)
+sw-CD	suaíli do Congo
+@names	pt-BR	{"type":"language","style":"narrow","languageDisplay":"standard"}
+ro-MD	romeno (Moldávia)
+vi	vietnamita
+el	grego
+el none	grego
+sr-Latn	sérvio (latim)
+zh-HK	chinês (Hong Kong)
+uk	ucraniano
+pt-PT	português (Portugal)
+@names	pt-BR	{"type":"currency","style":"short","languageDisplay":"dialect"}
+FKP	Libra malvinense
+KES	Xelim queniano
+KES none	Xelim queniano
+RSD	Dinar sérvio
+RSD none	Dinar sérvio
+TTD	Dólar de Trinidad e Tobago
+BTN	Ngultrum butanês
+TWD	Novo dólar taiwanês
+BGN	Lev búlgaro
+BGN none	Lev búlgaro
+@names	pt-BR	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+latn	latn
+latn	latn
+Latn	latim
+Latn none	latim
+Zzzz	escrita desconhecida
+Cyrl	cirílico
+Hant	tradicional
+Hebr	hebraico
+Hebr none	hebraico
+@names	pt-BR	{"type":"calendar","style":"narrow","languageDisplay":"dialect"}
+japanese	Calendário Japonês
+islamic-tbla	islamic-tbla
+ethiopic	Calendário Etíope
+ethiopic none	Calendário Etíope
+islamic-umalqura	Calendário Hegírico (Umm al‑Qura)
+persian	Calendário Persa
+chinese	Calendário Chinês
+ethiopic	Calendário Etíope
+@names	pt-BR	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+timeZoneName	fuso horário
+timeZoneName none	fuso horário
+dayPeriod	AM/PM
+dayPeriod	AM/PM
+dayPeriod none	AM/PM
+x	!RangeError: invalid_argument
+second	segundo
+second none	segundo
+month	mês
+era	era
+@names	pt-PT	{"type":"region","style":"long","languageDisplay":"dialect"}
+IE	Irlanda
+IE none	Irlanda
+WC	WC
+NJ	NJ
+NJ none	undefined
+WQ	WQ
+SN	Senegal
+VZ	VZ
+JI	JI
+@names	pt-PT	{"type":"language","style":"short","languageDisplay":"dialect"}
+nah	nah
+en-US-posix	inglês (EUA) (computador)
+az-Arab	azeri sul
+fr-CH	francês suíço
+sv	sueco
+gl	galego
+zh-Hant-TW	chinês (tradicional, Taiwan)
+@names	pt-PT	{"type":"language","style":"short","languageDisplay":"standard"}
+bn	bengalês
+bn none	bengalês
+bn	bengalês
+bn none	bengalês
+qu	quíchua
+sh	sérvio (latim)
+sh none	sérvio (latim)
+sr-Latn	sérvio (latim)
+e	!RangeError: invalid_argument
+eu	basco
+@names	pt-PT	{"type":"currency","style":"narrow","languageDisplay":"dialect"}
+LRD	dólar liberiano
+CUP	peso cubano
+TOP	paʻanga tonganesa
+TOP none	paʻanga tonganesa
+CAD	dólar canadiano
+RON	leu romeno
+RON none	leu romeno
+NPR	rupia nepalesa
+JMD	dólar jamaicano
+@names	pt-PT	{"type":"script","style":"narrow","languageDisplay":"dialect"}
+Hebr	hebraico
+Jpan	japonês
+Hans	simplificado
+Cyrl	cirílico
+Cyrl none	cirílico
+latn	latn
+latn none	undefined
+Cyrl	cirílico
+Abcd	Abcd
+@names	pt-PT	{"type":"calendar","style":"long","languageDisplay":"dialect"}
+chinese	Calendário chinês
+chinese none	Calendário chinês
+islamic-umalqura	Calendário hegírico (Umm al-Qura)
+x	!RangeError: invalid_argument
+x none	!RangeError: invalid_argument
+hebrew	Calendário hebraico
+hebrew none	Calendário hebraico
+islamic-umalqura	Calendário hegírico (Umm al-Qura)
+coptic	Calendário copta
+islamic-civil	Calendário hegírico (civil)
+@names	pt-PT	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+weekOfYear	semana
+era	era
+era none	era
+weekOfYear	semana
+weekOfYear none	semana
+timeZoneName	fuso horário
+weekday	dia da semana
+day	dia
+quarter	trimestre
+@names	it	{"type":"region","style":"narrow","languageDisplay":"dialect"}
+NY	NY
+DG	Diego Garcia
+YS	YS
+YS none	undefined
+NE	Niger
+NE none	Niger
+DT	DT
+DT none	undefined
+XK	Kosovo
+HL	HL
+@names	it	{"type":"language","style":"long","languageDisplay":"dialect"}
+eu	basco
+en-Latn-US	inglese (latino, Stati Uniti)
+pt-BR	portoghese brasiliano
+de-CH	alto tedesco svizzero
+fr-CA	francese canadese
+fr-CA none	francese canadese
+tlh	klingon
+bn	bengalese
+bn none	bengalese
+@names	it	{"type":"language","style":"long","languageDisplay":"standard"}
+de-1996	tedesco (ortografia tedesca del 1996)
+nl-BE	olandese (Belgio)
+de-foobar	tedesco (FOOBAR)
+zh-Hans	cinese (semplificato)
+nah	nah
+eu	basco
+th	thailandese
+@names	it	{"type":"currency","style":"short","languageDisplay":"dialect"}
+AUD	dollaro australiano
+XDR	diritti speciali di incasso
+HKD	dollaro di Hong Kong
+UGX	scellino ugandese
+MAD	dirham marocchino
+XDR	diritti speciali di incasso
+BDT	taka bangladese
+@names	it	{"type":"script","style":"long","languageDisplay":"dialect"}
+Hant	tradizionale
+Lat	!RangeError: invalid_argument
+	
+ none	undefined
+Hant	tradizionale
+Hans	semplificato
+Hans none	semplificato
+latn	latn
+	
+ none	undefined
+@names	it	{"type":"calendar","style":"short","languageDisplay":"dialect"}
+islamic-civil	Calendario Hijri (tabulare, epoca civile)
+coptic	Calendario copto
+islamic-tbla	islamic-tbla
+islamic	Calendario Hijri
+roc	Calendario minguo
+islamic-rgsa	islamic-rgsa
+islamic	Calendario Hijri
+@names	it	{"type":"dateTimeField","style":"long","languageDisplay":"dialect"}
+month	mese
+month none	mese
+year	anno
+hour	ora
+day	giorno
+day none	giorno
+second	secondo
+era	era
+month	mese

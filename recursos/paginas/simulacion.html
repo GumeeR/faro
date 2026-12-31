@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plancton</title>
+<meta name="description" content="Un juego de la vida bioluminiscente, dibujado píxel a píxel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050c20'/%3E%3Cg fill='%2334e0cf'%3E%3Cpath d='M14 6h4v4h-4zM18 11h4v4h-4zM10 16h12v4H10z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root { --tinta: #12262b; --suave: #56696d; --linea: #b9cbc6; --acento: #0a6f68; --etiqueta: #fdfefc; color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--tinta); font: 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    /* papel milimetrado: cuatro tramas de rayas sobre un fondo liso */
+    background:
+      linear-gradient(rgba(36, 128, 118, .2) 1px, transparent 1px) 0 0 / 100% 80px,
+      linear-gradient(90deg, rgba(36, 128, 118, .2) 1px, transparent 1px) 0 0 / 80px 100%,
+      linear-gradient(rgba(36, 128, 118, .085) 1px, transparent 1px) 0 0 / 100% 8px,
+      linear-gradient(90deg, rgba(36, 128, 118, .085) 1px, transparent 1px) 0 0 / 8px 100%,
+      #f1f5f0;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2.5px solid var(--acento); outline-offset: 2px; }
+
+  .banco { display: grid; grid-template-columns: minmax(0, 1fr) 364px; gap: 48px; align-items: center; width: min(100% - 64px, 1240px); min-height: 100vh; margin: 0 auto; padding: 24px 0; }
+
+  /* ------------------------------------------------ la placa de cristal */
+  .muestra { justify-self: center; width: min(100%, 100vh - 176px, 860px); margin: 0; }
+  .placa { position: relative; padding: 2.4%; border-radius: 50%; background: linear-gradient(150deg, #fff, #c9d8d6 38%, #f8fbfa 55%, #a9bdbb); box-shadow: 0 0 0 1px #8fa6a4, 0 26px 44px rgba(18, 52, 54, .36), 0 5px 9px rgba(18, 52, 54, .25); }
+  .placa canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #040a1c; cursor: crosshair; touch-action: none; }
+  .placa::after { content: ""; position: absolute; inset: 2.4%; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 64%, rgba(2, 8, 22, .55) 71%); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .16), inset 0 14px 30px rgba(0, 0, 0, .5); }
+
+  .lecturas { display: grid; grid-template-columns: repeat(3, auto) minmax(0, 1fr); gap: 0 26px; align-items: end; margin-top: 22px; }
+  .lecturas div { white-space: nowrap; }
+  .lecturas b { display: block; font: 21px/1.15 Menlo, Consolas, monospace; letter-spacing: -.03em; }
+  .lecturas span { font-size: 13px; color: var(--suave); }
+  .lecturas canvas { width: 100%; height: 46px; }
+
+  /* ------------------------------------------------ mandos */
+  h1 { margin: 0; font-size: 58px; line-height: .95; letter-spacing: -.05em; }
+  .lema { margin: 9px 0 17px; font-size: 16px; }
+  .marcha { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+  .marcha button, .sembrar { min-height: 42px; padding: 0 15px; border: 1px solid var(--tinta); border-radius: 5px; background: var(--etiqueta); cursor: pointer; }
+  .marcha button:hover, .sembrar:hover { background: #dcece8; }
+  .marcha .principal { border-color: transparent; background: var(--tinta); color: #7df5e4; font-weight: 700; }
+  .marcha .principal:hover { background: #1e3c43; }
+  fieldset { min-width: 0; margin: 11px 0 0; padding: 7px 15px 13px; border: 1px solid var(--linea); border-radius: 5px; background: var(--etiqueta); }
+  legend { margin-left: -5px; padding: 0 5px; font-weight: 700; }
+  .fila { display: grid; grid-template-columns: 82px minmax(0, 1fr) 52px; align-items: center; gap: 11px; min-height: 31px; }
+  .fila output { text-align: right; font: 13px Menlo, Consolas, monospace; }
+  .fila > :last-child:not(output) { grid-column: 2 / -1; }
+  input[type="range"] { width: 100%; margin: 0; accent-color: var(--acento); }
+  select, input[type="number"] { width: 100%; height: 30px; padding: 0 7px; border: 1px solid #8ba39f; border-radius: 4px; background: #fff; }
+  .explica { margin: 3px 0 0 93px; font-size: 13.5px; color: var(--suave); }
+  .sembrar { width: 100%; margin-top: 11px; min-height: 36px; }
+
+  .opciones { display: flex; flex-wrap: wrap; gap: 7px; }
+  .opciones label { position: relative; cursor: pointer; }
+  .opciones input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  .opciones canvas, .tinte { display: block; border: 1.5px solid #8ba39f; border-radius: 5px; }
+  .opciones canvas { width: 46px; height: 46px; background: #fff; image-rendering: pixelated; }
+  .opciones :checked + * { border-color: var(--acento); box-shadow: 0 0 0 1.5px var(--acento); }
+  .opciones :focus-visible + * { outline: 2.5px solid var(--acento); outline-offset: 3px; }
+  .tinte { width: 98px; padding: 26px 0 3px; text-align: center; font-size: 13px; line-height: 1.3; background: linear-gradient(90deg, var(--a), var(--b), var(--c)) top / 100% 22px no-repeat #fff; overflow: hidden; }
+  .pie { margin: 12px 0 0; font-size: 13.5px; color: var(--suave); }
+  .pie a { color: var(--acento); }
+
+  @media (max-width: 920px) {
+    .banco { grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; width: min(100% - 32px, 620px); padding: 22px 0 36px; }
+    .muestra { width: 100%; order: 2; }
+    .titular { order: 1; }
+    .mandos { order: 3; }
+    .lema { margin-bottom: 0; }
+    h1 { font-size: 52px; }
+  }
+  @media (max-width: 480px) {
+    .lecturas { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px 10px; }
+    .lecturas canvas { grid-column: 1 / -1; order: 4; }
+  }
+  @media (min-width: 921px) {
+    .banco { grid-template-rows: auto 1fr; row-gap: 0; }
+    .muestra { grid-row: 1 / 3; grid-column: 1; }
+    .titular { grid-column: 2; align-self: end; }
+    .mandos { grid-column: 2; align-self: start; }
+  }
+</style>
+</head>
+<body>
+<main class="banco">
+  <header class="titular">
+    <h1>Plancton</h1>
+    <p class="lema">Cada punto se enciende o se apaga según cuántos vecinos tenga encendidos. El dibujo no lo dirige nadie.</p>
+  </header>
+
+  <figure class="muestra">
+    <div class="placa"><canvas id="placa" width="720" height="720" role="img" aria-label="Colonia de puntos luminosos en una placa redonda"></canvas></div>
+    <figcaption class="lecturas">
+      <div><b id="generacion">0</b><span>generación</span></div>
+      <div><b id="vivas">0</b><span>encendidos</span></div>
+      <div><b id="tiempo">–</b><span>ms por paso</span></div>
+      <canvas id="curva" width="480" height="92" role="img" aria-label="Puntos encendidos en las últimas generaciones"></canvas>
+    </figcaption>
+  </figure>
+
+  <form class="mandos" id="mandos">
+    <div class="marcha">
+      <button type="button" class="principal" id="marcha">Poner en marcha</button>
+      <button type="button" id="paso">Un paso</button>
+      <button type="button" id="vaciar">Vaciar</button>
+    </div>
+    <fieldset>
+      <legend>Cultivo</legend>
+      <div class="fila"><label for="ritmo">Ritmo</label><input type="range" id="ritmo" min="1" max="60" value="24"><output for="ritmo" id="v-ritmo">24/s</output></div>
+      <div class="fila"><label for="regla">Regla</label><select id="regla">
+        <option value="3/23">Vida</option>
+        <option value="36/23">Vida alta</option>
+        <option value="3678/34678">Día y noche</option>
+        <option value="3/12345">Laberinto</option>
+        <option value="3/45678">Coral</option>
+        <option value="2/">Chispas</option>
+      </select></div>
+      <p class="explica" id="explica"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Siembra</legend>
+      <div class="fila"><label for="semilla">Semilla</label><input type="number" id="semilla" min="0" max="99999" value="21"></div>
+      <div class="fila"><label for="densidad">Densidad</label><input type="range" id="densidad" min="5" max="70" value="40"><output for="densidad" id="v-densidad">40 %</output></div>
+      <div class="fila"><label for="simetria">Simetría</label><select id="simetria"><option value="1">Ninguna</option><option value="4">Cuatro lados</option><option value="8" selected>Ocho lados</option></select></div>
+      <button class="sembrar">Sembrar la placa</button>
+    </fieldset>
+    <fieldset>
+      <legend>Pincel</legend>
+      <div class="opciones" id="pinceles"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Tinte</legend>
+      <div class="opciones" id="tintes"></div>
+    </fieldset>
+    <p class="pie">Arrastra sobre la placa para sembrar a mano. Espacio: marcha y paro. Punto: un paso. <a href="inicio.html">Portada de Faro</a></p>
+  </form>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const N = 180, MEDIO = N / 2, TOTAL = N * N, GENERACIONES_PREVIAS = 130;
+
+  // ------------------------------------------------ el mundo: una rejilla redonda de octetos
+  let ahora = new Uint8Array(TOTAL), luego = new Uint8Array(TOTAL);
+  const edad = new Uint16Array(TOTAL), brillo = new Float32Array(TOTAL), dentro = new Uint8Array(TOTAL);
+  for (let i = 0; i < TOTAL; i++) {
+    const x = (i % N) + 0.5 - MEDIO, y = Math.floor(i / N) + 0.5 - MEDIO;
+    dentro[i] = x * x + y * y < (MEDIO - 1.5) ** 2 ? 1 : 0;
+  }
+  let nace = 0, sigue = 0, generacion = 0, vivas = 0;
+  const historia = new Uint32Array(480);
+  let anotadas = 0;
+
+  // La regla «36/23» se guarda como dos máscaras de bits: el bit n dice qué pasa con n vecinos.
+  const mascara = (cifras) => [...cifras].reduce((m, c) => m | (1 << c), 0);
+  function ponerRegla(texto) {
+    const [a, b] = texto.split('/');
+    nace = mascara(a);
+    sigue = mascara(b);
+    const lista = (s) => (s.length > 1 ? [...s].slice(0, -1).join(', ') + ' o ' + s.at(-1) : s);
+    $('explica').textContent = `Se enciende con ${lista(a)} vecinos; ${b ? `sigue con ${lista(b)}` : 'dura una sola generación'}.`;
+  }
+
+  function anotar() { historia[anotadas++ % historia.length] = vivas; }
+  function paso() {
+    const a = ahora, b = luego;
+    let cuenta = 0;
+    for (let y = 1; y < N - 1; y++) {
+      for (let i = y * N + 1, fin = i + N - 2; i < fin; i++) {
+        if (dentro[i] === 0) continue;
+        const v = a[i - N - 1] + a[i - N] + a[i - N + 1] + a[i - 1] + a[i + 1] + a[i + N - 1] + a[i + N] + a[i + N + 1];
+        const era = a[i], es = ((era ? sigue : nace) >> v) & 1;
+        b[i] = es;
+        if (es) { cuenta++; edad[i] = era ? Math.min(edad[i] + 1, 65535) : 0; brillo[i] = 1; }
+        else brillo[i] *= 0.95;
+      }
+    }
+    ahora = b;
+    luego = a;
+    generacion++;
+    vivas = cuenta;
+    anotar();
+  }
+
+  // ------------------------------------------------ siembra
+  function vaciar() {
+    for (const m of [ahora, luego, edad, brillo]) m.fill(0);
+    generacion = vivas = anotadas = 0;
+    historia.fill(0);
+    anotar();
+  }
+  const encender = (x, y) => {
+    const i = y * N + x;
+    if (x < 1 || y < 1 || x >= N - 1 || y >= N - 1 || !dentro[i] || ahora[i]) return;
+    ahora[i] = 1; edad[i] = 0; brillo[i] = 1; vivas++;
+  };
+  function sembrar(semilla, densidad, simetria) {
+    vaciar();
+    let s = semilla | 0;
+    const azar = () => {
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const radio = simetria === 1 ? 74 : 46;
+    if (simetria === 1) {
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (Math.hypot(x + 0.5 - MEDIO, y + 0.5 - MEDIO) < radio && azar() < densidad) encender(x, y);
+    } else {
+      // Se siembra una cuña y se refleja: como la regla no distingue lados, la colonia sigue siendo simétrica.
+      for (let v = 0; v < radio; v++) for (let u = simetria === 8 ? v : 0; u < radio; u++) {
+        if (Math.hypot(u, v) > radio || azar() >= densidad) continue;
+        for (const [p, q] of simetria === 8 ? [[u, v], [v, u]] : [[u, v]]) {
+          for (const x of [MEDIO + p, MEDIO - 1 - p]) for (const y of [MEDIO + q, MEDIO - 1 - q]) encender(x, y);
+        }
+      }
+    }
+    historia[0] = vivas;
+  }
+
+  // ------------------------------------------------ pinceles, escritos en RLE como en los catálogos
+  const PINCELES = {
+    punto: 'o!',
+    deslizador: 'bob$2bo$3o!',
+    nave: 'bo2bo$o$o3bo$4o!',
+    bellota: 'bo$3bo$2o2b3o!',
+    pulsar: '2b3o3b3o2$o4bobo4bo$o4bobo4bo$o4bobo4bo$2b3o3b3o2$2b3o3b3o$o4bobo4bo$o4bobo4bo$o4bobo4bo2$2b3o3b3o!',
+    cañón: '24bo$22bobo$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o8bo5bo3b2o$2o8bo3bob2o4bobo$10bo5bo7bo$11bo3bo$12b2o!',
+  };
+  function descifrar(rle) {
+    const puntos = [];
+    let x = 0, y = 0;
+    for (const [, n, signo] of rle.matchAll(/(\d*)([bo$!])/g)) {
+      const veces = Number(n) || 1;
+      if (signo === '$') { y += veces; x = 0; } else if (signo === 'b') x += veces;
+      else if (signo === 'o') for (let k = 0; k < veces; k++) puntos.push([x++, y]);
+    }
+    const ancho = 1 + Math.max(...puntos.map((p) => p[0])), alto = 1 + Math.max(...puntos.map((p) => p[1]));
+    return { puntos, ancho, alto };
+  }
+  let pincel = null;
+  for (const [nombre, rle] of Object.entries(PINCELES)) {
+    const forma = descifrar(rle), lado = Math.max(forma.ancho, forma.alto) + 4 & ~1;
+    const rotulo = document.createElement('label');
+    rotulo.title = nombre[0].toUpperCase() + nombre.slice(1);
+    rotulo.innerHTML = `<input type="radio" name="pincel" value="${nombre}" aria-label="${rotulo.title}"><canvas width="${lado}" height="${lado}"></canvas>`;
+    const c = rotulo.lastChild.getContext('2d');
+    c.fillStyle = '#12262b';
+    for (const [x, y] of forma.puntos) c.fillRect(x + ((lado - forma.ancho) >> 1), y + ((lado - forma.alto) >> 1), 1, 1);
+    rotulo.firstChild.addEventListener('change', () => { pincel = forma; });
+    if (nombre === 'punto') { pincel = forma; rotulo.firstChild.defaultChecked = true; }
+    $('pinceles').append(rotulo);
+  }
+
+  // ------------------------------------------------ tintes: 256 colores ya mezclados y listos para copiar
+  const TINTES = {
+    Noctiluca: [[4, 9, 28], [16, 44, 128], [22, 116, 176], [0, 206, 190], [222, 255, 246]],
+    Medusa: [[15, 6, 28], [70, 20, 112], [146, 34, 138], [240, 74, 146], [255, 238, 222]],
+    Ascua: [[17, 8, 6], [84, 24, 14], [158, 50, 14], [246, 140, 28], [255, 247, 208]],
+  };
+  const paleta = new Uint32Array(256);
+  const menorPrimero = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+  function tenir(paradas) {
+    const tramos = [0, 60, 126, 140, 255];
+    for (let i = 0; i < 256; i++) {
+      let k = 0;
+      while (k < 3 && i > tramos[k + 1]) k++;
+      const t = (i - tramos[k]) / (tramos[k + 1] - tramos[k]);
+      const [r, g, b] = paradas[k].map((v, j) => Math.round(v + (paradas[k + 1][j] - v) * t));
+      paleta[i] = (menorPrimero ? (255 << 24) | (b << 16) | (g << 8) | r : (r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
+    }
+  }
+  for (const [nombre, paradas] of Object.entries(TINTES)) {
+    const rotulo = document.createElement('label'), color = (i) => `rgb(${paradas[i]})`;
+    rotulo.innerHTML = `<input type="radio" name="tinte" value="${nombre}"><span class="tinte" style="--a:${color(1)};--b:${color(3)};--c:${color(4)}">${nombre}</span>`;
+    rotulo.firstChild.addEventListener('change', () => { tenir(paradas); pintar(); });
+    if (nombre === 'Noctiluca') { rotulo.firstChild.defaultChecked = true; tenir(paradas); }
+    $('tintes').append(rotulo);
+  }
+
+  // ------------------------------------------------ dibujo: ImageData de 180 × 180 ampliado, más un halo
+  const lienzo = $('placa'), c = lienzo.getContext('2d'), L = lienzo.width;
+  const nuevoLienzo = (lado) => { const l = document.createElement('canvas'); l.width = l.height = lado; return [l, l.getContext('2d')]; };
+  const [chico, cc] = nuevoLienzo(N), [halo, ch] = nuevoLienzo(N / 4);
+  const imagen = cc.createImageData(N, N), pixeles = new Uint32Array(imagen.data.buffer);
+  // El color de un punto vivo depende de su edad; el de uno apagado, del rastro que le queda.
+  const porEdad = Uint8Array.from({ length: 64 }, (_, e) => 142 + Math.round(113 * Math.exp(-e / 9)));
+
+  function pintar() {
+    for (let i = 0; i < TOTAL; i++) pixeles[i] = paleta[ahora[i] ? porEdad[Math.min(63, edad[i])] : (brillo[i] * 118) | 0];
+    cc.putImageData(imagen, 0, 0);
+    ch.drawImage(chico, 0, 0, halo.width, halo.height);
+    c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = 1;
+    c.imageSmoothingEnabled = false;
+    c.drawImage(chico, 0, 0, L, L);
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = 0.6;
+    c.imageSmoothingEnabled = true;
+    c.drawImage(halo, 0, 0, L, L);
+    $('generacion').textContent = String(generacion);
+    $('vivas').textContent = String(vivas);
+    pintarCurva();
+  }
+  function pintarCurva() {
+    const l = $('curva'), g = l.getContext('2d'), n = Math.min(anotadas, historia.length), W = l.width, H = l.height;
+    g.clearRect(0, 0, W, H);
+    let tope = 1;
+    for (let i = 0; i < n; i++) if (historia[i] > tope) tope = historia[i];
+    g.beginPath();
+    for (let i = 0; i < n; i++) {
+      const v = historia[(anotadas - n + i) % historia.length];
+      g.lineTo(n > 1 ? (i / (n - 1)) * (W - 8) + 2 : 2, H - 4 - (v / tope) * (H - 12));
+    }
+    g.strokeStyle = '#0a6f68';
+    g.lineWidth = 3;
+    g.lineJoin = 'round';
+    g.stroke();
+    g.lineTo(W - 6, H);
+    g.lineTo(2, H);
+    g.closePath();
+    g.fillStyle = 'rgba(10, 111, 104, .13)';
+    g.fill();
+  }
+
+  // ------------------------------------------------ marcha: tantas generaciones por segundo como se pida
+  let enMarcha = false, antes = 0, deuda = 0, gastado = 0, medidos = 0;
+  function bucle(t) {
+    if (!enMarcha) return;
+    deuda = Math.min(deuda + Math.min(100, t - antes) * $('ritmo').valueAsNumber / 1000, 6);
+    antes = t;
+    if (deuda >= 1) {
+      const t0 = performance.now();
+      while (deuda >= 1) { paso(); deuda--; medidos++; }
+      gastado += performance.now() - t0;
+      if (medidos >= 12) { $('tiempo').textContent = (gastado / medidos).toFixed(1).replace('.', ','); gastado = medidos = 0; }
+      pintar();
+    }
+    requestAnimationFrame(bucle);
+  }
+  function marcha(si) {
+    enMarcha = si;
+    $('marcha').textContent = si ? 'Parar' : 'Poner en marcha';
+    if (si) { antes = performance.now(); deuda = 0; requestAnimationFrame(bucle); }
+  }
+  const resembrar = () => { sembrar($('semilla').valueAsNumber || 0, $('densidad').valueAsNumber / 100, Number($('simetria').value)); pintar(); };
+
+  $('marcha').addEventListener('click', () => marcha(!enMarcha));
+  $('paso').addEventListener('click', () => { marcha(false); paso(); pintar(); });
+  $('vaciar').addEventListener('click', () => { marcha(false); vaciar(); pintar(); });
+  $('mandos').addEventListener('submit', (ev) => { ev.preventDefault(); resembrar(); });
+  $('regla').addEventListener('change', () => ponerRegla($('regla').value));
+  $('ritmo').addEventListener('input', () => { $('v-ritmo').textContent = $('ritmo').value + '/s'; });
+  $('densidad').addEventListener('input', () => { $('v-densidad').textContent = $('densidad').value + ' %'; });
+  addEventListener('keydown', (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest('input, select, button, a')) return;
+    if (ev.key === ' ') { ev.preventDefault(); marcha(!enMarcha); }
+    if (ev.key === '.') $('paso').click();
+  });
+
+  // Sembrar a mano: el punto traza líneas; las figuras se posan de una en una.
+  let ultimo = null;
+  const celda = (ev) => { const r = lienzo.getBoundingClientRect(); return [Math.floor((ev.clientX - r.left) / r.width * N), Math.floor((ev.clientY - r.top) / r.height * N)]; };
+  const posar = (x, y) => { for (const [u, v] of pincel.puntos) encender(x + u - (pincel.ancho >> 1), y + v - (pincel.alto >> 1)); };
+  lienzo.addEventListener('pointerdown', (ev) => { lienzo.setPointerCapture(ev.pointerId); ultimo = celda(ev); posar(...ultimo); pintar(); });
+  lienzo.addEventListener('pointermove', (ev) => {
+    if (!ultimo || pincel.puntos.length > 1) return;
+    const [x1, y1] = celda(ev), [x0, y0] = ultimo, n = Math.max(1, Math.abs(x1 - x0), Math.abs(y1 - y0));
+    for (let k = 1; k <= n; k++) posar(Math.round(x0 + (x1 - x0) * k / n), Math.round(y0 + (y1 - y0) * k / n));
+    ultimo = [x1, y1];
+    pintar();
+  });
+  for (const fin of ['pointerup', 'pointercancel']) lienzo.addEventListener(fin, () => { ultimo = null; });
+
+  // ------------------------------------------------ primera imagen: siempre la misma colonia, ya crecida y en pausa
+  ponerRegla('3/23');
+  sembrar(21, 0.4, 8);
+  for (let i = 0; i < GENERACIONES_PREVIAS; i++) paso();
+  pintar();
+
+  // Para las pruebas.
+  window.plancton = {
+    sembrar(s, d, sim) { sembrar(s, d, sim); pintar(); }, vaciar() { vaciar(); pintar(); },
+    pasos(n) { for (let i = 0; i < n; i++) paso(); pintar(); return vivas; },
+    huella() { let h = 2166136261; for (let i = 0; i < TOTAL; i++) h = Math.imul(h ^ ahora[i], 16777619); return (h >>> 0).toString(16) + ':' + vivas; },
+  };
+})();
+</script>
+</body>
+</html>

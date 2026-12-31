@@ -1,0 +1,1 @@
+sin capturar: SyntaxError: Unexpected identifier 'y'

@@ -1,0 +1,51 @@
+0n 0n 123n 255n 3n 15n 1000n -5n 1000000000000000000000000000000n -27n 3n -3n 1n -1n 1n 1n
+8320987112741390144276341183223364380754172606361245952449277696409600000000000000n
+1n
+832098711274139014427634118322336438075417n 2606361245952449277696409600000000000000n -104283127912490663890921982449121415466309321977152278817043643251n -66431661739744749n
+225591516161936330872512695036072072046011324913758190588638866418474627738686883405015987052796968498626n
+8191n 130392n
+1n
+RangeError The number 1.5 cannot be converted to a BigInt because it is not an integer
+RangeError The number NaN cannot be converted to a BigInt because it is not an integer
+RangeError The number Infinity cannot be converted to a BigInt because it is not an integer
+1180591620717411303424n
+12n
+12n
+255n
+SyntaxError Cannot convert -0xff to a BigInt
+SyntaxError Cannot convert 1.5 to a BigInt
+0n
+SyntaxError Cannot convert a to a BigInt
+1n
+TypeError Cannot convert null to a BigInt
+TypeError Cannot convert undefined to a BigInt
+TypeError Cannot convert Symbol(s) to a BigInt
+5n
+SyntaxError Cannot convert [object Object] to a BigInt
+1000000000000000000000n
+8 255n -1n 255n
+8 256n 0n 0n
+8 -1n -1n 255n
+8 128n -128n 128n
+64 9223372036854775808n -9223372036854775808n 9223372036854775808n
+64 -9223372036854775809n 9223372036854775807n 9223372036854775807n
+0 5n 0n 0n
+1 1n -1n 1n
+65 18446744073709551616n -18446744073709551616n 18446744073709551616n
+200 -1n -1n 1606938044258990275541962092341162602522202993782792835301375n
+3 25n 1n 1n
+RangeError Invalid value: not (convertible to) a safe integer
+RangeError Invalid value: not (convertible to) a safe integer
+TypeError Cannot convert 1 to a BigInt
+TypeError BigInt is not a constructor
+TypeError Cannot mix BigInt and other types, use explicit conversions
+RangeError Division by zero
+RangeError Division by zero
+RangeError Exponent must be positive
+TypeError Cannot convert a BigInt value to a number
+TypeError Cannot convert a BigInt value to a number
+TypeError BigInt.prototype.toString requires that 'this' be a BigInt
+RangeError toString() radix argument must be between 2 and 36
+TypeError Cannot mix BigInt and other types, use explicit conversions
+bigint object [BigInt: 1n] true false true [ 1, 2n, 3n, 4, 10n ] f false 2n 123 ff 12 5n 9999999999999999999999999999999999999999n Infinity -1152921504606847000 12 fffffffffffffffb
+106n 106n 108n -108n 108n

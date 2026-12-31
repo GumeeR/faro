@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="bases.js"></script>
+<script>
+// El orden de los sucesos, por dónde pasan, y qué pasa cuando algo falla o se deshace.
+const N = 'faro-sucesos', cre = (d) => { const a = d.createObjectStore('a', { autoIncrement: true }); a.createIndex('u', 'u', { unique: true }); d.createObjectStore('b'); };
+prueba('orden', async () => {
+  const db = await nueva(N, cre), x = db.transaction(['a', 'b'], 'readwrite'), a = x.objectStore('a'), l = []; x.oncomplete = () => l.push('fin');
+  a.put(1).onsuccess = () => { l.push('1'); Promise.resolve().then(() => { l.push('1m'); a.put(4).onsuccess = () => l.push('4'); }); queueMicrotask(() => l.push('1m2')); }; const r = a.put(2); r.onsuccess = () => l.push('2'); r.addEventListener('success', () => { l.push('2b'); Promise.resolve().then(() => l.push('2bm')); }); r.addEventListener('success', () => l.push('2c')); a.get(1).onsuccess = (e) => l.push('get ' + e.target.result);
+  const y = db.transaction('a'); y.oncomplete = () => l.push('fin y'); y.objectStore('a').count().onsuccess = (e) => l.push('cuenta ' + e.target.result); const z = db.transaction('b'); z.oncomplete = () => l.push('fin z'); await Promise.all([fin(x), fin(y), fin(z)]); L(l); db.close();
+});
+prueba('sube por la transacción y la base', async () => {
+  const db = await abre(N), x = db.transaction('a', 'readwrite'), a = x.objectStore('a'); for (const [n, o] of [['base', db], ['transacción', x]]) for (const k of ['error', 'success', 'abort', 'complete']) { o.addEventListener(k, ev(n + ' captura'), true); o.addEventListener(k, ev(n)); }
+  a.put({ u: 1 }).onsuccess = ev('p1'); const r = a.put({ u: 1 }); r.onerror = ev('p2'); const s = a.put({ u: 2 }); s.onerror = ev('p3'); const q = await fin(x); L(q, x.error, r.error, s.error, r.error === x.error); t('res', () => s.result); L(s.transaction === x, s.readyState); db.close();
+});
+prueba('se evita', async () => { const db = await abre(N), x = db.transaction('a', 'readwrite'), a = x.objectStore('a'); a.clear(); a.put({ u: 1 }); const r = a.put({ u: 1 }); r.onerror = (e) => e.preventDefault(); a.put({ u: 5 }); L(await fin(x), x.error); L(await P(db.transaction('a').objectStore('a').getAll())); db.close(); });
+prueba('lanzar en una escucha', async () => { const calla = (e) => { L('window', e.message); e.preventDefault(); }; addEventListener('error', calla); const db = await abre(N); for (const k of ['success', 'error']) { const x = db.transaction('a', 'readwrite'), a = x.objectStore('a'); if (k === 'success') a.put({ u: 99 }).onsuccess = () => { throw new Error('uno'); }; else { a.put({ u: 1 }).onerror = (e) => { e.preventDefault(); throw new Error('dos'); }; } L(await fin(x), x.error); } L(await P(db.transaction('a').objectStore('a').count())); removeEventListener('error', calla); db.close(); });
+prueba('abort', async () => { const db = await abre(N), x = db.transaction('a', 'readwrite'), a = x.objectStore('a'), l = []; const r = a.put(1), q = a.put(2); r.onsuccess = () => { l.push('ok'); x.abort(); l.push('sigue'); t('tras abort', () => a.put(1)); t('otra vez', () => x.abort()); }; q.onerror = (e) => l.push('error ' + q.error.message); x.onabort = (e) => l.push('abort ' + x.error); x.onerror = (e) => l.push('error en x'); db.onabort = () => l.push('abort en db'); await fin(x); L(l); L(await P(db.transaction('a').objectStore('a').count())); db.close(); });
+prueba('cuándo está activa', async () => {
+  const db = await abre(N), x = db.transaction('a', 'readwrite'), a = x.objectStore('a'); await null; t('tras un await', () => a.put(1) instanceof IDBRequest);
+  const y = db.transaction('a', 'readwrite'), b = y.objectStore('a'); setTimeout(() => { t('temporizador vacía', () => b.put(1)); t('commit', () => y.commit()); t('abort', () => y.abort()); }); L(await fin(y)); const z = db.transaction('a', 'readwrite'), c = z.objectStore('a'); await P(c.get(1)); await null; await null; t('tras varios await', () => c.get(1) instanceof IDBRequest); const clon = { get x() { t('dentro de la copia', () => c.get(1)); return 1; } }; t('copia', () => c.put(clon) instanceof IDBRequest); L(await fin(z)); db.close();
+});
+prueba('commit', async () => { const db = await abre(N), l = [], x = db.transaction('a', 'readwrite'), a = x.objectStore('a'); a.put(1).onsuccess = () => { l.push('ok'); t('dentro', () => a.put(3)); }; const r = a.put({ u: 1 }); r.onerror = (e) => { l.push('mal'); }; x.commit(); l.push('pedido'); L(await fin(x), x.error, l); const y = db.transaction('a'); y.commit(); L(await fin(y)); db.close(); });
+prueba('varias a la vez', async () => { const db = await abre(N), l = [], usa = (n, s, m) => { const x = db.transaction(s, m), a = x.objectStore(s[0]); a.get(1).onsuccess = () => { l.push(n + '1'); a.get(1).onsuccess = () => l.push(n + '2'); }; x.oncomplete = () => l.push(n + '.'); return fin(x); }; await Promise.all([usa('A', ['a'], 'readonly'), usa('B', ['a'], 'readonly'), usa('C', ['a'], 'readwrite'), usa('D', ['b'], 'readwrite'), usa('E', ['a', 'b'], 'readwrite'), usa('F', ['b'], 'readonly')]); for (const s of ['A.C1', 'C.E1', 'D.E1', 'E.F1']) { const [p, q] = s.split(/(?<=\.)/); L(s, l.indexOf(p) < l.indexOf(q)); } db.close(); await borra(N); });
+</script>

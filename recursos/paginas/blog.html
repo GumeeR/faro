@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ver de noche · Cuaderno de costa</title>
+<meta name="description" content="Los veinte minutos que tarda el ojo en perdonar una linterna.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7f1e6'/%3E%3Cpath d='M16 1a15 15 0 0 1 0 30z' fill='%23231c17'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%239c3524'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --papel: #f9f4ea;
+    --tinta: #2b2420;
+    --tinta-2: #75685d;
+    --acento: #9c3524;
+    --filete: #d8ccb8;
+    --velo: #f0e8d8;
+    --foto: none;
+    --lateral: 14rem;
+    --medianil: 3rem;
+    --columna: 35rem;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-luz="encendida"]) {
+      --papel: #120e0c;
+      --tinta: #dcc9b8;
+      --tinta-2: #9b8778;
+      --acento: #ff8061;
+      --filete: #3a2d26;
+      --velo: #1d1613;
+      --foto: brightness(.88) sepia(.12);
+      color-scheme: dark;
+    }
+  }
+  /* El interruptor de la cabecera manda más que el sistema. */
+  :root[data-luz="apagada"] {
+    --papel: #120e0c;
+    --tinta: #dcc9b8;
+    --tinta-2: #9b8778;
+    --acento: #ff8061;
+    --filete: #3a2d26;
+    --velo: #1d1613;
+    --foto: brightness(.88) sepia(.12);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: clamp(16.5px, 14.2px + .42vw, 20px); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 1rem/1.62 Georgia, "Times New Roman", serif; transition: background-color .5s, color .5s; }
+  a { color: inherit; text-decoration-color: var(--acento); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  a:hover { color: var(--acento); }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+  ::selection { background: var(--acento); color: var(--papel); }
+  img { max-width: 100%; height: auto; }
+
+  .caja { width: min(100% - 2.5rem, var(--columna) + var(--medianil) + var(--lateral)); margin-inline: auto; }
+
+  .cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; font-size: .85rem; }
+  .cabecera a { text-decoration: none; }
+  .cabecera .nombre { font-style: italic; font-size: 1.05rem; }
+  .cabecera nav { display: flex; gap: 1.4rem; align-items: center; }
+  .cabecera button { padding: .3em .85em .36em; border: 1px solid var(--filete); border-radius: 2em; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .cabecera button:hover { border-color: var(--acento); color: var(--acento); }
+
+  /* ----------------------------------------------------- portadilla */
+  .portadilla { padding: clamp(1.5rem, 5vw, 3.75rem) 0 clamp(1.5rem, 3.5vw, 2.5rem); }
+  h1 { margin: 0 0 .18em; font-weight: 400; font-size: clamp(3.4rem, 11.5vw, 7.6rem); line-height: .92; letter-spacing: -.035em; }
+  .bajada { margin: 0; max-width: 32em; font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.4; color: var(--tinta-2); }
+  .datos { margin: 1.4rem 0 0; font-size: .82rem; color: var(--tinta-2); }
+
+  .apaisada { margin: 0 0 3rem; }
+  .apaisada img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 78%; filter: var(--foto); }
+  figcaption { margin-top: .7rem; font-size: .8rem; line-height: 1.5; color: var(--tinta-2); }
+
+  /* ----------------------------------------------------- texto */
+  article p, article h2, article .cita, article .prueba, article .curva { max-width: var(--columna); }
+  article p { margin: 0; }
+  article p + p { text-indent: 1.5em; }
+  h2 { clear: both; margin: 2.9rem 0 .85rem; font-weight: 400; font-style: italic; font-size: 1.75rem; line-height: 1.2; }
+  .capital::first-letter {
+    float: left;
+    margin: .055em .09em 0 -.03em;
+    font-size: 5.69em;
+    line-height: .74;
+    color: var(--acento);
+  }
+  .capital::first-line { font-variant-caps: small-caps; letter-spacing: .035em; }
+
+  /* Las notas flotan fuera de la columna, a la altura de la línea que las llama.
+     En pantallas estrechas se pliegan y se abren al tocar el número. */
+  article { counter-reset: nota; }
+  .llamada { counter-increment: nota; }
+  .llamada::after { content: counter(nota); font-size: .7em; line-height: 0; vertical-align: super; color: var(--acento); }
+  .mando { display: none; }
+  .nota {
+    float: right; clear: right; width: var(--lateral); margin: .35rem calc(-1 * (var(--lateral) + var(--medianil))) 1.4rem 0;
+    padding-top: .55rem; border-top: 1px solid var(--filete);
+    font-size: .78rem; line-height: 1.52; text-indent: 0; color: var(--tinta-2);
+  }
+  .nota::before { content: counter(nota); margin-right: .45em; color: var(--acento); }
+
+  .cita { margin: 2.4rem 0; padding: 0; border: 0; font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.22; letter-spacing: -.012em; color: var(--acento); }
+  .cita::before { content: "«"; float: left; width: .62em; margin-left: -.62em; }
+  .cita::after { content: "»"; }
+
+  .curva { margin: 2.2rem 0; }
+  .curva svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .curva text { font: 13px Georgia, serif; fill: var(--tinta-2); }
+
+  .pareja { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin: 2.6rem 0; }
+  .pareja figure { margin: 0; }
+  .pareja img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 100% 60%; }
+  .pareja span { display: block; overflow: hidden; }
+  .pareja .bastones img { filter: grayscale(1) brightness(.92) blur(1.5px); transform: scale(1.03); }
+
+  .prueba { margin: 1.6rem 0; padding: 1.6rem 1.5rem 1.3rem; background: var(--velo); }
+  .prueba div { position: relative; width: min(100%, 300px); height: 34px; margin: 0 auto; }
+  .prueba i { position: absolute; top: 50%; }
+  .prueba .cruz { left: 0; width: 22px; height: 22px; margin-top: -11px; background: linear-gradient(var(--tinta), var(--tinta)) center / 22px 3px no-repeat, linear-gradient(var(--tinta), var(--tinta)) center / 3px 22px no-repeat; }
+  .prueba .punto { right: 0; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--acento); }
+  .prueba p { margin: 1rem 0 0; font-size: .85rem; text-align: center; color: var(--tinta-2); }
+
+  /* ----------------------------------------------------- columnas */
+  .inventario { clear: both; margin: 1.6rem 0 3rem; padding: 1.3rem 0 .4rem; border-top: 3px double var(--filete); border-bottom: 3px double var(--filete); columns: 3 13rem; column-gap: 2.6rem; column-rule: 1px solid var(--filete); font-size: .86rem; line-height: 1.55; }
+  .inventario div { break-inside: avoid; padding-bottom: 1rem; }
+  .inventario dt { font-variant-caps: small-caps; letter-spacing: .04em; font-size: 1.12em; color: var(--acento); }
+  .inventario dd { margin: 0; }
+
+  .remate::after { content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .45em; background: var(--acento); }
+  .colofon { max-width: var(--columna); margin: 3rem 0; padding-top: 1.1rem; border-top: 1px solid var(--filete); font-size: .85rem; color: var(--tinta-2); }
+  .colofon p { margin: 0 0 .7em; text-indent: 0; }
+  .vecinas { display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: space-between; padding: 1.6rem 0 3rem; border-top: 1px solid var(--filete); }
+  .vecinas a { flex: 1 1 14rem; text-decoration: none; }
+  .vecinas a:last-child { text-align: right; }
+  .vecinas small { display: block; color: var(--tinta-2); }
+
+  @media (max-width: 860px) {
+    :root { --columna: 34rem; }
+    .caja { width: min(100% - 2.5rem, var(--columna)); }
+    .llamada { padding-right: .4em; cursor: pointer; }
+    .nota { display: none; float: none; width: auto; margin: .7rem 0; padding: .1rem 0 .1rem 1rem; border-top: 0; border-left: 2px solid var(--acento); }
+    .mando:checked + .nota { display: block; }
+    .apaisada { margin-inline: calc(50% - 50vw); }
+    .apaisada img { aspect-ratio: 3 / 2; }
+    .apaisada figcaption { padding-inline: 1.25rem; }
+    .cita::before { margin-left: 0; }
+  }
+  @media (max-width: 480px) {
+    .cabecera nav > a { display: none; }
+    .curva text { font-size: 18px; }
+    .pareja { grid-template-columns: 1fr; }
+    .vecinas a:last-child { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="caja cabecera">
+  <a class="nombre" href="blog.html">Cuaderno de costa</a>
+  <nav><a href="articulo.html">Faros</a><a href="inicio.html">Portada</a><button type="button" id="interruptor">Apagar la luz</button></nav>
+</header>
+
+<main class="caja">
+  <div class="portadilla">
+    <h1>Ver de noche</h1>
+    <p class="bajada">Los veinte minutos que tarda el ojo en perdonar una linterna.</p>
+    <p class="datos">Elvira Sotomonte, <time datetime="2026-10-03">3 de octubre de 2026</time></p>
+  </div>
+
+  <figure class="apaisada">
+    <img src="img/noche.png" width="1040" height="585" alt="Un pino, un camino de piedras encaladas que baja hasta un embarcadero y la Vía Láctea sobre el mar">
+    <figcaption>El embarcadero, a las dos de la madrugada. Las piedras las encala Anselmo cada primavera.</figcaption>
+  </figure>
+
+  <article>
+    <p class="capital">Mi vecino Anselmo no lleva linterna cuando baja al embarcadero. Dice que las linternas no sirven para ver, sino para ver una sola cosa: el redondel que alumbran. Todo lo demás lo borran. La primera vez que lo acompañé, en marzo, encendí la mía a los diez pasos, por vergüenza de tropezar, y él se paró en seco. «Ya está —dijo—. Ahora hay que volver a empezar».</p>
+    <p>Se refería a los ojos. Nos sentamos en el murete a esperar y durante un rato no pasó nada: el camino era una mancha y el mar, un ruido. Luego, sin que pudiera decir en qué momento, apareció la hilera de piedras; después, el pino; después, el borde del agua, que era lo único que se movía. Nadie había encendido nada.<label class="llamada" for="n1"></label><input class="mando" type="checkbox" id="n1"><small class="nota">La sensibilidad máxima llega entre los treinta y los cuarenta minutos, pero a los veinte ya se anda sin miedo.</small></p>
+
+    <h2>Dos ojos en cada ojo</h2>
+    <p>La retina tiene dos clases de sensores. Los conos trabajan de día, distinguen los colores y se acostumbran a la penumbra en pocos minutos, pero enseguida tocan fondo. Los bastones tardan más, y siguen ganando sensibilidad media hora después de que se haya ido la luz. No ven colores.<label class="llamada" for="n2"></label><input class="mando" type="checkbox" id="n2"><small class="nota">Con poca luz, el rojo se apaga antes que el azul. Lo contó en 1819 el fisiólogo checo Jan Purkyně, al fijarse en que unas flores rojas se volvían casi negras al amanecer.</small> Cuando decimos que de noche todos los gatos son pardos estamos describiendo, con bastante precisión, una retina que funciona solo con bastones.</p>
+
+    <figure class="curva">
+      <svg viewBox="0 0 560 250" role="img" aria-label="Curva de adaptación a la oscuridad: los conos se estancan a los ocho minutos y los bastones siguen mejorando hasta pasada la media hora">
+        <g stroke="var(--filete)" fill="none"><path d="M44 12V206H548"/><path d="M170 206v6M296 206v6M422 206v6M548 206v6"/></g>
+        <path d="M150 101C230 106 420 107 548 107" fill="none" stroke="var(--tinta-2)" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <path d="M44 24C70 84 100 97 150 101C184 104 200 150 262 170S430 189 548 190" fill="none" stroke="var(--acento)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="150" cy="101" r="5" fill="var(--papel)" stroke="var(--acento)" stroke-width="2.5"/>
+        <text x="548" y="98" text-anchor="end">si solo hubiera conos</text>
+        <text x="548" y="181" text-anchor="end">con los bastones</text>
+        <text x="162" y="92">aquí toman el relevo</text>
+        <g text-anchor="middle"><text x="170" y="230">10 min</text><text x="296" y="230">20 min</text><text x="422" y="230">30 min</text><text x="540" y="230">40</text></g>
+        <text transform="translate(30 206) rotate(-90)">luz mínima que se ve</text>
+      </svg>
+      <figcaption>Cuanto más baja la línea, menos luz hace falta. Es un esquema: la escala vertical real abarca varios órdenes de magnitud.</figcaption>
+    </figure>
+
+    <p>Basta un vistazo a los faros de un coche para deshacer el trabajo. El pigmento que hace sensibles a los bastones se descompone con la luz y hay que volver a fabricarlo, molécula a molécula. Por eso en los observatorios hay bombillas rojas y por eso los barcos navegan con el puente a oscuras: los bastones apenas ven el rojo, y lo que no ven no los deslumbra.</p>
+
+    <blockquote class="cita">Una linterna no sirve para ver, sino para ver una sola cosa.</blockquote>
+
+    <div class="pareja">
+      <figure><span><img src="img/noche.png" width="1040" height="585" alt="La bahía de noche, en azul y malva, con un faro a lo lejos"></span><figcaption>Lo que ve una cámara, que puede quedarse mirando treinta segundos.</figcaption></figure>
+      <figure class="bastones"><span><img src="img/noche.png" width="1040" height="585" alt="La misma escena en gris, algo más oscura y borrosa"></span><figcaption>Lo que vemos nosotros: gris, oscuro y sin mucho detalle.</figcaption></figure>
+    </div>
+
+    <h2>Mirar un poco al lado</h2>
+    <p>Hay otra costumbre que conviene aprender. El centro de la retina, el punto con el que leemos y enhebramos agujas, no tiene bastones: de noche es un agujero. Si miras de frente una estrella débil, desaparece; si miras un palmo a su izquierda, vuelve.<label class="llamada" for="n3"></label><input class="mando" type="checkbox" id="n3"><small class="nota">Los astrónomos lo llaman visión indirecta. Con diez o quince grados de desvío basta.</small> Anselmo lo llama mirar como los caballos.</p>
+    <p>El ojo tiene además un punto que no ve nunca, ni de día. Encontrarlo es fácil:</p>
+    <div class="prueba">
+      <div role="img" aria-label="Una cruz a la izquierda y un punto a la derecha"><i class="cruz"></i><i class="punto"></i></div>
+      <p>Tápate el ojo izquierdo, mira la cruz con el derecho y acércate despacio a la pantalla. A un palmo y medio, el punto se va.</p>
+    </div>
+
+    <h2>Inventario de oscuridades</h2>
+    <p>En el cuaderno del embarcadero he ido apuntando las que sé distinguir.</p>
+    <dl class="inventario">
+      <div><dt>Crepúsculo civil</dt><dd>El Sol está a menos de seis grados bajo el horizonte. Todavía se lee el periódico en el porche.</dd></div>
+      <div><dt>Crepúsculo náutico</dt><dd>De seis a doce grados. Se ven a la vez el horizonte y las primeras estrellas, que es justo lo que pide un sextante.</dd></div>
+      <div><dt>Crepúsculo astronómico</dt><dd>De doce a dieciocho. Parece de noche, pero la Vía Láctea sabe que no.</dd></div>
+      <div><dt>Luna llena</dt><dd>Sombras con filo. Se anda sin pensar y se ven pocas estrellas.</dd></div>
+      <div><dt>Nublado con pueblo</dt><dd>Las nubes devuelven la luz de las farolas. La noche más clara y la más fea.</dd></div>
+      <div><dt>Nublado sin pueblo</dt><dd>La oscuridad de verdad. Ni el pino.</dd></div>
+      <div><dt>Noche cerrada</dt><dd>Sin luna, sin nubes y con el Sol muy abajo. Si te fijas, el cielo es más claro que el suelo.</dd></div>
+    </dl>
+
+    <h2>Apagar</h2>
+    <p>Este verano el ayuntamiento cambió las farolas del paseo. Las nuevas gastan la mitad y alumbran el doble, y desde entonces el embarcadero tiene a la espalda un resplandor blanco que no se va nunca. No he vuelto a ver la última piedra.</p>
+    <p>Con la luz pasa como con el ruido: solo se nota cuánta había cuando para. Una noche de agosto se fue la corriente en toda la bahía. La gente salió a las puertas a quejarse, y a los veinte minutos ya no se quejaba nadie. Estaban todos mirando hacia arriba.</p>
+    <p class="remate">Desde mi puerta se ve sin ayuda la galaxia de Andrómeda, que está a dos millones y medio de años luz. Es una mancha del tamaño de una uña, un poco a la derecha de donde la buscas.</p>
+  </article>
+
+  <div class="colofon">
+    <p>Esta página también sabe apagarse. Si tu sistema está en modo oscuro, el fondo es casi negro y la tinta tira a rojo, que es lo que menos molesta a los bastones. Si no, tienes un interruptor arriba.</p>
+    <p>Elvira Sotomonte escribe sobre cosas que se hacen despacio. Vive donde acaba la carretera.</p>
+  </div>
+
+  <nav class="vecinas" aria-label="Más páginas">
+    <a href="efectos.html"><small>Para seguir con la luz</small>Gabinete de óptica</a>
+    <a href="svg.html"><small>Para seguir con el mar</small>Láminas de dibujo náutico</a>
+  </nav>
+</main>
+
+<script>
+  // Alterna entre claro y oscuro partiendo de lo que diga el sistema.
+  const boton = document.getElementById('interruptor');
+  const sistema = matchMedia('(prefers-color-scheme: dark)');
+  const apagada = () => {
+    const elegida = document.documentElement.dataset.luz;
+    return elegida ? elegida === 'apagada' : sistema.matches;
+  };
+  const rotular = () => { boton.textContent = apagada() ? 'Encender la luz' : 'Apagar la luz'; };
+  boton.addEventListener('click', () => {
+    document.documentElement.dataset.luz = apagada() ? 'encendida' : 'apagada';
+    rotular();
+  });
+  sistema.addEventListener('change', rotular);
+  rotular();
+</script>
+</body>
+</html>

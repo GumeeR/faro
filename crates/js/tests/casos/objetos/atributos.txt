@@ -1,0 +1,53 @@
+{ value: 1, writable: false, enumerable: false, configurable: false } {} []
+1
+TypeError Cannot assign to read only property 'a' of object '#<Object>'
+TypeError Cannot delete property 'a' of #<Object>
+TypeError Cannot redefine property: a
+ok
+TypeError Cannot redefine property: a
+TypeError Cannot redefine property: a
+ok
+TypeError Getter must be a function: 1
+TypeError Invalid property descriptor. Cannot both specify accessors and a value or writable attribute, #<Object>
+TypeError Setter must be a function: x
+TypeError Property description must be an object: 1
+TypeError Object.defineProperty called on non-object
+Error clave
+Cannot redefine property: w
+{ value: 5, writable: false, enumerable: false, configurable: false }
+Cannot redefine property: z
+10 {
+  get: [Function: get v],
+  set: [Function: set v],
+  enumerable: true,
+  configurable: true
+}
+[ '_v' ] { _v: 10 }
+{
+  value: 'dato',
+  writable: false,
+  enumerable: false,
+  configurable: true
+}
+1
+TypeError Cannot set property x of #<Object> which has only a getter
+undefined { x: [Setter] }
+has enumerable,has configurable,has value,get value,has writable,has get,has set
+{
+  a: { value: 1, writable: true, enumerable: true, configurable: true },
+  b: {
+    get: [Function: get b],
+    set: undefined,
+    enumerable: true,
+    configurable: true
+  },
+  Symbol(q): { value: 3, writable: true, enumerable: true, configurable: true }
+}
+{ a: 1, b: [Getter] } 7
+Property description must be an object: 1
+{ q: 2 } { value: 2, writable: true, enumerable: false, configurable: false } { value: 'b', writable: false, enumerable: true, configurable: false } {
+  value: [Object: null prototype] {},
+  writable: false,
+  enumerable: false,
+  configurable: false
+} { value: NaN, writable: false, enumerable: false, configurable: false }

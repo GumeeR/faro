@@ -1,0 +1,63 @@
+BigInt(texto) 0,0,12,0,255,5,15,5,12
+BigInt("1.5") ! SyntaxError: Cannot convert 1.5 to a BigInt
+BigInt("1n") ! SyntaxError: Cannot convert 1n to a BigInt
+BigInt("abc") ! SyntaxError: Cannot convert abc to a BigInt
+BigInt("-0x1") ! SyntaxError: Cannot convert -0x1 to a BigInt
+BigInt("0x") ! SyntaxError: Cannot convert 0x to a BigInt
+BigInt("1e3") ! SyntaxError: Cannot convert 1e3 to a BigInt
+BigInt("1_000") ! SyntaxError: Cannot convert 1_000 to a BigInt
+BigInt("--1") ! SyntaxError: Cannot convert --1 to a BigInt
+BigInt("1 2") ! SyntaxError: Cannot convert 1 2 to a BigInt
+BigInt("²") ! SyntaxError: Cannot convert ² to a BigInt
+BigInt("0b2") ! SyntaxError: Cannot convert 0b2 to a BigInt
+BigInt("- 1") ! SyntaxError: Cannot convert - 1 to a BigInt
+BigInt("+") ! SyntaxError: Cannot convert + to a BigInt
+BigInt("Infinity") ! SyntaxError: Cannot convert Infinity to a BigInt
+BigInt("NaN") ! SyntaxError: Cannot convert NaN to a BigInt
+BigInt(número) 5,0,9007199254740992,1000000000000000000000,179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368
+BigInt(1.5) ! RangeError: The number 1.5 cannot be converted to a BigInt because it is not an integer
+BigInt(NaN) ! RangeError: The number NaN cannot be converted to a BigInt because it is not an integer
+BigInt(Infinity) ! RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer
+BigInt(-Infinity) ! RangeError: The number -Infinity cannot be converted to a BigInt because it is not an integer
+BigInt(undefined) ! TypeError: Cannot convert undefined to a BigInt
+BigInt(null) ! TypeError: Cannot convert null to a BigInt
+BigInt(Symbol(s)) ! TypeError: Cannot convert Symbol(s) to a BigInt
+BigInt(otros) 1,0,0,7,3,9,5
+BigInt() ! TypeError: Cannot convert undefined to a BigInt
+new BigInt ! TypeError: BigInt is not a constructor
+Number(b) 5,-18446744073709552000,Infinity,9007199254740992,9007199254740994,9007199254740996,0
++b ! TypeError: Cannot convert a BigInt value to a number
+b | 0 ! TypeError: Cannot mix BigInt and other types, use explicit conversions
+parseInt 12,12,12
+isNaN ! TypeError: Cannot convert a BigInt value to a number
+isInteger false
+Math.max ! TypeError: Cannot convert a BigInt value to a number
+texto 10,10,-5,ff,-11111111,z,0
+toString(1) ! RangeError: toString() radix argument must be between 2 and 36
+toString(37) ! RangeError: toString() radix argument must be between 2 and 36
+toString(0) ! RangeError: toString() radix argument must be between 2 and 36
+toString(NaN) ! RangeError: toString() radix argument must be between 2 and 36
+toString(x) ! RangeError: toString() radix argument must be between 2 and 36
+toLocaleString string
+booleano false,true,cero,uno,true
+typeof bigint,object
+Object(1n) 2,true,false,true
+valueOf ajeno ! TypeError: BigInt.prototype.valueOf requires that 'this' be a BigInt
+toString ajeno ! TypeError: BigInt.prototype.toString requires that 'this' be a BigInt
+toStringTag [object BigInt]BigInt
+JSON ! TypeError: Do not know how to serialize a BigInt
+JSON con toJSON {"a":"1n"}
+como clave a,b,1,2
+índice de array 20
+literales 255,3,7,1000,0
+length y name 1,BigInt
+2 10011101010101111010100000100111001001011110000011110011000100001011100111111100001111010010000110111100011000011011110110100100111001000110011001111111100011001011011001110001111110000101011010010
+3 2112200221011222211011210021001120212001202021200222211221110110111020200111100101002022201001121102100021221122100010221000
+7 6010406501403050001163255632406216450612530354214262643555010363621230
+8 235257240471136036304134774172206743033664471063177431331617605322
+10 123456789012345678901234567890123456789012345678901234567890
+16 13aaf504e4bc1e62173f87a4378c37b49c8ccff196ce3f0ad2
+31 8erg8l96jfpoum358f31sdra1mjo896mdsp8eiq0
+32 2elfa174ngf645pvgui3f31nmie8pjvhir73u2mi
+36 w8g22aadxdzqcj994778lrfivxob1p0k7954gi
+123456789012345678901234567890123456789012345678901234567890n [ 123456789012345678901234567890123456789012345678901234567890n ] { big: 123456789012345678901234567890123456789012345678901234567890n } [BigInt: 123456789012345678901234567890123456789012345678901234567890n]

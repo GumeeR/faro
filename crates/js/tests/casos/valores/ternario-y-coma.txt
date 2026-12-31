@@ -1,0 +1,10 @@
+neg,cero,poco,mucho
+3 6
+0 10
+3 9
+6 8
+2 2
+2 
+2
+1 undefined {} 1 undefined undefined 4
+sin capturar: SyntaxError: Identifier 'f' has already been declared

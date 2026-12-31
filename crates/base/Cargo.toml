@@ -1,0 +1,13 @@
+[package]
+name = "faro-base"
+description = "Geometría, colores, trazados, imágenes, JSON y azar reproducible: lo que comparten todos los demás"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

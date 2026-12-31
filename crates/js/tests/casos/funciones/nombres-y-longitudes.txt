@@ -1,0 +1,4 @@
+"decl"/2 "arrow"/1 "expr"/3 "other"/0 "cls"/1 "Other"/0
+"assigned"/0 "paren"/0 "m"/0 "p"/0 "con espacios"/0 "5"/0 "c1"/0 "am"/0 "gm"/0
+"d1"/0 "d2"/0 "d3"/0
+sin capturar: TypeError: Cannot convert a Symbol value to a string

@@ -1,0 +1,16 @@
+[package]
+name = "faro-media"
+description = "Contenedores de vídeo y audio: MP4 y WebM, de una vez o por trozos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+faro-base.workspace = true
+
+[lints]
+workspace = true

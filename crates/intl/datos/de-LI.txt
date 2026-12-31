@@ -1,0 +1,12 @@
+[symbols]
+latn	.|'|-|+|%|E|∞|NaN|≈
+[patterns]
+arab	||#,##0.00 ¤|#,##0.00 ¤
+latn	#,##0.###|#,##0%|¤ #,##0.00|¤ #,##0.00
+[currency]
+EUR	|€|Euro
+[place]
+clock	H
+plural	en
+region	LI
+week	2|4

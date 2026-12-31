@@ -1,0 +1,11 @@
+[currency]
+GHS	GH₵|GH₵|Ghanaian Cedi|Ghanaian cedis|Ghanaian cedi
+[metazone]
+Africa_Central	|Central Africa Time|||CAT
+Africa_Eastern	|East Africa Time|||EAT
+Africa_Southern	|South Africa Standard Time|||SAST
+Africa_Western	|West Africa Time||WAT|WAT|WAST
+[place]
+clock	h
+plural	en
+region	GH

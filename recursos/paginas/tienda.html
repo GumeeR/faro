@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barlovento · Efectos navales</title>
+<meta name="description" content="Efectos navales para barcos, faros y pisos sin ascensor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2v29' stroke='%2317324d' stroke-width='3'/%3E%3Cpath d='M7 4h22l-7 7 7 7H7z' fill='%23e2492f'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --marino: #17324d;
+    --coral: #d8432a;
+    --papel: #fffaf1;
+    --arena: #f1e6d3;
+    --linea: #dfd0b8;
+    --gris: #6d6a63;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --hueco: clamp(12px, 1.8vw, 24px);
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--marino); font: 16px/1.45 var(--sans); }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .anuncio { margin: 0; padding: 8px 16px; background: var(--marino); color: #ffe9c4; text-align: center; font-size: 14px; }
+  .cabecera { display: flex; align-items: center; gap: 32px; padding: 18px clamp(16px, 4vw, 48px); }
+  .marca { display: flex; align-items: center; gap: 10px; color: inherit; font-size: 25px; font-weight: 800; letter-spacing: -.045em; text-decoration: none; }
+  .marca svg { display: block; }
+  .cabecera nav { display: flex; gap: 24px; font-weight: 500; }
+  .cabecera nav a { color: inherit; text-decoration: none; border-bottom: 2px solid transparent; }
+  .cabecera nav a:hover, .cabecera nav a[aria-current] { border-color: var(--coral); }
+  .abrir { position: relative; margin-left: auto; display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border: 2px solid var(--marino); border-radius: 99px; background: none; font-weight: 700; }
+  .abrir:hover { background: var(--marino); color: #fff; }
+  .abrir svg { display: block; }
+  .cuenta { min-width: 24px; padding: 0 7px; border-radius: 99px; background: var(--coral); color: #fff; font-size: 13px; line-height: 24px; text-align: center; }
+  .cuenta[data-n="0"] { background: var(--arena); color: var(--marino); }
+
+  .titular { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; padding: 26px clamp(16px, 4vw, 48px) 30px; }
+  h1 { margin: 0; max-width: 8.9em; font-size: clamp(38px, 6.2vw, 76px); font-weight: 800; line-height: .94; letter-spacing: -.055em; }
+  .titular p { margin: 0 0 6px; max-width: 17em; font-size: 18px; }
+
+  /* ------------------------------------------------ filtros */
+  .escaparate { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 0 clamp(24px, 3.4vw, 48px); padding: 0 clamp(16px, 4vw, 48px) 64px; }
+  .filtros { align-self: start; position: sticky; top: 16px; border-top: 3px solid var(--marino); }
+  .filtros summary { display: none; }
+  .filtros fieldset { margin: 0; padding: 14px 0 16px; border: 0; border-bottom: 1px solid var(--linea); }
+  .filtros legend { float: left; width: 100%; padding: 0 0 8px; font-weight: 700; }
+  .filtros legend + * { clear: both; }
+  .filtros label { display: flex; align-items: center; gap: 9px; padding: 3px 0; cursor: pointer; }
+  .filtros label small { margin-left: auto; color: var(--gris); }
+  .filtros input[type="checkbox"], .filtros input[type="radio"] {
+    appearance: none; flex: none; display: grid; place-content: center; width: 19px; height: 19px; margin: 0;
+    border: 2px solid var(--marino); border-radius: 4px; background: #fff; cursor: pointer;
+  }
+  .filtros input[type="radio"] { border-radius: 50%; }
+  .filtros input[type="checkbox"]::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: solid #fff; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg) scale(0); }
+  .filtros input[type="radio"]::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--coral); transform: scale(0); }
+  .filtros input[type="checkbox"]:checked { border-color: var(--coral); background: var(--coral); }
+  .filtros input[type="checkbox"]:checked::before { transform: rotate(-45deg) scale(1); }
+  .filtros input[type="radio"]:checked { border-color: var(--coral); }
+  .filtros input[type="radio"]:checked::before { transform: scale(1); }
+  .filtros input[type="range"] { display: block; width: 100%; margin: 4px 0 0; accent-color: var(--coral); }
+  .filtros output { float: right; font-weight: 400; }
+  .limpiar { margin-top: 14px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+  .limpiar:disabled { color: #a39d91; cursor: default; }
+
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; }
+  .barra p { margin: 0; font-weight: 700; }
+  .barra select { height: 40px; padding: 0 34px 0 12px; border: 2px solid var(--marino); border-radius: 6px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2317324d' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat; appearance: none; }
+
+  /* ------------------------------------------------ fichas */
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); grid-auto-flow: dense; gap: var(--hueco); margin: 0; padding: 0; list-style: none; }
+  .producto { display: flex; flex-direction: column; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(23, 50, 77, .12), 0 6px 18px rgba(23, 50, 77, .07); transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .producto[hidden], .reclamo[hidden] { display: none; }
+  .producto:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(23, 50, 77, .12), 0 16px 34px rgba(23, 50, 77, .15); }
+  .lamina { position: relative; display: grid; place-items: center; padding: 18px; border-radius: 10px 10px 0 0; background: var(--fondo); }
+  .lamina svg { display: block; width: min(100%, 210px); height: auto; }
+  .insignia { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 4px; background: #fff; font-size: 13px; font-weight: 700; line-height: 1.3; box-shadow: 0 2px 0 rgba(23, 50, 77, .18); }
+  .insignia.rebaja { background: var(--coral); color: #fff; }
+  .insignia.nuevo { background: var(--marino); color: #ffe9c4; }
+  .insignia.popular { transform: rotate(-3deg); background: #ffd968; }
+  .insignia.agotado { background: #dcd6ca; color: #5f5b52; }
+  .ficha { flex: 1; display: flex; flex-direction: column; padding: 15px 16px 16px; }
+  .ficha h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.2; letter-spacing: -.02em; }
+  .ficha p { margin: 0; }
+  .descripcion { margin-bottom: 10px !important; font-size: 15px; line-height: 1.4; color: #4f5a63; }
+  .opinion { margin-top: auto !important; font-size: 14px; }
+  .opinion small { font-size: 13px; color: var(--gris); }
+  .estrellas { position: relative; display: inline-block; font-size: 15px; line-height: 1; letter-spacing: 1px; vertical-align: -1px; }
+  .estrellas::before, .estrellas::after { content: "★★★★★"; }
+  .estrellas::before { color: #ddd2bf; }
+  .estrellas::after { position: absolute; left: 0; top: 0; width: calc(var(--n) * 20%); overflow: hidden; white-space: nowrap; color: #e08a1b; }
+  .compra { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; }
+  .precio { font-size: 21px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+  .precio s { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--gris); }
+  .anadir { height: 38px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--marino); color: #fff; font-size: 15px; font-weight: 700; }
+  .anadir:hover { background: var(--coral); }
+  .anadir:active { transform: scale(.95); }
+  .anadir:disabled { background: #e6dfd2; color: #857f73; cursor: default; }
+
+  .destacado { grid-column: span 2; flex-direction: row; }
+  .destacado .lamina { flex: 1 1 46%; border-radius: 10px 0 0 10px; }
+  .destacado .lamina svg { width: min(100%, 250px); }
+  .destacado .ficha { flex: 1 1 54%; padding: 24px; }
+  .destacado h3 { font-size: 30px; line-height: 1.02; letter-spacing: -.04em; }
+  .destacado .descripcion { padding-top: 6px; font-size: 16.5px; }
+  .destacado .precio { font-size: 28px; }
+  .medidas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13.5px; }
+  .medidas li { padding: 3px 9px; border-radius: 4px; background: var(--arena); }
+  .reclamo { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 200px; padding: 24px 26px; border-radius: 10px; background: var(--marino) radial-gradient(circle at 88% 18%, #2b6a86 0 70px, #22536f 70px 118px, #1c4260 118px 172px, transparent 172px); color: #fff; }
+  .reclamo h3 { margin: 0 0 6px; font-size: 28px; line-height: 1.05; letter-spacing: -.04em; }
+  .reclamo p { margin: 0; max-width: 26em; color: #d5e2ea; }
+  .vacio { padding: 60px 20px; border: 2px dashed var(--linea); border-radius: 10px; text-align: center; }
+
+  /* ------------------------------------------------ carrito */
+  .velo { position: fixed; z-index: 20; inset: 0; background: rgba(13, 28, 43, .55); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+  .carrito { position: fixed; z-index: 21; top: 0; right: 0; bottom: 0; width: min(420px, 100%); display: flex; flex-direction: column; background: var(--papel); box-shadow: -20px 0 60px rgba(13, 28, 43, .3); transform: translateX(105%); visibility: hidden; transition: transform .28s cubic-bezier(.2, .8, .3, 1), visibility .28s; }
+  .abierto .velo { opacity: 1; visibility: visible; }
+  .abierto .carrito { transform: none; visibility: visible; }
+  .carrito header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--linea); }
+  .carrito h2 { margin: 0; font-size: 22px; letter-spacing: -.03em; }
+  .carrito header button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--arena); font-size: 22px; line-height: 1; }
+  .lineas { flex: 1; overflow-y: auto; margin: 0; padding: 4px 22px; list-style: none; }
+  .lineas li { display: grid; grid-template-columns: 72px 1fr auto; gap: 2px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .lineas .mini { grid-row: span 2; display: grid; place-items: center; height: 66px; border-radius: 8px; }
+  .lineas .mini svg { width: 58px; height: 50px; }
+  .lineas b { line-height: 1.2; }
+  .lineas .importe { justify-self: end; font-weight: 700; white-space: nowrap; }
+  .pasos { display: flex; align-items: center; gap: 4px; }
+  .pasos button { width: 28px; height: 28px; border: 1.5px solid var(--marino); border-radius: 50%; background: none; line-height: 1; padding: 0; }
+  .pasos button:hover { background: var(--marino); color: #fff; }
+  .pasos span { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+  .quitar { justify-self: end; padding: 0; border: 0; background: none; font-size: 13.5px; text-decoration: underline; color: var(--gris); }
+  .sin-nada { padding: 40px 22px; text-align: center; color: var(--gris); }
+  .resumen { padding: 16px 22px 22px; border-top: 1px solid var(--linea); background: #fff; }
+  .envio { margin: 0 0 7px; font-size: 14.5px; }
+  .medidor { height: 8px; margin-bottom: 16px; border-radius: 9px; background: var(--arena); overflow: hidden; }
+  .medidor i { display: block; height: 100%; border-radius: 9px; background: #2f8f83; transition: width .3s; }
+  .resumen dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; margin: 0 0 14px; }
+  .resumen dd { margin: 0; text-align: right; }
+  .resumen .total { padding-top: 6px; font-size: 21px; font-weight: 800; letter-spacing: -.03em; }
+  .tramitar { width: 100%; height: 50px; border: 0; border-radius: 99px; background: var(--coral); color: #fff; font-size: 17px; font-weight: 700; }
+  .tramitar:hover { background: #b83520; }
+  .tramitar:disabled { background: #e6dfd2; color: #857f73; cursor: default; }
+  .nota { margin: 10px 0 0; font-size: 13.5px; text-align: center; color: var(--gris); }
+
+  .pie { padding: 26px clamp(16px, 4vw, 48px) 40px; background: var(--arena); font-size: 15px; }
+  .pie p { margin: 0; max-width: 44em; }
+  .pie a { color: inherit; }
+
+  @media (max-width: 900px) {
+    .escaparate { grid-template-columns: minmax(0, 1fr); }
+    .filtros { position: static; margin-bottom: 20px; }
+    .filtros summary { display: block; padding: 11px 0; border-bottom: 1px solid var(--linea); font-weight: 700; cursor: pointer; }
+    .cabecera nav { display: none; }
+  }
+  @media (max-width: 560px) {
+    .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .descripcion { display: none; }
+    .ficha { padding: 11px 12px 12px; }
+    .ficha h3 { font-size: 16px; }
+    .compra { flex-wrap: wrap; }
+    .precio { font-size: 19px; }
+    .anadir { flex: 1; padding: 0 10px; }
+    .destacado { flex-direction: column; }
+    .destacado .lamina { border-radius: 10px 10px 0 0; }
+    .destacado .descripcion { display: block; }
+    .destacado .ficha { padding: 16px; }
+    .destacado .anadir { flex: none; padding: 0 22px; }
+    .insignia { top: 8px; left: 8px; padding: 3px 8px; font-size: 12px; }
+    .barra { flex-wrap: wrap; }
+    .barra select { width: 100%; }
+    .abrir { padding: 0 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="i-farol" viewBox="0 0 200 170">
+    <path d="M62 66V56a38 42 0 0 1 76 0v10" fill="none" stroke="#17324d" stroke-width="5"/>
+    <path d="M90 22h20v12H90z" fill="#17324d"/><path d="M82 34h36l6 14H76z" fill="#d79a32"/><path d="M78 48h44l5 10H73z" fill="#9a681d"/>
+    <path d="M78 58h44q15 26 0 52H78q-15-26 0-52z" fill="#fff3d6"/>
+    <path d="M100 64q16 18 7 30a10 10 0 0 1-15-1q-5-11 8-29z" fill="#f28c1e"/><path d="M100 80q7 9 3 15a5.5 5.5 0 0 1-7-1q-2-6 4-14z" fill="#ffe08a"/>
+    <path d="M90 101h20v9H90z" fill="#17324d"/><path d="M62 66v46M138 66v46M62 84h76" fill="none" stroke="#17324d" stroke-width="4"/>
+    <path d="M70 110h60l8 15v15a6 6 0 0 1-6 6H68a6 6 0 0 1-6-6v-15z" fill="#d79a32"/><path d="M74 122h10v17H74z" fill="#f0c470"/><path d="M58 146h84v9H58z" fill="#17324d"/>
+  </symbol>
+  <symbol id="i-jersey" viewBox="0 0 200 170">
+    <clipPath id="c-jersey"><path d="M72 28 48 38 20 98l24 12 14-26v66h84V84l14 26 24-12-28-60-24-10q-28 18-56 0z"/></clipPath>
+    <g clip-path="url(#c-jersey)"><path d="M0 0h200v170H0z" fill="#fff6e5"/><path d="M0 52h200v9H0zM0 72h200v9H0zM0 92h200v9H0zM0 112h200v9H0zM0 132h200v9H0z" fill="#17324d"/><path d="M58 84v66M142 84v66" stroke="#d9c9ad" stroke-width="2.5"/><path d="M58 143h84v7H58z" fill="#17324d"/></g>
+    <path d="M72 28q28 18 56 0l-7-8q-21 12-42 0z" fill="#17324d"/>
+  </symbol>
+  <symbol id="i-compas" viewBox="0 0 200 170">
+    <path d="M88 20a12 12 0 1 1 24 0v8H88z" fill="none" stroke="#9a681d" stroke-width="5"/><circle cx="100" cy="92" r="66" fill="#9a681d"/><circle cx="100" cy="92" r="59" fill="#d79a32"/><circle cx="100" cy="92" r="51" fill="#fff6e5"/>
+    <path d="m100 52 7 33 33 7-33 7-7 33-7-33-33-7 33-7z" fill="#e3d3b4"/>
+    <path d="M100 43v8M100 133v8M51 92h8M141 92h8M65.4 57.4l5.6 5.6M129 121l5.6 5.6M65.4 126.6l5.6-5.6M129 63l5.6-5.6" stroke="#17324d" stroke-width="3"/>
+    <g transform="rotate(28 100 92)"><path d="m100 50 9 42H91z" fill="#d8432a"/><path d="m100 134 9-42H91z" fill="#17324d"/></g><circle cx="100" cy="92" r="6" fill="#d79a32"/>
+  </symbol>
+  <symbol id="i-cabo" viewBox="0 0 200 170">
+    <g fill="none" stroke-linecap="round">
+      <path d="M148 118q36 4 30 34" stroke="#17324d" stroke-width="20"/><path d="M148 118q36 4 30 34" stroke="#fff6e5" stroke-width="14"/><path d="M148 118q36 4 30 34" stroke="#d8432a" stroke-width="14" stroke-dasharray="6 13" stroke-linecap="butt"/>
+      <g id="vuelta"><ellipse cx="92" cy="116" rx="62" ry="28" stroke="#17324d" stroke-width="20"/><ellipse cx="92" cy="116" rx="62" ry="28" stroke="#fff6e5" stroke-width="14"/><ellipse cx="92" cy="116" rx="62" ry="28" stroke="#d8432a" stroke-width="14" stroke-dasharray="6 13" stroke-linecap="butt"/></g>
+      <use href="#vuelta" transform="translate(0 -17)"/><use href="#vuelta" transform="translate(0 -34)"/><use href="#vuelta" transform="translate(0 -51)"/>
+    </g>
+  </symbol>
+  <symbol id="i-bocina" viewBox="0 0 200 170">
+    <path d="M70 100h18l-8 44H60z" fill="#17324d"/><path d="M34 64h44v44H34a8 8 0 0 1-8-8V72a8 8 0 0 1 8-8z" fill="#17324d"/><path d="M78 68h14l62-38v112L92 104H78z" fill="#d8432a"/><path d="M92 68l62-38v24L92 82z" fill="#ec6a51"/><ellipse cx="154" cy="86" rx="13" ry="56" fill="#a32e1b"/><ellipse cx="155" cy="86" rx="7" ry="42" fill="#6f1d10"/>
+    <path d="M176 62q12 24 0 48M188 50q18 36 0 72" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-taza" viewBox="0 0 200 170">
+    <path d="M134 74h16a16 16 0 0 1 16 16v14a16 16 0 0 1-16 16h-16" fill="none" stroke="#17324d" stroke-width="15"/><path d="M134 74h16a16 16 0 0 1 16 16v14a16 16 0 0 1-16 16h-16" fill="none" stroke="#fff6e5" stroke-width="9"/>
+    <path d="M50 56h88v76a20 20 0 0 1-20 20H70a20 20 0 0 1-20-20z" fill="#fff6e5"/><path d="M120 56h18v76a20 20 0 0 1-20 20h-10q12-8 12-24z" fill="#e8d9bd"/><path d="M45 50h98v10H45z" fill="#17324d"/>
+    <path d="M94 82v44M84 92h20M74 112q4 16 20 16t20-16M70 116l4-6 7 5M107 115l7-5 4 6" fill="none" stroke="#17324d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="78" r="5" fill="none" stroke="#17324d" stroke-width="4"/>
+    <path d="M76 40q-8-8 0-15t0-15M96 40q-8-8 0-15t0-15M116 40q-8-8 0-15t0-15" fill="none" stroke="#fff6e5" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+  </symbol>
+  <symbol id="i-botas" viewBox="0 0 200 170">
+    <path d="M98 20h44v72q2 16 24 22 16 4 16 20v8H98z" fill="#c98412"/><path d="M98 142h84v10H98z" fill="#0c1c2c"/><path d="M98 20h44v13H98z" fill="#e8d9bd"/>
+    <path d="M44 28h46v72q2 16 26 22 16 4 16 20v8H44z" fill="#f5b52e"/><path d="M44 150h88v11H44z" fill="#0c1c2c"/><path d="M44 28h46v14H44z" fill="#fff6e5"/><path d="M54 52h9v72h-9z" fill="#ffd56f"/>
+  </symbol>
+  <symbol id="i-prismaticos" viewBox="0 0 200 170">
+    <path d="M50 26h32v28H50zM118 26h32v28h-32z" fill="#0c1c2c"/><path d="M46 22h40v10H46zM114 22h40v10h-40z" fill="#d8432a"/>
+    <path d="M44 54h44l10 80H22z" fill="#17324d"/><path d="M112 54h44l22 80h-76z" fill="#17324d"/><path d="M52 54h10l-12 80H34z" fill="#2f5678"/><path d="M120 54h10l4 80h-16z" fill="#2f5678"/>
+    <path d="M88 62h24v30H88z" fill="#0c1c2c"/><circle cx="100" cy="66" r="10" fill="#d79a32"/><path d="M100 58v16M92 66h16" stroke="#9a681d" stroke-width="2.5"/>
+    <ellipse cx="60" cy="136" rx="39" ry="13" fill="#0c1c2c"/><ellipse cx="140" cy="136" rx="39" ry="13" fill="#0c1c2c"/><ellipse cx="60" cy="136" rx="30" ry="8" fill="#7fc4d4"/><ellipse cx="140" cy="136" rx="30" ry="8" fill="#7fc4d4"/><path d="M40 134q8-5 18-5M120 134q8-5 18-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-barometro" viewBox="0 0 200 170">
+    <path d="M84 14h32l-6 14H90z" fill="#5c2a13"/><circle cx="100" cy="90" r="68" fill="#7a3b1c"/><circle cx="100" cy="90" r="61" fill="#9a5227"/><circle cx="100" cy="90" r="53" fill="#d79a32"/><circle cx="100" cy="90" r="49" fill="#fff6e5"/>
+    <path d="M73.8 116.2a37 37 0 1 1 52.4 0" fill="none" stroke="#17324d" stroke-width="2.5"/><path d="M100 53v8M73.8 63.8l5.7 5.7M63 90h8M126.2 63.8l-5.7 5.7M137 90h-8M73.8 116.2l5.7-5.7M126.2 116.2l-5.7-5.7" stroke="#17324d" stroke-width="2.5"/>
+    <g font-family="Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#17324d" text-anchor="middle"><text x="100" y="74">VARIABLE</text><text x="100" y="128">hPa</text></g>
+    <path d="m100 90 26-17" stroke="#d8432a" stroke-width="4" stroke-linecap="round"/><path d="m100 90-19 26" stroke="#d79a32" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="90" r="5.5" fill="#17324d"/>
+  </symbol>
+  <symbol id="i-campana" viewBox="0 0 200 170">
+    <path d="M60 12h80v11H60z" fill="#17324d"/><path d="M90 40V30a10 10 0 0 1 20 0v10" fill="none" stroke="#17324d" stroke-width="7"/>
+    <path d="M62 110q2-68 38-70 36 2 38 70l16 14v7H46v-7z" fill="#e0a83a"/><path d="M78 108q1-42 16-56-5 24-4 56z" fill="#f7d78c"/><path d="M116 44q20 12 22 66l16 14v7h-24q0-60-14-87z" fill="#b87e1f"/><path d="M58 113h84" stroke="#8d5f1a" stroke-width="4"/>
+    <circle cx="100" cy="138" r="10" fill="#17324d"/><path d="M100 147v16" stroke="#d8432a" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-gorro" viewBox="0 0 200 170">
+    <path d="M42 112q0-76 58-76t58 76z" fill="#2f8f83"/><path d="M100 38v74M76 44q-14 26-14 68M124 44q14 26 14 68M58 62q-8 20-8 50M142 62q8 20 8 50" fill="none" stroke="#21695f" stroke-width="4"/>
+    <path d="M44 106h112a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10v-18a10 10 0 0 1 10-10z" fill="#17324d"/><path d="M50 108v34M64 108v34M78 108v34M122 108v34M136 108v34M150 108v34" stroke="#35587a" stroke-width="4"/><path d="M88 114h24v20H88z" fill="#d8432a"/><path d="M94 124h12" stroke="#fff6e5" stroke-width="3"/>
+    <circle cx="100" cy="28" r="17" fill="#fff6e5"/><path d="m90 20 5 5M106 18l-2 7M92 34l6-3M108 32l-4-3" stroke="#d9c9ad" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-cuaderno" viewBox="0 0 200 170">
+    <path d="M104 150v16l6-6 6 6v-16z" fill="#d8432a"/><path d="M56 18h84a8 8 0 0 1 8 8v120a8 8 0 0 1-8 8H56z" fill="#17324d"/><path d="M60 143h84v6H60z" fill="#fff6e5"/><path d="M46 18h16v136H46a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="#0c1c2c"/>
+    <path d="M76 42h50v38H76z" fill="#fff6e5"/><path d="M83 54h36M83 64h24" stroke="#17324d" stroke-width="3"/><path d="M136 18v136" stroke="#d8432a" stroke-width="5"/>
+    <path d="m160 40 8 4-26 78-10 10 2-14z" fill="#f2bb4a"/><path d="m134 118-2 14 10-10z" fill="#17324d"/>
+  </symbol>
+</svg>
+
+<p class="anuncio">Envío gratis a partir de 60 €. A las islas, también.</p>
+<header class="cabecera">
+  <a class="marca" href="tienda.html"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M3 1v26" stroke="#17324d" stroke-width="3"/><path d="M4 2h21l-6 7 6 7H4z" fill="#d8432a"/></svg>Barlovento</a>
+  <nav aria-label="Principal"><a href="#catalogo" aria-current="page">Catálogo</a><a href="blog.html">Cuaderno</a><a href="inicio.html">Portada de Faro</a></nav>
+  <button type="button" class="abrir" id="abrir" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 2h3l2.5 11h9.5L18.5 6H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="17" r="1.8" fill="currentColor"/><circle cx="15" cy="17" r="1.8" fill="currentColor"/></svg>
+    Carrito <span class="cuenta" id="cuenta" data-n="0">0</span>
+  </button>
+</header>
+
+<div class="titular">
+  <h1>Cosas que aguantan el salitre</h1>
+  <p>Efectos navales para barcos, faros y pisos de un quinto sin ascensor.</p>
+</div>
+
+<main class="escaparate" id="catalogo">
+  <details class="filtros" id="caja-filtros" open>
+    <summary>Filtros</summary>
+    <form id="filtros">
+      <fieldset><legend>Categoría</legend>
+        <div>
+          <label><input type="checkbox" name="categoria" value="luz"><span>Luz</span><small>1</small></label>
+          <label><input type="checkbox" name="categoria" value="ropa"><span>Ropa</span><small>3</small></label>
+          <label><input type="checkbox" name="categoria" value="instrumentos"><span>Instrumentos</span><small>3</small></label>
+          <label><input type="checkbox" name="categoria" value="cubierta"><span>Cubierta</span><small>3</small></label>
+          <label><input type="checkbox" name="categoria" value="casa"><span>Casa</span><small>2</small></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Precio <output id="tope" for="precio">hasta 190 €</output></legend>
+        <input type="range" id="precio" name="precio" min="10" max="190" step="5" value="190" aria-label="Precio máximo">
+      </fieldset>
+      <fieldset><legend>Opinión</legend>
+        <div>
+          <label><input type="radio" name="nota" value="0" checked><span>Cualquiera</span></label>
+          <label><input type="radio" name="nota" value="4"><span>4 estrellas o más</span></label>
+          <label><input type="radio" name="nota" value="4.5"><span>4,5 estrellas o más</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend class="oculto">Disponibilidad</legend>
+        <label><input type="checkbox" name="hay" value="1"><span>Solo lo que hay hoy</span></label>
+      </fieldset>
+      <button type="reset" class="limpiar" id="limpiar" disabled>Quitar los filtros</button>
+    </form>
+  </details>
+
+  <section aria-label="Productos">
+    <div class="barra">
+      <p id="recuento" role="status">12 productos</p>
+      <label><span class="oculto">Ordenar por</span>
+        <select id="orden">
+          <option value="orden">Recomendados</option>
+          <option value="precio">Precio: de menor a mayor</option>
+          <option value="-precio">Precio: de mayor a menor</option>
+          <option value="-nota">Mejor valorados</option>
+          <option value="nombre">Por nombre</option>
+        </select></label>
+    </div>
+    <ul class="rejilla" id="rejilla">
+      <li class="producto destacado" data-id="farol" data-precio="48" data-categoria="luz" data-nota="4.8" data-hay="1" data-orden="0">
+        <div class="lamina" style="--fondo: #1f6f6b"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-farol"/></svg><span class="insignia popular">Lo más pedido</span></div>
+        <div class="ficha">
+          <h3>Farol de bodega</h3>
+          <p class="descripcion">Latón y cristal templado. Once horas de luz con un solo depósito, y una llama que no se apaga aunque lo lleves corriendo por el muelle.</p>
+          <ul class="medidas"><li>29 cm de alto</li><li>900 g</li><li>Depósito de 0,3 l</li></ul>
+          <p class="opinion"><span class="estrellas" style="--n: 4.8" role="img" aria-label="4,8 de 5"></span> 4,8 <small>(212)</small></p>
+          <p class="compra"><span class="precio">48 €</span><button type="button" class="anadir" aria-label="Añadir Farol de bodega al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="jersey" data-precio="74" data-categoria="ropa" data-nota="4.6" data-hay="1" data-orden="1">
+        <div class="lamina" style="--fondo: #f0785a"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-jersey"/></svg></div>
+        <div class="ficha">
+          <h3>Jersey de guardia</h3>
+          <p class="descripcion">Lana sin desgrasar, la que no cala. Pica lo justo.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.6" role="img" aria-label="4,6 de 5"></span> 4,6 <small>(98)</small></p>
+          <p class="compra"><span class="precio">74 €</span><button type="button" class="anadir" aria-label="Añadir Jersey de guardia al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="compas" data-precio="129" data-categoria="instrumentos" data-nota="4.9" data-hay="1" data-orden="2">
+        <div class="lamina" style="--fondo: #b5d8e2"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-compas"/></svg></div>
+        <div class="ficha">
+          <h3>Compás de bitácora</h3>
+          <p class="descripcion">Caja de haya y rosa de los vientos grabada a mano.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.9" role="img" aria-label="4,9 de 5"></span> 4,9 <small>(41)</small></p>
+          <p class="compra"><span class="precio">129 €</span><button type="button" class="anadir" aria-label="Añadir Compás de bitácora al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="cabo" data-precio="16" data-categoria="cubierta" data-nota="4.4" data-hay="1" data-orden="3">
+        <div class="lamina" style="--fondo: #f2bb4a"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-cabo"/></svg></div>
+        <div class="ficha">
+          <h3>Cabo trenzado, 10 m</h3>
+          <p class="descripcion">Doce milímetros. Flota, no se pudre y no chirría.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.4" role="img" aria-label="4,4 de 5"></span> 4,4 <small>(176)</small></p>
+          <p class="compra"><span class="precio">16 €</span><button type="button" class="anadir" aria-label="Añadir Cabo trenzado, 10 m al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="bocina" data-precio="32" data-categoria="cubierta" data-nota="4.1" data-hay="1" data-orden="4">
+        <div class="lamina" style="--fondo: #eadbc0"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-bocina"/></svg><span class="insignia rebaja">−20 %</span></div>
+        <div class="ficha">
+          <h3>Bocina de niebla</h3>
+          <p class="descripcion">Se oye a media milla. No la uses en la cocina.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.1" role="img" aria-label="4,1 de 5"></span> 4,1 <small>(67)</small></p>
+          <p class="compra"><span class="precio"><s>40 €</s> 32 €</span><button type="button" class="anadir" aria-label="Añadir Bocina de niebla al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="taza" data-precio="12" data-categoria="casa" data-nota="4.7" data-hay="1" data-orden="5">
+        <div class="lamina" style="--fondo: #e2694d"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-taza"/></svg></div>
+        <div class="ficha">
+          <h3>Taza de cubierta</h3>
+          <p class="descripcion">Acero esmaltado. Si se cae, gana carácter.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.7" role="img" aria-label="4,7 de 5"></span> 4,7 <small>(305)</small></p>
+          <p class="compra"><span class="precio">12 €</span><button type="button" class="anadir" aria-label="Añadir Taza de cubierta al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="botas" data-precio="56" data-categoria="ropa" data-nota="4.3" data-hay="1" data-orden="6">
+        <div class="lamina" style="--fondo: #1d3f5e"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-botas"/></svg></div>
+        <div class="ficha">
+          <h3>Botas de temporal</h3>
+          <p class="descripcion">Caucho natural y suela de dibujo fino para cubierta mojada.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.3" role="img" aria-label="4,3 de 5"></span> 4,3 <small>(154)</small></p>
+          <p class="compra"><span class="precio">56 €</span><button type="button" class="anadir" aria-label="Añadir Botas de temporal al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="prismaticos" data-precio="189" data-categoria="instrumentos" data-nota="4.5" data-hay="1" data-orden="7">
+        <div class="lamina" style="--fondo: #f2bb4a"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-prismaticos"/></svg><span class="insignia nuevo">Nuevo</span></div>
+        <div class="ficha">
+          <h3>Prismáticos 7 × 50</h3>
+          <p class="descripcion">Luminosos al anochecer, que es cuando hacen falta.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.5" role="img" aria-label="4,5 de 5"></span> 4,5 <small>(58)</small></p>
+          <p class="compra"><span class="precio">189 €</span><button type="button" class="anadir" aria-label="Añadir Prismáticos 7 × 50 al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="barometro" data-precio="86" data-categoria="instrumentos" data-nota="3.9" data-hay="1" data-orden="8">
+        <div class="lamina" style="--fondo: #8fc4b7"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-barometro"/></svg></div>
+        <div class="ficha">
+          <h3>Barómetro de camarote</h3>
+          <p class="descripcion">Avisa del mal tiempo antes que tus rodillas.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 3.9" role="img" aria-label="3,9 de 5"></span> 3,9 <small>(23)</small></p>
+          <p class="compra"><span class="precio">86 €</span><button type="button" class="anadir" aria-label="Añadir Barómetro de camarote al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="campana" data-precio="64" data-categoria="cubierta" data-nota="4.6" data-hay="1" data-orden="9">
+        <div class="lamina" style="--fondo: #1f6f6b"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-campana"/></svg></div>
+        <div class="ficha">
+          <h3>Campana de latón</h3>
+          <p class="descripcion">Quince centímetros de boca. Un golpe, media hora.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.6" role="img" aria-label="4,6 de 5"></span> 4,6 <small>(37)</small></p>
+          <p class="compra"><span class="precio">64 €</span><button type="button" class="anadir" aria-label="Añadir Campana de latón al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="gorro" data-precio="24" data-categoria="ropa" data-nota="4.8" data-hay="1" data-orden="10">
+        <div class="lamina" style="--fondo: #f4bfae"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-gorro"/></svg></div>
+        <div class="ficha">
+          <h3>Gorro de farero</h3>
+          <p class="descripcion">Punto inglés y doble vuelta en las orejas.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.8" role="img" aria-label="4,8 de 5"></span> 4,8 <small>(240)</small></p>
+          <p class="compra"><span class="precio">24 €</span><button type="button" class="anadir" aria-label="Añadir Gorro de farero al carrito">Añadir</button></p>
+        </div>
+      </li>
+      <li class="producto" data-id="cuaderno" data-precio="18" data-categoria="casa" data-nota="4.2" data-hay="0" data-orden="11">
+        <div class="lamina" style="--fondo: #b5d8e2"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#i-cuaderno"/></svg><span class="insignia agotado">Agotado</span></div>
+        <div class="ficha">
+          <h3>Cuaderno de bitácora</h3>
+          <p class="descripcion">Papel que admite el lápiz aunque llueva. 160 páginas.</p>
+          <p class="opinion"><span class="estrellas" style="--n: 4.2" role="img" aria-label="4,2 de 5"></span> 4,2 <small>(89)</small></p>
+          <p class="compra"><span class="precio">18 €</span><button type="button" class="anadir" disabled>Agotado</button></p>
+        </div>
+      </li>
+      <li class="reclamo" id="reclamo"><h3>Taller de nudos, los sábados a las once</h3><p>Trae tu cabo o te prestamos uno. Se sale sabiendo hacer un as de guía con los ojos cerrados.</p></li>
+    </ul>
+    <p class="vacio" id="vacio" hidden>No tenemos nada así. Prueba a subir el precio o a quitar algún filtro.</p>
+  </section>
+</main>
+
+<footer class="pie"><p>Barlovento es una tienda inventada: aquí no se vende ni se cobra nada. Es una página de demostración del navegador <a href="inicio.html">Faro</a>.</p></footer>
+
+<div class="velo" id="velo"></div>
+<aside class="carrito" id="carrito" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito">
+  <header><h2 id="titulo-carrito">Tu carrito</h2><button type="button" id="cerrar" aria-label="Cerrar el carrito">×</button></header>
+  <ul class="lineas" id="lineas"></ul>
+  <div class="resumen">
+    <p class="envio" id="envio"></p>
+    <div class="medidor"><i id="medidor" style="width: 0"></i></div>
+    <dl><dt>Subtotal</dt><dd id="subtotal"></dd><dt>Envío</dt><dd id="gastos"></dd><dt class="total">Total</dt><dd class="total" id="total"></dd></dl>
+    <button type="button" class="tramitar" id="tramitar">Tramitar el pedido</button>
+    <p class="nota" id="nota" role="status">Impuestos incluidos.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const euros = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')) + ' €';
+  const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+
+  // ------------------------------------------------ catálogo
+  const catalogo = new Map([...document.querySelectorAll('.producto')].map((li) => [li.dataset.id, {
+    li,
+    id: li.dataset.id,
+    nombre: li.querySelector('h3').textContent,
+    fondo: li.querySelector('.lamina').style.getPropertyValue('--fondo'),
+    categoria: li.dataset.categoria,
+    precio: Number(li.dataset.precio),
+    nota: Number(li.dataset.nota),
+    hay: li.dataset.hay === '1',
+    orden: Number(li.dataset.orden),
+  }]));
+
+  const filtros = $('filtros');
+  const aplicar = () => {
+    const datos = new FormData(filtros);
+    const categorias = datos.getAll('categoria');
+    const tope = Number(datos.get('precio'));
+    const nota = Number(datos.get('nota'));
+    const soloHay = datos.has('hay');
+    let visibles = 0;
+    for (const p of catalogo.values()) {
+      const pasa = (!categorias.length || categorias.includes(p.categoria)) && p.precio <= tope && p.nota >= nota && (!soloHay || p.hay);
+      p.li.hidden = !pasa;
+      visibles += pasa;
+    }
+    const [, sentido, clave] = /^(-?)(\w+)$/.exec($('orden').value);
+    const signo = sentido ? -1 : 1;
+    const ordenados = [...catalogo.values()].sort((a, b) =>
+      (clave === 'nombre' ? a.nombre.localeCompare(b.nombre, 'es') : signo * (a[clave] - b[clave])) || a.orden - b.orden);
+    const filtrando = visibles < catalogo.size;
+    $('reclamo').hidden = filtrando;
+    $('rejilla').append(...ordenados.map((p) => p.li), $('reclamo'));
+    $('tope').value = 'hasta ' + euros(tope);
+    $('recuento').textContent = plural(visibles, 'producto', 'productos');
+    $('vacio').hidden = visibles > 0;
+    $('limpiar').disabled = !filtrando;
+  };
+  filtros.addEventListener('input', aplicar);
+  filtros.addEventListener('reset', () => setTimeout(aplicar));
+  filtros.addEventListener('submit', (ev) => ev.preventDefault());
+  $('orden').addEventListener('change', aplicar);
+
+  // ------------------------------------------------ carrito
+  const GRATIS = 60, ENVIO = 4.95;
+  const carrito = new Map();
+
+  const crear = (etiqueta, clase, texto) => {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  };
+  const dibujo = (id) => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 200 170');
+    svg.appendChild(document.createElementNS(NS, 'use')).setAttribute('href', '#i-' + id);
+    return svg;
+  };
+  const linea = ([id, cantidad]) => {
+    const p = catalogo.get(id);
+    const li = crear('li');
+    li.dataset.id = id;
+    const mini = crear('span', 'mini');
+    mini.style.background = p.fondo;
+    mini.append(dibujo(id));
+    const pasos = crear('span', 'pasos');
+    const menos = crear('button', 'menos', '−'), mas = crear('button', 'mas', '+');
+    menos.setAttribute('aria-label', 'Quitar una unidad de ' + p.nombre);
+    mas.setAttribute('aria-label', 'Añadir una unidad de ' + p.nombre);
+    pasos.append(menos, crear('span', '', String(cantidad)), mas);
+    li.append(mini, crear('b', '', p.nombre), crear('span', 'importe', euros(p.precio * cantidad)), pasos, crear('button', 'quitar', 'Quitar'));
+    return li;
+  };
+  const refrescar = () => {
+    const unidades = [...carrito.values()].reduce((a, b) => a + b, 0);
+    const subtotal = [...carrito].reduce((s, [id, n]) => s + catalogo.get(id).precio * n, 0);
+    const falta = GRATIS - subtotal;
+    const envio = !unidades || falta <= 0 ? 0 : ENVIO;
+    $('lineas').replaceChildren(...(unidades ? [...carrito].map(linea) : [crear('li', 'sin-nada', 'Aquí no hay más que aire de mar.')]));
+    $('cuenta').textContent = unidades;
+    $('cuenta').dataset.n = unidades;
+    $('envio').textContent = !unidades ? 'Envío gratis a partir de 60 €.' : falta > 0 ? `Te faltan ${euros(falta)} para el envío gratis.` : 'El envío te sale gratis.';
+    $('medidor').style.width = Math.min(100, subtotal / GRATIS * 100) + '%';
+    $('subtotal').textContent = euros(subtotal);
+    $('gastos').textContent = envio ? euros(envio) : unidades ? 'gratis' : '—';
+    $('total').textContent = euros(subtotal + envio);
+    $('tramitar').disabled = !unidades;
+    $('nota').textContent = 'Impuestos incluidos.';
+  };
+  const cambiar = (id, d) => {
+    const n = (carrito.get(id) ?? 0) + d;
+    if (n > 0) carrito.set(id, n); else carrito.delete(id);
+    refrescar();
+  };
+  const abrir = (si) => {
+    document.body.classList.toggle('abierto', si);
+    (si ? $('cerrar') : $('abrir')).focus();
+  };
+
+  $('rejilla').addEventListener('click', (ev) => {
+    const boton = ev.target.closest('.anadir');
+    if (!boton || boton.disabled) return;
+    cambiar(boton.closest('.producto').dataset.id, 1);
+    boton.textContent = 'Añadido';
+    setTimeout(() => { boton.textContent = 'Añadir'; }, 900);
+  });
+  $('lineas').addEventListener('click', (ev) => {
+    const boton = ev.target.closest('button');
+    if (!boton) return;
+    const { id } = boton.closest('li').dataset;
+    if (boton.className === 'quitar') { carrito.delete(id); refrescar(); }
+    else cambiar(id, boton.className === 'mas' ? 1 : -1);
+  });
+  $('abrir').addEventListener('click', () => abrir(true));
+  $('cerrar').addEventListener('click', () => abrir(false));
+  $('velo').addEventListener('click', () => abrir(false));
+  addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && document.body.classList.contains('abierto')) abrir(false); });
+  $('tramitar').addEventListener('click', () => { $('nota').textContent = 'Hasta aquí llega la demostración: no hay nada que pagar.'; });
+
+  // En pantallas estrechas los filtros empiezan plegados.
+  if (matchMedia('(max-width: 900px)').matches) $('caja-filtros').open = false;
+  refrescar();
+})();
+</script>
+</body>
+</html>

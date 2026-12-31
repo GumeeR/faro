@@ -1,0 +1,9 @@
+b empieza function fnA Cannot access 'a' before initialization
+ReferenceError Cannot access 'a' before initialization
+ReferenceError Cannot access 'a' before initialization
+ReferenceError Cannot access 'a' before initialization
+[ 'a', 'fnA', 'leerB' ] true
+a empieza function B
+a termina A
+principal
+A B B

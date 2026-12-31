@@ -1,0 +1,47 @@
+[
+  '0/0/false/false',
+  '0/0/false/false',
+  '0/0/false/false',
+  '1/1/false/false',
+  '2/2/false/false',
+  '3/3/false/false',
+  '0/0/false/false',
+  '0/0/false/false',
+  '1/1/false/false',
+  '4/4/false/false'
+]
+[
+  '4/4/false/false',
+  '4/4/false/false',
+  '4/4/false/false',
+  '4/5/true/false',
+  '4/9/true/false',
+  '4/4/false/false',
+  '4/4/false/false',
+  'RangeError: Invalid array buffer max length'
+]
+[] 1,2,3,4,5,6
+[ 1 ] 2,3,4,5,6
+[ 1, 3 ] 2,3
+[ -2 ] 5,6
+[ -3, -1 ] 4,5
+[ 4, 2 ] 
+[ 0, 100 ] 1,2,3,4,5,6
+[ NaN ] 1,2,3,4,5,6
+[ '1', '2' ] 2
+[ 1, undefined ] 2,3,4,5,6
+[ 10 ] 
+[ -100, 2 ] 1,2
+4/8/true/false undefined Uint8Array(0) [] undefined undefined Uint8Array(0) [] undefined 3/8/true/false undefined 0/8/true/false false RangeError: ArrayBuffer.prototype.resize: Invalid length parameter TypeError: Method ArrayBuffer.prototype.resize called on incompatible receiver #<ArrayBuffer>
+0/0/false/true 4/4/false/false Uint8Array(4) [ 1, 2, 3, 4 ]
+0/0/false/true Uint8Array(6) [ 1, 2, 3, 4, 0, 0 ]
+Uint8Array(0) [] TypeError: Cannot perform ArrayBuffer.prototype.transfer on a detached ArrayBuffer TypeError: Cannot perform ArrayBuffer.prototype.slice on a detached ArrayBuffer TypeError: Cannot perform Construct on a detached ArrayBuffer 0/0/false/false
+0/0/true/true 0/0/true/true 4/4/false/false TypeError: Cannot perform ArrayBuffer.prototype.resize on a detached ArrayBuffer 8/8/true/false RangeError: Invalid array buffer length 9/9/false/false RangeError: Invalid array buffer length undefined: undefined
+0 undefined 0 false true undefined TypeError: Cannot perform Array Iterator.prototype.next on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform DataView.prototype.getInt8 on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.values on a detached or out-of-bounds ArrayBuffer [] {} true
+[ '4/4/false', '4/8/true' ] undefined 6 RangeError: SharedArrayBuffer.prototype.grow: Invalid length parameter undefined RangeError: SharedArrayBuffer.prototype.grow: Invalid length parameter TypeError: Method SharedArrayBuffer.prototype.grow called on incompatible receiver #<SharedArrayBuffer> SharedArrayBuffer { [Uint8Contents]: <00 00>, [byteLength]: 2 } [object SharedArrayBuffer] false false
+6 8 2 true true true true Uint8Array(8) [
+  1, 1, 1, 1,
+  1, 1, 1, 1
+]
+6 true false [object ArrayBuffer]
+true true

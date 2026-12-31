@@ -1,0 +1,48 @@
+Decl Expr Inner Inner a B c1 [s] "" "" undefined
+arr p assigned assigned paren x x
+static name puesto
+static name() function
+static get name get
+nombre en una variable propio
+descriptor [{"value":"Decl","writable":false,"enumerable":false,"configurable":true},{"value":0,"writable":false,"enumerable":false,"configurable":true},{"value":{},"writable":false,"enumerable":false,"configurable":false}]
+orden 1,length,name,prototype,b,a
+length 1,0,0
+constructor en prototype {"writable":true,"enumerable":false,"configurable":true}true
+sin new ! TypeError: Class constructor Decl cannot be invoked without 'new'
+sin new con nombre raro ! TypeError: Class constructors cannot be invoked without 'new'
+call ! TypeError: Class constructor Inner cannot be invoked without 'new'
+apply ! TypeError: Class constructor Expr cannot be invoked without 'new'
+ligada sin new ! TypeError: Class constructor Decl cannot be invoked without 'new'
+new de una ligada true
+constante por dentro ! TypeError: Assignment to constant variable.
+variable por fuera function1
+tdz ! ReferenceError: Cannot access 'Later' before initialization
+tdz en extends ! ReferenceError: Cannot access 'S' before initialization
+tdz en clave ! ReferenceError: Cannot access 'S' before initialization
+en campo estático ya está true
+redeclarar ! SyntaxError: Identifier 'R' has already been declared
+bloque undefined
+class Src /* uno */ { // dos
+  constructor ( a ) { }
+  static  s ( ) { }
+  get   g ( ) { return 1 }
+  async  * ag ( ) { }
+  #p ( ) { }
+  'q w' ( ) { }
+  [ 'z' + 1 ] ( ) { }
+  x = 1 }
+s ( ) { }
+get   g ( ) { return 1 }
+async  * ag ( ) { }
+'q w' ( ) { }
+[ 'z' + 1 ] ( ) { }
+class{} class extends Src{ } set  v ( x ) { }
+no enumerables 0
+estricta ! ReferenceError: undeclaredInClass is not defined
+this suelto undefined
+prototype fija ! TypeError: Cannot assign to read only property 'prototype' of function 'class Decl { }'
+métodos sin prototype false
+new de un método ! TypeError: Src.s is not a constructor
+punto y coma 1
+claves especiales 1,2,3,4,5,6
+campos especiales static,get,set,async|static,async

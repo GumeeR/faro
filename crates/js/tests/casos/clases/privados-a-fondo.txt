@@ -1,0 +1,42 @@
+leer 1
+escribir 3
+llamar m3
+acceso 3,4,4
+incrementos 4,6,6,4,4,10,10,7,7,49
+opcional 49|m49| || ||
+desestructurar 6
+nombre #method|#make
+el mismo método true
+método suelto m1
+plantilla a,b1
+generador 1,2
+leer ajeno ! TypeError: Cannot read private member #field from an object whose class did not declare it
+escribir ajeno ! TypeError: Cannot write private member #field to an object whose class did not declare it
+llamar ajeno ! TypeError: Receiver must be an instance of class A
+acceso ajeno ! TypeError: Receiver must be an instance of class A
+escribir acceso ajeno ! TypeError: Receiver must be an instance of class A
+leer de null ! TypeError: Cannot read properties of null (reading '#field')
+leer de número ! TypeError: Cannot read private member #field from an object whose class did not declare it
+método asignado ! TypeError: Private method '#method' is not writable
+solo lectura ! TypeError: '#only' was defined without a setter
+solo escritura ! TypeError: '#write' was defined without a getter
+escribir 5
+in true,true,true false,false,false false,false,false
+in de algo que no es objeto ! TypeError: Cannot use 'in' operator to search for '#field' in 1
+proxy ! TypeError: Cannot read private member #field from an object whose class did not declare it
+Object.create ! TypeError: Cannot read private member #field from an object whose class did not declare it
+estático 1,2,2
+estático desde una subclase ! TypeError: Receiver must be class A
+subclase b1
+no se ven log|log|{"log":5}
+A { log: 5 }
+dos veces ! TypeError: Cannot initialize #x twice on the same object
+método dos veces ! TypeError: Cannot initialize private methods of class P twice on the same object
+marcar a otro 7
+antes de super ! ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+orden clave,a,b,function
+método en campo listo
+clases anidadas fueradentro
+tapado 2
+tapado con otra ! TypeError: Cannot read private member #x from an object whose class did not declare it
+asíncrono 6

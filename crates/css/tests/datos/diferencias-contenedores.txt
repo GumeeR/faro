@@ -1,0 +1,1 @@
+# Condiciones de `@container` en las que Faro no contesta lo mismo que Chromium, y por qué.

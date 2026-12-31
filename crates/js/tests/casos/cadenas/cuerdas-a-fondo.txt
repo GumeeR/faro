@@ -1,0 +1,28 @@
+true 3000 3000 6000 true false true true
+9 9 52 1021001234 4 2997 true
+cuerda clave 1
+6000 730 6001 1f600
+399 éaé日éaéaéaé日 399 349 1799
+😀 2 true 1 false
+12.5 255 1000 true [ 0, 1, 2, 3, 4 ]
+2097152 b abab 1 true true
+5390 168 334 5389 PALABRA0
+PAL  994arbalap
+
+738534922 1500
+[ 'a', 'ab', 'abc', 'abcd', 'abcde', 'abcdef' ] [ 1, 2, 3, 4, 5, 6 ] abcab cda
+compartido1 compartido2 compartido1compartido2 compartido1compartido2compartido1 true true [
+  'compartido1',
+  'compartido1compartido2',
+  'compartido1compartido2compartido1',
+  'compartido2'
+]
+latinÿĀfin 10 [
+  108,  97, 116, 105,
+  110, 255, 256, 102,
+  105, 110
+] true true true
+101.5nullundefinedtrue21,2[object Object]NaN
+true
+5 true [ 700, 700, 700, 700, 200 ]
+40000 abcde hijkl g 30001

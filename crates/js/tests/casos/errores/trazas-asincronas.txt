@@ -1,0 +1,66 @@
+directa
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:9:45) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:9:3
+return
+at fail (trazas-asincronas.js:6:45)
+then
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:11:42) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:11:3
+then doble
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:12:48) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:12:3
+catch
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:13:43) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:13:3
+finally
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:14:45) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:14:3
+all
+at fail (trazas-asincronas.js:6:45) | at async Promise.all (index 1) | at async a (trazas-asincronas.js:15:41) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:15:3
+all anidado
+at fail (trazas-asincronas.js:6:45) | at async Promise.all (index 0) | at async Promise.all (index 1) | at async a (trazas-asincronas.js:16:49) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:16:3
+allSettled
+at fail (trazas-asincronas.js:6:45) | at async Promise.allSettled (index 0) | at async a (trazas-asincronas.js:17:60) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:17:3
+any
+at fail (trazas-asincronas.js:6:45) | at async Promise.any (index 0) | at async a (trazas-asincronas.js:18:41) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:18:3
+race
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:19:42) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:19:3
+new Promise
+at fail (trazas-asincronas.js:6:45)
+new Promise then
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:21:54) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:21:3
+Promise.resolve
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:22:53) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:22:3
+Promise.try
+at fail (trazas-asincronas.js:6:45)
+for await
+at g (trazas-asincronas.js:24:110) | at async a (trazas-asincronas.js:24:64) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:24:3
+for await de array
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:25:73) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:25:3
+for await yield
+at fail (trazas-asincronas.js:6:45) | at async g (trazas-asincronas.js:26:98) | at async a (trazas-asincronas.js:26:70) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:26:3
+yield*
+at h (trazas-asincronas.js:27:137) | at async g (trazas-asincronas.js:27:89) | at async a (trazas-asincronas.js:27:61) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:27:3
+next
+at g (trazas-asincronas.js:28:89) | at async a (trazas-asincronas.js:28:42) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:28:3
+método
+at fail (trazas-asincronas.js:6:45) | at async Object.m (trazas-asincronas.js:29:65) | at async a (trazas-asincronas.js:29:44) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:29:3
+clase
+at fail (trazas-asincronas.js:6:45) | at async K.m (trazas-asincronas.js:30:75) | at async a (trazas-asincronas.js:30:43) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:30:3
+estático
+at fail (trazas-asincronas.js:6:45) | at async K.s (trazas-asincronas.js:31:81) | at async a (trazas-asincronas.js:31:46) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:31:3
+fromAsync
+at fail (trazas-asincronas.js:6:45)
+fromAsync 2
+at g (trazas-asincronas.js:33:112)
+dos await
+at fail (trazas-asincronas.js:6:45)
+en then
+at trazas-asincronas.js:35:88 | at async a (trazas-asincronas.js:35:45) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:35:3
+en then 2
+at trazas-asincronas.js:36:90 | at async a (trazas-asincronas.js:36:47) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:36:3
+then async
+at trazas-asincronas.js:37:109
+thenable
+at Object.then (trazas-asincronas.js:38:97)
+subclase
+at fail (trazas-asincronas.js:6:45)
+withResolvers
+at fail (trazas-asincronas.js:6:45) | at async a (trazas-asincronas.js:40:123) | at async run (trazas-asincronas.js:7:40) | at async trazas-asincronas.js:40:3
+dos esperan
+at fail (trazas-asincronas.js:6:45)

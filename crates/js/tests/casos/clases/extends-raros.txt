@@ -1,0 +1,43 @@
+null true,,1
+new de null ! TypeError: Super constructor null of C is not a constructor
+new de null con constructor true
+null: this ! ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+extends undefined ! TypeError: Class extends value undefined is not a constructor or null
+extends número ! TypeError: Class extends value 5 is not a constructor or null
+extends objeto ! TypeError: Class extends value #<Object> is not a constructor or null
+extends flecha ! TypeError: Class extends value () => { } is not a constructor or null
+extends método ! TypeError: Class extends value m() { } is not a constructor or null
+extends asíncrona ! TypeError: Class extends value async function () { } is not a constructor or null
+extends generadora ! TypeError: Class extends value function* () { } is not a constructor or null
+extends símbolo ! TypeError: Class extends value Symbol(s) is not a constructor or null
+extends texto ! TypeError: Class extends value x is not a constructor or null
+extends Math ! TypeError: Class extends value #<Object> is not a constructor or null
+prototype que no es objeto ! TypeError: Class extends value does not have valid prototype property 5
+prototype null 1,
+prototype undefined ! TypeError: Class extends value does not have valid prototype property undefined
+ligada con prototype 1,2
+función 5,s,true
+expresión 1,1,1
+proxy prototype,construct
+mezcla hola hola A
+cambiar de padre B
+padre que ya no es constructor ! TypeError: Super constructor #<Object> of C is not a constructor
+devolver un objeto false,{"fake":1,"x":2}
+devolver una primitiva desde la derivada ! TypeError: Derived constructors may only return object or undefined
+devolver undefined true
+devolver una primitiva desde la base true
+sin super ! ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+sin super pero con objeto object
+super dos veces Super constructor may only be called once,2
+super en una flecha 2
+super condicional ! ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+super en argumentos ! ReferenceError: Super constructor may only be called once
+super con propagación 5
+constructor implícito 1,2,3
+constructor implícito con iterador roto 2
+this en super(this) ! ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+typeof this antes ! ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+finally 1
+en un bucle 1
+new.target A,B,Array
+abstracta ! TypeError: abstracta

@@ -1,0 +1,31 @@
+for 00 10
+while tras b
+bloque 1
+varias etiquetas 1 2
+switch 
+switch en bucle 0 2
+finally t0 f0 f1 f2
+finally anidados dentro fuera
+finally que decide 1 2
+finally que anula return después
+continue que anula return 2
+cierra iteradores 00 cerrado cerrado cerrado
+for in ax bx
+do while 3
+return en etiqueta 5
+función etiquetada function
+nombres ok
+a: a: 1 → SyntaxError Label 'a' has already been declared
+break x; → SyntaxError Undefined label 'x'
+x: { continue x; } → SyntaxError Illegal continue statement: 'x' does not denote an iteration statement
+while (1) { (() => { break; })() } → SyntaxError Illegal break statement
+x: while (1) { (function () { break x; })() } → SyntaxError Undefined label 'x'
+a: let b → SyntaxError Lexical declaration cannot appear in a single-statement context
+a: class C { } → SyntaxError Unexpected token 'class'
+a: function* g() { } → SyntaxError Generators can only be declared at the top level or inside a block.
+"use strict"; a: function f() { } → SyntaxError In strict mode code, functions can only be declared at top level or inside a block.
+if (1) a: function f() { } → SyntaxError In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement.
+while (0) a: function f() { } → SyntaxError In non-strict mode code, functions can only be declared at top level, inside a block, or as the body of an if statement.
+continue; → SyntaxError Illegal continue statement: no surrounding iteration statement
+break; → SyntaxError Illegal break statement
+x: x2: x: 1 → SyntaxError Label 'x' has already been declared

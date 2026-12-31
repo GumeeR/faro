@@ -1,0 +1,27 @@
+[compact]
+short/currency	¤0k;=;=;¤0m;=;=;¤0bn;=;=;¤0tn;=;=
+short/decimal	0k;=;=;0m;=;=;0bn;=;=;0tn;=;=
+[calendar]
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d MMMM y|d MMMM y|d MMM y|dd/MM/y|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[interval]
+MMMEd	||E d MMM~ – |=
+d	|||d – d
+yMMMEd	|E, d MMM y~ – |E, d MMM~ – ~ y|E, d~ MMM – ~ MMM y
+yMMMd	|d MMM y~ – |d MMM~ – ~ y|d – d MMM y
+[metazone]
+British	British Time||British Summer Time||GMT|BST
+Europe_Central	Central European __Time|Standard |Summer |CET|CET|CEST
+Europe_Eastern	Eastern European __Time|Standard |Summer |EET|EET|EEST
+Europe_Western	Western European __Time|Standard |Summer |WET|WET|WEST
+Gulf	|Gulf Standard Time|||GST
+[language]
+ff	Fulah
+[available]
+GyMEd	E, d/M/y G
+GyMMMddd	ddd MMM y G
+MEd	E dd/MM
+MMMEd	E d MMM
+[place]
+clock	H
+plural	en
+region	GB

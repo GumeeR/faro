@@ -1,0 +1,144 @@
+["es",null] {"locale":"es","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","year":"numeric","month":"numeric","day":"numeric"}
+29/2/2024 | [{"type":"day","value":"29"},{"type":"literal","value":"/"},{"type":"month","value":"2"},{"type":"literal","value":"/"},{"type":"year","value":"2024"}]
+29/2/2024 – 2/3/2024 | 29/2/2024 | [{"type":"day","value":"29","source":"shared"},{"type":"literal","value":"/","source":"shared"},{"type":"month","value":"2","source":"shared"},{"type":"literal","value":"/","source":"shared"},{"type":"year","value":"2024","source":"shared"}]
+["en-US",{"dateStyle":"full","timeStyle":"long"}] {"locale":"en-US","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","hourCycle":"h12","hour12":true,"dateStyle":"full","timeStyle":"long"}
+Thursday, February 29, 2024 at 12:05:09 PM GMT-5 | [{"type":"weekday","value":"Thursday"},{"type":"literal","value":", "},{"type":"month","value":"February"},{"type":"literal","value":" "},{"type":"day","value":"29"},{"type":"literal","value":", "},{"type":"year","value":"2024"},{"type":"literal","value":" at "},{"type":"hour","value":"12"},{"type":"literal","value":":"},{"type":"minute","value":"05"},{"type":"literal","value":":"},{"type":"second","value":"09"},{"type":"literal","value":" "},{"type":"dayPeriod","value":"PM"},{"type":"literal","value":" "},{"type":"timeZoneName","value":"GMT-5"}]
+Thursday, February 29, 2024 at 12:05:09 PM GMT-5 – Saturday, March 2, 2024 at 8:30:00 PM GMT-5 | Thursday, February 29, 2024 at 12:05:09 PM GMT-5 | [{"type":"weekday","value":"Thursday","source":"shared"},{"type":"literal","value":", ","source":"shared"},{"type":"month","value":"February","source":"shared"},{"type":"literal","value":" ","source":"shared"},{"type":"day","value":"29","source":"shared"},{"type":"literal","value":", ","source":"shared"},{"type":"year","value":"2024","source":"shared"},{"type":"literal","value":", ","source":"shared"},{"type":"hour","value":"12","source":"startRange"},{"type":"literal","value":":","source":"startRange"},{"type":"minute","value":"05","source":"startRange"},{"type":"literal","value":":","source":"startRange"},{"type":"second","value":"09","source":"startRange"},{"type":"literal","value":" ","source":"startRange"},{"type":"dayPeriod","value":"PM","source":"startRange"},{"type":"literal","value":" ","source":"startRange"},{"type":"timeZoneName","value":"GMT-5","source":"startRange"},{"type":"literal","value":" – ","source":"shared"},{"type":"hour","value":"1","source":"endRange"},{"type":"literal","value":":","source":"endRange"},{"type":"minute","value":"05","source":"endRange"},{"type":"literal","value":":","source":"endRange"},{"type":"second","value":"09","source":"endRange"},{"type":"literal","value":" ","source":"endRange"},{"type":"dayPeriod","value":"PM","source":"endRange"},{"type":"literal","value":" ","source":"endRange"},{"type":"timeZoneName","value":"GMT-5","source":"endRange"}]
+["de",{"dateStyle":"medium"}] {"locale":"de","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","dateStyle":"medium"}
+29.02.2024 | [{"type":"day","value":"29"},{"type":"literal","value":"."},{"type":"month","value":"02"},{"type":"literal","value":"."},{"type":"year","value":"2024"}]
+29.02. – 02.03.2024 | 29.02.2024 | [{"type":"day","value":"29","source":"shared"},{"type":"literal","value":".","source":"shared"},{"type":"month","value":"02","source":"shared"},{"type":"literal","value":".","source":"shared"},{"type":"year","value":"2024","source":"shared"}]
+["fr",{"timeStyle":"short","timeZone":"Europe/Paris"}] {"locale":"fr","calendar":"gregory","numberingSystem":"latn","timeZone":"Europe/Paris","hourCycle":"h23","hour12":false,"timeStyle":"short"}
+18:05 | [{"type":"hour","value":"18"},{"type":"literal","value":":"},{"type":"minute","value":"05"}]
+29/02/2024 18:05 – 03/03/2024 02:30 | 18:05 | [{"type":"hour","value":"18","source":"startRange"},{"type":"literal","value":":","source":"startRange"},{"type":"minute","value":"05","source":"startRange"},{"type":"literal","value":" – ","source":"shared"},{"type":"hour","value":"19","source":"endRange"},{"type":"literal","value":":","source":"endRange"},{"type":"minute","value":"05","source":"endRange"}]
+["es-CO",{"weekday":"long","year":"numeric","month":"long","day":"numeric"}] {"locale":"es-CO","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","weekday":"long","year":"numeric","month":"long","day":"numeric"}
+jueves, 29 de febrero de 2024 | [{"type":"weekday","value":"jueves"},{"type":"literal","value":", "},{"type":"day","value":"29"},{"type":"literal","value":" de "},{"type":"month","value":"febrero"},{"type":"literal","value":" de "},{"type":"year","value":"2024"}]
+jueves, 29 de febrero – sábado, 2 de marzo de 2024 | jueves, 29 de febrero de 2024 | [{"type":"weekday","value":"jueves","source":"shared"},{"type":"literal","value":", ","source":"shared"},{"type":"day","value":"29","source":"shared"},{"type":"literal","value":" de ","source":"shared"},{"type":"month","value":"febrero","source":"shared"},{"type":"literal","value":" de ","source":"shared"},{"type":"year","value":"2024","source":"shared"}]
+["en",{"hour":"numeric","minute":"2-digit","hourCycle":"h23"}] {"locale":"en","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","hourCycle":"h23","hour12":false,"hour":"2-digit","minute":"2-digit"}
+12:05 | [{"type":"hour","value":"12"},{"type":"literal","value":":"},{"type":"minute","value":"05"}]
+2/29/2024, 12:05 – 3/2/2024, 20:30 | 12:05 | [{"type":"hour","value":"12","source":"startRange"},{"type":"literal","value":":","source":"startRange"},{"type":"minute","value":"05","source":"startRange"},{"type":"literal","value":" – ","source":"shared"},{"type":"hour","value":"13","source":"endRange"},{"type":"literal","value":":","source":"endRange"},{"type":"minute","value":"05","source":"endRange"}]
+["en-GB",{"hour":"numeric","hour12":true,"dayPeriod":"short"}] {"locale":"en-GB","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","hourCycle":"h12","hour12":true,"dayPeriod":"short","hour":"numeric"}
+12 noon | [{"type":"hour","value":"12"},{"type":"literal","value":" "},{"type":"dayPeriod","value":"noon"}]
+29/02/2024, 12 noon – 02/03/2024, 8 in the evening | 12 noon | [{"type":"hour","value":"12","source":"startRange"},{"type":"literal","value":" – ","source":"shared"},{"type":"hour","value":"1","source":"endRange"},{"type":"literal","value":" ","source":"shared"},{"type":"dayPeriod","value":"in the afternoon","source":"shared"}]
+["pt-BR",{"month":"short","day":"2-digit","timeZone":"utc"}] {"locale":"pt-BR","calendar":"gregory","numberingSystem":"latn","timeZone":"UTC","month":"short","day":"2-digit"}
+29 de fev. | [{"type":"day","value":"29"},{"type":"literal","value":" de "},{"type":"month","value":"fev."}]
+29 de fev. – 3 de mar. | 29 de fev. | [{"type":"day","value":"29","source":"shared"},{"type":"literal","value":" de ","source":"shared"},{"type":"month","value":"fev.","source":"shared"}]
+["it",{"era":"short","year":"2-digit"}] {"locale":"it","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","era":"short","year":"2-digit"}
+24 d.C. | [{"type":"year","value":"24"},{"type":"literal","value":" "},{"type":"era","value":"d.C."}]
+24 d.C. | 24 d.C. | [{"type":"year","value":"24","source":"shared"},{"type":"literal","value":" ","source":"shared"},{"type":"era","value":"d.C.","source":"shared"}]
+["en",{"second":"numeric","fractionalSecondDigits":3}] {"locale":"en","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","second":"numeric","fractionalSecondDigits":3}
+9.087 | [{"type":"second","value":"9"},{"type":"literal","value":"."},{"type":"fractionalSecond","value":"087"}]
+2/29/2024, 9.087 – 3/2/2024, 0.000 | 9.087 | [{"type":"second","value":"9","source":"startRange"},{"type":"literal","value":".","source":"startRange"},{"type":"fractionalSecond","value":"087","source":"startRange"},{"type":"literal","value":" – ","source":"shared"},{"type":"second","value":"9","source":"endRange"},{"type":"literal","value":".","source":"endRange"},{"type":"fractionalSecond","value":"087","source":"endRange"}]
+["en",{"timeZone":"America/New_York","timeZoneName":"short"}] {"locale":"en","calendar":"gregory","numberingSystem":"latn","timeZone":"America/New_York","year":"numeric","month":"numeric","day":"numeric","timeZoneName":"short"}
+2/29/2024, EST | [{"type":"month","value":"2"},{"type":"literal","value":"/"},{"type":"day","value":"29"},{"type":"literal","value":"/"},{"type":"year","value":"2024"},{"type":"literal","value":", "},{"type":"timeZoneName","value":"EST"}]
+2/29/2024, EST – 3/2/2024, EST | 2/29/2024, EST | [{"type":"month","value":"2","source":"shared"},{"type":"literal","value":"/","source":"shared"},{"type":"day","value":"29","source":"shared"},{"type":"literal","value":"/","source":"shared"},{"type":"year","value":"2024","source":"shared"},{"type":"literal","value":", ","source":"shared"},{"type":"timeZoneName","value":"EST","source":"shared"}]
+["es-u-hc-h12-nu-arab",{"hour":"2-digit"}] {"locale":"es-u-hc-h12-nu-arab","calendar":"gregory","numberingSystem":"arab","timeZone":"America/Bogota","hourCycle":"h12","hour12":true,"hour":"2-digit"}
+١٢ p. m. | [{"type":"hour","value":"١٢"},{"type":"literal","value":" "},{"type":"dayPeriod","value":"p. m."}]
+٢٩/٢/٢٠٢٤, ١٢ p. m. – ٢/٣/٢٠٢٤, ٨ p. m. | ١٢ p. m. | [{"type":"hour","value":"١٢","source":"startRange"},{"type":"literal","value":"–","source":"shared"},{"type":"hour","value":"١","source":"endRange"},{"type":"literal","value":" ","source":"shared"},{"type":"dayPeriod","value":"p. m.","source":"shared"}]
+["en",{"timeZone":"+05:30","timeStyle":"full"}] {"locale":"en","calendar":"gregory","numberingSystem":"latn","timeZone":"+05:30","hourCycle":"h12","hour12":true,"timeStyle":"full"}
+10:35:09 PM GMT+05:30 | [{"type":"hour","value":"10"},{"type":"literal","value":":"},{"type":"minute","value":"35"},{"type":"literal","value":":"},{"type":"second","value":"09"},{"type":"literal","value":" "},{"type":"dayPeriod","value":"PM"},{"type":"literal","value":" "},{"type":"timeZoneName","value":"GMT+05:30"}]
+2/29/2024, 10:35:09 PM GMT+05:30 – 3/3/2024, 7:00:00 AM GMT+05:30 | 10:35:09 PM GMT+05:30 | [{"type":"hour","value":"10","source":"startRange"},{"type":"literal","value":":","source":"startRange"},{"type":"minute","value":"35","source":"startRange"},{"type":"literal","value":":","source":"startRange"},{"type":"second","value":"09","source":"startRange"},{"type":"literal","value":" ","source":"startRange"},{"type":"dayPeriod","value":"PM","source":"startRange"},{"type":"literal","value":" ","source":"startRange"},{"type":"timeZoneName","value":"GMT+05:30","source":"startRange"},{"type":"literal","value":" – ","source":"shared"},{"type":"hour","value":"11","source":"endRange"},{"type":"literal","value":":","source":"endRange"},{"type":"minute","value":"35","source":"endRange"},{"type":"literal","value":":","source":"endRange"},{"type":"second","value":"09","source":"endRange"},{"type":"literal","value":" ","source":"endRange"},{"type":"dayPeriod","value":"PM","source":"endRange"},{"type":"literal","value":" ","source":"endRange"},{"type":"timeZoneName","value":"GMT+05:30","source":"endRange"}]
+["es",{"hour12":false,"hour":"numeric"}] {"locale":"es","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","hourCycle":"h23","hour12":false,"hour":"numeric"}
+12 | [{"type":"hour","value":"12"}]
+29/2/2024, 12 – 2/3/2024, 20 | 12 | [{"type":"hour","value":"12","source":"startRange"},{"type":"literal","value":"–","source":"shared"},{"type":"hour","value":"13","source":"endRange"}]
+["en-u-ca-gregory",{"month":"narrow"}] {"locale":"en-u-ca-gregory","calendar":"gregory","numberingSystem":"latn","timeZone":"America/Bogota","month":"narrow"}
+F | [{"type":"month","value":"F"}]
+F – M | F | [{"type":"month","value":"F","source":"shared"}]
+true 1 true false 1/1/1970 1/1/1970 2/1/1970
+f.format(new Date(dia)) → 29/2/2024
+f.format(NaN) → RangeError: Invalid time value
+f.format('x') → RangeError: Invalid time value
+f.format(null) → 1/1/1970
+f.format(1n) → TypeError: Cannot convert a BigInt value to a number
+f.format(8.64e15) → 13/9/275760
+f.format(8.64e15 + 1) → RangeError: Invalid time value
+f.format(-1e14) → 15/2/1200
+f.format('5') → 1/1/1970
+f.format(true) → 1/1/1970
+f.format() === f.format(Date.now()) → true
+f.formatToParts().length → 5
+f.formatToParts(NaN) → RangeError: Invalid time value
+f.formatRange() → TypeError: Invalid time value
+f.formatRange(1) → TypeError: Invalid time value
+f.formatRange(1, NaN) → RangeError: Invalid time value
+f.formatRange(864e6, 0) → 11/1/1970 – 1/1/1970
+f.formatRangeToParts(undefined, 1) → TypeError: Invalid time value
+Intl.DateTimeFormat.prototype.formatRange.call({}) → TypeError: Method Intl.DateTimeFormat.prototype.formatRange called on incompatible receiver #<Object>
+Intl.DateTimeFormat.prototype.formatToParts.call(5) → TypeError: Method Intl.DateTimeFormat.prototype.formatToParts called on incompatible receiver 5
+D('es', { timeZone: '' }) → RangeError: Invalid time zone specified: 
+D('es', { timeZone: 'europe/madrid' }).resolvedOptions().timeZone → Europe/Madrid
+D('es', { timeZone: '-0300' }).resolvedOptions().timeZone → -03:00
+D().resolvedOptions().timeZone → America/Bogota
+D().resolvedOptions().locale → es-CO
+D('es', { hour12: true, hourCycle: 'h23', hour: 'numeric' }).resolvedOptions().hourCycle → h12
+["es",null] {"locale":"es","style":"long","numeric":"always","numberingSystem":"latn"}
+hace 2 segundos | hace 1 segundo | hace 0 segundos | dentro de 0 segundos | dentro de 1 segundo | dentro de 1,5 segundos | dentro de 12.345 segundos
+hace 2 minutos | hace 1 minuto | hace 0 minutos | dentro de 0 minutos | dentro de 1 minuto | dentro de 1,5 minutos | dentro de 12.345 minutos
+hace 2 horas | hace 1 hora | hace 0 horas | dentro de 0 horas | dentro de 1 hora | dentro de 1,5 horas | dentro de 12.345 horas
+hace 2 días | hace 1 día | hace 0 días | dentro de 0 días | dentro de 1 día | dentro de 1,5 días | dentro de 12.345 días
+hace 2 semanas | hace 1 semana | hace 0 semanas | dentro de 0 semanas | dentro de 1 semana | dentro de 1,5 semanas | dentro de 12.345 semanas
+hace 2 meses | hace 1 mes | hace 0 meses | dentro de 0 meses | dentro de 1 mes | dentro de 1,5 meses | dentro de 12.345 meses
+hace 2 trimestres | hace 1 trimestre | hace 0 trimestres | dentro de 0 trimestres | dentro de 1 trimestre | dentro de 1,5 trimestres | dentro de 12.345 trimestres
+hace 2 años | hace 1 año | hace 0 años | dentro de 0 años | dentro de 1 año | dentro de 1,5 años | dentro de 12.345 años
+[[{"type":"literal","value":"hace "},{"type":"integer","value":"1","unit":"day"},{"type":"literal","value":" día"}],[{"type":"literal","value":"dentro de "},{"type":"integer","value":"1234","unit":"year"},{"type":"decimal","value":",","unit":"year"},{"type":"fraction","value":"5","unit":"year"},{"type":"literal","value":" años"}],[{"type":"literal","value":"dentro de "},{"type":"integer","value":"2","unit":"hour"},{"type":"literal","value":" horas"}]]
+["en",{"numeric":"auto"}] {"locale":"en","style":"long","numeric":"auto","numberingSystem":"latn"}
+2 seconds ago | 1 second ago | now | now | in 1 second | in 1.5 seconds | in 12,345 seconds
+2 minutes ago | 1 minute ago | this minute | this minute | in 1 minute | in 1.5 minutes | in 12,345 minutes
+2 hours ago | 1 hour ago | this hour | this hour | in 1 hour | in 1.5 hours | in 12,345 hours
+2 days ago | yesterday | today | today | tomorrow | in 1.5 days | in 12,345 days
+2 weeks ago | last week | this week | this week | next week | in 1.5 weeks | in 12,345 weeks
+2 months ago | last month | this month | this month | next month | in 1.5 months | in 12,345 months
+2 quarters ago | last quarter | this quarter | this quarter | next quarter | in 1.5 quarters | in 12,345 quarters
+2 years ago | last year | this year | this year | next year | in 1.5 years | in 12,345 years
+[[{"type":"literal","value":"yesterday"}],[{"type":"literal","value":"in "},{"type":"integer","value":"1","unit":"year"},{"type":"group","value":",","unit":"year"},{"type":"integer","value":"234","unit":"year"},{"type":"decimal","value":".","unit":"year"},{"type":"fraction","value":"5","unit":"year"},{"type":"literal","value":" years"}],[{"type":"literal","value":"in "},{"type":"integer","value":"2","unit":"hour"},{"type":"literal","value":" hours"}]]
+["fr",{"style":"short"}] {"locale":"fr","style":"short","numeric":"always","numberingSystem":"latn"}
+il y a 2 s | il y a 1 s | il y a 0 s | dans 0 s | dans 1 s | dans 1,5 s | dans 12 345 s
+il y a 2 min | il y a 1 min | il y a 0 min | dans 0 min | dans 1 min | dans 1,5 min | dans 12 345 min
+il y a 2 h | il y a 1 h | il y a 0 h | dans 0 h | dans 1 h | dans 1,5 h | dans 12 345 h
+il y a 2 j | il y a 1 j | il y a 0 j | dans 0 j | dans 1 j | dans 1,5 j | dans 12 345 j
+il y a 2 sem. | il y a 1 sem. | il y a 0 sem. | dans 0 sem. | dans 1 sem. | dans 1,5 sem. | dans 12 345 sem.
+il y a 2 m. | il y a 1 m. | il y a 0 m. | dans 0 m. | dans 1 m. | dans 1,5 m. | dans 12 345 m.
+il y a 2 trim. | il y a 1 trim. | il y a 0 trim. | dans 0 trim. | dans 1 trim. | dans 1,5 trim. | dans 12 345 trim.
+il y a 2 a | il y a 1 a | il y a 0 a | dans 0 a | dans 1 a | dans 1,5 a | dans 12 345 a
+[[{"type":"literal","value":"il y a "},{"type":"integer","value":"1","unit":"day"},{"type":"literal","value":" j"}],[{"type":"literal","value":"dans "},{"type":"integer","value":"1","unit":"year"},{"type":"group","value":" ","unit":"year"},{"type":"integer","value":"234","unit":"year"},{"type":"decimal","value":",","unit":"year"},{"type":"fraction","value":"5","unit":"year"},{"type":"literal","value":" a"}],[{"type":"literal","value":"dans "},{"type":"integer","value":"2","unit":"hour"},{"type":"literal","value":" h"}]]
+["de",{"style":"narrow","numeric":"auto"}] {"locale":"de","style":"narrow","numeric":"auto","numberingSystem":"latn"}
+vor 2 s | vor 1 s | jetzt | jetzt | in 1 s | in 1,5 s | in 12.345 s
+vor 2 m | vor 1 m | in dieser Minute | in dieser Minute | in 1 m | in 1,5 m | in 12.345 m
+vor 2 Std. | vor 1 Std. | in dieser Stunde | in dieser Stunde | in 1 Std. | in 1,5 Std. | in 12.345 Std.
+vorgestern | gestern | heute | heute | morgen | in 1,5 Tagen | in 12.345 Tagen
+vor 2 Wo. | letzte Woche | diese Woche | diese Woche | nächste Woche | in 1,5 Wo. | in 12.345 Wo.
+vor 2 Monaten | letzten Monat | diesen Monat | diesen Monat | nächsten Monat | in 1,5 Monaten | in 12.345 Monaten
+vor 2 Q | letztes Quartal | dieses Quartal | dieses Quartal | nächstes Quartal | in 1,5 Q | in 12.345 Q
+vor 2 Jahren | letztes Jahr | dieses Jahr | dieses Jahr | nächstes Jahr | in 1,5 Jahren | in 12.345 Jahren
+[[{"type":"literal","value":"gestern"}],[{"type":"literal","value":"in "},{"type":"integer","value":"1","unit":"year"},{"type":"group","value":".","unit":"year"},{"type":"integer","value":"234","unit":"year"},{"type":"decimal","value":",","unit":"year"},{"type":"fraction","value":"5","unit":"year"},{"type":"literal","value":" Jahren"}],[{"type":"literal","value":"in "},{"type":"integer","value":"2","unit":"hour"},{"type":"literal","value":" Std."}]]
+["pt",{"numeric":"auto","style":"long"}] {"locale":"pt","style":"long","numeric":"auto","numberingSystem":"latn"}
+há 2 segundos | há 1 segundo | agora | agora | em 1 segundo | em 1,5 segundo | em 12.345 segundos
+há 2 minutos | há 1 minuto | este minuto | este minuto | em 1 minuto | em 1,5 minuto | em 12.345 minutos
+há 2 horas | há 1 hora | esta hora | esta hora | em 1 hora | em 1,5 hora | em 12.345 horas
+anteontem | ontem | hoje | hoje | amanhã | em 1,5 dia | em 12.345 dias
+há 2 semanas | semana passada | esta semana | esta semana | próxima semana | em 1,5 semana | em 12.345 semanas
+há 2 meses | mês passado | este mês | este mês | próximo mês | em 1,5 mês | em 12.345 meses
+há 2 trimestres | último trimestre | este trimestre | este trimestre | próximo trimestre | em 1,5 trimestre | em 12.345 trimestres
+há 2 anos | ano passado | este ano | este ano | próximo ano | em 1,5 ano | em 12.345 anos
+[[{"type":"literal","value":"ontem"}],[{"type":"literal","value":"em "},{"type":"integer","value":"1","unit":"year"},{"type":"group","value":".","unit":"year"},{"type":"integer","value":"234","unit":"year"},{"type":"decimal","value":",","unit":"year"},{"type":"fraction","value":"5","unit":"year"},{"type":"literal","value":" anos"}],[{"type":"literal","value":"em "},{"type":"integer","value":"2","unit":"hour"},{"type":"literal","value":" horas"}]]
+["it",{"numberingSystem":"thai"}] {"locale":"it","style":"long","numeric":"always","numberingSystem":"thai"}
+๒ secondi fa | ๑ secondo fa | ๐ secondi fa | tra ๐ secondi | tra ๑ secondo | tra ๑,๕ secondi | tra ๑๒.๓๔๕ secondi
+๒ minuti fa | ๑ minuto fa | ๐ minuti fa | tra ๐ minuti | tra ๑ minuto | tra ๑,๕ minuti | tra ๑๒.๓๔๕ minuti
+๒ ore fa | ๑ ora fa | ๐ ore fa | tra ๐ ore | tra ๑ ora | tra ๑,๕ ore | tra ๑๒.๓๔๕ ore
+๒ giorni fa | ๑ giorno fa | ๐ giorni fa | tra ๐ giorni | tra ๑ giorno | tra ๑,๕ giorni | tra ๑๒.๓๔๕ giorni
+๒ settimane fa | ๑ settimana fa | ๐ settimane fa | tra ๐ settimane | tra ๑ settimana | tra ๑,๕ settimane | tra ๑๒.๓๔๕ settimane
+๒ mesi fa | ๑ mese fa | ๐ mesi fa | tra ๐ mesi | tra ๑ mese | tra ๑,๕ mesi | tra ๑๒.๓๔๕ mesi
+๒ trimestri fa | ๑ trimestre fa | ๐ trimestri fa | tra ๐ trimestri | tra ๑ trimestre | tra ๑,๕ trimestri | tra ๑๒.๓๔๕ trimestri
+๒ anni fa | ๑ anno fa | ๐ anni fa | tra ๐ anni | tra ๑ anno | tra ๑,๕ anni | tra ๑๒.๓๔๕ anni
+[[{"type":"integer","value":"๑","unit":"day"},{"type":"literal","value":" giorno fa"}],[{"type":"literal","value":"tra "},{"type":"integer","value":"๑๒๓๔","unit":"year"},{"type":"decimal","value":",","unit":"year"},{"type":"fraction","value":"๕","unit":"year"},{"type":"literal","value":" anni"}],[{"type":"literal","value":"tra "},{"type":"integer","value":"๒","unit":"hour"},{"type":"literal","value":" ore"}]]
+r.format() → RangeError: Value need to be finite number for Intl.RelativeTimeFormat.prototype.format()
+r.format(1) → RangeError: Invalid unit argument for Intl.RelativeTimeFormat.prototype.format() 'undefined'
+r.format(1, 'siglo') → RangeError: Invalid unit argument for Intl.RelativeTimeFormat.prototype.format() 'siglo'
+r.format(NaN, 'day') → RangeError: Value need to be finite number for Intl.RelativeTimeFormat.prototype.format()
+r.format(NaN, 'siglo') → RangeError: Value need to be finite number for Intl.RelativeTimeFormat.prototype.format()
+r.format(1n, 'day') → TypeError: Cannot convert a BigInt value to a number
+r.format('3', 'day') → dentro de 3 días
+r.format(1, Symbol()) → TypeError: Cannot convert a Symbol value to a string
+r.formatToParts(Infinity, 'day') → RangeError: Value need to be finite number for Intl.RelativeTimeFormat.prototype.formatToParts()
+r.formatToParts(1, 'siglo') → RangeError: Invalid unit argument for Intl.RelativeTimeFormat.prototype.formatToParts() 'siglo'
+r.format.call({}, 1, 'day') → TypeError: Method Intl.RelativeTimeFormat.prototype.format called on incompatible receiver #<Object>
+r.format(1, 'DAY') → RangeError: Invalid unit argument for Intl.RelativeTimeFormat.prototype.format() 'DAY'

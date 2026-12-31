@@ -1,0 +1,147 @@
+NumberFormat {}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay compactDisplay useGrouping signDisplay → bien
+NumberFormat {"localeMatcher":"otro"}: localeMatcher → RangeError: Value otro out of range for Intl.NumberFormat options property localeMatcher
+NumberFormat {"numberingSystem":"x"}: localeMatcher numberingSystem → RangeError: Invalid numberingSystem : x
+localeMatcher
+RangeError: Value no out of range for Intl.NumberFormat.supportedLocalesOf options property localeMatcher
+TypeError: Intl.NumberFormat.supportedLocalesOf called on null or undefined
+TypeError: Intl.NumberFormat called on null or undefined
+[object Intl.NumberFormat]
+[object Intl.NumberFormat]
+[object Intl.NumberFormat]
+DateTimeFormat {}: localeMatcher calendar numberingSystem hour12 hourCycle timeZone weekday era year month day dayPeriod hour minute second fractionalSecondDigits timeZoneName formatMatcher dateStyle timeStyle → bien
+DateTimeFormat {"localeMatcher":"otro"}: localeMatcher → RangeError: Value otro out of range for Intl.DateTimeFormat options property localeMatcher
+DateTimeFormat {"numberingSystem":"x"}: localeMatcher calendar numberingSystem → RangeError: Invalid numberingSystem : x
+localeMatcher
+RangeError: Value no out of range for Intl.DateTimeFormat.supportedLocalesOf options property localeMatcher
+TypeError: Intl.DateTimeFormat.supportedLocalesOf called on null or undefined
+TypeError: Intl.DateTimeFormat called on null or undefined
+[object Intl.DateTimeFormat]
+[object Intl.DateTimeFormat]
+[object Intl.DateTimeFormat]
+PluralRules {}: localeMatcher type notation compactDisplay minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → bien
+PluralRules {"localeMatcher":"otro"}: localeMatcher → RangeError: Value otro out of range for Intl.PluralRules options property localeMatcher
+PluralRules {"numberingSystem":"x"}: localeMatcher type notation compactDisplay minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → bien
+localeMatcher
+RangeError: Value no out of range for Intl.PluralRules.supportedLocalesOf options property localeMatcher
+TypeError: Intl.PluralRules.supportedLocalesOf called on null or undefined
+TypeError: Intl.PluralRules called on null or undefined
+[object Intl.PluralRules]
+[object Intl.PluralRules]
+[object Intl.PluralRules]
+RelativeTimeFormat {}: localeMatcher numberingSystem style numeric → bien
+RelativeTimeFormat {"localeMatcher":"otro"}: localeMatcher → RangeError: Value otro out of range for Intl.RelativeTimeFormat options property localeMatcher
+RelativeTimeFormat {"numberingSystem":"x"}: localeMatcher numberingSystem → RangeError: Invalid numberingSystem : x
+localeMatcher
+RangeError: Value no out of range for Intl.RelativeTimeFormat.supportedLocalesOf options property localeMatcher
+TypeError: Intl.RelativeTimeFormat.supportedLocalesOf called on null or undefined
+TypeError: Intl.RelativeTimeFormat called on null or undefined
+[object Intl.RelativeTimeFormat]
+[object Intl.RelativeTimeFormat]
+[object Intl.RelativeTimeFormat]
+ListFormat {}: localeMatcher type style → bien
+ListFormat {"localeMatcher":"otro"}: localeMatcher → RangeError: Value otro out of range for Intl.ListFormat options property localeMatcher
+ListFormat {"numberingSystem":"x"}: localeMatcher type style → bien
+localeMatcher
+RangeError: Value no out of range for Intl.ListFormat.supportedLocalesOf options property localeMatcher
+TypeError: Intl.ListFormat.supportedLocalesOf called on null or undefined
+TypeError: invalid_argument
+TypeError: invalid_argument
+[object Intl.ListFormat]
+[object Intl.ListFormat]
+DisplayNames {}: localeMatcher style type → TypeError: invalid_argument
+DisplayNames {"localeMatcher":"otro"}: localeMatcher → RangeError: Value otro out of range for Intl.DisplayNames options property localeMatcher
+DisplayNames {"numberingSystem":"x"}: localeMatcher style type → TypeError: invalid_argument
+localeMatcher
+RangeError: Value no out of range for Intl.DisplayNames.supportedLocalesOf options property localeMatcher
+TypeError: Intl.DisplayNames.supportedLocalesOf called on null or undefined
+TypeError: invalid_argument
+TypeError: invalid_argument
+TypeError: invalid_argument
+TypeError: invalid_argument
+Collator {}: usage localeMatcher collation numeric caseFirst sensitivity ignorePunctuation → bien
+Collator {"localeMatcher":"otro"}: usage localeMatcher → RangeError: Value otro out of range for Intl.Collator options property localeMatcher
+Collator {"numberingSystem":"x"}: usage localeMatcher collation numeric caseFirst sensitivity ignorePunctuation → bien
+localeMatcher
+RangeError: Value no out of range for Intl.Collator.supportedLocalesOf options property localeMatcher
+TypeError: Intl.Collator.supportedLocalesOf called on null or undefined
+TypeError: Intl.Collator called on null or undefined
+[object Intl.Collator]
+[object Intl.Collator]
+[object Intl.Collator]
+Segmenter {}: localeMatcher granularity → bien
+Segmenter {"localeMatcher":"otro"}: localeMatcher → RangeError: Value otro out of range for Intl.Segmenter options property localeMatcher
+Segmenter {"numberingSystem":"x"}: localeMatcher granularity → bien
+localeMatcher
+RangeError: Value no out of range for Intl.Segmenter.supportedLocalesOf options property localeMatcher
+TypeError: Intl.Segmenter.supportedLocalesOf called on null or undefined
+TypeError: invalid_argument
+TypeError: invalid_argument
+[object Intl.Segmenter]
+[object Intl.Segmenter]
+DurationFormat {}: localeMatcher numberingSystem style years yearsDisplay months monthsDisplay weeks weeksDisplay days daysDisplay hours hoursDisplay minutes minutesDisplay seconds secondsDisplay milliseconds millisecondsDisplay microseconds microsecondsDisplay nanoseconds nanosecondsDisplay fractionalDigits → bien
+DurationFormat {"localeMatcher":"otro"}: localeMatcher → RangeError: Value otro out of range for Intl.DurationFormat options property localeMatcher
+DurationFormat {"numberingSystem":"x"}: localeMatcher numberingSystem → RangeError: Invalid numberingSystem : x
+localeMatcher
+RangeError: Value no out of range for Intl.DurationFormat.supportedLocalesOf options property localeMatcher
+TypeError: Intl.DurationFormat.supportedLocalesOf called on null or undefined
+TypeError: invalid_argument
+TypeError: invalid_argument
+[object Intl.DurationFormat]
+[object Intl.DurationFormat]
+Locale {}: language script region calendar collation firstDayOfWeek hourCycle caseFirst numeric numberingSystem → bien
+Locale {"localeMatcher":"otro"}: language script region calendar collation firstDayOfWeek hourCycle caseFirst numeric numberingSystem → bien
+Locale {"numberingSystem":"x"}: language script region calendar collation firstDayOfWeek hourCycle caseFirst numeric numberingSystem → RangeError: Incorrect locale information provided
+NumberFormat {"style":"no"}: localeMatcher numberingSystem style → RangeError: Value no out of range for Intl.NumberFormat options property style
+NumberFormat {"style":"currency"}: localeMatcher numberingSystem style currency → TypeError: Currency code is required with currency style.
+NumberFormat {"currency":"euro"}: localeMatcher numberingSystem style currency → RangeError: Invalid currency code : euro
+NumberFormat {"style":"unit"}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit → TypeError: Invalid unit argument for Intl.NumberFormat() ''
+NumberFormat {"unit":"palmo"}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit → RangeError: Invalid unit argument for Intl.NumberFormat() 'palmo'
+NumberFormat {"minimumIntegerDigits":0}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits → RangeError: minimumIntegerDigits value is out of range.
+NumberFormat {"roundingIncrement":3}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement → RangeError: roundingIncrement value is out of range.
+NumberFormat {"roundingIncrement":5}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → RangeError: maximumFractionDigits value is out of range.
+NumberFormat {"roundingIncrement":5,"maximumFractionDigits":2,"minimumFractionDigits":2}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay compactDisplay useGrouping signDisplay → bien
+NumberFormat {"roundingIncrement":5,"maximumFractionDigits":2,"minimumFractionDigits":1}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → RangeError: maximumFractionDigits value is out of range.
+NumberFormat {"roundingIncrement":5,"maximumSignificantDigits":2}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → TypeError: RoundingType is not fractionDigits
+NumberFormat {"minimumFractionDigits":200}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → RangeError: minimumFractionDigits value is out of range.
+NumberFormat {"minimumFractionDigits":5,"maximumFractionDigits":2}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → RangeError: maximumFractionDigits value is out of range.
+NumberFormat {"minimumFractionDigits":200,"maximumSignificantDigits":3}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay compactDisplay useGrouping signDisplay → bien
+NumberFormat {"minimumFractionDigits":200,"maximumSignificantDigits":3,"roundingPriority":"morePrecision"}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → RangeError: minimumFractionDigits value is out of range.
+NumberFormat {"maximumSignificantDigits":22}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → RangeError: maximumSignificantDigits value is out of range.
+NumberFormat {"roundingMode":"x"}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode → RangeError: Value x out of range for Intl.NumberFormat options property roundingMode
+NumberFormat {"useGrouping":"x"}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay compactDisplay useGrouping → RangeError: Value x out of range for Intl.NumberFormat options property useGrouping
+NumberFormat {"signDisplay":"x"}: localeMatcher numberingSystem style currency currencyDisplay currencySign unit unitDisplay notation minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay compactDisplay useGrouping signDisplay → RangeError: Value x out of range for Intl.NumberFormat options property signDisplay
+DateTimeFormat {"calendar":"!"}: localeMatcher calendar → RangeError: Invalid calendar : !
+DateTimeFormat {"timeZone":"Luna/Mar"}: localeMatcher calendar numberingSystem hour12 hourCycle timeZone → RangeError: Invalid time zone specified: Luna/Mar
+DateTimeFormat {"hourCycle":"h13"}: localeMatcher calendar numberingSystem hour12 hourCycle → RangeError: Value h13 out of range for Intl.DateTimeFormat options property hourCycle
+DateTimeFormat {"fractionalSecondDigits":4}: localeMatcher calendar numberingSystem hour12 hourCycle timeZone weekday era year month day dayPeriod hour minute second fractionalSecondDigits → RangeError: fractionalSecondDigits value is out of range.
+DateTimeFormat {"formatMatcher":"x"}: localeMatcher calendar numberingSystem hour12 hourCycle timeZone weekday era year month day dayPeriod hour minute second fractionalSecondDigits timeZoneName formatMatcher → RangeError: Value x out of range for Intl.DateTimeFormat options property formatMatcher
+DateTimeFormat {"dateStyle":"full","year":"numeric"}: localeMatcher calendar numberingSystem hour12 hourCycle timeZone weekday era year month day dayPeriod hour minute second fractionalSecondDigits timeZoneName formatMatcher dateStyle timeStyle → TypeError: Invalid option : option
+DateTimeFormat {"timeStyle":"full","timeZoneName":"short"}: localeMatcher calendar numberingSystem hour12 hourCycle timeZone weekday era year month day dayPeriod hour minute second fractionalSecondDigits timeZoneName formatMatcher dateStyle timeStyle → TypeError: Invalid option : option
+PluralRules {"type":"x"}: localeMatcher type → RangeError: Value x out of range for Intl.PluralRules options property type
+PluralRules {"maximumFractionDigits":101}: localeMatcher type notation compactDisplay minimumIntegerDigits minimumFractionDigits maximumFractionDigits minimumSignificantDigits maximumSignificantDigits roundingIncrement roundingMode roundingPriority trailingZeroDisplay → RangeError: maximumFractionDigits value is out of range.
+RelativeTimeFormat {"numeric":"x"}: localeMatcher numberingSystem style numeric → RangeError: Value x out of range for Intl.RelativeTimeFormat options property numeric
+ListFormat {"type":"x"}: localeMatcher type → RangeError: Value x out of range for Intl.ListFormat options property type
+DisplayNames {"type":"language"}: localeMatcher style type fallback languageDisplay → bien
+DisplayNames {"type":"region","languageDisplay":"x"}: localeMatcher style type fallback languageDisplay → RangeError: Value x out of range for Intl.DisplayNames options property languageDisplay
+DisplayNames {"style":"x"}: localeMatcher style → RangeError: Value x out of range for Intl.DisplayNames options property style
+Collator {"usage":"x"}: usage → RangeError: Value x out of range for Intl.Collator options property usage
+Collator {"collation":"!"}: usage localeMatcher collation → RangeError: Invalid collation : !
+Collator {"caseFirst":"x"}: usage localeMatcher collation numeric caseFirst → RangeError: Value x out of range for Intl.Collator options property caseFirst
+Segmenter {"granularity":"x"}: localeMatcher granularity → RangeError: Value x out of range for Intl.Segmenter options property granularity
+DurationFormat {"style":"x"}: localeMatcher numberingSystem style → RangeError: Value x out of range for Intl.DurationFormat options property style
+DurationFormat {"style":"digital"}: localeMatcher numberingSystem style years yearsDisplay months monthsDisplay weeks weeksDisplay days daysDisplay hours hoursDisplay minutes minutesDisplay seconds secondsDisplay milliseconds millisecondsDisplay microseconds microsecondsDisplay nanoseconds nanosecondsDisplay fractionalDigits → bien
+DurationFormat {"years":"numeric"}: localeMatcher numberingSystem style years → RangeError: Value numeric out of range for Intl.DurationFormat options property years
+DurationFormat {"hours":"numeric","minutes":"long"}: localeMatcher numberingSystem style years yearsDisplay months monthsDisplay weeks weeksDisplay days daysDisplay hours hoursDisplay minutes minutesDisplay → RangeError: Invalid object : #<Object>
+DurationFormat {"milliseconds":"2-digit"}: localeMatcher numberingSystem style years yearsDisplay months monthsDisplay weeks weeksDisplay days daysDisplay hours hoursDisplay minutes minutesDisplay seconds secondsDisplay milliseconds → RangeError: Value 2-digit out of range for Intl.DurationFormat options property milliseconds
+DurationFormat {"milliseconds":"numeric","millisecondsDisplay":"always"}: localeMatcher numberingSystem style years yearsDisplay months monthsDisplay weeks weeksDisplay days daysDisplay hours hoursDisplay minutes minutesDisplay seconds secondsDisplay milliseconds millisecondsDisplay → RangeError: Invalid object : #<Object>
+DurationFormat {"fractionalDigits":10}: localeMatcher numberingSystem style years yearsDisplay months monthsDisplay weeks weeksDisplay days daysDisplay hours hoursDisplay minutes minutesDisplay seconds secondsDisplay milliseconds millisecondsDisplay microseconds microsecondsDisplay nanoseconds nanosecondsDisplay fractionalDigits → RangeError: fractionalDigits value is out of range.
+DurationFormat {"hours":"2-digit","minutesDisplay":"auto"}: localeMatcher numberingSystem style years yearsDisplay months monthsDisplay weeks weeksDisplay days daysDisplay hours hoursDisplay minutes minutesDisplay seconds secondsDisplay milliseconds millisecondsDisplay microseconds microsecondsDisplay nanoseconds nanosecondsDisplay fractionalDigits → bien
+Locale {"language":"x"}: language → RangeError: Incorrect locale information provided
+Locale {"script":"x"}: language script → RangeError: Incorrect locale information provided
+Locale {"region":"x"}: language script region → RangeError: Incorrect locale information provided
+Locale {"calendar":"!"}: language script region calendar → RangeError: Incorrect locale information provided
+Locale {"hourCycle":"x"}: language script region calendar collation firstDayOfWeek hourCycle → RangeError: Value x out of range for locale options property hourCycle
+Locale {"caseFirst":"x"}: language script region calendar collation firstDayOfWeek hourCycle caseFirst → RangeError: Value x out of range for locale options property caseFirst
+Locale {"firstDayOfWeek":"!"}: language script region calendar collation firstDayOfWeek → RangeError: Incorrect locale information provided
+prototype lista.length lista?0 lista.0 lista?1 lista.1 usage
+conjunction grapheme cardinal

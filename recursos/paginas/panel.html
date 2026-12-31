@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red de faros · Costa norte</title>
+<meta name="description" content="Estado de los catorce faros de la costa norte.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316242e'/%3E%3Cpath d='M5 23l7-8 5 4 10-12' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --plano: #eef1f3;
+    --superficie: #ffffff;
+    --tinta: #191919;
+    --tinta-2: #5d646a;
+    --rejilla: #e7e7e7;
+    --eje: #c2c2c2;
+    --borde: rgba(11, 11, 11, .1);
+    --serie-1: #257de0;
+    --serie-2: #f47230;
+    --pista: #cce3fd;
+    --mejor: #006c10;
+    --peor: #b02a2b;
+    --bien: #0aac23;
+    --aviso: #fbb315;
+    --grave: #dc3c3d;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--plano); color: var(--tinta); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--serie-1); outline-offset: 2px; }
+  h1, h2, p, dl, dd { margin: 0; }
+
+  .cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 14px clamp(14px, 2.2vw, 28px); background: #16242e; color: #fff; }
+  .cabecera h1 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+  .cabecera p { font-size: 14px; color: #a9bac5; }
+  .cabecera a { margin-left: auto; color: #cfe0ea; font-size: 14px; }
+
+  .mandos { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 14px clamp(14px, 2.2vw, 28px) 0; }
+  .tramo { display: flex; margin: 0; padding: 3px; border: 1px solid var(--borde); border-radius: 8px; background: #dfe5e9; }
+  .tramo legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tramo label { position: relative; }
+  .tramo input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .tramo span { display: block; padding: 4px 14px; border-radius: 6px; font-size: 14px; }
+  .tramo input:checked + span { background: #fff; box-shadow: 0 1px 2px rgba(11, 11, 11, .18); font-weight: 600; }
+  .tramo input:focus-visible + span { outline: 2px solid var(--serie-1); }
+  .mandos select { height: 34px; padding: 0 10px; border: 1px solid #b6c0c7; border-radius: 7px; background: #fff; }
+  .mandos .zona { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+
+  /* ------------------------------------------------ rejilla por áreas */
+  .panel {
+    display: grid; gap: 14px; padding: 14px clamp(14px, 2.2vw, 28px) 34px;
+    grid-template-columns: 1.25fr 1fr 1fr 1fr;
+    grid-template-areas:
+      "heroe  luces  energia averias"
+      "lineas lineas lineas  causas"
+      "tabla  tabla  tabla   tabla"
+      "niebla niebla obras   obras";
+  }
+  .tarjeta { min-width: 0; padding: 15px 18px 16px; border: 1px solid var(--borde); border-radius: 9px; background: var(--superficie); }
+  .heroe { grid-area: heroe; } .luces { grid-area: luces; } .energia { grid-area: energia; } .averias { grid-area: averias; }
+  .lineas { grid-area: lineas; } .causas { grid-area: causas; } .tabla { grid-area: tabla; } .niebla { grid-area: niebla; } .obras { grid-area: obras; }
+
+  .rotulo { font-size: 14px; color: var(--tinta-2); }
+  .cifra { margin-top: 2px; font-size: 30px; font-weight: 620; line-height: 1.15; letter-spacing: -.02em; }
+  .heroe .cifra { font-size: 54px; line-height: 1.02; letter-spacing: -.035em; }
+  .cifra small { font-size: .55em; font-weight: 500; letter-spacing: 0; color: var(--tinta-2); }
+  .pie-cifra { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13.5px; color: var(--tinta-2); }
+  .pie-cifra canvas { flex: none; width: 92px; height: 26px; }
+  .delta { font-weight: 600; white-space: nowrap; }
+  .delta.mejor { color: var(--mejor); } .delta.peor { color: var(--peor); }
+
+  .titulo { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  .titulo h2 { flex: none; font-size: 16px; font-weight: 650; letter-spacing: -.005em; }
+  .titulo button { flex: none; margin-left: auto; padding: 1px 9px; border: 1px solid var(--borde); border-radius: 6px; background: none; font-size: 13px; color: var(--tinta-2); cursor: pointer; }
+  .titulo button:hover { background: var(--plano); color: var(--tinta); }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--tinta-2); }
+  .leyenda i { display: inline-block; width: 16px; height: 0; margin-right: 6px; border-top: 2.5px solid; border-radius: 2px; vertical-align: middle; }
+
+  .grafica { position: relative; }
+  .grafica svg { display: block; width: 100%; overflow: visible; }
+  .grafica text { font: 12.5px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+  .grafica text.fuerte { fill: var(--tinta); font-weight: 600; }
+  .tarjeta .datos { display: none; max-height: 290px; overflow: auto; }
+  .tarjeta.en-tabla .grafica, .tarjeta.en-tabla .leyenda { display: none; }
+  .tarjeta.en-tabla .datos { display: block; }
+  .datos table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .datos th, .datos td { padding: 4px 8px; border-bottom: 1px solid var(--rejilla); text-align: right; }
+  .datos th:first-child, .datos td:first-child { padding-left: 0; text-align: left; }
+  .datos thead th { position: sticky; top: 0; background: #fff; }
+
+  .globo { position: absolute; z-index: 3; left: 0; top: 0; padding: 8px 11px; border-radius: 7px; background: #16242e; color: #fff; font-size: 13px; line-height: 1.5; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
+  .globo.visible { opacity: 1; }
+  .globo b { font-weight: 650; }
+  .globo i { display: inline-block; width: 12px; margin-right: 7px; border-top: 2.5px solid; vertical-align: middle; }
+  .globo span { color: #b9c8d2; }
+
+  .escala { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--tinta-2); }
+  .escala i { display: block; width: 130px; height: 8px; border-radius: 2px; background: linear-gradient(90deg, #eaf3fe, #9dc8f7 30%, #338ced 62%, #0e3d7e); }
+
+  /* ------------------------------------------------ tabla */
+  .marco { overflow-x: auto; margin: 0 -18px -8px; padding: 0 18px; }
+  .faros { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .faros th { padding: 0; border-bottom: 1px solid var(--eje); text-align: left; font-weight: 600; white-space: nowrap; }
+  .faros th button { display: block; width: 100%; padding: 7px 10px 7px 0; border: 0; background: none; font-weight: inherit; text-align: inherit; cursor: pointer; }
+  .faros th button::after { content: "↕"; margin-left: 5px; color: #b0b8be; }
+  .faros th[aria-sort="ascending"] button::after { content: "↑"; color: var(--serie-1); }
+  .faros th[aria-sort="descending"] button::after { content: "↓"; color: var(--serie-1); }
+  .faros td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rejilla); white-space: nowrap; }
+  .faros tbody tr:hover { background: #f6f9fb; }
+  .faros .n { text-align: right; padding-right: 22px; font-variant-numeric: tabular-nums; }
+  .faros code { font: 12.5px Menlo, Consolas, monospace; color: #40484e; }
+  .faros canvas { display: block; width: 96px; height: 22px; }
+  .carga { display: grid; grid-template-columns: 84px auto; gap: 9px; align-items: center; font-variant-numeric: tabular-nums; }
+  .carga i { height: 8px; border-radius: 4px; background: var(--pista); overflow: hidden; }
+  .carga i::before { content: ""; display: block; width: var(--v); height: 100%; border-radius: 4px; background: var(--serie-1); }
+  .carga.baja i { background: #fdeac0; } .carga.baja i::before { background: var(--aviso); }
+  .carga.critica i { background: #f7d2d2; } .carga.critica i::before { background: var(--grave); }
+  .estado { display: flex; align-items: center; gap: 7px; }
+  .estado svg { display: block; }
+
+  /* ------------------------------------------------ obras */
+  .obras { display: flex; flex-direction: column; }
+  .obras dl { flex: 1; display: grid; gap: 13px; align-content: space-between; }
+  .obras dt { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .obras dt span { color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+  .obras dd { margin-top: 5px; }
+  .obras progress { appearance: none; display: block; width: 100%; height: 8px; border: 0; border-radius: 4px; background: var(--pista); overflow: hidden; }
+  .obras progress::-webkit-progress-bar { background: var(--pista); }
+  .obras progress::-webkit-progress-value { border-radius: 4px; background: var(--serie-1); }
+  .obras progress::-moz-progress-bar { border-radius: 4px; background: var(--serie-1); }
+  .nota { padding: 0 clamp(14px, 2.2vw, 28px) 30px; font-size: 13.5px; color: var(--tinta-2); }
+
+  @media (max-width: 1080px) {
+    .panel {
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-areas:
+        "heroe  heroe  luces"
+        "energia averias averias"
+        "lineas lineas lineas"
+        "causas causas causas"
+        "tabla  tabla  tabla"
+        "niebla niebla niebla"
+        "obras  obras  obras";
+    }
+  }
+  @media (max-width: 640px) {
+    .panel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heroe" "luces" "energia" "averias" "lineas" "causas" "tabla" "niebla" "obras"; gap: 10px; }
+    .cabecera a { margin-left: 0; }
+    .tarjeta { padding: 13px 14px 14px; }
+    .titulo { flex-wrap: wrap; }
+    .titulo .leyenda { order: 1; width: 100%; }
+    .marco { margin: 0 -14px -6px; padding: 0 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <h1>Red de faros · Costa norte</h1>
+  <p>Datos hasta el <time datetime="2026-10-31">31 de octubre de 2026</time></p>
+  <a href="inicio.html">Volver a la portada</a>
+</header>
+
+<form class="mandos" id="mandos">
+  <fieldset class="tramo"><legend>Período</legend>
+    <label><input type="radio" name="dias" value="7"><span>7 días</span></label>
+    <label><input type="radio" name="dias" value="30" checked><span>30 días</span></label>
+    <label><input type="radio" name="dias" value="90"><span>90 días</span></label>
+  </fieldset>
+  <label class="zona">Zona
+    <select name="zona"><option value="">Toda la costa</option><option>Poniente</option><option>Centro</option><option>Levante</option></select>
+  </label>
+</form>
+
+<main class="panel">
+  <section class="tarjeta heroe"><p class="rotulo">Disponibilidad de la luz</p><p class="cifra" id="v-disp"></p><p class="pie-cifra"><span id="p-disp"></span></p></section>
+  <section class="tarjeta luces"><p class="rotulo">Faros en servicio</p><p class="cifra" id="v-luces"></p><p class="pie-cifra"><span id="p-luces"></span></p></section>
+  <section class="tarjeta energia"><p class="rotulo">Energía captada</p><p class="cifra" id="v-energia"></p><div class="pie-cifra"><span id="p-energia"></span><canvas id="c-energia" role="img" aria-label="Evolución de la energía captada"></canvas></div></section>
+  <section class="tarjeta averias"><p class="rotulo">Averías</p><p class="cifra" id="v-averias"></p><div class="pie-cifra"><span id="p-averias"></span><canvas id="c-averias" role="img" aria-label="Evolución de las averías"></canvas></div></section>
+
+  <section class="tarjeta lineas" id="t-lineas">
+    <div class="titulo"><h2>Energía por día</h2><div class="leyenda"><span><i style="color: var(--serie-1)"></i>Captada</span><span><i style="color: var(--serie-2)"></i>Consumida</span></div><button type="button">Ver tabla</button></div>
+    <div class="grafica" id="g-lineas"></div><div class="datos"></div>
+  </section>
+  <section class="tarjeta causas" id="t-causas">
+    <div class="titulo"><h2>Averías por causa</h2><button type="button">Ver tabla</button></div>
+    <div class="grafica" id="g-causas"></div><div class="datos"></div>
+  </section>
+
+  <section class="tarjeta tabla">
+    <div class="titulo"><h2>Los faros, uno a uno</h2></div>
+    <div class="marco">
+      <table class="faros" id="faros">
+        <thead><tr>
+          <th data-clave="nombre" aria-sort="ascending"><button type="button">Faro</button></th>
+          <th data-clave="zona"><button type="button">Zona</button></th>
+          <th data-clave="luz"><button type="button">Característica</button></th>
+          <th data-clave="alcance" class="n"><button type="button">Alcance</button></th>
+          <th data-clave="bateria"><button type="button">Batería</button></th>
+          <th data-clave="saldo"><button type="button">Saldo diario</button></th>
+          <th data-clave="disponibilidad" class="n"><button type="button">Disponible</button></th>
+          <th data-clave="gravedad"><button type="button">Estado</button></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tarjeta niebla" id="t-niebla">
+    <div class="titulo"><h2>Horas de niebla por semana</h2><button type="button">Ver tabla</button></div>
+    <div class="grafica" id="g-niebla"></div><div class="datos"></div>
+    <div class="escala"><span>0 h</span><i></i><span id="tope-niebla"></span></div>
+  </section>
+  <section class="tarjeta obras">
+    <div class="titulo"><h2>Obras en marcha</h2></div>
+    <dl>
+      <div><dt>Baterías nuevas en Cabo Sorna <span>85 %</span></dt><dd><progress max="100" value="85">85 %</progress></dd></div>
+      <div><dt>Pintura de la torre de Isla Medrosa <span>60 %</span></dt><dd><progress max="100" value="60">60 %</progress></dd></div>
+      <div><dt>Relé de la linterna de Islote Mudo <span>40 %</span></dt><dd><progress max="100" value="40">40 %</progress></dd></div>
+      <div><dt>Escalera exterior de Punta Larga <span>25 %</span></dt><dd><progress max="100" value="25">25 %</progress></dd></div>
+      <div><dt>Radioenlace de Ría Honda <span>10 %</span></dt><dd><progress max="100" value="10">10 %</progress></dd></div>
+    </dl>
+  </section>
+</main>
+<p class="nota">Los faros y sus cifras son inventados: los genera la propia página, siempre iguales, a partir de una semilla fija.</p>
+
+<script>
+(() => {
+  // ============================================================ datos simulados
+  const DIAS = 90, FIN = Date.UTC(2026, 9, 31), DIA = 864e5;
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  let semilla = 1959;
+  const azar = () => {
+    semilla = (semilla + 0x6d2b79f5) | 0;
+    let t = Math.imul(semilla ^ (semilla >>> 15), 1 | semilla);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  // Ruido suave: el tiempo de mañana se parece al de hoy.
+  const racha = (n, inercia) => {
+    const serie = [];
+    let v = 0.5;
+    for (let i = 0; i < n; i++) { v = v * inercia + azar() * (1 - inercia); serie.push(Math.min(1, Math.max(0, (v - 0.5) * 2.6 + 0.5))); }
+    return serie;
+  };
+  const CAUSAS = ['Batería', 'Lámpara', 'Comunicaciones', 'Motor de giro', 'Rayo', 'Gaviotas'];
+  const PESOS = [0.3, 0.52, 0.71, 0.84, 0.93, 1];
+  const FAROS = [
+    ['Cabo Sorna', 'Poniente', 'GpD(3) B 15s', 24], ['Punta Grajera', 'Poniente', 'GpD(2) B 10s', 18], ['Isla Medrosa', 'Poniente', 'D B 5s', 21],
+    ['Bajo de Lires', 'Poniente', 'Ct Am', 7], ['Peña Cuervo', 'Poniente', 'Oc R 6s', 11], ['Ría Honda', 'Centro', 'Iso V 4s', 9],
+    ['Cabo Alisios', 'Centro', 'GpD(4) B 20s', 26], ['Punta Larga', 'Centro', 'DL B 10s', 16], ['El Tinglado', 'Centro', 'F R', 5],
+    ['La Atalaya', 'Centro', 'GpD(2+1) B 21s', 20], ['Islote Mudo', 'Levante', 'D B 3s', 13], ['Cabo Tramuz', 'Levante', 'GpD(3) B 12s', 23],
+    ['Punta Almadra', 'Levante', 'Oc(2) B 8s', 14], ['Bocana Vieja', 'Levante', 'Iso R 2s', 6],
+  ].map(([nombre, zona, luz, alcance]) => ({ nombre, zona, luz, alcance }));
+
+  const cielo = { Poniente: racha(DIAS, 0.55), Centro: racha(DIAS, 0.55), Levante: racha(DIAS, 0.55) };
+  for (const f of FAROS) {
+    const lampara = 0.1 + f.alcance * 0.0112, gasto = lampara * 9.6 + 0.4, placa = gasto * 2.42;
+    const bruma = racha(DIAS, 0.72);
+    let carga = 0.8;
+    Object.assign(f, { captada: [], consumida: [], niebla: [], averias: [], oscuro: [] });
+    for (let d = 0; d < DIAS; d++) {
+      const otono = d / DIAS;
+      const sol = 1 - 0.2 * otono, noche = 9.6 + 3.9 * otono;
+      const nubes = cielo[f.zona][d] * 0.8 + azar() * 0.2;
+      const entra = placa * sol * (1.05 - 0.78 * nubes);
+      const sale = lampara * noche + 0.35 + azar() * 0.12;
+      carga = Math.min(1, Math.max(0.06, carga + (entra - sale) / (gasto * 26)));
+      f.captada.push(entra);
+      f.consumida.push(sale);
+      f.niebla.push(Math.max(0, (bruma[d] - 0.52) * 21));
+      const averia = azar() < 0.012 + 0.03 * nubes * nubes;
+      if (averia) { const r = azar(); f.averias.push({ d, causa: CAUSAS[PESOS.findIndex((p) => r < p)] }); }
+      f.oscuro.push(averia ? 0.4 + azar() * 3.2 : 0);
+    }
+    f.bateria = Math.round(carga * 100);
+  }
+  const mudo = FAROS.find((f) => f.nombre === 'Islote Mudo');
+  mudo.oscuro[DIAS - 2] = 8;
+  mudo.oscuro[DIAS - 1] = 13;
+  mudo.averias.push({ d: DIAS - 2, causa: 'Lámpara' });
+  mudo.bateria = 9;
+  FAROS.find((f) => f.nombre === 'Peña Cuervo').bateria = 27;
+  FAROS.find((f) => f.nombre === 'Cabo Sorna').bateria = 33;
+
+  const ESTADOS = [
+    { texto: 'En servicio', color: 'var(--bien)', signo: 'M4.5 8.2 7 10.7l4.5-5' },
+    { texto: 'Vigilar', color: 'var(--aviso)', signo: 'M8 4.5v4.2M8 11.2v.3' },
+    { texto: 'Apagado', color: 'var(--grave)', signo: 'm5.3 5.3 5.4 5.4M10.7 5.3l-5.4 5.4' },
+  ];
+  for (const f of FAROS) f.gravedad = f.nombre === 'Islote Mudo' ? 2 : f.bateria < 35 ? 1 : 0;
+
+  // ============================================================ utilidades
+  const $ = (id) => document.getElementById(id);
+  const suma = (a) => a.reduce((x, y) => x + y, 0);
+  const num = (v, dec = 0) => {
+    const [ent, fr] = Math.abs(v).toFixed(dec).split('.');
+    const miles = ent.length > 4 ? ent.replace(/\B(?=(\d{3})+$)/g, '\u202f') : ent;
+    return (v < 0 ? '−' : '') + miles + (fr ? ',' + fr : '');
+  };
+  const fecha = (d, conAno) => { const f = new Date(FIN - (DIAS - 1 - d) * DIA); return `${f.getUTCDate()} ${MESES[f.getUTCMonth()]}` + (conAno ? ` ${f.getUTCFullYear()}` : ''); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const crear = (nombre, atributos = {}, ...hijos) => {
+    const svg = /^(svg|g|path|rect|circle|line|text|title)$/.test(nombre);
+    const e = svg ? document.createElementNS(NS, nombre) : document.createElement(nombre);
+    for (const [k, v] of Object.entries(atributos)) if (v != null) e.setAttribute(k, v);
+    e.append(...hijos);
+    return e;
+  };
+  // Escalones redondos para un eje que empieza en cero.
+  const escalones = (max, n) => {
+    const bruto = max / n, base = 10 ** Math.floor(Math.log10(bruto));
+    const paso = [1, 2, 2.5, 5, 10].map((m) => m * base).find((p) => p >= bruto);
+    return Array.from({ length: Math.ceil(max / paso) + 1 }, (_, i) => i * paso);
+  };
+  const tablaDe = (cabeza, filas) => crear('table', {},
+    crear('thead', {}, crear('tr', {}, ...cabeza.map((c) => crear('th', { scope: 'col' }, c)))),
+    crear('tbody', {}, ...filas.map((fila) => crear('tr', {}, ...fila.map((c) => crear('td', {}, String(c)))))));
+  const globo = (caja) => {
+    const g = crear('div', { class: 'globo', role: 'status' });
+    caja.append(g);
+    return {
+      poner(x, y, titulo, filas) {
+        g.replaceChildren(crear('span', {}, titulo), ...filas.map(([color, valor, nombre]) => {
+          const fila = crear('div');
+          if (color) fila.append(crear('i', { style: `color: ${color}` }));
+          fila.append(crear('b', {}, valor), ' ', crear('span', {}, nombre));
+          return fila;
+        }));
+        const ancho = g.offsetWidth;
+        const izq = x + 14 + ancho > caja.clientWidth ? x - 14 - ancho : x + 14;
+        g.style.transform = `translate(${Math.max(0, Math.round(izq))}px, ${Math.round(y)}px)`;
+        g.classList.add('visible');
+      },
+      quitar() { g.classList.remove('visible'); },
+    };
+  };
+
+  // ============================================================ minigráfica en canvas
+  const minigrafica = (lienzo, valores, { base = false } = {}) => {
+    const w = lienzo.clientWidth || 96, h = lienzo.clientHeight || 22, k = window.devicePixelRatio || 1;
+    lienzo.width = Math.round(w * k);
+    lienzo.height = Math.round(h * k);
+    const c = lienzo.getContext('2d');
+    c.scale(k, k);
+    c.clearRect(0, 0, w, h);
+    const min = Math.min(...valores, base ? 0 : Infinity), max = Math.max(...valores, base ? 0 : -Infinity), alto = max - min || 1;
+    const px = (i) => 2 + i * (w - 8) / (valores.length - 1), py = (v) => h - 4 - (v - min) / alto * (h - 8);
+    if (base) {
+      c.strokeStyle = '#c2c2c2';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(0, Math.round(py(0)) + 0.5);
+      c.lineTo(w, Math.round(py(0)) + 0.5);
+      c.stroke();
+    }
+    c.strokeStyle = '#8b98a3';
+    c.lineWidth = 1.5;
+    c.lineJoin = c.lineCap = 'round';
+    c.beginPath();
+    valores.forEach((v, i) => (i ? c.lineTo(px(i), py(v)) : c.moveTo(px(i), py(v))));
+    c.stroke();
+    c.fillStyle = '#257de0';
+    c.beginPath();
+    c.arc(px(valores.length - 1), py(valores.at(-1)), 3, 0, Math.PI * 2);
+    c.fill();
+  };
+  // Resume una serie en doce puntos.
+  const doce = (serie) => { const n = Math.min(12, serie.length); return Array.from({ length: n }, (_, i) => { const t = serie.slice(Math.floor(i * serie.length / n), Math.floor((i + 1) * serie.length / n)); return suma(t) / t.length; }); };
+
+  // ============================================================ gráficas en SVG
+  const dibujarLineas = (dias, captada, consumida) => {
+    const caja = $('g-lineas'), W = Math.max(280, caja.clientWidth), H = 262;
+    const estrecha = W < 520, m = { a: 10, d: estrecha ? 12 : 118, b: 26, i: 34 };
+    const marcas = escalones(Math.max(...captada, ...consumida), 4), tope = marcas.at(-1);
+    const x = (i) => m.i + i * (W - m.i - m.d) / (dias.length - 1), y = (v) => H - m.b - v / tope * (H - m.a - m.b);
+    const trazo = (s) => s.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+    const svg = crear('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: 'img', 'aria-label': 'Energía captada y consumida cada día. Con las flechas se recorren los días.' });
+    for (const v of marcas) svg.append(crear('line', { x1: m.i, x2: W - m.d, y1: y(v), y2: y(v), stroke: v ? 'var(--rejilla)' : 'var(--eje)' }), crear('text', { x: m.i - 8, y: y(v) + 4, 'text-anchor': 'end' }, num(v)));
+    const cada = Math.max(1, Math.ceil(dias.length / (estrecha ? 3 : 6)));
+    for (let i = dias.length - 1; i >= 0; i -= cada) if (x(i) > m.i + 14) svg.append(crear('text', { x: x(i), y: H - 6, 'text-anchor': i === dias.length - 1 && estrecha ? 'end' : 'middle' }, fecha(dias[i])));
+    const series = [['var(--serie-1)', captada, 'Captada'], ['var(--serie-2)', consumida, 'Consumida']];
+    for (const [color, s] of series) svg.append(crear('path', { d: trazo(s), fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    const u = dias.length - 1, finales = series.map(([color, s, nombre]) => ({ color, nombre, v: s[u], y: y(s[u]) })).sort((a, b) => a.y - b.y);
+    if (!estrecha) {
+      const junto = 30 - (finales[1].y - finales[0].y);
+      if (junto > 0) { finales[0].ty = finales[0].y - junto / 2; finales[1].ty = finales[1].y + junto / 2; }
+    }
+    for (const f of finales) {
+      const ty = f.ty ?? f.y;
+      if (!estrecha) {
+        if (f.ty) svg.append(crear('path', { d: `M${x(u) + 6} ${f.y}L${x(u) + 14} ${ty}`, stroke: 'var(--eje)', fill: 'none' }));
+        svg.append(crear('text', { x: x(u) + 18, y: ty - 1, class: 'fuerte' }, `${num(f.v)} kWh`), crear('text', { x: x(u) + 18, y: ty + 13 }, f.nombre.toLowerCase()));
+      }
+      svg.append(crear('circle', { cx: x(u), cy: f.y, r: 4, fill: f.color, stroke: 'var(--superficie)', 'stroke-width': 2 }));
+    }
+    const cruz = crear('g', { visibility: 'hidden' }, crear('line', { y1: m.a, y2: H - m.b, stroke: '#8b98a3' }), ...series.map(([color]) => crear('circle', { r: 4.5, fill: color, stroke: 'var(--superficie)', 'stroke-width': 2 })));
+    svg.append(cruz, crear('rect', { x: m.i, y: 0, width: W - m.i - m.d + 6, height: H - m.b, fill: 'transparent' }));
+    caja.replaceChildren(svg);
+    const g = globo(caja);
+    let actual = u;
+    const senalar = (i) => {
+      actual = Math.min(u, Math.max(0, i));
+      const [linea, ...puntos] = cruz.children;
+      linea.setAttribute('x1', x(actual)); linea.setAttribute('x2', x(actual));
+      puntos.forEach((p, k) => { p.setAttribute('cx', x(actual)); p.setAttribute('cy', y(series[k][1][actual])); });
+      cruz.setAttribute('visibility', 'visible');
+      g.poner(x(actual), 8, fecha(dias[actual], true), series.map(([color, s, nombre]) => [color, `${num(s[actual], 1)} kWh`, nombre.toLowerCase()]));
+    };
+    const soltar = () => { cruz.setAttribute('visibility', 'hidden'); g.quitar(); };
+    svg.addEventListener('pointermove', (ev) => { const r = svg.getBoundingClientRect(); senalar(Math.round(((ev.clientX - r.left) * W / r.width - m.i) / (W - m.i - m.d) * u)); });
+    svg.addEventListener('pointerleave', soltar);
+    svg.addEventListener('blur', soltar);
+    svg.addEventListener('focus', () => { if (svg.matches(':focus-visible')) senalar(actual); });
+    svg.addEventListener('keydown', (ev) => { const p = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (p) { ev.preventDefault(); senalar(actual + p); } });
+    $('t-lineas').querySelector('.datos').replaceChildren(tablaDe(['Día', 'Captada (kWh)', 'Consumida (kWh)'], dias.map((d, i) => [fecha(d, true), num(captada[i], 1), num(consumida[i], 1)]).reverse()));
+  };
+
+  const dibujarCausas = (averias) => {
+    const caja = $('g-causas'), W = Math.max(220, caja.clientWidth), total = averias.length;
+    const filas = CAUSAS.map((causa) => [causa, averias.filter((a) => a.causa === causa).length]).sort((a, b) => b[1] - a[1] || CAUSAS.indexOf(a[0]) - CAUSAS.indexOf(b[0]));
+    const alto = 42, H = filas.length * alto + 4, max = Math.max(1, filas[0][1]), largo = W - 34;
+    const svg = crear('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Averías por causa: ' + filas.map(([c, n]) => `${c}, ${n}`).join('; ') });
+    caja.replaceChildren(svg);
+    const g = globo(caja);
+    filas.forEach(([causa, n], i) => {
+      const y0 = i * alto, w = n / max * largo, r = Math.min(4, w);
+      const barra = crear('path', { d: `M1 ${y0 + 19}h${Math.max(0, w - r)}q${r} 0 ${r} ${r}v${14 - 2 * r}q0 ${r} ${-r} ${r}h${-Math.max(0, w - r)}z`, fill: 'var(--serie-1)' });
+      const zona = crear('rect', { x: 0, y: y0, width: W, height: alto, fill: 'transparent' });
+      zona.addEventListener('pointermove', () => { barra.setAttribute('fill', '#2370cd'); g.poner(Math.min(w, W * 0.4), y0 - 10, causa, [[null, `${num(total ? n / total * 100 : 0)} %`, 'del total']]); });
+      zona.addEventListener('pointerleave', () => { barra.setAttribute('fill', 'var(--serie-1)'); g.quitar(); });
+      svg.append(crear('text', { x: 0, y: y0 + 13 }, causa), barra, crear('line', { x1: 0.5, x2: 0.5, y1: y0 + 17, y2: y0 + 35, stroke: 'var(--eje)' }), crear('text', { x: w + 8, y: y0 + 31, class: 'fuerte' }, String(n)), zona);
+    });
+    $('t-causas').querySelector('.datos').replaceChildren(tablaDe(['Causa', 'Averías'], filas));
+  };
+
+  const RAMPA = ['#eaf3fe', '#cce3fd', '#b6d5f8', '#9dc8f7', '#84b9f3', '#6aabf1', '#519ced', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+  const dibujarNiebla = (faros) => {
+    const caja = $('g-niebla'), W = Math.max(280, caja.clientWidth), semanas = 13, izq = 104, fila = 19;
+    const H = faros.length * fila + 22, ancho = (W - izq) / semanas;
+    const horas = faros.map((f) => Array.from({ length: semanas }, (_, s) => suma(f.niebla.slice(Math.max(0, DIAS - (semanas - s) * 7), DIAS - (semanas - 1 - s) * 7))));
+    const max = Math.max(...horas.flat());
+    const svg = crear('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Horas de niebla de cada faro en las últimas trece semanas' });
+    caja.replaceChildren(svg);
+    const g = globo(caja), dia = (s) => Math.max(0, DIAS - (semanas - s) * 7);
+    faros.forEach((f, i) => {
+      svg.append(crear('text', { x: 0, y: i * fila + 13 }, f.nombre));
+      horas[i].forEach((h, s) => {
+        const celda = crear('rect', { x: (izq + s * ancho + 1).toFixed(2), y: i * fila + 1, width: (ancho - 2).toFixed(2), height: fila - 2, rx: 2, fill: RAMPA[Math.round(h / max * (RAMPA.length - 1))] });
+        celda.addEventListener('pointermove', () => { celda.setAttribute('stroke', '#191919'); g.poner(izq + s * ancho, Math.max(0, i * fila - 46), `${f.nombre}, semana del ${fecha(dia(s))}`, [[null, `${num(h)} h`, 'de niebla']]); });
+        celda.addEventListener('pointerleave', () => { celda.removeAttribute('stroke'); g.quitar(); });
+        svg.append(celda);
+      });
+    });
+    for (let s = 0; s < semanas; s += 4) {
+      const ultima = s === semanas - 1;
+      svg.append(crear('text', { x: ultima ? W - 1 : izq + s * ancho + 1, y: H - 5, 'text-anchor': ultima ? 'end' : 'start' }, fecha(dia(s))));
+    }
+    $('tope-niebla').textContent = `${num(max)} h`;
+    $('t-niebla').querySelector('.datos').replaceChildren(tablaDe(['Faro', ...Array.from({ length: semanas }, (_, s) => fecha(dia(s)))], faros.map((f, i) => [f.nombre, ...horas[i].map((h) => num(h))])));
+  };
+
+  // ============================================================ tabla ordenable
+  const orden = { clave: 'nombre', sentido: 1 };
+  const dibujarTabla = (faros) => {
+    const comparar = (a, b) => typeof a === 'string' ? (a < b ? -1 : a > b ? 1 : 0) : a - b;
+    const simple = (t) => typeof t === 'string' ? t.normalize('NFD').toLowerCase() : t;
+    const filas = [...faros].sort((a, b) => orden.sentido * comparar(simple(a[orden.clave]), simple(b[orden.clave])) || comparar(simple(a.nombre), simple(b.nombre)));
+    const lienzos = [];
+    document.querySelector('#faros tbody').replaceChildren(...filas.map((f) => {
+      const e = ESTADOS[f.gravedad], nivel = f.bateria < 15 ? ' critica' : f.bateria < 35 ? ' baja' : '';
+      const lienzo = crear('canvas', { role: 'img', 'aria-label': `Saldo medio: ${num(f.saldo, 1)} kWh al día` });
+      lienzos.push([lienzo, f]);
+      return crear('tr', {},
+        crear('td', {}, crear('b', {}, f.nombre)), crear('td', {}, f.zona), crear('td', {}, crear('code', {}, f.luz)), crear('td', { class: 'n' }, `${f.alcance} M`),
+        crear('td', {}, crear('span', { class: 'carga' + nivel, style: `--v: ${f.bateria}%` }, crear('i'), `${f.bateria} %`)),
+        crear('td', {}, lienzo), crear('td', { class: 'n' }, `${num(f.disponibilidad, 2)} %`),
+        crear('td', {}, crear('span', { class: 'estado' }, crear('svg', { width: 16, height: 16, viewBox: '0 0 16 16', 'aria-hidden': 'true' },
+          crear('circle', { cx: 8, cy: 8, r: 8, fill: e.color }), crear('path', { d: e.signo, fill: 'none', stroke: f.gravedad === 1 ? '#191919' : '#fff', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })), e.texto)));
+    }));
+    for (const [lienzo, f] of lienzos) minigrafica(lienzo, f.saldos, { base: true });
+    for (const th of document.querySelectorAll('#faros th')) {
+      if (th.dataset.clave === orden.clave) th.setAttribute('aria-sort', orden.sentido > 0 ? 'ascending' : 'descending');
+      else th.removeAttribute('aria-sort');
+    }
+  };
+
+  // ============================================================ todo junto
+  let visibles = [];
+  const pintar = () => {
+    const datos = new FormData($('mandos')), n = Number(datos.get('dias')), zona = datos.get('zona');
+    const faros = FAROS.filter((f) => !zona || f.zona === zona);
+    const desde = DIAS - n, dias = Array.from({ length: n }, (_, i) => desde + i);
+    const porDia = (campo, a, b) => Array.from({ length: b - a }, (_, i) => suma(faros.map((f) => f[campo][a + i])));
+    const captada = porDia('captada', desde, DIAS), consumida = porDia('consumida', desde, DIAS);
+    const averias = faros.flatMap((f) => f.averias.filter((a) => a.d >= desde));
+    const horasNoche = faros.length * n * 12, oscuro = suma(porDia('oscuro', desde, DIAS));
+
+    visibles = faros.map((f) => ({
+      ...f,
+      disponibilidad: 100 - suma(f.oscuro.slice(desde)) / (n * 12) * 100,
+      saldos: doce(f.captada.slice(desde).map((v, i) => v - f.consumida[desde + i])),
+      saldo: suma(f.captada.slice(desde).map((v, i) => v - f.consumida[desde + i])) / n,
+    }));
+
+    const comparado = (el, ahora, antes, subirEsBueno) => {
+      if (desde < n) { el.textContent = 'sin período anterior'; return; }
+      const cambio = antes ? (ahora - antes) / antes * 100 : 0;
+      const mejor = cambio === 0 || (cambio > 0) === subirEsBueno;
+      el.replaceChildren(crear('span', { class: 'delta ' + (mejor ? 'mejor' : 'peor') }, `${cambio >= 0 ? '▲' : '▼'} ${num(Math.abs(cambio))} %`), ` que los ${n} días previos`);
+    };
+    $('v-disp').replaceChildren(num(100 - oscuro / horasNoche * 100, 1), crear('small', {}, ' %'));
+    $('p-disp').textContent = `${num(oscuro)} horas a oscuras de ${num(horasNoche)} horas de noche`;
+    const apagados = faros.filter((f) => f.gravedad === 2);
+    $('v-luces').replaceChildren(String(faros.length - apagados.length), crear('small', {}, ` de ${faros.length}`));
+    $('p-luces').textContent = apagados.length ? `${apagados[0].nombre}, apagado desde el ${fecha(DIAS - 2)}` : 'Todos encendidos';
+    $('v-energia').replaceChildren(num(suma(captada)), crear('small', {}, ' kWh'));
+    $('v-averias').textContent = String(averias.length);
+    comparado($('p-energia'), suma(captada), desde >= n ? suma(porDia('captada', desde - n, desde)) : 0, true);
+    comparado($('p-averias'), averias.length, faros.flatMap((f) => f.averias.filter((a) => a.d >= desde - n && a.d < desde)).length, false);
+    minigrafica($('c-energia'), doce(captada));
+    minigrafica($('c-averias'), doce(dias.map((d) => averias.filter((a) => a.d === d).length)), { base: true });
+
+    dibujarLineas(dias, captada, consumida);
+    dibujarCausas(averias);
+    dibujarTabla(visibles);
+    dibujarNiebla(faros);
+  };
+
+  $('mandos').addEventListener('change', pintar);
+  $('mandos').addEventListener('submit', (ev) => ev.preventDefault());
+  document.querySelector('#faros thead').addEventListener('click', (ev) => {
+    const th = ev.target.closest('th');
+    if (!th) return;
+    const { clave } = th.dataset;
+    orden.sentido = orden.clave === clave ? -orden.sentido : 1;
+    orden.clave = clave;
+    dibujarTabla(visibles);
+  });
+  for (const boton of document.querySelectorAll('.titulo button')) {
+    boton.addEventListener('click', () => {
+      const enTabla = boton.closest('.tarjeta').classList.toggle('en-tabla');
+      boton.textContent = enTabla ? 'Ver gráfica' : 'Ver tabla';
+      if (!enTabla) pintar();
+    });
+  }
+  let ancho = innerWidth, espera;
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintar, 120); });
+  pintar();
+})();
+</script>
+</body>
+</html>

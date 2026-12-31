@@ -1,0 +1,12 @@
+[currency]
+STN	Db|Db||dobras de São Tomé e Príncipe|dobra de São Tomé e Príncipe
+[metazone]
+Azores	Hora __dos Açores|padrão |de verão 
+Europe_Central	Hora __da Europa Central|padrão |de verão 
+Europe_Eastern	Hora __da Europa Oriental|padrão |de verão 
+Europe_Western	Hora __da Europa Ocidental|padrão |de verão 
+[place]
+clock	H
+plural	it
+region	ST
+week	2|1

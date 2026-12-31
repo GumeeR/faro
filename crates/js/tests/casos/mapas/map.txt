@@ -1,0 +1,27 @@
+nan cero cero texto nulo indefinido indefinido grande undefined 6
+[ false, false, false, false, false, false ] true
+true true false false true
+objeto undefined función Map(3) { {} => 'objeto', [Function: f] => 'función', {} => 'otro' }
+sin new ! TypeError: Constructor Map requires 'new'
+no iterable ! TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+elementos que no son pares ! TypeError: Iterator value 1 is not an entry object
+pares cortos Map(2) { 1 => undefined, undefined => undefined }
+null y undefined 0
+de otro mapa Map(1) { 1 => 2 }
+receptor equivocado ! TypeError: Method Map.prototype.get called on incompatible receiver #<Set>
+size sin mapa ! TypeError: Method get Map.prototype.size called on incompatible receiver #<Map>
+set sobrescrito Loud(2) [Map] { 'a' => '1!', 'b' => '2!' }
+set que no es función ! TypeError: '1' returned for property 'set' of object '#<Bad>' is not a function
+el iterador se cierra si falla 1Iterator value 1 is not an entry object
+1,3,4,1 [ [ 3, 'c' ], [ 4, 'd' ], [ 1, 'de nuevo' ] ]
+a,1,2,esto,b,2,2,esto,c,3,2,esto
+forEach sin función ! TypeError: number 1 is not a function
+{ value: 9, done: false } { value: undefined, done: true } { value: undefined, done: true }
+{ value: undefined, done: true } { value: undefined, done: true } [object Map Iterator] true
+next ajeno ! TypeError: Method Map Iterator.prototype.next called on incompatible receiver [object Set Iterator]
+true 0 Map(1) { 1 => { a: [ 1, [Object] ] } }
+Map(2) { 'impar' => [ 1, 3, 5 ], 'par' => [ 2, 4 ] } [ 'a', 'a' ]
+groupBy con claves raras false:2,false:2
+getOrInsert 1,6,c!,1,3
+10000 100000000 1 undefined k1,k3,k5
+Sub(1) [Map] { 1 => 2, extra: 1 } true [object Map]

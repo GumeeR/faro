@@ -1,0 +1,42 @@
+función → RangeError: Maximum call stack size exceeded 2,4,6
+mutua → RangeError: Maximum call stack size exceeded 2,4,6
+método → RangeError: Maximum call stack size exceeded 2,4,6
+get → RangeError: Maximum call stack size exceeded 2,4,6
+set → RangeError: Maximum call stack size exceeded 2,4,6
+constructor → RangeError: Maximum call stack size exceeded 2,4,6
+super → RangeError: Maximum call stack size exceeded 2,4,6
+campo → RangeError: Maximum call stack size exceeded 2,4,6
+toString → RangeError: Maximum call stack size exceeded 2,4,6
+valueOf → RangeError: Maximum call stack size exceeded 2,4,6
+toPrimitive → RangeError: Maximum call stack size exceeded 2,4,6
+por defecto → RangeError: Maximum call stack size exceeded 2,4,6
+desestructurar → RangeError: Maximum call stack size exceeded 2,4,6
+generadora → RangeError: Maximum call stack size exceeded 2,4,6
+apply → RangeError: Maximum call stack size exceeded 2,4,6
+call → RangeError: Maximum call stack size exceeded 2,4,6
+bind → RangeError: Maximum call stack size exceeded 2,4,6
+Reflect → RangeError: Maximum call stack size exceeded 2,4,6
+map → RangeError: Maximum call stack size exceeded 2,4,6
+sort → RangeError: Maximum call stack size exceeded 2,4,6
+reduce → RangeError: Maximum call stack size exceeded 2,4,6
+forEach de Map → RangeError: Maximum call stack size exceeded 2,4,6
+replace → RangeError: Maximum call stack size exceeded 2,4,6
+Array.from → RangeError: Maximum call stack size exceeded 2,4,6
+proxy get → RangeError: Maximum call stack size exceeded 2,4,6
+proxy como prototipo de sí mismo → undefined 2,4,6
+proxy en su cadena → RangeError: Maximum call stack size exceeded 2,4,6
+hasInstance → RangeError: Maximum call stack size exceeded 2,4,6
+iterador → RangeError: Maximum call stack size exceeded 2,4,6
+JSON.parse → RangeError: Maximum call stack size exceeded 2,4,6
+eval → RangeError: Maximum call stack size exceeded 2,4,6
+eval directo → RangeError: Maximum call stack size exceeded 2,4,6
+new Function → RangeError: Maximum call stack size exceeded 2,4,6
+defineProperty → RangeError: Maximum call stack size exceeded 2,4,6
+getter en desestructuración → RangeError: Maximum call stack size exceeded 2,4,6
+captura y sigue → number 2,4,6
+captura en cada nivel → string 2,4,6
+finally en cada nivel → number 2,4,6
+toString de un array anidado → number 2,4,6
+join de arrays muy hondos → RangeError: Maximum call stack size exceeded 2,4,6
+flat sin fondo → RangeError: Maximum call stack size exceeded 2,4,6
+hondo

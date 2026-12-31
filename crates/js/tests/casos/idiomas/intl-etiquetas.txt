@@ -1,0 +1,144 @@
+Intl.getCanonicalLocales() → []
+Intl.getCanonicalLocales('ES-co') → ["es-CO"]
+Intl.getCanonicalLocales(['es', 'ES', 'en-us', 'iw']) → ["es","en-US","he"]
+Intl.getCanonicalLocales(['es-u-nu-latn-ca-gregory']) → ["es-u-ca-gregory-nu-latn"]
+Intl.getCanonicalLocales(new L('de-u-kn')) → ["de-u-kn"]
+Intl.getCanonicalLocales([new L('de'), 'fr', new String('it')]) → ["de","fr","it"]
+Intl.getCanonicalLocales(null) → TypeError: Cannot convert undefined or null to object
+Intl.getCanonicalLocales(5) → []
+Intl.getCanonicalLocales([5]) → TypeError: Language ID should be string or object.
+Intl.getCanonicalLocales(['es', undefined]) → TypeError: Language ID should be string or object.
+Intl.getCanonicalLocales([, 'es']) → ["es"]
+Intl.getCanonicalLocales('') → RangeError: Invalid language tag: 
+Intl.getCanonicalLocales('es_CO') → RangeError: Invalid language tag: es_CO
+Intl.getCanonicalLocales({ length: 2, 1: 'pt-br' }) → ["pt-BR"]
+Intl.getCanonicalLocales([Symbol()]) → TypeError: Language ID should be string or object.
+Intl.getCanonicalLocales(true) → []
+Intl.getCanonicalLocales({ length: 1, 0: { toString: () => 'fr' } }) → ["fr"]
+Intl.getCanonicalLocales([{}]) → RangeError: Invalid language tag: [object Object]
+Intl.getCanonicalLocales([null]) → TypeError: Language ID should be string or object.
+Intl.NumberFormat.supportedLocalesOf(['es-CO', 'de-u-co-phonebk', 'xx', 'zz-Latn']) → ["es-CO","de-u-co-phonebk"]
+Intl.Segmenter.supportedLocalesOf('en-GB', { localeMatcher: 'lookup' }) → ["en-GB"]
+Intl.PluralRules.supportedLocalesOf() → []
+Intl.supportedValuesOf('nada') → RangeError: Invalid key : nada
+Intl.supportedValuesOf() → RangeError: Invalid key : undefined
+Intl.supportedValuesOf('unit').length → 45
+Intl.supportedValuesOf('currency').length → 162
+Intl.supportedValuesOf('numberingSystem').length → 78
+Intl.supportedValuesOf('unit').join() → acre,bit,byte,celsius,centimeter,day,degree,fahrenheit,fluid-ounce,foot,gallon,gigabit,gigabyte,gram,hectare,hour,inch,kilobit,kilobyte,kilogram,kilometer,liter,megabit,megabyte,meter,microsecond,mile,mile-scandinavian,milliliter,millimeter,millisecond,minute,month,nanosecond,ounce,percent,petabyte,pound,second,stone,terabit,terabyte,week,yard,year
+new L() → TypeError: First argument to Intl.Locale constructor can't be empty or missing
+new L('') → RangeError: First argument to Intl.Locale constructor can't be empty or missing
+new L(5) → TypeError: First argument to Intl.Locale constructor can't be empty or missing
+new L(null) → TypeError: First argument to Intl.Locale constructor can't be empty or missing
+new L('x_y') → RangeError: Incorrect locale information provided
+new L('es', null) → TypeError: Intl.Locale called on null or undefined
+new L('', null) → TypeError: Intl.Locale called on null or undefined
+new L('es', 'hola') → es
+new L({ toString: () => 'pt-br' }) → pt-BR
+new L(['en']) → en
+new L({}) → RangeError: Incorrect locale information provided
+new L('es', { language: 'en' }) → en
+new L('es-ES', { region: 'co', script: 'LATN' }) → es-Latn-CO
+new L('es', { region: '419' }) → es-419
+new L('iw') → he
+new L('es', { language: 'iw' }) → he
+new L('es-ES-u-ca-buddhist', { calendar: 'islamicc' }) → es-ES-u-ca-islamic-civil
+new L('es', { calendar: 'gregory', collation: 'phonebk', hourCycle: 'h11', caseFirst: 'upper', numeric: true, numberingSystem: 'arab', firstDayOfWeek: 'wed' }) → es-u-ca-gregory-co-phonebk-fw-wed-hc-h11-kf-upper-kn-nu-arab
+new L('es', { numeric: false }) → es-u-kn-false
+new L('es', { numeric: 'x', caseFirst: 'false' }) → es-u-kf-false-kn
+new L('es', { firstDayOfWeek: 7 }) → es-u-fw-sun
+new L('es', { firstDayOfWeek: 0 }) → es-u-fw-sun
+new L('es', { firstDayOfWeek: 8 }) → RangeError: Incorrect locale information provided
+new L('es', { firstDayOfWeek: 'MON' }) → es-u-fw-mon
+new L('es', { firstDayOfWeek: true }) → es-u-fw
+new L('es', { firstDayOfWeek: 'abcd-efgh' }) → es-u-fw-abcd-efgh
+new L('es', { calendar: '' }) → RangeError: Incorrect locale information provided
+new L('es', { calendar: 'ab' }) → RangeError: Incorrect locale information provided
+new L('es', { language: 'root' }) → RangeError: Incorrect locale information provided
+new L('es', { language: 'es-CO' }) → RangeError: Incorrect locale information provided
+new L('es-t-en-x-hola', { region: 'MX' }) → es-MX-t-en-x-hola
+new L(new L('es-CO'), { numeric: true }) → es-CO-u-kn
+new L('sl-rozaj-u-kn', { script: 'Latn' }) → sl-Latn-rozaj-u-kn
+new L('und', { region: 'CO' }) → und-CO
+es es language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+es-CO es-CO language="es" script=undefined region="CO" baseName="es-CO" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+zh-Hant-TW-u-co-stroke-nu-hanidec zh-Hant-TW-u-co-stroke-nu-hanidec language="zh" script="Hant" region="TW" baseName="zh-Hant-TW" calendar=undefined caseFirst=undefined collation="stroke" firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem="hanidec"
+es-u-ca es-u-ca language="es" script=undefined region=undefined baseName="es" calendar="true" caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+es-u-kf es-u-kf language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst="" collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+es-u-kf-lower es-u-kf-lower language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst="lower" collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+es-u-kn es-u-kn language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=true numberingSystem=undefined
+es-u-kn-false es-u-kn-false language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+es-u-kn-true es-u-kn language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=true numberingSystem=undefined
+es-u-fw-tue es-u-fw-tue language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek="tue" hourCycle=undefined numeric=false numberingSystem=undefined
+es-u-fw es-u-fw language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek="true" hourCycle=undefined numeric=false numberingSystem=undefined
+es-u-hc-h23 es-u-hc-h23 language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle="h23" numeric=false numberingSystem=undefined
+es-u-nu es-u-nu language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem="true"
+es-u-co es-u-co language="es" script=undefined region=undefined baseName="es" calendar=undefined caseFirst=undefined collation="true" firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+es-valencia-u-attr-ca-gregory es-valencia-u-attr-ca-gregory language="es" script=undefined region=undefined baseName="es-valencia" calendar="gregory" caseFirst=undefined collation=undefined firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+de-DE-u-co-phonebk-x-yo de-DE-u-co-phonebk-x-yo language="de" script=undefined region="DE" baseName="de-DE" calendar=undefined caseFirst=undefined collation="phonebk" firstDayOfWeek=undefined hourCycle=undefined numeric=false numberingSystem=undefined
+es es-Latn-ES es [["gregory"],["emoji","eor","trad"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+undefined undefined
+es-CO es-Latn-CO es-CO [["gregory"],["emoji","eor","trad"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+["America/Bogota"] 1
+es-US es-Latn-US es-US [["gregory"],["emoji","eor","trad"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+["America/Adak","America/Anchorage","America/Boise","America/Chicago"] 29
+en en-Latn-US en [["gregory"],["emoji","eor"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+undefined undefined
+en-GB en-Latn-GB en-GB [["gregory"],["emoji","eor"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+["Europe/London"] 1
+en-AU en-Latn-AU en-AU [["gregory"],["emoji","eor"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+["Antarctica/Macquarie","Australia/Adelaide","Australia/Brisbane","Australia/Broken_Hill"] 12
+fr-CA fr-Latn-CA fr-CA [["gregory"],["emoji","eor"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+["America/Blanc-Sablon","America/Cambridge_Bay","America/Coral_Harbour","America/Creston"] 23
+ar-EG ar-Arab-EG ar [["gregory","coptic","islamic","islamic-civil","islamic-tbla"],["compat","emoji","eor"],["h12"],["arab"],{"direction":"rtl"},{"firstDay":6,"weekend":[5,6]}]
+["Africa/Cairo"] 1
+he he-Hebr-IL he [["gregory","hebrew","islamic","islamic-civil","islamic-tbla"],["emoji","eor"],["h23"],["latn"],{"direction":"rtl"},{"firstDay":7,"weekend":[5,6]}]
+undefined undefined
+ja ja-Jpan-JP ja [["gregory","japanese"],["emoji","eor","unihan"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+undefined undefined
+fa-IR fa-Arab-IR fa [["persian","gregory","islamic","islamic-civil","islamic-tbla"],["emoji","eor"],["h23"],["arabext"],{"direction":"rtl"},{"firstDay":6,"weekend":[5]}]
+["Asia/Tehran"] 1
+hi-IN hi-Deva-IN hi [["gregory","indian"],["emoji","eor"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[7]}]
+["Asia/Calcutta"] 1
+zh-TW zh-Hant-TW zh-TW [["gregory","roc","chinese"],["emoji","eor","pinyin","stroke","unihan","zhuyin"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+["Asia/Taipei"] 1
+th th-Thai-TH th [["buddhist","gregory"],["emoji","eor"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+undefined undefined
+pt-BR pt-Latn-BR pt [["gregory"],["emoji","eor"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+["America/Araguaina","America/Bahia","America/Belem","America/Boa_Vista"] 16
+de-CH de-Latn-CH de-CH [["gregory"],["emoji","eor","phonebk"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+["Europe/Zurich"] 1
+ur ur-Arab-PK ur [["gregory","islamic","islamic-civil","islamic-tbla"],["emoji","eor"],["h12"],["latn"],{"direction":"rtl"},{"firstDay":7,"weekend":[6,7]}]
+undefined undefined
+az-Arab az-Arab-IR az-IR [["persian","gregory","islamic","islamic-civil","islamic-tbla"],["emoji","eor"],["h23"],["latn"],{"direction":"rtl"},{"firstDay":6,"weekend":[5]}]
+undefined undefined
+es-419 es-Latn-419 es-419 [["gregory"],["emoji","eor","trad"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+[] 0
+es-ZZ es-Latn-ES es [["gregory"],["emoji","eor","trad"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+[] 0
+es-u-ca-buddhist-co-emoji-hc-h11-nu-thai-fw-fri es-Latn-ES-u-ca-buddhist-co-emoji-fw-fri-hc-h11-nu-thai es-u-ca-buddhist-co-emoji-fw-fri-hc-h11-nu-thai [["buddhist"],["emoji"],["h11"],["thai"],{"direction":"ltr"},{"firstDay":5,"weekend":[6,7]}]
+undefined undefined
+es-u-ca-nu-hc-co es-Latn-ES-u-ca-co-hc-nu es-u-ca-co-hc-nu [["yes"],["yes"],["yes"],["yes"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+undefined undefined
+en-US-u-rg-gbzzzz en-Latn-US-u-rg-gbzzzz en-u-rg-gbzzzz [["gregory"],["emoji","eor"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+["America/Adak","America/Anchorage","America/Boise","America/Chicago"] 29
+en-u-rg-419zzzz en-Latn-US-u-rg-419zzzz en-u-rg-419zzzz [["gregory"],["emoji","eor"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+undefined undefined
+en-u-sd-gbeng en-Latn-US-u-sd-gbeng en-u-sd-gbeng [["gregory"],["emoji","eor"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+undefined undefined
+en-GB-u-sd-usca en-Latn-GB-u-sd-usca en-GB-u-sd-usca [["gregory"],["emoji","eor"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+["Europe/London"] 1
+es-u-rg-xxzzzz es-Latn-ES-u-rg-xxzzzz es-u-rg-xxzzzz [["gregory"],["emoji","eor","trad"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+undefined undefined
+und en-Latn-US en [["gregory"],["emoji","eor"],["h12"],["latn"],{"direction":"ltr"},{"firstDay":7,"weekend":[6,7]}]
+undefined undefined
+sr-RS sr-Cyrl-RS sr [["gregory"],["emoji","eor"],["h23"],["latn"],{"direction":"ltr"},{"firstDay":1,"weekend":[6,7]}]
+["Europe/Belgrade"] 1
+pa-PK pa-Arab-PK pa-PK [["gregory","islamic","islamic-civil","islamic-tbla"],["emoji","eor"],["h12"],["arabext"],{"direction":"rtl"},{"firstDay":7,"weekend":[6,7]}]
+["Asia/Karachi"] 1
+true false
+de de 1.234,5
+L.prototype.language → TypeError: Method Intl.Locale.prototype.language called on incompatible receiver [object Intl.Locale]
+L.prototype.toString() → TypeError: Method Intl.Locale.prototype.toString called on incompatible receiver [object Intl.Locale]
+L.prototype.getWeekInfo.call({}) → TypeError: Method Intl.Locale.prototype.getWeekInfo called on incompatible receiver #<Object>
+L.prototype.maximize.call('es') → TypeError: Method Intl.Locale.prototype.maximize called on incompatible receiver es

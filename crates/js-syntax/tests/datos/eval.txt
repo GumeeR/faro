@@ -1,0 +1,1862 @@
+# Lo escribe herramientas/js-syntax-eval.mjs a partir de V8 14.6.202.34-node.40. No lo cambies a mano.
+
+guion	ok	1
+guion	'super' keyword unexpected here	super.x
+guion	'super' keyword unexpected here	super["x"]
+guion	'super' keyword unexpected here	super()
+guion	new.target expression is not allowed here	new.target
+guion	ok	arguments
+guion	Private field '#a' must be declared in an enclosing class	this.#a
+guion	Private field '#b' must be declared in an enclosing class	this.#b
+guion	Private field '#a' must be declared in an enclosing class	#a in this
+guion	Private field '#b' must be declared in an enclosing class	#b in this
+guion	Private field '#a' must be declared in an enclosing class	delete this.#a
+guion	'super' keyword unexpected here	() => super.x
+guion	'super' keyword unexpected here	() => super()
+guion	new.target expression is not allowed here	() => new.target
+guion	ok	() => arguments
+guion	Private field '#a' must be declared in an enclosing class	() => this.#a
+guion	'super' keyword unexpected here	() => { () => super.x }
+guion	'super' keyword unexpected here	function f() { super.x }
+guion	'super' keyword unexpected here	function f() { super() }
+guion	ok	function f() { new.target }
+guion	ok	function f() { arguments }
+guion	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+guion	ok	({ m() { super.x } })
+guion	'super' keyword unexpected here	({ m() { super() } })
+guion	'super' keyword unexpected here	({ [super.x]: 1 })
+guion	'super' keyword unexpected here	(a = super.x) => 1
+guion	new.target expression is not allowed here	(a = new.target) => 1
+guion	ok	var arguments
+guion	ok	let arguments
+guion	ok	(arguments) => 1
+guion	ok	arguments => 1
+guion	ok	({ arguments })
+guion	ok	({ arguments: 1 })
+guion	ok	a.arguments
+guion	ok	arguments: 1
+guion	ok	function f(arguments) {}
+guion	ok	function arguments() {}
+guion	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+guion	ok	(class { [arguments] = 1 })
+guion	'super' keyword unexpected here	(class { [super.x] = 1 })
+guion	ok	(class { a = super.x })
+guion	ok	(class extends Object { constructor() { super() } })
+guion	'super' keyword unexpected here	(class { constructor() { super() } })
+guion	ok	(class { m() { super.x } })
+guion	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+guion	ok	(class { #a; m() { this.#a } })
+guion	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+guion	'super' keyword unexpected here	(class extends (super.x) {})
+guion	ok	(class { static { super.x } })
+guion	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+guion	Identifier 'a' has already been declared	let a; let a
+guion	Identifier 'a' has already been declared	let a; var a
+guion	ok	var a; var a
+guion	ok	with ({}) ;
+guion	ok	010
+guion	ok	"\01"
+guion	ok	delete arguments
+guion	ok	yield
+guion	Unexpected number	yield 1
+guion	ok	var yield
+guion	ok	await
+guion	await is only valid in async functions and the top level bodies of modules	await 1
+guion	ok	var await
+guion	ok	async () => await 1
+guion	Illegal return statement	return
+guion	Illegal break statement	break
+guion	Illegal continue statement: no surrounding iteration statement	continue
+guion	Cannot use 'import.meta' outside a module	import.meta
+guion	Cannot use import statement outside a module	import a from "b"
+guion	Unexpected token 'export'	export {}
+guion	ok	eval = 1
+guion	ok	interface
+guion	ok	var let
+guion	ok	let⏎a
+guion	Octal literals are not allowed in strict mode.	"use strict"; 010
+guion	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+guion	ok	#!a
+guion	ok	<!-- a
+guion	ok	--> a
+guion	ok	
+guion	ok	function f(a, a) {}
+guion	ok	{ function f() {} function f() {} }
+guion	ok	if (1) function f() {}
+guion	'super' keyword unexpected here	`${super.x}`
+guion	'super' keyword unexpected here	[super.x] = [1]
+guion	'super' keyword unexpected here	super.x = 1
+guion	'super' keyword unexpected here	super.x++
+guion	'super' keyword unexpected here	super
+guion	'super' keyword unexpected here	super.x`a`
+guion	'super' keyword unexpected here	new super.x
+guion	'super' keyword unexpected here	typeof super.x
+guion	'super' keyword unexpected here	super?.x
+guion	Unexpected eval or arguments in strict mode	class arguments {}
+guion	ok	try {} catch (arguments) {}
+
+estricto	ok	1
+estricto	'super' keyword unexpected here	super.x
+estricto	'super' keyword unexpected here	super["x"]
+estricto	'super' keyword unexpected here	super()
+estricto	new.target expression is not allowed here	new.target
+estricto	ok	arguments
+estricto	Private field '#a' must be declared in an enclosing class	this.#a
+estricto	Private field '#b' must be declared in an enclosing class	this.#b
+estricto	Private field '#a' must be declared in an enclosing class	#a in this
+estricto	Private field '#b' must be declared in an enclosing class	#b in this
+estricto	Private field '#a' must be declared in an enclosing class	delete this.#a
+estricto	'super' keyword unexpected here	() => super.x
+estricto	'super' keyword unexpected here	() => super()
+estricto	new.target expression is not allowed here	() => new.target
+estricto	ok	() => arguments
+estricto	Private field '#a' must be declared in an enclosing class	() => this.#a
+estricto	'super' keyword unexpected here	() => { () => super.x }
+estricto	'super' keyword unexpected here	function f() { super.x }
+estricto	'super' keyword unexpected here	function f() { super() }
+estricto	ok	function f() { new.target }
+estricto	ok	function f() { arguments }
+estricto	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+estricto	ok	({ m() { super.x } })
+estricto	'super' keyword unexpected here	({ m() { super() } })
+estricto	'super' keyword unexpected here	({ [super.x]: 1 })
+estricto	'super' keyword unexpected here	(a = super.x) => 1
+estricto	new.target expression is not allowed here	(a = new.target) => 1
+estricto	Unexpected eval or arguments in strict mode	var arguments
+estricto	Unexpected eval or arguments in strict mode	let arguments
+estricto	Unexpected eval or arguments in strict mode	(arguments) => 1
+estricto	Unexpected eval or arguments in strict mode	arguments => 1
+estricto	ok	({ arguments })
+estricto	ok	({ arguments: 1 })
+estricto	ok	a.arguments
+estricto	ok	arguments: 1
+estricto	Unexpected eval or arguments in strict mode	function f(arguments) {}
+estricto	Unexpected eval or arguments in strict mode	function arguments() {}
+estricto	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+estricto	ok	(class { [arguments] = 1 })
+estricto	'super' keyword unexpected here	(class { [super.x] = 1 })
+estricto	ok	(class { a = super.x })
+estricto	ok	(class extends Object { constructor() { super() } })
+estricto	'super' keyword unexpected here	(class { constructor() { super() } })
+estricto	ok	(class { m() { super.x } })
+estricto	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+estricto	ok	(class { #a; m() { this.#a } })
+estricto	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+estricto	'super' keyword unexpected here	(class extends (super.x) {})
+estricto	ok	(class { static { super.x } })
+estricto	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+estricto	Identifier 'a' has already been declared	let a; let a
+estricto	Identifier 'a' has already been declared	let a; var a
+estricto	ok	var a; var a
+estricto	Strict mode code may not include a with statement	with ({}) ;
+estricto	Octal literals are not allowed in strict mode.	010
+estricto	Octal escape sequences are not allowed in strict mode.	"\01"
+estricto	Delete of an unqualified identifier in strict mode.	delete arguments
+estricto	Unexpected strict mode reserved word	yield
+estricto	Unexpected strict mode reserved word	yield 1
+estricto	Unexpected strict mode reserved word	var yield
+estricto	ok	await
+estricto	await is only valid in async functions and the top level bodies of modules	await 1
+estricto	ok	var await
+estricto	ok	async () => await 1
+estricto	Illegal return statement	return
+estricto	Illegal break statement	break
+estricto	Illegal continue statement: no surrounding iteration statement	continue
+estricto	Cannot use 'import.meta' outside a module	import.meta
+estricto	Cannot use import statement outside a module	import a from "b"
+estricto	Unexpected token 'export'	export {}
+estricto	Unexpected eval or arguments in strict mode	eval = 1
+estricto	Unexpected strict mode reserved word	interface
+estricto	Unexpected strict mode reserved word	var let
+estricto	ok	let⏎a
+estricto	Octal literals are not allowed in strict mode.	"use strict"; 010
+estricto	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+estricto	ok	#!a
+estricto	ok	<!-- a
+estricto	ok	--> a
+estricto	ok	
+estricto	Duplicate parameter name not allowed in this context	function f(a, a) {}
+estricto	Identifier 'f' has already been declared	{ function f() {} function f() {} }
+estricto	In strict mode code, functions can only be declared at top level or inside a block.	if (1) function f() {}
+estricto	'super' keyword unexpected here	`${super.x}`
+estricto	'super' keyword unexpected here	[super.x] = [1]
+estricto	'super' keyword unexpected here	super.x = 1
+estricto	'super' keyword unexpected here	super.x++
+estricto	'super' keyword unexpected here	super
+estricto	'super' keyword unexpected here	super.x`a`
+estricto	'super' keyword unexpected here	new super.x
+estricto	'super' keyword unexpected here	typeof super.x
+estricto	'super' keyword unexpected here	super?.x
+estricto	Unexpected eval or arguments in strict mode	class arguments {}
+estricto	Unexpected eval or arguments in strict mode	try {} catch (arguments) {}
+
+funcion	ok	1
+funcion	'super' keyword unexpected here	super.x
+funcion	'super' keyword unexpected here	super["x"]
+funcion	'super' keyword unexpected here	super()
+funcion	ok	new.target
+funcion	ok	arguments
+funcion	Private field '#a' must be declared in an enclosing class	this.#a
+funcion	Private field '#b' must be declared in an enclosing class	this.#b
+funcion	Private field '#a' must be declared in an enclosing class	#a in this
+funcion	Private field '#b' must be declared in an enclosing class	#b in this
+funcion	Private field '#a' must be declared in an enclosing class	delete this.#a
+funcion	'super' keyword unexpected here	() => super.x
+funcion	'super' keyword unexpected here	() => super()
+funcion	ok	() => new.target
+funcion	ok	() => arguments
+funcion	Private field '#a' must be declared in an enclosing class	() => this.#a
+funcion	'super' keyword unexpected here	() => { () => super.x }
+funcion	'super' keyword unexpected here	function f() { super.x }
+funcion	'super' keyword unexpected here	function f() { super() }
+funcion	ok	function f() { new.target }
+funcion	ok	function f() { arguments }
+funcion	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+funcion	ok	({ m() { super.x } })
+funcion	'super' keyword unexpected here	({ m() { super() } })
+funcion	'super' keyword unexpected here	({ [super.x]: 1 })
+funcion	'super' keyword unexpected here	(a = super.x) => 1
+funcion	ok	(a = new.target) => 1
+funcion	ok	var arguments
+funcion	ok	let arguments
+funcion	ok	(arguments) => 1
+funcion	ok	arguments => 1
+funcion	ok	({ arguments })
+funcion	ok	({ arguments: 1 })
+funcion	ok	a.arguments
+funcion	ok	arguments: 1
+funcion	ok	function f(arguments) {}
+funcion	ok	function arguments() {}
+funcion	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+funcion	ok	(class { [arguments] = 1 })
+funcion	'super' keyword unexpected here	(class { [super.x] = 1 })
+funcion	ok	(class { a = super.x })
+funcion	ok	(class extends Object { constructor() { super() } })
+funcion	'super' keyword unexpected here	(class { constructor() { super() } })
+funcion	ok	(class { m() { super.x } })
+funcion	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+funcion	ok	(class { #a; m() { this.#a } })
+funcion	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+funcion	'super' keyword unexpected here	(class extends (super.x) {})
+funcion	ok	(class { static { super.x } })
+funcion	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+funcion	Identifier 'a' has already been declared	let a; let a
+funcion	Identifier 'a' has already been declared	let a; var a
+funcion	ok	var a; var a
+funcion	ok	with ({}) ;
+funcion	ok	010
+funcion	ok	"\01"
+funcion	ok	delete arguments
+funcion	ok	yield
+funcion	Unexpected number	yield 1
+funcion	ok	var yield
+funcion	ok	await
+funcion	await is only valid in async functions and the top level bodies of modules	await 1
+funcion	ok	var await
+funcion	ok	async () => await 1
+funcion	Illegal return statement	return
+funcion	Illegal break statement	break
+funcion	Illegal continue statement: no surrounding iteration statement	continue
+funcion	Cannot use 'import.meta' outside a module	import.meta
+funcion	Cannot use import statement outside a module	import a from "b"
+funcion	Unexpected token 'export'	export {}
+funcion	ok	eval = 1
+funcion	ok	interface
+funcion	ok	var let
+funcion	ok	let⏎a
+funcion	Octal literals are not allowed in strict mode.	"use strict"; 010
+funcion	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+funcion	ok	#!a
+funcion	ok	<!-- a
+funcion	ok	--> a
+funcion	ok	
+funcion	ok	function f(a, a) {}
+funcion	ok	{ function f() {} function f() {} }
+funcion	ok	if (1) function f() {}
+funcion	'super' keyword unexpected here	`${super.x}`
+funcion	'super' keyword unexpected here	[super.x] = [1]
+funcion	'super' keyword unexpected here	super.x = 1
+funcion	'super' keyword unexpected here	super.x++
+funcion	'super' keyword unexpected here	super
+funcion	'super' keyword unexpected here	super.x`a`
+funcion	'super' keyword unexpected here	new super.x
+funcion	'super' keyword unexpected here	typeof super.x
+funcion	'super' keyword unexpected here	super?.x
+funcion	Unexpected eval or arguments in strict mode	class arguments {}
+funcion	ok	try {} catch (arguments) {}
+
+flecha	ok	1
+flecha	'super' keyword unexpected here	super.x
+flecha	'super' keyword unexpected here	super["x"]
+flecha	'super' keyword unexpected here	super()
+flecha	new.target expression is not allowed here	new.target
+flecha	ok	arguments
+flecha	Private field '#a' must be declared in an enclosing class	this.#a
+flecha	Private field '#b' must be declared in an enclosing class	this.#b
+flecha	Private field '#a' must be declared in an enclosing class	#a in this
+flecha	Private field '#b' must be declared in an enclosing class	#b in this
+flecha	Private field '#a' must be declared in an enclosing class	delete this.#a
+flecha	'super' keyword unexpected here	() => super.x
+flecha	'super' keyword unexpected here	() => super()
+flecha	new.target expression is not allowed here	() => new.target
+flecha	ok	() => arguments
+flecha	Private field '#a' must be declared in an enclosing class	() => this.#a
+flecha	'super' keyword unexpected here	() => { () => super.x }
+flecha	'super' keyword unexpected here	function f() { super.x }
+flecha	'super' keyword unexpected here	function f() { super() }
+flecha	ok	function f() { new.target }
+flecha	ok	function f() { arguments }
+flecha	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+flecha	ok	({ m() { super.x } })
+flecha	'super' keyword unexpected here	({ m() { super() } })
+flecha	'super' keyword unexpected here	({ [super.x]: 1 })
+flecha	'super' keyword unexpected here	(a = super.x) => 1
+flecha	new.target expression is not allowed here	(a = new.target) => 1
+flecha	ok	var arguments
+flecha	ok	let arguments
+flecha	ok	(arguments) => 1
+flecha	ok	arguments => 1
+flecha	ok	({ arguments })
+flecha	ok	({ arguments: 1 })
+flecha	ok	a.arguments
+flecha	ok	arguments: 1
+flecha	ok	function f(arguments) {}
+flecha	ok	function arguments() {}
+flecha	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+flecha	ok	(class { [arguments] = 1 })
+flecha	'super' keyword unexpected here	(class { [super.x] = 1 })
+flecha	ok	(class { a = super.x })
+flecha	ok	(class extends Object { constructor() { super() } })
+flecha	'super' keyword unexpected here	(class { constructor() { super() } })
+flecha	ok	(class { m() { super.x } })
+flecha	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+flecha	ok	(class { #a; m() { this.#a } })
+flecha	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+flecha	'super' keyword unexpected here	(class extends (super.x) {})
+flecha	ok	(class { static { super.x } })
+flecha	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+flecha	Identifier 'a' has already been declared	let a; let a
+flecha	Identifier 'a' has already been declared	let a; var a
+flecha	ok	var a; var a
+flecha	ok	with ({}) ;
+flecha	ok	010
+flecha	ok	"\01"
+flecha	ok	delete arguments
+flecha	ok	yield
+flecha	Unexpected number	yield 1
+flecha	ok	var yield
+flecha	ok	await
+flecha	await is only valid in async functions and the top level bodies of modules	await 1
+flecha	ok	var await
+flecha	ok	async () => await 1
+flecha	Illegal return statement	return
+flecha	Illegal break statement	break
+flecha	Illegal continue statement: no surrounding iteration statement	continue
+flecha	Cannot use 'import.meta' outside a module	import.meta
+flecha	Cannot use import statement outside a module	import a from "b"
+flecha	Unexpected token 'export'	export {}
+flecha	ok	eval = 1
+flecha	ok	interface
+flecha	ok	var let
+flecha	ok	let⏎a
+flecha	Octal literals are not allowed in strict mode.	"use strict"; 010
+flecha	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+flecha	ok	#!a
+flecha	ok	<!-- a
+flecha	ok	--> a
+flecha	ok	
+flecha	ok	function f(a, a) {}
+flecha	ok	{ function f() {} function f() {} }
+flecha	ok	if (1) function f() {}
+flecha	'super' keyword unexpected here	`${super.x}`
+flecha	'super' keyword unexpected here	[super.x] = [1]
+flecha	'super' keyword unexpected here	super.x = 1
+flecha	'super' keyword unexpected here	super.x++
+flecha	'super' keyword unexpected here	super
+flecha	'super' keyword unexpected here	super.x`a`
+flecha	'super' keyword unexpected here	new super.x
+flecha	'super' keyword unexpected here	typeof super.x
+flecha	'super' keyword unexpected here	super?.x
+flecha	Unexpected eval or arguments in strict mode	class arguments {}
+flecha	ok	try {} catch (arguments) {}
+
+flecha-en-funcion	ok	1
+flecha-en-funcion	'super' keyword unexpected here	super.x
+flecha-en-funcion	'super' keyword unexpected here	super["x"]
+flecha-en-funcion	'super' keyword unexpected here	super()
+flecha-en-funcion	ok	new.target
+flecha-en-funcion	ok	arguments
+flecha-en-funcion	Private field '#a' must be declared in an enclosing class	this.#a
+flecha-en-funcion	Private field '#b' must be declared in an enclosing class	this.#b
+flecha-en-funcion	Private field '#a' must be declared in an enclosing class	#a in this
+flecha-en-funcion	Private field '#b' must be declared in an enclosing class	#b in this
+flecha-en-funcion	Private field '#a' must be declared in an enclosing class	delete this.#a
+flecha-en-funcion	'super' keyword unexpected here	() => super.x
+flecha-en-funcion	'super' keyword unexpected here	() => super()
+flecha-en-funcion	ok	() => new.target
+flecha-en-funcion	ok	() => arguments
+flecha-en-funcion	Private field '#a' must be declared in an enclosing class	() => this.#a
+flecha-en-funcion	'super' keyword unexpected here	() => { () => super.x }
+flecha-en-funcion	'super' keyword unexpected here	function f() { super.x }
+flecha-en-funcion	'super' keyword unexpected here	function f() { super() }
+flecha-en-funcion	ok	function f() { new.target }
+flecha-en-funcion	ok	function f() { arguments }
+flecha-en-funcion	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+flecha-en-funcion	ok	({ m() { super.x } })
+flecha-en-funcion	'super' keyword unexpected here	({ m() { super() } })
+flecha-en-funcion	'super' keyword unexpected here	({ [super.x]: 1 })
+flecha-en-funcion	'super' keyword unexpected here	(a = super.x) => 1
+flecha-en-funcion	ok	(a = new.target) => 1
+flecha-en-funcion	ok	var arguments
+flecha-en-funcion	ok	let arguments
+flecha-en-funcion	ok	(arguments) => 1
+flecha-en-funcion	ok	arguments => 1
+flecha-en-funcion	ok	({ arguments })
+flecha-en-funcion	ok	({ arguments: 1 })
+flecha-en-funcion	ok	a.arguments
+flecha-en-funcion	ok	arguments: 1
+flecha-en-funcion	ok	function f(arguments) {}
+flecha-en-funcion	ok	function arguments() {}
+flecha-en-funcion	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+flecha-en-funcion	ok	(class { [arguments] = 1 })
+flecha-en-funcion	'super' keyword unexpected here	(class { [super.x] = 1 })
+flecha-en-funcion	ok	(class { a = super.x })
+flecha-en-funcion	ok	(class extends Object { constructor() { super() } })
+flecha-en-funcion	'super' keyword unexpected here	(class { constructor() { super() } })
+flecha-en-funcion	ok	(class { m() { super.x } })
+flecha-en-funcion	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+flecha-en-funcion	ok	(class { #a; m() { this.#a } })
+flecha-en-funcion	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+flecha-en-funcion	'super' keyword unexpected here	(class extends (super.x) {})
+flecha-en-funcion	ok	(class { static { super.x } })
+flecha-en-funcion	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+flecha-en-funcion	Identifier 'a' has already been declared	let a; let a
+flecha-en-funcion	Identifier 'a' has already been declared	let a; var a
+flecha-en-funcion	ok	var a; var a
+flecha-en-funcion	ok	with ({}) ;
+flecha-en-funcion	ok	010
+flecha-en-funcion	ok	"\01"
+flecha-en-funcion	ok	delete arguments
+flecha-en-funcion	ok	yield
+flecha-en-funcion	Unexpected number	yield 1
+flecha-en-funcion	ok	var yield
+flecha-en-funcion	ok	await
+flecha-en-funcion	await is only valid in async functions and the top level bodies of modules	await 1
+flecha-en-funcion	ok	var await
+flecha-en-funcion	ok	async () => await 1
+flecha-en-funcion	Illegal return statement	return
+flecha-en-funcion	Illegal break statement	break
+flecha-en-funcion	Illegal continue statement: no surrounding iteration statement	continue
+flecha-en-funcion	Cannot use 'import.meta' outside a module	import.meta
+flecha-en-funcion	Cannot use import statement outside a module	import a from "b"
+flecha-en-funcion	Unexpected token 'export'	export {}
+flecha-en-funcion	ok	eval = 1
+flecha-en-funcion	ok	interface
+flecha-en-funcion	ok	var let
+flecha-en-funcion	ok	let⏎a
+flecha-en-funcion	Octal literals are not allowed in strict mode.	"use strict"; 010
+flecha-en-funcion	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+flecha-en-funcion	ok	#!a
+flecha-en-funcion	ok	<!-- a
+flecha-en-funcion	ok	--> a
+flecha-en-funcion	ok	
+flecha-en-funcion	ok	function f(a, a) {}
+flecha-en-funcion	ok	{ function f() {} function f() {} }
+flecha-en-funcion	ok	if (1) function f() {}
+flecha-en-funcion	'super' keyword unexpected here	`${super.x}`
+flecha-en-funcion	'super' keyword unexpected here	[super.x] = [1]
+flecha-en-funcion	'super' keyword unexpected here	super.x = 1
+flecha-en-funcion	'super' keyword unexpected here	super.x++
+flecha-en-funcion	'super' keyword unexpected here	super
+flecha-en-funcion	'super' keyword unexpected here	super.x`a`
+flecha-en-funcion	'super' keyword unexpected here	new super.x
+flecha-en-funcion	'super' keyword unexpected here	typeof super.x
+flecha-en-funcion	'super' keyword unexpected here	super?.x
+flecha-en-funcion	Unexpected eval or arguments in strict mode	class arguments {}
+flecha-en-funcion	ok	try {} catch (arguments) {}
+
+metodo	ok	1
+metodo	ok	super.x
+metodo	ok	super["x"]
+metodo	'super' keyword unexpected here	super()
+metodo	ok	new.target
+metodo	ok	arguments
+metodo	Private field '#a' must be declared in an enclosing class	this.#a
+metodo	Private field '#b' must be declared in an enclosing class	this.#b
+metodo	Private field '#a' must be declared in an enclosing class	#a in this
+metodo	Private field '#b' must be declared in an enclosing class	#b in this
+metodo	Private field '#a' must be declared in an enclosing class	delete this.#a
+metodo	ok	() => super.x
+metodo	'super' keyword unexpected here	() => super()
+metodo	ok	() => new.target
+metodo	ok	() => arguments
+metodo	Private field '#a' must be declared in an enclosing class	() => this.#a
+metodo	ok	() => { () => super.x }
+metodo	'super' keyword unexpected here	function f() { super.x }
+metodo	'super' keyword unexpected here	function f() { super() }
+metodo	ok	function f() { new.target }
+metodo	ok	function f() { arguments }
+metodo	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+metodo	ok	({ m() { super.x } })
+metodo	'super' keyword unexpected here	({ m() { super() } })
+metodo	ok	({ [super.x]: 1 })
+metodo	ok	(a = super.x) => 1
+metodo	ok	(a = new.target) => 1
+metodo	ok	var arguments
+metodo	ok	let arguments
+metodo	ok	(arguments) => 1
+metodo	ok	arguments => 1
+metodo	ok	({ arguments })
+metodo	ok	({ arguments: 1 })
+metodo	ok	a.arguments
+metodo	ok	arguments: 1
+metodo	ok	function f(arguments) {}
+metodo	ok	function arguments() {}
+metodo	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+metodo	ok	(class { [arguments] = 1 })
+metodo	ok	(class { [super.x] = 1 })
+metodo	ok	(class { a = super.x })
+metodo	ok	(class extends Object { constructor() { super() } })
+metodo	'super' keyword unexpected here	(class { constructor() { super() } })
+metodo	ok	(class { m() { super.x } })
+metodo	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+metodo	ok	(class { #a; m() { this.#a } })
+metodo	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+metodo	ok	(class extends (super.x) {})
+metodo	ok	(class { static { super.x } })
+metodo	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+metodo	Identifier 'a' has already been declared	let a; let a
+metodo	Identifier 'a' has already been declared	let a; var a
+metodo	ok	var a; var a
+metodo	ok	with ({}) ;
+metodo	ok	010
+metodo	ok	"\01"
+metodo	ok	delete arguments
+metodo	ok	yield
+metodo	Unexpected number	yield 1
+metodo	ok	var yield
+metodo	ok	await
+metodo	await is only valid in async functions and the top level bodies of modules	await 1
+metodo	ok	var await
+metodo	ok	async () => await 1
+metodo	Illegal return statement	return
+metodo	Illegal break statement	break
+metodo	Illegal continue statement: no surrounding iteration statement	continue
+metodo	Cannot use 'import.meta' outside a module	import.meta
+metodo	Cannot use import statement outside a module	import a from "b"
+metodo	Unexpected token 'export'	export {}
+metodo	ok	eval = 1
+metodo	ok	interface
+metodo	ok	var let
+metodo	ok	let⏎a
+metodo	Octal literals are not allowed in strict mode.	"use strict"; 010
+metodo	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+metodo	ok	#!a
+metodo	ok	<!-- a
+metodo	ok	--> a
+metodo	ok	
+metodo	ok	function f(a, a) {}
+metodo	ok	{ function f() {} function f() {} }
+metodo	ok	if (1) function f() {}
+metodo	ok	`${super.x}`
+metodo	ok	[super.x] = [1]
+metodo	ok	super.x = 1
+metodo	ok	super.x++
+metodo	'super' keyword unexpected here	super
+metodo	ok	super.x`a`
+metodo	ok	new super.x
+metodo	ok	typeof super.x
+metodo	'super' keyword unexpected here	super?.x
+metodo	Unexpected eval or arguments in strict mode	class arguments {}
+metodo	ok	try {} catch (arguments) {}
+
+funcion-en-metodo	ok	1
+funcion-en-metodo	'super' keyword unexpected here	super.x
+funcion-en-metodo	'super' keyword unexpected here	super["x"]
+funcion-en-metodo	'super' keyword unexpected here	super()
+funcion-en-metodo	ok	new.target
+funcion-en-metodo	ok	arguments
+funcion-en-metodo	Private field '#a' must be declared in an enclosing class	this.#a
+funcion-en-metodo	Private field '#b' must be declared in an enclosing class	this.#b
+funcion-en-metodo	Private field '#a' must be declared in an enclosing class	#a in this
+funcion-en-metodo	Private field '#b' must be declared in an enclosing class	#b in this
+funcion-en-metodo	Private field '#a' must be declared in an enclosing class	delete this.#a
+funcion-en-metodo	'super' keyword unexpected here	() => super.x
+funcion-en-metodo	'super' keyword unexpected here	() => super()
+funcion-en-metodo	ok	() => new.target
+funcion-en-metodo	ok	() => arguments
+funcion-en-metodo	Private field '#a' must be declared in an enclosing class	() => this.#a
+funcion-en-metodo	'super' keyword unexpected here	() => { () => super.x }
+funcion-en-metodo	'super' keyword unexpected here	function f() { super.x }
+funcion-en-metodo	'super' keyword unexpected here	function f() { super() }
+funcion-en-metodo	ok	function f() { new.target }
+funcion-en-metodo	ok	function f() { arguments }
+funcion-en-metodo	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+funcion-en-metodo	ok	({ m() { super.x } })
+funcion-en-metodo	'super' keyword unexpected here	({ m() { super() } })
+funcion-en-metodo	'super' keyword unexpected here	({ [super.x]: 1 })
+funcion-en-metodo	'super' keyword unexpected here	(a = super.x) => 1
+funcion-en-metodo	ok	(a = new.target) => 1
+funcion-en-metodo	ok	var arguments
+funcion-en-metodo	ok	let arguments
+funcion-en-metodo	ok	(arguments) => 1
+funcion-en-metodo	ok	arguments => 1
+funcion-en-metodo	ok	({ arguments })
+funcion-en-metodo	ok	({ arguments: 1 })
+funcion-en-metodo	ok	a.arguments
+funcion-en-metodo	ok	arguments: 1
+funcion-en-metodo	ok	function f(arguments) {}
+funcion-en-metodo	ok	function arguments() {}
+funcion-en-metodo	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+funcion-en-metodo	ok	(class { [arguments] = 1 })
+funcion-en-metodo	'super' keyword unexpected here	(class { [super.x] = 1 })
+funcion-en-metodo	ok	(class { a = super.x })
+funcion-en-metodo	ok	(class extends Object { constructor() { super() } })
+funcion-en-metodo	'super' keyword unexpected here	(class { constructor() { super() } })
+funcion-en-metodo	ok	(class { m() { super.x } })
+funcion-en-metodo	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+funcion-en-metodo	ok	(class { #a; m() { this.#a } })
+funcion-en-metodo	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+funcion-en-metodo	'super' keyword unexpected here	(class extends (super.x) {})
+funcion-en-metodo	ok	(class { static { super.x } })
+funcion-en-metodo	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+funcion-en-metodo	Identifier 'a' has already been declared	let a; let a
+funcion-en-metodo	Identifier 'a' has already been declared	let a; var a
+funcion-en-metodo	ok	var a; var a
+funcion-en-metodo	ok	with ({}) ;
+funcion-en-metodo	ok	010
+funcion-en-metodo	ok	"\01"
+funcion-en-metodo	ok	delete arguments
+funcion-en-metodo	ok	yield
+funcion-en-metodo	Unexpected number	yield 1
+funcion-en-metodo	ok	var yield
+funcion-en-metodo	ok	await
+funcion-en-metodo	await is only valid in async functions and the top level bodies of modules	await 1
+funcion-en-metodo	ok	var await
+funcion-en-metodo	ok	async () => await 1
+funcion-en-metodo	Illegal return statement	return
+funcion-en-metodo	Illegal break statement	break
+funcion-en-metodo	Illegal continue statement: no surrounding iteration statement	continue
+funcion-en-metodo	Cannot use 'import.meta' outside a module	import.meta
+funcion-en-metodo	Cannot use import statement outside a module	import a from "b"
+funcion-en-metodo	Unexpected token 'export'	export {}
+funcion-en-metodo	ok	eval = 1
+funcion-en-metodo	ok	interface
+funcion-en-metodo	ok	var let
+funcion-en-metodo	ok	let⏎a
+funcion-en-metodo	Octal literals are not allowed in strict mode.	"use strict"; 010
+funcion-en-metodo	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+funcion-en-metodo	ok	#!a
+funcion-en-metodo	ok	<!-- a
+funcion-en-metodo	ok	--> a
+funcion-en-metodo	ok	
+funcion-en-metodo	ok	function f(a, a) {}
+funcion-en-metodo	ok	{ function f() {} function f() {} }
+funcion-en-metodo	ok	if (1) function f() {}
+funcion-en-metodo	'super' keyword unexpected here	`${super.x}`
+funcion-en-metodo	'super' keyword unexpected here	[super.x] = [1]
+funcion-en-metodo	'super' keyword unexpected here	super.x = 1
+funcion-en-metodo	'super' keyword unexpected here	super.x++
+funcion-en-metodo	'super' keyword unexpected here	super
+funcion-en-metodo	'super' keyword unexpected here	super.x`a`
+funcion-en-metodo	'super' keyword unexpected here	new super.x
+funcion-en-metodo	'super' keyword unexpected here	typeof super.x
+funcion-en-metodo	'super' keyword unexpected here	super?.x
+funcion-en-metodo	Unexpected eval or arguments in strict mode	class arguments {}
+funcion-en-metodo	ok	try {} catch (arguments) {}
+
+flecha-en-metodo	ok	1
+flecha-en-metodo	ok	super.x
+flecha-en-metodo	ok	super["x"]
+flecha-en-metodo	'super' keyword unexpected here	super()
+flecha-en-metodo	ok	new.target
+flecha-en-metodo	ok	arguments
+flecha-en-metodo	Private field '#a' must be declared in an enclosing class	this.#a
+flecha-en-metodo	Private field '#b' must be declared in an enclosing class	this.#b
+flecha-en-metodo	Private field '#a' must be declared in an enclosing class	#a in this
+flecha-en-metodo	Private field '#b' must be declared in an enclosing class	#b in this
+flecha-en-metodo	Private field '#a' must be declared in an enclosing class	delete this.#a
+flecha-en-metodo	ok	() => super.x
+flecha-en-metodo	'super' keyword unexpected here	() => super()
+flecha-en-metodo	ok	() => new.target
+flecha-en-metodo	ok	() => arguments
+flecha-en-metodo	Private field '#a' must be declared in an enclosing class	() => this.#a
+flecha-en-metodo	ok	() => { () => super.x }
+flecha-en-metodo	'super' keyword unexpected here	function f() { super.x }
+flecha-en-metodo	'super' keyword unexpected here	function f() { super() }
+flecha-en-metodo	ok	function f() { new.target }
+flecha-en-metodo	ok	function f() { arguments }
+flecha-en-metodo	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+flecha-en-metodo	ok	({ m() { super.x } })
+flecha-en-metodo	'super' keyword unexpected here	({ m() { super() } })
+flecha-en-metodo	ok	({ [super.x]: 1 })
+flecha-en-metodo	ok	(a = super.x) => 1
+flecha-en-metodo	ok	(a = new.target) => 1
+flecha-en-metodo	ok	var arguments
+flecha-en-metodo	ok	let arguments
+flecha-en-metodo	ok	(arguments) => 1
+flecha-en-metodo	ok	arguments => 1
+flecha-en-metodo	ok	({ arguments })
+flecha-en-metodo	ok	({ arguments: 1 })
+flecha-en-metodo	ok	a.arguments
+flecha-en-metodo	ok	arguments: 1
+flecha-en-metodo	ok	function f(arguments) {}
+flecha-en-metodo	ok	function arguments() {}
+flecha-en-metodo	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+flecha-en-metodo	ok	(class { [arguments] = 1 })
+flecha-en-metodo	ok	(class { [super.x] = 1 })
+flecha-en-metodo	ok	(class { a = super.x })
+flecha-en-metodo	ok	(class extends Object { constructor() { super() } })
+flecha-en-metodo	'super' keyword unexpected here	(class { constructor() { super() } })
+flecha-en-metodo	ok	(class { m() { super.x } })
+flecha-en-metodo	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+flecha-en-metodo	ok	(class { #a; m() { this.#a } })
+flecha-en-metodo	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+flecha-en-metodo	ok	(class extends (super.x) {})
+flecha-en-metodo	ok	(class { static { super.x } })
+flecha-en-metodo	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+flecha-en-metodo	Identifier 'a' has already been declared	let a; let a
+flecha-en-metodo	Identifier 'a' has already been declared	let a; var a
+flecha-en-metodo	ok	var a; var a
+flecha-en-metodo	ok	with ({}) ;
+flecha-en-metodo	ok	010
+flecha-en-metodo	ok	"\01"
+flecha-en-metodo	ok	delete arguments
+flecha-en-metodo	ok	yield
+flecha-en-metodo	Unexpected number	yield 1
+flecha-en-metodo	ok	var yield
+flecha-en-metodo	ok	await
+flecha-en-metodo	await is only valid in async functions and the top level bodies of modules	await 1
+flecha-en-metodo	ok	var await
+flecha-en-metodo	ok	async () => await 1
+flecha-en-metodo	Illegal return statement	return
+flecha-en-metodo	Illegal break statement	break
+flecha-en-metodo	Illegal continue statement: no surrounding iteration statement	continue
+flecha-en-metodo	Cannot use 'import.meta' outside a module	import.meta
+flecha-en-metodo	Cannot use import statement outside a module	import a from "b"
+flecha-en-metodo	Unexpected token 'export'	export {}
+flecha-en-metodo	ok	eval = 1
+flecha-en-metodo	ok	interface
+flecha-en-metodo	ok	var let
+flecha-en-metodo	ok	let⏎a
+flecha-en-metodo	Octal literals are not allowed in strict mode.	"use strict"; 010
+flecha-en-metodo	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+flecha-en-metodo	ok	#!a
+flecha-en-metodo	ok	<!-- a
+flecha-en-metodo	ok	--> a
+flecha-en-metodo	ok	
+flecha-en-metodo	ok	function f(a, a) {}
+flecha-en-metodo	ok	{ function f() {} function f() {} }
+flecha-en-metodo	ok	if (1) function f() {}
+flecha-en-metodo	ok	`${super.x}`
+flecha-en-metodo	ok	[super.x] = [1]
+flecha-en-metodo	ok	super.x = 1
+flecha-en-metodo	ok	super.x++
+flecha-en-metodo	'super' keyword unexpected here	super
+flecha-en-metodo	ok	super.x`a`
+flecha-en-metodo	ok	new super.x
+flecha-en-metodo	ok	typeof super.x
+flecha-en-metodo	'super' keyword unexpected here	super?.x
+flecha-en-metodo	Unexpected eval or arguments in strict mode	class arguments {}
+flecha-en-metodo	ok	try {} catch (arguments) {}
+
+constructor	ok	1
+constructor	ok	super.x
+constructor	ok	super["x"]
+constructor	'super' keyword unexpected here	super()
+constructor	ok	new.target
+constructor	ok	arguments
+constructor	Private field '#a' must be declared in an enclosing class	this.#a
+constructor	Private field '#b' must be declared in an enclosing class	this.#b
+constructor	Private field '#a' must be declared in an enclosing class	#a in this
+constructor	Private field '#b' must be declared in an enclosing class	#b in this
+constructor	Private fields can not be deleted	delete this.#a
+constructor	ok	() => super.x
+constructor	'super' keyword unexpected here	() => super()
+constructor	ok	() => new.target
+constructor	ok	() => arguments
+constructor	Private field '#a' must be declared in an enclosing class	() => this.#a
+constructor	ok	() => { () => super.x }
+constructor	'super' keyword unexpected here	function f() { super.x }
+constructor	'super' keyword unexpected here	function f() { super() }
+constructor	ok	function f() { new.target }
+constructor	ok	function f() { arguments }
+constructor	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+constructor	ok	({ m() { super.x } })
+constructor	'super' keyword unexpected here	({ m() { super() } })
+constructor	ok	({ [super.x]: 1 })
+constructor	ok	(a = super.x) => 1
+constructor	ok	(a = new.target) => 1
+constructor	Unexpected eval or arguments in strict mode	var arguments
+constructor	Unexpected eval or arguments in strict mode	let arguments
+constructor	Unexpected eval or arguments in strict mode	(arguments) => 1
+constructor	Unexpected eval or arguments in strict mode	arguments => 1
+constructor	ok	({ arguments })
+constructor	ok	({ arguments: 1 })
+constructor	ok	a.arguments
+constructor	ok	arguments: 1
+constructor	Unexpected eval or arguments in strict mode	function f(arguments) {}
+constructor	Unexpected eval or arguments in strict mode	function arguments() {}
+constructor	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+constructor	ok	(class { [arguments] = 1 })
+constructor	ok	(class { [super.x] = 1 })
+constructor	ok	(class { a = super.x })
+constructor	ok	(class extends Object { constructor() { super() } })
+constructor	'super' keyword unexpected here	(class { constructor() { super() } })
+constructor	ok	(class { m() { super.x } })
+constructor	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+constructor	ok	(class { #a; m() { this.#a } })
+constructor	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+constructor	ok	(class extends (super.x) {})
+constructor	ok	(class { static { super.x } })
+constructor	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+constructor	Identifier 'a' has already been declared	let a; let a
+constructor	Identifier 'a' has already been declared	let a; var a
+constructor	ok	var a; var a
+constructor	Strict mode code may not include a with statement	with ({}) ;
+constructor	Octal literals are not allowed in strict mode.	010
+constructor	Octal escape sequences are not allowed in strict mode.	"\01"
+constructor	Delete of an unqualified identifier in strict mode.	delete arguments
+constructor	Unexpected strict mode reserved word	yield
+constructor	Unexpected strict mode reserved word	yield 1
+constructor	Unexpected strict mode reserved word	var yield
+constructor	ok	await
+constructor	await is only valid in async functions and the top level bodies of modules	await 1
+constructor	ok	var await
+constructor	ok	async () => await 1
+constructor	Illegal return statement	return
+constructor	Illegal break statement	break
+constructor	Illegal continue statement: no surrounding iteration statement	continue
+constructor	Cannot use 'import.meta' outside a module	import.meta
+constructor	Cannot use import statement outside a module	import a from "b"
+constructor	Unexpected token 'export'	export {}
+constructor	Unexpected eval or arguments in strict mode	eval = 1
+constructor	Unexpected strict mode reserved word	interface
+constructor	Unexpected strict mode reserved word	var let
+constructor	ok	let⏎a
+constructor	Octal literals are not allowed in strict mode.	"use strict"; 010
+constructor	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+constructor	ok	#!a
+constructor	ok	<!-- a
+constructor	ok	--> a
+constructor	ok	
+constructor	Duplicate parameter name not allowed in this context	function f(a, a) {}
+constructor	Identifier 'f' has already been declared	{ function f() {} function f() {} }
+constructor	In strict mode code, functions can only be declared at top level or inside a block.	if (1) function f() {}
+constructor	ok	`${super.x}`
+constructor	ok	[super.x] = [1]
+constructor	ok	super.x = 1
+constructor	ok	super.x++
+constructor	'super' keyword unexpected here	super
+constructor	ok	super.x`a`
+constructor	ok	new super.x
+constructor	ok	typeof super.x
+constructor	'super' keyword unexpected here	super?.x
+constructor	Unexpected eval or arguments in strict mode	class arguments {}
+constructor	Unexpected eval or arguments in strict mode	try {} catch (arguments) {}
+
+constructor-derivado	ok	1
+constructor-derivado	ok	super.x
+constructor-derivado	ok	super["x"]
+constructor-derivado	ok	super()
+constructor-derivado	ok	new.target
+constructor-derivado	ok	arguments
+constructor-derivado	Private field '#a' must be declared in an enclosing class	this.#a
+constructor-derivado	Private field '#b' must be declared in an enclosing class	this.#b
+constructor-derivado	Private field '#a' must be declared in an enclosing class	#a in this
+constructor-derivado	Private field '#b' must be declared in an enclosing class	#b in this
+constructor-derivado	Private fields can not be deleted	delete this.#a
+constructor-derivado	ok	() => super.x
+constructor-derivado	ok	() => super()
+constructor-derivado	ok	() => new.target
+constructor-derivado	ok	() => arguments
+constructor-derivado	Private field '#a' must be declared in an enclosing class	() => this.#a
+constructor-derivado	ok	() => { () => super.x }
+constructor-derivado	'super' keyword unexpected here	function f() { super.x }
+constructor-derivado	'super' keyword unexpected here	function f() { super() }
+constructor-derivado	ok	function f() { new.target }
+constructor-derivado	ok	function f() { arguments }
+constructor-derivado	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+constructor-derivado	ok	({ m() { super.x } })
+constructor-derivado	'super' keyword unexpected here	({ m() { super() } })
+constructor-derivado	ok	({ [super.x]: 1 })
+constructor-derivado	ok	(a = super.x) => 1
+constructor-derivado	ok	(a = new.target) => 1
+constructor-derivado	Unexpected eval or arguments in strict mode	var arguments
+constructor-derivado	Unexpected eval or arguments in strict mode	let arguments
+constructor-derivado	Unexpected eval or arguments in strict mode	(arguments) => 1
+constructor-derivado	Unexpected eval or arguments in strict mode	arguments => 1
+constructor-derivado	ok	({ arguments })
+constructor-derivado	ok	({ arguments: 1 })
+constructor-derivado	ok	a.arguments
+constructor-derivado	ok	arguments: 1
+constructor-derivado	Unexpected eval or arguments in strict mode	function f(arguments) {}
+constructor-derivado	Unexpected eval or arguments in strict mode	function arguments() {}
+constructor-derivado	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+constructor-derivado	ok	(class { [arguments] = 1 })
+constructor-derivado	ok	(class { [super.x] = 1 })
+constructor-derivado	ok	(class { a = super.x })
+constructor-derivado	ok	(class extends Object { constructor() { super() } })
+constructor-derivado	'super' keyword unexpected here	(class { constructor() { super() } })
+constructor-derivado	ok	(class { m() { super.x } })
+constructor-derivado	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+constructor-derivado	ok	(class { #a; m() { this.#a } })
+constructor-derivado	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+constructor-derivado	ok	(class extends (super.x) {})
+constructor-derivado	ok	(class { static { super.x } })
+constructor-derivado	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+constructor-derivado	Identifier 'a' has already been declared	let a; let a
+constructor-derivado	Identifier 'a' has already been declared	let a; var a
+constructor-derivado	ok	var a; var a
+constructor-derivado	Strict mode code may not include a with statement	with ({}) ;
+constructor-derivado	Octal literals are not allowed in strict mode.	010
+constructor-derivado	Octal escape sequences are not allowed in strict mode.	"\01"
+constructor-derivado	Delete of an unqualified identifier in strict mode.	delete arguments
+constructor-derivado	Unexpected strict mode reserved word	yield
+constructor-derivado	Unexpected strict mode reserved word	yield 1
+constructor-derivado	Unexpected strict mode reserved word	var yield
+constructor-derivado	ok	await
+constructor-derivado	await is only valid in async functions and the top level bodies of modules	await 1
+constructor-derivado	ok	var await
+constructor-derivado	ok	async () => await 1
+constructor-derivado	Illegal return statement	return
+constructor-derivado	Illegal break statement	break
+constructor-derivado	Illegal continue statement: no surrounding iteration statement	continue
+constructor-derivado	Cannot use 'import.meta' outside a module	import.meta
+constructor-derivado	Cannot use import statement outside a module	import a from "b"
+constructor-derivado	Unexpected token 'export'	export {}
+constructor-derivado	Unexpected eval or arguments in strict mode	eval = 1
+constructor-derivado	Unexpected strict mode reserved word	interface
+constructor-derivado	Unexpected strict mode reserved word	var let
+constructor-derivado	ok	let⏎a
+constructor-derivado	Octal literals are not allowed in strict mode.	"use strict"; 010
+constructor-derivado	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+constructor-derivado	ok	#!a
+constructor-derivado	ok	<!-- a
+constructor-derivado	ok	--> a
+constructor-derivado	ok	
+constructor-derivado	Duplicate parameter name not allowed in this context	function f(a, a) {}
+constructor-derivado	Identifier 'f' has already been declared	{ function f() {} function f() {} }
+constructor-derivado	In strict mode code, functions can only be declared at top level or inside a block.	if (1) function f() {}
+constructor-derivado	ok	`${super.x}`
+constructor-derivado	ok	[super.x] = [1]
+constructor-derivado	ok	super.x = 1
+constructor-derivado	ok	super.x++
+constructor-derivado	'super' keyword unexpected here	super
+constructor-derivado	ok	super.x`a`
+constructor-derivado	ok	new super.x
+constructor-derivado	ok	typeof super.x
+constructor-derivado	'super' keyword unexpected here	super?.x
+constructor-derivado	Unexpected eval or arguments in strict mode	class arguments {}
+constructor-derivado	Unexpected eval or arguments in strict mode	try {} catch (arguments) {}
+
+flecha-en-derivado	ok	1
+flecha-en-derivado	ok	super.x
+flecha-en-derivado	ok	super["x"]
+flecha-en-derivado	ok	super()
+flecha-en-derivado	ok	new.target
+flecha-en-derivado	ok	arguments
+flecha-en-derivado	Private field '#a' must be declared in an enclosing class	this.#a
+flecha-en-derivado	Private field '#b' must be declared in an enclosing class	this.#b
+flecha-en-derivado	Private field '#a' must be declared in an enclosing class	#a in this
+flecha-en-derivado	Private field '#b' must be declared in an enclosing class	#b in this
+flecha-en-derivado	Private fields can not be deleted	delete this.#a
+flecha-en-derivado	ok	() => super.x
+flecha-en-derivado	ok	() => super()
+flecha-en-derivado	ok	() => new.target
+flecha-en-derivado	ok	() => arguments
+flecha-en-derivado	Private field '#a' must be declared in an enclosing class	() => this.#a
+flecha-en-derivado	ok	() => { () => super.x }
+flecha-en-derivado	'super' keyword unexpected here	function f() { super.x }
+flecha-en-derivado	'super' keyword unexpected here	function f() { super() }
+flecha-en-derivado	ok	function f() { new.target }
+flecha-en-derivado	ok	function f() { arguments }
+flecha-en-derivado	Private field '#a' must be declared in an enclosing class	function f() { this.#a }
+flecha-en-derivado	ok	({ m() { super.x } })
+flecha-en-derivado	'super' keyword unexpected here	({ m() { super() } })
+flecha-en-derivado	ok	({ [super.x]: 1 })
+flecha-en-derivado	ok	(a = super.x) => 1
+flecha-en-derivado	ok	(a = new.target) => 1
+flecha-en-derivado	Unexpected eval or arguments in strict mode	var arguments
+flecha-en-derivado	Unexpected eval or arguments in strict mode	let arguments
+flecha-en-derivado	Unexpected eval or arguments in strict mode	(arguments) => 1
+flecha-en-derivado	Unexpected eval or arguments in strict mode	arguments => 1
+flecha-en-derivado	ok	({ arguments })
+flecha-en-derivado	ok	({ arguments: 1 })
+flecha-en-derivado	ok	a.arguments
+flecha-en-derivado	ok	arguments: 1
+flecha-en-derivado	Unexpected eval or arguments in strict mode	function f(arguments) {}
+flecha-en-derivado	Unexpected eval or arguments in strict mode	function arguments() {}
+flecha-en-derivado	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+flecha-en-derivado	ok	(class { [arguments] = 1 })
+flecha-en-derivado	ok	(class { [super.x] = 1 })
+flecha-en-derivado	ok	(class { a = super.x })
+flecha-en-derivado	ok	(class extends Object { constructor() { super() } })
+flecha-en-derivado	'super' keyword unexpected here	(class { constructor() { super() } })
+flecha-en-derivado	ok	(class { m() { super.x } })
+flecha-en-derivado	Private field '#a' must be declared in an enclosing class	(class { #d; m() { this.#a; this.#d } })
+flecha-en-derivado	ok	(class { #a; m() { this.#a } })
+flecha-en-derivado	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+flecha-en-derivado	ok	(class extends (super.x) {})
+flecha-en-derivado	ok	(class { static { super.x } })
+flecha-en-derivado	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+flecha-en-derivado	Identifier 'a' has already been declared	let a; let a
+flecha-en-derivado	Identifier 'a' has already been declared	let a; var a
+flecha-en-derivado	ok	var a; var a
+flecha-en-derivado	Strict mode code may not include a with statement	with ({}) ;
+flecha-en-derivado	Octal literals are not allowed in strict mode.	010
+flecha-en-derivado	Octal escape sequences are not allowed in strict mode.	"\01"
+flecha-en-derivado	Delete of an unqualified identifier in strict mode.	delete arguments
+flecha-en-derivado	Unexpected strict mode reserved word	yield
+flecha-en-derivado	Unexpected strict mode reserved word	yield 1
+flecha-en-derivado	Unexpected strict mode reserved word	var yield
+flecha-en-derivado	ok	await
+flecha-en-derivado	await is only valid in async functions and the top level bodies of modules	await 1
+flecha-en-derivado	ok	var await
+flecha-en-derivado	ok	async () => await 1
+flecha-en-derivado	Illegal return statement	return
+flecha-en-derivado	Illegal break statement	break
+flecha-en-derivado	Illegal continue statement: no surrounding iteration statement	continue
+flecha-en-derivado	Cannot use 'import.meta' outside a module	import.meta
+flecha-en-derivado	Cannot use import statement outside a module	import a from "b"
+flecha-en-derivado	Unexpected token 'export'	export {}
+flecha-en-derivado	Unexpected eval or arguments in strict mode	eval = 1
+flecha-en-derivado	Unexpected strict mode reserved word	interface
+flecha-en-derivado	Unexpected strict mode reserved word	var let
+flecha-en-derivado	ok	let⏎a
+flecha-en-derivado	Octal literals are not allowed in strict mode.	"use strict"; 010
+flecha-en-derivado	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+flecha-en-derivado	ok	#!a
+flecha-en-derivado	ok	<!-- a
+flecha-en-derivado	ok	--> a
+flecha-en-derivado	ok	
+flecha-en-derivado	Duplicate parameter name not allowed in this context	function f(a, a) {}
+flecha-en-derivado	Identifier 'f' has already been declared	{ function f() {} function f() {} }
+flecha-en-derivado	In strict mode code, functions can only be declared at top level or inside a block.	if (1) function f() {}
+flecha-en-derivado	ok	`${super.x}`
+flecha-en-derivado	ok	[super.x] = [1]
+flecha-en-derivado	ok	super.x = 1
+flecha-en-derivado	ok	super.x++
+flecha-en-derivado	'super' keyword unexpected here	super
+flecha-en-derivado	ok	super.x`a`
+flecha-en-derivado	ok	new super.x
+flecha-en-derivado	ok	typeof super.x
+flecha-en-derivado	'super' keyword unexpected here	super?.x
+flecha-en-derivado	Unexpected eval or arguments in strict mode	class arguments {}
+flecha-en-derivado	Unexpected eval or arguments in strict mode	try {} catch (arguments) {}
+
+campo	ok	1
+campo	ok	super.x
+campo	ok	super["x"]
+campo	'super' keyword unexpected here	super()
+campo	ok	new.target
+campo	'arguments' is not allowed in class field initializer or static initialization block	arguments
+campo	ok	this.#a
+campo	Private field '#b' must be declared in an enclosing class	this.#b
+campo	ok	#a in this
+campo	Private field '#b' must be declared in an enclosing class	#b in this
+campo	Private fields can not be deleted	delete this.#a
+campo	ok	() => super.x
+campo	'super' keyword unexpected here	() => super()
+campo	ok	() => new.target
+campo	'arguments' is not allowed in class field initializer or static initialization block	() => arguments
+campo	ok	() => this.#a
+campo	ok	() => { () => super.x }
+campo	'super' keyword unexpected here	function f() { super.x }
+campo	'super' keyword unexpected here	function f() { super() }
+campo	ok	function f() { new.target }
+campo	ok	function f() { arguments }
+campo	ok	function f() { this.#a }
+campo	ok	({ m() { super.x } })
+campo	'super' keyword unexpected here	({ m() { super() } })
+campo	ok	({ [super.x]: 1 })
+campo	ok	(a = super.x) => 1
+campo	ok	(a = new.target) => 1
+campo	'arguments' is not allowed in class field initializer or static initialization block	var arguments
+campo	'arguments' is not allowed in class field initializer or static initialization block	let arguments
+campo	'arguments' is not allowed in class field initializer or static initialization block	(arguments) => 1
+campo	'arguments' is not allowed in class field initializer or static initialization block	arguments => 1
+campo	'arguments' is not allowed in class field initializer or static initialization block	({ arguments })
+campo	ok	({ arguments: 1 })
+campo	ok	a.arguments
+campo	'arguments' is not allowed in class field initializer or static initialization block	arguments: 1
+campo	Unexpected eval or arguments in strict mode	function f(arguments) {}
+campo	Unexpected eval or arguments in strict mode	function arguments() {}
+campo	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+campo	'arguments' is not allowed in class field initializer or static initialization block	(class { [arguments] = 1 })
+campo	ok	(class { [super.x] = 1 })
+campo	ok	(class { a = super.x })
+campo	ok	(class extends Object { constructor() { super() } })
+campo	'super' keyword unexpected here	(class { constructor() { super() } })
+campo	ok	(class { m() { super.x } })
+campo	ok	(class { #d; m() { this.#a; this.#d } })
+campo	ok	(class { #a; m() { this.#a } })
+campo	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+campo	ok	(class extends (super.x) {})
+campo	ok	(class { static { super.x } })
+campo	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+campo	Identifier 'a' has already been declared	let a; let a
+campo	Identifier 'a' has already been declared	let a; var a
+campo	ok	var a; var a
+campo	Strict mode code may not include a with statement	with ({}) ;
+campo	Octal literals are not allowed in strict mode.	010
+campo	Octal escape sequences are not allowed in strict mode.	"\01"
+campo	'arguments' is not allowed in class field initializer or static initialization block	delete arguments
+campo	Unexpected strict mode reserved word	yield
+campo	Unexpected strict mode reserved word	yield 1
+campo	Unexpected strict mode reserved word	var yield
+campo	ok	await
+campo	await is only valid in async functions and the top level bodies of modules	await 1
+campo	ok	var await
+campo	ok	async () => await 1
+campo	Illegal return statement	return
+campo	Illegal break statement	break
+campo	Illegal continue statement: no surrounding iteration statement	continue
+campo	Cannot use 'import.meta' outside a module	import.meta
+campo	Cannot use import statement outside a module	import a from "b"
+campo	Unexpected token 'export'	export {}
+campo	Unexpected eval or arguments in strict mode	eval = 1
+campo	Unexpected strict mode reserved word	interface
+campo	Unexpected strict mode reserved word	var let
+campo	ok	let⏎a
+campo	Octal literals are not allowed in strict mode.	"use strict"; 010
+campo	'arguments' is not allowed in class field initializer or static initialization block	"use strict"; arguments = 1
+campo	ok	#!a
+campo	ok	<!-- a
+campo	ok	--> a
+campo	ok	
+campo	Duplicate parameter name not allowed in this context	function f(a, a) {}
+campo	Identifier 'f' has already been declared	{ function f() {} function f() {} }
+campo	In strict mode code, functions can only be declared at top level or inside a block.	if (1) function f() {}
+campo	ok	`${super.x}`
+campo	ok	[super.x] = [1]
+campo	ok	super.x = 1
+campo	ok	super.x++
+campo	'super' keyword unexpected here	super
+campo	ok	super.x`a`
+campo	ok	new super.x
+campo	ok	typeof super.x
+campo	'super' keyword unexpected here	super?.x
+campo	Unexpected eval or arguments in strict mode	class arguments {}
+campo	Unexpected eval or arguments in strict mode	try {} catch (arguments) {}
+
+metodo-con-privado	ok	1
+metodo-con-privado	ok	super.x
+metodo-con-privado	ok	super["x"]
+metodo-con-privado	'super' keyword unexpected here	super()
+metodo-con-privado	ok	new.target
+metodo-con-privado	ok	arguments
+metodo-con-privado	ok	this.#a
+metodo-con-privado	Private field '#b' must be declared in an enclosing class	this.#b
+metodo-con-privado	ok	#a in this
+metodo-con-privado	Private field '#b' must be declared in an enclosing class	#b in this
+metodo-con-privado	Private fields can not be deleted	delete this.#a
+metodo-con-privado	ok	() => super.x
+metodo-con-privado	'super' keyword unexpected here	() => super()
+metodo-con-privado	ok	() => new.target
+metodo-con-privado	ok	() => arguments
+metodo-con-privado	ok	() => this.#a
+metodo-con-privado	ok	() => { () => super.x }
+metodo-con-privado	'super' keyword unexpected here	function f() { super.x }
+metodo-con-privado	'super' keyword unexpected here	function f() { super() }
+metodo-con-privado	ok	function f() { new.target }
+metodo-con-privado	ok	function f() { arguments }
+metodo-con-privado	ok	function f() { this.#a }
+metodo-con-privado	ok	({ m() { super.x } })
+metodo-con-privado	'super' keyword unexpected here	({ m() { super() } })
+metodo-con-privado	ok	({ [super.x]: 1 })
+metodo-con-privado	ok	(a = super.x) => 1
+metodo-con-privado	ok	(a = new.target) => 1
+metodo-con-privado	Unexpected eval or arguments in strict mode	var arguments
+metodo-con-privado	Unexpected eval or arguments in strict mode	let arguments
+metodo-con-privado	Unexpected eval or arguments in strict mode	(arguments) => 1
+metodo-con-privado	Unexpected eval or arguments in strict mode	arguments => 1
+metodo-con-privado	ok	({ arguments })
+metodo-con-privado	ok	({ arguments: 1 })
+metodo-con-privado	ok	a.arguments
+metodo-con-privado	ok	arguments: 1
+metodo-con-privado	Unexpected eval or arguments in strict mode	function f(arguments) {}
+metodo-con-privado	Unexpected eval or arguments in strict mode	function arguments() {}
+metodo-con-privado	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+metodo-con-privado	ok	(class { [arguments] = 1 })
+metodo-con-privado	ok	(class { [super.x] = 1 })
+metodo-con-privado	ok	(class { a = super.x })
+metodo-con-privado	ok	(class extends Object { constructor() { super() } })
+metodo-con-privado	'super' keyword unexpected here	(class { constructor() { super() } })
+metodo-con-privado	ok	(class { m() { super.x } })
+metodo-con-privado	ok	(class { #d; m() { this.#a; this.#d } })
+metodo-con-privado	ok	(class { #a; m() { this.#a } })
+metodo-con-privado	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+metodo-con-privado	ok	(class extends (super.x) {})
+metodo-con-privado	ok	(class { static { super.x } })
+metodo-con-privado	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+metodo-con-privado	Identifier 'a' has already been declared	let a; let a
+metodo-con-privado	Identifier 'a' has already been declared	let a; var a
+metodo-con-privado	ok	var a; var a
+metodo-con-privado	Strict mode code may not include a with statement	with ({}) ;
+metodo-con-privado	Octal literals are not allowed in strict mode.	010
+metodo-con-privado	Octal escape sequences are not allowed in strict mode.	"\01"
+metodo-con-privado	Delete of an unqualified identifier in strict mode.	delete arguments
+metodo-con-privado	Unexpected strict mode reserved word	yield
+metodo-con-privado	Unexpected strict mode reserved word	yield 1
+metodo-con-privado	Unexpected strict mode reserved word	var yield
+metodo-con-privado	ok	await
+metodo-con-privado	await is only valid in async functions and the top level bodies of modules	await 1
+metodo-con-privado	ok	var await
+metodo-con-privado	ok	async () => await 1
+metodo-con-privado	Illegal return statement	return
+metodo-con-privado	Illegal break statement	break
+metodo-con-privado	Illegal continue statement: no surrounding iteration statement	continue
+metodo-con-privado	Cannot use 'import.meta' outside a module	import.meta
+metodo-con-privado	Cannot use import statement outside a module	import a from "b"
+metodo-con-privado	Unexpected token 'export'	export {}
+metodo-con-privado	Unexpected eval or arguments in strict mode	eval = 1
+metodo-con-privado	Unexpected strict mode reserved word	interface
+metodo-con-privado	Unexpected strict mode reserved word	var let
+metodo-con-privado	ok	let⏎a
+metodo-con-privado	Octal literals are not allowed in strict mode.	"use strict"; 010
+metodo-con-privado	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+metodo-con-privado	ok	#!a
+metodo-con-privado	ok	<!-- a
+metodo-con-privado	ok	--> a
+metodo-con-privado	ok	
+metodo-con-privado	Duplicate parameter name not allowed in this context	function f(a, a) {}
+metodo-con-privado	Identifier 'f' has already been declared	{ function f() {} function f() {} }
+metodo-con-privado	In strict mode code, functions can only be declared at top level or inside a block.	if (1) function f() {}
+metodo-con-privado	ok	`${super.x}`
+metodo-con-privado	ok	[super.x] = [1]
+metodo-con-privado	ok	super.x = 1
+metodo-con-privado	ok	super.x++
+metodo-con-privado	'super' keyword unexpected here	super
+metodo-con-privado	ok	super.x`a`
+metodo-con-privado	ok	new super.x
+metodo-con-privado	ok	typeof super.x
+metodo-con-privado	'super' keyword unexpected here	super?.x
+metodo-con-privado	Unexpected eval or arguments in strict mode	class arguments {}
+metodo-con-privado	Unexpected eval or arguments in strict mode	try {} catch (arguments) {}
+
+clase-dentro-de-otra	ok	1
+clase-dentro-de-otra	ok	super.x
+clase-dentro-de-otra	ok	super["x"]
+clase-dentro-de-otra	'super' keyword unexpected here	super()
+clase-dentro-de-otra	ok	new.target
+clase-dentro-de-otra	ok	arguments
+clase-dentro-de-otra	ok	this.#a
+clase-dentro-de-otra	Private field '#b' must be declared in an enclosing class	this.#b
+clase-dentro-de-otra	ok	#a in this
+clase-dentro-de-otra	Private field '#b' must be declared in an enclosing class	#b in this
+clase-dentro-de-otra	Private fields can not be deleted	delete this.#a
+clase-dentro-de-otra	ok	() => super.x
+clase-dentro-de-otra	'super' keyword unexpected here	() => super()
+clase-dentro-de-otra	ok	() => new.target
+clase-dentro-de-otra	ok	() => arguments
+clase-dentro-de-otra	ok	() => this.#a
+clase-dentro-de-otra	ok	() => { () => super.x }
+clase-dentro-de-otra	'super' keyword unexpected here	function f() { super.x }
+clase-dentro-de-otra	'super' keyword unexpected here	function f() { super() }
+clase-dentro-de-otra	ok	function f() { new.target }
+clase-dentro-de-otra	ok	function f() { arguments }
+clase-dentro-de-otra	ok	function f() { this.#a }
+clase-dentro-de-otra	ok	({ m() { super.x } })
+clase-dentro-de-otra	'super' keyword unexpected here	({ m() { super() } })
+clase-dentro-de-otra	ok	({ [super.x]: 1 })
+clase-dentro-de-otra	ok	(a = super.x) => 1
+clase-dentro-de-otra	ok	(a = new.target) => 1
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	var arguments
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	let arguments
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	(arguments) => 1
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	arguments => 1
+clase-dentro-de-otra	ok	({ arguments })
+clase-dentro-de-otra	ok	({ arguments: 1 })
+clase-dentro-de-otra	ok	a.arguments
+clase-dentro-de-otra	ok	arguments: 1
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	function f(arguments) {}
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	function arguments() {}
+clase-dentro-de-otra	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+clase-dentro-de-otra	ok	(class { [arguments] = 1 })
+clase-dentro-de-otra	ok	(class { [super.x] = 1 })
+clase-dentro-de-otra	ok	(class { a = super.x })
+clase-dentro-de-otra	ok	(class extends Object { constructor() { super() } })
+clase-dentro-de-otra	'super' keyword unexpected here	(class { constructor() { super() } })
+clase-dentro-de-otra	ok	(class { m() { super.x } })
+clase-dentro-de-otra	ok	(class { #d; m() { this.#a; this.#d } })
+clase-dentro-de-otra	ok	(class { #a; m() { this.#a } })
+clase-dentro-de-otra	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+clase-dentro-de-otra	ok	(class extends (super.x) {})
+clase-dentro-de-otra	ok	(class { static { super.x } })
+clase-dentro-de-otra	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+clase-dentro-de-otra	Identifier 'a' has already been declared	let a; let a
+clase-dentro-de-otra	Identifier 'a' has already been declared	let a; var a
+clase-dentro-de-otra	ok	var a; var a
+clase-dentro-de-otra	Strict mode code may not include a with statement	with ({}) ;
+clase-dentro-de-otra	Octal literals are not allowed in strict mode.	010
+clase-dentro-de-otra	Octal escape sequences are not allowed in strict mode.	"\01"
+clase-dentro-de-otra	Delete of an unqualified identifier in strict mode.	delete arguments
+clase-dentro-de-otra	Unexpected strict mode reserved word	yield
+clase-dentro-de-otra	Unexpected strict mode reserved word	yield 1
+clase-dentro-de-otra	Unexpected strict mode reserved word	var yield
+clase-dentro-de-otra	ok	await
+clase-dentro-de-otra	await is only valid in async functions and the top level bodies of modules	await 1
+clase-dentro-de-otra	ok	var await
+clase-dentro-de-otra	ok	async () => await 1
+clase-dentro-de-otra	Illegal return statement	return
+clase-dentro-de-otra	Illegal break statement	break
+clase-dentro-de-otra	Illegal continue statement: no surrounding iteration statement	continue
+clase-dentro-de-otra	Cannot use 'import.meta' outside a module	import.meta
+clase-dentro-de-otra	Cannot use import statement outside a module	import a from "b"
+clase-dentro-de-otra	Unexpected token 'export'	export {}
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	eval = 1
+clase-dentro-de-otra	Unexpected strict mode reserved word	interface
+clase-dentro-de-otra	Unexpected strict mode reserved word	var let
+clase-dentro-de-otra	ok	let⏎a
+clase-dentro-de-otra	Octal literals are not allowed in strict mode.	"use strict"; 010
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	"use strict"; arguments = 1
+clase-dentro-de-otra	ok	#!a
+clase-dentro-de-otra	ok	<!-- a
+clase-dentro-de-otra	ok	--> a
+clase-dentro-de-otra	ok	
+clase-dentro-de-otra	Duplicate parameter name not allowed in this context	function f(a, a) {}
+clase-dentro-de-otra	Identifier 'f' has already been declared	{ function f() {} function f() {} }
+clase-dentro-de-otra	In strict mode code, functions can only be declared at top level or inside a block.	if (1) function f() {}
+clase-dentro-de-otra	ok	`${super.x}`
+clase-dentro-de-otra	ok	[super.x] = [1]
+clase-dentro-de-otra	ok	super.x = 1
+clase-dentro-de-otra	ok	super.x++
+clase-dentro-de-otra	'super' keyword unexpected here	super
+clase-dentro-de-otra	ok	super.x`a`
+clase-dentro-de-otra	ok	new super.x
+clase-dentro-de-otra	ok	typeof super.x
+clase-dentro-de-otra	'super' keyword unexpected here	super?.x
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	class arguments {}
+clase-dentro-de-otra	Unexpected eval or arguments in strict mode	try {} catch (arguments) {}
+
+bloque-estatico	ok	1
+bloque-estatico	ok	super.x
+bloque-estatico	ok	super["x"]
+bloque-estatico	'super' keyword unexpected here	super()
+bloque-estatico	ok	new.target
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	arguments
+bloque-estatico	ok	this.#a
+bloque-estatico	Private field '#b' must be declared in an enclosing class	this.#b
+bloque-estatico	ok	#a in this
+bloque-estatico	Private field '#b' must be declared in an enclosing class	#b in this
+bloque-estatico	Private fields can not be deleted	delete this.#a
+bloque-estatico	ok	() => super.x
+bloque-estatico	'super' keyword unexpected here	() => super()
+bloque-estatico	ok	() => new.target
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	() => arguments
+bloque-estatico	ok	() => this.#a
+bloque-estatico	ok	() => { () => super.x }
+bloque-estatico	'super' keyword unexpected here	function f() { super.x }
+bloque-estatico	'super' keyword unexpected here	function f() { super() }
+bloque-estatico	ok	function f() { new.target }
+bloque-estatico	ok	function f() { arguments }
+bloque-estatico	ok	function f() { this.#a }
+bloque-estatico	ok	({ m() { super.x } })
+bloque-estatico	'super' keyword unexpected here	({ m() { super() } })
+bloque-estatico	ok	({ [super.x]: 1 })
+bloque-estatico	ok	(a = super.x) => 1
+bloque-estatico	ok	(a = new.target) => 1
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	var arguments
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	let arguments
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	(arguments) => 1
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	arguments => 1
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	({ arguments })
+bloque-estatico	ok	({ arguments: 1 })
+bloque-estatico	ok	a.arguments
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	arguments: 1
+bloque-estatico	Unexpected eval or arguments in strict mode	function f(arguments) {}
+bloque-estatico	Unexpected eval or arguments in strict mode	function arguments() {}
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	(class { a = arguments })
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	(class { [arguments] = 1 })
+bloque-estatico	ok	(class { [super.x] = 1 })
+bloque-estatico	ok	(class { a = super.x })
+bloque-estatico	ok	(class extends Object { constructor() { super() } })
+bloque-estatico	'super' keyword unexpected here	(class { constructor() { super() } })
+bloque-estatico	ok	(class { m() { super.x } })
+bloque-estatico	ok	(class { #d; m() { this.#a; this.#d } })
+bloque-estatico	ok	(class { #a; m() { this.#a } })
+bloque-estatico	Private field '#e' must be declared in an enclosing class	(class { m() { this.#e } })
+bloque-estatico	ok	(class extends (super.x) {})
+bloque-estatico	ok	(class { static { super.x } })
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	(class { static { arguments } })
+bloque-estatico	Identifier 'a' has already been declared	let a; let a
+bloque-estatico	Identifier 'a' has already been declared	let a; var a
+bloque-estatico	ok	var a; var a
+bloque-estatico	Strict mode code may not include a with statement	with ({}) ;
+bloque-estatico	Octal literals are not allowed in strict mode.	010
+bloque-estatico	Octal escape sequences are not allowed in strict mode.	"\01"
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	delete arguments
+bloque-estatico	Unexpected strict mode reserved word	yield
+bloque-estatico	Unexpected strict mode reserved word	yield 1
+bloque-estatico	Unexpected strict mode reserved word	var yield
+bloque-estatico	ok	await
+bloque-estatico	await is only valid in async functions and the top level bodies of modules	await 1
+bloque-estatico	ok	var await
+bloque-estatico	ok	async () => await 1
+bloque-estatico	Illegal return statement	return
+bloque-estatico	Illegal break statement	break
+bloque-estatico	Illegal continue statement: no surrounding iteration statement	continue
+bloque-estatico	Cannot use 'import.meta' outside a module	import.meta
+bloque-estatico	Cannot use import statement outside a module	import a from "b"
+bloque-estatico	Unexpected token 'export'	export {}
+bloque-estatico	Unexpected eval or arguments in strict mode	eval = 1
+bloque-estatico	Unexpected strict mode reserved word	interface
+bloque-estatico	Unexpected strict mode reserved word	var let
+bloque-estatico	ok	let⏎a
+bloque-estatico	Octal literals are not allowed in strict mode.	"use strict"; 010
+bloque-estatico	'arguments' is not allowed in class field initializer or static initialization block	"use strict"; arguments = 1
+bloque-estatico	ok	#!a
+bloque-estatico	ok	<!-- a
+bloque-estatico	ok	--> a
+bloque-estatico	ok	
+bloque-estatico	Duplicate parameter name not allowed in this context	function f(a, a) {}
+bloque-estatico	Identifier 'f' has already been declared	{ function f() {} function f() {} }
+bloque-estatico	In strict mode code, functions can only be declared at top level or inside a block.	if (1) function f() {}
+bloque-estatico	ok	`${super.x}`
+bloque-estatico	ok	[super.x] = [1]
+bloque-estatico	ok	super.x = 1
+bloque-estatico	ok	super.x++
+bloque-estatico	'super' keyword unexpected here	super
+bloque-estatico	ok	super.x`a`
+bloque-estatico	ok	new super.x
+bloque-estatico	ok	typeof super.x
+bloque-estatico	'super' keyword unexpected here	super?.x
+bloque-estatico	Unexpected eval or arguments in strict mode	class arguments {}
+bloque-estatico	Unexpected eval or arguments in strict mode	try {} catch (arguments) {}
+
+Function	ok	 ¦ 
+Function	ok	a, b ¦ return a + b
+Function	Unexpected end of arg string	/* ¦ */){
+Function	Unexpected end of arg string	/* ¦ */ return 1
+Function	Unexpected end of arg string	a /* ¦ */ return a
+Function	ok	a // ¦ return a
+Function	ok	a /**/ ¦ return a
+Function	Single function literal required	a ¦ }); (function () {
+Function	Single function literal required	a ¦ }) + (function () {
+Function	Arg string terminates parameters early	a) { } function g( ¦ 
+Function	Arg string terminates parameters early	a) {}, function ( ¦ 
+Function	Arg string terminates parameters early	a){}// ¦ 
+Function	Arg string terminates parameters early	) { // ¦ 
+Function	Unexpected token '}'	 ¦ }//
+Function	Unexpected token '}'	 ¦ } //
+Function	Single function literal required	 ¦ }, {
+Function	Unexpected token '}'	a ¦ }
+Function	Unexpected token ')'	a ¦ {
+Function	ok	a ¦ {}
+Function	Invalid or unexpected token	a ¦ /*
+Function	ok	a ¦ //
+Function	Unexpected token '*'	a ¦ */
+Function	Unexpected end of input	a ¦ `
+Function	Invalid or unexpected token	a ¦ "
+Function	Illegal 'use strict' directive in function with non-simple parameter list	a = 1 ¦ "use strict"
+Function	ok	a = 1 ¦ return a
+Function	ok	a, a ¦ 
+Function	Duplicate parameter name not allowed in this context	a, a ¦ "use strict"
+Function	ok	...a ¦ 
+Function	Rest parameter must be last formal parameter	...a, b ¦ 
+Function	Rest parameter may not have a default initializer	...a = 1 ¦ 
+Function	ok	a, ¦ 
+Function	Unexpected token ','	, ¦ 
+Function	Unexpected token ','	a, , b ¦ 
+Function	Arg string terminates parameters early	a b ¦ 
+Function	Arg string terminates parameters early	a; b ¦ 
+Function	Unexpected number	1 ¦ 
+Function	Unexpected string	"use strict" ¦ 
+Function	ok	{a} ¦ return a
+Function	Identifier 'a' has already been declared	{a} ¦ let a
+Function	Identifier 'a' has already been declared	a ¦ let a
+Function	ok	a ¦ var a
+Function	ok	a ¦ { let a }
+Function	ok	[a, ...b] ¦ 
+Function	ok	<!-- ¦ 
+Function	ok	a <!-- ¦ 
+Function	ok	a⏎--> ¦ 
+Function	Unexpected token '--'	--> ¦ 
+Function	ok	a ¦ <!-- b
+Function	ok	a ¦ --> b
+Function	ok	a ¦ b⏎--> c
+Function	Invalid or unexpected token	#!a ¦ 
+Function	Invalid or unexpected token	 ¦ #!a
+Function	'super' keyword unexpected here	 ¦ super.a
+Function	'super' keyword unexpected here	 ¦ super()
+Function	'super' keyword unexpected here	a = super.b ¦ 
+Function	ok	 ¦ new.target
+Function	ok	a = new.target ¦ 
+Function	ok	 ¦ arguments
+Function	ok	arguments ¦ 
+Function	ok	eval ¦ 
+Function	Unexpected eval or arguments in strict mode	eval ¦ "use strict"
+Function	Unexpected strict mode reserved word	interface ¦ "use strict"
+Function	ok	yield ¦ 
+Function	ok	await ¦ 
+Function	ok	 ¦ yield
+Function	Unexpected number	 ¦ yield 1
+Function	ok	 ¦ await
+Function	await is only valid in async functions and the top level bodies of modules	 ¦ await 1
+Function	ok	 ¦ var yield
+Function	ok	 ¦ var await
+Function	ok	a = yield ¦ 
+Function	Arg string terminates parameters early	a = await 1 ¦ 
+Function	Arg string terminates parameters early	a = () => await 1 ¦ 
+Function	ok	 ¦ return
+Function	ok	 ¦ return 1
+Function	Illegal break statement	 ¦ break
+Function	Identifier 'a' has already been declared	 ¦ let a; let a
+Function	Identifier 'a' has already been declared	 ¦ let a; var a
+Function	Cannot use 'import.meta' outside a module	 ¦ import.meta
+Function	ok	 ¦ import("a")
+Function	Private field '#a' must be declared in an enclosing class	 ¦ this.#a
+Function	Unexpected token 'this'	this ¦ 
+Function	Strict mode code may not include a with statement	 ¦ "use strict"; with (a) b
+Function	ok	 ¦ with (a) b
+Function	Octal literals are not allowed in strict mode.	 ¦ "use strict"; 010
+Function	ok	 ¦ 010
+Function	ok	 ¦ /a/.test(b)
+Function	Invalid or unexpected token	a = " ¦ "
+Function	Unexpected end of arg string	a = ` ¦ `
+Function	Unexpected token ')'	a = ¦ 1
+Function	Unexpected token ')'	a = 1 / ¦ / 2
+Function	Invalid regular expression: missing /	a = / ¦ /
+Function	ok	a = /b/ ¦ 
+Function	Unexpected end of arg string	a = (b ¦ 
+Function	Unexpected token ')'	a = {b ¦ }
+Function	ok	a = function () {} ¦ 
+Function	Unexpected token ')'	a = function () { ¦ }
+Function	Unexpected token '('	(a) ¦ 
+Function	Arg string terminates parameters early	a.b ¦ 
+Function	ok	async ¦ 
+Function	ok	let ¦ 
+Function	ok	a⏎ ¦ ⏎
+Function	Unexpected identifier 'b'	a ¦ a b
+Function	ok	a ¦ a⏎b
+Function	ok	 ¦ function anonymous() {}
+Function	ok	 ¦ let anonymous
+Function	ok	anonymous ¦ 
+
+GeneratorFunction	ok	 ¦ 
+GeneratorFunction	ok	a, b ¦ return a + b
+GeneratorFunction	Unexpected end of arg string	/* ¦ */){
+GeneratorFunction	Unexpected end of arg string	/* ¦ */ return 1
+GeneratorFunction	Unexpected end of arg string	a /* ¦ */ return a
+GeneratorFunction	ok	a // ¦ return a
+GeneratorFunction	ok	a /**/ ¦ return a
+GeneratorFunction	Single function literal required	a ¦ }); (function () {
+GeneratorFunction	Single function literal required	a ¦ }) + (function () {
+GeneratorFunction	Arg string terminates parameters early	a) { } function g( ¦ 
+GeneratorFunction	Arg string terminates parameters early	a) {}, function ( ¦ 
+GeneratorFunction	Arg string terminates parameters early	a){}// ¦ 
+GeneratorFunction	Arg string terminates parameters early	) { // ¦ 
+GeneratorFunction	Unexpected token '}'	 ¦ }//
+GeneratorFunction	Unexpected token '}'	 ¦ } //
+GeneratorFunction	Single function literal required	 ¦ }, {
+GeneratorFunction	Unexpected token '}'	a ¦ }
+GeneratorFunction	Unexpected token ')'	a ¦ {
+GeneratorFunction	ok	a ¦ {}
+GeneratorFunction	Invalid or unexpected token	a ¦ /*
+GeneratorFunction	ok	a ¦ //
+GeneratorFunction	Unexpected token '*'	a ¦ */
+GeneratorFunction	Unexpected end of input	a ¦ `
+GeneratorFunction	Invalid or unexpected token	a ¦ "
+GeneratorFunction	Illegal 'use strict' directive in function with non-simple parameter list	a = 1 ¦ "use strict"
+GeneratorFunction	ok	a = 1 ¦ return a
+GeneratorFunction	ok	a, a ¦ 
+GeneratorFunction	Duplicate parameter name not allowed in this context	a, a ¦ "use strict"
+GeneratorFunction	ok	...a ¦ 
+GeneratorFunction	Rest parameter must be last formal parameter	...a, b ¦ 
+GeneratorFunction	Rest parameter may not have a default initializer	...a = 1 ¦ 
+GeneratorFunction	ok	a, ¦ 
+GeneratorFunction	Unexpected token ','	, ¦ 
+GeneratorFunction	Unexpected token ','	a, , b ¦ 
+GeneratorFunction	Arg string terminates parameters early	a b ¦ 
+GeneratorFunction	Arg string terminates parameters early	a; b ¦ 
+GeneratorFunction	Unexpected number	1 ¦ 
+GeneratorFunction	Unexpected string	"use strict" ¦ 
+GeneratorFunction	ok	{a} ¦ return a
+GeneratorFunction	Identifier 'a' has already been declared	{a} ¦ let a
+GeneratorFunction	Identifier 'a' has already been declared	a ¦ let a
+GeneratorFunction	ok	a ¦ var a
+GeneratorFunction	ok	a ¦ { let a }
+GeneratorFunction	ok	[a, ...b] ¦ 
+GeneratorFunction	ok	<!-- ¦ 
+GeneratorFunction	ok	a <!-- ¦ 
+GeneratorFunction	ok	a⏎--> ¦ 
+GeneratorFunction	Unexpected token '--'	--> ¦ 
+GeneratorFunction	ok	a ¦ <!-- b
+GeneratorFunction	ok	a ¦ --> b
+GeneratorFunction	ok	a ¦ b⏎--> c
+GeneratorFunction	Invalid or unexpected token	#!a ¦ 
+GeneratorFunction	Invalid or unexpected token	 ¦ #!a
+GeneratorFunction	'super' keyword unexpected here	 ¦ super.a
+GeneratorFunction	'super' keyword unexpected here	 ¦ super()
+GeneratorFunction	'super' keyword unexpected here	a = super.b ¦ 
+GeneratorFunction	ok	 ¦ new.target
+GeneratorFunction	ok	a = new.target ¦ 
+GeneratorFunction	ok	 ¦ arguments
+GeneratorFunction	ok	arguments ¦ 
+GeneratorFunction	ok	eval ¦ 
+GeneratorFunction	Unexpected eval or arguments in strict mode	eval ¦ "use strict"
+GeneratorFunction	Unexpected strict mode reserved word	interface ¦ "use strict"
+GeneratorFunction	Unexpected identifier 'yield'	yield ¦ 
+GeneratorFunction	ok	await ¦ 
+GeneratorFunction	ok	 ¦ yield
+GeneratorFunction	ok	 ¦ yield 1
+GeneratorFunction	ok	 ¦ await
+GeneratorFunction	await is only valid in async functions and the top level bodies of modules	 ¦ await 1
+GeneratorFunction	Unexpected identifier 'yield'	 ¦ var yield
+GeneratorFunction	ok	 ¦ var await
+GeneratorFunction	Yield expression not allowed in formal parameter	a = yield ¦ 
+GeneratorFunction	Arg string terminates parameters early	a = await 1 ¦ 
+GeneratorFunction	Arg string terminates parameters early	a = () => await 1 ¦ 
+GeneratorFunction	ok	 ¦ return
+GeneratorFunction	ok	 ¦ return 1
+GeneratorFunction	Illegal break statement	 ¦ break
+GeneratorFunction	Identifier 'a' has already been declared	 ¦ let a; let a
+GeneratorFunction	Identifier 'a' has already been declared	 ¦ let a; var a
+GeneratorFunction	Cannot use 'import.meta' outside a module	 ¦ import.meta
+GeneratorFunction	ok	 ¦ import("a")
+GeneratorFunction	Private field '#a' must be declared in an enclosing class	 ¦ this.#a
+GeneratorFunction	Unexpected token 'this'	this ¦ 
+GeneratorFunction	Strict mode code may not include a with statement	 ¦ "use strict"; with (a) b
+GeneratorFunction	ok	 ¦ with (a) b
+GeneratorFunction	Octal literals are not allowed in strict mode.	 ¦ "use strict"; 010
+GeneratorFunction	ok	 ¦ 010
+GeneratorFunction	ok	 ¦ /a/.test(b)
+GeneratorFunction	Invalid or unexpected token	a = " ¦ "
+GeneratorFunction	Unexpected end of arg string	a = ` ¦ `
+GeneratorFunction	Unexpected token ')'	a = ¦ 1
+GeneratorFunction	Unexpected token ')'	a = 1 / ¦ / 2
+GeneratorFunction	Invalid regular expression: missing /	a = / ¦ /
+GeneratorFunction	ok	a = /b/ ¦ 
+GeneratorFunction	Unexpected end of arg string	a = (b ¦ 
+GeneratorFunction	Unexpected token ')'	a = {b ¦ }
+GeneratorFunction	ok	a = function () {} ¦ 
+GeneratorFunction	Unexpected token ')'	a = function () { ¦ }
+GeneratorFunction	Unexpected token '('	(a) ¦ 
+GeneratorFunction	Arg string terminates parameters early	a.b ¦ 
+GeneratorFunction	ok	async ¦ 
+GeneratorFunction	ok	let ¦ 
+GeneratorFunction	ok	a⏎ ¦ ⏎
+GeneratorFunction	Unexpected identifier 'b'	a ¦ a b
+GeneratorFunction	ok	a ¦ a⏎b
+GeneratorFunction	ok	 ¦ function anonymous() {}
+GeneratorFunction	ok	 ¦ let anonymous
+GeneratorFunction	ok	anonymous ¦ 
+
+AsyncFunction	ok	 ¦ 
+AsyncFunction	ok	a, b ¦ return a + b
+AsyncFunction	Unexpected end of arg string	/* ¦ */){
+AsyncFunction	Unexpected end of arg string	/* ¦ */ return 1
+AsyncFunction	Unexpected end of arg string	a /* ¦ */ return a
+AsyncFunction	ok	a // ¦ return a
+AsyncFunction	ok	a /**/ ¦ return a
+AsyncFunction	Single function literal required	a ¦ }); (function () {
+AsyncFunction	Single function literal required	a ¦ }) + (function () {
+AsyncFunction	Arg string terminates parameters early	a) { } function g( ¦ 
+AsyncFunction	Arg string terminates parameters early	a) {}, function ( ¦ 
+AsyncFunction	Arg string terminates parameters early	a){}// ¦ 
+AsyncFunction	Arg string terminates parameters early	) { // ¦ 
+AsyncFunction	Unexpected token '}'	 ¦ }//
+AsyncFunction	Unexpected token '}'	 ¦ } //
+AsyncFunction	Single function literal required	 ¦ }, {
+AsyncFunction	Unexpected token '}'	a ¦ }
+AsyncFunction	Unexpected token ')'	a ¦ {
+AsyncFunction	ok	a ¦ {}
+AsyncFunction	Invalid or unexpected token	a ¦ /*
+AsyncFunction	ok	a ¦ //
+AsyncFunction	Unexpected token '*'	a ¦ */
+AsyncFunction	Unexpected end of input	a ¦ `
+AsyncFunction	Invalid or unexpected token	a ¦ "
+AsyncFunction	Illegal 'use strict' directive in function with non-simple parameter list	a = 1 ¦ "use strict"
+AsyncFunction	ok	a = 1 ¦ return a
+AsyncFunction	ok	a, a ¦ 
+AsyncFunction	Duplicate parameter name not allowed in this context	a, a ¦ "use strict"
+AsyncFunction	ok	...a ¦ 
+AsyncFunction	Rest parameter must be last formal parameter	...a, b ¦ 
+AsyncFunction	Rest parameter may not have a default initializer	...a = 1 ¦ 
+AsyncFunction	ok	a, ¦ 
+AsyncFunction	Unexpected token ','	, ¦ 
+AsyncFunction	Unexpected token ','	a, , b ¦ 
+AsyncFunction	Arg string terminates parameters early	a b ¦ 
+AsyncFunction	Arg string terminates parameters early	a; b ¦ 
+AsyncFunction	Unexpected number	1 ¦ 
+AsyncFunction	Unexpected string	"use strict" ¦ 
+AsyncFunction	ok	{a} ¦ return a
+AsyncFunction	Identifier 'a' has already been declared	{a} ¦ let a
+AsyncFunction	Identifier 'a' has already been declared	a ¦ let a
+AsyncFunction	ok	a ¦ var a
+AsyncFunction	ok	a ¦ { let a }
+AsyncFunction	ok	[a, ...b] ¦ 
+AsyncFunction	ok	<!-- ¦ 
+AsyncFunction	ok	a <!-- ¦ 
+AsyncFunction	ok	a⏎--> ¦ 
+AsyncFunction	Unexpected token '--'	--> ¦ 
+AsyncFunction	ok	a ¦ <!-- b
+AsyncFunction	ok	a ¦ --> b
+AsyncFunction	ok	a ¦ b⏎--> c
+AsyncFunction	Invalid or unexpected token	#!a ¦ 
+AsyncFunction	Invalid or unexpected token	 ¦ #!a
+AsyncFunction	'super' keyword unexpected here	 ¦ super.a
+AsyncFunction	'super' keyword unexpected here	 ¦ super()
+AsyncFunction	'super' keyword unexpected here	a = super.b ¦ 
+AsyncFunction	ok	 ¦ new.target
+AsyncFunction	ok	a = new.target ¦ 
+AsyncFunction	ok	 ¦ arguments
+AsyncFunction	ok	arguments ¦ 
+AsyncFunction	ok	eval ¦ 
+AsyncFunction	Unexpected eval or arguments in strict mode	eval ¦ "use strict"
+AsyncFunction	Unexpected strict mode reserved word	interface ¦ "use strict"
+AsyncFunction	ok	yield ¦ 
+AsyncFunction	Unexpected reserved word	await ¦ 
+AsyncFunction	ok	 ¦ yield
+AsyncFunction	Unexpected number	 ¦ yield 1
+AsyncFunction	Unexpected token '}'	 ¦ await
+AsyncFunction	ok	 ¦ await 1
+AsyncFunction	ok	 ¦ var yield
+AsyncFunction	Unexpected reserved word	 ¦ var await
+AsyncFunction	ok	a = yield ¦ 
+AsyncFunction	Illegal await-expression in formal parameters of async function	a = await 1 ¦ 
+AsyncFunction	Arg string terminates parameters early	a = () => await 1 ¦ 
+AsyncFunction	ok	 ¦ return
+AsyncFunction	ok	 ¦ return 1
+AsyncFunction	Illegal break statement	 ¦ break
+AsyncFunction	Identifier 'a' has already been declared	 ¦ let a; let a
+AsyncFunction	Identifier 'a' has already been declared	 ¦ let a; var a
+AsyncFunction	Cannot use 'import.meta' outside a module	 ¦ import.meta
+AsyncFunction	ok	 ¦ import("a")
+AsyncFunction	Private field '#a' must be declared in an enclosing class	 ¦ this.#a
+AsyncFunction	Unexpected token 'this'	this ¦ 
+AsyncFunction	Strict mode code may not include a with statement	 ¦ "use strict"; with (a) b
+AsyncFunction	ok	 ¦ with (a) b
+AsyncFunction	Octal literals are not allowed in strict mode.	 ¦ "use strict"; 010
+AsyncFunction	ok	 ¦ 010
+AsyncFunction	ok	 ¦ /a/.test(b)
+AsyncFunction	Invalid or unexpected token	a = " ¦ "
+AsyncFunction	Unexpected end of arg string	a = ` ¦ `
+AsyncFunction	Unexpected token ')'	a = ¦ 1
+AsyncFunction	Unexpected token ')'	a = 1 / ¦ / 2
+AsyncFunction	Invalid regular expression: missing /	a = / ¦ /
+AsyncFunction	ok	a = /b/ ¦ 
+AsyncFunction	Unexpected end of arg string	a = (b ¦ 
+AsyncFunction	Unexpected token ')'	a = {b ¦ }
+AsyncFunction	ok	a = function () {} ¦ 
+AsyncFunction	Unexpected token ')'	a = function () { ¦ }
+AsyncFunction	Unexpected token '('	(a) ¦ 
+AsyncFunction	Arg string terminates parameters early	a.b ¦ 
+AsyncFunction	ok	async ¦ 
+AsyncFunction	ok	let ¦ 
+AsyncFunction	ok	a⏎ ¦ ⏎
+AsyncFunction	Unexpected identifier 'b'	a ¦ a b
+AsyncFunction	ok	a ¦ a⏎b
+AsyncFunction	ok	 ¦ function anonymous() {}
+AsyncFunction	ok	 ¦ let anonymous
+AsyncFunction	ok	anonymous ¦ 
+
+AsyncGeneratorFunction	ok	 ¦ 
+AsyncGeneratorFunction	ok	a, b ¦ return a + b
+AsyncGeneratorFunction	Unexpected end of arg string	/* ¦ */){
+AsyncGeneratorFunction	Unexpected end of arg string	/* ¦ */ return 1
+AsyncGeneratorFunction	Unexpected end of arg string	a /* ¦ */ return a
+AsyncGeneratorFunction	ok	a // ¦ return a
+AsyncGeneratorFunction	ok	a /**/ ¦ return a
+AsyncGeneratorFunction	Single function literal required	a ¦ }); (function () {
+AsyncGeneratorFunction	Single function literal required	a ¦ }) + (function () {
+AsyncGeneratorFunction	Arg string terminates parameters early	a) { } function g( ¦ 
+AsyncGeneratorFunction	Arg string terminates parameters early	a) {}, function ( ¦ 
+AsyncGeneratorFunction	Arg string terminates parameters early	a){}// ¦ 
+AsyncGeneratorFunction	Arg string terminates parameters early	) { // ¦ 
+AsyncGeneratorFunction	Unexpected token '}'	 ¦ }//
+AsyncGeneratorFunction	Unexpected token '}'	 ¦ } //
+AsyncGeneratorFunction	Single function literal required	 ¦ }, {
+AsyncGeneratorFunction	Unexpected token '}'	a ¦ }
+AsyncGeneratorFunction	Unexpected token ')'	a ¦ {
+AsyncGeneratorFunction	ok	a ¦ {}
+AsyncGeneratorFunction	Invalid or unexpected token	a ¦ /*
+AsyncGeneratorFunction	ok	a ¦ //
+AsyncGeneratorFunction	Unexpected token '*'	a ¦ */
+AsyncGeneratorFunction	Unexpected end of input	a ¦ `
+AsyncGeneratorFunction	Invalid or unexpected token	a ¦ "
+AsyncGeneratorFunction	Illegal 'use strict' directive in function with non-simple parameter list	a = 1 ¦ "use strict"
+AsyncGeneratorFunction	ok	a = 1 ¦ return a
+AsyncGeneratorFunction	ok	a, a ¦ 
+AsyncGeneratorFunction	Duplicate parameter name not allowed in this context	a, a ¦ "use strict"
+AsyncGeneratorFunction	ok	...a ¦ 
+AsyncGeneratorFunction	Rest parameter must be last formal parameter	...a, b ¦ 
+AsyncGeneratorFunction	Rest parameter may not have a default initializer	...a = 1 ¦ 
+AsyncGeneratorFunction	ok	a, ¦ 
+AsyncGeneratorFunction	Unexpected token ','	, ¦ 
+AsyncGeneratorFunction	Unexpected token ','	a, , b ¦ 
+AsyncGeneratorFunction	Arg string terminates parameters early	a b ¦ 
+AsyncGeneratorFunction	Arg string terminates parameters early	a; b ¦ 
+AsyncGeneratorFunction	Unexpected number	1 ¦ 
+AsyncGeneratorFunction	Unexpected string	"use strict" ¦ 
+AsyncGeneratorFunction	ok	{a} ¦ return a
+AsyncGeneratorFunction	Identifier 'a' has already been declared	{a} ¦ let a
+AsyncGeneratorFunction	Identifier 'a' has already been declared	a ¦ let a
+AsyncGeneratorFunction	ok	a ¦ var a
+AsyncGeneratorFunction	ok	a ¦ { let a }
+AsyncGeneratorFunction	ok	[a, ...b] ¦ 
+AsyncGeneratorFunction	ok	<!-- ¦ 
+AsyncGeneratorFunction	ok	a <!-- ¦ 
+AsyncGeneratorFunction	ok	a⏎--> ¦ 
+AsyncGeneratorFunction	Unexpected token '--'	--> ¦ 
+AsyncGeneratorFunction	ok	a ¦ <!-- b
+AsyncGeneratorFunction	ok	a ¦ --> b
+AsyncGeneratorFunction	ok	a ¦ b⏎--> c
+AsyncGeneratorFunction	Invalid or unexpected token	#!a ¦ 
+AsyncGeneratorFunction	Invalid or unexpected token	 ¦ #!a
+AsyncGeneratorFunction	'super' keyword unexpected here	 ¦ super.a
+AsyncGeneratorFunction	'super' keyword unexpected here	 ¦ super()
+AsyncGeneratorFunction	'super' keyword unexpected here	a = super.b ¦ 
+AsyncGeneratorFunction	ok	 ¦ new.target
+AsyncGeneratorFunction	ok	a = new.target ¦ 
+AsyncGeneratorFunction	ok	 ¦ arguments
+AsyncGeneratorFunction	ok	arguments ¦ 
+AsyncGeneratorFunction	ok	eval ¦ 
+AsyncGeneratorFunction	Unexpected eval or arguments in strict mode	eval ¦ "use strict"
+AsyncGeneratorFunction	Unexpected strict mode reserved word	interface ¦ "use strict"
+AsyncGeneratorFunction	Unexpected identifier 'yield'	yield ¦ 
+AsyncGeneratorFunction	Unexpected reserved word	await ¦ 
+AsyncGeneratorFunction	ok	 ¦ yield
+AsyncGeneratorFunction	ok	 ¦ yield 1
+AsyncGeneratorFunction	Unexpected token '}'	 ¦ await
+AsyncGeneratorFunction	ok	 ¦ await 1
+AsyncGeneratorFunction	Unexpected identifier 'yield'	 ¦ var yield
+AsyncGeneratorFunction	Unexpected reserved word	 ¦ var await
+AsyncGeneratorFunction	Yield expression not allowed in formal parameter	a = yield ¦ 
+AsyncGeneratorFunction	Illegal await-expression in formal parameters of async function	a = await 1 ¦ 
+AsyncGeneratorFunction	Arg string terminates parameters early	a = () => await 1 ¦ 
+AsyncGeneratorFunction	ok	 ¦ return
+AsyncGeneratorFunction	ok	 ¦ return 1
+AsyncGeneratorFunction	Illegal break statement	 ¦ break
+AsyncGeneratorFunction	Identifier 'a' has already been declared	 ¦ let a; let a
+AsyncGeneratorFunction	Identifier 'a' has already been declared	 ¦ let a; var a
+AsyncGeneratorFunction	Cannot use 'import.meta' outside a module	 ¦ import.meta
+AsyncGeneratorFunction	ok	 ¦ import("a")
+AsyncGeneratorFunction	Private field '#a' must be declared in an enclosing class	 ¦ this.#a
+AsyncGeneratorFunction	Unexpected token 'this'	this ¦ 
+AsyncGeneratorFunction	Strict mode code may not include a with statement	 ¦ "use strict"; with (a) b
+AsyncGeneratorFunction	ok	 ¦ with (a) b
+AsyncGeneratorFunction	Octal literals are not allowed in strict mode.	 ¦ "use strict"; 010
+AsyncGeneratorFunction	ok	 ¦ 010
+AsyncGeneratorFunction	ok	 ¦ /a/.test(b)
+AsyncGeneratorFunction	Invalid or unexpected token	a = " ¦ "
+AsyncGeneratorFunction	Unexpected end of arg string	a = ` ¦ `
+AsyncGeneratorFunction	Unexpected token ')'	a = ¦ 1
+AsyncGeneratorFunction	Unexpected token ')'	a = 1 / ¦ / 2
+AsyncGeneratorFunction	Invalid regular expression: missing /	a = / ¦ /
+AsyncGeneratorFunction	ok	a = /b/ ¦ 
+AsyncGeneratorFunction	Unexpected end of arg string	a = (b ¦ 
+AsyncGeneratorFunction	Unexpected token ')'	a = {b ¦ }
+AsyncGeneratorFunction	ok	a = function () {} ¦ 
+AsyncGeneratorFunction	Unexpected token ')'	a = function () { ¦ }
+AsyncGeneratorFunction	Unexpected token '('	(a) ¦ 
+AsyncGeneratorFunction	Arg string terminates parameters early	a.b ¦ 
+AsyncGeneratorFunction	ok	async ¦ 
+AsyncGeneratorFunction	ok	let ¦ 
+AsyncGeneratorFunction	ok	a⏎ ¦ ⏎
+AsyncGeneratorFunction	Unexpected identifier 'b'	a ¦ a b
+AsyncGeneratorFunction	ok	a ¦ a⏎b
+AsyncGeneratorFunction	ok	 ¦ function anonymous() {}
+AsyncGeneratorFunction	ok	 ¦ let anonymous
+AsyncGeneratorFunction	ok	anonymous ¦ 

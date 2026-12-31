@@ -1,0 +1,35 @@
+# Píxeles de cada cien que pueden separarse más de ocho niveles de la captura de Chromium. La lista solo puede menguar.
+# Casi todo es suavizado de bordes: el dibujo de curvas de Skia es aproximado, y el de letras de Core Text se imita con una fórmula.
+bordes/contornos 1.42
+bordes/estilos 0.40
+bordes/redondos 1.20
+columnas/texto 4.97
+controles/acentos 0.16
+controles/basicos 0.87
+controles/triangulos 0.28
+controles/verticales 0.30
+efectos/cristal 0.01
+efectos/filtros 0.10
+efectos/mezclas 0.14
+efectos/recortes 0.38
+efectos/referencias-svg 1.82
+efectos/referencias-svg-2x 0.77
+efectos/sombras 0.09
+efectos/transformaciones 0.29
+fondos/colocacion 0.50
+reemplazados/imagenes 1.19
+svg/filtros 0.62
+svg/filtros-2x 0.26
+svg/recortes-y-filtros 1.86
+svg/texto-emoji 1.82
+tablas/bordes 0.11
+texto/adornos 5.72
+texto/adornos-2x 3.00
+texto/claro 1.24
+texto/emoji 2.05
+texto/emoji-2x 1.08
+texto/envueltas 0.08
+texto/letras 4.80
+texto/letras-2x 2.33
+texto/linea 4.87
+texto/linea-2x 2.14

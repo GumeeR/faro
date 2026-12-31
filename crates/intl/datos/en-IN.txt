@@ -1,0 +1,63 @@
+[patterns]
+arab	|#,##0%|#,##0.00 ¤|#,##0.00 ¤
+latn	#,##,##0.###|#,##,##0%|¤#,##,##0.00|¤#,##0.00;(¤#,##0.00)
+[compact]
+long/decimal	0 thousand;=;0 lakh;=;0 crore;=;=;=;=;0 lakh crore;=;=
+short/currency	¤0K;=;¤0L;=;¤0Cr;=;=;¤0KCr;=;¤0LCr;=;=
+short/decimal	0K;=;0L;=;0Cr;=;=;0KCr;=;0LCr;=;=
+[currency]
+ANG	|||Netherlands Antillean Guilders|Netherlands Antillean Guilder
+KGS	|⃀||Kyrgyzstani Soms|Kyrgyzstani Som
+KZT	|₸||Kazakhstani Tenges|Kazakhstani Tenge
+SLE	|||Sierra Leonean Leones|Sierra Leonean Leone
+TJS	|||Tajikistani Somonis|Tajikistani Somoni
+TMT	|||Turkmenistani Manat
+USD	$|$|US Dollar|US dollars|US dollar
+UZS	|||Uzbekistani Som
+VEF	|Bs|Venezuelan Bolívar (2008–2018)|Venezuelan bolívars|Venezuelan bolívar
+VES	||Venezuelan Bolivar|Venezuelan bolivars|Venezuelan bolivar
+XCG	Cg.|||Caribbean Guilders|Caribbean Guilder
+ZWG	|||Zimbabwean Gold
+[unit]
+kilometer-per-hour/narrow	|{0}kph
+kilometer-per-hour/short	|{0} kph
+[calendar]
+ampm/abbreviated	AM|PM
+ampm/wide	AM|PM
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d MMMM y|d MMMM y|d MMM y|dd/MM/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[interval]
+GyMMMEEEEd	EEEE d MMM y G~ – |EEEE, d MMM y~ – ~ G|EEEE, d MMM~ – ~ y G|=
+MEd	||E, d/M~ – |=
+MMMEEEEd	||EEEE, d MMM~ – |EEEE, d~ – ~ MMM
+MMMEd	||E, d MMM~ – |E, d~ – ~ MMM
+yMMMEEEEd	|EEEE, d MMM y~ – |EEEE, d MMM~ – ~ y|EEEE, d~ – ~ MMM y
+yMMMEd	|E, d MMM y~ – |E, d MMM~ – ~ y|=
+yMMMMEEEEd	|EEEE, d MMMM y~ – |EEEE, d MMMM~ – ~ y|EEEE, d~ – ~ MMMM y
+[metazone]
+Gulf	|Gulf Standard Time|||GST
+India	|India Standard Time|||IST
+[region]
+SH	St. Helena, Ascension & Tristan da Cunha
+[available]
+EBhm	E, h:mm B
+EBhms	E, h:mm:ss B
+EHm	E, HH:mm
+EHms	E, HH:mm:ss
+Ehm	E, h:mm a
+Ehms	E, h:mm:ss a
+GyMMMddd	ddd MMM y G
+MEd	E, d/M
+MMMEEEEd	EEEE, d MMM
+MMMEddd	E, ddd MMM
+MMMMEEEEd	EEEE, d MMMM
+MMMMEd	E, d MMMM
+MMMMEddd	E, ddd MMMM
+Md	d/M
+yMEd	E, d/M/y
+yMMMMEddd	E, ddd MMMM y
+yMMMMddd	ddd MMMM y
+yMd	d/M/y
+[place]
+clock	h
+plural	en
+region	IN

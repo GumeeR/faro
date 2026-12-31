@@ -1,0 +1,16 @@
+Stack(3) [ 1, 2, 3 ] 3 3 Stack(3) [ 2, 4, 6 ] 3 true true [1,2,3] [ 1, 2, 3 ]
+Stack(1) [ 1 ]
+5 Stack(2) [ 1, 2 ]
+HttpError: no está 404 c true [ 'status' ] [object Error] HttpError: no está
+TypeError: x TypeError true E2
+CountedMap(2) [Map] { 'a' => 1, 'b' => 2, sets: 1 } 1 1 2
+false 1
+true true 2 true
+8 t true
+O { k: 1 } true
+N5 6 6
+h 4 abc
+cierto true
+TypeError Symbol is not a constructor
+1
+sin capturar: TypeError: Class extends value does not have valid prototype property undefined

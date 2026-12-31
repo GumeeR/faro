@@ -1,0 +1,101 @@
+undefined
+null
+true
+0
+0
+1.5
+null
+null
+1e+21
+1e-7
+"texto"
+""
+undefined
+undefined
+{}
+[]
+[null,null,null]
+{}
+3
+"x"
+false
+{}
+{}
+{}
+{}
+[null,1,null]
+{}
+["a","b"]
+caracteres "\"\\/\b\f\n\r\t\u000b\u0000\u001f  é€😀\ud800x\udc00\ud83d"
+claves raras {"1":5,"":1,"\"":2,"\n":3,"\ud800":4,"-1":6}
+"0" "{\"a\":[1,{\"b\":2}],\"c\":{},\"d\":[]}"
+"1" "{\n \"a\": [\n  1,\n  {\n   \"b\": 2\n  }\n ],\n \"c\": {},\n \"d\": []\n}"
+"2" "{\n  \"a\": [\n    1,\n    {\n      \"b\": 2\n    }\n  ],\n  \"c\": {},\n  \"d\": []\n}"
+"10" "{\n          \"a\": [\n                    1,\n                    {\n                              \"b\": 2\n                    }\n          ],\n          \"c\": {},\n          \"d\": []\n}"
+"11" "{\n          \"a\": [\n                    1,\n                    {\n                              \"b\": 2\n                    }\n          ],\n          \"c\": {},\n          \"d\": []\n}"
+"100" "{\n          \"a\": [\n                    1,\n                    {\n                              \"b\": 2\n                    }\n          ],\n          \"c\": {},\n          \"d\": []\n}"
+"-1" "{\"a\":[1,{\"b\":2}],\"c\":{},\"d\":[]}"
+"1.9" "{\n \"a\": [\n  1,\n  {\n   \"b\": 2\n  }\n ],\n \"c\": {},\n \"d\": []\n}"
+"NaN" "{\"a\":[1,{\"b\":2}],\"c\":{},\"d\":[]}"
+"\t" "{\n\t\"a\": [\n\t\t1,\n\t\t{\n\t\t\t\"b\": 2\n\t\t}\n\t],\n\t\"c\": {},\n\t\"d\": []\n}"
+"--" "{\n--\"a\": [\n----1,\n----{\n------\"b\": 2\n----}\n--],\n--\"c\": {},\n--\"d\": []\n}"
+"demasiado largo" "{\ndemasiado \"a\": [\ndemasiado demasiado 1,\ndemasiado demasiado {\ndemasiado demasiado demasiado \"b\": 2\ndemasiado demasiado }\ndemasiado ],\ndemasiado \"c\": {},\ndemasiado \"d\": []\n}"
+"" "{\"a\":[1,{\"b\":2}],\"c\":{},\"d\":[]}"
+"null" "{\"a\":[1,{\"b\":2}],\"c\":{},\"d\":[]}"
+"true" "{\"a\":[1,{\"b\":2}],\"c\":{},\"d\":[]}"
+"[object Object]" "{\"a\":[1,{\"b\":2}],\"c\":{},\"d\":[]}"
+"3" "{\n   \"a\": [\n      1,\n      {\n         \"b\": 2\n      }\n   ],\n   \"c\": {},\n   \"d\": []\n}"
+"ab" "{\nab\"a\": [\nabab1,\nabab{\nababab\"b\": 2\nabab}\nab],\nab\"c\": {},\nab\"d\": []\n}"
+"2" "{\"a\":[1,{\"b\":2}],\"c\":{},\"d\":[]}"
+lista de claves {"a":1,"c":[{"a":4}],"1":"x","b":{"a":2,"c":3}}
+lista vacía {}[1,{}]
+función {"a":2,"b":[4,6],"c":{"d":8}}
+qué recibe la función "":object:false: "a":object:false:a "0":number:true:0
+función que quita {"a":1,"c":[1,null]}
+función que cambia la raíz [{"a":1},"más"]
+función en la raíz que quita undefined
+toJSON {"a":"clave a","b":["string0"],"c":{"toJSON":5}}
+toJSON y función {"a":2}
+toJSON de una primitiva ["x",1]
+toJSON que lanza ! RangeError: no
+BigInt ! TypeError: Do not know how to serialize a BigInt
+BigInt dentro ! TypeError: Do not know how to serialize a BigInt
+ciclo ! TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    --- property 'a' closes the circle
+ciclo largo ! TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property 'x' -> object with constructor 'Object'
+    |     property 'y' -> object with constructor 'Array'
+    |     index 1 -> object with constructor 'Nodo'
+    --- property 'z' closes the circle
+ciclo muy largo ! TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property 'c' -> object with constructor 'Object'
+    |     property 'd' -> object with constructor 'Object'
+    |     ...
+    |     property 'f' -> object with constructor 'Object'
+    --- property 'g' closes the circle
+ciclo sin constructor ! TypeError: Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property 'yo' -> object with constructor 'Array'
+    --- index 0 closes the circle
+repetido no es ciclo [{"x":1},{"x":1},{"o":{"x":1}}]
+objetos envueltos con valueOf propio [5,"b",true]
+accesos {"a":2,"b":2}
+acceso que lanza ! Error: leído
+acceso que borra {"a":1,"c":3}
+acceso que añade {"a":1,"b":2}
+no enumerables {"a":1}
+array con propiedades [1]
+parecido a un array {"0":"a","1":"b","length":2}
+array que crece [1,0,3]4
+muy hondo 1002
+orden de claves {"1":1,"2":1,"b":1,"a":1}
+rawJSON {"a":1e1000,"b":["x"]}
+rawJSON mal ! SyntaxError: Unexpected token '{', "{}" is not valid JSON
+rawJSON mal 2 ! SyntaxError: Unexpected token ' ', " 1" is not valid JSON
+isRawJSON true,false,false
+rawJSON congelado true null
+length 3,2,[object JSON]
+segundo argumento {"a":1}{"a":1}{"a":1}

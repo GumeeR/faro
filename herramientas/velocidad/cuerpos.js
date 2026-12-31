@@ -1,0 +1,4 @@
+// Objetos con decimales: cuerpos que se atraen.
+const c = [[0, 0, 0, 0, 0, 0, 39.47], [4.84, -1.16, -0.10, 0.6, 2.81, -0.02, 0.037], [8.34, 4.12, -0.4, -1.01, 1.82, 0.008, 0.011], [12.89, -15.11, -0.22, 1.08, 0.86, -0.01, 0.0017], [15.37, -25.9, 0.179, 0.979, 0.594, -0.034, 0.002]].map(([x, y, z, vx, vy, vz, m]) => ({ x, y, z, vx, vy, vz, m }));
+function paso(dt) { for (let i = 0; i < c.length; i++) { const a = c[i]; for (let j = i + 1; j < c.length; j++) { const b = c[j], dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z, d2 = dx * dx + dy * dy + dz * dz, f = dt / (d2 * Math.sqrt(d2)); a.vx -= dx * b.m * f; a.vy -= dy * b.m * f; a.vz -= dz * b.m * f; b.vx += dx * a.m * f; b.vy += dy * a.m * f; b.vz += dz * a.m * f; } } for (const a of c) { a.x += dt * a.vx; a.y += dt * a.vy; a.z += dt * a.vz; } }
+for (let i = 0; i < 60_000; i++) paso(0.01); fin(c[0].x.toFixed(9));

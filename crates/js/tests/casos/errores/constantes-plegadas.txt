@@ -1,0 +1,70 @@
+{ (-5)(); } → TypeError: -5 is not a function
+{ (!5)(); } → TypeError: false is not a function
+{ (!'')(); } → TypeError: true is not a function
+{ (~5)(); } → TypeError: -6 is not a function
+{ (-5n)(); } → TypeError: (-(intermediate value)) is not a function
+{ (2 + 3)(); } → TypeError: 5 is not a function
+{ (typeof 5)(); } → TypeError: (typeof 5) is not a function
+{ (void 0)(); } → TypeError: (void 0) is not a function
+{ (!null)(); } → TypeError: true is not a function
+{ (+5)(); } → TypeError: 5 is not a function
+{ (-'5')(); } → TypeError: (-"5") is not a function
+{ ('a' + 'b')(); } → TypeError: "ab" is not a function
+{ (5 * 2)(); } → TypeError: 10 is not a function
+{ (- -5)(); } → TypeError: 5 is not a function
+{ (!!5)(); } → TypeError: true is not a function
+{ (!undefined)(); } → TypeError: (!undefined) is not a function
+{ (-n)(); } → TypeError: (-n) is not a function
+{ (n + 1 + 2)(); } → TypeError: (n + 1 + 2) is not a function
+{ (1 + 2 + n)(); } → TypeError: (3 + n) is not a function
+{ (n + (1 + 2))(); } → TypeError: (n + 3) is not a function
+{ (5n)(); } → TypeError: (intermediate value) is not a function
+{ (5n + 5n)(); } → TypeError: ((intermediate value) + (intermediate value)) is not a function
+{ (2 ** 3)(); } → TypeError: 8 is not a function
+{ (n * 2 * 3)(); } → TypeError: (n * 2 * 3) is not a function
+{ (1 / 3)(); } → TypeError: 0.3333333333333333 is not a function
+{ (7 % 4)(); } → TypeError: 3 is not a function
+{ (7 & 4)(); } → TypeError: 4 is not a function
+{ (7 << 4)(); } → TypeError: 112 is not a function
+{ (7 < 4)(); } → TypeError: (7 < 4) is not a function
+{ (1, 2)(); } → TypeError: (1 , 2) is not a function
+{ (1 && 2)(); } → TypeError: (1 && 2) is not a function
+{ (null ?? 2)(); } → TypeError: (null ?? 2) is not a function
+{ (1 ? 2 : 3)(); } → TypeError: (intermediate value)(intermediate value)(intermediate value) is not a function
+{ (-0)(); } → TypeError: 0 is not a function
+{ (0)(); } → TypeError: 0 is not a function
+{ (1.50)(); } → TypeError: 1.5 is not a function
+{ (~~5)(); } → TypeError: 5 is not a function
+{ (!!n)(); } → TypeError: (!(!n)) is not a function
+{ (- +5)(); } → TypeError: -5 is not a function
+{ (true || n)(); } → TypeError: (true || n) is not a function
+{ (n || true)(); } → TypeError: (n || true) is not a function
+{ (0 || 5)(); } → TypeError: (0 || 5) is not a function
+{ (!0 && 5)(); } → TypeError: (true && 5) is not a function
+{ (5 - 7)(); } → TypeError: -2 is not a function
+{ (2 * -3)(); } → TypeError: -6 is not a function
+{ (-(2 + 3))(); } → TypeError: -5 is not a function
+{ o[-1](); } → TypeError: o[-1] is not a function
+{ o[1 + 1](); } → TypeError: o[2] is not a function
+{ o[!0](); } → TypeError: o[true] is not a function
+{ o[-n](); } → TypeError: o[(-n)] is not a function
+{ o['a' + 'b'](); } → TypeError: o["ab"] is not a function
+{ o[`ab`](); } → TypeError: o.ab is not a function
+{ o[1e21](); } → TypeError: o[1e+21] is not a function
+{ o[5](); } → TypeError: o[5] is not a function
+{ o[null](); } → TypeError: o[null] is not a function
+{ o[5n](); } → TypeError: o[(intermediate value)] is not a function
+{ [-1, -n, !0](); } → TypeError: [-1,(-n),true] is not a function
+{ (n == 1)(); } → TypeError: (n == 1) is not a function
+{ (typeof n === 'x')(); } → TypeError: ((typeof n) === "x") is not a function
+{ (n + 'a' + 'b')(); } → TypeError: (n + "ab") is not a function
+{ (`a` + n)(); } → TypeError: ("a" + n) is not a function
+{ (n - 1 - 2)(); } → TypeError: (n - 1 - 2) is not a function
+{ (n - (1 - 2))(); } → TypeError: (n - -1) is not a function
+{ (3 - 1 + n)(); } → TypeError: (2 + n) is not a function
+{ (n && u && 5)(); } → TypeError: (n && u && 5) is not a function
+{ (n || u || 5)(); } → TypeError: (n || u || 5) is not a function
+{ (n, u, 5)(); } → TypeError: (n , u , 5) is not a function
+{ (u ?? u ?? 5)(); } → TypeError: (u ?? u ?? 5) is not a function
+{ (!(n == 1))(); } → TypeError: (!(n == 1)) is not a function
+{ (!(n in o))(); } → TypeError: (!(n in o)) is not a function

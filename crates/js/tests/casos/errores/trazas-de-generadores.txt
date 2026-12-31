@@ -1,0 +1,18 @@
+Error: x | at foo | at foo.next
+Error: x | at Object.bar | at bar.next
+Error: x | at trazas-de-generadores.js:12:3 | at Generator.next
+Error: x | at v | at v.next
+Error: x | at foo | at foo.next
+Error: x | at foo | at foo.next
+TypeError: Method [Generator].prototype.return called on incompatible receiver 1 | at Number.return | at trazas-de-generadores.js:16:3
+TypeError: Invalid value used as weak map key | at WeakMap.set | at new WeakMap
+Error: x | at K.m | at m.next
+Error: x | at K.s | at s.next
+Error: y | at trazas-de-generadores.js:22:2 | at at
+TypeError: g.foo is not a function | at trazas-de-generadores.js:23:3 | at at
+TypeError: Cannot read properties of undefined (reading 'y') | at trazas-de-generadores.js:24:1 | at at
+TypeError: Method [Generator].prototype.next called on incompatible receiver #<Object> | at Object.next | at trazas-de-generadores.js:25:2
+TypeError: Cannot add property x, object is not extensible | at trazas-de-generadores.js:31:4 | at at
+TypeError: Cannot add property x, object is not extensible | at trazas-de-generadores.js:32:5 | at at
+TypeError: Cannot add property x, object is not extensible | at trazas-de-generadores.js:33:5 | at at
+at ag | at ag.next

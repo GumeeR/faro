@@ -1,0 +1,12 @@
+[currency]
+GBP	GB£|£|British Pound|British pounds|British pound
+[calendar]
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d MMMM y|dd MMMM y|dd MMM y|dd/MM/y|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[available]
+MMMd	dd MMM
+yMMMEd	E, dd MMM y
+yMMMd	dd MMM y
+[place]
+clock	H
+plural	en
+region	MT

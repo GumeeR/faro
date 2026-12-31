@@ -1,0 +1,5 @@
+[place]
+clock	H
+plural	en
+region	BE
+week	2|4

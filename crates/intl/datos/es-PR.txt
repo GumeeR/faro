@@ -1,0 +1,27 @@
+[currency]
+USD	$|$||dólares estadounidenses|dólar estadounidense
+[unit]
+fahrenheit/narrow	|{0}°
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|MM/dd/y|MM/dd/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[language]
+bho	bhojpuri
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+wo	wolof
+[region]
+UM	Islas menores alejadas de EE. UU.
+[available]
+MEd	E, MM/dd
+Md	MM/dd
+yM	MM/y
+yMEd	E MM/dd/y
+yMd	MM/dd/y
+[place]
+clock	h
+plural	es
+region	PR

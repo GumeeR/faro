@@ -1,0 +1,159 @@
+[compact]
+short/currency	¤0 k;=;=;¤0 M;=;=;=;¤00 mil M;=;¤0 B;=;=
+short/decimal	0 k;=;=;0 M;=;=;=;00 mil M;=;0 B;=;=
+[currency]
+BTN	|||ngultrums butaneses|ngultrum butanés
+BYN	|p.||rublos bielorrusos|rublo bielorruso
+FKP	|£||libras malvinenses|libra malvinense
+MRO	MRU
+MRU	UM|||uguiyas mauritanos|uguiya mauritano
+MVR	|||rupias de Maldivas|rupia de Maldivas
+MXN	$|$||pesos mexicanos|peso mexicano
+RON	|lei||lei rumanos|leu rumano
+SSP	|£||libras sursudanesas|libra sursudanesa
+SYP	|£||libras sirias|libra siria
+THB	|฿||bahts tailandeses|baht tailandés
+VEF	|Bs||bolívares venezolanos (2008–2018)|bolívar venezolano (2008–2018)
+VES	|||bolivares venezolanos|bolívar venezolano
+XXX	¤||moneda desconocida|(moneda desconocida)
+ZMW	|ZK||kwachas zambianos|kwacha zambiano
+[unit]
+byte/short	|{0} byte|{0} B
+centimeter/narrow	{0}/cm|{0}cm|{0} cm
+day/narrow	{0}/d|{0}d
+day/short	{0}/d|{0} días|{0} día
+degree/short	|{0} grados
+fluid-ounce/long	|{0} onzas líquidas|{0} onza líquida
+gigabyte/narrow	|{0}GB|{0} GB
+kilobit/narrow	|{0}kb|{0} kb
+kilogram/narrow	{0}/kg|{0}kg|{0} kg
+kilometer/narrow	{0}/km|{0}km|{0} km
+millimeter/narrow	|{0}mm|{0} mm
+month/narrow	{0}/m.|{0}m
+month/short	{0}/m.|{0} m|{0} m.
+terabit/narrow	|{0}Tb|{0} Tb
+terabyte/narrow	|{0}TB|{0} TB
+week/narrow	{0}/sem.|{0}sem
+week/short	{0}/sem.|{0} sem|{0} sem.
+year/narrow	{0}/a|{0}a
+year/short	{0}/a|{0} a
+[calendar]
+ampm/narrow	a. m.|p. m.
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|d MMM y|dd/MM/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[interval]
+GyMMM	MMM 'de' y G~ – |MMM 'de' y~ – ~ G|MMM~–~ 'de' y G
+GyMMMEd	E d 'de' MMM 'de' y G~ – |E d 'de' MMM 'de' y~ – ~ G|E d 'de' MMM~ – ~ 'de' y G|=
+GyMMMd	d 'de' MMM 'de' y G~ – |d 'de' MMM 'de' y~ – ~ G|d 'de' MMM~ – ~ 'de' y G|d–d 'de' MMM 'de' y G
+H	|||||||HH~–
+Hm	|||||||HH:mm~–|=
+Hmv	|||||||HH:mm~–~ v|=
+Hv	|||||||HH–HH v
+MEd	||E, d/M~–|E, d/M~ – 
+MMMEd	||E d 'de' MMM~ – |=
+MMMd	||d 'de' MMM~ – |d–d 'de' MMM
+Md	||d/M~ – |=
+hm	|||||h:mm a~ – |h:mm~–~ a||=
+hv	|||||h a~ – ~ v|h–h a v
+yM	|M/y~ – |=
+yMEd	|E, d/M/y~ – |=|=
+yMMM	|MMM 'de' y~ – |MMM~–~ 'de' y
+yMMMEd	|E d 'de' MMM 'de' y~ – |E d 'de' MMM~ – ~ 'de' y|=
+yMMMM	|MMMM 'de' y~ – |MMMM~–~ 'de' y
+yMMMd	|d 'de' MMM 'de' y~ – |d 'de' MMM~ – ~ y|d–d 'de' MMM 'de' y
+yMd	|d/M/y~ – |=|=
+[relative]
+day/future/short	en {0} días|en {0} día
+hour/future/short	en {0} h
+month/auto/long	|el mes pasado|este mes|el mes próximo
+month/future/long	en {0} meses|en {0} mes
+month/future/short	en {0} m
+quarter/future/long	dentro de {0} trimetres|en {0} trimestre
+quarter/future/narrow	en {0} trim.
+quarter/future/short	en {0} trim|en {0} trim.
+second/future/short	en {0} s
+week/auto/long	|la semana pasada|esta semana|la semana próxima
+week/future/short	en {0} sem.
+year/auto/long	|el año pasado|este año|el año próximo
+year/future/short	en {0} a
+[city]
+Africa/Bujumbura	Buyumbura
+Africa/Dar_es_Salaam	Dar es-Salaam
+America/Fort_Nelson	
+America/Rio_Branco	
+America/St_Thomas	St. Thomas
+Asia/Almaty	Almatý
+Asia/Aqtobe	Aktobé
+Asia/Atyrau	Atirau
+Pacific/Honolulu	
+Pacific/Wake	
+[metazone]
+Apia	hora __de Apia|estándar |de verano 
+Christmas	|hora de la isla de Navidad
+Cook	hora __de las Islas Cook|estándar |de verano media 
+Easter	hora _de I_sla de Pascua|estándar de la i|de verano de la i
+Europe_Eastern	hora __de Europa oriental|estándar |de verano 
+Europe_Further_Eastern	|hora del extremo oriental de Europa
+Europe_Western	hora __de Europa occidental|estándar |de verano 
+Falkland	hora __de Islas Malvinas|estándar |de verano 
+Gilbert_Islands	|hora de las Islas Gilbert
+Pyongyang	|hora de Pyongyang
+Wake	|hora de la Isla Wake
+[language]
+ars	árabe neyedí
+bas	basa
+bho	bhoshpuri
+bua	buriat
+enm	inglés medieval
+eu	euskera
+grc	griego antiguo
+hak	kejia (China)
+kgp	kaingang
+nan	min nan (Chino)
+nr	ndebele meridional
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+syr	siriaco
+wuu	chino wu
+zgh	tamazight marroquí estándar
+[language-short]
+en-GB	inglés (R. U.)
+[region]
+011	África Occidental
+014	África Oriental
+015	África septentrional
+018	África meridional
+030	Asia Oriental
+034	Asia meridional
+035	Sudeste Asiático
+039	Europa meridional
+145	Asia Occidental
+151	Europa Oriental
+154	Europa septentrional
+155	Europa Occidental
+BA	Bosnia y Herzegovina
+CI	Côte d’Ivoire
+GG	Guernsey
+SZ	Eswatini
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[calendar-name]
+roc	calendario minguo
+[available]
+EHm	E HH:mm
+EHms	E HH:mm:ss
+Ehm	E h:mm a
+Ehms	E h:mm:ss a
+GyMMMd	d MMM y G
+Hmsvvvv	HH:mm:ss (vvvv)
+MMMEd	E d 'de' MMM
+MMd	d/MM
+MMdd	dd/MM
+yMEd	E, d/M/y
+yMM	MM/y
+yMMMEd	EEE, d 'de' MMM 'de' y
+[place]
+clock	h
+plural	es
+region	MX

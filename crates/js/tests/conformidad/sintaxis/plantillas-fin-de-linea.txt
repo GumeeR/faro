@@ -1,0 +1,8 @@
+— normalización
+3 10 4 true
+— continuación dentro de la plantilla
+ab 4 xy
+— U+2028 se queda como está
+2028 0
+— la sangría forma parte del texto
+[0, 7, 9, 2]

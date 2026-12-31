@@ -1,0 +1,32 @@
+[currency]
+SGD	$|$|Singapore Dollar|Singapore dollars|Singapore dollar
+[calendar]
+styles	h:mm:ss a zzzz|h:mm:ss a z|h:mm:ss a|h:mm a|EEEE, d MMMM y|d MMMM y|d MMM y|d/M/yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+month/narrow	mo
+month/short	mth
+[interval]
+MEd	||E, d/M~ – |=
+MMMEd	||E, d MMM~ – |=
+yMEd	|E, d/M/y~ – |=|=
+yMMMEd	|E, d MMM y~ – |E, d MMM~ – ~ y|=
+yMd	|d/M/y~ – |=|=
+[relative]
+month/auto/narrow	|last mo|this mo|next mo
+month/auto/short	|last mth|this mth|next mth
+month/future/narrow	in {0} mo
+month/future/short	in {0} mth
+month/past/narrow	{0} mo ago
+month/past/short	{0} mth ago
+quarter/auto/short	|last qtr|this qtr|next qtr
+quarter/future/narrow	in {0} qtr
+quarter/future/short	in {0} qtrs|in {0} qtr
+quarter/past/narrow	{0} qtr ago
+quarter/past/short	{0} qtrs ago|{0} qtr ago
+[metazone]
+Malaysia	|Malaysia Time|||MYT
+Singapore	|Singapore Standard Time|||SGT
+[place]
+clock	h
+plural	en
+region	SG

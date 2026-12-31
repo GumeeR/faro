@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><script src="../registro.js"></script>
+<style>body { margin: 8px; width: 900px; font: 16px Arial } input { margin: 0 }</style>
+<!-- Lo que ocupan los controles. Las horas no están: Chromium y Faro no usan el mismo reloj. -->
+<p><input type=date><input type=month><input type=week><input type=date style="font: 20px Arial; padding: 5px"><input type=date max=2024-02-02></p>
+<p><input type=date style="width: 200px"><input type=date style="font: 30px Arial"><b>texto</b><input type=date style="height: 60px"><input type=date style="border: 0; padding: 0"></p>
+<p><input type=date style="box-sizing: border-box; padding: 10px; width: 100px"><input type=date style="line-height: 40px"><input><b>texto</b></p>
+<p><input type=date style="appearance: none"><input type=month value=2024-05 style="letter-spacing: 2px"><b>texto</b></p>
+<div style="display: flex"><input type=date style="flex: 1"><input type=week></div><div style="direction: rtl"><input type=date></div>
+<p><input type=range><input type=range list=l><b>texto</b><input type=range style="writing-mode: vertical-lr"><input type=range list=l style="writing-mode: vertical-lr"><input type=range style="appearance: slider-vertical"></p>
+<p><input type=range style="width: 300px; height: 40px"><progress></progress><meter></meter><progress style="writing-mode: vertical-lr"></progress><meter style="writing-mode: vertical-lr"></meter><input type=color><input list=l></p>
+<datalist id=l><option>1<option>50</datalist>
+<details><summary><b>Uno</b></summary>dentro</details><details open><summary><b>Dos</b></summary><p>dentro</p></details>
+<details>sin título</details><details open>sin título</details>
+<details open><p>antes</p><summary><b>Tres</b></summary></details><details open style="font-size: 30px"><summary><b>Grande</b></summary>x</details>
+<details><summary dir=rtl><b>Derecha</b></summary></details><details><summary style="list-style: none"><b>nada</b></summary></details>
+<ul><li style="list-style-type: disclosure-open"><b>uno</b><li style="list-style: disclosure-closed inside"><b>dos</b></ul>
+<div style="content-visibility: hidden; border: 1px solid">oculto</div>
+<script>
+for (const e of document.querySelectorAll('input, b, progress, meter, details, summary, ul, div')) {
+  if (e.closest('details:not([open])') && e.closest('summary') === null && e.tagName !== 'DETAILS') continue;
+  const r = e.getBoundingClientRect();
+  log(e.tagName, e.type ?? '', ...[r.x, r.y, r.width, r.height].map((v) => +v.toFixed(2)));
+}
+</script>

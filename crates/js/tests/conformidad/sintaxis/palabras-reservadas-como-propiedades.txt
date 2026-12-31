@@ -1,0 +1,16 @@
+— en objetos literales y accesos
+45 1 6
+— en clases: métodos, campos y estáticos
+delete in return while
+— no como forma abreviada
+({ class }) SyntaxError
+({ if }) SyntaxError
+({ let }) no lanza: "object"
+({ yield }) no lanza: "object"
+({ await }) no lanza: "object"
+({ this }) SyntaxError
+({ static }) no lanza: "object"
+({ enum }) SyntaxError
+({ eval }) no lanza: "object"
+— desestructurar con otro nombre
+valor por defecto

@@ -1,0 +1,752 @@
+8 8/8/0/0/true/8 4/4/2/0/true/4 2/4/4/0/true/2 6 4 2
+9 9/9/0/0/true/9 4/4/2/0/true/4 2/4/4/0/true/2 7 4 2
+16 16/16/0/0/true/16 4/4/2/0/true/4 6/12/4/0/true/6 14 4 2
+6 6/6/0/0/true/6 4/4/2/0/true/4 1/2/4/0/true/1 4 4 2
+5 5/5/0/0/true/5 0/0/0//false/0 0/0/4//false/0 3 TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer 2
+4 4/4/0/0/true/4 0/0/0//false/0 0/0/4//false/0 2 TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer 2
+3 3/3/0/0/true/3 0/0/0//false/0 0/0/0//false/0 1 TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer 2
+1 1/1/0/0/true/1 0/0/0//false/0 0/0/0//false/0 TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform get DataView.prototype.byteOffset on a detached or out-of-bounds ArrayBuffer
+0 0/0/0//false/0 0/0/0//false/0 0/0/0//false/0 TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform get DataView.prototype.byteLength on a detached or out-of-bounds ArrayBuffer TypeError: Cannot perform get DataView.prototype.byteOffset on a detached or out-of-bounds ArrayBuffer
+12 12/12/0/0/true/12 4/4/2/0/true/4 4/8/4/0/true/4 10 4 2
+Uint8Array(12) [
+  0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0,
+  0, 0
+] Uint8Array(4) [ 0, 0, 0, 0 ] Uint16Array(4) [ 0, 0, 0, 0 ]
+fill1 encoge Uint8Array(3) [ 9, 9, 9 ] Uint8Array(3) [ 9, 9, 9 ]
+fill1 vacia Uint8Array(0) [] Uint8Array(0) []
+fill1 separa TypeError: Cannot perform %TypedArray%.prototype.fill on a detached ArrayBuffer Uint8Array(0) []
+fill1 crece Uint8Array(12) [
+  9, 9, 9, 9, 9,
+  9, 9, 9, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  9, 9, 9, 9, 9,
+  9, 9, 9, 0, 0,
+  0, 0
+]
+fill2 encoge Uint8Array(3) [ 1, 9, 9 ] Uint8Array(3) [ 1, 9, 9 ]
+fill2 vacia Uint8Array(0) [] Uint8Array(0) []
+fill2 separa TypeError: Cannot perform %TypedArray%.prototype.fill on a detached ArrayBuffer Uint8Array(0) []
+fill2 crece Uint8Array(12) [
+  1, 9, 9, 9, 9,
+  9, 9, 9, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  1, 9, 9, 9, 9,
+  9, 9, 9, 0, 0,
+  0, 0
+]
+fill3 encoge Uint8Array(3) [ 9, 9, 9 ] Uint8Array(3) [ 9, 9, 9 ]
+fill3 vacia Uint8Array(0) [] Uint8Array(0) []
+fill3 separa TypeError: Cannot perform %TypedArray%.prototype.fill on a detached ArrayBuffer Uint8Array(0) []
+fill3 crece Uint8Array(12) [
+  9, 9, 9, 9, 9,
+  9, 7, 8, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  9, 9, 9, 9, 9,
+  9, 7, 8, 0, 0,
+  0, 0
+]
+at encoge undefined Uint8Array(3) [ 1, 2, 3 ]
+at vacia undefined Uint8Array(0) []
+at separa undefined Uint8Array(0) []
+at crece 6 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+indexOf encoge -1 Uint8Array(3) [ 1, 2, 3 ]
+indexOf vacia -1 Uint8Array(0) []
+indexOf separa -1 Uint8Array(0) []
+indexOf crece 5 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+indexOf0 encoge -1 Uint8Array(3) [ 1, 2, 3 ]
+indexOf0 vacia -1 Uint8Array(0) []
+indexOf0 separa -1 Uint8Array(0) []
+indexOf0 crece -1 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+includes encoge false Uint8Array(3) [ 1, 2, 3 ]
+includes vacia false Uint8Array(0) []
+includes separa false Uint8Array(0) []
+includes crece true Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+includesU encoge true Uint8Array(3) [ 1, 2, 3 ]
+includesU vacia true Uint8Array(0) []
+includesU separa true Uint8Array(0) []
+includesU crece false Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+lastIndexOf encoge 1 Uint8Array(3) [ 1, 2, 3 ]
+lastIndexOf vacia -1 Uint8Array(0) []
+lastIndexOf separa -1 Uint8Array(0) []
+lastIndexOf crece 1 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+copy1 encoge Uint8Array(3) [ 2, 3, 3 ] Uint8Array(3) [ 2, 3, 3 ]
+copy1 vacia Uint8Array(0) [] Uint8Array(0) []
+copy1 separa TypeError: Cannot perform %TypedArray%.prototype.copyWithin on a detached ArrayBuffer Uint8Array(0) []
+copy1 crece Uint8Array(12) [
+  2, 3, 4, 5, 6,
+  6, 7, 8, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  2, 3, 4, 5, 6,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+copy2 encoge Uint8Array(3) [ 1, 1, 2 ] Uint8Array(3) [ 1, 1, 2 ]
+copy2 vacia Uint8Array(0) [] Uint8Array(0) []
+copy2 separa TypeError: Cannot perform %TypedArray%.prototype.copyWithin on a detached ArrayBuffer Uint8Array(0) []
+copy2 crece Uint8Array(12) [
+  1, 1, 2, 3, 4,
+  5, 6, 8, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  1, 1, 2, 3, 4,
+  5, 6, 8, 0, 0,
+  0, 0
+]
+copy3 encoge Uint8Array(3) [ 1, 2, 3 ] Uint8Array(3) [ 1, 2, 3 ]
+copy3 vacia Uint8Array(0) [] Uint8Array(0) []
+copy3 separa TypeError: Cannot perform %TypedArray%.prototype.copyWithin on a detached ArrayBuffer Uint8Array(0) []
+copy3 crece Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  1, 2, 3, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  1, 2, 3, 0, 0,
+  0, 0
+]
+copy4 encoge Uint8Array(3) [ 1, 2, 3 ] Uint8Array(3) [ 1, 2, 3 ]
+copy4 vacia Uint8Array(0) [] Uint8Array(0) []
+copy4 separa TypeError: Cannot perform %TypedArray%.prototype.copyWithin on a detached ArrayBuffer Uint8Array(0) []
+copy4 crece Uint8Array(12) [
+  6, 7, 8, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  6, 7, 8, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+slice1 encoge Uint8Array(7) [
+  2, 3, 0, 0,
+  0, 0, 0
+] Uint8Array(3) [ 1, 2, 3 ]
+slice1 vacia Uint8Array(7) [
+  0, 0, 0, 0,
+  0, 0, 0
+] Uint8Array(0) []
+slice1 separa TypeError: Cannot perform %TypedArray%.prototype.slice on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+slice1 crece Uint8Array(7) [
+  2, 3, 4, 5,
+  6, 7, 8
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+slice2 encoge Uint8Array(5) [ 2, 3, 0, 0, 0 ] Uint8Array(3) [ 1, 2, 3 ]
+slice2 vacia Uint8Array(5) [ 0, 0, 0, 0, 0 ] Uint8Array(0) []
+slice2 separa TypeError: Cannot perform %TypedArray%.prototype.slice on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+slice2 crece Uint8Array(5) [ 2, 3, 4, 5, 6 ] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+slice0 encoge Uint8Array(0) [] Uint8Array(3) [ 1, 2, 3 ]
+slice0 vacia Uint8Array(0) [] Uint8Array(0) []
+slice0 separa Uint8Array(0) [] Uint8Array(0) []
+slice0 crece Uint8Array(0) [] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+subarray1 encoge Uint8Array(2) [ 2, 3 ] Uint8Array(3) [ 1, 2, 3 ]
+subarray1 vacia RangeError: Start offset 1 is outside the bounds of the buffer Uint8Array(0) []
+subarray1 separa TypeError: Cannot perform Construct on a detached ArrayBuffer Uint8Array(0) []
+subarray1 crece Uint8Array(11) [
+  2, 3, 4, 5, 6,
+  7, 8, 0, 0, 0,
+  0
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+subarray2 encoge RangeError: Invalid typed array length: 5 Uint8Array(3) [ 1, 2, 3 ]
+subarray2 vacia RangeError: Invalid typed array length: 5 Uint8Array(0) []
+subarray2 separa TypeError: Cannot perform Construct on a detached ArrayBuffer Uint8Array(0) []
+subarray2 crece Uint8Array(5) [ 2, 3, 4, 5, 6 ] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+with1 encoge Uint8Array(8) [
+  1, 5, 3, 0,
+  0, 0, 0, 0
+] Uint8Array(3) [ 1, 2, 3 ]
+with1 vacia RangeError: Invalid typed array index Uint8Array(0) []
+with1 separa RangeError: Invalid typed array index Uint8Array(0) []
+with1 crece Uint8Array(8) [
+  1, 5, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+with2 encoge RangeError: Invalid typed array index Uint8Array(3) [ 1, 2, 3 ]
+with2 vacia RangeError: Invalid typed array index Uint8Array(0) []
+with2 separa RangeError: Invalid typed array index Uint8Array(0) []
+with2 crece Uint8Array(8) [
+  1, 2, 3, 4,
+  5, 6, 5, 8
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+with3 encoge Uint8Array(8) [
+  1, 5, 3, 0,
+  0, 0, 0, 0
+] Uint8Array(3) [ 1, 2, 3 ]
+with3 vacia RangeError: Invalid typed array index Uint8Array(0) []
+with3 separa RangeError: Invalid typed array index Uint8Array(0) []
+with3 crece Uint8Array(8) [
+  1, 5, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+join encoge 1-2-3----- Uint8Array(3) [ 1, 2, 3 ]
+join vacia ------- Uint8Array(0) []
+join separa ------- Uint8Array(0) []
+join crece 1-2-3-4-5-6-7-8 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+set encoge undefined Uint8Array(3) [ 1, 2, 3 ]
+set vacia undefined Uint8Array(0) []
+set separa undefined Uint8Array(0) []
+set crece undefined Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+set2 encoge undefined Uint8Array(3) [ 1, 1, 2 ]
+set2 vacia RangeError: offset is out of bounds Uint8Array(0) []
+set2 separa TypeError: Cannot perform %TypedArray%.prototype.set on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+set2 crece undefined Uint8Array(12) [
+  1, 1, 2, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+write encoge Uint8Array(3) [ 1, 2, 3 ] Uint8Array(3) [ 1, 2, 3 ]
+write vacia Uint8Array(0) [] Uint8Array(0) []
+write separa Uint8Array(0) [] Uint8Array(0) []
+write crece Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 5, 8, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 5, 8, 0, 0,
+  0, 0
+]
+write0 encoge Uint8Array(3) [ 5, 2, 3 ] Uint8Array(3) [ 5, 2, 3 ]
+write0 vacia Uint8Array(0) [] Uint8Array(0) []
+write0 separa Uint8Array(0) [] Uint8Array(0) []
+write0 crece Uint8Array(12) [
+  5, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  5, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+map encoge Uint8Array(8) [
+  1, 5, 3, 0,
+  0, 0, 0, 0
+] Uint8Array(3) [ 1, 2, 3 ]
+map vacia Uint8Array(8) [
+  1, 5, 0, 0,
+  0, 0, 0, 0
+] Uint8Array(0) []
+map separa Uint8Array(8) [
+  1, 5, 0, 0,
+  0, 0, 0, 0
+] Uint8Array(0) []
+map crece Uint8Array(8) [
+  1, 5, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+forEach encoge [
+  1,         2,
+  3,         undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(3) [ 1, 2, 3 ]
+forEach vacia [
+  1,         2,
+  undefined, undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(0) []
+forEach separa [
+  1,         2,
+  undefined, undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(0) []
+forEach crece [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+filter encoge Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+] Uint8Array(3) [ 1, 2, 3 ]
+filter vacia Uint8Array(8) [
+  1, 2, 0, 0,
+  0, 0, 0, 0
+] Uint8Array(0) []
+filter separa Uint8Array(8) [
+  1, 2, 0, 0,
+  0, 0, 0, 0
+] Uint8Array(0) []
+filter crece Uint8Array(8) [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+every encoge [
+  1,         2,
+  3,         undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(3) [ 1, 2, 3 ]
+every vacia [
+  1,         2,
+  undefined, undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(0) []
+every separa [
+  1,         2,
+  undefined, undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(0) []
+every crece [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+find encoge undefined Uint8Array(3) [ 1, 2, 3 ]
+find vacia undefined Uint8Array(0) []
+find separa undefined Uint8Array(0) []
+find crece undefined Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+findLast encoge [ 8, 7, undefined, undefined, undefined, 3, 2, 1 ] Uint8Array(3) [ 1, 2, 3 ]
+findLast vacia [
+  8,         7,
+  undefined, undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(0) []
+findLast separa [
+  8,         7,
+  undefined, undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(0) []
+findLast crece [
+  8, 7, 6, 5,
+  4, 3, 2, 1
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+reduce encoge 1|2|3|undefined|undefined|undefined|undefined|undefined Uint8Array(3) [ 1, 2, 3 ]
+reduce vacia 1|2|undefined|undefined|undefined|undefined|undefined|undefined Uint8Array(0) []
+reduce separa 1|2|undefined|undefined|undefined|undefined|undefined|undefined Uint8Array(0) []
+reduce crece 1|2|3|4|5|6|7|8 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+reduceRight encoge 8|7|undefined|undefined|undefined|3|2|1 Uint8Array(3) [ 1, 2, 3 ]
+reduceRight vacia 8|7|undefined|undefined|undefined|undefined|undefined|undefined Uint8Array(0) []
+reduceRight separa 8|7|undefined|undefined|undefined|undefined|undefined|undefined Uint8Array(0) []
+reduceRight crece 8|7|6|5|4|3|2|1 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+iterate encoge [ 1, 2, 3 ] Uint8Array(3) [ 1, 2, 3 ]
+iterate vacia [ 1, 2 ] Uint8Array(0) []
+iterate separa TypeError: Cannot perform Array Iterator.prototype.next on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+iterate crece [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+spread encoge [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(8) [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+]
+spread vacia [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(8) [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+]
+spread separa [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(8) [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+]
+spread crece [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+] Uint8Array(8) [
+  1, 2, 3, 4,
+  5, 6, 7, 8
+]
+sort encoge Uint8Array(3) [ 8, 7, 6 ] Uint8Array(3) [ 8, 7, 6 ]
+sort vacia Uint8Array(0) [] Uint8Array(0) []
+sort separa Uint8Array(0) [] Uint8Array(0) []
+sort crece Uint8Array(12) [
+  8, 7, 6, 5, 4,
+  3, 2, 1, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  8, 7, 6, 5, 4,
+  3, 2, 1, 0, 0,
+  0, 0
+]
+toSorted encoge Uint8Array(8) [
+  8, 7, 6, 5,
+  4, 3, 2, 1
+] Uint8Array(3) [ 1, 2, 3 ]
+toSorted vacia Uint8Array(8) [
+  8, 7, 6, 5,
+  4, 3, 2, 1
+] Uint8Array(0) []
+toSorted separa Uint8Array(8) [
+  8, 7, 6, 5,
+  4, 3, 2, 1
+] Uint8Array(0) []
+toSorted crece Uint8Array(8) [
+  8, 7, 6, 5,
+  4, 3, 2, 1
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+define encoge Uint8Array(3) [ 1, 2, 3 ] Uint8Array(3) [ 1, 2, 3 ]
+define vacia Uint8Array(0) [] Uint8Array(0) []
+define separa Uint8Array(0) [] Uint8Array(0) []
+define crece Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 5, 8, 0, 0,
+  0, 0
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 5, 8, 0, 0,
+  0, 0
+]
+reflect encoge true Uint8Array(3) [ 1, 2, 3 ]
+reflect vacia true Uint8Array(0) []
+reflect separa true Uint8Array(0) []
+reflect crece true Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 5, 8, 0, 0,
+  0, 0
+]
+construct encoge RangeError: Invalid typed array length: #<Object> Uint8Array(3) [ 1, 2, 3 ]
+construct vacia RangeError: Invalid typed array length: #<Object> Uint8Array(0) []
+construct separa TypeError: Cannot perform Construct on a detached ArrayBuffer Uint8Array(0) []
+construct crece Uint8Array(5) [ 1, 2, 3, 4, 5 ] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+construct2 encoge RangeError: Start offset #<Object> is outside the bounds of the buffer Uint8Array(3) [ 1, 2, 3 ]
+construct2 vacia RangeError: Start offset #<Object> is outside the bounds of the buffer Uint8Array(0) []
+construct2 separa TypeError: Cannot perform Construct on a detached ArrayBuffer Uint8Array(0) []
+construct2 crece Uint8Array(8) [
+  5, 6, 7, 8,
+  0, 0, 0, 0
+] Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+dataview encoge RangeError: Start offset 4 is outside the bounds of the buffer Uint8Array(3) [ 1, 2, 3 ]
+dataview vacia RangeError: Start offset 4 is outside the bounds of the buffer Uint8Array(0) []
+dataview separa TypeError: Cannot perform DataView constructor on a detached ArrayBuffer Uint8Array(0) []
+dataview crece 8 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+dataview2 encoge RangeError: Invalid DataView length undefined Uint8Array(3) [ 1, 2, 3 ]
+dataview2 vacia RangeError: Start offset 1 is outside the bounds of the buffer Uint8Array(0) []
+dataview2 separa TypeError: Cannot perform DataView constructor on a detached ArrayBuffer Uint8Array(0) []
+dataview2 crece 5 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+bufferSlice encoge ArrayBuffer { [Uint8Contents]: <02 03 00 00 00 00>, [byteLength]: 6 } Uint8Array(3) [ 1, 2, 3 ]
+bufferSlice vacia ArrayBuffer { [Uint8Contents]: <00 00 00 00 00 00>, [byteLength]: 6 } Uint8Array(0) []
+bufferSlice separa TypeError: Cannot perform ArrayBuffer.prototype.slice on a detached ArrayBuffer Uint8Array(0) []
+bufferSlice crece ArrayBuffer { [Uint8Contents]: <02 03 04 05 06 07>, [byteLength]: 6 } Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+bufferSlice2 encoge ArrayBuffer { [Uint8Contents]: <02 03 00 00 00 00>, [byteLength]: 6 } Uint8Array(3) [ 1, 2, 3 ]
+bufferSlice2 vacia ArrayBuffer { [Uint8Contents]: <00 00 00 00 00 00>, [byteLength]: 6 } Uint8Array(0) []
+bufferSlice2 separa TypeError: Cannot perform ArrayBuffer.prototype.slice on a detached ArrayBuffer Uint8Array(0) []
+bufferSlice2 crece ArrayBuffer { [Uint8Contents]: <02 03 04 05 06 07>, [byteLength]: 6 } Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+resize encoge 10 Uint8Array(10) [
+  1, 2, 3, 0, 0,
+  0, 0, 0, 0, 0
+]
+resize vacia 10 Uint8Array(10) [
+  0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0
+]
+resize separa TypeError: Cannot perform ArrayBuffer.prototype.resize on a detached ArrayBuffer Uint8Array(0) []
+resize crece 10 Uint8Array(10) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0
+]
+transfer encoge 10 Uint8Array(0) []
+transfer vacia 10 Uint8Array(0) []
+transfer separa TypeError: Cannot perform ArrayBuffer.prototype.transfer on a detached ArrayBuffer Uint8Array(0) []
+transfer crece 10 Uint8Array(0) []
+dvget encoge RangeError: Offset is outside the bounds of the DataView Uint8Array(3) [ 1, 2, 3 ]
+dvget vacia RangeError: Offset is outside the bounds of the DataView Uint8Array(0) []
+dvget separa TypeError: Cannot perform DataView.prototype.getUint8 on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+dvget crece 6 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+dvset encoge RangeError: Offset is outside the bounds of the DataView Uint8Array(3) [ 1, 2, 3 ]
+dvset vacia RangeError: Offset is outside the bounds of the DataView Uint8Array(0) []
+dvset separa TypeError: Cannot perform DataView.prototype.setUint8 on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+dvset crece undefined Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  1, 7, 8, 0, 0,
+  0, 0
+]
+store encoge TypeError: Cannot perform Atomics.store on a detached or out-of-bounds ArrayBuffer Uint8Array(3) [ 1, 2, 3 ]
+store vacia TypeError: Cannot perform Atomics.store on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+store separa TypeError: Cannot perform Atomics.store on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+store crece 1 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 1, 8, 0, 0,
+  0, 0
+]
+add encoge 2 Uint8Array(3) [ 1, 3, 3 ]
+add vacia TypeError: Cannot perform Atomics.add on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+add separa TypeError: Cannot perform Atomics.add on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+add crece 2 Uint8Array(12) [
+  1, 3, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+load encoge TypeError: Cannot perform Atomics.load on a detached or out-of-bounds ArrayBuffer Uint8Array(3) [ 1, 2, 3 ]
+load vacia TypeError: Cannot perform Atomics.load on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+load separa TypeError: Cannot perform Atomics.load on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+load crece 7 Uint8Array(12) [
+  1, 2, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+cas encoge 2 Uint8Array(3) [ 1, 9, 3 ]
+cas vacia TypeError: Cannot perform Atomics.store on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+cas separa TypeError: Cannot perform Atomics.store on a detached or out-of-bounds ArrayBuffer Uint8Array(0) []
+cas crece 2 Uint8Array(12) [
+  1, 9, 3, 4, 5,
+  6, 7, 8, 0, 0,
+  0, 0
+]
+Float32Array with3 Float32Array(8) [
+    1,   1,   3, NaN,
+  NaN, NaN, NaN, NaN
+]
+Float32Array map Float32Array(8) [
+    1,   1,   3, NaN,
+  NaN, NaN, NaN, NaN
+]
+Float32Array filter Float32Array(8) [
+    1,   2,   3, NaN,
+  NaN, NaN, NaN, NaN
+]
+Float32Array copy2 Float32Array(3) [ 1, 2, 3 ]
+Float32Array slice1 Float32Array(7) [
+  2, 3, 0, 0,
+  0, 0, 0
+]
+Float32Array reduce 1|2|3|undefined|undefined|undefined|undefined|undefined
+BigInt64Array with3 TypeError: Cannot convert undefined to a BigInt
+BigInt64Array map TypeError: Cannot convert undefined to a BigInt
+BigInt64Array filter TypeError: Cannot convert undefined to a BigInt
+BigInt64Array copy2 BigInt64Array(3) [ 1n, 2n, 3n ]
+BigInt64Array slice1 BigInt64Array(7) [
+  2n, 3n, 0n, 0n,
+  0n, 0n, 0n
+]
+BigInt64Array reduce 1|2|3|undefined|undefined|undefined|undefined|undefined
+fill1 TypeError: Cannot perform %TypedArray%.prototype.fill out-of-bounds of the ArrayBuffer Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+fill2 TypeError: Cannot perform %TypedArray%.prototype.fill out-of-bounds of the ArrayBuffer Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+copy1 TypeError: Cannot perform %TypedArray%.prototype.copyWithin out-of-bounds of the ArrayBuffer Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+slice1 TypeError: Cannot perform %TypedArray%.prototype.slice on a detached or out-of-bounds ArrayBuffer Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+subarray1 RangeError: Invalid typed array length: 7 Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+at undefined Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+indexOf -1 Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+includesU true Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+join ------- Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+with3 RangeError: Invalid typed array index Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+set undefined Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+map Uint8Array(8) [
+  1, 5, 0, 0,
+  0, 0, 0, 0
+] Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+forEach [
+  1,         2,
+  undefined, undefined,
+  undefined, undefined,
+  undefined, undefined
+] Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+iterate TypeError: Cannot perform Array Iterator.prototype.next on a detached or out-of-bounds ArrayBuffer Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+sort Uint8Array(0) [] Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+store TypeError: Cannot perform Atomics.store on a detached or out-of-bounds ArrayBuffer Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]
+reduce 1|2|undefined|undefined|undefined|undefined|undefined|undefined Uint8Array(0) [] TypeError: Cannot perform %TypedArray%.prototype.keys on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.reduce on a detached ArrayBuffer TypeError: Cannot perform %TypedArray%.prototype.fill on a detached or out-of-bounds ArrayBuffer 0
+Uint8Array(8) [
+  1, 2, 3, 0,
+  0, 0, 0, 0
+]

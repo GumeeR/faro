@@ -1,0 +1,28 @@
+{ (o?.p)(); } → TypeError: (intermediate value) is not a function
+{ (o?.p).x(); } → TypeError: (intermediate value).x is not a function
+{ (o?.p)[n](); } → TypeError: (intermediate value)[n] is not a function
+{ ((o?.p) + 1)(); } → TypeError: ((intermediate value) + 1) is not a function
+{ (-o?.p)(); } → TypeError: (-(intermediate value)) is not a function
+{ [o?.p](); } → TypeError: [(intermediate value)] is not a function
+{ [...o?.p]; } → TypeError: (intermediate value) is not iterable
+{ for (const x of o?.p); } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ const [a] = o?.p; } → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+{ new (o?.p)(); } → TypeError: (intermediate value) is not a constructor
+{ (o?.p)?.(); } → TypeError: (intermediate value) is not a function
+{ (o?.p, n)(); } → TypeError: ((intermediate value) , n) is not a function
+{ (o?.p || n)(); } → TypeError: ((intermediate value) || n) is not a function
+{ o[o?.p](); } → TypeError: o[(intermediate value)] is not a function
+{ (o?.p)`x`; } → TypeError: (intermediate value) is not a function
+{ (o?.q.r)(); } → TypeError: (intermediate value) is not a function
+{ (o?.q).r(); } → TypeError: (intermediate value).r is not a function
+{ o?.q.r(); } → TypeError: o?.q.r is not a function
+{ o?.q?.r(); } → TypeError: o?.q?.r is not a function
+{ o?.q.r.s(); } → TypeError: Cannot read properties of undefined (reading 's')
+{ ([o.p] = [5])(); } → TypeError: [o.p] is not a function
+{ ([, n = 1, ...u] = [5])(); } → TypeError: [,n,(...u)] is not a function
+{ ({ p: n, q: { z: u } } = o)(); } → TypeError: {(intermediate value)(intermediate value)} is not a function
+{ ({ p: n, ...u } = o)(); } → TypeError: {(intermediate value)(intermediate value)} is not a function
+{ ([[n], { p: u }] = [[1], {}])(); } → TypeError: [[n],{(intermediate value)}] is not a function
+{ ({} = o)(); } → TypeError: {} is not a function
+{ ([] = [])(); } → TypeError: [] is not a function
+{ ({ [n]: u = 5 } = o)(); } → TypeError: {(intermediate value)} is not a function

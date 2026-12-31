@@ -1,0 +1,30 @@
+método o+base o
+get vo
+set 3
+propiedad nueva truefalse
+calculada 5
+llamada calculada base o
+no hay undefined
+llamar a lo que no hay ! TypeError: (intermediate value).nada is not a function
+delete ! ReferenceError: Unsupported reference to 'super'
+flecha base o
+++ 6,5
++= 15
+en un get vo!
+generador base o
+plantilla base o
+opcional nada
+prestado o+base q
+cambiar el prototipo ,nuevo
+prototipo null ! TypeError: Cannot read properties of null (reading 'x')
+orden de evaluación clave,valor,set
+clave que cambia el prototipo 2
+receptor primitivo number
+escribir en uno congelado ! TypeError: Cannot add property x, object is not extensible
+en clase estática A.s B!
+en campo A.mA.m2
+en bloque estático 2
+super en función suelta ! SyntaxError: 'super' keyword unexpected here
+super() en método ! SyntaxError: 'super' keyword unexpected here
+en getter de prototipo <aa>
+asíncrono base o

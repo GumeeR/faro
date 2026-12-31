@@ -1,0 +1,12 @@
+global undefined object object undefined object object object object object object
+undefined undefined undefined object object
+number object number
+undefined true true false
+1 2
+true
+[ 'undefined', 'undefined' ] [ 'string' ] [ 'object' ] [ 'object' ] undefined
+true undefined
+undefined global
+object object
+2
+true true

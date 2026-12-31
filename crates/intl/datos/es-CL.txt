@@ -1,0 +1,58 @@
+[symbols]
+latn	,|.|-|+|%|E|∞|NaN|~
+[patterns]
+latn	#,##0.###|#,##0%|¤#,##0.00;¤-#,##0.00|¤#,##0.00;¤-#,##0.00
+[currency]
+CLP	$|$|Peso chileno|pesos chilenos|peso chileno
+USD	US$|$||dólares estadounidenses|dólar estadounidense
+[calendar]
+ampm/abbreviated	a. m.|p. m.
+ampm/narrow	a. m.|p. m.
+ampm/wide	a. m.|p. m.
+month/stand-alone/abbreviated	ene.|feb.|mar.|abr.|may.|jun.|jul.|ago.|sept.|oct.|nov.|dic.
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d 'de' MMMM 'de' y|d 'de' MMMM 'de' y|dd-MM-y|dd-MM-yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[field]
+dayperiod/long	a. m./p. m.
+[interval]
+MEd	||E dd-MM~ – |=
+MMMEd	||E d 'de' MMM~ 'al' |E d '~al' ~de' MMM
+MMMd	||d 'de' MMM~ 'al' |d – d 'de' MMM
+Md	||dd-MM~ – |=
+fallback	{0} a el {1}
+hm	|||||h:mm a~ – |h:mm~–~ a||=
+yM	|MM-y~ – |=
+yMEd	|E, d/M/y~–|E dd-MM-y~ – |=
+yMMM	|MMM 'de' y~ 'a' |MMM~–~ y
+yMMMEd	|E d 'de' MMM 'de' y~ 'al' |E d 'de' MMM '~al' ~de' y|E d '~al' ~de' MMM 'de' y
+yMMMd	|d 'de' MMM 'de' y~ 'al' |d 'de' MMM '~al' ~de' y|d – d 'de' MMM 'de' y
+yMd	|dd-MM-y~ – |=|=
+[metazone]
+Chile	hora __de Chile|estándar |de verano |CLT|CLT|CLST
+[language]
+bho	bhojpuri
+eu	euskera
+grc	griego antiguo
+nso	sotho septentrional
+ss	siswati
+sw-CD	suajili del Congo
+tn	setswana
+wo	wolof
+zgh	tamazight marroquí estándar
+[region]
+BA	Bosnia y Herzegovina
+EH	Sahara Occidental
+TL	Timor-Leste
+UM	Islas menores alejadas de EE. UU.
+[region-short]
+GB	RU
+[available]
+GyMMMd	d MMM y G
+MEd	E, dd-MM
+Md	dd-MM
+yM	MM-y
+yMEd	E dd-MM-y
+yMd	dd-MM-y
+[place]
+clock	H
+plural	es
+region	CL

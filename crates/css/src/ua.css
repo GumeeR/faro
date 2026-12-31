@@ -1,0 +1,449 @@
+/* Hoja del navegador: el aspecto de HTML cuando nadie dice nada (HTML §15 «Rendering»).
+ *
+ * Donde la norma y los navegadores se apartan, mandan los navegadores: `tests/chromium/elementos.rs` compara cada elemento con Chromium.
+ * No están aquí los atributos que son estilo (`bgcolor`, `width`, `align`…), que tienen su propio sitio en la cascada. */
+
+@namespace "http://www.w3.org/1999/xhtml";
+@namespace svg "http://www.w3.org/2000/svg";
+
+/* ---- Lo que no se ve ---- */
+
+area, base, basefont, datalist, head, link, meta, noembed, noframes, param, rp, script, style, template, title { display: none }
+
+[hidden]:not([hidden="until-found" i], embed) { display: none }
+[hidden="until-found" i]:not(embed) { content-visibility: hidden }
+embed[hidden] { display: inline; width: 0; height: 0 }
+input[type="hidden" i] { display: none !important }
+
+/* Con guiones, su contenido ni siquiera se analiza como HTML. */
+@media (scripting: enabled) {
+  noscript { display: none !important }
+}
+
+/* ---- La página ---- */
+
+html, body { display: block }
+/* El color inicial es el mismo, pero para eso habría que saber antes si la página pide el esquema oscuro. */
+html { color: CanvasText }
+body { margin: 8px }
+
+/* ---- Bloques ---- */
+
+address, article, aside, blockquote, center, dd, details, dialog, dir, div, dl, dt, fieldset, figcaption, figure, footer, form,
+frame, frameset, h1, h2, h3, h4, h5, h6, header, hgroup, hr, legend, listing, main, menu, nav, ol, optgroup, option, p,
+plaintext, pre, search, section, summary, ul, xmp { display: block }
+
+address, article, aside, blockquote, center, dd, dir, div, dl, dt, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6,
+header, hgroup, hr, legend, li, listing, main, menu, nav, ol, p, plaintext, pre, search, section, summary, ul, xmp,
+caption, col, colgroup, table, tbody, td, tfoot, th, thead, tr,
+bdi, output, [dir="ltr" i], [dir="rtl" i], [dir="auto" i] { unicode-bidi: isolate }
+
+p, dl { margin-block: 1em }
+blockquote, figure { margin-block: 1em; margin-inline: 40px }
+address { font-style: italic }
+center { text-align: -webkit-center }
+
+h1 { font-size: 2em; font-weight: bold; margin-block: 0.67em }
+h2 { font-size: 1.5em; font-weight: bold; margin-block: 0.83em }
+h3 { font-size: 1.17em; font-weight: bold; margin-block: 1em }
+h4 { font-weight: bold; margin-block: 1.33em }
+h5 { font-size: 0.83em; font-weight: bold; margin-block: 1.67em }
+h6 { font-size: 0.67em; font-weight: bold; margin-block: 2.33em }
+
+listing, plaintext, pre, xmp { font-family: monospace; margin-block: 1em; white-space: pre }
+
+hr { overflow: hidden; margin-block: 0.5em; margin-inline: auto; border: 1px inset; color: gray }
+
+/* ---- Dirección del texto ---- */
+
+[dir="ltr" i], [dir="auto" i]:dir(ltr), bdi:dir(ltr), input[type="tel" i]:dir(ltr) { direction: ltr }
+[dir="rtl" i], [dir="auto" i]:dir(rtl), bdi:dir(rtl) { direction: rtl }
+bdo, bdo[dir] { unicode-bidi: isolate-override }
+textarea[dir="auto" i], pre[dir="auto" i], input[dir="auto" i]:not([type="tel" i]) { unicode-bidi: plaintext }
+
+/* ---- Texto ---- */
+
+b, strong { font-weight: bolder }
+cite, dfn, em, i, var { font-style: italic }
+code, kbd, samp, tt { font-family: monospace }
+big { font-size: larger }
+small { font-size: smaller }
+sub { font-size: smaller; vertical-align: sub }
+sup { font-size: smaller; vertical-align: super }
+del, s, strike { text-decoration: line-through }
+ins, u { text-decoration: underline }
+mark { background-color: Mark; color: MarkText }
+nobr { white-space: nowrap }
+q::before { content: open-quote }
+q::after { content: close-quote }
+
+ruby { display: ruby; text-indent: 0 }
+rt { line-height: normal; text-emphasis: none; text-indent: 0 }
+ruby > rt { display: ruby-text; font-size: 50%; text-align: start }
+
+a:any-link { color: LinkText; cursor: pointer; text-decoration: underline }
+a:any-link:visited { color: VisitedText }
+a:any-link:active { color: ActiveText }
+/* Donde se está escribiendo, un enlace es texto como el demás. */
+a:any-link:read-write { cursor: text }
+
+:focus-visible { outline: auto 1px -webkit-focus-ring-color }
+html:focus-visible, body:focus-visible, embed:focus-visible, iframe:focus-visible, object:focus-visible { outline: none }
+
+/* ---- Listas ---- */
+
+dir, menu, ol, ul { list-style-type: disc; margin-block: 1em; padding-inline-start: 40px }
+ol { list-style-type: decimal }
+li { display: list-item }
+dd { margin-inline-start: 40px }
+
+:is(dir, menu, ol, ul) :is(dir, menu, ul) { list-style-type: circle }
+:is(dir, menu, ol, ul) :is(dir, menu, ol, ul) :is(dir, menu, ul) { list-style-type: square }
+:is(dir, dl, menu, ol, ul) :is(dir, dl, menu, ol, ul) { margin-block: 0 }
+
+::marker {
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  text-indent: 0 !important;
+  text-align: start !important;
+  text-align-last: auto !important;
+}
+
+/* ---- Tablas ---- */
+
+table { display: table; box-sizing: border-box; border-collapse: separate; border-spacing: 2px; text-indent: 0 }
+caption { display: table-caption; text-align: -webkit-center }
+colgroup { display: table-column-group }
+col { display: table-column }
+thead { display: table-header-group }
+tbody { display: table-row-group }
+tfoot { display: table-footer-group }
+tr { display: table-row }
+td, th { display: table-cell; padding: 1px }
+th { font-weight: bold; text-align: -internal-center }
+
+/* Las filas que no están en ningún grupo se centran igual que las demás. */
+thead, tbody, tfoot, table > tr { vertical-align: middle }
+tr, td, th { vertical-align: inherit }
+thead, tbody, tfoot, tr { border-color: inherit }
+/* Entre las filas el analizador deja los formularios vacíos: sus campos van en las celdas. Con caja serían una fila de más. */
+:is(table, tbody, tfoot, thead, tr) > form { display: none !important }
+
+/* ---- Lo que se pone desde fuera ---- */
+
+canvas, img, video { overflow: clip; overflow-clip-margin: content-box }
+/* Para saber qué imagen hay que pedir hace falta su ancho, así que no puede salir de la imagen. */
+img:is([sizes="auto" i], [sizes^="auto," i]) { contain: size !important; contain-intrinsic-size: 300px 150px }
+embed, fencedframe, iframe, input[type="image" i], object { overflow: clip !important; overflow-clip-margin: content-box !important }
+fencedframe, iframe { border: 2px inset }
+fencedframe, video { object-fit: contain }
+video:fullscreen { inset: 0; width: 100%; height: 100% }
+audio { width: 300px; height: 54px }
+audio:not([controls]) { display: none !important }
+marquee { display: inline-block; width: stretch; overflow: hidden !important; text-align: start; white-space: nowrap }
+frame, frameset { display: block !important; position: static !important; float: none !important }
+frameset { border-color: inherit }
+slot { display: contents }
+
+/* ---- Formularios ---- */
+
+label { cursor: default }
+
+fieldset {
+  min-inline-size: min-content;
+  margin-inline: 2px;
+  border: 2px groove ThreeDFace;
+  padding-block: 0.35em 0.625em;
+  padding-inline: 0.75em;
+}
+legend { padding-inline: 2px }
+
+button, input, select, textarea, ::file-selector-button {
+  display: inline-block;
+  margin: 0;
+  font: -webkit-small-control;
+  color: FieldText;
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: normal;
+  text-align: start;
+  text-indent: 0;
+  text-rendering: auto;
+  text-shadow: none;
+  text-transform: none;
+}
+input, select, textarea, ::file-selector-button { -webkit-rtl-ordering: logical }
+
+/* Campos de texto. */
+input {
+  appearance: auto;
+  border: 2px inset light-dark(#767676, #858585);
+  padding-block: 1px;
+  padding-inline: 2px;
+  background-color: Field;
+  cursor: text;
+}
+textarea {
+  appearance: auto;
+  border: 1px solid light-dark(#767676, #858585);
+  padding: 2px;
+  background-color: Field;
+  font-family: monospace;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  resize: both;
+  cursor: text;
+  column-count: auto !important;
+}
+input:not([type="checkbox" i], [type="image" i], [type="radio" i], [type="range" i]), ::file-selector-button {
+  overflow: clip !important;
+  overflow-clip-margin: 0px !important;
+}
+input[type="search" i] { box-sizing: border-box }
+input[type="password" i] { -webkit-text-security: disc !important }
+input:is([type="date" i], [type="datetime-local" i], [type="month" i], [type="time" i], [type="week" i]) {
+  padding: 0;
+  padding-inline-start: 1px;
+  font-family: monospace;
+  cursor: default;
+}
+input:is([type="date" i], [type="datetime-local" i], [type="month" i], [type="week" i]), select { text-autospace: no-autospace !important }
+
+/* Las partes de una fecha y el botón que abre el calendario. */
+::-webkit-datetime-container { display: flex; align-items: center }
+::-webkit-datetime-edit { display: block; flex: 1; box-sizing: border-box; min-inline-size: 0; overflow: hidden; cursor: text }
+::-webkit-datetime-edit-fields-wrapper { display: inline-block; padding: 1px 0; white-space: pre }
+input::-webkit-datetime-edit-text { font: inherit !important }
+input::-webkit-datetime-edit-day-field, input::-webkit-datetime-edit-month-field, input::-webkit-datetime-edit-year-field,
+input::-webkit-datetime-edit-week-field, input::-webkit-datetime-edit-hour-field, input::-webkit-datetime-edit-minute-field,
+input::-webkit-datetime-edit-second-field, input::-webkit-datetime-edit-millisecond-field, input::-webkit-datetime-edit-ampm-field {
+  border: none;
+  padding: 1px;
+  font: inherit !important;
+}
+::-webkit-calendar-picker-indicator {
+  appearance: auto;
+  display: block;
+  box-sizing: content-box;
+  inline-size: 1em;
+  block-size: 1em;
+  padding: 2px;
+  cursor: default;
+}
+input[type="time" i]::-webkit-calendar-picker-indicator { inline-size: 1.05em; block-size: 1.05em; margin-inline-start: 8px; padding: 3px }
+input:is(:disabled, [readonly])::-webkit-calendar-picker-indicator { visibility: hidden }
+
+/* El texto de ejemplo va donde iría el de verdad, y la página solo puede cambiarle el aspecto. */
+:is(input, textarea)::placeholder {
+  display: block !important;
+  overflow: hidden;
+  color: light-dark(#757575, #757575);
+  white-space: pre;
+  unicode-bidi: isolate;
+  direction: inherit !important;
+  writing-mode: inherit !important;
+  text-orientation: inherit !important;
+  pointer-events: none !important;
+  -webkit-user-modify: read-only !important;
+}
+input::placeholder { line-height: normal !important; overflow-wrap: normal; text-overflow: inherit !important; -webkit-text-security: none }
+textarea::placeholder { overflow: visible; white-space: inherit; -webkit-text-security: none }
+
+/* Botones. */
+button, input:is([type="button" i], [type="reset" i], [type="submit" i]), ::file-selector-button {
+  appearance: auto;
+  box-sizing: border-box;
+  border: 2px outset ButtonBorder;
+  padding-block: 1px;
+  padding-inline: 6px;
+  background-color: ButtonFace;
+  color: ButtonText;
+  text-align: center;
+  cursor: default;
+}
+input:is([type="button" i], [type="reset" i], [type="submit" i]), ::file-selector-button { white-space: pre; user-select: none }
+::file-selector-button { margin-inline-end: 4px; white-space: nowrap; -webkit-user-modify: read-only !important }
+
+/* Los demás controles. */
+input:is([type="checkbox" i], [type="color" i], [type="file" i], [type="hidden" i], [type="radio" i], [type="range" i]) { cursor: default }
+input:is([type="checkbox" i], [type="file" i], [type="hidden" i], [type="image" i], [type="radio" i], [type="range" i]) {
+  border: initial;
+  padding: initial;
+  background-color: initial;
+}
+input:is([type="checkbox" i], [type="radio" i]) { box-sizing: border-box }
+input[type="checkbox" i] { margin: 3px 3px 3px 4px }
+input[type="radio" i] { margin: 3px 3px 0 5px }
+input[type="range" i] { margin: 2px; background-color: Field; color: light-dark(#101010, #ffffff) }
+input[type="color" i] {
+  box-sizing: border-box;
+  inline-size: 50px;
+  block-size: 27px;
+  border: 1px solid ButtonBorder;
+  padding: 1px 2px;
+  background-color: ButtonFace;
+}
+input[type="file" i] {
+  appearance: none;
+  align-items: baseline;
+  text-align: start !important;
+  text-overflow: ellipsis !important;
+  white-space: pre;
+  color: inherit;
+}
+input[type="image" i] { appearance: none; cursor: pointer }
+input[type="hidden" i] { appearance: none }
+
+meter, progress { appearance: auto; display: inline-block; box-sizing: border-box; block-size: 1em; vertical-align: -0.2em }
+meter { inline-size: 5em; -webkit-user-modify: read-only !important }
+progress { inline-size: 10em }
+
+/* Listas de opciones: un desplegable o, si caben varias o se pueden elegir varias, una lista siempre a la vista. */
+select {
+  appearance: auto;
+  box-sizing: border-box;
+  align-items: center;
+  border: 1px solid light-dark(#767676, #858585);
+  background-color: Field;
+  white-space: pre;
+  cursor: default;
+  user-select: auto;
+}
+select:is([multiple], [size]:not([size=""], [size="0"], [size="1"])) {
+  align-items: flow-start;
+  overflow-inline: hidden;
+  overflow-block: scroll;
+  border-radius: 2px;
+  vertical-align: text-bottom;
+  white-space: nowrap;
+}
+select:not([multiple], [size]:not([size=""], [size="0"], [size="1"])) {
+  overflow: clip !important;
+  overflow-clip-margin: content-box !important;
+  option:disabled { color: inherit }
+}
+optgroup { font-weight: bolder }
+option { min-block-size: 1.2em; padding-block: 0 1px; padding-inline: 2px; font-weight: normal; white-space: nowrap }
+:is(optgroup, option):disabled { color: light-dark(GrayText, #aaaaaa) }
+select option { min-block-size: 24px; min-inline-size: 24px; align-items: center; gap: 0.5em }
+:where(select:not([multiple], [size]:not([size=""], [size="0"], [size="1"])) > :not(option)) { white-space: normal }
+/* El botón con el que una página viste su lista: aquí la dibuja el navegador, así que no se ve. */
+select > button:first-child { all: unset; display: contents; white-space: normal; interactivity: inert }
+select:is([multiple], [size]:not([size=""], [size="0"], [size="1"])) {
+  :is(option, optgroup) { line-height: normal !important }
+  option { min-block-size: 1.2em; min-inline-size: 0; align-items: normal; gap: normal }
+  optgroup option { padding-inline-start: 20px }
+  hr { margin-block-end: 0; border: none }
+  option:checked { background-color: light-dark(#cecece, #545454); color: light-dark(#101010, #ffffff) }
+}
+
+/* Sin poder tocarlos. */
+input:disabled, textarea:disabled {
+  border-color: rgba(118, 118, 118, 0.3);
+  background-color: light-dark(rgba(239, 239, 239, 0.3), rgba(59, 59, 59, 0.3));
+  color: light-dark(#545454, #aaaaaa);
+  cursor: default;
+}
+input:is([type="checkbox" i], [type="file" i], [type="hidden" i], [type="image" i], [type="radio" i], [type="range" i]):disabled {
+  background-color: transparent;
+}
+input[type="range" i]:disabled { color: #c5c5c5 }
+button:disabled,
+input:is([type="button" i], [type="color" i], [type="reset" i], [type="submit" i]):disabled,
+:disabled::file-selector-button {
+  border-color: light-dark(rgba(118, 118, 118, 0.3), rgba(195, 195, 195, 0.3));
+  background-color: light-dark(rgba(239, 239, 239, 0.3), rgba(19, 1, 1, 0.3));
+  color: light-dark(rgba(16, 16, 16, 0.3), rgba(255, 255, 255, 0.3));
+}
+select:disabled { border-color: rgba(118, 118, 118, 0.3); color: light-dark(GrayText, #aaaaaa); opacity: 0.7 }
+
+/* ---- Cosas que se abren ---- */
+
+details > summary:first-of-type { display: list-item; counter-increment: list-item 0; list-style: disclosure-closed inside }
+details[open] > summary:first-of-type { list-style-type: disclosure-open }
+details::details-content { display: block; content-visibility: hidden }
+details[open]::details-content { content-visibility: visible }
+
+dialog {
+  position: absolute;
+  inset-inline: 0;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  border: solid;
+  padding: 1em;
+  background-color: Canvas;
+  color: CanvasText;
+}
+dialog:not([open]) { display: none }
+dialog:modal {
+  interactivity: auto;
+  position: fixed;
+  inset-block: 0;
+  max-width: calc(100% - 6px - 2em);
+  max-height: calc(100% - 6px - 2em);
+  overflow: auto;
+  user-select: text;
+  visibility: visible;
+}
+[popover] {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  border: solid;
+  padding: 0.25em;
+  overflow: auto;
+  background-color: Canvas;
+  color: CanvasText;
+}
+[popover]:not(:popover-open, dialog[open]) { display: none }
+
+::backdrop { display: block }
+:is(:fullscreen, :modal, :popover-open)::backdrop { position: fixed; inset: 0 }
+:modal::backdrop { background-color: rgba(0, 0, 0, 0.1) }
+:popover-open::backdrop { pointer-events: none !important }
+:fullscreen::backdrop { background-color: black }
+:fullscreen:not(:root) {
+  position: fixed !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+iframe:fullscreen { border: none !important; padding: 0 !important }
+
+/* ---- Edición ---- */
+
+[contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i] {
+  overflow-wrap: break-word;
+  -webkit-line-break: after-white-space;
+  -webkit-user-modify: read-write;
+}
+[contenteditable="plaintext-only" i] { -webkit-user-modify: read-write-plaintext-only }
+[contenteditable="false" i] { -webkit-user-modify: read-only }
+[inert] { interactivity: inert !important }
+
+/* ---- SVG ---- */
+
+svg|svg:not(:root), svg|foreignObject, svg|image, svg|marker, svg|pattern, svg|symbol { overflow: hidden }
+svg|svg { overflow-clip-margin: content-box }
+svg|foreignObject, svg|text { display: block }
+svg|text { white-space: nowrap; columns: auto !important; column-span: none !important }
+svg|*:not(svg|svg), svg|*:not(svg|foreignObject) > svg|svg { transform-origin: 0 0 }
+svg|*:not(svg|svg), svg|*:not(svg|foreignObject) > svg|svg { position: static !important }
+svg|* {
+  text-decoration-skip-ink: auto !important;
+  text-emphasis-style: none !important;
+  text-underline-offset: auto !important;
+  text-underline-position: auto !important;
+}
+svg|a:any-link { cursor: pointer }

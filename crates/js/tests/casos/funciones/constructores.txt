@@ -1,0 +1,16 @@
+P { x: 1 } 1 true true [ 'x' ] P { x: undefined } 2
+{ b: 2 } { a: 1 } { a: 1 } [Function: f]
+undefined false 
+Self { ok: true } Self { ok: true }
+true
+{}
+true 3 true true
+después
+doble new
+x x x object
+1 7
+(order.push(...) , undefined) is not a constructor ctor,1,2
+Many { n: 6, f: 6 } Many { n: 3, f: undefined }
+true
+b,a:3,a,b:1,b,a:3,a,b:1,b,a:3,a,b:1
+[ 'constructor', 'get' ] true false

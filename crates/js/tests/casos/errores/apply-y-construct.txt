@@ -1,0 +1,1 @@
+sin capturar: ReferenceError: t is not defined

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>SVG que solo tienen proporción</title><script src="../registro.js"></script>
+<style>body{width:500px;margin:0;font:16px/20px Arial}div{position:relative}</style>
+<div><svg viewBox="0 0 20 10" style="float:left"></svg></div>
+<div style="clear:both;width:200px;height:10px"><svg viewBox="0 0 20 10" style="position:absolute"></svg></div>
+<div style="width:200px;height:10px"><svg viewBox="0 0 20 10" style="position:absolute;left:10px;right:20px"></svg></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" style="width:min-content"></svg></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" style="width:max-content"></svg></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" style="width:fit-content"></svg></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" style="max-width:50px"></svg></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" style="max-height:50px"></svg></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" style="min-width:250px;margin:0 10px;padding:5px"></svg></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" style="margin:0 10px;padding:5px;display:block"></svg></div>
+<div style="width:200px">hola <svg viewBox="0 0 20 10"></svg> adiós</div>
+<div style="display:flex;flex-direction:column;width:200px;align-items:center"><svg viewBox="0 0 20 10"></svg></div>
+<div style="display:grid;width:200px;justify-items:start"><svg viewBox="0 0 20 10"></svg></div>
+<div style="display:grid;width:200px"><svg viewBox="0 0 20 10"></svg></div>
+<div style="display:grid;grid-template-columns:auto auto;width:200px"><svg viewBox="0 0 20 10"></svg><i>x</i></div>
+<div style="display:inline-block"><svg viewBox="0 0 20 10"></svg>texto</div>
+<div style="display:inline-block"><svg viewBox="0 0 20 10" style="min-width:30px"></svg></div>
+<div style="display:inline-block"><svg></svg></div>
+<div style="width:40px"><svg></svg></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" style="max-width:min-content"></svg></div>
+<div style="width:max-content"><svg viewBox="0 0 20 10" style="display:block"></svg></div>
+<div style="display:flex;width:200px"><svg viewBox="0 0 20 10" style="flex:none"></svg><span>texto</span></div>
+<div style="display:inline-flex"><svg viewBox="0 0 20 10"></svg><span>texto</span></div>
+<div style="width:200px"><svg viewBox="0 0 20 10" height="30"></svg></div>
+<div id=a style="width:40px"><svg viewBox="0 0 20 20"></svg></div>
+<div id=b style="width:40px;height:16px"><svg viewBox="0 0 20 10"></svg></div>
+<div style="display:flex;width:300px"><div id=c><svg viewBox="0 0 20 20"></svg></div><span>texto</span></div>
+<div style="display:grid;grid-template-columns:auto 1fr;width:300px"><div id=d><svg viewBox="0 0 20 20"></svg></div><span>texto</span></div>
+<div style="display:grid;grid-template-columns:calc(20px + 8px) 1fr auto;width:300px"><div id=e><svg viewBox="0 0 20 20"></svg></div><span>texto</span></div>
+<div style="display:flex;width:200px"><svg viewBox="0 0 20 20"></svg><span>texto</span></div>
+<div style="float:left"><svg viewBox="0 0 20 20"></svg></div>
+<div style="display:inline-block"><svg viewBox="0 0 40 20"></svg></div>
+<div style="display:inline-block;height:30px"><svg viewBox="0 0 40 20" style="height:100%"></svg></div>
+<div style="position:absolute"><svg viewBox="0 0 40 20"></svg></div>
+<script>
+document.querySelectorAll("svg").forEach((e, i) => { const r = e.getBoundingClientRect(), p = e.parentElement.getBoundingClientRect(); log(i, [r.width, r.height, p.width, p.height].map((x) => Math.round(x)).join(" ")); });
+</script>

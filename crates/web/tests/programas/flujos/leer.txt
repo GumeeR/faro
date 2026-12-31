@@ -1,0 +1,74 @@
+— start, pull y cancel reciben el controlador y el motivo
+fuente true 1
+hecho
+pull true 1
+cancel motivo 2
+undefined
+— pull según lo que cabe
+0 0 {done: false, value: 1} 1
+1 1 {done: false, value: 1} 2
+3 3 {done: false, value: 1} 4
+Infinity 6 {done: false, value: 1} 6
+— orden de las microtareas al leer
+fuera pull 1 leído a 2 3 4 5 cerrado leído b fin true
+— un pull asíncrono no se solapa
+[{done: false, value: 1}, {done: false, value: 2}, {done: false, value: 3}]
+>1 <1 >2 <2 >3 <3 >4 <4 >5 <5
+— errores de start, pull y size
+RangeError uno
+dos
+dos
+tres
+cancel tres
+cuatro
+cuatro
+null
+— soltar el lector con lecturas pendientes
+false true
+TypeError Releasing Default reader
+TypeError This readable stream reader has been released and cannot be used to monitor the stream's state
+true true
+— error con cola: se pierde lo que había
+fatal
+fatal
+Failed to execute 'cancel' on 'ReadableStream': Cannot cancel a locked stream
+fatal
+— cerrar con cola
+1
+1
+{done: false, value: 1} {done: false, value: 2} {done: true, value: undefined}
+undefined 0 undefined
+— for await, con y sin salir antes
+1
+2
+3
+false
+1
+cancel undefined
+false {done: true, value: undefined}
+1
+false {done: false, value: 2}
+cancel undefined
+sale false
+— el iterador pone en cola lo que se le pide
+cancel fin
+{done: false, value: "a"} {done: false, value: "b"} {done: true, value: "fin"} {done: true, value: undefined}
+[object ReadableStream AsyncIterator] function true
+— tee
+true
+pull 1
+pull 2
+{done: false, value: {n: 1}} {done: false, value: {n: 1}} true
+pull 3
+{done: false, value: {n: 2}} {done: false, value: {n: 3}} {done: true, value: undefined}
+{done: false, value: {n: 2}} {done: false, value: {n: 3}} {done: true, value: undefined}
+— cancelar las dos ramas de un tee
+["uno", "dos"]
+- a b
+mal
+mal
+— estrategias
+4 1 16 5 x true
+16
+6
+-4

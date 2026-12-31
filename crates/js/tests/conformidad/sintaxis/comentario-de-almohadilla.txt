@@ -1,0 +1,12 @@
+— en eval
+1 undefined 2 3
+— en ningún otro sitio
+" #!x\n1" SyntaxError
+"\n#!x\n1" SyntaxError
+"/**/#!x\n1" SyntaxError
+"1\n#!x" SyntaxError
+"# !x" SyntaxError
+"#\n!1" SyntaxError
+"\"use strict\"\n#!x" SyntaxError
+— ni en Function
+SyntaxError SyntaxError

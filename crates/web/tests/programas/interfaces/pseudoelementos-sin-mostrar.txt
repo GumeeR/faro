@@ -1,0 +1,12 @@
+a ::before "x" rgb(255, 0, 0) 16px 1 true false
+b ::before none rgb(0, 128, 0) 20px 1 true false
+b ::after none rgb(0, 128, 0) 20px 1 true false
+c ::before none rgb(0, 0, 0) 16px 1 true false
+d ::after none rgb(0, 0, 255) 16px 1 true false
+b :before none rgb(0, 128, 0) 20px 1 true false
+b ::nada     false true
+b :nada     false true
+b nada normal rgb(0, 128, 0) 20px 1 true false
+b  normal rgb(0, 128, 0) 20px 1 true false
+b ::before(     false true
+b :hover     false true

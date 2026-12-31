@@ -1,0 +1,13 @@
+— con etiqueta
+[undefined, "\\unicode", 1] [undefined, "\\xerxes", 1] [undefined, "\\u{110000}", 1] [undefined, "\\01", 1] [undefined, "\\u{", 1] [undefined, "\\9", 1]
+— solo se estropea el trozo que lo tiene
+["a", undefined, "c"]
+— sin etiqueta
+`\unicode` SyntaxError
+`\xg` SyntaxError
+`\01` SyntaxError
+`\0` no lanza: "\u0000"
+`\1` SyntaxError
+`\8` SyntaxError
+`a${1}\u` SyntaxError
+`\u{41}` no lanza: "A"

@@ -1,0 +1,12 @@
+— interpolación, varias líneas y anidadas
+Hola, Faro 33 a
+b dentro más 3 0 $ {x} $3 ${n} $
+— llaves, comillas y comentarios dentro de la interpolación
+1 } ` 1 {1} 1,2,3
+— la conversión es ToString: usa toString antes que valueOf
+texto valor null undefined true 0  [object Object] 10
+— un símbolo no se convierte
+TypeError: Cannot convert a Symbol value to a string
+Symbol(s)
+— expresiones con comas y asignaciones
+6 56 7

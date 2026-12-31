@@ -1,0 +1,14 @@
+— octales heredados: hasta tres cifras y como mucho 377
+[1] [10] [65] [255] [32, 48] [39, 55] [7, 56] [0, 56] [0] [0] [0, 49]
+— en modo estricto solo vale \0 sin cifra detrás
+"\0" no lanza: "\u0000" no lanza: "\u0000"
+"\1" SyntaxError no lanza: "\u0001"
+"\01" SyntaxError no lanza: "\u0001"
+"\08" SyntaxError no lanza: "\u00008"
+"\00" SyntaxError no lanza: "\u0000"
+"\8" SyntaxError no lanza: "8"
+"\9" SyntaxError no lanza: "9"
+"\x00" no lanza: "\u0000" no lanza: "\u0000"
+"\0a" no lanza: "\u0000a" no lanza: "\u0000a"
+— un octal antes de la directiva también es error
+SyntaxError no lanza: 1

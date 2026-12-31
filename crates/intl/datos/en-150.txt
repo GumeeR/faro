@@ -1,0 +1,15 @@
+[patterns]
+arab	
+latn	#,##0.###|#,##0%|#,##0.00 ¤|#,##0.00 ¤
+[currency-pattern]
+EUR	¤#,##0.00|.|,
+[calendar]
+styles	HH:mm:ss zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d MMMM y|d MMMM y|d MMM y|dd/MM/y|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}
+[metazone]
+Europe_Central	Central European __Time|Standard |Summer |CET|CET|CEST
+Europe_Eastern	Eastern European __Time|Standard |Summer |EET|EET|EEST
+Europe_Western	Western European __Time|Standard |Summer |WET|WET|WEST
+[place]
+clock	H
+plural	en
+region	150

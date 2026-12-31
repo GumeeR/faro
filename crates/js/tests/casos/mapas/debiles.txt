@@ -1,0 +1,41 @@
+1 2 3 4 undefined true false undefined true false false false true true
+WeakMap.set(1) ! TypeError: Invalid value used as weak map key
+WeakSet.add(1) ! TypeError: Invalid value used in weak set
+WeakRef(1) ! TypeError: WeakRef: invalid target
+WeakMap.set(a) ! TypeError: Invalid value used as weak map key
+WeakSet.add(a) ! TypeError: Invalid value used in weak set
+WeakRef(a) ! TypeError: WeakRef: invalid target
+WeakMap.set(null) ! TypeError: Invalid value used as weak map key
+WeakSet.add(null) ! TypeError: Invalid value used in weak set
+WeakRef(null) ! TypeError: WeakRef: invalid target
+WeakMap.set(undefined) ! TypeError: Invalid value used as weak map key
+WeakSet.add(undefined) ! TypeError: Invalid value used in weak set
+WeakRef(undefined) ! TypeError: WeakRef: invalid target
+WeakMap.set(true) ! TypeError: Invalid value used as weak map key
+WeakSet.add(true) ! TypeError: Invalid value used in weak set
+WeakRef(true) ! TypeError: WeakRef: invalid target
+WeakMap.set(1) ! TypeError: Invalid value used as weak map key
+WeakSet.add(1) ! TypeError: Invalid value used in weak set
+WeakRef(1) ! TypeError: WeakRef: invalid target
+WeakMap.set(Symbol(registrado)) ! TypeError: Invalid value used as weak map key
+WeakSet.add(Symbol(registrado)) ! TypeError: Invalid value used in weak set
+WeakRef(Symbol(registrado)) ! TypeError: WeakRef: invalid target
+true false true true false false false
+true true WeakMap { <items unknown> } WeakSet { <items unknown> } WeakRef {} [object WeakRef]
+sin new ! TypeError: Constructor WeakMap requires 'new'
+sin new 2 ! TypeError: Constructor WeakRef requires 'new'
+receptor ! TypeError: Method WeakMap.prototype.get called on incompatible receiver #<Map>
+receptor 2 ! TypeError: Method WeakRef.prototype.deref called on incompatible receiver #<Object>
+register undefined
+register con uno mismo ! TypeError: FinalizationRegistry.prototype.register: target and holdings must not be same
+register de un número ! TypeError: FinalizationRegistry.prototype.register: invalid target
+ficha mala ! TypeError: Invalid unregisterToken ('1')
+unregister ,true,false,false
+unregister mal ! TypeError: Invalid unregisterToken ('1')
+sin función ! TypeError: FinalizationRegistry: cleanup must be callable
+FinalizationRegistry {} 1 1
+2 1 true
+congelado vale
+proxy como clave proxy,true
+1000
+getOrInsert 5,1

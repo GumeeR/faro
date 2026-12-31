@@ -1,0 +1,28 @@
+[symbols]
+latn	,|'|-|+|%|E|∞|NaN|≃|.
+[patterns]
+arab	|||#,##0.00 ¤
+latn	#,##0.###|#,##0%|#,##0.00 ¤|#,##0.00 ¤;(#,##0.00 ¤)
+[calendar]
+period/format/abbreviated	midi|du mat.||de l’ap.m.||du soir||du mat.
+period/format/narrow	midi|du mat.||de l’ap.m.||du soir||du mat.
+styles	HH.mm:ss 'h' zzzz|HH:mm:ss z|HH:mm:ss|HH:mm|EEEE, d MMMM y|d MMMM y|d MMM y|dd.MM.yy|{1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}|{1} {0}
+[interval]
+MEd	||E, dd.MM~ – |=
+Md	||dd.MM~ – |=
+yM	|MM.y~ – |=
+yMEd	|E, dd.MM.y~ – |=|=
+yMd	|dd.MM.y~ – |=|=
+[language]
+gu	goudjrati
+[available]
+MEd	E, dd.MM.
+MMdd	dd.MM
+Md	dd.MM.
+yM	MM.y
+yMEd	E, dd.MM.y
+yMd	dd.MM.y
+[place]
+clock	H
+plural	fr
+region	CH

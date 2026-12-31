@@ -1,0 +1,141 @@
+— RSA
+firma => 4b9f46ead0c6d0289f9ea4bef06e0341b9c3132b88dead13a4bd4463ff508d2fd89fa81803ac6bda1bb61e8141ec5e843cd8143d79b0bc0c0dd67fe30d407fd71431f4261bb8014b4b300bafae77c7027a7c608201c9197405553d4b680c8f486fab4967dc44b07ad0a181b1661640c5f45cbcade61dfd1ae026e35904c3f74d
+vale => [true, false, false]
+SHA-1 => 7e264b5ee189a7c8fdf2eccaf0441d1a4536e28e
+SHA-384 => f82a2a20f57228cdf3934154d957ff15fe59ab7e
+SHA-512 => b9630a061468243bdd949708a8c7158a3151e8d4
+PSS de Node => true
+PSS con otra sal => false
+PSS => true
+PSS sin sal => 973c3628dd3999bb02c1a4494236821e93ebbcd18063659651f14b8da8386aadc06a94e7c4b029a90d35e846e087b5684356b81166a0b273980be2c605dc886e8d93cddb410752d89eb5f706b01198e346ef03a8e6d972fe8b8d4efced81d61f64c5c5b1833aa94e92d7c624f043994ff6b7af3b0c350af13510baefdf49167c
+sin saltLength !! TypeError Failed to execute 'sign' on 'SubtleCrypto': RsaPssParams: saltLength: Missing required property
+demasiada sal !! OperationError 
+demasiada al comprobar => false
+pública para firmar !! InvalidAccessError key.usages does not permit this operation
+de otro algoritmo !! InvalidAccessError key.algorithm does not match that of operation
+SHA-512 en 512 bits !! OperationError 
+— ECDSA y Ed25519
+de Node => [true, true, false, false, false]
+SHA-1 => [64, true, 96, true, false]
+SHA-256 => [64, true, 96, true, false]
+SHA-384 => [64, true, 96, true, false]
+SHA-512 => [64, true, 96, true, false]
+sin hash !! TypeError Failed to execute 'sign' on 'SubtleCrypto': EcdsaParams: hash: Missing or not an AlgorithmIdentifier
+Ed25519 => ["18e2a8395da5afa618298350aea4fd3c3c404bb97c6e9b11af46aeee7a9fc837c1e53ebf6706c83e371b8ac6071e24c206610dbb86be42ba6cc02498b3d2060a", true, false, false]
+— sacarlas
+private true {"name":"RSA-PSS","hash":{"name":"SHA-1"},"modulusLength":1024,"publicExponent":{"0":1,"1":0,"2":1}} [sign]
+public true {"name":"RSA-PSS","hash":{"name":"SHA-1"},"modulusLength":1024,"publicExponent":{"0":1,"1":0,"2":1}} [verify]
+raw privada !! NotSupportedError Unsupported export key format for algorithm
+raw pública !! NotSupportedError Unsupported export key format for algorithm
+spki privada !! InvalidAccessError The key is not of the expected type
+spki pública => 30819f300d06092a864886f70d010101050003818d0030818902818100c78646f1b26d6d4b44f7cb270464fda79431a8b3bb9d027ed12f0c10f67f0368d4f2ee6f3e8484de6cece3405c4f7d700cf63f912c6d902fe948b507280eca875fd3dbc995535624316b289fbc278a293684ca99811da55453697904412ea83afbcfa3d2460c48c2ce30bc0f7144d5aef09918df500c3b644fdd18c0264f911f0203010001
+pkcs8 privada => 30820278020100300d06092a864886f70d0101010500048202623082025e02010002818100c78646f1b26d6d4b44f7cb270464fda79431a8b3bb9d027ed12f0c10f67f0368d4f2ee6f3e8484de6cece3405c4f7d700cf63f912c6d902fe948b507280eca875fd3dbc995535624316b289fbc278a293684ca99811da55453697904412ea83afbcfa3d2460c48c2ce30bc0f7144d5aef09918df500c3b644fdd18c0264f911f02030100010281807eda755287b1a0d2412816265959e8175a55f43f4961facb2c2df04afc9d264ac951269cddaf9d565904873b4d3550b823d58ff6b9bb72f7b32701c96a03756958c1ea7409ed93b9953ca023ba8c24d8f921828edc4725825dc194311c9a883e11509d3fbbb9fdc678f0291d62b5a1a718e7844bf5e4e47d187a11d935a0cb61024100ffccd6e03716c3c00807ebe8f7e20ce00a8b4beddfe605a989e8aff91647fc1e15d048157630bd2827c784dd4ed4ed01e7d66d4fe0bb8ca25e79cee425e5d90f024100c7ae2eb8b1820805b9260f3d894273ad0c47f79e3338da927ae2aa38a89d585f9021aff1c44d71e8418c4a85774c1b19da3a802357d70c6a82319042ddea26f1024100c504d3577c76b72c77c30a2bb488d21bd963328733952a354bb801999b54b455c3bd5957d66171bfb4ebd264d62bdfa4411981b62d44a6ec0452534c9bf7ed77024100c0a5f763afb6b180bc11d1306086214e7a83d08dec0355356fa3d1f0da14fc572e9aa1c292ced92fe855aeec379dd0a3cf9d13558600ef74aee99cb236a21b31024100a937f277d727d6c4aacb4acedde85605adcd841fd61d6214c51275fece274f3df50e817f0e772c7eb8f030a1b317de4364b54ea91d8fea7e3b7269dc47d5c888
+pkcs8 pública !! InvalidAccessError The key is not of the expected type
+jwk privada => {"alg":"PS1","d":"ftp1UoexoNJBKBYmWVnoF1pV9D9JYfrLLC3wSvydJkrJUSac3a-dVlkEhztNNVC4I9WP9rm7cvezJwHJagN1aVjB6nQJ7ZO5lTygI7qMJNj5IYKO3Eclgl3BlDEcmog-EVCdP7u5_cZ48CkdYrWhpxjnhEv15OR9GHoR2TWgy2E","dp":"xQTTV3x2tyx3wwortIjSG9ljMoczlSo1S7gBmZtUtFXDvVlX1mFxv7Tr0mTWK9-kQRmBti1EpuwEUlNMm_ftdw","dq":"wKX3Y6-2sYC8EdEwYIYhTnqD0I3sA1U1b6PR8NoU_FcumqHCks7ZL-hVruw3ndCjz50TVYYA73Su6ZyyNqIbMQ","e":"AQAB","ext":true,"key_ops":["sign"],"kty":"RSA","n":"x4ZG8bJtbUtE98snBGT9p5QxqLO7nQJ-0S8MEPZ_A2jU8u5vPoSE3mzs40BcT31wDPY_kSxtkC_pSLUHKA7Kh1_T28mVU1YkMWson7wniik2hMqZgR2lVFNpeQRBLqg6-8-j0kYMSMLOMLwPcUTVrvCZGN9QDDtkT90YwCZPkR8","p":"_8zW4DcWw8AIB-vo9-IM4AqLS-3f5gWpieiv-RZH_B4V0EgVdjC9KCfHhN1O1O0B59ZtT-C7jKJeec7kJeXZDw","q":"x64uuLGCCAW5Jg89iUJzrQxH954zONqSeuKqOKidWF-QIa_xxE1x6EGMSoV3TBsZ2jqAI1fXDGqCMZBC3eom8Q","qi":"qTfyd9cn1sSqy0rO3ehWBa3NhB_WHWIUxRJ1_s4nTz31DoF_DncsfrjwMKGzF95DZLVOqR2P6n47cmncR9XIiA"}
+jwk pública => {"alg":"PS1","e":"AQAB","ext":true,"key_ops":["verify"],"kty":"RSA","n":"x4ZG8bJtbUtE98snBGT9p5QxqLO7nQJ-0S8MEPZ_A2jU8u5vPoSE3mzs40BcT31wDPY_kSxtkC_pSLUHKA7Kh1_T28mVU1YkMWson7wniik2hMqZgR2lVFNpeQRBLqg6-8-j0kYMSMLOMLwPcUTVrvCZGN9QDDtkT90YwCZPkR8"}
+otra vez => ["private false {\"name\":\"RSA-PSS\",\"hash\":{\"name\":\"SHA-1\"},\"modulusLength\":1024,\"publicExponent\":{\"0\":1,\"1\":0,\"2\":1}} [sign]", "public false {\"name\":\"RSA-PSS\",\"hash\":{\"name\":\"SHA-1\"},\"modulusLength\":1024,\"publicExponent\":{\"0\":1,\"1\":0,\"2\":1}} [verify]"]
+getPublicKey => public true {"name":"RSA-PSS","hash":{"name":"SHA-1"},"modulusLength":1024,"publicExponent":{"0":1,"1":0,"2":1}} [verify]
+getPublicKey mala !! InvalidAccessError Failed to execute 'getPublicKey' on 'SubtleCrypto': getPublicKey can only be called with a private key
+clonada => [true, false, "private true {\"name\":\"RSA-PSS\",\"hash\":{\"name\":\"SHA-1\"},\"modulusLength\":1024,\"publicExponent\":{\"0\":1,\"1\":0,\"2\":1}} [sign]", true]
+private true {"name":"ECDSA","namedCurve":"P-256"} [sign]
+public true {"name":"ECDSA","namedCurve":"P-256"} [verify]
+raw privada !! InvalidAccessError The key is not of the expected type
+raw pública => 04ec7a8009e66e785c67a2db3e29e358606f4a9e9e6582869ef313b61886ac447429c852c86b95af47be68d69145064074ec0d5898b2ddc4cd565b78568098ce7f
+spki privada !! InvalidAccessError The key is not of the expected type
+spki pública => 3059301306072a8648ce3d020106082a8648ce3d03010703420004ec7a8009e66e785c67a2db3e29e358606f4a9e9e6582869ef313b61886ac447429c852c86b95af47be68d69145064074ec0d5898b2ddc4cd565b78568098ce7f
+pkcs8 privada => 308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104209d89a2f6c1c1eb49ec861f5eb26c0108ffd72c2517f92de366a2abe215e472a0a14403420004ec7a8009e66e785c67a2db3e29e358606f4a9e9e6582869ef313b61886ac447429c852c86b95af47be68d69145064074ec0d5898b2ddc4cd565b78568098ce7f
+pkcs8 pública !! InvalidAccessError The key is not of the expected type
+jwk privada => {"crv":"P-256","d":"nYmi9sHB60nshh9esmwBCP_XLCUX-S3jZqKr4hXkcqA","ext":true,"key_ops":["sign"],"kty":"EC","x":"7HqACeZueFxnots-KeNYYG9Knp5lgoae8xO2GIasRHQ","y":"KchSyGuVr0e-aNaRRQZAdOwNWJiy3cTNVlt4VoCYzn8"}
+jwk pública => {"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"7HqACeZueFxnots-KeNYYG9Knp5lgoae8xO2GIasRHQ","y":"KchSyGuVr0e-aNaRRQZAdOwNWJiy3cTNVlt4VoCYzn8"}
+otra vez => ["private false {\"name\":\"ECDSA\",\"namedCurve\":\"P-256\"} [sign]", "public false {\"name\":\"ECDSA\",\"namedCurve\":\"P-256\"} [verify]"]
+getPublicKey => public true {"name":"ECDSA","namedCurve":"P-256"} [verify]
+getPublicKey mala !! InvalidAccessError Failed to execute 'getPublicKey' on 'SubtleCrypto': getPublicKey can only be called with a private key
+clonada => [true, false, "private true {\"name\":\"ECDSA\",\"namedCurve\":\"P-256\"} [sign]", true]
+private true {"name":"ECDH","namedCurve":"P-384"} [deriveBits]
+public true {"name":"ECDH","namedCurve":"P-384"} []
+raw privada !! InvalidAccessError The key is not of the expected type
+raw pública => 04c360fee1c917a127eadb3ccd3412d7152deb1342f248f8045602ef3ef309afaf1ec894901742199b801f960f69e9f8508c0784f2427508463f34ec8989ad5a1f354fd5c80d652a545977bef86d2a81044263d90654ca463e584c093ad8454114
+spki privada !! InvalidAccessError The key is not of the expected type
+spki pública => 3076301006072a8648ce3d020106052b8104002203620004c360fee1c917a127eadb3ccd3412d7152deb1342f248f8045602ef3ef309afaf1ec894901742199b801f960f69e9f8508c0784f2427508463f34ec8989ad5a1f354fd5c80d652a545977bef86d2a81044263d90654ca463e584c093ad8454114
+pkcs8 privada => 3081b6020100301006072a8648ce3d020106052b8104002204819e30819b02010104300e56394a43b79bc201ff7872ddf2e494760293f62c39013b1324b45d6e89b21c02acde7477c65958f6bf58dc550a2085a16403620004c360fee1c917a127eadb3ccd3412d7152deb1342f248f8045602ef3ef309afaf1ec894901742199b801f960f69e9f8508c0784f2427508463f34ec8989ad5a1f354fd5c80d652a545977bef86d2a81044263d90654ca463e584c093ad8454114
+pkcs8 pública !! InvalidAccessError The key is not of the expected type
+jwk privada => {"crv":"P-384","d":"DlY5SkO3m8IB_3hy3fLklHYCk_YsOQE7EyS0XW6JshwCrN50d8ZZWPa_WNxVCiCF","ext":true,"key_ops":["deriveBits"],"kty":"EC","x":"w2D-4ckXoSfq2zzNNBLXFS3rE0LySPgEVgLvPvMJr68eyJSQF0IZm4Aflg9p6fhQ","y":"jAeE8kJ1CEY_NOyJia1aHzVP1cgNZSpUWXe--G0qgQRCY9kGVMpGPlhMCTrYRUEU"}
+jwk pública => {"crv":"P-384","ext":true,"key_ops":[],"kty":"EC","x":"w2D-4ckXoSfq2zzNNBLXFS3rE0LySPgEVgLvPvMJr68eyJSQF0IZm4Aflg9p6fhQ","y":"jAeE8kJ1CEY_NOyJia1aHzVP1cgNZSpUWXe--G0qgQRCY9kGVMpGPlhMCTrYRUEU"}
+otra vez => ["private false {\"name\":\"ECDH\",\"namedCurve\":\"P-384\"} [deriveBits]", "public false {\"name\":\"ECDH\",\"namedCurve\":\"P-384\"} []"]
+getPublicKey => public true {"name":"ECDH","namedCurve":"P-384"} []
+getPublicKey mala !! InvalidAccessError Failed to execute 'getPublicKey' on 'SubtleCrypto': getPublicKey can only be called with a private key
+clonada => [true, false, "private true {\"name\":\"ECDH\",\"namedCurve\":\"P-384\"} [deriveBits]", true]
+private true {"name":"Ed25519"} [sign]
+public true {"name":"Ed25519"} [verify]
+raw privada !! InvalidAccessError The key is not of the expected type
+raw pública => ca501133d8586c928bbd29e945c4790edba83b6d248459747d662a79f40bcddb
+spki privada !! InvalidAccessError The key is not of the expected type
+spki pública => 302a300506032b6570032100ca501133d8586c928bbd29e945c4790edba83b6d248459747d662a79f40bcddb
+pkcs8 privada => 302e020100300506032b657004220420adb2fb223cbce38a4bceff314eb6ca4fb0966fdb4cec45a2146c8a670b2d72c9
+pkcs8 pública !! InvalidAccessError The key is not of the expected type
+jwk privada => {"alg":"Ed25519","crv":"Ed25519","d":"rbL7Ijy844pLzv8xTrbKT7CWb9tM7EWiFGyKZwstcsk","ext":true,"key_ops":["sign"],"kty":"OKP","x":"ylARM9hYbJKLvSnpRcR5DtuoO20khFl0fWYqefQLzds"}
+jwk pública => {"alg":"Ed25519","crv":"Ed25519","ext":true,"key_ops":["verify"],"kty":"OKP","x":"ylARM9hYbJKLvSnpRcR5DtuoO20khFl0fWYqefQLzds"}
+otra vez => ["private false {\"name\":\"Ed25519\"} [sign]", "public false {\"name\":\"Ed25519\"} [verify]"]
+getPublicKey => public true {"name":"Ed25519"} [verify]
+getPublicKey mala !! InvalidAccessError Failed to execute 'getPublicKey' on 'SubtleCrypto': getPublicKey can only be called with a private key
+clonada => [true, false, "private true {\"name\":\"Ed25519\"} [sign]", true]
+private true {"name":"X25519"} [deriveBits]
+public true {"name":"X25519"} []
+raw privada !! InvalidAccessError The key is not of the expected type
+raw pública => e0eacf356bfbd5d290c772bc0aeaa8db352c865b74e5dffdee0cfb25d23c7918
+spki privada !! InvalidAccessError The key is not of the expected type
+spki pública => 302a300506032b656e032100e0eacf356bfbd5d290c772bc0aeaa8db352c865b74e5dffdee0cfb25d23c7918
+pkcs8 privada => 302e020100300506032b656e0422042040ede361bb043421024cc74f0b6b87251bd2245056c3c0e0a7f94d1d0c1d355d
+pkcs8 pública !! InvalidAccessError The key is not of the expected type
+jwk privada => {"crv":"X25519","d":"QO3jYbsENCECTMdPC2uHJRvSJFBWw8Dgp_lNHQwdNV0","ext":true,"key_ops":["deriveBits"],"kty":"OKP","x":"4OrPNWv71dKQx3K8Cuqo2zUshlt05d_97gz7JdI8eRg"}
+jwk pública => {"crv":"X25519","ext":true,"key_ops":[],"kty":"OKP","x":"4OrPNWv71dKQx3K8Cuqo2zUshlt05d_97gz7JdI8eRg"}
+otra vez => ["private false {\"name\":\"X25519\"} [deriveBits]", "public false {\"name\":\"X25519\"} []"]
+getPublicKey => public true {"name":"X25519"} []
+getPublicKey mala !! InvalidAccessError Failed to execute 'getPublicKey' on 'SubtleCrypto': getPublicKey can only be called with a private key
+clonada => [true, false, "private true {\"name\":\"X25519\"} [deriveBits]", true]
+— claves que no encajan
+usos de más !! SyntaxError Cannot create a key using the specified key usages.
+privada sin usos !! SyntaxError Usages cannot be empty when creating a key.
+otra curva !! DataError The JWK's "crv" member specifies a different curve than requested
+fuera de la curva !! DataError 
+x corta !! DataError The JWK's "x" member defines an octet string of length 1 bytes but should be 32
+sin x !! DataError The required JWK member "x" was missing
+otra clase !! DataError The JWK "kty" member was not "EC"
+d de otra !! DataError The imported EC key is invalid
+alg !! DataError The JWK "alg" member was inconsistent with that specified by the Web Crypto call
+alg bien => public true {"name":"ECDSA","namedCurve":"P-256"} [verify]
+punto => public true {"name":"ECDH","namedCurve":"P-256"} []
+comprimido => public true {"name":"ECDH","namedCurve":"P-256"} []
+punto malo !! DataError 
+nada !! DataError 
+basura !! DataError 
+basura privada !! DataError 
+RSA => public true {"name":"RSASSA-PKCS1-v1_5","hash":{"name":"SHA-256"},"modulusLength":1024,"publicExponent":{"0":1,"1":0,"2":1}} [verify]
+RSA sin usos => public true {"name":"RSASSA-PKCS1-v1_5","hash":{"name":"SHA-256"},"modulusLength":1024,"publicExponent":{"0":1,"1":0,"2":1}} []
+RSA alg !! DataError The JWK "alg" member was inconsistent with that specified by the Web Crypto call
+RSA sin p !! DataError The required JWK member "p" was missing
+RSA d mala !! DataError 
+RSA n vacía !! DataError The JWK "n" member was empty.
+RSA sin n !! DataError The required JWK member "n" was missing
+RSA raw !! NotSupportedError Unsupported import key format for algorithm
+RSA basura !! DataError 
+RSA sin hash !! TypeError Failed to execute 'importKey' on 'SubtleCrypto': RsaHashedImportParams: hash: Missing or not an AlgorithmIdentifier
+RSA para firmar con la pública !! SyntaxError Cannot create a key using the specified key usages.
+RSA e par !! OperationError 
+Ed corta !! DataError Ed25519 key data must be 256 bits
+Ed alg => private true {"name":"Ed25519"} [sign]
+Ed alg mala !! DataError The JWK "alg" member was inconsistent with that specified by the Web Crypto call
+Ed x mala !! DataError 
+Ed en P-256 !! DataError 
+— generar RSA
+bien => pública: public true {"name":"RSASSA-PKCS1-v1_5","hash":{"name":"SHA-256"},"modulusLength":512,"publicExponent":{"0":1,"1":0,"2":1}} [verify] · privada: private false {"name":"RSASSA-PKCS1-v1_5","hash":{"name":"SHA-256"},"modulusLength":512,"publicExponent":{"0":1,"1":0,"2":1}} [sign]
+100 !! OperationError The modulus length must be a multiple of 8 bits and >= 256 and <= 8192
+1032 => pública: public true {"name":"RSASSA-PKCS1-v1_5","hash":{"name":"SHA-256"},"modulusLength":1024,"publicExponent":{"0":1,"1":0,"2":1}} [] · privada: private false {"name":"RSASSA-PKCS1-v1_5","hash":{"name":"SHA-256"},"modulusLength":1024,"publicExponent":{"0":1,"1":0,"2":1}} [sign]
+20000 !! OperationError The modulus length must be a multiple of 8 bits and >= 256 and <= 8192
+0 3 => pública: public true {"name":"RSASSA-PKCS1-v1_5","hash":{"name":"SHA-256"},"modulusLength":512,"publicExponent":{"0":3}} [] · privada: private false {"name":"RSASSA-PKCS1-v1_5","hash":{"name":"SHA-256"},"modulusLength":512,"publicExponent":{"0":3}} [sign]
+5 !! OperationError The "publicExponent" must be either 3 or 65537
+lista !! TypeError Failed to execute 'generateKey' on 'SubtleCrypto': RsaHashedKeyGenParams: publicExponent: Missing or not a Uint8Array
+sin longitud !! TypeError Failed to execute 'generateKey' on 'SubtleCrypto': RsaHashedKeyGenParams: modulusLength: Is not a number
+OAEP => pública: public true {"name":"RSA-OAEP","hash":{"name":"SHA-256"},"modulusLength":512,"publicExponent":{"0":1,"1":0,"2":1}} [encrypt,wrapKey] · privada: private false {"name":"RSA-OAEP","hash":{"name":"SHA-256"},"modulusLength":512,"publicExponent":{"0":1,"1":0,"2":1}} [decrypt,unwrapKey]
+usos !! SyntaxError Cannot create a key using the specified key usages.
+solo verify !! SyntaxError Usages cannot be empty when creating a key.

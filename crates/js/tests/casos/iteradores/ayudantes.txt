@@ -1,0 +1,43 @@
+cerrado en 10
+[ 6, 12, 18 ]
+[ [ 1, 0 ], [ 2, 1 ], [ 3, 2 ] ] [] [ 1, 1, 2, 2 ] [ 1, 2, 2 ]
+cerrado en 5
+cerrado en 4
+cerrado en 7
+true false 6 6 13 ini
+1 0
+2 1
+map sin función: TypeError undefined is not a function
+take negativo: RangeError -1 must be positive
+take NaN: RangeError NaN must be positive
+take sin nada: RangeError undefined must be positive
+drop texto: RangeError x must be positive
+reduce vacío: TypeError Reduce of a done iterator with no initial value
+flatMap número: TypeError Iterator.prototype.flatMap called on non-object
+flatMap texto: TypeError Iterator.prototype.flatMap called on non-object
+flatMap String [ 'a', 'b' ]
+no iterador: TypeError Iterator.prototype.map called on non-object
+objeto []
+sin next: TypeError undefined is not a function
+new Iterator: TypeError Abstract class Iterator not directly constructable
+Iterator(): TypeError Constructor Iterator requires 'new'
+from 5: TypeError Iterator.from called on non-object
+from texto [ 'a', 'b' ]
+from objeto []
+from {}: TypeError undefined is not a function
+every sin función: TypeError number 5 is not a function
+true [ 0, 1, 2 ] true true
+{ value: 0, done: false } { value: 1, done: false }
+cerrado en 3
+en map
+{ value: undefined, done: true } { value: undefined, done: true }
+cerrado en 1
+{ value: undefined, done: true } { value: undefined, done: true } Iterator Helper [ 'next', 'return' ]
+0
+[ 1 ]
+constructor,drop,every,filter,find,flatMap,forEach,map,reduce,some,take,toArray concat,from,length,name,prototype Iterator
+[ 3, 2, 1 ] [ 2, 1, 0 ] [ 2 ]
+[ 3, 4, 5 ] [] [ 1, 2, 3 ] [ '3', '1' ] [ [ 1, 2 ] ]
+[ 1 ] [ 2, 3 ]
+function function
+[ 1, 2, 3 ]

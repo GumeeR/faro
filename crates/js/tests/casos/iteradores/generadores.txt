@@ -1,0 +1,46 @@
+recibido 5
+capturado error
+finally
+{ value: 1, done: false } { value: 10, done: false } { value: 'tras el error', done: false } { value: 'fin', done: true } { value: undefined, done: true }
+{ value: 'pronto', done: true } { value: undefined, done: true }
+recibido 1
+finally
+{ value: 'r', done: true } { value: undefined, done: true }
+sin empezar
+{ value: undefined, done: true }
+0 1 0 1
+[
+  0, 1,  1,  2,  3,
+  5, 8, 13, 21, 34
+]
+cerrado
+{ value: 'limpieza', done: false } { value: 'r', done: true } { value: undefined, done: true }
+true
+cerrado
+lanza 1
+{ value: 'b', done: true }
+{ value: 'v', done: false } { value: 'c1', done: false } { value: 'v', done: false } { value: 'c2', done: false }
+TypeError: Generator is already running
+[ 1, 2, [], 1 ] [ 1, 2, [ 3, 4 ], 4 ]
+this [ 2 ]
+[ 1, 2 ] [ 's' ]
+[object Generator] true function 1 [object Generator]
+0
+1
+en parámetro
+{ value: 1, done: false }
+{ value: 2, done: false }
+[ 'a', 'b' ]
+{ value: 3, done: false }
+{ value: 4, done: false }
+30
+{ value: 5, done: false }
+sí
+{ value: 6, done: false }
+{ value: 'x', done: false }
+{ value: 'y', done: true }
+[ '2', '2', '3', 'undefined', '() => 1' ]
+[ 0, 1, 2 ]
+[ 'a', 'ñ', 1, 'g', 'devuelto' ]
+51
+4999950000

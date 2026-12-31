@@ -1,0 +1,28 @@
+hasInstance true,false
+hasInstance de Function true
+hasInstance que no es función ! TypeError: number 1 is not a function
+sin hasInstance ! TypeError: Right-hand side of 'instanceof' is not callable
+hasInstance null true
+toPrimitive 42,texto,por defecto,84,true,true,,1
+toPrimitive que devuelve un objeto ! TypeError: Cannot convert object to primitive value
+toPrimitive que no es función ! TypeError: number 1 is not a function
+toPrimitive undefined 7
+orden valueOf y toString vttvt
+ninguno sirve ! TypeError: Cannot convert object to primitive value
+toStringTag [object Mío],[object Object],[object Clase]
+toStringTag de los predefinidos [object Math],[object JSON],[object Reflect],[object Map],[object Set],[object Promise],[object Symbol],[object BigInt],[object Generator],[object AsyncFunction],[object GeneratorFunction],[object Array Iterator],[object WeakMap]
+isConcatSpreadable [[1,"a","b"],[1,[2,3]]]
+unscopables fuera,2
+unscopables de Array at,copyWithin,entries,fill,find,findIndex,findLast,findLastIndex,flat,flatMap,includes,keys,toReversed,toSorted,toSpliced,values
+unscopables de Array sin prototipo null
+species false,Array
+species por defecto true,true,true,true
+species null true
+species que no es constructor ! TypeError: object.constructor[Symbol.species] is not a constructor
+constructor que no es objeto ! TypeError: object.constructor[Symbol.species] is not a constructor
+iterator 1,2
+match, replace, search y split mx,rxy,sx,px3,rxz
+includes con algo que parece una expresión regular ! TypeError: First argument to String.prototype.includes must not be a regular expression
+includes con match falso true
+son fijos ! TypeError: Cannot assign to read only property 'iterator' of function 'function Symbol() { [native code] }'
+descriptor {"writable":false,"enumerable":false,"configurable":false}

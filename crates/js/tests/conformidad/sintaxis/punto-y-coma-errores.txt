@@ -1,0 +1,18 @@
+— fragmentos incorrectos y sus vecinos correctos
+"{ 1 2 } 3" SyntaxError
+"{ 1\n2 } 3" no lanza: "function"
+"for (a; b\n)" SyntaxError
+"for (var a = 0; false;\n);" no lanza: "function"
+"if (1)\nelse 2" SyntaxError
+"if (1);\nelse 2" no lanza: "function"
+"var a b" SyntaxError
+"var a\nb = 1" no lanza: "function"
+"a = b + c d" SyntaxError
+"while (0)\n" SyntaxError
+"while (0)\n;" no lanza: "function"
+"do 1 while (0)" SyntaxError
+"do 1\nwhile (0)" no lanza: "function"
+"do {} while (0) 1" no lanza: "function"
+"x\n=> 1" SyntaxError
+"(x)\n=> 1" SyntaxError
+"(x) =>\n1" no lanza: "function"

@@ -1,0 +1,1 @@
+# Casos que el motor no cumple todavía. Formato: ruta y motivo.

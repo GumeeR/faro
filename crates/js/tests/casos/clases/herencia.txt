@@ -1,0 +1,26 @@
+Dog { name: 'Toby', breed: 'mestizo' } Toby hace ruido y ladra animal perro Animal true true Animal { name: 'Mia' }
+Kid hace ruido y ladra 0 2 Puppy
+Default { name: 'z' }
+Sub { a: undefined, field: 'campo' }
+antes,L1,después
+sin super ReferenceError Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+this antes ReferenceError Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+super dos veces ReferenceError Super constructor may only be called once
+devuelve primitivo TypeError Derived constructors may only return object or undefined
+devuelve undefined Animal { name: 'u' }
+devuelve objeto { sin: 'super' }
+devuelve primitivo sin super TypeError Derived constructors may only return object or undefined
+extends null TypeError Super constructor null of anonymous class is not a constructor
+extends null con objeto false
+extends número TypeError Class extends value 5 is not a constructor or null
+extends undefined TypeError Class extends value undefined is not a constructor or null
+extends flecha TypeError Class extends value () => { } is not a constructor or null
+extends generadora TypeError Class extends value function* () { } is not a constructor or null
+prototype malo TypeError Class extends value does not have valid prototype property 5
+prototype null null
+extends función P { p: 1, q: 2 }
+extends proxy px
+extends bind TypeError Class extends value does not have valid prototype property undefined
+mezclado m true M 
+super,clave 1,clave 2,estático,campo
+Dog { changed: true, breed: 'b' }

@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="registro.js"></script><body><script>
+// Lo que se cuenta al cargar, reproducir, parar, saltar y terminar. Lo que depende de la prisa de cada uno no se apunta.
+const NAMES = ['loadstart', 'durationchange', 'loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'play', 'playing', 'pause', 'seeking', 'seeked', 'ended', 'emptied', 'abort', 'error', 'volumechange', 'ratechange', 'resize'];
+// En estos, hasta dónde ha llegado ya la carga depende de la prisa.
+const LOADING = NAMES.slice(1, 6).concat('resize');
+const once = (e, name) => new Promise((yes) => e.addEventListener(name, yes, { once: true }));
+prueba('todo', async () => {
+  const v = document.createElement('video'); let isOn = true;
+  const state = () => `red ${v.networkState === 1 ? 2 : v.networkState}, listo ${v.readyState > 2 ? 'sí' : v.readyState}, ${v.paused ? 'parado' : 'en marcha'}${v.ended ? ', acabado' : ''}${v.seeking ? ', saltando' : ''}`;
+  for (const n of NAMES) v.addEventListener(n, () => isOn && log(n, LOADING.includes(n) ? '' : state()));
+  log('vacío', state(), v.duration, v.currentTime, v.videoWidth, v.currentSrc, v.error, v.buffered.length, v.seekable.length, v.volume, v.muted, v.playbackRate);
+  v.muted = true; v.src = 'h264-delante.mp4'; log('puesto', state(), v.currentSrc);
+  document.body.append(v);
+  await once(v, 'canplaythrough');
+  log('medidas', v.videoWidth, v.videoHeight, v.duration.toFixed(2), v.offsetWidth, v.offsetHeight, v.buffered.length, v.buffered.start(0), v.seekable.end(0).toFixed(2));
+  const p = v.play(); log('tras play', state()); await p; log('promesa');
+  v.play().then(() => log('otra promesa')); while (v.currentTime < 0.06) await once(v, 'timeupdate');
+  log('avanza', v.currentTime < 1.2);
+  v.pause(); log('tras pause', state()); await once(v, 'pause');
+  const t = v.currentTime; await new Promise((r) => setTimeout(r, 100)); log('quieto', v.currentTime === t);
+  v.currentTime = 0.5; log('salto', state(), v.currentTime); await once(v, 'seeked'); log('llega', v.currentTime);
+  v.currentTime = 99; log('de más', v.currentTime.toFixed(2)); await once(v, 'seeked');
+  v.currentTime = 0.9; await once(v, 'seeked'); v.play(); await once(v, 'ended'); log('fin', state(), (v.currentTime - v.duration).toFixed(2));
+  await new Promise((r) => setTimeout(r, 50));
+  v.play(); await once(v, 'playing'); log('otra vez', state(), v.currentTime < 0.3);
+  v.volume = 0.5; v.playbackRate = 2; v.muted = false; v.muted = true; await new Promise((r) => setTimeout(r, 30));
+  v.src = 'vp9-opus.webm'; log('cambia', state()); await once(v, 'canplaythrough'); log(v.videoWidth, v.currentSrc.split('/').pop(), v.playbackRate, v.volume);
+  isOn = false;
+});
+</script>

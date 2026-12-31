@@ -1,0 +1,51 @@
+— implements, interface, package y compañía
+implements no lanza: 1 SyntaxError no lanza: 2
+interface no lanza: 1 SyntaxError no lanza: 2
+package no lanza: 1 SyntaxError no lanza: 2
+private no lanza: 1 SyntaxError no lanza: 2
+protected no lanza: 1 SyntaxError no lanza: 2
+public no lanza: 1 SyntaxError no lanza: 2
+static no lanza: 1 SyntaxError no lanza: 2
+let no lanza: 1 SyntaxError no lanza: 2
+yield no lanza: 1 SyntaxError no lanza: 2
+— siempre reservadas
+enum SyntaxError
+class SyntaxError
+const SyntaxError
+export SyntaxError
+extends SyntaxError
+import SyntaxError
+super SyntaxError
+null SyntaxError
+true SyntaxError
+this SyntaxError
+with SyntaxError
+debugger SyntaxError
+— nunca reservadas
+abstract no lanza: 1
+boolean no lanza: 1
+int no lanza: 1
+native no lanza: 1
+goto no lanza: 1
+as no lanza: 1
+from no lanza: 1
+target no lanza: 1
+meta no lanza: 1
+undefined_ no lanza: 1
+accessor no lanza: 1
+using no lanza: 1
+— eval y arguments no se pueden asignar ni declarar
+var eval no lanza: "undefined" SyntaxError
+let arguments no lanza: "undefined" SyntaxError
+eval = 1 no lanza: "number" SyntaxError
+arguments++ ReferenceError SyntaxError
+function eval() {} no lanza: "undefined" SyntaxError
+function f(arguments) {} no lanza: "undefined" SyntaxError
+(eval) => 1 no lanza: "function" SyntaxError
+eval => 1 no lanza: "function" SyntaxError
+try {} catch (eval) {} no lanza: "undefined" SyntaxError
+({ eval } = {}) no lanza: "object" SyntaxError
+[arguments] = [] no lanza: "object" SyntaxError
+({ eval: 1 }) no lanza: "object" no lanza: "object"
+class eval {} SyntaxError SyntaxError
+for (eval of []); no lanza: "undefined" SyntaxError

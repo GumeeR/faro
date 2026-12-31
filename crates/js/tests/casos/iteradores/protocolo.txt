@@ -1,0 +1,43 @@
+[ 0, 1, 2 ] 4 Set(2) { 1, 2 } [ 0, 1 ] Map(2) { 0 => 0, 1 => 1 }
+5 [ 6, 7, 8 ]
+{ value: 1, done: false } { value: 2, done: false } { value: undefined, done: true } { value: undefined, done: true } true [object Array Iterator] Object [Array Iterator] {}
+array Array Iterator [ 'next' ] function { value: 1, done: false } { value: undefined, done: true } { value: undefined, done: true } true
+claves Array Iterator [ 'next' ] function { value: 0, done: false } { value: undefined, done: true } { value: undefined, done: true } true
+entradas Array Iterator [ 'next' ] function { value: [ 0, 1 ], done: false } { value: undefined, done: true } { value: undefined, done: true } true
+map Map Iterator [ 'next' ] function { value: [ 1, 2 ], done: false } { value: undefined, done: true } { value: undefined, done: true } true
+set Set Iterator [ 'next' ] function { value: 1, done: false } { value: undefined, done: true } { value: undefined, done: true } true
+texto String Iterator [ 'next' ] function { value: 'a', done: false } { value: undefined, done: true } { value: undefined, done: true } true
+generador Generator [] function { value: 1, done: false } { value: undefined, done: true } { value: undefined, done: true } true
+[ 2, 4, 6 ] [ 2, 4, 6 ]
+3
+[ undefined, undefined ]
+TypeError 5 is not iterable
+TypeError null is not iterable
+TypeError undefined is not iterable
+TypeError Iterator value 1 is not an entry object
+TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+TypeError Spread syntax requires ...iterable[Symbol.iterator] to be a function
+TypeError {} is not iterable
+TypeError {} is not iterable
+TypeError %Array%.from requires that the property of the first argument, items[Symbol.iterator], when exists, be a function
+TypeError Result of the Symbol.iterator method is not an object
+TypeError number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+TypeError Invalid value used in weak set
+TypeError Method Array Iterator.prototype.next called on incompatible receiver #<Object>
+TypeError Method Map Iterator.prototype.next called on incompatible receiver [object Array Iterator]
+TypeError Spread syntax requires ...iterable[Symbol.iterator] to be a function
+TypeError Spread syntax requires ...iterable[Symbol.iterator] to be a function
+{ value: undefined, done: true }
+{ value: undefined, done: true }
+{ value: 2, done: false } { value: undefined, done: true }
+{ value: 3, done: false } { value: 4, done: false } { value: undefined, done: true }
+{ value: undefined, done: true }
+1 NaN cambiado 1
+cambiado
+TypeError [1] is not iterable
+[ 1, 2 ]
+[ 10, 20 ] [ 30 ]
+40
+50
+[ 1 ]

@@ -1,0 +1,34 @@
+ve a los anteriores [ 1, 2, 3 ]
+no a los siguientes ! ReferenceError: Cannot access 'b' before initialization
+ni a sí mismo ! ReferenceError: Cannot access 'a' before initialization
+no ve los var del cuerpo [ 'fuera', 'dentro' ]
+un var con el mismo nombre empieza con su valor [ 1, 2, 1 ]
+y con una función [ 'function', 'number' ]
+cambiar el parámetro desde dentro [ 5, 9 ]
+undefined usa el valor [ 1, null, 0 ]
+se evalúa cada vez [ 1, 2, 9, 3 ]
+this y arguments [ 7, 1, undefined ]
+arguments no se enlaza original
+arguments como parámetro [ 1, 1 ]
+una variable llamada arguments object2
+new.target [ true, undefined ]
+una función propia true
+eval en un valor por defecto [ 1, 'number', 'number' ]
+eval en el cuerpo 2
+eval que declara y una función que lo busca [ 5, 6 ]
+desestructurar [ 1, 1, 1 ]
+desestructurar con cierre [ 2, 2 ]
+resto [ 1, 2, [ 3, 4 ] ]
+resto con length 3
+longitudes [ 1, 0, 2, 2, 0 ]
+generadora ! Error: al llamar
+asíncrona function
+clase en un valor por defecto [ 'A', 'B', 1 ]
+método true
+setter 5
+nombre deducido [ 'f', 'g', 'h' ]
+orden con errores [ 1, 2, 3 ]
+muchos argumentos [ 0, 1 ]
+en un constructor derivado B { v: 3, same: true }
+this antes de super ! ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+después: al llamar

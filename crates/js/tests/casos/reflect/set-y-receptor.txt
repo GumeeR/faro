@@ -1,0 +1,20 @@
+sin receptor true,{"a":1}
+receptor sin la propiedad true {"a":0} {"a":1}
+receptor con ella true {} {"a":1}
+receptor que no es objeto false
+receptor de solo lectura false
+receptor cerrado false
+receptor con acceso false
+destino con acceso true {"b":1} {}
+destino con acceso sin set false
+destino de solo lectura false {}
+heredada de solo lectura false {}
+atributos del receptor {"value":1,"writable":true,"enumerable":false,"configurable":false}
+atributos de una nueva {"value":1,"writable":true,"enumerable":true,"configurable":true}
+array como receptor true 3 true [null,"x",null]
+longitud imposible ! RangeError: Invalid array length
+índice en un array de longitud fija false true [9]
+proxy como receptor true gopd a; define a{"value":1,"writable":true,"enumerable":true,"configurable":true}
+super.x = v escribe en this true
+texto como destino false
+símbolo 1

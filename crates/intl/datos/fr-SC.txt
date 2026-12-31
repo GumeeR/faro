@@ -1,0 +1,6 @@
+[currency]
+SCR	SR|||roupies des Seychelles|roupie des Seychelles
+[place]
+clock	H
+plural	fr
+region	SC

@@ -1,0 +1,55 @@
+n(...a, 1) → TypeError: Function.prototype.apply was called on 5, which is a number and not a function
+n(1, ...a) → TypeError: n is not a function
+n(...a, ...a) → TypeError: Function.prototype.apply was called on 5, which is a number and not a function
+o.p(...a, 1) → TypeError: Function.prototype.apply was called on 5, which is a number and not a function
+o.zz(...a, 1) → TypeError: Function.prototype.apply was called on undefined, which is undefined and not a function
+u(...a, 1) → TypeError: Function.prototype.apply was called on undefined, which is undefined and not a function
+new n(...a, 1) → TypeError: 5 is not a constructor
+new n(1, ...a) → TypeError: n is not a constructor
+new g(...a, 1) → TypeError: function* g() { } is not a constructor
+new arrow(...a, 1) → TypeError: () => 1 is not a constructor
+new o.p(...a, 1) → TypeError: 5 is not a constructor
+new o.f(...a, 1) → TypeError: f(...a) { return [this === o, ...a]; } is not a constructor
+new as(...a, 1) → TypeError: async function as() { } is not a constructor
+new K(...a, 1) → K { a: [ 1, 2, 1 ] }
+new Math.max(...a, 1) → TypeError: function max() { [native code] } is not a constructor
+new u(...a, 1) → TypeError: undefined is not a constructor
+new {}(...a, 1) → TypeError: #<Object> is not a constructor
+new (class { static x = 1; }).x(...a, 1) → TypeError: 1 is not a constructor
+o.f(...a, 1) → [ true, 1, 2, 1 ]
+o?.f(...a, 1) → [ true, 1, 2, 1 ]
+o.zz?.(...a, 1) → undefined
+n(...n, 1) → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+n(...n) → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+new n(...n, 1) → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+new n(...n) → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+new K(...n, 1) → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+new K(...n) → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+Math.max(...n, 1) → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+Math.max(...n) → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+Math.max(...null) → TypeError: null is not iterable (cannot read property null)
+Math.max(...null, 1) → TypeError: object null is not iterable (cannot read property Symbol(Symbol.iterator))
+Math.max(...{}, 1) → TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+Math.max(...{}) → TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function
+K(...a, 1) → TypeError: Class constructor K cannot be invoked without 'new'
+K(...a) → TypeError: Class constructor K cannot be invoked without 'new'
+K() → TypeError: Class constructor K cannot be invoked without 'new'
+'x'(...a, 1) → TypeError: Function.prototype.apply was called on x, which is a string and not a function
+null(...a, 1) → TypeError: Function.prototype.apply was called on null, which is null and not a function
+(() => { })()(...a, 1) → TypeError: Function.prototype.apply was called on undefined, which is undefined and not a function
+[1](...a, 1) → TypeError: Function.prototype.apply was called on [object Array], which is an object and not a function
+Symbol()(...a, 1) → TypeError: Function.prototype.apply was called on Symbol(), which is a symbol and not a function
+5n(...a, 1) → TypeError: Function.prototype.apply was called on 5, which is a bigint and not a function
+({ x: 1 })(...a, 1) → TypeError: Function.prototype.apply was called on #<Object>, which is an object and not a function
+new 'x'(...a, 1) → TypeError: x is not a constructor
+new (Symbol())(...a, 1) → TypeError: Symbol() is not a constructor
+new [1](...a, 1) → TypeError: [object Array] is not a constructor
+new null(...a, 1) → TypeError: null is not a constructor
+new (() => { })(...a, 1) → TypeError: () => { } is not a constructor
+new (function () { }.bind())(...a, 1) instanceof Object → true
+new parseInt(...a, 1) → TypeError: function parseInt() { [native code] } is not a constructor
+new parseInt(...a) → TypeError: parseInt is not a constructor
+new D1().a → [ 1, 2, 1 ]
+new D2() → TypeError: Super constructor null of D2 is not a constructor
+new D3() → TypeError: Super constructor null of D3 is not a constructor
+new D4() → TypeError: Super constructor null of D4 is not a constructor

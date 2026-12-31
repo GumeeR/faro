@@ -1,0 +1,42 @@
+<!-- ventana 600x500 --><!DOCTYPE html><meta charset=utf-8><style>body{margin:0;font:16px Arial}div.c{position:absolute;width:80px;height:80px;background:linear-gradient(135deg,#e33,#fc3);border:4px solid #148;box-sizing:border-box;text-align:center;color:#fff}svg.d{position:absolute;width:0;height:0}</style>
+<svg class=d><defs>
+<clipPath id=c1><circle cx=40 cy=40 r=36 /></clipPath>
+<clipPath id=c2 clipPathUnits=objectBoundingBox><path d="M.5 0L1 1H0z"/></clipPath>
+<clipPath id=c3><circle cx=25 cy=25 r=22 /><rect x=40 y=40 width=30 height=36 /><text x=0 y=75 font-size=30 font-family=Arial font-weight=bold>AB</text></clipPath>
+<clipPath id=c4></clipPath>
+<mask id=m1><rect width=80 height=80 fill=url(#g1) /><circle cx=40 cy=40 r=15 /></mask>
+<mask id=m2 maskContentUnits=objectBoundingBox mask-type=alpha style="mask-type:alpha"><circle cx=.5 cy=.5 r=.4 fill-opacity=.6 /><rect x=.4 y=0 width=.2 height=1 /></mask>
+<linearGradient id=g1><stop stop-color=#fff /><stop offset=1 stop-color=#222 /></linearGradient>
+<filter id=f1><feDropShadow dx=4 dy=4 stdDeviation=2 /></filter>
+<filter id=f2><feTurbulence baseFrequency=.04 numOctaves=2 /><feDisplacementMap in=SourceGraphic scale=16 xChannelSelector=R yChannelSelector=B /></filter>
+<filter id=f3 filterUnits=userSpaceOnUse x=10 y=10 width=50 height=60><feFlood flood-color=lime flood-opacity=.5 /><feMerge><feMergeNode in=SourceGraphic /><feMergeNode/></feMerge></filter>
+<filter id=f4><feFlood flood-color=currentColor /></filter>
+<filter id=f5><feColorMatrix type=saturate values=0 /></filter>
+</defs></svg>
+<div class=c style="left:10px;top:10px;clip-path:url(#c1)">texto</div>
+<div class=c style="left:110px;top:10px;clip-path:url(#c2)">texto</div>
+<div class=c style="left:210px;top:10px;clip-path:url(#c3)">texto</div>
+<div class=c style="left:310px;top:10px;clip-path:url(#c4)">texto</div>
+<div class=c style="left:410px;top:10px;clip-path:url(#no)">texto</div>
+<div class=c style="left:510px;top:10px;clip-path:url(#f1)">texto</div>
+<div class=c style="left:10px;top:110px;mask:url(#m1)">texto</div>
+<div class=c style="left:110px;top:110px;mask:url(#m2)">texto</div>
+<div class=c style="left:210px;top:110px;mask:url(#no)">texto</div>
+<div class=c style="left:310px;top:110px;mask:url(#f1)">texto</div>
+<div class=c style="left:410px;top:110px;mask:url(#m1) alpha">texto</div>
+<div class=c style="left:510px;top:110px;mask:url(#m1),linear-gradient(#000,transparent);mask-composite:intersect">texto</div>
+<div class=c style="left:10px;top:210px;filter:url(#f1)">texto</div>
+<div class=c style="left:110px;top:210px;filter:url(#f2)">texto</div>
+<div class=c style="left:210px;top:210px;filter:url(#f3)">texto</div>
+<div class=c style="left:310px;top:210px;filter:url(#f4)">texto</div>
+<div class=c style="left:410px;top:210px;filter:url(#no)">texto</div>
+<div class=c style="left:510px;top:210px;filter:url(#c1)">texto</div>
+<div class=c style="left:10px;top:310px;filter:url(#no) blur(3px)">texto</div>
+<div class=c style="left:110px;top:310px;filter:url(#f5) url(#f1) opacity(.6)">texto</div>
+<div class=c style="left:210px;top:310px;filter:url(#f1);clip-path:url(#c3);mask:url(#m1)">texto</div>
+<div class=c style="left:310px;top:310px;filter:url(#f1);transform:rotate(20deg)">texto</div>
+<div class=c style="left:410px;top:310px;filter:url(#f3);transform:rotate(20deg)">texto</div>
+<div class=c style="left:510px;top:310px;clip-path:url(#c3);transform:rotate(20deg) scale(.8)">texto</div>
+<div class=c style="left:10px;top:410px;filter:url(#f4);width:0;height:0;border:0"></div>
+<div class=c style="left:110px;top:410px;filter:url(#f3);background:none;border:none"></div>
+<p style="position:absolute;left:210px;top:410px;margin:0;width:180px;line-height:24px">Un <span style="background:#fd8;filter:url(#f1)">texto en línea que se parte en dos</span> y sigue</p><img src=no.png style="display:none">

@@ -1,0 +1,635 @@
+## Una hoja por línea. Se compara el `cssText` de cada regla.
+p{color:red}
+p { color : red ; }
+p{}
+p{color:red;color:blue}
+p{color:foo}
+p{color:red;;;margin:0}
+p,q{color:red}
+p{margin:1px 2px;margin-top:3px}
+p{--x:1;--y: { a:b } ;--z:}
+p{color:red!important}
+a{b:c}p{color:red}
+p{color:red}}q{color:blue}
+p{color:red;q{color:blue}
+p{color:red
+p{color:red;}/* c */q{color:blue}
+p{color:red}<!-- q{color:blue} -->
+foo:bar{color:red}
+p,foo:bar{color:red}
+{color:red}
+p{color:red}{x:y}q{color:blue}
+p;q{color:red}
+@charset "utf-8";p{color:red}
+@charset "utf-8"
+@foo;p{color:red}
+@foo{x{y:z}}p{color:red}
+@foo bar baz{color:red}p{color:red}
+@;p{color:red}
+@media screen{p{color:red}}
+@media screen{}
+@media screen{p{color:red}q{color:blue}}
+@media{p{color:red}}
+@media (min-width:100px)and (max-width:200px){p{color:red}}
+@media (min-width:100px)and(max-width:200px){p{color:red}}
+@media foo bar{p{color:red}}
+@media screen,print{p{color:red}}
+@media screen{@media (color){p{color:red}}}
+@media screen{color:red}
+@media screen{color:red;p{color:red}}
+@media screen;p{color:red}
+@media screen{p{color:red}
+@supports (display:grid){p{color:red}}
+@supports (display:  grid) and  (not (foo:bar)){p{color:red}}
+@supports foo{p{color:red}}
+@supports not (display:grid){p{color:red}}
+@supports selector(a>b){p{color:red}}
+@supports (display:grid);p{color:red}
+@import "a.css";
+@import url(a.css);
+@import url("a.css") screen;
+@import "a.css" screen and (color), print;
+@import "a.css" layer;
+@import "a.css" layer(x);
+@import "a.css" layer(x.y) screen;
+@import "a.css" layer();
+@import "a.css" supports(display:grid);
+@import "a.css" supports((display:grid) and (color:red)) screen;
+@import "a.css" layer(x) supports(display:grid) screen;
+@import "a.css" supports(foo:bar) screen;
+@import "a.css" foo(bar);
+@import a.css;
+@import;
+@import "a.css"{p{color:red}}q{color:blue}
+p{color:red}@import "a.css";
+@layer a;@import "a.css";
+@layer a{}@import "a.css";
+@charset "x";@import "a.css";
+@namespace url(http://x.y);@import "a.css";
+@import "a.css";@import "b.css";p{color:red}
+@namespace url(http://a.b/);
+@namespace "http://a.b/";
+@namespace x url(http://a.b/);
+@namespace x "http://a.b/";x|a{color:red}
+@namespace x y;
+p{color:red}@namespace x "http://a.b/";
+@layer a;@namespace x "http://a.b/";x|a{color:red}
+@layer a;
+@layer a,b;
+@layer a, b.c;
+@layer a.b.c;
+@layer;
+@layer a b;
+@layer a . b;
+@layer{p{color:red}}
+@layer a{p{color:red}}
+@layer a.b{p{color:red}}
+@layer a,b{p{color:red}}
+@layer a{@layer b{p{color:red}}}
+@layer initial;
+@layer a{color:red}
+@font-face{font-family:x;src:url(a.woff)}
+@font-face{font-family:"x y";src:url(a.woff2)format("woff2"),url(a.woff) format("woff")}
+@font-face{font-family:x;src:local("Foo"),local(Bar Baz),url(a.ttf)}
+@font-face{font-family:x;src:url(a.woff2) format(woff2) tech(variations)}
+@font-face{font-family:x;src:url(a.woff2) format("woff2-variations")}
+@font-face{font-family:x;src:url(a.woff2) format("foo"),url(b.woff)}
+@font-face{font-family:x;src:url(a.woff2) format("foo")}
+@font-face{font-family:x;src:url(a.woff);font-weight:bold;font-style:italic;font-stretch:condensed;unicode-range:U+0025-00FF,u+4??;font-display:swap}
+@font-face{font-family:x;src:url(a.woff);font-weight:100 900;font-style:oblique 10deg 20deg;font-stretch:75% 125%}
+@font-face{font-family:x;src:url(a.woff);font-weight:lighter;font-style:foo;foo:bar;color:red}
+@font-face{font-family:x;src:url(a.woff);ascent-override:90%;descent-override:10%;line-gap-override:0%;size-adjust:110%}
+@font-face{font-family:x;src:url(a.woff);ascent-override:normal;descent-override:-10%;size-adjust:-1%}
+@font-face{font-family:x;src:url(a.woff);font-feature-settings:"liga" 0;font-variation-settings:"wght" 400;font-variant:small-caps}
+@font-face{font-family:x,y;src:url(a.woff)}
+@font-face{src:url(a.woff)}
+@font-face{font-family:x}
+@font-face{}
+@font-face foo{font-family:x}
+@font-face{font-family:x;src:url(a.woff)!important}
+@font-face{font-family:x;src:url(a.woff);unicode-range:U+0-7F}
+@font-face{font-family:x;src:url(a.woff);unicode-range:U+26}
+@font-face{font-family:x;src:url(a.woff);unicode-range:U+0-110000}
+@font-face{font-family:x;src:url(a.woff);unicode-range:U+100-10}
+@font-face{font-family:x;src:url(a.woff);unicode-range:U+??????}
+@font-face{font-family:x;src:url(a.woff);font-display:foo}
+@keyframes x{from{color:red}to{color:blue}}
+@keyframes x{0%{color:red}50%,60.5%{color:green}100%{color:blue}}
+@keyframes "x y"{from{color:red}}
+@keyframes x{}
+@keyframes{from{color:red}}
+@keyframes none{from{color:red}}
+@keyframes "none"{from{color:red}}
+@keyframes initial{from{color:red}}
+@keyframes x{FROM{color:red}TO{color:blue}}
+@keyframes x{from,to{color:red}}
+@keyframes x{-1%{color:red}101%{color:red}5{color:red}foo{color:red}50%{color:red}}
+@keyframes x{from{color:red!important;margin:0}}
+@keyframes x{from{animation-timing-function:ease-in;animation-name:y}}
+@keyframes x{from{--x:1}}
+@keyframes x y{from{color:red}}
+@-webkit-keyframes x{from{color:red}}
+@-moz-keyframes x{from{color:red}}
+@keyframes x{from{color:red}@media screen{}to{color:blue}}
+@keyframes x{color:red;from{color:red}}
+@keyframes x{entry 0%{color:red}}
+@property --x{syntax:"<length>";inherits:false;initial-value:1px}
+@property --x{syntax:"*";inherits:true}
+@property --x{syntax:"<length>";inherits:false}
+@property --x{syntax:"<length>";initial-value:1px}
+@property --x{inherits:false;initial-value:1px}
+@property --x{syntax:"<length>";inherits:false;initial-value:1em}
+@property --x{syntax:"<length>";inherits:false;initial-value:red}
+@property --x{syntax:"<color>+";inherits:false;initial-value:red blue}
+@property --x{syntax:"foo";inherits:false;initial-value:foo}
+@property x{syntax:"*";inherits:false}
+@property --x{syntax:<length>;inherits:false;initial-value:1px}
+@property --x{syntax:"*";inherits:false;initial-value:}
+@property --x --y{syntax:"*";inherits:false}
+@container (min-width:100px){p{color:red}}
+@container x (min-width:100px){p{color:red}}
+@container x{p{color:red}}
+@container x (width>100px) and (height<200px){p{color:red}}
+@container not (width>100px){p{color:red}}
+@container (width>100px) or (height>100px){p{color:red}}
+@container style(--x:1){p{color:red}}
+@container style(--x){p{color:red}}
+@container style((--x:1) and (--y:2)){p{color:red}}
+@container (--x:1){p{color:red}}
+@container (foo:bar){p{color:red}}
+@container none (width>1px){p{color:red}}
+@container X (WIDTH>1PX){p{color:red}}
+@container (inline-size>=calc(1em + 2px)){p{color:red}}
+@container (orientation:landscape) and (aspect-ratio>1/2){p{color:red}}
+@container scroll-state(stuck:top){p{color:red}}
+@container;p{color:red}
+@container x (min-width:1px){@container y (max-width:2px){p{color:red}}}
+@container x (min-width:1px), y (max-width:2px){p{color:red}}
+@scope (.a){p{color:red}}
+@scope (.a) to (.b){p{color:red}}
+@scope{p{color:red}}
+@scope (.a,.b) to (.c > .d){p{color:red}:scope{color:blue}}
+@scope to (.b){p{color:red}}
+@scope (.a){> p{color:red}& p{color:red}}
+@scope (.a) to (> .b){p{color:red}}
+@scope (.a::before){p{color:red}}
+@scope .a{p{color:red}}
+@scope (){p{color:red}}
+@scope (.a){color:red}
+@scope (.a){color:red;p{color:red}}
+@starting-style{p{color:red}}
+@starting-style{p{color:red}q{color:blue}}
+@starting-style foo{p{color:red}}
+@page{margin:1cm}
+@page :first{margin:1cm;size:a4}
+@page foo:left{margin:1cm}
+@page{@top-left{content:"x"}}
+@page{size:landscape;color:red}
+@counter-style x{system:cyclic;symbols:"a" "b";suffix:" "}
+@counter-style x{system:additive;additive-symbols:10 "X",5 "V",1 "I";range:1 100;negative:"-";pad:3 "0";fallback:decimal;prefix:"(";speak-as:auto}
+@counter-style x{system:extends decimal;suffix:") "}
+@counter-style x{system:fixed 3;symbols:a b c}
+@counter-style x{system:numeric;symbols:"0"}
+@counter-style decimal{system:cyclic;symbols:"a"}
+@counter-style none{system:cyclic;symbols:"a"}
+@counter-style x{symbols:url(a.png)}
+@counter-style x{foo:bar}
+@counter-style{symbols:"a"}
+@counter-style x{system:cyclic;symbols:"a";range:infinite 10,20 infinite}
+@counter-style x{system:cyclic;symbols:"a";range:auto}
+@font-palette-values --x{font-family:y;base-palette:1;override-colors:0 red,1 #00f}
+@font-feature-values x{@styleset{y:1;z:2 3}}
+@view-transition{navigation:auto}
+@position-try --x{top:0}
+@viewport{width:device-width}
+@-ms-viewport{width:device-width}
+@document url(x){p{color:red}}
+@-moz-document url-prefix(){p{color:red}}
+@custom-media --x (width);p{color:red}
+@tailwind base;p{color:red}
+@apply foo;p{color:red}
+@function --f(){result:1}
+p{&:hover{color:red}}
+p{color:red;&:hover{color:blue}}
+p{color:red;&:hover{color:blue}margin:0}
+p{&:hover{color:blue}margin:0}
+p{q{color:red}}
+p{> q{color:red}+ q{color:blue}}
+p{.a &{color:red}}
+p{&{color:red}}
+p{@media screen{color:red}}
+p{@media screen{color:red;q{color:blue}}}
+p{@media screen{q{color:blue}color:red}}
+p{color:red;@media screen{margin:0}padding:0}
+p{@supports (color:red){color:red}}
+p{@layer x{color:red}}
+p{@layer x;color:red}
+p{@container (width>1px){color:red}}
+p{@scope (.a){q{color:red}}}
+p{@scope (.a){color:red}}
+p{@starting-style{color:red}}
+p{@font-face{font-family:x}color:red}
+p{@keyframes x{from{color:red}}color:red}
+p{@import "x";color:red}
+p{@foo{x:y}color:red}
+p{@page{margin:0}color:red}
+p{@namespace x "y";color:red}
+p{color:red;q{color:blue;r{color:green}}}
+p{q:hover{color:red}}
+p{color:q:hover{color:red}}
+p{a:b{color:red}color:blue}
+p{q{}}
+p{color:red;q{}}
+p{foo:bar{x:y}margin:0}
+p{{x:y}margin:0}
+p{;q{color:red};}
+p{color:red;}q{&{margin:0}}
+.a{.b{.c{color:red}}}
+.a,.b{.c,.d &{color:red}}
+.a::before{&:hover{color:red}}
+@media screen{p{&:hover{color:red}}}
+@layer x{p{@media print{color:red}}}
+&{color:red}
+& p{color:red}
+> p{color:red}
+p{color:var(--x)}
+p{margin:var(--x)}
+p{margin:var(--x);margin-top:1px}
+p{background:url(a.png)}
+p{background-image:url( "a b.png" )}
+p{content:"\201C a"}
+p{font:12px/1.5 "Foo Bar",sans-serif}
+\70{color:red}
+.a\:b{color:red}
+@m\65 dia screen{p{color:red}}
+@MEDIA screen{p{color:red}}
+@KEYFRAMES X{from{color:red}}
+p{COLOR:RED}
+p{--X:1;--x:2}
+p{color:red;/* }*/margin:0}
+p{color:red;margin:0;color:blue}
+p{*zoom:1;color:red}
+p{_height:1px;color:red}
+p{filter:alpha(opacity=50);color:red}
+p{filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#1',endColorstr='#2');color:red}
+p{width:expression(1+1);color:red}
+p{behavior:url(a.htc);color:red}
+p{color:red\9;margin:0}
+p{color:(red;margin:0)}q{color:red}
+p{background:url(a b);color:red}
+p{background:url("a
+p{content:"a
+p[a="b{color:red}
+p{color:red}q{color:"x}r{color:blue}
+@scope (.a){.a,.b p,:scope > q,& i{color:red}}
+@scope (.a) to (.b,:scope .c,& .d){p{color:red}}
+@scope (.a){@scope (.b) to (> .c){p{color:red}}}
+.a{@scope (.b){.p{color:red}}}
+.a{@scope (& > .b) to (.c){.p{color:red}}}
+.a{@scope{.p{color:red}}}
+@import "a.css" supports(selector(a > b)) screen;
+@import "a.css" supports(display:nada);
+@scope (.a){@media (width > 1px){color:red;.p{color:red}color:blue}color:green}
+@scope (.a){@media (width > 1px){.p{color:red}} .b{@media (width > 1px){color:red}}}
+.a{@scope (&){@supports (color:red){color:red}@layer x{color:red}}}
+## El orden de las primeras reglas, lo que se salta en cada clase de bloque y las reglas de las que solo se guarda el texto.
+@layer a; @import "b"; @namespace x "y"; x|a{top:0}
+@import "b"; @layer a; @import "c"; x|a{top:0}
+@import "b"; @layer a; @namespace x "y"; x|a{top:0}
+@namespace x "y"; @layer a; @namespace z "w"; z|a{top:0}
+@layer a; @layer b; @namespace x "y"; x|a{top:0}
+@layer a; @import "b"; @layer c; @namespace x "y"; x|a{top:0}
+@namespace x "y"; @layer a; @import "b"; q{top:0}
+@import "b"; @layer a{} @import "c"; q{top:0}
+@layer a; @namespace x "y"; @layer b; @namespace z "w"; z|a{top:0}
+@layer a; @namespace x "y"; @import "b"; q{top:0}
+@layer a; @import "b"; @layer c; @import "d"; q{top:0}
+@import "b"; @layer a; @layer c; @import "d"; @layer e; @namespace x "y"; x|a{top:0}
+p{color:red!important;margin:0}
+p{color:red!important;margin:0;top:0!important;left:0}
+p{--x:1!important;margin:0;--y:2}
+p{color:red!important;margin:0;color:blue}
+p{color:red!important;q{top:0}margin:0}
+@keyframes x{from{a{color:red} color:green}to{top:0}}
+@keyframes x{from{.x{color:red} color:green}to{top:0}}
+@keyframes x{from{&:hover{color:red} color:green}to{top:0}}
+@keyframes x{from{a{color:red}; color:green}to{top:0}}
+@keyframes x{from{@media all{color:red} color:green}to{top:0}}
+@keyframes x{from{@foo; color:green}to{top:0}}
+@keyframes x{from{@foo{} color:green}to{top:0}}
+@keyframes x{from{top:0;{}color:green;left:0}to{top:0}}
+@keyframes x{from{color:red!important;top:0}}
+@font-face{a{b:c} font-family:x;src:url(a)}
+@font-face{a{b:c};font-family:x;src:url(a)}
+@font-face{.a{b:c} font-family:x;src:url(a)}
+@font-face{@media all{b:c} font-family:x;src:url(a)}
+@font-face{font-family:x;src:url(a),b{}}
+@font-face{font-family:x;src:url(a),b c,url(d)}
+@page{a{b:c} margin:1cm;top:0}
+@page{a{b:c}; margin:1cm;top:0}
+@page{@media all{b:c} margin:1cm;top:0}
+@counter-style x{a{b:c} system:cyclic;symbols:"a"}
+@counter-style x{@media all{b:c} system:cyclic;symbols:"a"}
+@property --x{a{b:c} syntax:"*";inherits:false}
+@property --x{a{b:c};syntax:"*";inherits:false}
+@property --x{syntax:"*";inherits:false;a{b:c}}
+@property --x{@media all{b:c} syntax:"*";inherits:false}
+p{> q{top:0}50%{}@starting-style{
+p{50%{}@starting-style{
+p{@starting-style{
+p{@starting-style{top:0
+p{x{}@starting-style{
+p{50%{}@media all{
+p{50%{}q{top:0}
+p{50%{}top:0}
+p{50%{};top:0}
+p{calc(1px)+ q{color:blue}top:0}
+p{calc(1px)+ q{color:blue}q{top:0}}
+p{calc(1px)+ q{color:blue}50%{}q{top:0}}
+p{calc(1px)+ q{color:blue}50%{}@media all{q{top:0}}}
+p{calc(1px)+ q{color:blue}50%{}@starting-style{q{top:0}}}
+p{calc(1px)+ q{color:blue}50%{}@starting-style{}}
+p{50%{}@starting-style{}}
+p{50%{}@starting-style{top:0}}
+p{@starting-style{}}
+p{foo(1) q{top:0}left:0}
+p{foo(1){top:0}left:0}
+p{"x" q{top:0}left:0}
+p{(a) q{top:0}left:0}
+p{[a q{top:0}left:0}
+p{[a] q{top:0}left:0}
+p{, q{top:0}left:0}
+p{!q{top:0}left:0}
+p{url(x) q{top:0}left:0}
+p{@ q{top:0}left:0}
+p{] q{top:0}left:0}
+p{) q{top:0}left:0}
+p{1 q{top:0}left:0}
+p{1px q{top:0}left:0}
+p{<!-- q{top:0}left:0}
+p{--> q{top:0}left:0}
+p{= q{top:0}left:0}
+p{{top:0}left:0}
+p{{top:0} q{left:0}}
+p{:foo(1) q{top:0}left:0}
+p{x:foo(1) q{top:0}left:0}
+p{x:foo q{top:0}left:0}
+p{x: foo q{top:0}left:0}
+p{color:foo q{top:0}left:0}
+p{color:red q{top:0}left:0}
+p{color:red{top:0}left:0}
+p{color:{top:0}left:0}
+p{color:{top:0};left:0}
+p{color :hover{top:0}left:0}
+p{x::before{top:0}left:0}
+p{x{top:0};left:0}
+p{x y left:0}
+p{x y;left:0}
+p{x y:z;left:0}
+p{x y:z{};left:0}
+p{x y:z{}left:0}
+p{--x:{top:0}left:0}
+p{--x:a{top:0}left:0;right:0}
+p{--x y{top:0}left:0}
+p{--x:hover{top:0}left:0;right:0}
+p{--x{top:0}left:0}
+p{if(1){top:0}left:0}
+p{foo(1);left:0}
+p{50%;left:0}
+p{50%{top:0;q{left:0}}left:0}
+p{.5{top:0}q{left:0}}
+p{#x q{top:0}left:0}
+p{#1 q{top:0}left:0}
+p{* q{top:0}left:0}
+p{*zoom:1;left:0}
+p{*zoom:1}
+p{*zoom:q{top:0}left:0}
+p{_x:q{top:0}left:0}
+p{+q{top:0}left:0}
+p{~ {top:0}left:0}
+p{>>q{top:0}left:0}
+p{q>{top:0}left:0}
+p{& q,{top:0}left:0}
+p{q,:nada{top:0}left:0}
+p{:is(q,:nada){top:0}left:0}
+@media all{foo(1){top:0}q{left:0}}
+@media all{50%{top:0}q{left:0}}
+foo(1){top:0}q{left:0}
+50%{top:0}q{left:0}
+p{@media all{foo(1){top:0}q{left:0}}}
+p{@media all{foo(1){top:0}left:0;right:0}}
+@import "a" supports(foo:bar);
+@import "a" supports(display:nada);
+@import "a" supports(display:grid);
+@import "a" supports(DISPLAY : GRID );
+@import "a" supports(not (display:grid));
+@import "a" supports(not(display:grid));
+@import "a" supports((display:nada));
+@import "a" supports((display:grid));
+@import "a" supports(selector(:nada));
+@import "a" supports(selector(a));
+@import "a" supports(foo(a));
+@import "a" supports(foo);
+@import "a" supports();
+@import "a" supports(foo bar);
+@import "a" supports(display:grid!important);
+@import "a" supports(display:grid;);
+@import "a" supports(display:grid) print;
+@import "a" supports(display:nada) print;
+@import "a" supports(--x:1);
+@import "a" supports(--x:);
+@import "a" supports(display:);
+@import "a" supports(display:grid) supports(display:grid);
+@import "a" supports(display:grid) layer(x);
+@import "a" layer(x) supports(display:grid);
+@import "a" layer(x) supports(display:nada);
+@import "a" layer() supports(display:grid);
+@import "a" layer supports((display:grid) or (x:y)) screen;
+@import "a" LAYER(x);
+@import "a" layer(x.y);
+@import "a" layer(x y);
+@import "a" layer(x, y);
+@import "a" layer(x) layer(y);
+@import "a" layer(initial);
+@import "a" supports((display:grid) and);
+@import "a" supports((display:grid) foo);
+@import "a" supports(display:grid foo);
+@import "a" screen, print;
+@import "a" foo bar;
+@import "a" (width > 1px);
+@import "a" foo(x);
+@import "a" "b";
+@import a;
+@import url(a) ;
+@import url("a" x);
+@import src("a");
+@import "a" {}
+@import "a"
+@page{}
+@page a{}
+@page a:first{}
+@page :first{}
+@page :FIRST{}
+@page :left:first{}
+@page :left :first{}
+@page :first:first{}
+@page a :first{}
+@page a:nada{}
+@page :nada{}
+@page a,b{}
+@page a, :left , c:right{}
+@page a,{}
+@page ,a{}
+@page a b{}
+@page auto{}
+@page AUTO{}
+@page auto:first{}
+@page a:first :left{}
+@page a:first,:nada{}
+@page A{}
+@page \41{}
+@page 1{}
+@page "a"{}
+@page inherit{}
+@page none{}
+@page :recto{}
+@page :blank{}
+@page/**/a/**/:first/**/{}
+@page a;
+@page a:first(1){}
+@counter-style X{system:EXTENDS DECIMAL;fallback:Lower-Roman;speak-as:AUTO;symbols:a B "c";range:AUTO}
+@counter-style DECIMAL{system:cyclic;symbols:"a"}
+@counter-style Foo{system:extends Foo;fallback:Foo}
+@counter-style Upper-Foo{system:extends UPPER-ROMAN;speak-as:Lower-Alpha}
+@counter-style x{system:extends NONE}
+@counter-style x{system:extends None;fallback:NONE}
+@counter-style x{system:extends initial;fallback:default}
+@counter-style x{fallback:auto;speak-as:BULLETS}
+@counter-style x{fallback:Disc;speak-as:DISC}
+@counter-style Disc{fallback:decimal}
+@counter-style SQUARE{fallback:decimal}
+@counter-style INHERIT{fallback:decimal}
+@counter-style x y{fallback:decimal}
+@counter-style none{fallback:decimal}
+@counter-style{fallback:decimal}
+@counter-style "x"{fallback:decimal}
+@font-face{src:url(a) format("Woff2")}
+@font-face{src:url(a) format(WOFF2)}
+@font-face{src:url(a) format("WOFF2-Variations")}
+@font-face{src:url(a) format("nada")}
+@font-face{src:url(a) format(nada)}
+@font-face{src:url(a) format("woff2") tech(VARIATIONS)}
+@font-face{src:url(a) tech(variations, FEATURES-opentype)}
+@font-face{src:url(a) format("truetype","woff")}
+@font-face{src:url(a) format('ItalIC')}
+@font-face{font-variation-settings:"wght"}
+@font-face{font-variation-settings:"wght" 1, "wdth"}
+@font-face{font-feature-settings:"liga"}
+@font-face{font-variation-settings:"wght" calc(1 + 1)}
+@font-face{font-variation-settings:normal}
+## Fotogramas y variables registradas.
+@property --x{syntax:"*";inherits:true y}
+@property --x{syntax:"*";inherits:true;inherits:3}
+@property --x{syntax:"*";inherits:TRUE}
+@property --x{syntax:"*";inherits:true;inherits:false}
+@property --x{syntax:"*" y;inherits:true}
+@property --x{syntax:"<length>";syntax:3;inherits:true;initial-value:1px}
+@property --x{syntax:"<length>";inherits:true;initial-value:1px;initial-value:red}
+@property --x{syntax:"*";inherits:true!important}
+@property --x{syntax:"*"!important;inherits:true}
+@property --x{syntax:"*";inherits:true;initial-value:a!important}
+@property --x{syntax:"*";inherits:true;initial-value:}
+@property --x{syntax:"*";inherits:true;initial-value:{a:b}}
+@property --x{syntax:"*";inherits:true;initial-value:a;b:c}
+@property --x{syntax:"*";inherits:true;initial-value:var(--y)}
+@property --x{syntax:"*";inherits:true;initial-value:inherit}
+@property --x{syntax:"*";inherits:true;initial-value:  a   b  }
+@property --x{syntax:'<length>|auto';inherits:true;initial-value:auto}
+@property --x{syntax:" <length> | auto ";inherits:true;initial-value:auto}
+@property --x{syntax:"<length>";inherits:true;initial-value:1em}
+@property --x{syntax:"<length>";inherits:true;initial-value:calc(1px + 2px)}
+@property --x{syntax:"<color>";inherits:true;initial-value:currentcolor}
+@property --x{syntax:"<url>";inherits:true;initial-value:url(a)}
+@property --x{syntax:"<length>+";inherits:true;initial-value:1px 2px}
+@property --x{syntax:"<length>#";inherits:true;initial-value:1px,2px}
+@property --x{syntax:"";inherits:true;initial-value:1px}
+@property --x{syntax:"<nada>";inherits:true;initial-value:1px}
+@property --x y{syntax:"*";inherits:true}
+@property --{syntax:"*";inherits:true}
+@property -x{syntax:"*";inherits:true}
+@property --X{syntax:"*";inherits:true}
+@property --\78{syntax:"*";inherits:true}
+@property --x{syntax:"*";inherits:true}@property --x{syntax:"<length>";inherits:false;initial-value:1px}
+@keyframes x{from,to{top:0}}
+@keyframes x{FROM{top:0}}
+@keyframes x{0%,100%{top:0}50%{left:0}}
+@keyframes x{-1%{top:0}101%{top:0}0.5%{top:0}}
+@keyframes x{0{top:0}}
+@keyframes x{from to{top:0}}
+@keyframes x{from,{top:0}}
+@keyframes x{50%{top:0}50%{left:0}}
+@keyframes x{50%{animation-name:y;top:0}}
+@keyframes x{50%{animation-timing-function:ease;animation-composition:add;top:0}}
+@keyframes x{50%{animation:y;top:0}}
+@keyframes x{50%{display:none;--x:1;top:0}}
+@keyframes x{calc(50%){top:0}}
+@keyframes x{+50%{top:0}}
+@keyframes x{5e1%{top:0}}
+@keyframes "x y"{from{top:0}}
+@keyframes "none"{from{top:0}}
+@keyframes "initial"{from{top:0}}
+@keyframes none{from{top:0}}
+@keyframes initial{from{top:0}}
+@keyframes NONE{from{top:0}}
+@keyframes ""{from{top:0}}
+@keyframes "a\"b"{from{top:0}}
+@keyframes x y{from{top:0}}
+@keyframes{from{top:0}}
+@keyframes x;
+@-webkit-keyframes x{from{top:0}}
+@-moz-keyframes x{from{top:0}}
+@KEYFRAMES x{from{top:0}}
+@keyframes x{a{top:0}from{top:0}}
+@keyframes x{top:0;from{top:0}}
+@keyframes x{@media all{from{top:0}}to{top:0}}
+@keyframes x{from{top:0}/**/to{top:0}}
+@keyframes x{33.333333%{top:0}}
+@keyframes x{0.00001%{top:0}}
+@keyframes x{from{}to{}}
+@keyframes x{50%{all:initial;top:0}}
+@keyframes x{50%{-webkit-animation:y;top:0}}
+@keyframes x{50%{-webkit-animation-name:y;top:0}}
+@keyframes x{50%{animation-timeline:auto;top:0}}
+@keyframes x{50%{animation-range:normal;top:0}}
+@keyframes x{50%{animation-range-start:normal;top:0}}
+@keyframes x{50%{animation-timing-function:linear;top:0}}
+@keyframes x{50%{animation-timing-function:inherit;top:0}}
+@keyframes x{50%{animation:var(--x);top:0}}
+@keyframes x{50%{animation-name:var(--x);top:0}}
+@keyframes x{50%{animation-timing-function:var(--x);top:0}}
+@keyframes x{50%{animation:inherit;top:0}}
+@keyframes x{50%{animation-composition:add;top:0}}
+@keyframes x{50%{animation-fill-mode:both;animation-delay:1s;animation-duration:1s;animation-direction:reverse;animation-iteration-count:2;animation-play-state:paused;top:0}}
+@keyframes x{50%{transition:all 1s;top:0}}
+@keyframes x{50%{direction:rtl;writing-mode:vertical-rl;top:0}}
+@keyframes x{50%{container-type:size;contain:strict;will-change:top;top:0}}
+@property --x{syntax:"*";inherits:true;initial-value:revert}
+@property --x{syntax:"*";inherits:true;initial-value:revert-layer}
+@property --x{syntax:"*";inherits:true;initial-value:unset}
+@property --x{syntax:"*";inherits:true;initial-value:initial}
+@property --x{syntax:"*";inherits:true;initial-value:default}
+@property --x{syntax:"*";inherits:true;initial-value:inherit a}
+@property --x{syntax:"*";inherits:true;initial-value:a!}
+@property --x{syntax:"*";inherits:true;initial-value:a;initial-value:b!important}
+@property --x{syntax:"*";inherits:true;initial-value:a;initial-value:}
+@property --x{syntax:"*";inherits:true;initial-value:a;initial-value:!}
+@property --x{syntax:"<custom-ident>";inherits:true;initial-value:inherit}
+p{color:red!important;top:0}
+p{color:red!important;--x:1}
+p{--y:1!important;--x:1}
+p{--y:1!important;top:0}
+p{color:red!important;color:blue}
+p{color:red;color:blue!important}
+p{all:initial!important;top:0}
+p{top:0!important;all:initial}
+p{top:0!important;left:0;right:0}

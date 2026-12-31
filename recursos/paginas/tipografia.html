@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestrario de letras</title>
+<meta name="description" content="Ocho escrituras, dos direcciones, emoji y todas las decoraciones de texto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e3120b'/%3E%3Ctext x='16' y='25' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3Eñ%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --negro: #111; --rojo: #dc1109; --gris: #6a6a6a; --palo: "Helvetica Neue", Helvetica, Arial, sans-serif; --romana: Georgia, "Times New Roman", serif; --fija: Menlo, Consolas, "Courier New", monospace; color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--negro); font: 16px/1.5 var(--palo); }
+  h1, h2, h3, p, ul, ol, dl, dd, pre, figure { margin: 0; }
+  a { color: inherit; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+  code { font-family: var(--fija); font-size: .87em; }
+
+  /* ------------------------------------------------ portada: «luz» en ocho escrituras */
+  .portada { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .portada header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 40px; padding: 26px 32px 22px; }
+  h1 { font-size: clamp(38px, 6.6vw, 92px); line-height: .92; letter-spacing: -.055em; font-weight: 700; }
+  .portada header p { max-width: 24em; font-size: 17px; line-height: 1.35; }
+  .luz { position: relative; display: grid; place-items: center; height: clamp(150px, 27vw, 340px); border: solid var(--negro); border-width: 1px 0 0 1px; font-size: clamp(64px, 11.5vw, 170px); line-height: 1; white-space: nowrap; overflow: hidden; }
+  .luz small { position: absolute; left: 12px; bottom: 9px; font: 14px/1.2 var(--palo); direction: ltr; }
+  .luz:nth-of-type(1), .luz:nth-of-type(5) { border-left: 0; }
+  .luz.negra { background: var(--negro); color: #fff; }
+  .luz.roja { background: var(--rojo); color: #fff; }
+
+  /* ------------------------------------------------ hojas */
+  .hoja { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px 40px; padding: 26px 32px 58px; border-top: 7px solid var(--negro); }
+  h2 { font-size: 27px; line-height: 1.05; letter-spacing: -.03em; }
+  h2 + p { grid-column: 1; margin-top: -14px; font-size: 15px; line-height: 1.45; color: #444; }
+  .hoja > .cuerpo { grid-column: 2; grid-row: 1 / span 3; min-width: 0; }
+  h3 { margin: 34px 0 10px; font-size: 15px; font-weight: 700; }
+  h3:first-child { margin-top: 0; }
+  .nota { font-size: 14px; color: var(--gris); }
+
+  .frases { display: grid; }
+  .frases p { padding: 7px 0 15px; border-bottom: 1px solid var(--negro); font-size: clamp(25px, 4vw, 54px); line-height: 1.24; }
+  .frases p:first-child { padding-top: 0; }
+  .frases span { display: block; margin-bottom: 2px; font: 14px/1.4 var(--palo); color: var(--rojo); direction: ltr; text-align: start; }
+  .frases [dir="rtl"] span { text-align: right; }
+
+  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 26px 36px; }
+  .dos > * { min-width: 0; }
+  .grande { font: 21px/1.6 var(--romana); }
+  .dos ul, .dos ol { padding-inline-start: 26px; }
+  .vertical { writing-mode: vertical-rl; height: 190px; font: 25px/1.7 "Hiragino Mincho ProN", "Yu Mincho", serif; border-right: 3px solid var(--rojo); padding-right: 10px; }
+
+  /* ------------------------------------------------ emoji */
+  .negativo { background: var(--negro); color: #fff; border-color: var(--rojo); }
+  .negativo h2 + p { color: #c9c9c9; }
+  .emoji { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px 34px; }
+  .emoji p { font-size: 46px; line-height: 1.25; letter-spacing: .06em; }
+  .emoji figcaption { margin-top: 6px; font-size: 14px; color: #c9c9c9; }
+  .suma { margin-top: 32px; padding-top: 20px; border-top: 1px solid #555; font-size: clamp(24px, 3.4vw, 42px); line-height: 1.4; }
+  .suma i { font: 14px/1 var(--fija); padding: 4px 7px; border: 1px solid #888; vertical-align: middle; }
+
+  /* ------------------------------------------------ marcas, ligaduras, cifras */
+  .marcas { display: grid; grid-template-columns: repeat(6, 1fr); border: solid var(--negro); border-width: 1px 0 0 1px; }
+  .marcas div { padding: 10px 8px 11px; border: solid var(--negro); border-width: 0 1px 1px 0; text-align: center; }
+  .marcas b { display: block; height: 78px; font: 400 54px/78px var(--romana); }
+  .marcas small { font-size: 13px; color: var(--gris); }
+  .pares { width: 100%; border-collapse: collapse; }
+  .pares th { width: 170px; padding: 9px 14px 9px 0; text-align: left; font-size: 14px; font-weight: 400; color: var(--gris); vertical-align: baseline; }
+  .pares td { padding: 5px 14px 5px 0; vertical-align: baseline; font: 31px/1.35 Times, "Times New Roman", serif; }
+  .pares tr { border-top: 1px solid #c4c4c4; }
+
+  /* ------------------------------------------------ decoraciones: todas las rayas por todos los trazos */
+  .rayas { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .rayas th { padding: 0 0 8px; font: 13px var(--fija); text-align: left; color: var(--gris); }
+  .rayas td { padding: 9px 0 13px; border-top: 1px solid #c4c4c4; font: 29px/1.3 var(--romana); }
+  .bajo { text-decoration-line: underline; } .sobre { text-decoration-line: overline; } .medio { text-decoration-line: line-through; }
+  .rayas td:nth-child(1) { text-decoration-style: solid; } .rayas td:nth-child(2) { text-decoration-style: double; } .rayas td:nth-child(3) { text-decoration-style: dotted; } .rayas td:nth-child(4) { text-decoration-style: dashed; } .rayas td:nth-child(5) { text-decoration-style: wavy; }
+  .extras { display: flex; flex-wrap: wrap; gap: 20px 44px; margin-top: 30px; font: 32px/1.45 var(--romana); }
+
+  /* ------------------------------------------------ alturas */
+  .alturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 24px 20px; }
+  .alturas p { font: 46px/70px var(--romana); height: 71px; border-top: 1px solid #c4c4c4; border-bottom: 1px solid #c4c4c4; background: linear-gradient(transparent 50px, #f3a7a3 50px 51px, transparent 51px); }
+  .alturas b { display: inline-block; width: 17px; height: 17px; margin-left: 5px; background: var(--rojo); }
+  .alturas code { display: block; margin-top: 6px; font-size: 13px; }
+  .formulas { font: 25px/1.75 var(--romana); }
+
+  /* ------------------------------------------------ espacios */
+  .cajas { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 22px 24px; }
+  .cajas > div { min-width: 0; }
+  .cajas code { display: block; margin-bottom: 5px; }
+  .caja { padding: 9px 11px; background: #f1f1f1; font: 17px/1.45 var(--romana); overflow: hidden; }
+  .caja.fija { font: 14px/1.6 var(--fija); }
+  .recorte { white-space: nowrap; overflow: hidden; }
+
+  /* ------------------------------------------------ párrafo y escala */
+  .justo { font: 18px/1.62 var(--romana); text-align: justify; text-indent: 1.6em; }
+  .justo:first-of-type { text-indent: 0; }
+  .escala p { font-family: var(--romana); line-height: 1.16; margin-bottom: 13px; }
+  .escala small { display: inline-block; width: 46px; font: 13px/1 var(--fija); color: var(--rojo); }
+
+  /* ------------------------------------------------ probador */
+  .probador { grid-column: 1 / -1; }
+  .mandos { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: end; margin-top: 16px; }
+  .mandos label { font-size: 14px; }
+  .mandos input[type="text"], .mandos select { display: block; height: 38px; margin-top: 4px; padding: 0 10px; border: 2px solid var(--negro); border-radius: 0; background: #fff; font: 16px var(--palo); color: inherit; }
+  .mandos input[type="text"] { width: min(330px, 100%); }
+  .mandos input[type="range"] { display: block; width: 150px; margin: 16px 0 9px; accent-color: var(--rojo); }
+  .mandos .casillas { display: flex; gap: 16px; padding-bottom: 9px; }
+  .mandos input[type="checkbox"] { accent-color: var(--rojo); margin: 0 5px 0 0; }
+  #prueba { margin-top: 22px; min-height: 150px; padding-top: 16px; border-top: 1px solid var(--negro); line-height: 1.12; overflow-wrap: anywhere; }
+  .fin { padding: 18px 32px 40px; border-top: 1px solid var(--negro); font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .portada { grid-template-columns: repeat(2, 1fr); }
+    .portada header, .hoja { padding-left: 18px; padding-right: 18px; }
+    .luz { height: 38vw; font-size: 19vw; }
+    .luz:nth-of-type(odd) { border-left: 0; }
+    .luz:nth-of-type(5) { border-left: 0; }
+    .hoja { grid-template-columns: minmax(0, 1fr); padding-bottom: 42px; }
+    .hoja > .cuerpo { grid-column: 1; grid-row: auto; }
+    .marcas { grid-template-columns: repeat(3, 1fr); }
+    .rayas { display: block; } .rayas tbody { display: grid; gap: 14px; }
+    .rayas thead { display: none; }
+    .rayas tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); border-top: 1px solid #c4c4c4; }
+    .rayas td { padding: 7px 0; border: 0; font-size: 26px; }
+    .pares th { display: block; width: auto; padding-bottom: 0; } .pares td { display: block; font-size: 26px; }
+    .fin { padding-left: 18px; padding-right: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <header><h1>Muestrario<br>de letras</h1><p>La palabra «luz» en ocho escrituras, y detrás todo lo que un navegador debe saber hacer con ellas.</p></header>
+  <div class="luz negra" style="font-family: Georgia, serif">luz<small>español</small></div>
+  <div class="luz" lang="ar" dir="rtl">نور<small lang="es">árabe</small></div>
+  <div class="luz" lang="he" dir="rtl">אור<small lang="es">hebreo</small></div>
+  <div class="luz roja" lang="zh-Hans">光<small lang="es">chino</small></div>
+  <div class="luz" lang="el" style="font-family: Georgia, serif">φως<small lang="es">griego</small></div>
+  <div class="luz roja" lang="ru"><span style="font-size: .84em">свет</span><small lang="es">ruso</small></div>
+  <div class="luz negra" lang="ja"><span style="font-size: .62em">ひかり</span><small lang="es">japonés</small></div>
+  <div class="luz" lang="ko">빛<small lang="es">coreano</small></div>
+</section>
+
+<section class="hoja">
+  <h2>Una frase, ocho veces</h2>
+  <p>«El faro alumbra el mar de noche». Cada línea lleva su idioma y su dirección; las letras que falten se buscan en otra fuente.</p>
+  <div class="cuerpo frases">
+    <p><span>Español</span>El faro alumbra el mar de noche</p>
+    <p lang="ar" dir="rtl"><span lang="es">Árabe, de derecha a izquierda</span>المنارة تضيء البحر ليلًا</p>
+    <p lang="he" dir="rtl"><span lang="es">Hebreo, de derecha a izquierda</span>המגדלור מאיר את הים בלילה</p>
+    <p lang="zh-Hans"><span lang="es">Chino</span>灯塔照亮夜晚的海面</p>
+    <p lang="ja"><span lang="es">Japonés</span>灯台は夜の海を照らす</p>
+    <p lang="el"><span lang="es">Griego</span>Ο φάρος φωτίζει τη θάλασσα τη νύχτα</p>
+    <p lang="ru"><span lang="es">Ruso</span>Маяк освещает море ночью</p>
+    <p lang="ko"><span lang="es">Coreano</span>등대는 밤바다를 비춘다</p>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2>Dos direcciones en un renglón</h2>
+  <p>El orden en que se escribe no es el orden en que se ve. Los números van siempre de izquierda a derecha.</p>
+  <div class="cuerpo">
+    <div class="dos">
+      <p class="grande">En árabe, <span lang="ar">منارة</span> viene de «luz». El hebreo <span lang="he">מגדלור</span> suma «torre» (<span lang="he">מגדל</span>) y «luz» (<span lang="he">אור</span>), y se lee del revés que esta frase.</p>
+      <p class="grande" lang="ar" dir="rtl">بُني فنار الإسكندرية (Pharos) نحو عام 280 قبل الميلاد، وبلغ ارتفاعه أكثر من 100 متر.</p>
+      <div>
+        <h3>Sin aislar</h3>
+        <ul><li>Nuria: 12 guardias</li><li><span lang="he">איתן</span>: 14 guardias</li><li><span lang="ar">ليلى</span>: 9 guardias</li></ul>
+      </div>
+      <div>
+        <h3>Aislado con <code>&lt;bdi&gt;</code></h3>
+        <ul><li><bdi>Nuria</bdi>: 12 guardias</li><li><bdi lang="he">איתן</bdi>: 14 guardias</li><li><bdi lang="ar">ليلى</bdi>: 9 guardias</li></ul>
+      </div>
+      <div>
+        <h3>Lista en hebreo</h3>
+        <ol lang="he" dir="rtl" style="font-size: 19px"><li>להדליק את המנורה</li><li>לנקות את העדשה</li><li>לרשום ביומן: 21:40, ראות 12 mn</li></ol>
+      </div>
+      <div>
+        <h3>Forzado con <code>&lt;bdo&gt;</code> y elegido con <code>dir="auto"</code></h3>
+        <p style="font-size: 19px"><bdo dir="rtl">El faro del revés</bdo></p>
+        <p style="font-size: 19px" dir="auto">מה שלום Faro?</p>
+        <p style="font-size: 19px" dir="auto">Faro, מה שלומך?</p>
+      </div>
+      <div>
+        <h3>Cortes de línea sin espacios</h3>
+        <p lang="ja" style="font-size: 18px">灯台守は毎晩、灯をともし、海を見張る。霧の夜には鐘を鳴らし、船に岸の近さを知らせた。</p>
+        <p lang="zh-Hans" style="font-size: 18px; margin-top: 10px">看灯人每晚点亮灯火，守望大海。有雾的夜里，他敲响钟声，告诉船只海岸已近。</p>
+      </div>
+      <div>
+        <h3>De arriba abajo, y con su lectura encima</h3>
+        <div style="display: flex; gap: 30px; align-items: center">
+          <p lang="ja" class="vertical">灯台は夜の<br>海を照らす</p>
+          <p lang="ja" style="font-size: 30px; line-height: 2"><ruby>灯台<rp>(</rp><rt>とうだい</rt><rp>)</rp></ruby><ruby>守<rp>(</rp><rt>もり</rt><rp>)</rp></ruby></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hoja negativo">
+  <h2>Emoji</h2>
+  <p>Lo que parece un dibujo puede ser una fila de signos cosidos con un carácter invisible.</p>
+  <div class="cuerpo">
+    <div class="emoji">
+      <figure><p>👋👋🏻👋🏼👋🏽👋🏾👋🏿</p><figcaption>Seis tonos de piel: una mano y un modificador</figcaption></figure>
+      <figure><p>🇪🇸🇲🇽🇦🇷🇬🇷🇯🇵🇰🇷</p><figcaption>Banderas: dos letras regionales cada una</figcaption></figure>
+      <figure><p>👨‍👩‍👧‍👦👩🏽‍🚀🧑🏿‍🍳👩‍❤️‍👨</p><figcaption>Unidos con ZWJ</figcaption></figure>
+      <figure><p>🏴‍☠️🏳️‍🌈🐻‍❄️❤️‍🔥</p><figcaption>También con ZWJ: pirata, arcoíris, oso polar, corazón en llamas</figcaption></figure>
+      <figure><p>☀︎☀️ ⚓︎⚓️ ❤︎❤️</p><figcaption>El mismo signo como texto y como dibujo</figcaption></figure>
+      <figure><p>1️⃣2️⃣3️⃣#️⃣⛵🌊</p><figcaption>Teclas: una cifra, un selector y un marco</figcaption></figure>
+    </div>
+    <p class="suma">👩 + <i>tono 4</i> + <i>ZWJ</i> + 🚀 = 👩🏽‍🚀</p>
+    <p class="suma" style="margin-top: 8px; border: 0; padding: 0">👨 + <i>ZWJ</i> + 👩 + <i>ZWJ</i> + 👧 = 👨‍👩‍👧</p>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2>Marcas que se combinan</h2>
+  <p>Una letra y uno o varios signos que se colocan encima, debajo o a través de ella.</p>
+  <div class="cuerpo marcas">
+    <div><b>ñ</b><small>una pieza</small></div>
+    <div><b>n&#x303;</b><small>n + tilde</small></div>
+    <div><b>e&#x323;&#x302;</b><small>e + punto + capucha</small></div>
+    <div><b>q&#x303;</b><small>q + tilde</small></div>
+    <div><b>u&#x308;&#x304;</b><small>u + diéresis + raya</small></div>
+    <div><b>c&#x327;</b><small>c + cedilla</small></div>
+    <div><b lang="el">ω&#x314;&#x342;&#x345;</b><small>omega con tres</small></div>
+    <div><b lang="ru">и&#x301;</b><small>и + acento</small></div>
+    <div><b lang="he" dir="rtl">שָׁלוֹם</b><small>hebreo vocalizado</small></div>
+    <div><b lang="ar" dir="rtl">نُورٌ</b><small>árabe vocalizado</small></div>
+    <div><b lang="ja">か&#x3099;</b><small>か + dakuten</small></div>
+    <div><b lang="ko">&#x1107;&#x1175;&#x11BE;</b><small>ㅂ + ㅣ + ㅊ</small></div>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2>Ligaduras, cifras y versalitas</h2>
+  <p>La fuente trae los dibujos; la hoja de estilo decide cuáles se usan.</p>
+  <div class="cuerpo">
+    <table class="pares">
+      <tr><th>Con ligaduras</th><td style="font-variant-ligatures: common-ligatures">fijar la flota, afligir, oficina</td></tr>
+      <tr><th>Sin ligaduras</th><td style="font-variant-ligatures: none">fijar la flota, afligir, oficina</td></tr>
+      <tr><th>Lam y alif</th><td lang="ar" style="font-size: 40px">ل + ا = لا</td></tr>
+      <tr><th>Con ajuste de pares</th><td>AVENTURA, Tú, Yo, LT, W.</td></tr>
+      <tr><th>Sin ajuste</th><td style="font-kerning: none">AVENTURA, Tú, Yo, LT, W.</td></tr>
+      <tr><th>Cifras elzevirianas</th><td style="font-family: Georgia, serif">0123456789</td></tr>
+      <tr><th>Cifras de caja alta</th><td style="font-variant-numeric: lining-nums tabular-nums">0123456789</td></tr>
+      <tr><th>Versalitas</th><td style="font-variant-caps: small-caps">El Faro de Punta Centella</td></tr>
+      <tr><th>Todo versalitas</th><td style="font-variant-caps: all-small-caps">El Faro de Punta Centella</td></tr>
+      <tr><th>Mayúsculas</th><td style="text-transform: uppercase">El niño cruzó la Straße</td></tr>
+      <tr><th>Iniciales</th><td style="text-transform: capitalize">luz de punta centella</td></tr>
+      <tr><th>Peso y postura</th><td><span style="font-weight: 400">fina</span> <span style="font-weight: 700">gruesa</span> <span style="font-style: italic">cursiva</span> <span style="font-weight: 700; font-style: italic">las dos</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2>Decoraciones</h2>
+  <p>Tres rayas por cinco trazos. Debajo, color, grosor, distancia y cómo esquivan los rasgos que bajan.</p>
+  <div class="cuerpo">
+    <table class="rayas">
+      <thead><tr><th>solid</th><th>double</th><th>dotted</th><th>dashed</th><th>wavy</th></tr></thead>
+      <tbody>
+        <tr><td class="bajo">pegaso</td><td class="bajo">pegaso</td><td class="bajo">pegaso</td><td class="bajo">pegaso</td><td class="bajo">pegaso</td></tr>
+        <tr><td class="sobre">marea</td><td class="sobre">marea</td><td class="sobre">marea</td><td class="sobre">marea</td><td class="sobre">marea</td></tr>
+        <tr><td class="medio">niebla</td><td class="medio">niebla</td><td class="medio">niebla</td><td class="medio">niebla</td><td class="medio">niebla</td></tr>
+      </tbody>
+    </table>
+    <p class="extras">
+      <span style="text-decoration: underline var(--rojo) 6px; text-underline-offset: 7px">roja, gruesa y lejos</span>
+      <span style="text-decoration: underline overline">arriba y abajo</span>
+      <span style="text-decoration: underline 2px; text-decoration-skip-ink: none">pegajoso, sin esquivar</span>
+      <span style="text-decoration: underline wavy var(--rojo) 1.5px">mal escrivido</span>
+      <span style="text-decoration: underline">hereda <small>la</small> <span style="color: var(--rojo)">raya</span> <s>de fuera</s></span>
+      <span style="text-shadow: 2px 2px 0 #f5a8a4">sombra dura</span>
+      <span style="text-shadow: 0 0 9px rgba(0, 0, 0, .55)">sombra blanda</span>
+      <mark style="background: #ffe45c; padding: 0 .2em">resaltado</mark>
+    </p>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2>Alturas dentro del renglón</h2>
+  <p>El cuadro rojo es siempre el mismo; cambia <code>vertical-align</code>. La raya marca la línea base.</p>
+  <div class="cuerpo">
+    <div class="alturas">
+      <div><p>Hx<b></b></p><code>baseline</code></div>
+      <div><p>Hx<b style="vertical-align: sub"></b></p><code>sub</code></div>
+      <div><p>Hx<b style="vertical-align: super"></b></p><code>super</code></div>
+      <div><p>Hx<b style="vertical-align: middle"></b></p><code>middle</code></div>
+      <div><p>Hx<b style="vertical-align: text-top"></b></p><code>text-top</code></div>
+      <div><p>Hx<b style="vertical-align: text-bottom"></b></p><code>text-bottom</code></div>
+      <div><p>Hx<b style="vertical-align: top"></b></p><code>top</code></div>
+      <div><p>Hx<b style="vertical-align: bottom"></b></p><code>bottom</code></div>
+      <div><p>Hx<b style="vertical-align: 14px"></b></p><code>14px</code></div>
+      <div><p>Hx<b style="vertical-align: -20%"></b></p><code>-20%</code></div>
+    </div>
+    <h3>Subíndices y superíndices</h3>
+    <p class="formulas">H<sub>2</sub>O, Na<sup>+</sup> y Cl<sup>−</sup>, 10<sup>3</sup> m, E = mc<sup>2</sup>, x<sub>i</sub><sup>2</sup>, 2<sup>2<sup>n</sup></sup>, 1.<sup>er</sup> turno, 2.<sup>a</sup> guardia, nota<sup>[4]</sup>, ½ milla, 3⁄4 de vuelta.</p>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2>Espacios, tabulaciones y recortes</h2>
+  <p>El mismo texto, con sus espacios de más, sus saltos y su tabulador, según <code>white-space</code>.</p>
+  <div class="cuerpo">
+    <div class="cajas">
+      <div><code>normal</code><div class="caja" style="white-space: normal">Viento   del norte,
+	mar     rizada y cielo   claro hasta el alba.
+Luna nueva.</div></div>
+      <div><code>nowrap</code><div class="caja" style="white-space: nowrap">Viento   del norte,
+	mar     rizada y cielo   claro hasta el alba.
+Luna nueva.</div></div>
+      <div><code>pre</code><div class="caja" style="white-space: pre">Viento   del norte,
+	mar     rizada y cielo   claro hasta el alba.
+Luna nueva.</div></div>
+      <div><code>pre-wrap</code><div class="caja" style="white-space: pre-wrap">Viento   del norte,
+	mar     rizada y cielo   claro hasta el alba.
+Luna nueva.</div></div>
+      <div><code>pre-line</code><div class="caja" style="white-space: pre-line">Viento   del norte,
+	mar     rizada y cielo   claro hasta el alba.
+Luna nueva.</div></div>
+      <div><code>break-spaces</code><div class="caja" style="white-space: break-spaces">Viento   del norte,
+	mar     rizada y cielo   claro hasta el alba.
+Luna nueva.</div></div>
+    </div>
+    <h3>Tabulador de 2, 4 y 8 espacios</h3>
+    <div class="cajas">
+      <pre class="caja fija" style="tab-size: 2">N	12 nudos
+E	18 nudos
+S	7 nudos</pre>
+      <pre class="caja fija" style="tab-size: 4">N	12 nudos
+E	18 nudos
+S	7 nudos</pre>
+      <pre class="caja fija" style="tab-size: 8">N	12 nudos
+E	18 nudos
+S	7 nudos</pre>
+    </div>
+    <h3>Cuando no cabe</h3>
+    <div class="cajas">
+      <div><code>ellipsis</code><div class="caja recorte" style="text-overflow: ellipsis">Aviso a los navegantes de la costa norte</div></div>
+      <div><code>clip</code><div class="caja recorte" style="text-overflow: clip">Aviso a los navegantes de la costa norte</div></div>
+      <div><code>ellipsis, rtl</code><div class="caja recorte" lang="he" dir="rtl" style="text-overflow: ellipsis">הודעה ליורדי הים בחוף הצפוני של האי הגדול</div></div>
+      <div><code>line-clamp: 2</code><div class="caja" style="padding: 0; border: solid #f1f1f1; border-width: 9px 11px"><div style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">Desde el lunes, la luz de Punta Centella dará tres destellos cada quince segundos en lugar de dos.</div></div></div>
+      <div><code>overflow-wrap: anywhere</code><div class="caja" style="width: 158px; overflow-wrap: anywhere">Semáforo, radiogoniómetro, electroencefalografista</div></div>
+      <div><code>&amp;shy;</code><div class="caja" style="width: 158px">Semáforo, radio&shy;gonió&shy;metro, electro&shy;encefalo&shy;grafista</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2>El párrafo</h2>
+  <p>Justificado, con sangría. Al lado, cómo cambia la misma línea al abrir letras y palabras.</p>
+  <div class="cuerpo dos">
+    <div>
+      <p class="justo">El farero escribía con letra menuda para que cada día cupiera en una página. Anotaba el viento, la visibilidad, los barcos y, a veces, lo que había cenado.</p>
+      <p class="justo">Los inspectores tachaban esa última parte. Él la volvía a escribir en el margen, más pequeña todavía, como quien baja la voz sin dejar de hablar.</p>
+    </div>
+    <div style="font: 18px/1.9 var(--romana)">
+      <p style="letter-spacing: -.04em">Letras juntas en la bruma</p>
+      <p>Letras como vienen en la bruma</p>
+      <p style="letter-spacing: .18em">Letras sueltas en la bruma</p>
+      <p style="word-spacing: .9em">Palabras sueltas en la bruma</p>
+      <p style="text-align: center">al centro</p>
+      <p style="text-align: end">al final</p>
+      <p style="text-align: justify; text-align-last: justify">una sola línea estirada</p>
+    </div>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2>Del cartel a la letra pequeña</h2>
+  <p>Una frase con las veintisiete letras del alfabeto español.</p>
+  <div class="cuerpo escala">
+    <p style="font-size: clamp(38px, 6vw, 72px); letter-spacing: -.02em">Un farero viejo guiña la luz</p>
+    <p style="font-size: clamp(28px, 3.8vw, 46px)">Un farero viejo guiña la luz a ocho barcos</p>
+    <p style="font-size: 30px"><small>30</small>Un farero viejo guiña la luz a ocho barcos, pide más whisky</p>
+    <p style="font-size: 19px"><small>19</small>Un farero viejo guiña la luz a ocho barcos, pide más whisky y se queja: ¡qué niebla tan exótica!</p>
+    <p style="font-size: 16px"><small>16</small>Un farero viejo guiña la luz a ocho barcos, pide más whisky y se queja: ¡qué niebla tan exótica!</p>
+    <p style="font-size: 12px"><small>12</small>Un farero viejo guiña la luz a ocho barcos, pide más whisky y se queja: ¡qué niebla tan exótica!</p>
+    <p style="font-size: 9px"><small>9</small>Un farero viejo guiña la luz a ocho barcos, pide más whisky y se queja: ¡qué niebla tan exótica!</p>
+  </div>
+</section>
+
+<section class="hoja">
+  <div class="probador">
+    <h2>Pruébelo con sus palabras</h2>
+    <form class="mandos" id="mandos">
+      <label>Texto<input type="text" name="texto" value="Niebla en el espigón" maxlength="80"></label>
+      <label>Letra<select name="letra"><option value="Georgia, serif">Georgia</option><option value="Helvetica, Arial, sans-serif">Helvetica</option><option value="Verdana, sans-serif">Verdana</option><option value="Menlo, monospace">Menlo</option></select></label>
+      <label>Cuerpo<input type="range" name="cuerpo" min="16" max="160" value="96"></label>
+      <label>Separación<input type="range" name="separa" min="-8" max="30" value="-2"></label>
+      <div class="casillas"><label><input type="checkbox" name="gruesa">Gruesa</label><label><input type="checkbox" name="cursiva">Cursiva</label><label><input type="checkbox" name="raya">Subrayada</label></div>
+    </form>
+    <p id="prueba" dir="auto">Niebla en el espigón</p>
+  </div>
+</section>
+<p class="fin">Página de muestra de <a href="inicio.html">Faro</a>. Las traducciones dicen todas lo mismo; los renglones del farero son inventados.</p>
+
+<script>
+(function () {
+  const f = document.getElementById('mandos').elements, p = document.getElementById('prueba');
+  function aplicar() {
+    p.textContent = f.texto.value || 'Escriba algo';
+    Object.assign(p.style, {
+      fontFamily: f.letra.value, fontSize: `clamp(16px, ${f.cuerpo.value / 10}vw, ${f.cuerpo.value}px)`, letterSpacing: f.separa.value / 100 + 'em',
+      fontWeight: f.gruesa.checked ? '700' : '400', fontStyle: f.cursiva.checked ? 'italic' : 'normal', textDecoration: f.raya.checked ? 'underline' : 'none',
+    });
+  }
+  document.getElementById('mandos').addEventListener('input', aplicar);
+  document.getElementById('mandos').addEventListener('submit', (ev) => ev.preventDefault());
+  aplicar();
+})();
+</script>
+</body>
+</html>

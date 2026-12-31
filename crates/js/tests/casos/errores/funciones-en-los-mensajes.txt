@@ -1,0 +1,38 @@
+{ (function () { 1; 2; 3; })().x(); } → TypeError: Cannot read properties of undefined (reading 'x')
+{ (function () { })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (() => { 1; 2; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (() => 1)()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function* () { 1; 2; })()(); } → TypeError: (intermediate value)(intermediate value)(intermediate value)(...) is not a function
+{ (function* () { })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (async () => { 1; 2; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (async function () { })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (async function* () { 1; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (function () { 'use strict'; 1; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (function () { function g() { } 1; })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { var a; })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { var a = 1, b = 2; })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { let a = 1; const b = 2; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (function () { if (1) { 2; 3; } })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function (a = 1) { 2; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (function ({ a }) { 2; })({})(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (function (...a) { 2; })({})(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ [function () { 1; 2; }](); } → TypeError: [(intermediate value)(intermediate value)] is not a function
+{ (function () { 1; 2; }).x(); } → TypeError: (intermediate value)(intermediate value).x is not a function
+{ (function () { ; ; })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { class A { } })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { return 1; 2; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (function () { for (; 0;) { 1; } })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (() => { })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { {} })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { let a; })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { a: 1; })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { try { } catch { } })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { switch (1) { } })()(); } → TypeError: (intermediate value)(...) is not a function
+{ ({ m() { 1; 2; } }).m()(); } → TypeError: {(intermediate value)}.m(...) is not a function
+{ ({ m: function () { 1; 2; } }).x(); } → TypeError: {(intermediate value)}.x is not a function
+{ ((a, b) => { 1; 2; }).x(); } → TypeError: (intermediate value)(intermediate value).x is not a function
+{ (async () => 5)()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { arguments; 1; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (function f() { f; 1; })()(); } → TypeError: (intermediate value)(intermediate value)(...) is not a function
+{ (function () { var { a } = o; })()(); } → TypeError: (intermediate value)(...) is not a function
+{ (function () { var a; var b = 1; let c, d; })()(); } → TypeError: (intermediate value)(intermediate value)(intermediate value)(...) is not a function

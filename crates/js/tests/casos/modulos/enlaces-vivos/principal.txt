@@ -1,0 +1,16 @@
+0 0
+1 1 1
+5
+TypeError Assignment to constant variable.
+TypeError Assignment to constant variable.
+TypeError Cannot assign to property 'count' of [object Module]
+TypeError Cannot assign to property 'nueva' of [object Module]
+TypeError Cannot delete property 'count' of [object Module]
+TypeError Assignment to constant variable.
+TypeError Assignment to constant variable.
+TypeError Assignment to constant variable.
+TypeError Assignment to constant variable.
+2 number true 2 { count: 2 } [ 2 ] 2
+tapa
+2 2 undefined undefined undefined undefined undefined
+2 2 true

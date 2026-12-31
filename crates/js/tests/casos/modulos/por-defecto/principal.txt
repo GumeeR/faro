@@ -1,0 +1,8 @@
+elevada number
+hola saluda Cosa Cosa { a: 1, b: 2 } true default anónima default flecha default default
+antes antes [Module: null prototype] {
+  cambia: [Function: cambia],
+  default: 'antes',
+  viva: 'después'
+}
+antes [ 'default' ]

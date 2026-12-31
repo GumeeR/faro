@@ -1,0 +1,10 @@
+— ++ en su propia línea se aplica a lo siguiente
+1 2
+— -- en su propia línea
+1 0
+— i + + + j, i++ + j
+3 1 3 2 5 3
+— un salto dentro del prefijo no importa
+6 6
+— en una expresión que continúa, es error
+SyntaxError no lanza: 1

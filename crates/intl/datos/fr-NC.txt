@@ -1,0 +1,4 @@
+[place]
+clock	H
+plural	fr
+region	NC

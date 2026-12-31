@@ -1,0 +1,4 @@
+# Transiciones en las que Faro no contesta lo mismo que Chromium, y por qué.
+# estilos por los que pasa<TAB>motivo
+position: static => position: relative; transition: position 1s allow-discrete, all 2s	para `position` vale lo último que la nombra, que es `all` y no admite cambios de golpe (CSS Transitions 1 §2.1)
+--libre: 0 => transition: --libre 1s linear allow-discrete	hace una transición de una variable a no tener valor

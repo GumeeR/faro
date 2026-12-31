@@ -1,0 +1,27 @@
+({ [({ a } = u)]: 1 }) → TypeError: Cannot read properties of undefined (reading 'a')
+({ [({ a: b } = null)]: 1 }) → TypeError: Cannot read properties of null (reading 'a')
+({ [({} = null)]: 1 }) → TypeError: Cannot read properties of null
+({ [({ ...a } = null)]: 1 }) → TypeError: Cannot read properties of null
+({ [({ a: { b } } = {})]: 1 }) → TypeError: Cannot read properties of undefined (reading 'b')
+({ [({ a: { b } = null } = {})]: 1 }) → TypeError: Cannot read properties of null (reading 'b')
+({ [([a] = 5)]: 1 }) → TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))
+({ [({ a: [b] } = {})]: 1 }) → TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+({ [([a] = [], [{ a }] = [])]: 1 }) → TypeError: Cannot read properties of undefined (reading 'a')
+class { [({ a } = u)] = 1; } → TypeError: Cannot read properties of undefined (reading 'a')
+class { static [({ a } = u)]() { } } → TypeError: Cannot read properties of undefined (reading 'a')
+{ let { [({ a } = u)]: z } = {}; } → TypeError: Cannot read properties of undefined (reading 'a')
+{ ({ [({ a } = u)]: b } = {}); } → TypeError: Cannot read properties of undefined (reading 'a')
+{ ({ [(() => { ({ a } = u); })()]: b } = {}); } → TypeError: Cannot destructure property 'a' of 'u' as it is undefined.
+{ ({ [(({ a }) => { })()]: b } = {}); } → TypeError: Cannot destructure property 'a' of 'undefined' as it is undefined.
+{ ({ [(function () { let { a } = u; })()]: b } = {}); } → TypeError: Cannot destructure property 'a' of 'u' as it is undefined.
+({ x: ({ a } = u) }) → TypeError: Cannot destructure property 'a' of 'u' as it is undefined.
+({ get [({ a } = u)]() { } }) → TypeError: Cannot read properties of undefined (reading 'a')
+o[({ a } = u)] → TypeError: Cannot destructure property 'a' of 'u' as it is undefined.
+`${({ a } = u)}` → TypeError: Cannot destructure property 'a' of 'u' as it is undefined.
+({ [({ a: { b } } = u)]: 1 }) → TypeError: Cannot read properties of undefined (reading 'a')
+({ [({ a: { b } = {} } = u)]: 1 }) → TypeError: Cannot read properties of undefined (reading 'a')
+({ [({ a: o.x } = u)]: 1 }) → TypeError: Cannot read properties of undefined (reading 'a')
+({ [({ [a]: b } = u)]: 1 }) → TypeError: Cannot read properties of undefined
+({ [({ 1: b } = u)]: 1 }) → TypeError: Cannot read properties of undefined (reading '1')
+({ [({ a = 1 } = u)]: 1 }) → TypeError: Cannot read properties of undefined (reading 'a')
+({ [({ a: b = 1 } = null)]: 1 }) → TypeError: Cannot read properties of null (reading 'a')
