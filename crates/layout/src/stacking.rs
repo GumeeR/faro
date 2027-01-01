@@ -6,6 +6,7 @@
 use faro_base::hash::HashMap;
 
 use faro_base::Lu;
+use faro_css::Stirring;
 use faro_css::values::{AutoOr, Contain, PositionScheme, TransformStyle};
 
 use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree};
@@ -315,9 +316,10 @@ pub fn creates_stacking_context(tree: &LayoutTree, id: BoxId) -> bool {
     positioned || has_group_effect(b) || has_plane_effect(b)
 }
 
-/// Efectos que se aplican al resultado de pintar toda la rama. Valen también para las cajas en línea.
+/// Efectos que se aplican al resultado de pintar toda la rama, o que se están animando. Valen también para las cajas en línea.
 fn has_group_effect(b: &LayoutBox) -> bool {
-    !matches!(b.kind, BoxKind::Text(_) | BoxKind::LineBreak | BoxKind::WordBreak) && b.style.makes_group()
+    !matches!(b.kind, BoxKind::Text(_) | BoxKind::LineBreak | BoxKind::WordBreak)
+        && (b.style.makes_group() || b.style.stirring().has(Stirring::CONTEXT))
 }
 
 /// Transformaciones y contención, que solo afectan a las cajas con rectángulo propio.

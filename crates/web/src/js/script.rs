@@ -103,6 +103,8 @@ pub(crate) struct Loader {
     /// Los guiones en marcha, unos dentro de otros: `document.currentScript`.
     running: Vec<Option<NodeId>>,
     is_pumping: bool,
+    /// Se ha dejado a medias para que se pueda dibujar.
+    is_cut: bool,
     has_loaded: bool,
     /// Lo ha abierto un guion con `document.open`: no se acaba hasta que llame a `close`.
     is_open: bool,
@@ -127,6 +129,7 @@ impl Loader {
             state: ReadyState::Loading,
             running: Vec::new(),
             is_pumping: false,
+            is_cut: false,
             has_loaded: false,
             is_open: false,
         }
@@ -144,6 +147,11 @@ impl Loader {
 
     pub fn is_done(&self) -> bool {
         self.has_loaded
+    }
+
+    /// Puede seguir ya, sin que llegue nada más.
+    pub fn is_cut(&self) -> bool {
+        self.is_cut
     }
 }
 
@@ -366,14 +374,18 @@ fn take_ready(world: &World, node: NodeId) -> Option<Pending> {
     if is_ready { loader.scripts.remove(&node) } else { None }
 }
 
-/// Hace avanzar la carga todo lo que se pueda sin esperar.
+/// Hace avanzar la carga todo lo que se pueda sin esperar, o hasta que toque dibujar.
 pub(crate) fn pump(ctx: &mut Context) {
     let world = world(ctx);
     if std::mem::replace(&mut world.loader.borrow_mut().is_pumping, true) {
         return;
     }
-    while advance(ctx, &world) {}
-    world.loader.borrow_mut().is_pumping = false;
+    let mut is_cut = false;
+    while !is_cut && advance(ctx, &world) {
+        is_cut = world.shift().is_over(|| true);
+    }
+    let mut loader = world.loader.borrow_mut();
+    (loader.is_pumping, loader.is_cut) = (false, is_cut);
 }
 
 /// Da un paso. Devuelve si puede haber otro.
@@ -568,7 +580,8 @@ fn advance_ending(ctx: &mut Context, world: &Rc<World>) -> bool {
     // Las imágenes no se piden hasta saber cuáles hacen falta.
     world.core.borrow_mut().update_layout();
     let has_loading_frames = world.place.tree.has_loading_children(&world.place.frame);
-    if has_loading_frames || world.core.borrow().is_loading() || !world.tasks.borrow().is_empty() {
+    let is_waiting = world.core.borrow().is_loading() || world.owes_arrivals() || !world.tasks.borrow().is_empty();
+    if has_loading_frames || is_waiting {
         return false;
     }
     set_state(ctx, world, ReadyState::Complete);

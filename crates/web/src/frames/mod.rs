@@ -12,6 +12,7 @@ mod input;
 mod open;
 mod paint;
 mod policy;
+mod shift;
 mod trips;
 mod wheel;
 mod worker;
@@ -40,6 +41,7 @@ use crate::page::Options;
 use crate::workers::{Handle, Inside, Mail};
 pub(crate) use open::{Fresh, How, open};
 pub(crate) use policy::{Sandbox, may_open};
+pub(crate) use shift::Shift;
 pub(crate) use trips::Request;
 pub(crate) use worker::WorkerSetup;
 
@@ -64,6 +66,8 @@ const MAX_CONSOLE: usize = 16 << 20;
 pub(crate) struct Pulse {
     /// Llamadas unas dentro de otras: las microtareas esperan a que no quede ninguna.
     pub depth: Cell<u32>,
+    /// Cuántas veces se ha entrado en la página.
+    pub turn: Cell<u64>,
     /// Cuándo se le dio el control.
     pub since: Cell<Option<Instant>>,
     /// Lo que hay que hacer cuando acaben las microtareas.
@@ -168,6 +172,8 @@ pub(crate) struct Tree {
     pub now: Cell<Duration>,
     /// Cada cuánto refresca la pantalla y cuándo lo hizo la última vez. Sin decirlo, sesenta por segundo desde que se pidan.
     pub refresh: Cell<Option<(Duration, Duration)>>,
+    /// Lo que puede trabajar la página antes de que toque dibujarla.
+    pub shift: Shift,
     sender: Sender<(u64, Arrival)>,
     receiver: Receiver<(u64, Arrival)>,
     /// Los documentos que se han pedido, por el número con el que llegarán.
@@ -244,6 +250,7 @@ impl Tree {
             last_frame: Cell::new(0),
             now: Cell::default(),
             refresh: Cell::default(),
+            shift: Shift::default(),
             sender,
             receiver,
             trips: RefCell::default(),
@@ -499,6 +506,9 @@ impl Tree {
     /// Atiende lo que haya llegado y lo que toque a esta hora, en todos los marcos.
     pub fn advance(self: &Rc<Tree>, now: Duration) {
         self.now.set(now);
+        if self.options.borrow().is_live {
+            self.shift.begin(self.until_picture());
+        }
         // Un marco que se abre puede traer otros, que a veces contestan en el momento.
         for _ in 0..4 {
             self.receive_mail();
@@ -507,33 +517,73 @@ impl Tree {
             self.tell_focus();
             self.stride();
             self.land();
-            for frame in self.all() {
-                self.advance_frame(&frame);
-            }
-            if self.landed.borrow().is_empty() {
+            self.advance_frames();
+            if self.landed.borrow().is_empty() || self.shift.is_cut() {
                 break;
             }
         }
         self.say_goodbye();
+        self.shift.end();
     }
 
-    fn advance_frame(self: &Rc<Tree>, frame: &Rc<Frame>) {
-        if !frame.is_alive.get() {
-            return;
+    /// Lo que falta para que toque dibujar. Un `Worker` no dibuja nunca, y una página que no se ve, tampoco: se la atiende de tarde en tarde, y a trozos
+    /// tardaría mucho más en cargar.
+    fn until_picture(&self) -> Option<Duration> {
+        if self.inside.is_some() || self.is_hidden.get() {
+            return None;
         }
-        self.fit(frame);
-        let Some(living) = frame.living.borrow().clone() else { return };
-        self.enter(&living, |ctx, world| {
-            let now = self.now.get().saturating_sub(world.place.opened);
-            world.set_time(now, self.options.borrow().is_live);
-            let answers = {
-                let mut core = world.core.borrow_mut();
-                core.images.now = now;
-                core.receive()
-            };
-            for (id, arrival) in answers {
-                world.arrive(ctx, id, arrival);
+        let now = self.now.get();
+        // Aunque nadie haya pedido un fotograma, lo que se haga cambiará la página.
+        let refresh = self.refresh.get().map_or(now + js::FRAME, |(every, last)| js::Grid::new(every, last).after(now));
+        let frame = |frame: &Rc<Frame>| {
+            let living = frame.living.borrow().clone()?;
+            Some(living.world.next_frame()? + living.world.place.opened)
+        };
+        let first = self.all().iter().filter_map(frame).min();
+        Some(first.map_or(refresh, |at| at.min(refresh)).saturating_sub(now))
+    }
+
+    /// Atiende a cada documento. Si no da tiempo a todos, la próxima vez se empieza por el que se ha quedado sin turno: si no, uno que no para dejaría a los
+    /// demás esperando siempre.
+    fn advance_frames(self: &Rc<Tree>) {
+        let (frames, next) = (self.all(), self.shift.take_next());
+        let first = frames.iter().position(|frame| frame.id == next).unwrap_or(0);
+        for i in first..first + frames.len() {
+            let frame = &frames[i % frames.len()];
+            if frame.is_alive.get() {
+                self.fit(frame);
             }
+            if !self.shift.is_cut() {
+                self.work(frame);
+                if self.shift.is_cut() {
+                    self.shift.leave(frames[(i + 1) % frames.len()].id);
+                }
+            }
+            if first == 0 {
+                self.prepare(frame);
+            }
+        }
+        if first != 0 {
+            // Lo de dibujar va siempre en el mismo orden: cada uno, después del que lo contiene.
+            frames.iter().for_each(|frame| self.prepare(frame));
+        }
+    }
+
+    /// Hace algo en un documento, si sigue ahí, con su reloj en hora.
+    fn attend(self: &Rc<Tree>, frame: &Rc<Frame>, work: impl FnOnce(&mut Context, &Rc<World>, Duration)) {
+        let Some(living) = frame.living.borrow().clone().filter(|_| frame.is_alive.get()) else { return };
+        self.enter(&living, |ctx, world| {
+            let now = (self.now.get() + self.shift.elapsed()).saturating_sub(world.place.opened);
+            world.set_time(now, self.options.borrow().is_live);
+            world.core.borrow_mut().images.now = now;
+            work(ctx, world, now);
+        });
+    }
+
+    /// Hace lo que un documento tiene pendiente. De cada clase de cosa, al menos una, aunque ya no quede tiempo: así ninguna deja a otra sin turno.
+    fn work(self: &Rc<Tree>, frame: &Rc<Frame>) {
+        self.attend(frame, |ctx, world, now| {
+            world.take_answers(ctx);
             js::tell_news(ctx, world);
             js::tell_media(ctx, world);
             js::pump(ctx);
@@ -542,23 +592,37 @@ impl Tree {
             js::finish_sheets(ctx);
             js::finish_images(ctx);
             js::finish_fonts(ctx);
-            js::pump(ctx);
+            if !self.shift.is_cut() {
+                js::pump(ctx);
+            }
             ctx.release_unused_code();
+        });
+    }
+
+    /// Lo que va antes de dibujar un documento: su fotograma, si toca, y poner las cajas en su sitio.
+    fn prepare(self: &Rc<Tree>, frame: &Rc<Frame>) {
+        self.attend(frame, |ctx, world, now| {
             let is_frame = world.is_frame_due();
             if is_frame {
                 world.start_frame();
                 world.run_frame(ctx);
             }
-            world.run_tasks(ctx);
+            if !self.shift.is_cut() {
+                world.run_tasks(ctx);
+            }
             // Al colocar las cajas se descubre qué más hace falta: imágenes de fondo, fuentes…
             world.core.borrow_mut().update_layout();
             if is_frame {
                 js::get_ready(ctx);
             }
-            js::pump(ctx);
+            if !self.shift.is_cut() {
+                js::pump(ctx);
+            }
             world.collect_nodes(now);
         });
-        self.start_lazy(frame);
+        if frame.is_alive.get() {
+            self.start_lazy(frame);
+        }
     }
 
     /// Cuenta a los documentos que se han cerrado que ya no están.

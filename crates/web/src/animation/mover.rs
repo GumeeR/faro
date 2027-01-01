@@ -7,6 +7,7 @@ use faro_css::values::{AnimationFillMode, AnimationPlayState, Display, Easing};
 use faro_css::{AnimatedValues, ComputedStyle};
 use faro_style::{Cause, Imposed, Moment, Mover};
 
+use super::score::MOVES;
 use super::timing::milliseconds;
 use super::{Animation, Animations, Frames, Owner, Place, Timing};
 
@@ -30,6 +31,9 @@ impl Mover for Animations {
                 self.forget_rules(&place);
             }
             self.follow_rules(moment, &place);
+        }
+        if self.can_share {
+            self.note_sharing(moment, &place);
         }
         let mut animations = self.sample(moment, &place);
         if is_change {
@@ -126,6 +130,19 @@ impl Animations {
         }
     }
 
+    /// Mira lo que cambia para quien mueva un elemento sin la página.
+    fn note_sharing(&mut self, moment: &Moment<'_>, place: &Place) {
+        let Some(track) = self.tracks.get_mut(place) else { return };
+        if moment.is_base_new {
+            track.is_overruled = None;
+            self.is_outdated |= self.carried.get(place).is_some_and(|score| !score.suits(moment.base));
+        }
+        // Las transiciones mandan más que cualquier regla.
+        if track.is_overruled.is_none() && !(track.rules.is_empty() && track.scripts.is_empty()) {
+            track.is_overruled = Some(moment.insists_on(&MOVES));
+        }
+    }
+
     /// Los valores de las animaciones de un elemento, de la que menos manda a la que más.
     fn sample(&mut self, moment: &Moment<'_>, place: &Place) -> AnimatedValues {
         let mut out = AnimatedValues::new();
@@ -133,13 +150,21 @@ impl Animations {
         for id in track.rules.iter().chain(&track.scripts) {
             let Some(animation) = self.all.get_mut(id) else { continue };
             let progress = animation.moment(self.now).progress;
-            animation.applied = progress;
+            (animation.applied, animation.stirs) = (progress, animation.is_relevant(self.now));
             let Some(frames) = &animation.frames else { continue };
             if moment.is_base_new || animation.timeline.is_none() {
-                animation.timeline = Some(moment.timeline(&frames.list, &frames.easing));
+                let new = moment.timeline(&frames.list, &frames.easing);
+                // Si sale la misma, quien la esté moviendo no se tiene que enterar.
+                if animation.timeline.as_ref().is_none_or(|old| **old != new) {
+                    animation.timeline = Some(Arc::new(new));
+                }
             }
-            if let (Some(progress), Some(timeline), false) = (progress, &animation.timeline, animation.is_replaced) {
+            let Some(timeline) = animation.timeline.as_ref().filter(|_| !animation.is_replaced) else { continue };
+            if let Some(progress) = progress {
                 timeline.sample(progress, moment.base, animation.composition, &mut out);
+            }
+            if animation.stirs {
+                out.stir(timeline.stirring());
             }
         }
         out
@@ -219,9 +244,13 @@ impl Animations {
         self.set_clocks(place);
         let Some(track) = self.tracks.get(place) else { return out };
         track.transitions.sample(self.now / 1000.0, &mut out);
-        for id in track.moving.values() {
-            if let Some(animation) = self.all.get_mut(id) {
-                animation.applied = animation.moment(self.now).progress;
+        for transition in track.transitions.iter() {
+            let id = track.moving.get(transition.name());
+            let Some(animation) = id.and_then(|id| self.all.get_mut(id)) else { continue };
+            (animation.applied, animation.stirs) =
+                (animation.moment(self.now).progress, animation.is_relevant(self.now));
+            if animation.stirs {
+                out.stir(transition.stirring());
             }
         }
         out

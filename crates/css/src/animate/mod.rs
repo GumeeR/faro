@@ -19,8 +19,12 @@ pub use transition::{Transition, Transitions};
 use std::borrow::Cow;
 use std::sync::Arc;
 
+use faro_base::Size;
+
 use crate::properties::{ComputedStyle, LonghandId, PropertyValue};
-use crate::values::{AnimationComposition, Blend, ContentVisibility, Display, ToCss, Visibility};
+use crate::values::{
+    AnimationComposition, Blend, ContentVisibility, Display, Matrix4, ToCss, Visibility, combined_matrix,
+};
 use crate::variables::RegisteredProperty;
 
 /// Valores calculados que las animaciones, o las transiciones, imponen a un elemento en un momento dado.
@@ -31,17 +35,58 @@ pub struct AnimatedValues {
     /// Lo que valdrían, con la letra el doble de grande, los que se miden en `em`; y cuánto mide la letra con la que valen lo que dice
     /// `longhands`.
     larger: Vec<(LonghandId, PropertyValue, f32)>,
+    stirring: Stirring,
+}
+
+/// Lo que una animación le hace a un elemento por estar en marcha o a punto de empezar, valga lo que valga en ese instante: es como si lo que
+/// cambia estuviera en `will-change` (Web Animations 1, «Side effects of animation»). Si dependiera del valor, lo que tiene alrededor cambiaría de
+/// orden cada vez que pasa por el reposo.
+///
+/// Como en Chromium, solo cuentan `opacity`, los filtros, `clip-path` y lo que transforma: animar `mask-image` o `perspective` sin moverlas del
+/// reposo no hace nada.
+/// También se apilan aparte las cajas en línea que dicen transformarse, aunque no se transformen, y animar un filtro no basta para contener lo fijo.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Stirring(u8);
+
+impl Stirring {
+    /// Nada.
+    pub const NONE: Stirring = Stirring(0);
+    /// Es un contexto de apilamiento.
+    pub const CONTEXT: Stirring = Stirring(1);
+    /// Contiene lo fijo que lleve dentro, si es una caja que se pueda transformar.
+    pub const CONTAINER: Stirring = Stirring(2);
+
+    /// Lo que hace animar una propiedad física.
+    fn of(id: LonghandId) -> Stirring {
+        use LonghandId as Id;
+        match id {
+            Id::Opacity | Id::Filter | Id::BackdropFilter | Id::ClipPath => Stirring::CONTEXT,
+            Id::Transform | Id::Translate | Id::Rotate | Id::Scale => Stirring::CONTEXT.and(Stirring::CONTAINER),
+            _ => Stirring::NONE,
+        }
+    }
+
+    /// Lo de los dos.
+    #[must_use]
+    pub const fn and(self, other: Stirring) -> Stirring {
+        Stirring(self.0 | other.0)
+    }
+
+    /// Verdadero si hace alguna de esas cosas.
+    pub const fn has(self, any: Stirring) -> bool {
+        self.0 & any.0 != 0
+    }
 }
 
 impl AnimatedValues {
     /// Ninguno.
     pub const fn new() -> AnimatedValues {
-        AnimatedValues { longhands: Vec::new(), variables: Vec::new(), larger: Vec::new() }
+        AnimatedValues { longhands: Vec::new(), variables: Vec::new(), larger: Vec::new(), stirring: Stirring::NONE }
     }
 
-    /// Verdadero si no hay ninguno.
+    /// Verdadero si no hay ninguno, ni le hacen nada al elemento por estar en marcha.
     pub fn is_empty(&self) -> bool {
-        self.longhands.is_empty() && self.variables.is_empty()
+        self.longhands.is_empty() && self.variables.is_empty() && self.stirring == Stirring::NONE
     }
 
     /// Fija el valor de una propiedad física, que debe ser uno calculado: de [`ComputedStyle::value`] o de [`interpolate`].
@@ -51,6 +96,15 @@ impl AnimatedValues {
             Some((_, old)) => *old = value,
             None => self.longhands.push((id, value)),
         }
+    }
+
+    /// Apunta lo que le hace al elemento una animación en marcha o a punto de empezar.
+    pub fn stir(&mut self, stirring: Stirring) {
+        self.stirring = self.stirring.and(stirring);
+    }
+
+    pub(crate) fn stirring(&self) -> Stirring {
+        self.stirring
     }
 
     fn set_variable(&mut self, name: &Arc<str>, value: Arc<str>) {
@@ -70,6 +124,36 @@ impl AnimatedValues {
         self.larger.retain(|(id, ..)| !others.longhands.iter().any(|(other, _)| other == id));
         self.longhands.retain(|(id, _)| !others.longhands.iter().any(|(other, _)| other == id));
         self.variables.retain(|(name, _)| !others.variables.iter().any(|(other, _)| other == name));
+    }
+
+    /// Añade lo que dicen otros. Lo que digan los dos, como ellos.
+    pub fn join(&mut self, others: AnimatedValues) {
+        others.longhands.into_iter().for_each(|(id, value)| self.set(id, value));
+        others.variables.into_iter().for_each(|(name, value)| self.set_variable(&name, value));
+        self.larger.extend(others.larger);
+        self.stir(others.stirring);
+    }
+
+    /// La transformación de un elemento con esto impuesto, sin el origen. `base` es su estilo sin nada animado y a su tamaño natural, y `reference`, la
+    /// caja de la que se sacan los porcentajes.
+    pub fn matrix_over(&self, base: &ComputedStyle, reference: Size) -> Matrix4 {
+        fn pick<'a, T: 'static>(values: &'a AnimatedValues, id: LonghandId, own: &'a T) -> &'a T {
+            let found = values.longhands.iter().find(|(known, _)| *known == id);
+            found.and_then(|(_, value)| value.get()).unwrap_or(own)
+        }
+        combined_matrix(
+            pick(self, LonghandId::Translate, base.translate()),
+            pick(self, LonghandId::Rotate, base.rotate()),
+            pick(self, LonghandId::Scale, base.scale()),
+            pick(self, LonghandId::Transform, base.transform()),
+            reference,
+        )
+    }
+
+    /// Lo opaco que es un elemento con esto impuesto.
+    pub fn opacity_over(&self, base: &ComputedStyle) -> f32 {
+        let found = self.longhands.iter().find(|(id, _)| *id == LonghandId::Opacity);
+        found.and_then(|(_, value)| value.get()).copied().unwrap_or(*base.opacity())
     }
 
     /// Las propiedades que toca.
@@ -189,6 +273,13 @@ impl Animated {
                 | Id::WillChange
         );
         (!governs && !is_fixed).then_some(Animated::Longhand(id))
+    }
+
+    fn stirring(&self) -> Stirring {
+        match self {
+            Animated::Longhand(id) => Stirring::of(*id),
+            Animated::Variable(..) => Stirring::NONE,
+        }
     }
 
     fn name(&self) -> &str {

@@ -50,7 +50,7 @@ use faro_dom::Document;
 use faro_font::FontContext;
 
 pub use again::{Changes, layout_changes};
-pub use build::list_rows;
+pub use build::{list_rows, overflow_source};
 pub use fonts::{font_request, unit_metrics};
 pub use grid::TrackList;
 pub use inline::TextMemory;

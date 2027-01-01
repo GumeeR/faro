@@ -86,7 +86,7 @@ impl Timing {
     }
 
     /// Los instantes en los que empieza y acaba de estar en marcha.
-    fn bounds(&self) -> (f64, f64) {
+    pub(super) fn bounds(&self) -> (f64, f64) {
         let end = self.end();
         (self.delay.min(end).max(0.0), (self.delay + self.active_duration()).min(end).max(0.0))
     }

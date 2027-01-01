@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclaje.js"></script>
+<body>
+<script>
+// Si algo entre el ancla y la caja cambia de medidas, de sitio o de forma de colocarse, no se ajusta nada.
+const a = '<div class=f id=a></div>', dentro = a + `<div id=m><div id=n><div id=o>${filas(20)}</div></div></div>`;
+const cambios = ['position: relative', 'width: 250px', 'min-width: 20px', 'max-width: 290px', 'height: 1200px', 'min-height: 20px', 'max-height: 5000px', 'margin-top: 10px', 'margin-right: 10px', 'margin-bottom: 10px', 'margin-left: 10px',
+  'padding-top: 10px', 'padding-right: 10px', 'padding-bottom: 10px', 'padding-left: 10px', 'top: 10px', 'right: 10px', 'bottom: 10px', 'left: 10px', 'transform: translateX(1px)', 'translate: 1px', 'rotate: 360deg', 'scale: 1', 'perspective: 90px', 'perspective-origin: 0 0', 'transform-style: preserve-3d', 'transform-origin: 0 0', 'transform-box: content-box', 'backface-visibility: hidden',
+  'border-top: 10px solid', 'border: 0 solid', 'display: flow-root', 'display: flex; flex-direction: column', 'overflow: hidden', 'overflow: auto', 'font-size: 20px', 'line-height: 30px', 'color: red', 'opacity: .5', 'will-change: transform', 'contain: layout', 'box-sizing: border-box', 'z-index: 3',
+  'inset-block: 3px', 'margin-block: 10px', 'inline-size: 200px', 'filter: blur(1px)', 'float: left', 'position: absolute; width: 300px', 'position: sticky', 'top: auto', 'offset-path: none', 'clip-path: inset(0)', 'writing-mode: horizontal-tb', 'flex: 1', 'text-align: right'];
+const y = (css) => () => { $('a').style.height = '90px'; css(); };
+// En cada sitio, a la vez que crece lo de arriba. Después crece otra vez, para ver si se ha elegido otra ancla.
+for (const [quien, id] of [['la de en medio', 'n'], ['el ancla', 'x5'], ['la caja', 'c'], ['otra de encima', 'x2'], ['una de debajo', 'x9'], ['la de encima del todo', 'a']]) {
+  prueba(quien, () => { for (const c of cambios) caso(c, dentro, 300, alto('a', 60), y(estilo(id, c)), alto('a', 120)); });
+}
+prueba('a destiempo', () => {
+  caso('antes, mirando', dentro, 300, alto('a', 60), estilo('n', 'transform: translateX(1px)'), alto('a', 90), alto('a', 120));
+  caso('antes, sin que mueva nada', dentro, 300, alto('a', 60), estilo('n', 'width: 200px'), alto('a', 90), alto('a', 120));
+  caso('transform que mueve', dentro, 300, alto('a', 60), estilo('n', 'transform: translateY(20px)'), alto('a', 90), alto('a', 120), estilo('n', 'transform: none'), alto('a', 150));
+  caso('ida y vuelta', dentro, 300, alto('a', 60), () => { $('n').style.width = '200px'; $('n').style.width = ''; $('a').style.height = '90px'; });
+  caso('sin ancla todavía', dentro, 300, y(estilo('n', 'padding-top: 20px')), alto('a', 120));
+  caso('solo el relleno', dentro, 300, estilo('n', 'padding-top: 20px'), estilo('n', 'padding-top: 30px'), estilo('m', 'margin-top: 5px'), alto('a', 90));
+  caso('con una clase', `<style>.k #n { margin-top: 20px } .k #a { height: 90px }</style>` + dentro, 300, () => { $('m').parentNode.className += ' k'; }, () => { $('c').className = 'caja'; });
+  caso('unidades que cambian', `<style>#n { padding-top: 1em } .k #n { font-size: 30px }</style>` + dentro, 300, alto('a', 60), () => { $('c').className += ' k'; }, alto('a', 90));
+});
+prueba('cambios que no recolocan nada', () => {
+  const mira = (id, ...css) => css.map((c) => estilo(id, c));
+  for (const id of ['n', 'x5', 'c', 'x2']) {
+    caso('transform a otro, ' + id, dentro, 300, alto('a', 60), ...mira(id, 'transform: translateX(1px)', 'transform: translateX(2px)'), alto('a', 90), alto('a', 120), estilo(id, 'padding-top: 1px'), alto('a', 150));
+    caso('y a la vez, ' + id, dentro, 300, alto('a', 60), ...mira(id, 'transform: translateX(1px)'), y(estilo(id, 'transform: translateX(2px)')), alto('a', 120));
+    caso('top de una estática, ' + id, dentro, 300, alto('a', 60), ...mira(id, 'position: static', 'top: 1px'), alto('a', 90), alto('a', 120), estilo(id, 'color: red'), alto('a', 150), estilo(id, 'line-height: 21px'), alto('a', 90));
+    caso('top de una relativa, ' + id, dentro, 300, alto('a', 60), ...mira(id, 'position: relative', 'top: 1px', 'top: 2px'), alto('a', 90), alto('a', 120));
+    caso('perspectiva, ' + id, dentro, 300, alto('a', 60), ...mira(id, 'perspective: 90px', 'perspective: 80px'), alto('a', 90), alto('a', 120));
+  }
+  caso('top y se recoloca lo de dentro', dentro, 300, alto('a', 60), estilo('n', 'top: 1px'), alto('x9', 60), alto('a', 90), alto('a', 120));
+  caso('top y se recoloca entero', dentro, 300, alto('a', 60), estilo('n', 'top: 1px'), estilo('c', 'width: 280px'), alto('a', 90), alto('a', 120));
+  caso('top y crece lo de al lado', dentro, 300, alto('a', 60), estilo('n', 'top: 1px'), () => $('n').insertAdjacentHTML('beforebegin', '<div class=f></div>'), alto('a', 120));
+  caso('top y se desplaza', dentro, 300, alto('a', 60), estilo('n', 'top: 1px'), () => { $('c').scrollTop += 200; }, alto('a', 90), alto('a', 120));
+});
+prueba('recolocan o no', () => {
+  const abs = a + `<div style="position: relative; height: 2000px"><div id=n style="position: absolute; width: 90px"><div id=o>${filas(20)}</div></div></div>`;
+  for (const [css, otro] of [['top: 1px', 'top: 2px'], ['bottom: 1px', 'bottom: 2px'], ['left: 1px', 'left: 2px'], ['right: 1px', 'right: 2px'], ['margin-top: 1px', 'margin-top: 2px'], ['transform: none', 'transform: scale(1)'], ['transform: scale(1)', 'transform: none'], ['transform: scale(1)', 'transform: scale(1); translate: 1px'],
+    ['transform: scale(1)', 'transform-origin: 1px 1px'], ['perspective: 9px', 'perspective: none'], ['will-change: transform', 'transform: scale(1)']]) {
+    const pasos = [estilo('n', css), alto('a', 60), estilo('n', otro), alto('a', 90), alto('a', 120)];
+    caso(`absoluta, ${css}, ${otro}`, abs, 300, ...pasos);
+    caso(`estática, ${css}, ${otro}`, dentro, 300, ...pasos);
+    caso(`relativa, ${css}, ${otro}`, dentro.replace('id=n', 'id=n style="position: relative"'), 300, ...pasos);
+    caso(`pegajosa, ${css}, ${otro}`, dentro.replace('id=n', 'id=n style="position: sticky"'), 300, ...pasos);
+  }
+});
+prueba('animaciones', () => {
+  const anima = (id, ...f) => { const x = $(id).animate(f, 1000); x.pause(); return (t) => () => { x.currentTime = t; getComputedStyle($(id)).transform; $('c').scrollTop; }; };
+  for (const [que, f] of [['transform', [{ transform: 'translateX(1px)' }, { transform: 'translateX(100px)' }]], ['opacity', [{ opacity: 0.1 }, { opacity: 0.9 }]], ['width', [{ width: '200px' }, { width: '290px' }]], ['top', [{ top: '1px' }, { top: '9px' }]]]) {
+    for (const id of ['n', 'x5', 'x2', 'x9']) {
+      let va; caso(`${que}, ${id}`, dentro, 300, alto('a', 60), () => { va = anima(id, ...f); }, alto('a', 90), alto('a', 120), () => va(200)(), alto('a', 90), alto('a', 60));
+    }
+  }
+});
+prueba('sale del flujo o vuelve', () => {
+  const con = (donde) => dentro.replace(donde, `<div id=h style="height: 40px"></div>${donde}`);
+  for (const [n, d] of [['encima', con('<div id=m>')], ['junto al ancla', con('<div class=f id=x6')], ['debajo', con('<div class=f id=x12')], ['dentro de otra', con('<div id=m>').replace('<div id=h', '<div><div id=h').replace('</div><div id=m>', '</div></div><div id=m>')]]) {
+    caso(n + ', fijo', d, 340, alto('a', 60), estilo('h', 'position: fixed; top: 0; width: 90px'), alto('a', 90), estilo('h', 'position: static'), alto('a', 120));
+    caso(n + ', absoluto', d, 340, alto('a', 60), estilo('h', 'position: absolute; width: 90px'), alto('a', 90), estilo('h', 'position: relative'), alto('a', 120));
+  }
+  caso('de fijo a absoluto', con('<div id=m>'), 340, estilo('h', 'position: fixed'), () => { $('h').style.position = 'absolute'; $('a').style.height = '90px'; }, alto('a', 120));
+  caso('en otra caja con barra', a + `<div style="height: 100px; overflow: auto"><div id=h style="height: 40px"></div>${filas(4, 'y')}</div>` + filas(20), 340, alto('a', 60), y(estilo('h', 'position: absolute')), y(estilo('h', 'position: static')), alto('a', 120));
+  caso('en una que recorta', a + `<div style="height: 100px; overflow: clip"><div id=h style="height: 40px"></div>${filas(4, 'y')}</div>` + filas(20), 340, alto('a', 60), y(estilo('h', 'position: absolute')), alto('a', 120));
+  caso('deja de verse', con('<div id=m>'), 340, alto('a', 60), estilo('h', 'display: none; position: fixed'), estilo('h', 'display: block'), estilo('h', 'display: none'), alto('a', 120));
+  for (const [n, f] of [['', alto('a', 90)], [' y mirando', () => $('c').scrollTop]]) {
+    caso('de una línea' + n, a + `<div style="height: 40px"><span id=h>hola</span></div>` + filas(20), 340, alto('a', 60), () => { $('h').style.position = 'absolute'; f(); }, alto('a', 120));
+  }
+  caso('nace fuera', dentro, 300, alto('a', 60), () => $('m').insertAdjacentHTML('beforebegin', '<div id=h style="position: fixed; height: 40px"></div>'), alto('a', 90));
+});
+</script>

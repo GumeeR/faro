@@ -96,7 +96,8 @@ pub mod values;
 pub mod variables;
 
 pub use animate::{
-    AnimatedValues, AnimationMoment, AnimationPhase, AnimationTiming, Timeline, Transition, Transitions, interpolate,
+    AnimatedValues, AnimationMoment, AnimationPhase, AnimationTiming, Stirring, Timeline, Transition, Transitions,
+    interpolate,
 };
 pub use cascade::{
     Highlight, Keyframe, Keyframes, Kin, Lineage, Relation, RuleSet, Sharing, SheetSource, StyleRequest, Stylist, Tree,

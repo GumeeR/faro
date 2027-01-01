@@ -22,7 +22,7 @@ use super::scrolls::{Hand, Scrolls};
 use super::target::{Kind, Target};
 use crate::core::Core;
 use crate::embedder::Embedder;
-use crate::frames::{Place, Pulse};
+use crate::frames::{Place, Pulse, Shift};
 use crate::input::Popup;
 use crate::live::Live;
 use crate::network::{Arrival, Order, Purpose};
@@ -37,28 +37,36 @@ const MANNERS: Duration = Duration::from_millis(500);
 /// Cada cuánto hay un fotograma.
 pub(crate) const FRAME: Duration = Duration::from_nanos(16_666_667);
 
+/// Cada cuánto miran los observadores lo que se mueve sin contar con la página.
+const GLANCE: Duration = Duration::from_millis(250);
+
 /// Las horas a las que refresca la pantalla: `phase + n · every`, en nanosegundos la primera.
 #[derive(Clone, Copy)]
-struct Grid {
+pub(crate) struct Grid {
     every: Duration,
     phase: i128,
 }
 
 impl Grid {
+    /// Cada cuánto refresca y cuándo lo hizo alguna vez.
+    pub fn new(every: Duration, last: Duration) -> Grid {
+        Grid { every, phase: last.as_nanos() as i128 }
+    }
+
     /// Lo que puede temblar la hora que da la ventana. Lo que llega un pelo antes que un refresco es de ese y no del anterior: si no, habría dos
     /// fotogramas seguidos, o la página se volvería a dormir para nada.
-    fn slack(self) -> Duration {
+    pub fn slack(self) -> Duration {
         self.every / 16
     }
 
     /// El último refresco que ya ha pasado a una hora.
-    fn at_or_before(self, at: Duration) -> Duration {
+    pub fn at_or_before(self, at: Duration) -> Duration {
         let (at, every) = (at.as_nanos() as i128, self.every.as_nanos() as i128);
         Duration::from_nanos((at - (at - self.phase).rem_euclid(every)).max(0) as u64)
     }
 
     /// El primero que viene después.
-    fn after(self, at: Duration) -> Duration {
+    pub fn after(self, at: Duration) -> Duration {
         let (at, every) = (at.as_nanos() as i128, self.every.as_nanos() as i128);
         Duration::from_nanos((at - (at - self.phase).rem_euclid(every) + every).max(0) as u64)
     }
@@ -143,6 +151,8 @@ pub(crate) struct World {
     pub(super) frame_callbacks: RefCell<BTreeMap<u32, Object>>,
     pub(super) tasks: RefCell<VecDeque<Task>>,
     pub(super) waiting: RefCell<HashMap<u64, Waiting>>,
+    /// Lo que ha llegado de la red y aún no se ha entregado.
+    arrived: RefCell<VecDeque<(u64, Arrival)>>,
     /// La hora de la página, desde que se abrió.
     pub now: Cell<Duration>,
     pub focused: Cell<Option<NodeId>>,
@@ -250,6 +260,7 @@ impl World {
             frame_callbacks: RefCell::default(),
             tasks: RefCell::default(),
             waiting: RefCell::default(),
+            arrived: RefCell::default(),
             observers: RefCell::default(),
             now: Cell::new(Duration::ZERO),
             focused: Cell::new(None),
@@ -295,6 +306,8 @@ impl World {
     /// Pone la hora. Con `is_live` sigue corriendo sola hasta la próxima vez.
     pub fn set_time(&self, now: Duration, is_live: bool) {
         self.now.set(now);
+        let grid = self.grid().unwrap_or(Grid::new(FRAME, self.last_frame.get()));
+        self.core.borrow().shared.clock.set(now, is_live, grid);
         self.clock.set(is_live.then(Instant::now));
     }
 
@@ -320,18 +333,29 @@ impl World {
 
     /// Todavía falta algo por llegar, o no se ha terminado de leer el documento.
     pub fn is_loading(&self) -> bool {
-        self.core.borrow().is_loading() || !self.loader.borrow().is_done()
+        self.core.borrow().is_loading() || self.owes_arrivals() || !self.loader.borrow().is_done()
+    }
+
+    /// Ha llegado algo que el documento espera y todavía no se le ha dado. Lo que pide un guion por su cuenta no cuenta.
+    pub(super) fn owes_arrivals(&self) -> bool {
+        let waiting = self.waiting.borrow();
+        let is_own = |(id, _): &(u64, Arrival)| waiting.get(id).is_some_and(|it| !matches!(it, Waiting::Call(_)));
+        self.arrived.borrow().iter().any(is_own)
     }
 
     /// Apunta que algo se ha movido de una vez, sin que lo haga la persona.
     pub fn scrolled(&self, node: NodeId) {
+        let is_back = self.core.borrow_mut().is_back(node);
         let mut scrolls = self.scrolls.borrow_mut();
-        scrolls.pass(node);
+        if !is_back {
+            scrolls.pass(node);
+        }
         scrolls.settle(node);
     }
 
     /// Apunta que la persona ha movido algo.
     pub fn carried(&self, node: NodeId) {
+        self.core.borrow_mut().is_back(node);
         self.scrolls.borrow_mut().carry(node);
     }
 
@@ -481,6 +505,7 @@ impl World {
         let depth = self.pulse.depth.get();
         if depth == 0 {
             self.pulse.since.set(Some(Instant::now()));
+            self.pulse.turn.set(self.pulse.turn.get() + 1);
         }
         self.pulse.depth.set(depth + 1);
         let result = work(ctx);
@@ -534,7 +559,12 @@ impl World {
     // ------------------------------------------------------------------ el paso del tiempo
 
     pub fn has_tasks(&self) -> bool {
-        !self.tasks.borrow().is_empty()
+        !self.tasks.borrow().is_empty() || !self.arrived.borrow().is_empty() || self.loader.borrow().is_cut()
+    }
+
+    /// Lo que se puede trabajar antes de que toque dibujar.
+    pub(super) fn shift(&self) -> &Shift {
+        &self.place.tree.shift
     }
 
     /// Hace lo que estaba pendiente. Lo que se añada mientras tanto también, hasta un límite: una tarea puede dejar siempre otra.
@@ -542,6 +572,9 @@ impl World {
         for _ in 0..1000 {
             let Some(task) = self.tasks.borrow_mut().pop_front() else { return };
             self.run(ctx, task);
+            if self.shift().is_over(|| !self.tasks.borrow().is_empty()) {
+                return;
+            }
         }
     }
 
@@ -581,6 +614,9 @@ impl World {
                 let next = (at + every).max(now);
                 let nesting = timer.nesting.saturating_add(1);
                 self.timers.borrow_mut().insert((next, id), Timer { nesting, ..timer });
+            }
+            if self.shift().is_over(|| self.next_timer().is_some_and(|at| at <= now)) {
+                return;
             }
         }
     }
@@ -623,9 +659,14 @@ impl World {
             return Some(soon);
         }
         // Lo que no acaba nunca puede estar más lejos de lo que cabe en una duración.
-        let step = self.core.borrow().next_step();
+        let (step, moves) = {
+            let core = self.core.borrow();
+            (core.next_step(), core.animations.carries_around())
+        };
+        // Lo que mueve otro puede entrar o salir de la vista sin que nadie lo diga: los observadores lo miran de vez en cuando.
+        let glance = (moves && self.watches_frames.get()).then(|| self.last_frame.get() + GLANCE);
         let step = step.and_then(|step| Duration::try_from_secs_f64(step.max(0.0) / 1000.0).ok());
-        let at = soon.max([step, self.scrolls.borrow().deadline()].into_iter().flatten().min()?);
+        let at = soon.max([step, glance, self.scrolls.borrow().deadline()].into_iter().flatten().min()?);
         Some(grid.map_or(at, |grid| grid.after(at.saturating_sub(Duration::from_nanos(1)))))
     }
 
@@ -638,7 +679,10 @@ impl World {
 
     /// Alguien quiere que se le llame antes de dibujar.
     fn wants_frame(&self) -> bool {
-        !self.frame_callbacks.borrow().is_empty() || self.scrolls.borrow().is_due() || self.observers_are_behind()
+        !self.frame_callbacks.borrow().is_empty()
+            || self.scrolls.borrow().is_due()
+            || self.core.borrow().owes_shifts()
+            || self.observers_are_behind()
     }
 
     /// Los observadores no han visto todavía cómo está ahora la página.
@@ -653,11 +697,24 @@ impl World {
     /// Da un paso en todo lo que se desplaza poco a poco. Devuelve lo que hay que contar: quién y qué.
     fn step_scrolls(&self, now: Duration) -> Vec<(NodeId, &'static str)> {
         let (mut core, mut scrolls) = (self.core.borrow_mut(), self.scrolls.borrow_mut());
+        for node in core.take_shifts() {
+            scrolls.pass(node);
+            // Si va de camino a otro sitio, aún no se ha acabado.
+            if !core.is_gliding(node) {
+                scrolls.settle(node);
+            }
+        }
         let (moved, arrived) = core.step_glides(now.as_secs_f64() * 1000.0);
-        moved.into_iter().for_each(|node| scrolls.pass(node));
+        for node in moved {
+            core.is_back(node);
+            scrolls.pass(node);
+        }
         arrived.into_iter().for_each(|node| scrolls.settle(node));
         let every = self.grid().map_or(FRAME, |grid| grid.every);
-        core.step_rides(now, every).into_iter().for_each(|node| scrolls.carry(node));
+        for node in core.step_rides(now, every) {
+            core.is_back(node);
+            scrolls.carry(node);
+        }
         scrolls.take(now, |node| core.is_riding(node))
     }
 
@@ -665,6 +722,7 @@ impl World {
     pub fn run_frame(&self, ctx: &mut Context) {
         let time = self.frame_time();
         let now = time.as_secs_f64() * 1000.0;
+        self.core.borrow_mut().begin_frame(now);
         for (node, kind) in self.step_scrolls(time) {
             let object = self.object(ctx, node);
             super::event::dispatch_simple(ctx, &object, kind, node == self.root(), false);
@@ -681,13 +739,22 @@ impl World {
                 self.call(ctx, &callback, &Value::Undefined, std::slice::from_ref(&time));
             }
         }
+        {
+            // Al acabar se ve si alguna caja con barra no está donde estaba por lo que se ha recolocado.
+            let mut core = self.core.borrow_mut();
+            if core.owes_shifts() {
+                core.update_layout();
+                core.settle_shifts();
+            }
+        }
         // Se apunta con las cajas puestas y antes de llamarlos: lo que cambien ellos pide otro fotograma.
         if self.watches_frames.get() {
             let mut core = self.core.borrow_mut();
-            core.update_layout();
+            core.settle_for_observers();
             self.seen_moves.set(Some(core.moves()));
         }
         self.run(ctx, |ctx| self.hook(ctx, "frame", &[]));
+        self.core.borrow_mut().end_frame();
     }
 
     /// Lo que haya dicho la preparación desde que había `lines` mensajes no es de la página, salvo que sea un fallo.
@@ -712,8 +779,21 @@ impl World {
         self.request(order, waiting)
     }
 
-    /// Entrega lo que ha llegado a quien lo espera.
-    pub fn arrive(&self, ctx: &mut Context, id: u64, arrival: Arrival) {
+    /// Recoge lo que ha llegado de la red y lo entrega en el mismo orden.
+    pub fn take_answers(&self, ctx: &mut Context) {
+        let answers = self.core.borrow_mut().receive();
+        self.arrived.borrow_mut().extend(answers);
+        loop {
+            let Some((id, arrival)) = self.arrived.borrow_mut().pop_front() else { return };
+            self.arrive(ctx, id, arrival);
+            if self.shift().is_over(|| !self.arrived.borrow().is_empty()) {
+                return;
+            }
+        }
+    }
+
+    /// Entrega algo a quien lo espera.
+    fn arrive(&self, ctx: &mut Context, id: u64, arrival: Arrival) {
         let caller = match self.waiting.borrow().get(&id) {
             Some(Waiting::Call(function)) => Some(function.clone()),
             _ => None,

@@ -194,6 +194,7 @@ pub(super) fn compute(
     style.restyled = is_control(&style) && takes_over(&cascade.by_author);
     cascade.note_margins(&mut style);
     style.dependencies = dependencies.get();
+    style.stirring = animations.stirring().and(transitions.stirring());
     style
 }
 

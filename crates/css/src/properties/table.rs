@@ -518,7 +518,7 @@ macro_rules! with_longhands {
                     OverscrollBehavior = OverscrollBehavior::Auto, None;
                 OverscrollBehaviorY overscroll_behavior_y "overscroll-behavior-y":
                     OverscrollBehavior = OverscrollBehavior::Auto, None;
-                OverflowAnchor overflow_anchor "overflow-anchor": OverflowAnchor = OverflowAnchor::Auto, None;
+                OverflowAnchor overflow_anchor "overflow-anchor": OverflowAnchor = OverflowAnchor::Auto, Paint;
                 ScrollbarWidth scrollbar_width "scrollbar-width": ScrollbarWidth = ScrollbarWidth::Auto, Layout;
                 ScrollbarGutter scrollbar_gutter "scrollbar-gutter": ScrollbarGutter = ScrollbarGutter::AUTO, Layout;
                 TouchAction touch_action "touch-action": SpecifiedTouchAction => TouchAction = TouchAction::AUTO, None;

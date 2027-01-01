@@ -188,6 +188,7 @@ impl Tab {
             window: self.page.read(|document| document.root()),
             top: self.page.scroll_position().y,
             heights: (self.page.size().height, self.page_size().height),
+            born: self.opened + self.page.hour_zero(),
             roll,
         };
         self.writing.boxes = written.roll.scrollers().iter().map(|scroller| scroller.node).collect();

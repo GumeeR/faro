@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclaje.js"></script>
+<body>
+<script>
+// Lo que cambia de alto por encima de lo que se ve, dentro de una caja con barra.
+const a = '<div class=f id=a></div>';
+prueba('crecer y encoger', () => {
+  caso('crece', a + filas(20), 300, alto('a', 150), alto('a', 151), alto('a', 50));
+  caso('encoge', a + filas(20), 300, alto('a', 10), alto('a', 0));
+  caso('arriba del todo', a + filas(20), 0, alto('a', 150), alto('a', 50));
+  caso('casi arriba', a + filas(20), 1, alto('a', 150), alto('a', 50));
+  caso('crece lo que se ve en parte', a + filas(20), 20, alto('a', 150), alto('a', 50));
+  caso('crece algo de debajo', filas(20), 300, alto('x15', 150), alto('x6', 150), alto('x5', 90));
+  caso('crece la primera que se ve entera', filas(20), 300, alto('x6', 150), alto('x6', 50));
+  caso('crece la primera que se ve en parte', filas(20), 320, alto('x6', 150), alto('x6', 50));
+  caso('se mete algo', filas(20), 300, () => $('x0').insertAdjacentHTML('beforebegin', filas(3, 'y')), () => $('y1').remove());
+  caso('se mete algo justo antes', filas(20), 300, () => $('x6').insertAdjacentHTML('beforebegin', filas(3, 'y')), () => $('x3').remove());
+  caso('carga más al final', filas(20), 300, () => $('x19').insertAdjacentHTML('afterend', filas(3, 'y')));
+  caso('se esconde algo', filas(20), 300, estilo('x1', 'display: none'), estilo('x1', 'display: block'));
+});
+prueba('los topes', () => {
+  caso('encoge más de lo que hay', a + filas(6), 150, alto('a', 400), alto('a', 20), alto('a', 50), alto('a', 90));
+  caso('al final', filas(10), 300, alto('x0', 100), alto('x0', 10), alto('x0', 50), alto('x9', 10), alto('x9', 50));
+  caso('se queda sin sitio y lo recupera', filas(10), 300, alto('x9', 0), alto('x8', 0), alto('x0', 120), alto('x8', 50), alto('x9', 50));
+  caso('se acaba lo de abajo y vuelve', filas(10), 280, alto('x9', 10), alto('x9', 50), alto('x0', 60));
+  caso('crece la caja', filas(10), 280, alto('c', 400), alto('c', 200), alto('x0', 60));
+  caso('llega arriba', filas(10), 30, alto('x0', 0), alto('x0', 50));
+  caso('pasa de arriba', filas(10), 30, alto('x0', 10), alto('x0', 50), alto('x0', 0), alto('x0', 100));
+  caso('pierde la barra', a + filas(6), 100, estilo('c', 'overflow: visible'), estilo('c', 'overflow: auto'), alto('a', 90));
+  caso('no se ve un rato', a + filas(6), 100, estilo('c', 'display: none'), estilo('c', 'display: block'), alto('a', 90));
+});
+prueba('medidas con decimales', () => {
+  caso('décimas', a + filas(20), 300, alto('a', 50.4), alto('a', 50.5), alto('a', 50.6), alto('a', 51.4), alto('a', 51.5), alto('a', 50));
+  caso('filas con décimas', a + filas(20, 'x', 'style="height: 33.3px"'), 300, alto('a', 60.3), alto('a', 50), alto('x1', 40.1));
+});
+prueba('lo que se ve de la caja', () => {
+  caso('con borde y relleno', a + filas(20), 300, estilo('c', 'border: 10px solid; padding: 20px'), alto('a', 90), alto('a', 20));
+  caso('el hueco de arriba puesto después', filas(20), 300, estilo('c', 'scroll-padding: 60px 0 0'), alto('x6', 70), alto('x7', 80));
+  caso('el hueco de arriba', `<style>#c { scroll-padding-top: 60px }</style>` + filas(20), 300, alto('x6', 70), alto('x7', 80), alto('x8', 80));
+  caso('el hueco en porcentaje', `<style>#c { scroll-padding-top: 50% }</style>` + filas(20), 300, alto('x6', 70), alto('x7', 80), alto('x8', 80));
+  caso('nada a la vista', filas(20, 'x', 'style="margin: 0 0 300px"'), 100, alto('x0', 90), alto('x0', 20));
+  caso('a lo ancho no', `<div style="width: 900px; display: flex">${filas(10, 'x', 'style="flex: none; width: 90px"')}</div><div class=f></div>${filas(9, 'y')}`, 60,
+    () => { $('c').scrollLeft = 200; }, estilo('x0', 'width: 190px'), () => { log($('c').scrollLeft); }, alto('x0', 90));
+  caso('no se ve a lo ancho', `<div class=f id=a></div><div style="width: 900px; padding-left: 400px">${filas(20)}</div>`, 300, alto('a', 90));
+  caso('con overflow: hidden', `<style>#c { overflow: hidden }</style>` + a + filas(20), 300, alto('a', 90));
+  caso('de derecha a izquierda', `<style>#c { direction: rtl }</style>` + a + filas(20), 300, alto('a', 90));
+  caso('márgenes que se juntan', filas(20, 'x', 'style="margin: 20px 0"'), 300, estilo('x0', 'margin-bottom: 90px'), estilo('x0', 'margin-top: 40px'));
+});
+</script>

@@ -51,6 +51,9 @@ pub(crate) fn tell_media(ctx: &mut Context, world: &World) {
         let [a, b] = args;
         let element = world.object(ctx, node).into();
         world.run(ctx, |ctx| world.hook(ctx, "media", &[element, kind.into(), a, b]).map(drop));
+        if world.shift().is_over(|| world.core.borrow().has_media_news()) {
+            return;
+        }
     }
 }
 

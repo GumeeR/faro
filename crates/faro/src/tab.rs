@@ -373,6 +373,7 @@ impl Line {
         // Lo que le importa al pintor no espera a que la página lo lea.
         match command {
             Command::Show(is_shown) => self.desk.show(is_shown),
+            Command::Cover(is_covered) => self.desk.cover(is_covered),
             Command::Close => self.desk.close(),
             _ => {}
         }
@@ -454,6 +455,7 @@ fn is_interface(url: &Url) -> bool {
 pub(crate) fn spawn(first: Start, view: View, is_shown: bool, shared: Arc<Shared>, report: Reporter) -> Line {
     let (sender, commands) = channel();
     let desk = Arc::new(Desk::new(is_shown, shared.pace.clone()));
+    desk.cover(view.is_covered);
     let line = Line { sender: sender.clone(), hurry: Arc::default(), desk };
     let (hurry, desk) = (line.hurry.clone(), line.desk.clone());
     let place = Arc::new(Mutex::new(first.url().href()));
@@ -505,6 +507,7 @@ impl Tab {
             reduced_motion: view.taste.is_calm,
             smooth_scroll: view.taste.is_gradual,
             is_live: true,
+            moves_alone: true,
             has_sound: true,
             is_transparent: is_interface,
             embedder: Some(host.clone()),

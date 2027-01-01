@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use super::{Animated, AnimatedValue, AnimatedValues};
+use super::{Animated, AnimatedValue, AnimatedValues, Stirring};
 use crate::cascade::{Keyframe, Keyframes, StyleRequest, Stylist};
 use crate::context::ParseContext;
 use crate::declarations::DeclarationBlock;
@@ -11,7 +11,7 @@ use crate::selectors::Element;
 use crate::values::{AnimationComposition, Easing};
 
 /// Una parada en el recorrido de una propiedad.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 struct Stop {
     offset: f32,
     /// Ritmo desde aquí hasta la siguiente.
@@ -25,7 +25,7 @@ struct Stop {
 }
 
 /// Una animación de fotogramas calculada para un elemento: qué paradas hace cada propiedad.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Timeline {
     tracks: Vec<(Animated, Vec<Stop>)>,
     /// Cuánto medía la letra del elemento al calcularla.
@@ -117,6 +117,24 @@ impl Timeline {
     /// Los nombres de lo que cambia: largas físicas y variables.
     pub fn names(&self) -> impl Iterator<Item = &str> {
         self.tracks.iter().map(|(property, _)| property.name())
+    }
+
+    /// Lo que le hace al elemento mientras está en marcha o a punto de empezar.
+    pub fn stirring(&self) -> Stirring {
+        self.tracks.iter().fold(Stirring::NONE, |all, (property, _)| all.and(property.stirring()))
+    }
+
+    /// Verdadero si algo de lo que pone se mide en letras del elemento.
+    pub fn depends_on_letters(&self) -> bool {
+        self.tracks.iter().flat_map(|(_, track)| track).any(|stop| stop.larger.is_some())
+    }
+
+    /// Por dónde pasa: el progreso de cada parada, sin repetir.
+    pub fn stops(&self) -> Vec<f32> {
+        let mut out: Vec<f32> = self.tracks.iter().flat_map(|(_, track)| track).map(|stop| stop.offset).collect();
+        out.sort_by(f32::total_cmp);
+        out.dedup();
+        out
     }
 
     /// Añade a `out` los valores en un progreso, que da [`AnimationTiming`](super::AnimationTiming). `base` es el estilo del elemento sin

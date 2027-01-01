@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclaje.js"></script>
+<body>
+<script>
+// Qué se elige como ancla. Se nota en lo que crece: con algo de encima del ancla se mueve, y con ella o con algo de debajo, no.
+const a = '<div class=f id=a></div>', b = '<div class=f id=b></div>';
+prueba('más adentro', () => {
+  const grupo = (mas = '') => a + `<div id=g ${mas}>${b}${filas(4)}</div>` + filas(20, 'y');
+  caso('dentro de un grupo', grupo(), 120, alto('a', 90), alto('b', 90), alto('x0', 90), alto('x1', 90));
+  caso('un grupo que se ve entero', filas(4) + grupo('style="height: 100px; overflow: hidden"'), 240, alto('a', 90), alto('b', 90), alto('x0', 90));
+  caso('en un grupo que se acaba', a + `<div id=g style="height: 120px"><div class=f></div><div class=f></div></div>` + filas(20), 155, alto('a', 90), alto('g', 200), alto('x0', 90));
+  caso('en un grupo con relleno', a + `<div id=g style="padding-bottom: 120px"><div class=f id=b></div></div>` + filas(20), 155, alto('a', 90), alto('b', 90), alto('x0', 90));
+  caso('en un grupo anidado', a + `<div><div>${b}<div id=h><div class=f></div>${filas(9)}</div></div></div>`, 155, alto('a', 90), alto('b', 90), alto('x0', 90), alto('x1', 90));
+  caso('grupo sin alto', a + `<div style="height: 0">${filas(9)}</div><div style="height: 900px" id=h></div>`, 130, alto('a', 90), alto('x0', 90), alto('x1', 90));
+  caso('grupo sin alto que recorta', a + `<div style="height: 0; overflow: hidden">${filas(9)}</div><div style="height: 900px" id=h></div>`, 130, alto('a', 90), alto('x0', 90), alto('x1', 90));
+  caso('sobresale por abajo', a + `<div style="height: 20px">${filas(9)}</div><div style="height: 900px" id=h></div>`, 130, alto('a', 90), alto('x0', 90), alto('x1', 90));
+  caso('sobresale por arriba', a + b + `<div class=f style="height: 300px"><div id=h style="height: 50px; margin-top: -40px"></div><div class=f id=i></div></div>` + filas(9), 80, alto('a', 90), alto('b', 90), alto('h', 90), alto('i', 90));
+});
+prueba('lo que no cuenta', () => {
+  caso('display: contents', a + `<div style="display: contents">${filas(20)}</div>`, 120, alto('a', 90), alto('x0', 90), alto('x1', 90));
+  caso('invisible', a + `<div style="visibility: hidden">${filas(20)}</div>`, 120, alto('a', 90), alto('x0', 90), alto('x1', 90));
+  caso('sin ancho', a + `<div style="width: 0; height: 400px" id=z></div>` + filas(20), 120, alto('a', 90), alto('z', 490));
+  caso('sin ancho pero con algo', a + `<div style="width: 0" id=z>${filas(20)}</div>` + filas(20, 'y'), 120, alto('a', 90), alto('x0', 490));
+  caso('sin alto', a + b + `<div id=z></div>` + filas(20), 100, alto('a', 90), alto('z', 20));
+  caso('anónimas', a + `<div id=g>texto<div class=f id=b></div>más</div>` + filas(20), 60, alto('a', 90), alto('b', 90));
+  caso('en línea', a + `<div id=g><span>uno<br>dos<br>tres<br></span><span style="display: inline-block; height: 70px; width: 20px" id=b></span><br>más</div>` + filas(20), 115, alto('a', 90), alto('b', 90));
+  caso('un bloque en una caja en línea', a + `<span id=g>texto<div class=f id=b></div><div class=f id=d></div>más</span>` + filas(20), 130, alto('a', 90), alto('b', 90), alto('d', 90));
+  caso('saltos de línea', a + `<div><br><br><br><br><br><br><br></div>` + filas(20), 95, alto('a', 90));
+  caso('un salto que aparece', `<div><span id=b style="display: none">x<br></span>${'<br>'.repeat(7)}</div>` + filas(20), 35, () => { $('b').style.display = 'inline'; });
+  caso('viñetas', a + `<ol><li>${b}${filas(20)}</ol>`, 80, alto('a', 90), alto('b', 90));
+  caso('viñetas de dentro', a + `<ol style="list-style: inside; margin: 0"><li>x${b}${filas(20)}</ol>`, 90, alto('a', 90), alto('b', 90));
+  caso('un campo de varias líneas', a + `<textarea style="height: 400px; display: block; border: 0; padding: 0" id=z>${'hola\n'.repeat(40)}</textarea>` + filas(20), 130, alto('a', 90), () => { $('z').scrollTop = 100; }, alto('a', 50));
+  caso('un campo', a + `<input style="height: 100px; display: block; border: 0; padding: 0" id=z value=hola>` + filas(20), 110, alto('a', 90), alto('z', 300));
+  caso('pseudoelementos', `<style>#p::before { content: ''; display: block; height: 80px } #p.m::before { height: 140px } #p::after { content: 'a b c'; display: block; height: 400px }</style>` + a + '<div id=p></div>' + filas(20), 140, alto('a', 90), () => $('p').className = 'm');
+});
+prueba('textos', () => {
+  const t = 'palabras y más palabras hasta llenar varias líneas de las que no caben en la caja y seguir un buen rato '.repeat(12);
+  const mete = () => $('p').prepend('palabras y más palabras hasta llenar varias líneas de las que no caben en la caja y seguir un buen rato ');
+  caso('uno largo', a + `<p id=p style="width: 280px">${t}</p>` + filas(9), 300, alto('a', 90), () => $('p').firstChild.data = 'x '.repeat(300) + t, alto('a', 50));
+  caso('se mete otro delante', a + `<p id=p style="width: 280px">${t}</p>` + filas(9), 300, mete, alto('a', 90));
+  caso('en una etiqueta', a + `<p style="width: 280px">${t}<b id=p>${t}</b></p>` + filas(9), 500, mete, alto('a', 90));
+  caso('varios', a + `<p style="width: 280px"><i id=p>${t.slice(0, 400)}</i><b>${t}</b></p>` + filas(9), 300, mete, alto('a', 90));
+  caso('al cambiar de letra', a + `<p id=p>${t}</p>${filas(9)}`, 400, estilo('p', 'font-size: 20px; line-height: 30px'), estilo('p', 'letter-spacing: 2px'));
+  caso('una lista', a + `<ul><li id=l>${t}</li>${'<li>corto</li>'.repeat(20)}</ul>`, 700, alto('a', 90));
+});
+prueba('flotantes', () => {
+  const t = '<div style="float: left; width: 90px; height: 80px" id=f></div>';
+  caso('por encima', a + t + `<div style="clear: both"></div>` + filas(20), 150, alto('a', 90), alto('f', 120), alto('x0', 90));
+  caso('solo uno', a + `<div>${t}</div><div style="height: 900px; clear: both" id=h></div>`, 90, alto('a', 90), alto('f', 120));
+  caso('sobresale de su padre', a + `<div id=g>${b}<div style="float: left; width: 90px; height: 400px" id=f></div></div><div style="clear: both">${filas(20)}</div>`, 130, alto('a', 90), alto('b', 90), alto('f', 460));
+  caso('de un nieto', a + `<div id=g><div style="height: 0">${b}<div style="float: left; width: 90px; height: 400px" id=f></div></div></div><div style="clear: both">${filas(20)}</div>`, 130, alto('a', 90), alto('b', 90), alto('f', 460));
+  caso('todo flota', a + `<div>${Array.from({ length: 40 }, (_, i) => `<div style="float: left; width: 90px; height: 60px" id=t${i}></div>`).join('')}</div>`, 300, alto('a', 90), alto('t0', 140));
+});
+prueba('otras disposiciones', () => {
+  caso('flex', `<div style="display: flex; flex-direction: column">${a}${filas(20, 'x', 'style="flex: none"')}</div>`, 300, alto('a', 90), alto('x8', 90));
+  caso('flex al revés', `<div style="display: flex; flex-direction: column-reverse">${a}${filas(20, 'x', 'style="flex: none"')}</div>`, 300, alto('x19', 90), alto('x10', 90), alto('a', 90));
+  caso('rejilla', `<div style="display: grid; grid-template-columns: 1fr 1fr">${a}${filas(40)}</div>`, 300, alto('a', 90), alto('x0', 190));
+  caso('tabla', `<table style="border-spacing: 0"><tr><td id=a style="height: 50px; padding: 0">a</td></tr>${Array.from({ length: 20 }, (_, i) => `<tr><td style="height: 50px; padding: 0" id=x${i}>${i}</td></tr>`).join('')}</table>`, 320, alto('a', 90), alto('x5', 90), alto('x6', 90));
+  caso('tabla con columnas', `<table style="border-spacing: 0"><colgroup><col></colgroup><tr><td id=a style="height: 50px; padding: 0">a</td></tr>${Array.from({ length: 20 }, (_, i) => `<tr><td style="height: 50px; padding: 0">${i}</td></tr>`).join('')}</table>`, 320, alto('a', 90));
+  caso('columnas', `${a}<div style="columns: 2; height: 400px">${filas(16)}</div>${filas(20, 'y')}`, 120, alto('a', 90), alto('x0', 90));
+  caso('columnas que no caben', `${a}<div style="columns: 2">${filas(40)}</div>`, 300, alto('a', 90), alto('x0', 90), alto('x30', 90));
+  caso('fieldset', `${a}<fieldset><legend>título</legend>${b}${filas(9)}</fieldset>${filas(9, 'y')}`, 180, alto('a', 90), alto('b', 90));
+  caso('details', `${a}<details open><summary>título</summary>${b}${filas(9)}</details>${filas(9, 'y')}`, 180, alto('a', 90), alto('b', 90), () => { document.querySelector('details').open = false; });
+  caso('svg', `${a}<svg width=100 height=400 style="display: block"><rect width=90 height=90 id=r /></svg>${filas(20)}`, 180, alto('a', 90), () => $('r').setAttribute('y', 50));
+});
+</script>

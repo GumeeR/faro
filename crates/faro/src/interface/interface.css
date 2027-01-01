@@ -44,7 +44,9 @@ header { position: absolute; inset: 0 0 auto; height: 84px; background: var(--ba
 #star { width: 26px; height: 22px; flex: none; color: var(--soft) }
 #star.on { color: #f0a500 }
 #star.on svg { fill: currentColor }
-#progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent) }
+#progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 0 }
+/* No se sabe cuánto falta: va deprisa al principio y cada vez más despacio, sin llegar al final. La lleva el pintor, así que no se para aunque esto trabaje. */
+#progress.on { transform: scaleX(.92); transition: transform 4.2s cubic-bezier(.16, 1, .3, 1) }
 
 .panel { position: absolute; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 8px 28px #00000038; padding: 5px }
 #suggestions { top: 80px; left: 120px; right: 60px }

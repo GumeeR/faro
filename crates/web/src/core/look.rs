@@ -76,6 +76,7 @@ impl Core {
     }
 
     fn look_at(&mut self, at: Point) -> Option<&Look> {
+        self.catch_up_now();
         self.update_layout();
         self.compile_vectors();
         if self.look.as_ref().is_none_or(|look| look.at != at) {

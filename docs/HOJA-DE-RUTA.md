@@ -22,6 +22,7 @@ Lo que falta, ordenado por lo que más se notaría al usarlo. No hay fechas.
 - **Hacer menos trabajo:** estilos compartidos, recolocación por partes y dibujo solo de lo visible.
 - **Trasladar en vez de recalcular:** al desplazar una página, y en chats y listas que crecen.
 - **Desplazarse sin esperar a la página,** aunque esté ocupada, y dibujar en un hilo aparte.
+- **Animar sin esperar a la página** lo que solo se transforma o cambia de opacidad, dibujar entre tarea y tarea, y que no salte lo que se está leyendo.
 - **Seguir el ritmo de la pantalla,** sea de 60 o de 120 Hz, y dibujar en la misma memoria que enseña el sistema.
 - **Perspectiva en 3D,** con las caras ordenadas por su profundidad.
 

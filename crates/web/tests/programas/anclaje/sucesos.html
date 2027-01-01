@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclaje.js"></script>
+<body>
+<div class=f id=a></div><div class=caja id=c><div class=f id=b></div></div><div id=l></div>
+<script>
+// Cuándo se cuenta que algo se ha ajustado, y qué pasa si a la vez se desplaza.
+$('c').insertAdjacentHTML('beforeend', filas(20));
+$('l').innerHTML = filas(40, 'y');
+const quien = (e) => (e.target === document ? 'ventana' : e.target.id);
+for (const s of ['scroll', 'scrollend']) addEventListener(s, (e) => log('·', s, quien(e), scrollY, $('c').scrollTop), true);
+const rato = () => pausa(120);
+prueba('se prepara', async () => { scrollTo(0, 700); $('c').scrollTop = 300; await rato(); });
+prueba('leyéndolo', async () => { alto('a', 90)(); log(scrollY); requestAnimationFrame(() => log('fotograma', scrollY)); await rato(); });
+prueba('sin leerlo', async () => { alto('a', 50)(); requestAnimationFrame(() => log('fotograma')); await rato(); });
+prueba('sin leerlo ni pedir fotograma', async () => { alto('a', 90)(); await rato(); });
+prueba('desde un fotograma', async () => { await fotograma(); alto('a', 50)(); log(scrollY); await fotograma(); log('fotograma'); await rato(); });
+prueba('ida y vuelta', async () => { alto('a', 90)(); log(scrollY); alto('a', 50)(); log(scrollY); await rato(); });
+prueba('las dos cajas', async () => { alto('a', 90)(); alto('b', 90)(); log(scrollY, $('c').scrollTop); await rato(); });
+prueba('con un desplazamiento antes', async () => { scrollTo(0, 800); alto('a', 50)(); log(scrollY); await rato(); });
+prueba('con un desplazamiento después', async () => { alto('a', 90)(); log(scrollY); scrollTo(0, 750); log(scrollY); await rato(); });
+prueba('vuelve con un desplazamiento', async () => { const y = scrollY; alto('a', 50)(); log(scrollY); scrollTo(0, y); log(scrollY); await rato(); });
+prueba('por el tope', async () => { $('c').scrollTop = 1e6; await rato(); log('ya'); alto('x19', 10)(); log($('c').scrollTop); await rato(); alto('x19', 50)(); log($('c').scrollTop); await rato(); });
+prueba('con observador', async () => {
+  const o = new ResizeObserver(() => log('tamaño', scrollY)); o.observe($('a')); await rato();
+  alto('a', 90)(); await rato(); o.disconnect();
+});
+prueba('lo que ve un observador', async () => {
+  let n = 0; const o = new ResizeObserver(() => { log('tamaño', scrollY); if (n++ === 1) { alto('b', 50)(); log($('c').scrollTop); } }); o.observe($('a')); await rato();
+  alto('a', 50)(); await rato(); o.disconnect();
+});
+prueba('dos seguidas', async () => { alto('a', 90)(); await fotograma(); alto('a', 120)(); await fotograma(); alto('a', 50)(); await rato(); });
+prueba('dentro de scroll', async () => { addEventListener('scroll', () => { alto('a', 90)(); log('crece', scrollY); }, { once: true }); scrollTo(0, 900); await rato(); });
+</script>

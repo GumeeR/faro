@@ -9,6 +9,9 @@
 //! [`unroll`] escribe además lo que hay alrededor de lo que se ve, y devuelve un [`Roll`]: de él sale la lista de dibujo con cada caja con barra donde se le
 //! diga ([`Roll::through`]), sin volver a la página. Lo que se mueve con cada una va en coordenadas propias, así que al desplazarla no cambia ninguna orden.
 //!
+//! Lo que se anima solo con transformaciones y opacidad también va en coordenadas propias. Se escribe con cómo está a cada hora ([`Motion`]), y [`Roll::at`]
+//! lo pone donde le toca.
+//!
 //! Lo que se gira con perspectiva no cabe en una matriz plana. Se dibuja de frente en una lámina aparte, y se pone inclinada, como si se viera por una lente;
 //! lo de un mismo contexto 3D se ordena antes por su profundidad.
 //!
@@ -26,6 +29,7 @@ mod glyphs;
 mod lens;
 mod list;
 mod motion;
+mod moves;
 mod painter;
 mod raster;
 mod roll;
@@ -37,6 +41,7 @@ pub use list::{
     ClipId, DisplayList, Draw, Drawing, Film, Group, Item, Paint, Picture, Radii, Shape, SpaceId, Text, Tiles,
 };
 pub use motion::Update;
+pub use moves::{Motion, Pose, Sweep};
 pub use painter::controls::slider_axis;
 pub use painter::effects::{filters, resolve_effects};
 pub use painter::media::{MediaPart, media_along, media_part_at};

@@ -6,10 +6,14 @@ use std::ops::Range;
 use std::sync::Arc;
 
 use faro_base::{Affine, Lu, Point, Rect, Sides, Size};
-use faro_gfx::{BlendMode, Filter, Projection};
+use faro_gfx::{Filter, Projection};
+use faro_layout::BoxId;
 
 use crate::depth::{Cut, Piece};
-use crate::list::{ClipId, ClipNode, DisplayList, Draw, EVERYTHING, Group, Item, Lens, SQUARE, Shape, SpaceId};
+use crate::list::{
+    ClipId, ClipNode, DisplayList, Draw, EVERYTHING, Group, Item, Lens, SQUARE, Shape, SpaceId, is_clear,
+};
+use crate::moves::Moving;
 use crate::roll::{Roll, Scroller};
 use crate::sheet::{
     Area, Pegged, Poses, Sheet, Space, Step, Stick, Tilt, Track, from_pixel, looked_at, pixel, seen_through, shared,
@@ -18,6 +22,9 @@ use crate::sheet::{
 /// Cada cuánto se cambia lo que se resta a las coordenadas de lo que hay en una caja con barra, más o menos, en píxeles de CSS. Con números de este tamaño
 /// un `f32` todavía distingue milésimas de píxel.
 const STRIDE: i32 = 8192;
+
+/// Cuántas cosas se pueden mover solas en un rollo. De cada una hay que sacar una postura en cada refresco: con más, que se encargue la página.
+const MAX_MOVES: usize = 1024;
 
 /// Construye una [`DisplayList`] o un [`Roll`].
 #[derive(Debug)]
@@ -114,6 +121,7 @@ impl Builder {
                 parent: SpaceId::default(),
                 step: Step::Still(Affine::IDENTITY),
                 frame: SpaceId::default(),
+                mover: SpaceId::default(),
             }],
             clips: Arc::default(),
             items: Vec::new(),
@@ -122,6 +130,9 @@ impl Builder {
             pegs: Vec::new(),
             sticks: Vec::new(),
             tilts: Vec::new(),
+            moves: Vec::new(),
+            refused: Vec::new(),
+            hour: 0.0,
             asked: Vec::new(),
             scale,
             view,
@@ -163,14 +174,50 @@ impl Builder {
         self.add_space(parent, Step::Lens(self.sheet.tilts.len() as u32 - 1), Sides::default(), area)
     }
 
+    /// La hora a la que se escribe, en el reloj de la página.
+    pub(crate) fn set_hour(&mut self, hour: f64) {
+        self.sheet.hour = hour;
+    }
+
+    /// Apunta algo que se mueve solo y devuelve su puesto. `None` si ya hay demasiadas cosas así.
+    pub(crate) fn add_move(&mut self, moving: Moving) -> Option<u32> {
+        if self.sheet.moves.len() >= MAX_MOVES {
+            return None;
+        }
+        // Lo que se ve se decide como si no se hubiera movido, para que salga lo mismo a cualquier hora.
+        self.poses.add_move(Some(moving.rest()));
+        self.sheet.moves.push(moving);
+        Some(self.sheet.moves.len() as u32 - 1)
+    }
+
+    /// Las coordenadas de algo que se mueve solo, colgadas de otras.
+    pub(crate) fn moved(&mut self, parent: SpaceId, index: u32) -> SpaceId {
+        let Now { to_page, play, .. } = self.now[parent.index()];
+        let moving = &self.sheet.moves[index as usize];
+        let area = self.area(parent, moving.clip).map(|area| moving.sources(&to_page, &area));
+        self.add_space(parent, Step::Move(index), play, area)
+    }
+
+    /// Apunta una caja que se podría mover sola y no puede por lo que tiene alrededor.
+    pub(crate) fn refuse(&mut self, id: BoxId) {
+        self.sheet.refused.push(id);
+    }
+
     fn add_space(&mut self, parent: SpaceId, step: Step, play: Sides, area: Option<Rect>) -> SpaceId {
         let around = &self.now[parent.index()];
         let id = SpaceId::of(self.sheet.spaces.len());
         let is_lens = matches!(step, Step::Lens(_));
-        let space = Space { parent, step, frame: if is_lens { id } else { self.sheet.frame(parent) } };
+        let space = Space {
+            parent,
+            step,
+            frame: if is_lens { id } else { self.sheet.frame(parent) },
+            mover: if matches!(step, Step::Move(_)) { id } else { self.sheet.mover(parent) },
+        };
         let stick = match step {
             Step::Still(_) | Step::Lens(_) => around.stick,
+            // Lo que se pega dentro de algo que se mueve solo cuenta desde ahí.
             Step::Scroll(_) => None,
+            Step::Move(_) => around.stick,
             Step::Stick(stick) => Some(stick),
         };
         let own = self.poses.step(&space);
@@ -307,8 +354,8 @@ impl Builder {
         if outer == space || seen.is_empty() {
             return seen;
         }
-        if self.sheet.frame(outer) != self.sheet.frame(space) {
-            // Está fuera de la lente por la que se ven esas: ya se ha contado con él para saber qué se ve por ella.
+        if self.sheet.frame(outer) != self.sheet.frame(space) || self.sheet.mover(outer) != self.sheet.mover(space) {
+            // Está fuera de la lente por la que se ven esas, o de algo que se mueve solo: ya se ha contado con él para saber qué se ve de ellas.
             return EVERYTHING;
         }
         let (all, outer) = (self.now[space.index()].play, self.now[outer.index()].play);
@@ -371,6 +418,11 @@ impl Builder {
         let frame = self.sheet.frame(space);
         self.look_from(frame);
         self.open(space, outer, group, frame, false);
+    }
+
+    /// Verdadero si unas coordenadas se ven por alguna lente.
+    pub(crate) fn is_behind_glass(&self, space: SpaceId) -> bool {
+        self.sheet.frame(space) != SpaceId::default()
     }
 
     /// Verdadero si unas coordenadas son las del otro lado de una lente, y no otras que cuelgan de ellas.
@@ -580,8 +632,8 @@ impl Builder {
         // Un `<filter>` puede pintar aunque no haya nada dentro.
         let paints = group.layer.filters.iter().any(|filter| matches!(filter, Filter::Graph(_)));
         let is_empty = items.len() == start + 1 && group.backdrop.is_none() && !paints;
-        // Lo que es transparente del todo no deja rastro: muchas páginas tienen así lo que solo se ve al pasar el ratón.
-        let is_clear = group.layer.opacity * 255.0 < 0.5 && group.layer.blend == BlendMode::SourceOver;
+        // Lo que cambia solo puede dejar de serlo.
+        let is_clear = group.fade.is_none() && is_clear(group.layer.opacity, group);
         if (is_empty || is_clear) && !group.is_mask {
             items.truncate(start);
             return;
@@ -603,6 +655,7 @@ impl Builder {
             self.close();
         }
         self.sheet.clips = Arc::new(self.clips);
+        self.sheet.settle_moves();
         self.sheet
     }
 

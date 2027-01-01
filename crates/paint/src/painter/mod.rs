@@ -89,6 +89,7 @@ pub(crate) fn write(scene: &Scene<'_>, margin: Size, asked: &[NodeId]) -> Sheet 
         bars: HashMap::default(),
         contents: HashMap::default(),
         pegs: HashMap::default(),
+        moves: HashMap::default(),
         blends: blending_contexts(scene),
         canvas: None,
         is_page_grouped: false,
@@ -97,6 +98,7 @@ pub(crate) fn write(scene: &Scene<'_>, margin: Size, asked: &[NodeId]) -> Sheet 
         solids: Vec::new(),
         sight: scene.visible.map(|_| Sight { overview, filtered: 0 }),
     };
+    painter.out.set_hour(scene.source.hour());
     painter.add_window();
     painter.page_background();
     painter.layer(scene.stacking.root());
@@ -167,6 +169,8 @@ struct Painter<'a> {
     contents: HashMap<(SpaceId, BoxId), SpaceId>,
     /// El puesto de cada caja `sticky` que se mueve. `None` en las que no.
     pegs: HashMap<BoxId, Option<u32>>,
+    /// El puesto de cada caja que se mueve sola. Si está en varias columnas, el del primer sitio.
+    moves: HashMap<BoxId, u32>,
     /// Las capas dentro de las que algo se mezcla con lo de debajo: tienen que estar aisladas.
     blends: Vec<LayerId>,
     /// La caja cuyo fondo se ha pintado en toda la ventana.
@@ -410,6 +414,14 @@ impl<'a> Painter<'a> {
         if !has_depth && !is_hideable {
             return Some(place);
         }
+        if own.is_some()
+            && let Some(motion) = self.scene.source.motion(id).filter(|motion| motion.turns())
+        {
+            if let Some(moved) = self.move_alone(id, motion, &place) {
+                return Some(moved);
+            }
+            self.out.refuse(id);
+        }
         // En un contexto 3D cada caja se pone respecto a donde empieza, y no a la que la contiene.
         let (is_deep, joins) = (tree.keeps_depth(container), self.shares_depth(container));
         let around = self.plane(place.space);
@@ -417,16 +429,9 @@ impl<'a> Painter<'a> {
         let mut inner = place;
         if let Some(own) = &own {
             // Lo que se mueve en píxeles enteros se saca de la transformación. La fracción que queda solo se conserva si no se va a deformar.
-            let is_shift = own.is_2d() && {
-                let m = own.to_affine();
-                (m.a, m.b, m.c, m.d) == (1.0, 0.0, 0.0, 1.0)
-            };
-            let scale = self.scene.scale;
-            let [x, y] = [place.at.x, place.at.y].map(|v| pixel(v, scale));
-            let whole = Point::new(from_pixel(x, scale), from_pixel(y, scale));
-            let [x, y] = [x, y].map(|v| v / f64::from(scale));
+            let ([x, y], rest) = self.corner(place.at);
             step = Matrix4::translate(x, y, 0.0).then_inner(own);
-            inner.at = if is_shift { place.at - whole } else { Point::default() };
+            inner.at = if is_shift(own) { rest } else { Point::default() };
         }
         if let Some(perspective) = tree.perspective(container).filter(|_| has_depth) {
             let base = translation(outer.at).then_inner(&perspective).then_inner(&translation(-outer.at));
@@ -462,6 +467,14 @@ impl<'a> Painter<'a> {
         };
         self.planes.push(Plane { base, since, is_upright: false, is_deep });
         Some(inner)
+    }
+
+    /// El píxel de la pantalla más cercano a una esquina, en píxeles de CSS, y lo que le falta para llegar a ella.
+    fn corner(&self, at: Point<Lu>) -> ([f64; 2], Point<Lu>) {
+        let scale = self.scene.scale;
+        let [x, y] = [at.x, at.y].map(|v| pixel(v, scale));
+        let whole = Point::new(from_pixel(x, scale), from_pixel(y, scale));
+        ([x, y].map(|v| v / f64::from(scale)), at - whole)
     }
 
     /// Lo transformado que contiene una caja comparte con lo que la rodea un espacio que ya ha empezado: el suyo, si está transformada, o el de alguna de
@@ -793,8 +806,14 @@ fn translation(by: Point<Lu>) -> Matrix4 {
     Matrix4::translate(by.x.to_f32().into(), by.y.to_f32().into(), 0.0)
 }
 
+/// Verdadero si una transformación solo desplaza.
+fn is_shift(m: &Matrix4) -> bool {
+    let flat = m.to_affine();
+    m.is_2d() && (flat.a, flat.b, flat.c, flat.d) == (1.0, 0.0, 0.0, 1.0)
+}
+
 /// Cómo se ve algo transformado en el plano de quien lo contiene.
-enum View {
+pub(crate) enum View {
     /// Como con una matriz plana: no se deforma.
     Flat(Affine),
     /// Con los lados que convergen.
@@ -804,7 +823,7 @@ enum View {
 }
 
 /// Cómo se ve de frente una transformación de algo que mide `size`: se pierde la profundidad, pero no la perspectiva.
-fn seen_flat(m: &Matrix4, size: Size) -> View {
+pub(crate) fn seen_flat(m: &Matrix4, size: Size) -> View {
     let flat = m.to_affine();
     let [x, y, w] = [m.0[3], m.0[7], m.0[15]];
     if (x, y, w) == (0.0, 0.0, 1.0) {

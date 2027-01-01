@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclaje.js"></script>
+<body>
+<script>
+// Cajas con barra una dentro de otra. De cada paso se apunta por dónde van la de fuera y la de dentro.
+const a = '<div class=f id=a></div>';
+const par = (nombre, dentro, fuera, otra, ...pasos) => {
+  const por = [];
+  const mira = () => por.push($('c').scrollTop + '/' + $('d').scrollTop);
+  const sitio = document.createElement('div');
+  sitio.innerHTML = `<div class=caja id=c>${dentro}</div>`;
+  document.body.append(sitio);
+  $('d').scrollTop = otra; $('c').scrollTop = fuera; mira();
+  for (const paso of pasos) { paso(); mira(); }
+  log(nombre + ':', por.join(' → '));
+  sitio.remove();
+};
+const d = (mas = '', alto = 150) => `<div id=d style="height: ${alto}px; overflow: auto; ${mas}"><div class=f id=b></div>${filas(20)}</div>`;
+const mueve = (id, v) => () => { $(id).scrollTop = v; };
+// Chromium ajusta las cajas en el orden en que están en la memoria, que cambia de una vez a otra. Si lo de fuera mira a algo de dentro de la otra y esta se
+// ajusta después, se pasa de largo: aquí no se cambia nada de dentro cuando el ancla de la de fuera está en ella.
+prueba('la de fuera mira a otra cosa', () => {
+  const todo = a + filas(3, 'y') + d() + filas(20, 'z');
+  par('crece la de fuera', todo, 180, 300, alto('a', 90), alto('b', 90), alto('y0', 20));
+  par('crecen las dos', todo, 180, 300, () => { $('a').style.height = $('b').style.height = '90px'; }, alto('b', 50), alto('a', 50));
+  par('crece la caja de dentro', todo, 180, 300, alto('d', 250), alto('b', 90), alto('a', 90));
+  par('la de dentro por encima', todo, 370, 300, alto('d', 250), alto('b', 90), alto('a', 90), alto('b', 20));
+  par('sin desplazar la de fuera', todo, 0, 300, alto('a', 90), alto('b', 90));
+  par('sin desplazar la de dentro', todo, 180, 0, alto('a', 90), alto('b', 90));
+  par('se mueve la de fuera', todo, 180, 300, alto('a', 60), mueve('c', 195), alto('b', 90), alto('a', 90));
+  par('se mueve la de dentro', todo, 180, 300, alto('a', 60), alto('b', 60), mueve('d', 350), alto('b', 90), alto('a', 90));
+  par('se mueve la de fuera a la vez', todo, 180, 300, alto('a', 60), () => { $('a').style.height = '90px'; $('c').scrollTop = 200; }, alto('a', 120));
+  par('la de dentro cambia de medidas', todo, 180, 300, alto('b', 60), () => { $('d').style.width = '200px'; $('b').style.height = '90px'; }, alto('a', 90), alto('b', 120));
+  par('encogen y se queda sin sitio', a + filas(3, 'y') + d() + filas(2, 'z'), 250, 300, alto('a', 10), alto('z1', 0), alto('a', 50), alto('z1', 50));
+  par('con overflow: hidden', a + filas(3, 'y') + d('overflow: hidden') + filas(20, 'z'), 180, 300, alto('a', 90), alto('b', 90));
+});
+prueba('la de fuera mira a algo de la de dentro', () => {
+  const todo = (mas = '') => a + filas(3, 'y') + d(mas, 600) + filas(20, 'z');
+  par('crece la de fuera', todo(), 320, 300, alto('a', 90), alto('x8', 90), alto('a', 20));
+  par('se mueve la de dentro', todo(), 320, 300, alto('a', 60), mueve('d', 330), alto('a', 90), alto('a', 120));
+  par('se mueve la de dentro a la vez', todo(), 320, 300, alto('a', 60), () => { $('a').style.height = '90px'; $('d').scrollTop = 350; }, alto('a', 120));
+  par('no la deja ella', todo('overflow-anchor: none'), 320, 300, alto('a', 90), alto('b', 90), alto('d', 700));
+  par('cambia de medidas', todo(), 320, 300, alto('a', 60), () => { $('d').style.width = '200px'; $('a').style.height = '90px'; }, alto('a', 120));
+});
+</script>

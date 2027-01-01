@@ -106,6 +106,36 @@ mod tests {
         );
     }
 
+    #[test]
+    fn la_barra_de_carga_avanza_sin_que_nadie_la_empuje() {
+        open(|page| {
+            let show = |page: &mut Page, is_loading: bool| {
+                let state = format!("{{url:'https://a.es/',host:'a.es',isLoading:{is_loading}}}");
+                js(page, &format!("faroUI.showState({state}); 0"));
+            };
+            let part = |page: &mut Page| {
+                let width = js(
+                    page,
+                    "document.getElementById('progress').getBoundingClientRect().width / document.getElementById('progress').offsetWidth",
+                );
+                width.parse::<f64>().expect("es un número")
+            };
+            assert_eq!(part(page), 0.0);
+            show(page, true);
+            let mut parts = Vec::new();
+            for at in (40..2000).step_by(20) {
+                page.run_until(Duration::from_millis(at));
+                parts.push(part(page));
+            }
+            assert!(parts.windows(2).skip(2).all(|pair| pair[0] < pair[1] && pair[1] - pair[0] < 0.06), "{parts:?}");
+            page.run_until(Duration::from_secs(9));
+            assert!((part(page) - 0.92).abs() < 1e-3, "no llega al final hasta que acabe");
+            show(page, false);
+            page.run_until(Duration::from_millis(9100));
+            assert_eq!(part(page), 0.0);
+        });
+    }
+
     const DAY: f64 = 864e5;
 
     #[test]

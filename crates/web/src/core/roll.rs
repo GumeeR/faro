@@ -1,6 +1,7 @@
 //! El rollo: lo que se ve de la página y lo de alrededor, escrito de una vez para que la ventana lo desplace sin volver a preguntar.
 //!
 //! Moverse no es cambiar. Si solo ha cambiado por dónde van las cajas con barra, el último rollo sigue valiendo mientras les quede de sobra hacia donde van.
+//! Lo que se anima solo con transformaciones u opacidad tampoco lo cambia: ver [`shared`](super::shared).
 //! Y lo que cambia por dentro de algo que no se ve, como un GIF, un lienzo o un vídeo, no obliga a escribir otro hasta que se ve.
 
 use std::time::Duration;
@@ -60,8 +61,12 @@ impl Core {
     /// Escribe lo que se ve y lo de alrededor: `margin` de más por arriba y por abajo, y a los lados como mucho media ventana.
     pub fn roll(&mut self, margin: f32, asked: Asked) -> Roll {
         let margin = self.margins(margin);
+        self.catch_up_to_paint();
+        self.update_layout();
+        let scores = self.prepare_scores();
         let roll = self.write(|scene| unroll(scene, margin, &asked.nodes.iter().copied().collect::<Vec<_>>()));
         let roll = roll.unwrap_or_else(|| Roll::fixed(DisplayList::empty()));
+        self.share(scores, &roll);
         let boxes = roll.scrollers().iter().map(|scroller| (scroller.clone(), self.place_of(scroller.node))).collect();
         let mut places = HashMap::default();
         for (i, scroller) in roll.scrollers().iter().enumerate() {
@@ -113,6 +118,7 @@ impl Core {
     pub fn needs_roll(&self) -> bool {
         let Some(rolled) = &self.rolled else { return true };
         self.has_changed()
+            || self.animations.is_outdated()
             || rolled.is_old
             || self.is_image_due()
             || rolled.outdated.iter().any(|node| self.is_seen(*node))
@@ -223,6 +229,9 @@ impl Core {
     }
 
     fn is_box_within(&self, tree: &LayoutTree, id: BoxId, reach: Size) -> bool {
+        if self.is_carried_around(tree, id) {
+            return true;
+        }
         let around = Sides::new(reach.height, reach.width, reach.height, reach.width);
         let viewport = self.styles.device().viewport;
         let window = Rect::new(0.0, 0.0, viewport.width, viewport.height).outset(around);

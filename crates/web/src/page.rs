@@ -42,6 +42,8 @@ pub struct Options {
     /// La hora que se le da a [`Page::advance`] es la de verdad, y sigue corriendo mientras se ejecuta un guion. Si no, dentro de cada uno está parada: así
     /// las pruebas dan siempre lo mismo.
     pub is_live: bool,
+    /// Quien la enseña mueve por su cuenta lo que pueda, según la hora: ver [`Roll::at`]. Si no, hay que pedirle a ella cada postura.
+    pub moves_alone: bool,
     /// Las fuentes. Las que traiga la página se añaden aquí, así que cada una necesita las suyas.
     pub fonts: Rc<FontContext>,
     /// Donde la página no pinta nada se ve lo que haya detrás, en vez del blanco.
@@ -68,6 +70,7 @@ impl Options {
             scripting: true,
             has_sound: false,
             is_live: false,
+            moves_alone: false,
             fonts: Rc::new(FontContext::system()),
             is_transparent: false,
             embedder: None,
@@ -268,6 +271,11 @@ impl Page {
     /// Lo mismo con `margin` píxeles de más por cada lado, para poder desplazarlo sin volver a preguntar.
     pub fn roll(&mut self, margin: f32) -> Roll {
         self.tree.roll(margin)
+    }
+
+    /// Cuándo empezó a contar el reloj con el que va lo que se mueve solo en un [`roll`](Self::roll), en el de la página.
+    pub fn hour_zero(&self) -> Duration {
+        self.world().place.opened
     }
 
     /// El último [`roll`](Self::roll) ya no vale: ha cambiado algo más que por dónde va cada caja con barra, o le queda poco de más.

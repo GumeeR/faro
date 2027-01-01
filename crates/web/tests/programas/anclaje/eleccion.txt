@@ -1,0 +1,50 @@
+— más adentro
+dentro de un grupo: 120 → 160 → 200 → 200 → 200
+un grupo que se ve entero: 240 → 240 → 240 → 280
+en un grupo que se acaba: 155 → 195 → 195 → 195
+en un grupo con relleno: 155 → 195 → 195 → 195
+en un grupo anidado: 155 → 195 → 235 → 235 → 235
+grupo sin alto: 130 → 170 → 210 → 210
+grupo sin alto que recorta: 130 → 170 → 170 → 170
+sobresale por abajo: 130 → 170 → 210 → 210
+sobresale por arriba: 80 → 120 → 120 → 120 → 120
+— lo que no cuenta
+display: contents: 120 → 160 → 200 → 200
+invisible: 120 → 160 → 200 → 200
+sin ancho: 120 → 120 → 120
+sin ancho pero con algo: 120 → 120 → 120
+sin alto: 100 → 140 → 160
+anónimas: 60 → 100 → 100
+en línea: 115 → 155 → 155
+un bloque en una caja en línea: 130 → 170 → 210 → 210
+saltos de línea: 95 → 135
+un salto que aparece: 35 → 35
+viñetas: 80 → 120 → 160
+viñetas de dentro: 90 → 130 → 130
+un campo de varias líneas: 130 → 170 → 170 → 130
+un campo: 110 → 150 → 150
+pseudoelementos: 140 → 180 → 240
+— textos
+uno largo: 300 → 340 → 340 → 300
+se mete otro delante: 300 → 340 → 380
+en una etiqueta: 500 → 500 → 540
+varios: 300 → 360 → 400
+al cambiar de letra: 400 → 400 → 400
+una lista: 700 → 740
+— flotantes
+por encima: 150 → 190 → 230 → 230
+solo uno: 90 → 130 → 130
+sobresale de su padre: 130 → 170 → 210 → 210
+de un nieto: 130 → 170 → 210 → 210
+todo flota: 300 → 340 → 340
+— otras disposiciones
+flex: 300 → 340 → 340
+flex al revés: 300 → 340 → 340 → 340
+rejilla: 300 → 340 → 440
+tabla: 320 → 360 → 360 → 360
+tabla con columnas: 320 → 320
+columnas: 120 → 160 → 200
+columnas que no caben: 300 → 340 → 380 → 380
+fieldset: 180 → 220 → 260
+details: 180 → 220 → 260 → 260
+svg: 180 → 220 → 220

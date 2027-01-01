@@ -4,14 +4,19 @@
 //! los sucesos que toquen y dice de qué elementos hay que recalcular el estilo. Los valores no se ponen aquí: los pide la crate `style` al recalcular
 //! cada elemento, y de contestarle se encarga [`mover`]. Entre fotogramas el tiempo no pasa.
 //!
+//! Lo que solo se transforma o cambia de opacidad lo puede mover quien enseña la página ([`score`]). De eso aquí solo se cuentan los sucesos, y cómo está
+//! se averigua cuando alguien lo pregunta: entonces el reloj sí se adelanta ([`Animations::set_hour`]).
+//!
 //! Una animación está en un [`Track`], el de su elemento o pseudoelemento, mientras le haga algo. Las que ya no hacen nada solo se conservan si JavaScript
 //! las tiene cogidas.
 
 mod mover;
 mod playback;
+mod score;
 mod timing;
 
 pub(crate) use playback::{PlayState, Playback, Refusal};
+pub(crate) use score::{Score, Stage};
 pub(crate) use timing::{Moment, Phase, Timing};
 
 use faro_base::hash::{HashMap, HashSet};
@@ -64,9 +69,11 @@ pub(crate) struct Animation {
     /// Lo último que dijo `animation-play-state`.
     declared: AnimationPlayState,
     /// Los fotogramas calculados para su elemento. `None` si no se han necesitado o si ya no valen.
-    timeline: Option<Timeline>,
+    timeline: Option<Arc<Timeline>>,
     /// El avance del que salen los valores que tiene puestos su elemento.
     applied: Option<f64>,
+    /// Su elemento está como si anunciara en `will-change` lo que cambia ella.
+    stirs: bool,
     /// Dónde estaba cuando se miró qué sucesos tocaban.
     last: (Phase, f64),
     /// Cuántos objetos de JavaScript la nombran.
@@ -85,6 +92,8 @@ struct Track {
     transitions: Transitions,
     /// La animación de cada transición en marcha.
     moving: HashMap<Arc<str>, u32>,
+    /// Alguna regla `!important` manda más que ellas. `None` si no se ha mirado.
+    is_overruled: Option<bool>,
 }
 
 /// Algo que contarle a la página.
@@ -112,6 +121,14 @@ pub(crate) struct Animations {
     /// Elementos cuyos valores han dejado de valer.
     touched: Vec<NodeId>,
     notices: Vec<Notice>,
+    /// Lo que otro puede mover se le puede dar.
+    pub can_share: bool,
+    /// Lo que mueve otro, y cómo se le ha dicho que va.
+    carried: HashMap<Place, Arc<Score>>,
+    /// Algo de eso se calculó con un estilo que ya no es el suyo.
+    is_outdated: bool,
+    /// Las que hay que devolver en el próximo paso por lo que ha pasado entre fotogramas.
+    late: Vec<u32>,
     /// Las que ha soltado JavaScript.
     dropped: Rc<RefCell<Vec<u32>>>,
 }
@@ -145,6 +162,7 @@ impl Animation {
             declared: AnimationPlayState::Running,
             timeline: None,
             applied: None,
+            stirs: false,
             last: (Phase::Idle, 0.0),
             handles: 0,
             batch: 0,
@@ -159,6 +177,11 @@ impl Animation {
         self.playback.state(now, self.timing.end())
     }
 
+    /// No hace nada en ningún elemento.
+    fn is_empty(&self) -> bool {
+        self.frames.is_none() && !matches!(self.owner, Owner::Transition(_))
+    }
+
     /// Verdadero si todavía hace algo o lo va a hacer: son las que da `getAnimations()`.
     fn is_relevant(&self, now: f64) -> bool {
         let moment = self.moment(now);
@@ -169,6 +192,11 @@ impl Animation {
             Phase::After => self.playback.rate() < 0.0 || moment.progress.is_some(),
         };
         is_ahead && !self.is_replaced
+    }
+
+    /// Su elemento no está como le toca ahora.
+    fn is_behind(&self, now: f64) -> bool {
+        self.moment(now).progress != self.applied || self.is_relevant(now) != self.stirs
     }
 }
 
@@ -211,7 +239,7 @@ impl Animations {
     pub fn set_place(&mut self, id: u32, place: Option<Place>) {
         let Some(animation) = self.all.get_mut(&id).filter(|a| a.place != place) else { return };
         let old = std::mem::replace(&mut animation.place, place.clone());
-        (animation.timeline, animation.applied) = (None, None);
+        (animation.timeline, animation.applied, animation.stirs) = (None, None, false);
         for place in [&old, &place].into_iter().flatten() {
             self.touched.push(place.0);
         }
@@ -251,7 +279,7 @@ impl Animations {
             _ => animation.elapsed(now),
         };
         let was_alive = animation.playback.cancel(now, animation.timing.end());
-        (animation.applied, animation.has_own_state) = (None, is_asked);
+        (animation.applied, animation.stirs, animation.has_own_state) = (None, false, is_asked);
         let last = std::mem::replace(&mut animation.last, (Phase::Idle, 0.0)).0;
         if let Some(place) = &animation.place {
             self.touched.push(place.0);
@@ -291,11 +319,26 @@ impl Animations {
     pub fn tick(&mut self, now: f64) -> Vec<u32> {
         // Antes de mover el reloj: lo que acabe ahora todavía tiene que contarlo y dejar de mandar en su elemento.
         self.collect();
+        self.advance(now, true);
+        std::mem::take(&mut self.late)
+    }
+
+    /// Adelanta el reloj entre dos fotogramas, para quien pregunta. Lo que haya pasado se cuenta en el siguiente, y lo que espera a empezar sigue esperando.
+    pub fn set_hour(&mut self, now: f64) {
+        if now > self.now {
+            self.advance(now, false);
+        }
+    }
+
+    fn advance(&mut self, now: f64, is_frame: bool) {
         self.now = self.now.max(now);
         let now = self.now;
-        let (mut watched, mut over) = (Vec::new(), Vec::new());
+        let (mut over, mut carried) = (Vec::new(), Vec::new());
         for (id, animation) in &mut self.all {
             let end = animation.timing.end();
+            if !is_frame && animation.playback.is_pending() {
+                continue;
+            }
             if animation.state(now) == PlayState::Idle && animation.last.0 == Phase::Idle {
                 continue;
             }
@@ -306,20 +349,30 @@ impl Animations {
                 over.push(*id);
             }
             if is_news && animation.handles > 0 {
-                watched.push(*id);
+                self.late.push(*id);
             }
             let moment = animation.moment(now);
             animation.note_events(moment, now, &mut self.notices);
-            if moment.progress != animation.applied
-                && let Some((node, _)) = &animation.place
+            if animation.is_behind(now)
+                && let Some(place) = &animation.place
             {
-                self.touched.push(*node);
+                // Quien la mueve sabe cuánto vale a cada hora, pero no que deje de tener su propio sitio en el orden de la página.
+                if animation.is_relevant(now) == animation.stirs && self.carried.contains_key(place) {
+                    carried.push(place.clone());
+                } else {
+                    self.touched.push(place.0);
+                }
             }
         }
         for id in over {
             self.note_over(id);
         }
-        watched
+        // Lo que mueve otro ya está donde le toca, salvo que haya acabado o vaya de otra manera.
+        for place in carried {
+            if !self.is_carried(&place) {
+                self.touched.push(place.0);
+            }
+        }
     }
 
     /// Lo que se ha empezado al preparar este mismo fotograma empieza a contar desde él. Devuelve lo mismo que [`tick`](Self::tick).
@@ -427,7 +480,11 @@ impl Animations {
         if !self.notices.is_empty() || !self.touched.is_empty() {
             return Some(self.now);
         }
-        self.all.values().filter_map(|animation| animation.next_tick(self.now)).min_by(f64::total_cmp)
+        let next = |animation: &Animation| {
+            let is_carried = animation.place.as_ref().is_some_and(|place| self.is_carried(place));
+            if is_carried { animation.next_event(self.now) } else { animation.next_tick(self.now) }
+        };
+        self.all.values().filter_map(next).min_by(f64::total_cmp)
     }
 
     /// Lo que hay que contar, en el orden en el que ha pasado.
@@ -523,6 +580,22 @@ impl Animation {
             Phase::After if is_forwards => self.playback.when(self.timing.end()),
             _ => Some(now),
         }
+    }
+
+    /// Lo mismo si la mueve otro: solo hay que contar lo que le pase. Va siempre hacia delante.
+    fn next_event(&self, now: f64) -> Option<f64> {
+        let moment = self.moment(now);
+        let time = match (moment.phase, &self.owner) {
+            (Phase::Idle, _) => return None,
+            (Phase::Before, _) => self.timing.delay,
+            (Phase::Active, Owner::Rule(_)) => {
+                let turns = moment.iteration.unwrap_or(0.0) + 1.0 - self.timing.iteration_start;
+                (self.timing.delay + turns * self.timing.duration).min(self.timing.bounds().1)
+            }
+            (Phase::Active, _) => self.timing.bounds().1,
+            _ => self.timing.end(),
+        };
+        self.playback.when(time).map(|at| at.max(now))
     }
 
     /// Apunta los sucesos de haber llegado hasta aquí desde la última vez (CSS Animations 2 §4, CSS Transitions 2 §5).

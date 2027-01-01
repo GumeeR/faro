@@ -301,7 +301,7 @@ fn viewport_overflow(document: &Document, styles: &dyn StyleSource, root: Option
 }
 
 /// El elemento cuyo `overflow` pasa a la ventana, y que por tanto se queda en `visible`.
-fn overflow_source(document: &Document, styles: &dyn StyleSource, root: NodeId) -> Option<NodeId> {
+pub fn overflow_source(document: &Document, styles: &dyn StyleSource, root: NodeId) -> Option<NodeId> {
     let is_visible = |style: &ComputedStyle| [style.overflow_x(), style.overflow_y()] == [&Overflow::Visible; 2];
     let root_style = styles.style(root)?;
     if !is_visible(root_style) || !document.is_html(root, &names::HTML) {

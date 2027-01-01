@@ -43,8 +43,8 @@ pub(crate) use script::{Loader, pump};
 pub(crate) use scrolls::Hand;
 pub(crate) use wheel::{may_stop_at, may_stop_somewhere, stoppers};
 pub(crate) use workers::{deliver, get_ready as get_worker_ready, run_script as run_worker_script};
-pub(crate) use world::FRAME;
 pub use world::{ConsoleLine, Navigation};
+pub(crate) use world::{FRAME, Grid};
 pub(crate) use world::{WebHost, World, world};
 
 use faro_dom::{DomError, NodeId};

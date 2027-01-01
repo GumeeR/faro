@@ -1,0 +1,19 @@
+— la de fuera mira a otra cosa
+crece la de fuera: 180/300 → 220/300 → 220/340 → 190/340
+crecen las dos: 180/300 → 220/340 → 220/300 → 180/300
+crece la caja de dentro: 180/300 → 180/300 → 180/340 → 220/340
+la de dentro por encima: 370/300 → 470/300 → 470/340 → 510/340 → 510/270
+sin desplazar la de fuera: 0/300 → 0/300 → 0/340
+sin desplazar la de dentro: 180/0 → 220/0 → 220/0
+se mueve la de fuera: 180/300 → 190/300 → 195/300 → 195/340 → 225/340
+se mueve la de dentro: 180/300 → 190/300 → 190/310 → 190/350 → 190/380 → 220/380
+se mueve la de fuera a la vez: 180/300 → 190/300 → 200/300 → 230/300
+la de dentro cambia de medidas: 180/300 → 180/310 → 180/310 → 220/310 → 220/340
+encogen y se queda sin sitio: 250/300 → 210/300 → 180/300 → 220/300 → 250/300
+con overflow: hidden: 180/300 → 220/300 → 220/340
+— la de fuera mira a algo de la de dentro
+crece la de fuera: 320/300 → 360/300 → 360/300 → 290/300
+se mueve la de dentro: 320/300 → 330/300 → 330/330 → 360/330 → 390/330
+se mueve la de dentro a la vez: 320/300 → 330/300 → 360/350 → 390/350
+no la deja ella: 320/300 → 320/300 → 320/300 → 320/300
+cambia de medidas: 320/300 → 330/300 → 330/300 → 360/300

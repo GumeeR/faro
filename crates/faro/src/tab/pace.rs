@@ -35,6 +35,11 @@ impl Tempo {
         let gone = now.saturating_duration_since(last).as_nanos() / self.every.as_nanos().max(1);
         last + self.every * (gone as u32 + 1)
     }
+
+    /// Para qué refresco es lo que se dibuje a esa hora: el último que ha pasado. La página pone a la misma hora lo que se mueve en sus fotogramas.
+    pub fn hour(&self, now: Instant) -> Instant {
+        if self.last.is_none() { now } else { self.next(now).checked_sub(self.every).unwrap_or(now) }
+    }
 }
 
 /// Quien avisa de cada refresco mientras se le pide.

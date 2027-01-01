@@ -19,7 +19,7 @@ versión 0.1.0; después, con las mismas webs grabadas, ha bajado entre un 0 y u
 
 | Qué | Faro | Brave |
 |---|---|---|
-| Artículo de Wikipedia, quieto (*) | 21 mW · **193 MB** | **5 mW** · 219 MB |
+| Artículo de Wikipedia, quieto (*) | 7 mW · **193 MB** | **5 mW** · 219 MB |
 | Un repositorio de GitHub, quieto (*) | **0 mW** · **299 MB** | 1 mW · 359 MB |
 | YouTube (búsqueda), quieto (*) | 14 mW · 680 MB | **0 mW** · **615 MB** |
 | Portada de Twitch, quieta (*) | 160 mW · **915 MB** | **52 mW** · 980 MB |
@@ -64,6 +64,17 @@ Brave dibuja con la tarjeta gráfica, que no está en esa cuenta, y Faro con el 
 desplazar Wikipedia eran 6,3-6,7 W con Faro y 6,6 W con Brave; parado, 5,8. En YouTube la diferencia sí era grande, 11,4 W y 7,4 W: es el JavaScript de la página, que en Faro necesita el
 triple de instrucciones.
 
+**Con la página ocupada.** Una rueda que gira mientras la página trabaja, y una lista a la que le crece lo de arriba mientras se lee. Imágenes por segundo y el parón más largo.
+
+| Qué pasa | Antes | Faro | Brave |
+|---|---|---|---|
+| La página trabaja 800 ms de cada segundo | 13 · 818 ms | **60 · 17 ms** | 60 · 18 ms |
+| Tiene cientos de tareas cortas pendientes | 0 · 4.000 ms | **60 · 17 ms** | 60 · 17 ms |
+| Unas tarjetas que laten, puestas justo antes de ocuparse | 17 | **53** | 54 |
+| Lo mismo que lo primero, pero cambia el color y no la postura | 16 · 808 ms | 16 · 808 ms | 14 · 803 ms |
+| Se baja por una lista que carga más, con un vídeo en marcha | 60 · 67 ms | 60 · 46 ms | **60 · 39 ms** |
+| Crece lo de arriba durante cuatro segundos | 10 saltos, de hasta 78 píxeles | **ninguno** | ninguno |
+
 Lo que se ve responde a la rueda entre 1 y 12 milésimas de segundo después, según en qué momento del refresco de la pantalla llegue, y lo mismo con la página parada.
 
 **Páginas que cambian.** Milisegundos que tarda un guion que cambia algo y mide después, muchas veces seguidas.
@@ -105,6 +116,8 @@ Lo que se ve responde a la rueda entre 1 y 12 milésimas de segundo después, se
 | No escribir otra vez lo que solo se ha desplazado, ni lo que se mueve donde no se ve | Desplazar GitHub, de 356 a 152 mW |
 | Dibujar en la memoria que enseña la pantalla, y una vez por refresco | Desplazar una página tranquila, de 138 a 35 mW, y 60 MB menos; GitHub, de 156 a 63 |
 | No despertar a la página por un observador si no ha cambiado nada | GitHub quieto, de 4 a 0 mW |
+| Animar fuera de la página lo que solo se transforma o cambia de opacidad | Una rueda de carga con la página ocupada, de 13 a 60 imágenes por segundo; Wikipedia quieta, de 23 a 7 mW |
+| Mirar si toca dibujar entre tarea y tarea | Una rueda con cientos de tareas cortas detrás, de parada a 60 imágenes por segundo |
 | No dibujar en una ventana que no se ve | Con la pantalla bloqueada, de 15-17 a 0 mW |
 | Contar por bloques la columna de cada error de JavaScript | GitHub: 145 millones de vueltas menos al abrirlo |
 
@@ -133,7 +146,9 @@ se ha movido son propias, pero se apoyan en trabajos anteriores:
 
 - Donde hay flotantes, columnas o textos con un límite de líneas no se pueden sumar letras: se vuelve a colocar más, y a veces la página entera.
 - Una web que atiende ella misma la rueda sigue siendo la que decide, y hay que esperarla. Pasa en YouTube, y no en Wikipedia, GitHub ni Twitch.
-- Con la página quieta y algo pequeño que se mueve, Faro gasta unas tres veces más que Brave: 14 mW frente a 5 en una animación de un botón.
+- Con la página quieta y algo pequeño que no para de moverse, Faro gasta más que Brave: 12 mW frente a 2 con una rueda de carga. Ya no pasa por la página, pero la dibuja el procesador.
+- Una animación que cambia otra cosa, como el color o el tamaño, sigue esperando a la página. En Brave también.
+- Abrir GitHub gasta un 5 % más que antes: algo se anima mientras carga, y ahora se dibuja 60 veces por segundo donde antes se quedaba parado.
 - Una tarjeta con sombra que gira en 3D sin parar gasta un 15 % más que cuando se dibujaba aplastada, sin perspectiva. Una sencilla, un tercio menos.
 - Al desplazar de lado se vuelve a dibujar todo: solo se copian los píxeles que suben o bajan.
 - El código traducido ocupa sitio: unos 35 MB en YouTube y en Twitch.

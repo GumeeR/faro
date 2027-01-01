@@ -1,0 +1,38 @@
+— crecer y encoger
+crece: 300 → 400 → 401 → 300
+encoge: 300 → 260 → 250
+arriba del todo: 0 → 0 → 0
+casi arriba: 1 → 1 → 1
+crece lo que se ve en parte: 20 → 20 → 20
+crece algo de debajo: 300 → 300 → 300 → 340
+crece la primera que se ve entera: 300 → 300 → 300
+crece la primera que se ve en parte: 320 → 320 → 320
+se mete algo: 300 → 450 → 400
+se mete algo justo antes: 300 → 450 → 400
+carga más al final: 300 → 300
+se esconde algo: 300 → 250 → 300
+— los topes
+encoge más de lo que hay: 150 → 500 → 120 → 150 → 190
+al final: 300 → 350 → 260 → 300 → 270 → 300
+se queda sin sitio y lo recupera: 300 → 270 → 220 → 290 → 340 → 370
+se acaba lo de abajo y vuelve: 280 → 270 → 280 → 290
+crece la caja: 280 → 100 → 100 → 110
+llega arriba: 30 → 30 → 30
+pasa de arriba: 30 → 30 → 30 → 30 → 30
+pierde la barra: 100 → 0 → 100 → 140
+no se ve un rato: 100 → 0 → 100 → 140
+— medidas con decimales
+décimas: 300 → 300 → 301 → 301 → 301 → 302 → 300
+filas con décimas: 300 → 310 → 300 → 307
+— lo que se ve de la caja
+con borde y relleno: 300 → 300 → 340 → 270
+el hueco de arriba puesto después: 300 → 300 → 320 → 320
+el hueco de arriba: 300 → 320 → 320 → 320
+el hueco en porcentaje: 300 → 320 → 350 → 350
+nada a la vista: 100 → 100 → 100
+200
+a lo ancho no: 60 → 60 → 60 → 60 → 100
+no se ve a lo ancho: 300 → 340
+con overflow: hidden: 300 → 340
+de derecha a izquierda: 300 → 340
+márgenes que se juntan: 300 → 370 → 390

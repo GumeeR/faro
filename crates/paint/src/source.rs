@@ -6,10 +6,11 @@ use std::sync::Arc;
 use faro_base::{Color, Size};
 use faro_css::values::Url;
 use faro_dom::{Document, Name, NodeId, names};
-use faro_layout::DatePiece;
+use faro_layout::{BoxId, DatePiece};
 use faro_svg::Effects;
 
 use crate::list::Picture;
+use crate::moves::Motion;
 
 /// Lo que hay que pintar y no está en el árbol de cajas: imágenes, lienzos, el estado de los controles, la selección…
 ///
@@ -62,6 +63,18 @@ pub trait PaintSource {
     fn composing(&self, node: NodeId) -> Option<Range<u32>> {
         let _ = node;
         None
+    }
+
+    /// Cómo se mueve sola una caja, si quien enseñe el dibujo la puede mover sin volver a preguntar. Tiene que estar ya como dice a esta
+    /// [hora](PaintSource::hour).
+    fn motion(&self, id: BoxId) -> Option<Arc<dyn Motion>> {
+        let _ = id;
+        None
+    }
+
+    /// La hora de la página, en milisegundos.
+    fn hour(&self) -> f64 {
+        0.0
     }
 
     /// La página prefiere el esquema oscuro.

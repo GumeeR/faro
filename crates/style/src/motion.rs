@@ -104,6 +104,15 @@ impl<'a> Moment<'a> {
         found.unwrap_or_default()
     }
 
+    /// Verdadero si alguna regla `!important` fija una de esas propiedades, así que las animaciones no la mueven.
+    pub fn insists_on(&self, names: &[&str]) -> bool {
+        let found = self.tree.with_request(self.pass, self.node, self.up, |stylist, request| {
+            let parent = self.owner.map_or(request.parent, |(own, _)| Some(own));
+            stylist.insists_on(&StyleRequest { parent, ..*request }, self.pseudo, names)
+        });
+        found.unwrap_or(false)
+    }
+
     /// El estilo del que parte un elemento que acaba de aparecer, si hay algún `@starting-style`.
     pub fn starting_style(&self) -> Option<ComputedStyle> {
         if !self.tree.has_starting {

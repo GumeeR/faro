@@ -111,6 +111,10 @@ SEMILLA=21 GUARDAR=/tmp/malas cargo test -p faro-paint --test rollo   # una sola
 `crates/web/tests/rueda.rs` da los mismos empujones de rueda por los dos caminos, el de la ventana y el de la página, y los compara entre sí y con lo que hace Chromium. También
 mira a quién se le cuenta cada paso de un gesto, por dónde va una muesca en cada fotograma y cuándo se avisa de que se ha acabado (`scrollend`).
 
+`crates/web/tests/solas.rs` hace lo mismo con lo que se anima: a muchas horas distintas, el dibujo que mueve la ventana tiene que ser igual, píxel a píxel, que el que haría la página
+entonces. Con `GUARDAR=carpeta` deja ahí lo que no coincida. Los programas de `tests/programas` se pasan además dos veces, con la página moviendo las animaciones y con la ventana.
+`crates/web/tests/turnos.rs` comprueba que se dibuja entre tarea y tarea, y que ninguna se queda sin hacer.
+
 Con el navegador entero, `faro --ensayo guion.txt` hace lo que diga un guion, como una persona. Con `desliza x y dy ms` (unos dedos), `muesca x y líneas` (una rueda que va a
 saltos) y `apunta archivo` se sabe a qué hora se enseña cada imagen y por dónde va la página en ella. Las órdenes están en `crates/faro/src/rehearsal.rs`.
 

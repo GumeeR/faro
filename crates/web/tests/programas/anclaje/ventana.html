@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclaje.js"></script>
+<body>
+<div id=p></div>
+<script>
+// La ventana: de cada cosa se apunta por dónde va.
+const a = '<div class=f id=a></div>';
+const pagina = (nombre, dentro, cuanto, ...pasos) => {
+  const [html, body] = [document.documentElement, document.body];
+  $('p').innerHTML = dentro;
+  scrollTo(0, cuanto);
+  const por = [scrollY];
+  for (const paso of pasos) { paso(); por.push(scrollY); }
+  log(nombre + ':', por.join(' → '));
+  html.style.cssText = body.style.cssText = $('p').innerHTML = $('p').style.cssText = '';
+  scrollTo(0, 0);
+};
+const raiz = (css) => () => { document.documentElement.style.cssText = css; }, cuerpo = (css) => () => { document.body.style.cssText = css; };
+prueba('crecer y encoger', () => {
+  pagina('crece', a + filas(40), 700, alto('a', 150), alto('a', 20));
+  pagina('arriba del todo', a + filas(40), 0, alto('a', 150), alto('a', 20));
+  pagina('se mete algo', filas(40), 700, () => $('x0').insertAdjacentHTML('beforebegin', filas(10, 'y')), () => { for (let i = 0; i < 10; i++) $('y' + i).remove(); });
+  pagina('carga más al llegar al final', filas(40), 1e6, () => $('x39').insertAdjacentHTML('afterend', filas(10, 'y')));
+  pagina('el tope del final', a + filas(20), 1e6, alto('a', 150), alto('a', 10), alto('x19', 0), alto('a', 90), alto('x19', 50));
+  pagina('encoge hasta no tener barra', a + filas(12), 50, alto('x11', 0), alto('a', 0), alto('x11', 50), alto('a', 50));
+  pagina('se vacía y se llena', a + filas(40), 700, () => { $('p').innerHTML = ''; }, () => { $('p').innerHTML = filas(40); }, alto('x0', 90));
+  pagina('se mide y luego cambia', a + filas(40), 700, alto('a', 60), () => { $('a').style.height = '90px'; log(scrollY, $('x20').getBoundingClientRect().y); $('a').style.height = '120px'; log(scrollY, $('x20').getBoundingClientRect().y); });
+});
+prueba('overflow-anchor en la raíz', () => {
+  pagina('en body', a + filas(40), 700, cuerpo('overflow-anchor: none'), alto('a', 90), cuerpo(''), alto('a', 120));
+  pagina('en html', a + filas(40), 700, raiz('overflow-anchor: none'), alto('a', 90), raiz(''), alto('a', 120));
+  pagina('en body, y html con barra', a + filas(40), 700, () => { raiz('overflow: scroll')(); cuerpo('overflow-anchor: none')(); }, alto('a', 90), cuerpo(''), alto('a', 120));
+  pagina('en html, y html con barra', a + filas(40), 700, raiz('overflow: scroll; overflow-anchor: none'), alto('a', 90), raiz('overflow: scroll'), alto('a', 120));
+  pagina('en html, y body con barra', a + filas(40), 700, () => { raiz('overflow-anchor: none')(); cuerpo('overflow: auto')(); }, alto('a', 90), raiz(''), alto('a', 120));
+  pagina('en body, con un ancla de antes', a + filas(40), 700, alto('a', 60), cuerpo('overflow-anchor: none'), alto('a', 90), cuerpo(''), alto('a', 120));
+  pagina('en html, con un ancla de antes', a + filas(40), 700, alto('a', 60), raiz('overflow-anchor: none'), alto('a', 90), raiz(''), alto('a', 120));
+});
+prueba('la raíz cambia', () => {
+  for (const css of ['width: 700px', 'margin: 10px', 'padding-top: 10px', 'position: relative', 'top: 5px', 'transform: translateX(1px)', 'min-height: 100%', 'color: red', 'overflow-y: scroll', 'font-size: 20px']) {
+    pagina('html, ' + css, a + filas(40), 700, alto('a', 60), () => { raiz(css)(); alto('a', 90)(); }, alto('a', 120), alto('a', 150));
+    pagina('body, ' + css, a + filas(40), 700, alto('a', 60), () => { cuerpo(css)(); alto('a', 90)(); }, alto('a', 120), alto('a', 150));
+  }
+  pagina('hueco en html', a + filas(40), 700, raiz('scroll-padding-top: 60px'), alto('a', 60), alto('x13', 70), alto('x14', 90), alto('x15', 90));
+  pagina('hueco en body', a + filas(40), 700, cuerpo('scroll-padding-top: 60px'), alto('a', 60), alto('x13', 70), alto('x14', 90), alto('x15', 90));
+});
+prueba('fijos, absolutos y pegajosos', () => {
+  pagina('cabecera que se queda fija', '<div id=h style="height: 60px">cabecera</div>' + a + filas(40), 700, alto('a', 60), estilo('h', 'position: fixed; top: 0; width: 100%'), alto('a', 90), estilo('h', 'position: static'), alto('a', 120));
+  pagina('cabecera fija con su hueco', `<div id=h style="height: 60px">cabecera</div>` + a + filas(40), 700, alto('a', 60), () => { estilo('h', 'position: fixed; top: 0; width: 100%')(); $('p').style.paddingTop = '60px'; }, alto('a', 90));
+  pagina('cabecera pegajosa', '<div id=h style="height: 60px; position: sticky; top: 0">cabecera</div>' + a + filas(40), 700, alto('a', 60), alto('h', 30), alto('a', 90));
+  pagina('aviso fijo', a + '<div style="position: fixed; top: 0; width: 100%; height: 600px" id=h>aviso</div>' + filas(40), 700, alto('a', 60), alto('h', 30), alto('a', 90));
+  pagina('todo en absoluto', `<div style="position: absolute; width: 100%">${a}${filas(40)}</div>`, 700, alto('a', 60), alto('x14', 90), alto('x10', 70));
+  pagina('columna absoluta al lado', `<div style="position: absolute; left: 500px; width: 90px">${filas(40, 'y')}</div>` + a + filas(40), 700, alto('a', 60), alto('y0', 90));
+  pagina('todo en una capa', `<dialog id=d style="margin: 0; padding: 0; border: 0; height: 900px; max-height: none">${filas(10, 'y')}</dialog>` + a + filas(40), 700, alto('a', 60), () => $('d').showModal(), alto('a', 90), () => $('d').close(), alto('a', 120));
+});
+prueba('lo que llega tarde', async () => {
+  const llega = (img, src) => new Promise((ok) => { img.onload = img.onerror = ok; img.src = src; });
+  const foto = (alto) => `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="${alto}"/>`;
+  $('p').innerHTML = `<img id=i style="display: block"><div id=m></div>` + filas(40); await llega($('i'), foto(20)); scrollTo(0, 700); log(scrollY);
+  await llega($('i'), foto(300)); log('una foto', scrollY); await llega($('i'), foto(120)); log('otra', scrollY);
+  const s = document.createElement('style'); s.textContent = '#x0 { height: 90px }'; document.head.append(s); log('una hoja', scrollY); s.remove(); log('se va', scrollY);
+  $('m').style.transition = 'height 50ms linear'; $('m').style.height = '0px'; log(scrollY); $('m').style.height = '80px'; await pausa(150); log('poco a poco', scrollY);
+  $('m').attachShadow({ mode: 'open' }).innerHTML = '<div style="height: 200px"></div><slot></slot>'; $('m').style.cssText = ''; log('en la sombra', scrollY);
+  $('p').innerHTML = ''; scrollTo(0, 0);
+});
+prueba('consultas de contenedor', () => {
+  pagina('dos vueltas', `<style>#k { container-type: inline-size } @container (max-width: 300px) { #b { height: 150px } }</style><div id=k><div class=f id=b></div></div>` + filas(40), 700, alto('x0', 60), estilo('k', 'width: 200px'), estilo('k', 'width: auto'), alto('x0', 90));
+  pagina('dos vueltas, en el camino', `<style>#k { container-type: inline-size } @container (max-width: 300px) { #b { height: 150px } }</style><div id=k><div class=f id=b></div>${filas(40)}</div>`, 700, alto('x0', 60), estilo('k', 'width: 200px'), estilo('k', 'width: auto'), alto('x0', 90));
+});
+prueba('sombras y ranuras', () => {
+  const abre = () => { $('s').attachShadow({ mode: 'open' }).innerHTML = '<div id=q style="height: 20px"></div><section><slot></slot></section><p>fin</p>'; };
+  pagina('ranura', `<div id=s>${filas(40)}</div>`, 0, abre, () => scrollTo(0, 500), () => { $('s').shadowRoot.getElementById('q').style.height = '80px'; }, alto('x0', 90), () => { $('s').shadowRoot.querySelector('section').style.paddingTop = '9px'; }, alto('x0', 120));
+});
+prueba('se quita el ancla', () => {
+  pagina('ella', a + filas(40), 700, alto('a', 60), () => $('x13').remove(), alto('a', 90));
+  pagina('y crece algo a la vez', a + filas(40), 700, alto('a', 60), () => { $('x13').remove(); $('a').style.height = '90px'; }, alto('a', 120));
+  pagina('se esconde', a + filas(40), 700, alto('a', 60), () => { $('x13').style.display = 'none'; $('a').style.height = '90px'; }, estilo('x13', 'display: block'), alto('a', 120));
+  pagina('se va a otro sitio', a + filas(40), 700, alto('a', 60), () => $('p').append($('x13')), alto('a', 90));
+  pagina('se va al principio', a + filas(40), 700, alto('a', 60), () => $('p').prepend($('x13')), alto('a', 90));
+  pagina('se cambia por otra igual', a + filas(40), 700, alto('a', 60), () => { $('x13').outerHTML = '<div class=f id=x13>13</div>'; $('a').style.height = '90px'; }, alto('a', 120));
+  pagina('se rehace la lista', `<div id=l>${a}${filas(40)}</div>`, 700, alto('a', 60), () => { $('l').innerHTML = `<div class=f></div>${a}${filas(40)}`; }, alto('a', 90));
+  pagina('se quita y se pone', a + filas(40), 700, alto('a', 60), () => { const x = $('x13'), y = x.nextSibling; x.remove(); y.before(x); $('a').style.height = '90px'; }, alto('a', 120));
+  pagina('su texto', a + '<p style="margin: 0" id=t>' + 'muchas palabras seguidas '.repeat(900) + '</p>', 300, alto('a', 60), () => { $('t').firstChild.data = 'otra cosa '.repeat(2000); $('a').style.height = '90px'; }, () => { $('t').textContent = 'otra cosa '.repeat(2000); $('a').style.height = '120px'; }, alto('a', 150));
+  pagina('se envuelve', a + filas(40), 700, alto('a', 60), () => { const e = document.createElement('section'); $('x13').before(e); e.append($('x13')); $('a').style.height = '90px'; }, alto('a', 120));
+  pagina('cambia el estilo de una caja de en medio', a + `<div id=m>${filas(40)}</div>`, 700, alto('a', 60), () => { $('m').style.display = 'flow-root'; $('a').style.height = '90px'; }, alto('a', 120));
+});
+</script>

@@ -15,6 +15,8 @@ use crate::tree::BoxId;
 #[derive(Clone, Debug, Default)]
 pub struct ScrollOffsets {
     offsets: NodeMap<Point<Lu>>,
+    /// Cuántos hay que no son cero.
+    count: usize,
     stuck: StuckCache,
 }
 
@@ -27,11 +29,19 @@ impl ScrollOffsets {
     /// Guarda el desplazamiento de un nodo.
     pub fn set(&mut self, node: NodeId, offset: Point<Lu>) {
         self.stuck = StuckCache::default();
-        if offset == Point::default() {
-            self.offsets.remove(node);
-        } else {
-            self.offsets.insert(node, offset);
-        }
+        let had =
+            if offset == Point::default() { self.offsets.remove(node) } else { self.offsets.insert(node, offset) };
+        self.count = self.count + usize::from(offset != Point::default()) - usize::from(had.is_some());
+    }
+
+    /// No hay nada desplazado.
+    pub fn is_empty(&self) -> bool {
+        self.count == 0
+    }
+
+    /// Los nodos en los que hay algo desplazado.
+    pub fn nodes(&self) -> impl Iterator<Item = NodeId> + '_ {
+        self.offsets.iter().map(|(node, _)| node)
     }
 
     /// Los mismos, cada uno en el píxel entero más cercano de una pantalla con `scale` por cada píxel de la página: así se dibujan. Lo que se mueve se ve

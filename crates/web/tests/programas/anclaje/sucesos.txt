@@ -1,0 +1,80 @@
+— se prepara
+· scroll ventana 700 300
+· scrollend ventana 700 300
+· scroll c 700 300
+· scrollend c 700 300
+— leyéndolo
+740
+fotograma 740
+· scroll ventana 740 300
+· scrollend ventana 740 300
+— sin leerlo
+fotograma
+· scroll ventana 700 300
+· scrollend ventana 700 300
+— sin leerlo ni pedir fotograma
+· scroll ventana 740 300
+· scrollend ventana 740 300
+— desde un fotograma
+700
+· scroll ventana 700 300
+· scrollend ventana 700 300
+fotograma
+— ida y vuelta
+740
+700
+— las dos cajas
+740 340
+· scroll ventana 740 340
+· scrollend ventana 740 340
+· scroll c 740 340
+· scrollend c 740 340
+— con un desplazamiento antes
+760
+· scroll ventana 760 340
+· scrollend ventana 760 340
+· scroll ventana 760 340
+· scrollend ventana 760 340
+— con un desplazamiento después
+800
+750
+· scroll ventana 750 340
+· scrollend ventana 750 340
+— vuelve con un desplazamiento
+710
+750
+· scrollend ventana 750 340
+— por el tope
+· scroll c 750 890
+· scrollend c 750 890
+ya
+860
+· scroll c 750 860
+· scrollend c 750 860
+890
+· scroll c 750 890
+· scrollend c 750 890
+— con observador
+tamaño 750
+tamaño 790
+· scroll ventana 790 890
+· scrollend ventana 790 890
+— lo que ve un observador
+tamaño 790
+tamaño 750
+850
+· scroll ventana 750 850
+· scrollend ventana 750 850
+· scroll c 750 850
+· scrollend c 750 850
+— dos seguidas
+· scroll ventana 820 850
+· scrollend ventana 820 850
+· scroll ventana 750 850
+· scrollend ventana 750 850
+— dentro de scroll
+· scroll ventana 900 850
+crece 940
+· scrollend ventana 940 850
+· scroll ventana 940 850
+· scrollend ventana 940 850

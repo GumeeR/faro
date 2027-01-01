@@ -1,5 +1,6 @@
 //! Preguntas sobre la geometría ya calculada: las de JavaScript (`getBoundingClientRect`, `offsetTop`…), las de la selección y las del ratón.
 
+mod anchor;
 mod descent;
 mod element;
 mod hit;
@@ -27,6 +28,8 @@ enum Until<'a> {
     Viewport(&'a ScrollOffsets),
     /// Hasta la caja de borde de un antepasado y sin contarlos: donde lo ha puesto la maquetación.
     Ancestor(BoxId, &'a ScrollOffsets),
+    /// Hasta la caja de borde de una caja con barra, contándolo todo y también lo que se ha desplazado ella: dónde se ve dentro de ella.
+    Scroller(BoxId, &'a ScrollOffsets),
 }
 
 impl LayoutTree {
@@ -191,6 +194,7 @@ impl LayoutTree {
         let (stop, scroll, moves) = match until {
             Until::Viewport(scroll) => (self.root(), scroll, true),
             Until::Ancestor(ancestor, scroll) => (ancestor, scroll, false),
+            Until::Scroller(scroller, scroll) => (scroller, scroll, true),
         };
         // Mientras no aparece ninguna transformación se suma en punto fijo, que es exacto.
         let mut matrix: Option<Matrix4> = None;

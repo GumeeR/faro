@@ -9,10 +9,11 @@ use std::sync::Arc;
 
 use faro_base::{Affine, Lu, Point, Rect, Sides, Size};
 use faro_gfx::{Filter, Projection};
-use faro_layout::{Peg, on_pixel};
+use faro_layout::{BoxId, Peg, on_pixel};
 
 use crate::depth::Cut;
-use crate::list::{ClipId, ClipNode, DisplayList, Draw, EVERYTHING, FAR, Group, Item, Lens, SpaceId, reach};
+use crate::list::{ClipId, ClipNode, DisplayList, Draw, EVERYTHING, FAR, Group, Item, Lens, SpaceId, is_clear, reach};
+use crate::moves::Moving;
 use crate::roll::Scroller;
 
 /// Unas coordenadas.
@@ -24,6 +25,8 @@ pub(crate) struct Space {
     pub step: Step,
     /// Las de la lente más interior por la que se ven, que pueden ser ellas mismas. Las de la ventana si no hay ninguna.
     pub frame: SpaceId,
+    /// Las más interiores de las que se mueven solas en las que están, que pueden ser ellas mismas. Las de la ventana si no hay ninguna.
+    pub mover: SpaceId,
 }
 
 /// Lo que separa unas coordenadas de las de fuera.
@@ -35,6 +38,8 @@ pub(crate) enum Step {
     Scroll(u32),
     /// Lo que se haya movido una caja `sticky`.
     Stick(u32),
+    /// Lo que se haya movido algo que se mueve solo.
+    Move(u32),
     /// Una lente. No hay matriz plana que las pase a las de fuera.
     Lens(u32),
 }
@@ -166,6 +171,8 @@ pub(crate) struct Poses {
     pegs: Vec<Pose>,
     /// De cada una, los píxeles que se ha movido desde donde se ha escrito, y los que quedan quitando lo que ya la mueven las de fuera.
     sticks: Vec<(Point<i32>, Point)>,
+    /// De cada cosa que se mueve sola, lo que pasa sus coordenadas a las de fuera. `None` si ahora no se ve.
+    moves: Vec<Option<Affine>>,
     /// Alguna ha quedado en un sitio en el que lo que lleva dentro se ajusta a los píxeles de otra manera.
     is_off: bool,
 }
@@ -246,6 +253,16 @@ impl Poses {
         self.is_off |= is_off;
     }
 
+    /// Lo siguiente que se mueve solo.
+    pub fn add_move(&mut self, at: Option<Affine>) {
+        self.moves.push(at);
+    }
+
+    /// Lo que va en esas coordenadas no se ve, mire quien mire.
+    fn hides(&self, space: &Space) -> bool {
+        matches!(space.step, Step::Move(i) if self.moves.get(i as usize).is_none_or(Option::is_none))
+    }
+
     /// Lo que pasa unas coordenadas a las de fuera.
     pub fn step(&self, space: &Space) -> Affine {
         let shift = |by: Option<&Point>| by.map_or(Affine::IDENTITY, |by| Affine::translate(by.x, by.y));
@@ -253,6 +270,7 @@ impl Poses {
             Step::Still(own) => own,
             Step::Scroll(i) => shift(self.tracks.get(i as usize)),
             Step::Stick(i) => shift(self.sticks.get(i as usize).map(|(_, by)| by)),
+            Step::Move(i) => self.moves.get(i as usize).copied().flatten().unwrap_or(Affine::scale(0.0, 0.0)),
             Step::Lens(_) => Affine::IDENTITY,
         }
     }
@@ -272,6 +290,11 @@ pub(crate) struct Sheet {
     pub pegs: Vec<Pegged>,
     pub sticks: Vec<Stick>,
     pub tilts: Vec<Tilt>,
+    /// Lo que se mueve solo, y la hora a la que se ha escrito todo en el reloj de la página.
+    pub moves: Vec<Moving>,
+    pub hour: f64,
+    /// Las cajas que se podrían mover solas si no fuera por lo que tienen alrededor.
+    pub refused: Vec<BoxId>,
     pub asked: Vec<Area>,
     /// Píxeles de la pantalla por píxel de CSS.
     pub scale: f32,
@@ -294,6 +317,10 @@ struct Kept {
 /// Lo que se ve con cada caja en una posición.
 pub(crate) struct Laid {
     spaces: Vec<Affine>,
+    /// Las coordenadas de las que no se ve nada. Vacío si se ven todas.
+    hidden: Vec<bool>,
+    /// Lo opaco que es ahora cada cosa que se mueve sola.
+    fades: Vec<f32>,
     /// Los recortes que se añaden a los escritos.
     more: Vec<ClipNode>,
     kept: Vec<Kept>,
@@ -311,22 +338,31 @@ impl Sheet {
         }
     }
 
-    fn poses(&self, offsets: &[Point<Lu>]) -> Poses {
+    fn poses(&self, offsets: &[Point<Lu>], at: Option<f64>) -> Poses {
         let mut poses = Poses::new(self.scale);
         self.tracks.iter().enumerate().for_each(|(i, track)| poses.add_track(track, self.offset(i, offsets)));
         self.pegs.iter().for_each(|peg| poses.add_peg(peg));
         self.sticks.iter().for_each(|stick| poses.add_stick(stick));
+        self.moves.iter().for_each(|moving| poses.add_move(moving.flat(self.hour_of(moving, at))));
         poses
+    }
+
+    /// A qué hora hay que mirar algo que se mueve solo.
+    fn hour_of(&self, moving: &Moving, at: Option<f64>) -> f64 {
+        at.filter(|_| !moving.is_held).unwrap_or(self.hour)
     }
 
     /// Ver [`Roll::is_exact`](crate::Roll::is_exact).
     pub fn is_exact(&self, offsets: &[Point<Lu>]) -> bool {
-        self.sticks.is_empty() || !self.poses(offsets).is_off
+        self.sticks.is_empty() || !self.poses(offsets, None).is_off
     }
 
     /// Lo que pasa cada una de las coordenadas a las de la ventana o, si se ven por una lente, a las del otro lado de ella.
-    pub fn matrices(&self, offsets: &[Point<Lu>]) -> Vec<Affine> {
-        let poses = self.poses(offsets);
+    pub fn matrices(&self, offsets: &[Point<Lu>], at: Option<f64>) -> Vec<Affine> {
+        self.matrices_in(&self.poses(offsets, at))
+    }
+
+    fn matrices_in(&self, poses: &Poses) -> Vec<Affine> {
         let mut out: Vec<Affine> = Vec::with_capacity(self.spaces.len());
         for space in &self.spaces {
             let own = poses.step(space);
@@ -374,12 +410,152 @@ impl Sheet {
         Some(spaces[space.index()].invert()?.apply(at))
     }
 
+    /// Las coordenadas de las que no se ve nada: algo que se mueve solo está de canto, o encogido hasta desaparecer.
+    fn hidden(&self, poses: &Poses, spaces: &[Affine]) -> Vec<bool> {
+        if self.moves.is_empty() {
+            return Vec::new();
+        }
+        let mut out: Vec<bool> = Vec::with_capacity(self.spaces.len());
+        for (space, to_page) in self.spaces.iter().zip(spaces) {
+            let is_around = out.get(space.parent.index()).copied().unwrap_or(false);
+            // Lo mismo que mira quien escribe lo que está quieto.
+            let is_flat = || space.mover != SpaceId::default() && to_page.determinant().abs().max(0.0) <= 1e-9;
+            out.push(is_around || poses.hides(space) || is_flat());
+        }
+        out
+    }
+
+    /// Cuándo hay que volver a dibujar porque se mueva solo algo que está a la vista con cada caja en esa posición: a esa hora, si no para.
+    pub fn next_move(&self, offsets: &[Point<Lu>], at: f64) -> Option<f64> {
+        let mut spaces: Option<Vec<Affine>> = None;
+        let mut soonest: Option<f64> = None;
+        for moving in self.moves.iter().filter(|moving| !moving.is_held) {
+            let Some(next) = moving.motion.next(at).filter(|next| soonest.is_none_or(|soonest| *next < soonest)) else {
+                continue;
+            };
+            let spaces = spaces.get_or_insert_with(|| self.matrices(offsets, Some(at)));
+            let limit = self.limit(moving.clip, spaces);
+            let is_seen = |(space, rect): &(SpaceId, Rect)| {
+                self.raise_rect(*space, rect, spaces).outset(Sides::all(1.0)).intersect(&limit).is_some()
+            };
+            if !limit.is_empty() && moving.reach.iter().any(is_seen) {
+                soonest = Some(next);
+            }
+        }
+        soonest
+    }
+
+    /// Termina de averiguar lo que hace falta de cada cosa que se mueve sola, cuando ya está todo escrito.
+    pub fn settle_moves(&mut self) {
+        if !self.moves.is_empty() {
+            self.hold_moves();
+            self.find_reach();
+        }
+    }
+
+    /// Deja quieto lo que tiene un filtro, un cristal o una lente por medio, por fuera o por dentro.
+    fn hold_moves(&mut self) {
+        let is_odd =
+            |group: &Group| !group.layer.filters.is_empty() || group.backdrop.is_some() || group.lens.is_some();
+        let (mut open, mut odd): (Vec<(Option<u32>, bool)>, usize) = (Vec::new(), 0);
+        for item in &self.items {
+            match &item.draw {
+                Draw::Begin(group) => {
+                    open.push((group.fade, is_odd(group)));
+                    odd += usize::from(is_odd(group));
+                }
+                Draw::End => {
+                    odd -= usize::from(open.pop().is_some_and(|(_, is_odd)| is_odd));
+                    continue;
+                }
+                _ => {}
+            }
+            if odd == 0 {
+                continue;
+            }
+            let mut at = self.spaces[item.space.index()].mover;
+            while let Step::Move(i) = self.spaces[at.index()].step {
+                self.moves[i as usize].is_held = true;
+                at = self.spaces[self.spaces[at.index()].parent.index()].mover;
+            }
+            open.iter().filter_map(|(fade, _)| *fade).for_each(|i| self.moves[i as usize].is_held = true);
+        }
+    }
+
+    /// Averigua hasta dónde llega en todo su recorrido cada cosa que se mueve sola.
+    fn find_reach(&mut self) {
+        let mut moves = std::mem::take(&mut self.moves);
+        for moving in &mut moves {
+            // Lo que la recorta desde fuera y no se mueve con nada.
+            while self.mover(self.clips[moving.clip.index()].space) != SpaceId::default() {
+                moving.clip = self.clips[moving.clip.index()].parent;
+            }
+        }
+        let mut fading: Vec<Option<u32>> = Vec::new();
+        for item in &self.items {
+            match &item.draw {
+                Draw::Begin(group) => fading.push(group.fade),
+                Draw::End => drop(fading.pop()),
+                _ => {
+                    let mover = self.mover(item.space);
+                    if mover == SpaceId::default() && fading.iter().all(Option::is_none) {
+                        continue;
+                    }
+                    let (space, rect) = self.climb(&moves, item.space, item.bounds);
+                    let mut at = mover;
+                    while let Step::Move(i) = self.spaces[at.index()].step {
+                        moves[i as usize].note_reach(space, rect);
+                        at = self.mover(self.spaces[at.index()].parent);
+                    }
+                    fading.iter().flatten().for_each(|i| moves[*i as usize].note_reach(space, rect));
+                }
+            }
+        }
+        self.moves = moves;
+    }
+
+    /// Por dónde pasa un rectángulo de unas coordenadas, visto desde unas de fuera que no se mueven solas.
+    fn climb(&self, moves: &[Moving], mut space: SpaceId, mut rect: Rect) -> (SpaceId, Rect) {
+        loop {
+            let mover = self.mover(space);
+            if mover == SpaceId::default() {
+                return (space, rect);
+            }
+            while space != mover {
+                let Space { parent, step, .. } = self.spaces[space.index()];
+                rect = match step {
+                    Step::Still(own) => own.apply_rect(&rect),
+                    // Lo de dentro puede estar en cualquier parte de lo que enseña.
+                    Step::Scroll(i) => self.port_in(&self.tracks[i as usize], parent),
+                    Step::Stick(_) | Step::Lens(_) | Step::Move(_) => EVERYTHING,
+                };
+                space = parent;
+            }
+            if let Step::Move(i) = self.spaces[mover.index()].step {
+                rect = moves[i as usize].sweep(&rect);
+            }
+            space = self.spaces[mover.index()].parent;
+        }
+    }
+
+    /// Por dónde se ve lo que lleva una caja con barra, en las coordenadas en las que está ella.
+    fn port_in(&self, track: &Track, space: SpaceId) -> Rect {
+        let ports = track.ports.iter().map(|port| &self.clips[port.index()]);
+        let own = ports.map(|port| if port.space == space { port.area } else { EVERYTHING });
+        own.reduce(|a, b| a.union(&b)).unwrap_or(EVERYTHING)
+    }
+
+    /// Las coordenadas más interiores de las que se mueven solas en las que están otras.
+    pub fn mover(&self, space: SpaceId) -> SpaceId {
+        self.spaces[space.index()].mover
+    }
+
     /// Ver [`Roll::asks`](crate::Roll::asks).
-    pub fn asks(&self, offsets: &[Point<Lu>], at: Point) -> bool {
+    pub fn asks(&self, offsets: &[Point<Lu>], hour: Option<f64>, at: Point) -> bool {
         if self.asked.is_empty() {
             return false;
         }
-        let spaces = self.matrices(offsets);
+        let spaces = self.matrices(offsets, hour);
         // La página mira el píxel entero en el que cae el punto, y algo girado o encogido puede asomar solo por una esquina de él.
         let pixel = Rect::new(at.x.floor(), at.y.floor(), 1.0, 1.0);
         let corners = [at, pixel.origin(), Point::new(pixel.right(), pixel.y), Point::new(pixel.x, pixel.bottom())];
@@ -399,9 +575,15 @@ impl Sheet {
         self.spaces[space.index()].frame
     }
 
-    /// Lo que se ve con cada caja en esa posición.
-    pub fn lay(&self, offsets: &[Point<Lu>]) -> Laid {
-        let spaces = self.matrices(offsets);
+    /// Lo que se ve con cada caja en esa posición, a esa hora.
+    pub fn lay(&self, offsets: &[Point<Lu>], at: Option<f64>) -> Laid {
+        let poses = self.poses(offsets, at);
+        let spaces = self.matrices_in(&poses);
+        let hidden = self.hidden(&poses, &spaces);
+        let fade = |moving: &Moving| {
+            if moving.motion.fades() { moving.motion.pose(self.hour_of(moving, at)).opacity } else { 1.0 }
+        };
+        let fades = self.moves.iter().map(fade).collect();
         let mut limits: Vec<Rect> = Vec::with_capacity(self.clips.len() + 8);
         for clip in self.clips.iter() {
             let own = spaces[clip.space.index()].apply_rect(&clip.area);
@@ -420,13 +602,22 @@ impl Sheet {
             view: self.view.map(|view| view.outset(Sides::all(1.0))),
             limits,
             open: Vec::new(),
+            skipped: Vec::new(),
             lenses: Vec::new(),
-            out: Laid { spaces, more: Vec::new(), kept: Vec::with_capacity(self.items.len().min(1024)) },
+            out: Laid { spaces, hidden, fades, more: Vec::new(), kept: Vec::with_capacity(self.items.len().min(1024)) },
         };
         for (index, item) in self.items.iter().enumerate() {
             match &item.draw {
-                Draw::Begin(group) => laying.begin(index, item, group),
-                Draw::End => laying.end(index),
+                Draw::Begin(group) => match laying.skip(group) {
+                    None => laying.begin(index, item, group),
+                    Some(skip) => laying.skipped.push(skip),
+                },
+                Draw::End if laying.skipped.last() != Some(&Skip::No) => drop(laying.skipped.pop()),
+                Draw::End => {
+                    laying.skipped.pop();
+                    laying.end(index);
+                }
+                _ if laying.skipped.contains(&Skip::Whole) => {}
                 _ => laying.add(index, item),
             }
         }
@@ -434,12 +625,12 @@ impl Sheet {
         laying.out
     }
 
-    /// Lo que se ve con cada caja en esa posición, como lista de dibujo.
-    pub fn through(&self, offsets: &[Point<Lu>]) -> DisplayList {
-        let Laid { spaces, more, kept } = self.lay(offsets);
+    /// Lo que se ve con cada caja en esa posición, a esa hora, como lista de dibujo.
+    pub fn through(&self, offsets: &[Point<Lu>], at: Option<f64>) -> DisplayList {
+        let Laid { spaces, more, kept, fades, .. } = self.lay(offsets, at);
         let copy = |kept: &Kept| {
             let item = &self.items[kept.index];
-            kept.item(item.space, item.draw.clone())
+            kept.item(item.space, item.draw.clone(), &fades)
         };
         let has_lenses = !self.tilts.is_empty();
         DisplayList { spaces, clips: self.clips.clone(), more, items: kept.iter().map(copy).collect(), has_lenses }
@@ -447,14 +638,14 @@ impl Sheet {
 
     /// Lo mismo con cada una donde estaba, aprovechando lo escrito.
     pub fn into_list(mut self) -> DisplayList {
-        let Laid { spaces, more, kept } = self.lay(&[]);
+        let Laid { spaces, more, kept, fades, .. } = self.lay(&[], None);
         for (at, kept) in kept.iter().enumerate() {
             // Van en orden: la que se quita de en medio ya no hace falta.
             self.items.swap(at, kept.index);
             let item = &mut self.items[at];
             (item.clip, item.bounds) = (kept.clip, kept.bounds);
             if let Draw::Begin(group) = &mut item.draw {
-                kept.settle(group);
+                kept.settle(group, &fades);
             }
         }
         self.items.truncate(kept.len());
@@ -505,20 +696,36 @@ impl Sheet {
 }
 
 impl Kept {
-    fn item(&self, space: SpaceId, mut draw: Draw) -> Item {
+    fn item(&self, space: SpaceId, mut draw: Draw, fades: &[f32]) -> Item {
         if let Draw::Begin(group) = &mut draw {
-            self.settle(group);
+            self.settle(group, fades);
         }
         Item { space, clip: self.clip, bounds: self.bounds, draw }
     }
 
     /// Le pone a un grupo lo que se ha averiguado de él.
-    fn settle(&self, group: &mut Group) {
+    fn settle(&self, group: &mut Group, fades: &[f32]) {
         group.end = self.end;
+        if let Some(opacity) = group.fade.and_then(|i| fades.get(i as usize)) {
+            group.layer.opacity = *opacity;
+        }
+        // Con esto puesto, es un grupo como cualquier otro.
+        (group.fade, group.is_thin) = (None, false);
         if let Some(lens) = &mut group.lens {
             lens.area = self.area;
         }
     }
+}
+
+/// Qué se hace con un grupo que puede cambiar de opacidad.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Skip {
+    /// Se escribe.
+    No,
+    /// Ahora no hace nada: lo que lleva se escribe suelto, como si no estuviera.
+    Edges,
+    /// No se ve nada de lo que lleva.
+    Whole,
 }
 
 /// Un grupo a medias.
@@ -559,6 +766,8 @@ struct Laying<'a> {
     /// Lo que deja ver cada recorte con todos los de fuera, en la ventana.
     limits: Vec<Rect>,
     open: Vec<Open>,
+    /// De cada grupo abierto, si se ha escrito.
+    skipped: Vec<Skip>,
     lenses: Vec<Glass>,
     out: Laid,
 }
@@ -597,7 +806,23 @@ impl<'a> Laying<'a> {
         }
     }
 
+    /// Si un grupo que empieza no hay que escribirlo, qué se hace con él. Es lo mismo que haría la página al escribirlo con lo opaco que es ahora.
+    fn skip(&mut self, group: &Group) -> Option<Skip> {
+        let opacity = group.fade.and_then(|i| self.out.fades.get(i as usize)).copied().unwrap_or(group.layer.opacity);
+        if self.skipped.contains(&Skip::Whole) || group.fade.is_some() && is_clear(opacity, group) {
+            Some(Skip::Whole)
+        } else if group.is_thin && opacity >= 1.0 {
+            Some(Skip::Edges)
+        } else {
+            self.skipped.push(Skip::No);
+            None
+        }
+    }
+
     fn add(&mut self, index: usize, item: &Item) {
+        if self.out.hidden.get(item.space.index()) == Some(&true) {
+            return;
+        }
         let area = self.out.spaces[item.space.index()].apply_rect(&item.bounds);
         let limit = &self.limits[item.clip.index()];
         // Los vídeos sueltos se quedan aunque no se vean: quien los pone tiene que saber dónde están.

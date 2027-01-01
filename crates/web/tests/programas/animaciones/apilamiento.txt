@@ -1,0 +1,100 @@
+— sin nada
+- -
+contexto -
+contexto contiene
+- -
+— un bloque
+opacity espera: contexto -, espera con relleno: contexto -, en marcha: contexto -, al acabar: - -, al acabar con relleno: contexto -, esperando al final: - -, hacia atrás, sin empezar: contexto -, hacia atrás, acabada: - - | después: - -
+transform espera: contexto contiene, espera con relleno: contexto contiene, en marcha: contexto contiene, al acabar: - -, al acabar con relleno: contexto contiene, esperando al final: - -, hacia atrás, sin empezar: contexto contiene, hacia atrás, acabada: - - | después: - -
+translate espera: contexto contiene, espera con relleno: contexto contiene, en marcha: contexto contiene, al acabar: - -, al acabar con relleno: contexto contiene, esperando al final: - -, hacia atrás, sin empezar: contexto contiene, hacia atrás, acabada: - - | después: - -
+rotate espera: contexto contiene, espera con relleno: contexto contiene, en marcha: contexto contiene, al acabar: - -, al acabar con relleno: contexto contiene, esperando al final: - -, hacia atrás, sin empezar: contexto contiene, hacia atrás, acabada: - - | después: - -
+scale espera: contexto contiene, espera con relleno: contexto contiene, en marcha: contexto contiene, al acabar: - -, al acabar con relleno: contexto contiene, esperando al final: - -, hacia atrás, sin empezar: contexto contiene, hacia atrás, acabada: - - | después: - -
+filter espera: contexto -, espera con relleno: contexto -, en marcha: contexto -, al acabar: - -, al acabar con relleno: contexto -, esperando al final: - -, hacia atrás, sin empezar: contexto -, hacia atrás, acabada: - - | después: - -
+backdropFilter espera: contexto -, espera con relleno: contexto -, en marcha: contexto -, al acabar: - -, al acabar con relleno: contexto -, esperando al final: - -, hacia atrás, sin empezar: contexto -, hacia atrás, acabada: - - | después: - -
+clipPath espera: contexto -, espera con relleno: contexto -, en marcha: contexto -, al acabar: - -, al acabar con relleno: contexto -, esperando al final: - -, hacia atrás, sin empezar: contexto -, hacia atrás, acabada: - - | después: - -
+maskImage espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+mixBlendMode espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+isolation espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+perspective espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+zIndex espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+position espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+transformStyle espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+transformOrigin espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+backgroundColor espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+left espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+— en línea
+l2 -
+opacity l1 -, l1 -, l2 -, l2 -
+transform l1 -, l1 -, l2 -, l2 -
+translate l1 -, l1 -, l2 -, l2 -
+filter l1 -, l1 -, l2 -, l2 -
+backdropFilter l1 -, l1 -, l2 -, l2 -
+clipPath l1 -, l1 -, l2 -, l2 -
+maskImage l2 -, l2 -, l2 -, l2 -
+perspective l2 -, l2 -, l2 -, l2 -
+— una fila de tabla
+transform espera: - contiene, espera con relleno: - contiene, en marcha: - contiene, al acabar: - -, al acabar con relleno: - contiene, esperando al final: - -, hacia atrás, sin empezar: - contiene, hacia atrás, acabada: - - | después: - -
+filter espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+perspective espera: - -, espera con relleno: - -, en marcha: - -, al acabar: - -, al acabar con relleno: - -, esperando al final: - -, hacia atrás, sin empezar: - -, hacia atrás, acabada: - - | después: - -
+— manda otra regla
+opacity espera: contexto -, espera con relleno: contexto -, en marcha: contexto -, al acabar: - -, al acabar con relleno: contexto -, esperando al final: - -, hacia atrás, sin empezar: contexto -, hacia atrás, acabada: - - | después: - -
+transform espera: contexto contiene, espera con relleno: contexto contiene, en marcha: contexto contiene, al acabar: - -, al acabar con relleno: contexto contiene, esperando al final: - -, hacia atrás, sin empezar: contexto contiene, hacia atrás, acabada: - - | después: - -
+filter espera: contexto -, espera con relleno: contexto -, en marcha: contexto -, al acabar: - -, al acabar con relleno: contexto -, esperando al final: - -, hacia atrás, sin empezar: contexto -, hacia atrás, acabada: - - | después: - -
+— reglas
+opaca contexto -, contexto -, contexto -, contexto -, contexto -, contexto -, contexto -, contexto -, - -, - - auto
+quieta contexto contiene, contexto contiene, contexto contiene, contexto contiene, contexto contiene, contexto contiene, contexto contiene, contexto contiene, - -, - - auto
+borrosa contexto -, contexto -, contexto -, contexto -, contexto -, contexto -, contexto -, contexto -, - -, - - auto
+color - -, - -, - -, - -, - -, - -, - -, - -, - -, - - auto
+pasa contexto contiene, contexto contiene, contexto contiene, contexto contiene, contexto contiene, contexto contiene, contexto contiene, contexto contiene, - -, - - auto
+noexiste - -, - -, - -, - -, - -, - -, - -, - -, - -, - - auto
+- -
+— al pasar por el reposo
+0 contexto contiene 1 none
+999 contexto contiene 1 none
+1000 contexto contiene 1 matrix(1, 0, 0, 1, 0, 0)
+1500 contexto contiene 0.5 matrix(0.91976, 0, 0, 0.91976, 0, 0)
+2000 contexto contiene 1 matrix(0.9, 0, 0, 0.9, 0, 0)
+3000 contexto contiene 1 matrix(1, 0, 0, 1, 0, 0)
+4500 contexto contiene 0.5 matrix(0.98024, 0, 0, 0.98024, 0, 0)
+contexto contiene
+- -
+— cambiar de regla
+contexto -
+contexto contiene
+- -
+- -
+— transiciones
+- -
+contexto - 1
+contexto -
+- -
+contexto contiene matrix(1, 0, 0, 1, 0, 0)
+contexto contiene
+— transiciones que vuelven al reposo
+contexto -
+contexto -
+contexto -
+- - 1
+- -
+— hasta que acaba
+opacity none contexto -, contexto -, - -, - -, - -
+opacity forwards contexto -, contexto -, contexto -, contexto -, - -
+transform none contexto contiene, contexto contiene, - -, - -, - -
+transform forwards contexto contiene, contexto contiene, contexto contiene, contexto contiene, - -
+filter forwards contexto -, contexto -, contexto -, contexto -, - -
+opaca none - -, - -, - -
+opaca forwards contexto -, contexto -, - -
+borrosa none - -, - -, - -
+borrosa forwards contexto -, contexto -, - -
+pasa none - -, - -, - -
+pasa forwards contexto contiene, contexto contiene, - -
+— por encima de las siguientes
+q2
+q1
+q1
+q2
+— un pseudoelemento
+s2
+s1
+s1
+s2

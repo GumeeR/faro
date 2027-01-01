@@ -2,14 +2,19 @@
 //!
 //! Se escribe en coordenadas propias, y al desplazar algo solo cambia cómo se pasa de unas a otras. Cuando moverlo no es solo trasladarlo, se escribe donde
 //! está y se apunta que esa caja con barra no se puede mover sola.
+//!
+//! Lo que se anima con transformaciones u opacidad, lo mismo, pero según la hora.
 
-use faro_base::{Lu, Point};
-use faro_css::values::{Matrix4, Overflow, OverscrollBehavior};
+use std::sync::Arc;
+
+use faro_base::{Lu, Point, Size};
+use faro_css::values::{BackfaceVisibility, Matrix4, Overflow, OverscrollBehavior};
 use faro_layout::{BoxId, Source};
 
 use super::effects::border_box;
-use super::{Painter, Place, Plane};
+use super::{Painter, Place, Plane, is_shift};
 use crate::list::SpaceId;
+use crate::moves::{Motion, Moving};
 use crate::roll::Scroller;
 use crate::sheet::Pegged;
 
@@ -181,6 +186,50 @@ impl Painter<'_> {
         let is_sticky = tree[scroller].sticky.is_some();
         let beyond = known(if is_sticky { Some(scroller) } else { tree.sticky_around(scroller) });
         Some(self.out.peg(Pegged { peg, scroller: index as u32, around, beyond }))
+    }
+
+    /// Pone una caja en coordenadas que se mueven solas. `None` si con lo que tiene alrededor, o por cómo se mueve, no basta con una matriz.
+    pub(super) fn move_alone(&mut self, id: BoxId, motion: Arc<dyn Motion>, place: &Place) -> Option<Place> {
+        if !self.is_plain_around(id, place.space) {
+            return None;
+        }
+        let (corner, rest) = self.corner(place.at);
+        // Lo que solo se desplaza conserva la fracción de píxel, como lo que está quieto.
+        let at = if motion.sweep().matrices.iter().all(is_shift) { rest } else { Point::default() };
+        let size = self.tree[id].border_box().to_f32().size();
+        // Dentro de una transformación no se corta por columnas.
+        let clip = place.column.as_ref().map_or(place.clip, |column| column.clip);
+        let index = self.out.add_move(Moving::new(motion, id, corner, size, clip)?)?;
+        self.moves.entry(id).or_insert(index);
+        let space = self.out.moved(place.space, index);
+        debug_assert_eq!(space.index(), self.planes.len(), "cada coordenada tiene su plano");
+        self.planes.push(Plane { base: place.space, since: Matrix4::IDENTITY, is_upright: false, is_deep: false });
+        Some(Place { space, at, clip, column: None })
+    }
+
+    /// El puesto de una caja cuya opacidad cambia sola.
+    pub(super) fn fade_alone(&mut self, id: BoxId, place: &Place) -> Option<u32> {
+        let motion = self.scene.source.motion(id).filter(|motion| motion.fades())?;
+        if motion.turns() {
+            return self.moves.get(&id).copied();
+        }
+        let moving = Moving::new(motion, id, [0.0; 2], Size::default(), place.clip);
+        let index =
+            moving.filter(|_| self.is_plain_around(id, place.space)).and_then(|moving| self.out.add_move(moving));
+        if index.is_none() {
+            self.out.refuse(id);
+        }
+        index
+    }
+
+    /// Una caja no está en un contexto 3D ni se ve en perspectiva, y tampoco lo empieza.
+    fn is_plain_around(&self, id: BoxId, space: SpaceId) -> bool {
+        let tree = self.tree;
+        let mut around = std::iter::successors(Some(id), |id| tree.step(*id));
+        !self.out.is_behind_glass(space)
+            && *self.style(id).backface_visibility() != BackfaceVisibility::Hidden
+            && tree.step(id).is_none_or(|around| tree.perspective(around).is_none())
+            && !around.any(|id| tree.keeps_depth(id))
     }
 
     /// Apunta en qué plano están unas coordenadas que solo se desplazan respecto a otras.

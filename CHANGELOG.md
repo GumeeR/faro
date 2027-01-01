@@ -6,6 +6,10 @@
 - **Desplazarse ya no espera a la página.** La ventana mueve sola lo que hay dibujado, que se escribe con margen por arriba y por abajo: la página, las cajas con
   barra y lo que se queda pegado (`position: sticky`). Con una web ocupada tres segundos no se movía nada hasta que acababa; ahora sigue a 60 imágenes por
   segundo. Si la web atiende ella misma la rueda, hay que seguir preguntándole.
+- **Las animaciones de transformación y de opacidad ya no esperan a la página.** Una rueda de carga sigue a 60 imágenes por segundo aunque la web esté ocupada; antes se paraba
+  hasta que acababa. Vale también para las transiciones y para las tarjetas grises que laten mientras carga una web, y la barra de carga de Faro avanza seguida.
+- **Una web con muchas tareas pendientes ya no deja la ventana parada.** Entre una y otra se mira si toca dibujar; antes se hacían todas de una vez, y con cientos de tareas cortas
+  seguidas lo que se movía iba a tirones o se quedaba quieto.
 - **Dibujar va en un hilo aparte**, así que desplazar YouTube va a 60 imágenes por segundo aunque la página esté ocupada.
 - **Se dibuja en la misma memoria que enseña la pantalla**, sin copias de por medio, y una vez por cada refresco, sea a 60 o a 120 por segundo.
 - **Con todo junto, desplazar gasta mucha menos energía del procesador:** un 48 % menos en YouTube, un 64 % en Wikipedia y un 81 % en GitHub. Cada web ocupa entre 35 y 75 MB menos, y una
@@ -30,6 +34,10 @@
 - Los errores de JavaScript ya no cuentan su columna desde el principio de la línea, que en un programa comprimido puede medir un mega.
 
 ### Cambia
+- **Lo que se anima cuenta como si llevara `will-change`,** como en los demás navegadores: desde que espera su retraso hasta que acaba, lo que tiene `z-index` alrededor no cambia de orden cada vez que
+  pasa por el reposo.
+- **Lo que estás leyendo ya no salta cuando cambia de alto lo que tiene por encima,** como una imagen o un anuncio que llegan tarde. Es lo que hace Chrome, y una web lo puede quitar con
+  `overflow-anchor: none`.
 - **La rueda mueve una sola caja por gesto**, la que elige al empezar, con las reglas de Chrome: pasa a la de fuera si a la de dentro no le queda a dónde ir, y
   hace caso de `overscroll-behavior`. Lo mismo dentro de los marcos.
 - Todos los pasos de un gesto los oye el elemento en el que empezó, aunque al moverse la página quede otro debajo del ratón. Quien escucha la rueda sin poder pararla la oye

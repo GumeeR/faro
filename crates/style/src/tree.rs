@@ -237,6 +237,13 @@ impl StyleTree {
         self.styles.get(node)?.pseudo(which).map(|look| &look.own)
     }
 
+    /// El estilo de un elemento, o de uno de sus pseudoelementos, sin lo que le imponen las animaciones: sobre él se calculan los fotogramas.
+    pub fn base(&self, node: NodeId, pseudo: Option<&PseudoElement>) -> Option<&Arc<ComputedStyle>> {
+        let entry = self.styles.get(node)?;
+        let look = if let Some(which) = pseudo { entry.pseudo(which)? } else { &entry.look };
+        Some(&look.base)
+    }
+
     /// El atributo `style` de un elemento, ya analizado.
     pub fn inline_block(&mut self, document: &Document, node: NodeId) -> Option<&DeclarationBlock> {
         self.load_blocks(document, node);

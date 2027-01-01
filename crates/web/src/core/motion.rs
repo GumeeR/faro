@@ -45,6 +45,7 @@ pub(crate) struct Step {
 impl Core {
     /// Lo que imponen las animaciones ha cambiado, y hay que recalcular a quien le toque.
     pub(super) fn pass_on_motion(&mut self) {
+        self.catch_up_if_asked();
         for node in self.animations.take_touched() {
             self.styles.note_time(&self.document, node);
         }

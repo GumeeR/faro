@@ -97,11 +97,7 @@ const showState = (state) => {
   pretty();
   progress();
 };
-let step = 0;
-const progress = () => {
-  if (isLoading && !step) { step = 10; tick(); } else if (!isLoading && step) { step = 0; $('progress').style.width = '0'; }
-};
-const tick = () => { if (!step) return; step += (92 - step) * 0.12; $('progress').style.width = step + '%'; if (step < 91) setTimeout(tick, 120); };
+const progress = () => $('progress').classList.toggle('on', isLoading);
 $('back').onclick = () => ask('go', -1);
 $('forward').onclick = () => ask('go', 1);
 $('reload').onclick = () => ask(isLoading ? 'stop' : 'reload');

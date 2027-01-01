@@ -1,6 +1,6 @@
 //! Transiciones: cuándo empieza una, desde dónde y qué pasa si el estilo cambia a mitad de camino (CSS Transitions 1 §3).
 
-use super::{Animated, AnimatedValue, AnimatedValues};
+use super::{Animated, AnimatedValue, AnimatedValues, Stirring};
 use crate::cascade::Stylist;
 use crate::properties::{ComputedStyle, LonghandId, PropertyName};
 use crate::values::{Blend, Easing, TransitionBehavior};
@@ -27,6 +27,11 @@ impl Transition {
         self.property.name()
     }
 
+    /// Lo que le hace al elemento mientras está en marcha o a punto de empezar.
+    pub fn stirring(&self) -> Stirring {
+        self.property.stirring()
+    }
+
     /// Instante en que cambió el estilo.
     pub fn requested(&self) -> f64 {
         self.requested
@@ -49,7 +54,11 @@ impl Transition {
 
     /// Lo avanzado en un instante, con su ritmo aplicado.
     fn progress(&self, now: f64) -> f64 {
-        let elapsed = now - self.start;
+        self.progress_after(now - self.start)
+    }
+
+    /// Lo mismo con lo que hace que empezó a moverse.
+    fn progress_after(&self, elapsed: f64) -> f64 {
         let progress = if self.duration > 0.0 { (elapsed / self.duration).clamp(0.0, 1.0) } else { 1.0 };
         self.easing.evaluate(progress, elapsed < 0.0)
     }
@@ -60,6 +69,13 @@ impl Transition {
         let delay = self.start - self.requested;
         self.requested = now - elapsed;
         self.start = self.requested + delay;
+    }
+
+    /// Añade a `out` lo que vale en `now` si han pasado `elapsed` segundos desde que cambió el estilo. Es lo mismo que moverla y preguntar después.
+    pub fn sample_at(&self, now: f64, elapsed: f64, out: &mut AnimatedValues) {
+        let delay = self.start - self.requested;
+        let elapsed = now - (now - elapsed + delay);
+        self.property.store(self.property.between(&self.from, &self.to, self.progress_after(elapsed)), out);
     }
 
     /// Su ritmo.

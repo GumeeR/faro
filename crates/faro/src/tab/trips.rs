@@ -114,6 +114,7 @@ impl Tab {
             reduced_motion: self.view.taste.is_calm,
             smooth_scroll: self.view.taste.is_gradual,
             is_live: true,
+            moves_alone: true,
             has_sound: true,
             is_transparent: self.is_interface,
             embedder: Some(self.host.clone()),

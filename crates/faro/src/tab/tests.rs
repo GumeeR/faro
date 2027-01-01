@@ -467,6 +467,39 @@ fn con_la_ventana_tapada_no_se_trabaja_y_al_destaparla_se_sigue() {
 }
 
 #[test]
+fn lo_que_gira_sigue_con_la_pagina_ocupada_y_no_gasta_si_no_se_ve() {
+    let mut bench = Bench::open("https://a.es/", |_| {
+        html(
+            "<title>-</title><style>@keyframes gira{to{transform:rotate(1turn)}}i{display:block;width:90px;height:90px;background:red;
+            animation:gira 1s linear infinite}</style><i></i><div style='height:9000px'></div><script>
+            const stop = (ms) => { document.title = 'ocupada'; const end = performance.now() + ms; while (performance.now() < end); };
+            setTimeout(() => { document.title = 'lista'; }, 300)</script>",
+        )
+    });
+    bench.wait("que se abra", |state, _| (state.title == "lista").then_some(()));
+    bench.frames(SOON);
+    bench.tell(Command::Run("stop(1500); document.title = 'libre'".into()));
+    // Con la página parada no llega nada de ella: lo que se ve lo dibuja el pintor solo.
+    bench.frames(Duration::from_millis(100));
+    let busy = bench.frames(Duration::from_secs(1));
+    assert!(bench.state.title == "lista", "se ha soltado antes de tiempo: no se ha probado nada");
+    assert!(busy > 30, "{busy} dibujos en un segundo");
+    bench.wait("que se suelte", |state, _| (state.title == "libre").then_some(()));
+    for (hide, show) in [
+        (Command::Cover(true), Command::Cover(false)),
+        (Command::Show(false), Command::Show(true)),
+        (Command::Run("scrollTo(0, 4000)".into()), Command::Run("scrollTo(0, 0)".into())),
+    ] {
+        bench.tell(hide);
+        bench.frames(SOON);
+        assert_eq!(bench.frames(Duration::from_millis(600)), 0, "nadie la ve");
+        bench.tell(show);
+        bench.frames(SOON);
+        assert!(bench.frames(Duration::from_millis(600)) > 15, "al volver sigue");
+    }
+}
+
+#[test]
 fn lo_que_dice_una_pagina_tiene_un_limite() {
     let mut bench = Bench::open("https://a.es/", |_| {
         html(

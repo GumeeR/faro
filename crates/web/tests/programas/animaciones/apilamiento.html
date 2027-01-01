@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<!-- Lo que se anima se porta como si estuviera en `will-change`, valga lo que valga en ese instante: desde que espera hasta que acaba. -->
+<style>
+body { margin: 0 } #m { position: absolute; left: 60px; top: 50px; width: 300px } #p { width: 100px; height: 100px; background: #ccc }
+#c { position: relative; z-index: -1; width: 50px; height: 50px; background: red } #f { position: fixed; left: 0; top: 0; width: 5px; height: 5px }
+@keyframes opaca { from, to { opacity: 1 } 50% { opacity: .5 } } @keyframes quieta { from, to { transform: none } 50% { transform: scale(.9) } } @keyframes borrosa { from, to { filter: none } }
+@keyframes color { to { background-color: blue } } @keyframes pasa { from, to { translate: none } }
+#q { position: absolute; left: 400px; top: 0 } #q b { display: block; width: 40px; height: 40px; background: green } #q b + b { margin-top: -40px; background: blue }
+#l { position: absolute; left: 60px; top: 250px; font: 20px/40px monospace; white-space: nowrap } #l b { background: #ccc } #l2 { margin-left: -60px } #g { position: fixed; left: 0; top: 0; width: 5px; height: 5px }
+#s { position: absolute; left: 500px; top: 0 } #s p { margin: 0; width: 40px; height: 40px } #s p::before { content: ''; display: block; width: 40px; height: 40px; background: red } #s p + p { margin-top: -40px }
+</style>
+<div id=m><div id=p><div id=c></div><div id=f></div></div></div>
+<div id=q><b id=q1></b><b id=q2></b></div>
+<div id=l><b id=l1>aaaaaaaaaa<i id=g></i></b><b id=l2>bbbbbbbbbb</b></div>
+<div id=s><p id=s1></p><p id=s2></p></div>
+<script>
+// Si es contexto de apilamiento, lo que tiene `z-index: -1` se queda dentro, encima de su fondo. Y si contiene lo fijo, no está en la esquina de la ventana.
+const ve = () => [document.elementFromPoint(85, 75) === c ? 'contexto' : '-', f.getBoundingClientRect().left === 0 ? '-' : 'contiene'].join(' ');
+const fr = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))), nueva = (css) => { p.style.cssText = ''; p.getAnimations().forEach((a) => a.cancel()); p.offsetWidth; p.style.cssText = css; };
+const reposo = { opacity: '1', transform: 'none', translate: 'none', rotate: 'none', scale: 'none', filter: 'none', backdropFilter: 'none', clipPath: 'none', maskImage: 'none', mixBlendMode: 'normal', isolation: 'auto', perspective: 'none', zIndex: 'auto', position: 'static', transformStyle: 'flat', transformOrigin: '0px 0px', backgroundColor: 'red', left: '0px' };
+const casos = { espera: [{ delay: 1000 }, 500], 'espera con relleno': [{ delay: 1000, fill: 'both' }, 500], 'en marcha': [{}, 500], 'al acabar': [{}, 1000], 'al acabar con relleno': [{ fill: 'forwards' }, 1000], 'esperando al final': [{ endDelay: 1000 }, 1500], 'hacia atrás, sin empezar': [{ endDelay: 1000 }, 1500, -1], 'hacia atrás, acabada': [{ delay: 1000 }, 500, -1] };
+const todos = (css, cuales = Object.keys(reposo)) => { for (const k of cuales) { nueva(css); log(k, Object.entries(casos).map(([n, [o, t, v]]) => { const a = p.animate({ [k]: [reposo[k], reposo[k]] }, { duration: 1000, ...o }); if (v) a.playbackRate = v; a.pause(); a.currentTime = t; const r = ve(); a.cancel(); return n + ': ' + r; }).join(', '), '| después:', ve()); } };
+prueba('sin nada', () => { log(ve()); p.style.willChange = 'opacity'; log(ve()); p.style.willChange = 'transform'; log(ve()); p.style.willChange = ''; log(ve()); });
+prueba('un bloque', () => todos(''));
+prueba('en línea', () => { const arriba = () => { const r = l2.getBoundingClientRect(); return [document.elementFromPoint(r.left + 10, r.top + 10).id, g.getBoundingClientRect().left === 0 ? '-' : 'contiene'].join(' '); }; log(arriba()); for (const k of ['opacity', 'transform', 'translate', 'filter', 'backdropFilter', 'clipPath', 'maskImage', 'perspective']) { const a = l1.animate({ [k]: [reposo[k], reposo[k]] }, { duration: 1000, delay: 1000 }), r = [arriba()]; a.pause(); a.currentTime = 1500; r.push(arriba()); a.currentTime = 2000; r.push(arriba()); a.cancel(); r.push(arriba()); log(k, r.join(', ')); } });
+prueba('una fila de tabla', () => todos('display: table-row', ['transform', 'filter', 'perspective']));
+prueba('manda otra regla', () => todos('opacity: 1 !important; transform: none !important; filter: none !important', ['opacity', 'transform', 'filter']));
+prueba('reglas', async () => { for (const k of ['opaca', 'quieta', 'borrosa', 'color', 'pasa', 'noexiste']) { const r = []; for (const css of ['1s 9s', '1s 9s both', '9s', '9s paused', '9s -9s']) { nueva(`animation: ${k} ${css}`); r.push(ve()); await fr(); r.push(ve()); } log(k, r.join(', '), getComputedStyle(p).willChange); } nueva(''); log(ve()); });
+prueba('al pasar por el reposo', () => { nueva('animation: opaca 1s 1s infinite paused, quieta 2s 1s infinite paused'); const [a, b] = p.getAnimations(); for (const t of [0, 999, 1000, 1500, 2000, 3000, 4500]) { a.currentTime = b.currentTime = t; log(t, ve(), getComputedStyle(p).opacity, getComputedStyle(p).transform); } a.cancel(); log(ve()); b.cancel(); log(ve()); });
+prueba('cambiar de regla', async () => { nueva('animation: opaca 9s'); log(ve()); p.style.animationName = 'quieta'; log(ve()); p.style.animationName = 'color'; log(ve()); p.style.animation = 'none'; log(ve()); });
+prueba('transiciones', async () => { nueva('transition: opacity 1s 9s, transform 1s 9s'); log(ve()); p.style.opacity = '.5'; log(ve(), getComputedStyle(p).opacity); await fr(); log(ve()); p.style.opacity = ''; log(ve()); p.style.transform = 'scale(1)'; log(ve(), getComputedStyle(p).transform); p.style.transform = ''; log(ve()); });
+prueba('transiciones que vuelven al reposo', async () => { nueva('opacity: .5'); log(ve()); p.style.transition = 'opacity 40ms'; p.style.opacity = '1'; log(ve()); const [a] = p.getAnimations(); a.pause(); a.currentTime = 39; log(ve()); a.play(); await a.finished; log(ve(), getComputedStyle(p).opacity); await fr(); log(ve()); });
+prueba('hasta que acaba', async () => { for (const [k, fill] of [['opacity', 'none'], ['opacity', 'forwards'], ['transform', 'none'], ['transform', 'forwards'], ['filter', 'forwards']]) { nueva(''); const a = p.animate({ [k]: [reposo[k], reposo[k]] }, { duration: 30, delay: 30, fill }); const r = [ve()]; await a.ready; r.push(ve()); await a.finished; r.push(ve()); await fr(); r.push(ve()); a.cancel(); r.push(ve()); log(k, fill, r.join(', ')); } for (const k of ['opaca', 'borrosa', 'pasa']) for (const fill of ['none', 'forwards']) { nueva(`animation: ${k} 30ms 30ms ${fill}`); await p.getAnimations()[0].finished; const r = [ve()]; await fr(); r.push(ve()); nueva(''); r.push(ve()); log(k, fill, r.join(', ')); } });
+prueba('por encima de las siguientes', async () => { const arriba = () => document.elementFromPoint(420, 20).id; log(arriba()); const a = q1.animate({ opacity: [1, 1] }, { duration: 30, delay: 30 }); log(arriba()); await a.ready; log(arriba()); await a.finished; log(arriba()); });
+prueba('un pseudoelemento', async () => { const arriba = () => document.elementFromPoint(520, 20).id; log(arriba()); const a = s1.animate({ opacity: [1, 1] }, { duration: 1000, delay: 1000, pseudoElement: '::before' }); log(arriba()); a.currentTime = 1500; log(arriba()); a.cancel(); await fr(); log(arriba()); });
+</script>

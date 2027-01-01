@@ -11,7 +11,7 @@ use super::apply::{Registry, Surroundings, compute, compute_block};
 use super::collect::{Matched, Origin, Search, Source};
 use super::highlight::Highlight;
 use super::pseudo::accepted;
-use super::rules::{Drawer, Keyframe, Reach, RuleData, RuleSet, SheetSource};
+use super::rules::{Contents, Drawer, Keyframe, Reach, RuleData, RuleSet, SheetSource};
 use super::sharing::{Hit, Lineage, Sharing, StyleKey};
 use super::zoom::{is_figure, outer_zoom};
 use crate::animate::AnimatedValues;
@@ -349,6 +349,18 @@ impl Stylist {
             return self.computed_highlight(request, parent, None, accepted, Some(&matching)).into_style();
         }
         self.finish(request, &matching, parent, parent, &Wearer::of_pseudo(pseudo), accepted)
+    }
+
+    /// Verdadero si alguna regla `!important` fija una de esas propiedades: entonces las animaciones no la mueven.
+    pub fn insists_on<E: Element>(
+        &self,
+        request: &StyleRequest<'_, E>,
+        pseudo: Option<&PseudoElement>,
+        names: &[&str],
+    ) -> bool {
+        let matching = self.matching(request, pseudo);
+        let mut blocks = matching.blocks.iter().filter(|block| block.contents.has(Contents::IMPORTANT));
+        blocks.any(|block| names.iter().any(|name| block.declarations.is_important(name)))
     }
 
     /// Los bloques que valen para uno de los pseudoelementos del elemento, o `None` si no hay ninguno.

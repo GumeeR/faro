@@ -80,6 +80,9 @@ pub(crate) fn open(
     let mut core = Core::new(url, document, device, fonts, line);
     core.fallback_base = fresh.base;
     core.is_transparent = options.is_transparent || !is_top;
+    // Un marco se dibuja entero cada vez que cambia.
+    core.animations.can_share = is_top && options.moves_alone;
+    core.shared.clock.follow(&agent.pulse);
     let realm = if agent.is_new.replace(false) { ctx.realm() } else { ctx.new_realm() };
     let place = Place {
         tree: tree.clone(),

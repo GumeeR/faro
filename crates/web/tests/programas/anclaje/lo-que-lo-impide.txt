@@ -1,0 +1,454 @@
+— la de en medio
+position: relative: 300 → 310 → 310 → 340
+width: 250px: 300 → 310 → 310 → 340
+min-width: 20px: 300 → 310 → 310 → 340
+max-width: 290px: 300 → 310 → 310 → 340
+height: 1200px: 300 → 310 → 310 → 340
+min-height: 20px: 300 → 310 → 310 → 340
+max-height: 5000px: 300 → 310 → 310 → 340
+margin-top: 10px: 300 → 310 → 310 → 340
+margin-right: 10px: 300 → 310 → 310 → 340
+margin-bottom: 10px: 300 → 310 → 310 → 340
+margin-left: 10px: 300 → 310 → 310 → 340
+padding-top: 10px: 300 → 310 → 310 → 340
+padding-right: 10px: 300 → 310 → 310 → 340
+padding-bottom: 10px: 300 → 310 → 310 → 340
+padding-left: 10px: 300 → 310 → 310 → 340
+top: 10px: 300 → 310 → 310 → 310
+right: 10px: 300 → 310 → 310 → 310
+bottom: 10px: 300 → 310 → 310 → 310
+left: 10px: 300 → 310 → 310 → 310
+transform: translateX(1px): 300 → 310 → 310 → 340
+translate: 1px: 300 → 310 → 310 → 340
+rotate: 360deg: 300 → 310 → 310 → 340
+scale: 1: 300 → 310 → 310 → 340
+perspective: 90px: 300 → 310 → 310 → 340
+perspective-origin: 0 0: 300 → 310 → 310 → 310
+transform-style: preserve-3d: 300 → 310 → 340 → 370
+transform-origin: 0 0: 300 → 310 → 310 → 310
+transform-box: content-box: 300 → 310 → 310 → 310
+backface-visibility: hidden: 300 → 310 → 340 → 370
+border-top: 10px solid: 300 → 310 → 350 → 380
+border: 0 solid: 300 → 310 → 340 → 370
+display: flow-root: 300 → 310 → 340 → 370
+display: flex; flex-direction: column: 300 → 310 → 340 → 370
+overflow: hidden: 300 → 310 → 340 → 370
+overflow: auto: 300 → 310 → 340 → 370
+font-size: 20px: 300 → 310 → 340 → 370
+line-height: 30px: 300 → 310 → 340 → 370
+color: red: 300 → 310 → 340 → 370
+opacity: .5: 300 → 310 → 340 → 370
+will-change: transform: 300 → 310 → 340 → 370
+contain: layout: 300 → 310 → 340 → 370
+box-sizing: border-box: 300 → 310 → 340 → 370
+z-index: 3: 300 → 310 → 340 → 370
+inset-block: 3px: 300 → 310 → 310 → 310
+margin-block: 10px: 300 → 310 → 310 → 340
+inline-size: 200px: 300 → 310 → 310 → 340
+filter: blur(1px): 300 → 310 → 340 → 370
+float: left: 300 → 310 → 340 → 370
+position: absolute; width: 300px: 300 → 310 → 310 → 340
+position: sticky: 300 → 310 → 310 → 340
+top: auto: 300 → 310 → 340 → 370
+offset-path: none: 300 → 310 → 340 → 370
+clip-path: inset(0): 300 → 310 → 340 → 370
+writing-mode: horizontal-tb: 300 → 310 → 340 → 370
+flex: 1: 300 → 310 → 340 → 370
+text-align: right: 300 → 310 → 340 → 370
+— el ancla
+position: relative: 300 → 310 → 310 → 340
+width: 250px: 300 → 310 → 310 → 340
+min-width: 20px: 300 → 310 → 310 → 340
+max-width: 290px: 300 → 310 → 310 → 340
+height: 1200px: 300 → 310 → 310 → 340
+min-height: 20px: 300 → 310 → 310 → 340
+max-height: 5000px: 300 → 310 → 310 → 340
+margin-top: 10px: 300 → 310 → 310 → 340
+margin-right: 10px: 300 → 310 → 310 → 340
+margin-bottom: 10px: 300 → 310 → 310 → 340
+margin-left: 10px: 300 → 310 → 310 → 340
+padding-top: 10px: 300 → 310 → 310 → 340
+padding-right: 10px: 300 → 310 → 310 → 340
+padding-bottom: 10px: 300 → 310 → 310 → 340
+padding-left: 10px: 300 → 310 → 310 → 340
+top: 10px: 300 → 310 → 310 → 340
+right: 10px: 300 → 310 → 310 → 340
+bottom: 10px: 300 → 310 → 310 → 340
+left: 10px: 300 → 310 → 310 → 340
+transform: translateX(1px): 300 → 310 → 310 → 340
+translate: 1px: 300 → 310 → 310 → 340
+rotate: 360deg: 300 → 310 → 310 → 340
+scale: 1: 300 → 310 → 310 → 340
+perspective: 90px: 300 → 310 → 310 → 340
+perspective-origin: 0 0: 300 → 310 → 310 → 340
+transform-style: preserve-3d: 300 → 310 → 340 → 370
+transform-origin: 0 0: 300 → 310 → 310 → 340
+transform-box: content-box: 300 → 310 → 310 → 340
+backface-visibility: hidden: 300 → 310 → 340 → 370
+border-top: 10px solid: 300 → 310 → 340 → 370
+border: 0 solid: 300 → 310 → 340 → 370
+display: flow-root: 300 → 310 → 340 → 370
+display: flex; flex-direction: column: 300 → 310 → 340 → 370
+overflow: hidden: 300 → 310 → 340 → 370
+overflow: auto: 300 → 310 → 340 → 370
+font-size: 20px: 300 → 310 → 340 → 370
+line-height: 30px: 300 → 310 → 340 → 370
+color: red: 300 → 310 → 340 → 370
+opacity: .5: 300 → 310 → 340 → 370
+will-change: transform: 300 → 310 → 340 → 370
+contain: layout: 300 → 310 → 340 → 370
+box-sizing: border-box: 300 → 310 → 340 → 370
+z-index: 3: 300 → 310 → 340 → 370
+inset-block: 3px: 300 → 310 → 310 → 340
+margin-block: 10px: 300 → 310 → 310 → 340
+inline-size: 200px: 300 → 310 → 310 → 340
+filter: blur(1px): 300 → 310 → 340 → 370
+float: left: 300 → 310 → 340 → 370
+position: absolute; width: 300px: 300 → 310 → 310 → 340
+position: sticky: 300 → 310 → 310 → 340
+top: auto: 300 → 310 → 340 → 370
+offset-path: none: 300 → 310 → 340 → 370
+clip-path: inset(0): 300 → 310 → 340 → 370
+writing-mode: horizontal-tb: 300 → 310 → 340 → 370
+flex: 1: 300 → 310 → 340 → 370
+text-align: right: 300 → 310 → 340 → 370
+— la caja
+position: relative: 300 → 310 → 340 → 370
+width: 250px: 300 → 310 → 310 → 340
+min-width: 20px: 300 → 310 → 310 → 340
+max-width: 290px: 300 → 310 → 310 → 340
+height: 1200px: 300 → 310 → 0 → 0
+min-height: 20px: 300 → 310 → 310 → 340
+max-height: 5000px: 300 → 310 → 310 → 340
+margin-top: 10px: 300 → 310 → 310 → 340
+margin-right: 10px: 300 → 310 → 310 → 340
+margin-bottom: 10px: 300 → 310 → 310 → 340
+margin-left: 10px: 300 → 310 → 310 → 340
+padding-top: 10px: 300 → 310 → 310 → 340
+padding-right: 10px: 300 → 310 → 310 → 340
+padding-bottom: 10px: 300 → 310 → 310 → 340
+padding-left: 10px: 300 → 310 → 310 → 340
+top: 10px: 300 → 310 → 310 → 340
+right: 10px: 300 → 310 → 310 → 340
+bottom: 10px: 300 → 310 → 310 → 340
+left: 10px: 300 → 310 → 310 → 340
+transform: translateX(1px): 300 → 310 → 310 → 340
+translate: 1px: 300 → 310 → 310 → 340
+rotate: 360deg: 300 → 310 → 310 → 340
+scale: 1: 300 → 310 → 310 → 340
+perspective: 90px: 300 → 310 → 310 → 340
+perspective-origin: 0 0: 300 → 310 → 310 → 340
+transform-style: preserve-3d: 300 → 310 → 340 → 370
+transform-origin: 0 0: 300 → 310 → 310 → 340
+transform-box: content-box: 300 → 310 → 310 → 340
+backface-visibility: hidden: 300 → 310 → 340 → 370
+border-top: 10px solid: 300 → 310 → 350 → 380
+border: 0 solid: 300 → 310 → 340 → 370
+display: flow-root: 300 → 310 → 310 → 340
+display: flex; flex-direction: column: 300 → 310 → 310 → 310
+overflow: hidden: 300 → 310 → 340 → 370
+overflow: auto: 300 → 310 → 340 → 370
+font-size: 20px: 300 → 310 → 340 → 370
+line-height: 30px: 300 → 310 → 340 → 370
+color: red: 300 → 310 → 340 → 370
+opacity: .5: 300 → 310 → 340 → 370
+will-change: transform: 300 → 310 → 340 → 370
+contain: layout: 300 → 310 → 340 → 370
+box-sizing: border-box: 300 → 310 → 340 → 370
+z-index: 3: 300 → 310 → 340 → 370
+inset-block: 3px: 300 → 310 → 310 → 340
+margin-block: 10px: 300 → 310 → 310 → 340
+inline-size: 200px: 300 → 310 → 310 → 340
+filter: blur(1px): 300 → 310 → 340 → 370
+float: left: 300 → 310 → 340 → 370
+position: absolute; width: 300px: 300 → 310 → 310 → 340
+position: sticky: 300 → 310 → 310 → 340
+top: auto: 300 → 310 → 340 → 370
+offset-path: none: 300 → 310 → 340 → 370
+clip-path: inset(0): 300 → 310 → 340 → 370
+writing-mode: horizontal-tb: 300 → 310 → 340 → 370
+flex: 1: 300 → 310 → 340 → 370
+text-align: right: 300 → 310 → 340 → 370
+— otra de encima
+position: relative: 300 → 310 → 340 → 370
+width: 250px: 300 → 310 → 340 → 370
+min-width: 20px: 300 → 310 → 340 → 370
+max-width: 290px: 300 → 310 → 340 → 370
+height: 1200px: 300 → 310 → 1490 → 1520
+min-height: 20px: 300 → 310 → 340 → 370
+max-height: 5000px: 300 → 310 → 340 → 370
+margin-top: 10px: 300 → 310 → 350 → 380
+margin-right: 10px: 300 → 310 → 340 → 370
+margin-bottom: 10px: 300 → 310 → 350 → 380
+margin-left: 10px: 300 → 310 → 340 → 370
+padding-top: 10px: 300 → 310 → 350 → 380
+padding-right: 10px: 300 → 310 → 340 → 370
+padding-bottom: 10px: 300 → 310 → 350 → 380
+padding-left: 10px: 300 → 310 → 340 → 370
+top: 10px: 300 → 310 → 340 → 370
+right: 10px: 300 → 310 → 340 → 370
+bottom: 10px: 300 → 310 → 340 → 370
+left: 10px: 300 → 310 → 340 → 370
+transform: translateX(1px): 300 → 310 → 340 → 370
+translate: 1px: 300 → 310 → 340 → 370
+rotate: 360deg: 300 → 310 → 340 → 370
+scale: 1: 300 → 310 → 340 → 370
+perspective: 90px: 300 → 310 → 340 → 370
+perspective-origin: 0 0: 300 → 310 → 340 → 370
+transform-style: preserve-3d: 300 → 310 → 340 → 370
+transform-origin: 0 0: 300 → 310 → 340 → 370
+transform-box: content-box: 300 → 310 → 340 → 370
+backface-visibility: hidden: 300 → 310 → 340 → 370
+border-top: 10px solid: 300 → 310 → 350 → 380
+border: 0 solid: 300 → 310 → 340 → 370
+display: flow-root: 300 → 310 → 340 → 370
+display: flex; flex-direction: column: 300 → 310 → 340 → 370
+overflow: hidden: 300 → 310 → 340 → 370
+overflow: auto: 300 → 310 → 340 → 370
+font-size: 20px: 300 → 310 → 340 → 370
+line-height: 30px: 300 → 310 → 340 → 370
+color: red: 300 → 310 → 340 → 370
+opacity: .5: 300 → 310 → 340 → 370
+will-change: transform: 300 → 310 → 340 → 370
+contain: layout: 300 → 310 → 340 → 370
+box-sizing: border-box: 300 → 310 → 340 → 370
+z-index: 3: 300 → 310 → 340 → 370
+inset-block: 3px: 300 → 310 → 340 → 370
+margin-block: 10px: 300 → 310 → 360 → 390
+inline-size: 200px: 300 → 310 → 340 → 370
+filter: blur(1px): 300 → 310 → 340 → 370
+float: left: 300 → 310 → 290 → 320
+position: absolute; width: 300px: 300 → 310 → 310 → 340
+position: sticky: 300 → 310 → 340 → 370
+top: auto: 300 → 310 → 340 → 370
+offset-path: none: 300 → 310 → 340 → 370
+clip-path: inset(0): 300 → 310 → 340 → 370
+writing-mode: horizontal-tb: 300 → 310 → 340 → 370
+flex: 1: 300 → 310 → 340 → 370
+text-align: right: 300 → 310 → 340 → 370
+— una de debajo
+position: relative: 300 → 310 → 340 → 370
+width: 250px: 300 → 310 → 340 → 370
+min-width: 20px: 300 → 310 → 340 → 370
+max-width: 290px: 300 → 310 → 340 → 370
+height: 1200px: 300 → 310 → 340 → 370
+min-height: 20px: 300 → 310 → 340 → 370
+max-height: 5000px: 300 → 310 → 340 → 370
+margin-top: 10px: 300 → 310 → 340 → 370
+margin-right: 10px: 300 → 310 → 340 → 370
+margin-bottom: 10px: 300 → 310 → 340 → 370
+margin-left: 10px: 300 → 310 → 340 → 370
+padding-top: 10px: 300 → 310 → 340 → 370
+padding-right: 10px: 300 → 310 → 340 → 370
+padding-bottom: 10px: 300 → 310 → 340 → 370
+padding-left: 10px: 300 → 310 → 340 → 370
+top: 10px: 300 → 310 → 340 → 370
+right: 10px: 300 → 310 → 340 → 370
+bottom: 10px: 300 → 310 → 340 → 370
+left: 10px: 300 → 310 → 340 → 370
+transform: translateX(1px): 300 → 310 → 340 → 370
+translate: 1px: 300 → 310 → 340 → 370
+rotate: 360deg: 300 → 310 → 340 → 370
+scale: 1: 300 → 310 → 340 → 370
+perspective: 90px: 300 → 310 → 340 → 370
+perspective-origin: 0 0: 300 → 310 → 340 → 370
+transform-style: preserve-3d: 300 → 310 → 340 → 370
+transform-origin: 0 0: 300 → 310 → 340 → 370
+transform-box: content-box: 300 → 310 → 340 → 370
+backface-visibility: hidden: 300 → 310 → 340 → 370
+border-top: 10px solid: 300 → 310 → 340 → 370
+border: 0 solid: 300 → 310 → 340 → 370
+display: flow-root: 300 → 310 → 340 → 370
+display: flex; flex-direction: column: 300 → 310 → 340 → 370
+overflow: hidden: 300 → 310 → 340 → 370
+overflow: auto: 300 → 310 → 340 → 370
+font-size: 20px: 300 → 310 → 340 → 370
+line-height: 30px: 300 → 310 → 340 → 370
+color: red: 300 → 310 → 340 → 370
+opacity: .5: 300 → 310 → 340 → 370
+will-change: transform: 300 → 310 → 340 → 370
+contain: layout: 300 → 310 → 340 → 370
+box-sizing: border-box: 300 → 310 → 340 → 370
+z-index: 3: 300 → 310 → 340 → 370
+inset-block: 3px: 300 → 310 → 340 → 370
+margin-block: 10px: 300 → 310 → 340 → 370
+inline-size: 200px: 300 → 310 → 340 → 370
+filter: blur(1px): 300 → 310 → 340 → 370
+float: left: 300 → 310 → 340 → 370
+position: absolute; width: 300px: 300 → 310 → 310 → 340
+position: sticky: 300 → 310 → 340 → 370
+top: auto: 300 → 310 → 340 → 370
+offset-path: none: 300 → 310 → 340 → 370
+clip-path: inset(0): 300 → 310 → 340 → 370
+writing-mode: horizontal-tb: 300 → 310 → 340 → 370
+flex: 1: 300 → 310 → 340 → 370
+text-align: right: 300 → 310 → 340 → 370
+— la de encima del todo
+position: relative: 300 → 310 → 340 → 370
+width: 250px: 300 → 310 → 340 → 370
+min-width: 20px: 300 → 310 → 340 → 370
+max-width: 290px: 300 → 310 → 340 → 370
+height: 1200px: 300 → 310 → 1450 → 370
+min-height: 20px: 300 → 310 → 340 → 370
+max-height: 5000px: 300 → 310 → 340 → 370
+margin-top: 10px: 300 → 310 → 350 → 380
+margin-right: 10px: 300 → 310 → 340 → 370
+margin-bottom: 10px: 300 → 310 → 350 → 380
+margin-left: 10px: 300 → 310 → 340 → 370
+padding-top: 10px: 300 → 310 → 350 → 380
+padding-right: 10px: 300 → 310 → 340 → 370
+padding-bottom: 10px: 300 → 310 → 350 → 380
+padding-left: 10px: 300 → 310 → 340 → 370
+top: 10px: 300 → 310 → 340 → 370
+right: 10px: 300 → 310 → 340 → 370
+bottom: 10px: 300 → 310 → 340 → 370
+left: 10px: 300 → 310 → 340 → 370
+transform: translateX(1px): 300 → 310 → 340 → 370
+translate: 1px: 300 → 310 → 340 → 370
+rotate: 360deg: 300 → 310 → 340 → 370
+scale: 1: 300 → 310 → 340 → 370
+perspective: 90px: 300 → 310 → 340 → 370
+perspective-origin: 0 0: 300 → 310 → 340 → 370
+transform-style: preserve-3d: 300 → 310 → 340 → 370
+transform-origin: 0 0: 300 → 310 → 340 → 370
+transform-box: content-box: 300 → 310 → 340 → 370
+backface-visibility: hidden: 300 → 310 → 340 → 370
+border-top: 10px solid: 300 → 310 → 350 → 380
+border: 0 solid: 300 → 310 → 340 → 370
+display: flow-root: 300 → 310 → 340 → 370
+display: flex; flex-direction: column: 300 → 310 → 340 → 370
+overflow: hidden: 300 → 310 → 340 → 370
+overflow: auto: 300 → 310 → 340 → 370
+font-size: 20px: 300 → 310 → 340 → 370
+line-height: 30px: 300 → 310 → 340 → 370
+color: red: 300 → 310 → 340 → 370
+opacity: .5: 300 → 310 → 340 → 370
+will-change: transform: 300 → 310 → 340 → 370
+contain: layout: 300 → 310 → 340 → 370
+box-sizing: border-box: 300 → 310 → 340 → 370
+z-index: 3: 300 → 310 → 340 → 370
+inset-block: 3px: 300 → 310 → 340 → 370
+margin-block: 10px: 300 → 310 → 360 → 390
+inline-size: 200px: 300 → 310 → 340 → 370
+filter: blur(1px): 300 → 310 → 340 → 370
+float: left: 300 → 310 → 250 → 250
+position: absolute; width: 300px: 300 → 310 → 310 → 310
+position: sticky: 300 → 310 → 340 → 370
+top: auto: 300 → 310 → 340 → 370
+offset-path: none: 300 → 310 → 340 → 370
+clip-path: inset(0): 300 → 310 → 340 → 370
+writing-mode: horizontal-tb: 300 → 310 → 340 → 370
+flex: 1: 300 → 310 → 340 → 370
+text-align: right: 300 → 310 → 340 → 370
+— a destiempo
+antes, mirando: 300 → 310 → 310 → 340 → 370
+antes, sin que mueva nada: 300 → 310 → 310 → 340 → 370
+transform que mueve: 300 → 310 → 310 → 340 → 370 → 370 → 400
+ida y vuelta: 300 → 310 → 340
+sin ancla todavía: 300 → 300 → 330
+solo el relleno: 300 → 300 → 300 → 300 → 340
+con una clase: 300 → 300 → 300
+unidades que cambian: 300 → 310 → 310 → 340
+— cambios que no recolocan nada
+transform a otro, n: 300 → 310 → 310 → 310 → 310 → 310 → 310 → 340
+y a la vez, n: 300 → 310 → 310 → 310 → 310
+top de una estática, n: 300 → 310 → 310 → 310 → 310 → 310 → 310 → 310 → 310 → 250
+top de una relativa, n: 300 → 310 → 310 → 310 → 310 → 310 → 310
+perspectiva, n: 300 → 310 → 310 → 310 → 310 → 310
+transform a otro, x5: 300 → 310 → 310 → 310 → 310 → 340 → 340 → 370
+y a la vez, x5: 300 → 310 → 310 → 310 → 340
+top de una estática, x5: 300 → 310 → 310 → 310 → 310 → 340 → 340 → 370 → 370 → 310
+top de una relativa, x5: 300 → 310 → 310 → 310 → 310 → 310 → 340
+perspectiva, x5: 300 → 310 → 310 → 310 → 310 → 340
+transform a otro, c: 300 → 310 → 310 → 310 → 310 → 340 → 340 → 370
+y a la vez, c: 300 → 310 → 310 → 310 → 340
+top de una estática, c: 300 → 310 → 310 → 310 → 310 → 340 → 340 → 370 → 370 → 310
+top de una relativa, c: 300 → 310 → 310 → 310 → 310 → 310 → 340
+perspectiva, c: 300 → 310 → 310 → 310 → 310 → 340
+transform a otro, x2: 300 → 310 → 310 → 310 → 340 → 370 → 371 → 401
+y a la vez, x2: 300 → 310 → 310 → 340 → 370
+top de una estática, x2: 300 → 310 → 310 → 310 → 340 → 370 → 370 → 400 → 400 → 340
+top de una relativa, x2: 300 → 310 → 310 → 310 → 310 → 340 → 370
+perspectiva, x2: 300 → 310 → 310 → 310 → 340 → 370
+top y se recoloca lo de dentro: 300 → 310 → 310 → 310 → 340 → 370
+top y se recoloca entero: 300 → 310 → 310 → 310 → 340 → 370
+top y crece lo de al lado: 300 → 310 → 310 → 310 → 310
+top y se desplaza: 300 → 310 → 310 → 510 → 510 → 510
+— recolocan o no
+absoluta, top: 1px, top: 2px: 300 → 300 → 300 → 300 → 300 → 300
+estática, top: 1px, top: 2px: 300 → 300 → 300 → 300 → 300 → 300
+relativa, top: 1px, top: 2px: 300 → 300 → 300 → 300 → 300 → 300
+pegajosa, top: 1px, top: 2px: 300 → 300 → 310 → 310 → 340 → 370
+absoluta, bottom: 1px, bottom: 2px: 300 → 300 → 310 → 310 → 340 → 370
+estática, bottom: 1px, bottom: 2px: 300 → 300 → 300 → 300 → 300 → 300
+relativa, bottom: 1px, bottom: 2px: 300 → 300 → 300 → 300 → 300 → 300
+pegajosa, bottom: 1px, bottom: 2px: 300 → 300 → 310 → 310 → 340 → 370
+absoluta, left: 1px, left: 2px: 300 → 300 → 300 → 300 → 300 → 300
+estática, left: 1px, left: 2px: 300 → 300 → 300 → 300 → 300 → 300
+relativa, left: 1px, left: 2px: 300 → 300 → 300 → 300 → 300 → 300
+pegajosa, left: 1px, left: 2px: 300 → 300 → 310 → 310 → 340 → 370
+absoluta, right: 1px, right: 2px: 300 → 300 → 300 → 300 → 300 → 300
+estática, right: 1px, right: 2px: 300 → 300 → 300 → 300 → 300 → 300
+relativa, right: 1px, right: 2px: 300 → 300 → 300 → 300 → 300 → 300
+pegajosa, right: 1px, right: 2px: 300 → 300 → 310 → 310 → 340 → 370
+absoluta, margin-top: 1px, margin-top: 2px: 300 → 300 → 310 → 310 → 340 → 370
+estática, margin-top: 1px, margin-top: 2px: 300 → 300 → 310 → 310 → 340 → 370
+relativa, margin-top: 1px, margin-top: 2px: 300 → 300 → 310 → 310 → 340 → 370
+pegajosa, margin-top: 1px, margin-top: 2px: 300 → 300 → 310 → 310 → 340 → 370
+absoluta, transform: none, transform: scale(1): 300 → 300 → 310 → 310 → 340 → 370
+estática, transform: none, transform: scale(1): 300 → 300 → 310 → 310 → 340 → 370
+relativa, transform: none, transform: scale(1): 300 → 300 → 310 → 310 → 340 → 370
+pegajosa, transform: none, transform: scale(1): 300 → 300 → 310 → 310 → 310 → 310
+absoluta, transform: scale(1), transform: none: 300 → 300 → 310 → 310 → 340 → 370
+estática, transform: scale(1), transform: none: 300 → 300 → 310 → 310 → 340 → 370
+relativa, transform: scale(1), transform: none: 300 → 300 → 310 → 310 → 340 → 370
+pegajosa, transform: scale(1), transform: none: 300 → 300 → 300 → 300 → 300 → 300
+absoluta, transform: scale(1), transform: scale(1); translate: 1px: 300 → 300 → 310 → 310 → 310 → 310
+estática, transform: scale(1), transform: scale(1); translate: 1px: 300 → 300 → 310 → 310 → 310 → 310
+relativa, transform: scale(1), transform: scale(1); translate: 1px: 300 → 300 → 310 → 310 → 310 → 310
+pegajosa, transform: scale(1), transform: scale(1); translate: 1px: 300 → 300 → 300 → 300 → 300 → 300
+absoluta, transform: scale(1), transform-origin: 1px 1px: 300 → 300 → 310 → 310 → 310 → 310
+estática, transform: scale(1), transform-origin: 1px 1px: 300 → 300 → 310 → 310 → 310 → 310
+relativa, transform: scale(1), transform-origin: 1px 1px: 300 → 300 → 310 → 310 → 310 → 310
+pegajosa, transform: scale(1), transform-origin: 1px 1px: 300 → 300 → 300 → 300 → 300 → 300
+absoluta, perspective: 9px, perspective: none: 300 → 300 → 310 → 310 → 340 → 370
+estática, perspective: 9px, perspective: none: 300 → 300 → 310 → 310 → 340 → 370
+relativa, perspective: 9px, perspective: none: 300 → 300 → 310 → 310 → 340 → 370
+pegajosa, perspective: 9px, perspective: none: 300 → 300 → 300 → 300 → 300 → 300
+absoluta, will-change: transform, transform: scale(1): 300 → 300 → 310 → 310 → 310 → 310
+estática, will-change: transform, transform: scale(1): 300 → 300 → 310 → 310 → 310 → 310
+relativa, will-change: transform, transform: scale(1): 300 → 300 → 310 → 310 → 310 → 310
+pegajosa, will-change: transform, transform: scale(1): 300 → 300 → 310 → 310 → 310 → 310
+— animaciones
+transform, n: 300 → 310 → 310 → 340 → 370 → 370 → 370 → 370
+transform, x5: 300 → 310 → 310 → 340 → 370 → 370 → 370 → 370
+transform, x2: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+transform, x9: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+opacity, n: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+opacity, x5: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+opacity, x2: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+opacity, x9: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+width, n: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+width, x5: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+width, x2: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+width, x9: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+top, n: 300 → 310 → 310 → 310 → 310 → 310 → 310 → 310
+top, x5: 300 → 310 → 310 → 310 → 340 → 340 → 310 → 280
+top, x2: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+top, x9: 300 → 310 → 310 → 340 → 370 → 370 → 340 → 310
+— sale del flujo o vuelve
+encima, fijo: 340 → 350 → 350 → 380 → 380 → 410
+encima, absoluto: 340 → 350 → 350 → 380 → 380 → 410
+junto al ancla, fijo: 340 → 350 → 350 → 380 → 380 → 410
+junto al ancla, absoluto: 340 → 350 → 350 → 380 → 380 → 410
+debajo, fijo: 340 → 350 → 350 → 380 → 380 → 410
+debajo, absoluto: 340 → 350 → 350 → 380 → 380 → 410
+dentro de otra, fijo: 340 → 350 → 350 → 380 → 380 → 410
+dentro de otra, absoluto: 340 → 350 → 350 → 380 → 380 → 410
+de fijo a absoluto: 340 → 340 → 380 → 410
+en otra caja con barra: 340 → 350 → 380 → 380 → 410
+en una que recorta: 340 → 350 → 350 → 380
+deja de verse: 340 → 350 → 310 → 310 → 310 → 370
+de una línea: 340 → 350 → 380 → 410
+de una línea y mirando: 340 → 350 → 350 → 410
+nace fuera: 300 → 310 → 310 → 340

@@ -163,6 +163,11 @@ centésimas de milisegundo), y eso lo hace otro hilo. Mientras quede margen, mov
 - **Lo pegado también se mueve solo.** De una caja `sticky` se guarda lo justo para saber dónde queda sin tener el árbol (`faro_layout::Peg`). Lo que lleva dentro se
   ajusta a los píxeles según dónde haya quedado, así que al pegarse puede bailar un píxel hasta que la página lo vuelve a escribir: el rollo lo dice
   (`Roll::is_exact`).
+- **Lo que se anima, si solo son transformaciones u opacidad, también.** El rollo no lleva una lista de posturas, sino con qué se calculan (`Motion`): son las mismas
+  cuentas que hace la página, así que sale lo mismo píxel a píxel a cualquier hora, y ocupa igual dure lo que dure. Se pide con `Roll::at` antes de `through`. Hay un tope
+  de 1.024 por rollo. De paso se guarda por dónde pasa cada cosa (`Sweep`), para saber si está a la vista (`Roll::next_move`) y para que nadie se dibuje en un orden que
+  solo valga a una hora. Lo que se anima tiene su capa desde que espera hasta que acaba, valga lo que valga en ese instante (`faro_css::Stirring`): así se puede separar de lo demás también cuando
+  parte del reposo, como una tarjeta que late desde opacidad 1.
 - **Lo que no solo se traslada, se pregunta.** Con columnas o perspectiva por medio, la caja con barra no es libre (`Scroller::is_free`) y la mueve la página.
 - **Hay dos caminos para la rueda y tienen que decir lo mismo:** el de la ventana, con lo que lleva el rollo, y el de la página, con el árbol. Las reglas son las que se han
   medido en Chrome, y `crates/web/tests/rueda.rs` pasa cada caso por los dos.
@@ -172,6 +177,22 @@ centésimas de milisegundo), y eso lo hace otro hilo. Mientras quede margen, mov
   las teclas se sabe; una rueda de muescas no lo dice, y se espera medio segundo.
 
 Está en `crates/paint/src/{roll,sheet,builder}.rs` y `crates/web/src/core/{roll,slope}.rs`.
+
+**Entre tarea y tarea se mira si toca dibujar.** Una web deja a veces cientos de tareas cortas pendientes: respuestas de la red, temporizadores, guiones que se van
+llamando. Hechas todas de una vez, no se ve nada hasta que acaba la última. La página trabaja por turnos (`Shift`, en `crates/web/src/frames/shift.rs`): cuando llega la hora
+del fotograma deja lo que falte, dibuja y sigue por donde iba.
+
+- **Dibujar no se come el tiempo de trabajar.** Entre un dibujo y el siguiente trabaja, como poco, cuatro veces lo que cuesta dibujar.
+- **Nadie espera siempre.** De cada clase de cosa pendiente se hace al menos una en cada turno, y si no da tiempo a todos los marcos, el siguiente turno empieza por el que se quedó
+  sin el suyo.
+- **Una pestaña que no se ve lo hace todo de una vez:** se la atiende de tarde en tarde, y a trozos tardaría mucho más en cargar.
+- **Una sola tarea larga no se puede partir.** Para eso están desplazarse y las animaciones, que no esperan a la página.
+
+**Lo que se está mirando no se mueve cuando cambia lo de arriba** (CSS Scroll Anchoring 1). Antes de recolocar se elige en cada caja con barra desplazada algo de lo que se ve, su
+ancla, y después se desplaza la caja lo que ella se haya movido (`crates/web/src/core/anchor.rs`; elegirla, en `crates/layout/src/query/anchor.rs`). La posición nueva y el
+dibujo nuevo llegan juntos a la ventana, así que no se ve ningún paso intermedio. Está hecho como en Chromium también en lo que la norma deja abierto: a qué se renuncia, cuándo
+se olvida un ancla y cuándo se cuenta con `scroll`. Hay una diferencia: con una caja con barra dentro de otra, Chromium las ajusta en el orden en que están en su memoria, que cambia
+de una vez a otra, y a veces se pasa; Faro va siempre de dentro afuera. Si no hay nada desplazado, no se busca nada.
 
 **Lo inclinado se dibuja de frente y luego se inclina.** El lienzo solo sabe de transformaciones en las que las paralelas siguen siéndolo. Lo que va en perspectiva se ve por
 una lente (`Lens`, en `crates/paint/src/list.rs`): lo que lleva dentro se escribe en sus propias coordenadas, se dibuja aparte en una lámina y se pone deformado, averiguando de cada
@@ -357,6 +378,15 @@ a un `Mover` qué hay que imponerle. Cada elemento guarda tres estilos, casi sie
 fotogramas y el quieto, que es el que comparan las transiciones. El paso del tiempo (`note_time`) solo recalcula lo animado y a quien
 herede algo distinto, y no empieza transiciones.
 
+**Lo que mueve otro.** Al escribir un rollo para una ventana (`Options::moves_alone`), las animaciones que solo cambian `transform`, `translate`, `rotate`, `scale` u `opacity`
+van en él (`src/animation/score.rs`), y la página deja de calcularlas: solo se despierta cuando toca un suceso, y vuelve a escribir si un guion las cambia
+(`Animations::is_outdated`). Se quedan en la página las de un elemento que anima algo más, las que van en un marco, en un contexto 3D o con un filtro o un cristal por dentro o
+por fuera, las que van hacia atrás y las de `<html>` o de dentro de un `<svg>`. También las que están justo en el valor de reposo, como opacidad 1, hasta el fotograma siguiente.
+
+- **La hora entre fotogramas** (`src/core/shared.rs`). Lo que sabe la página de dónde están se queda atrás. La primera vez que una tarea pregunta, el reloj se adelanta al refresco
+  siguiente, y de ahí no pasa mientras dure: es lo que hace Chromium. Así, una transición que da la vuelta a medias sale de donde se está viendo.
+- `crates/web/tests/solas.rs` compara las dos maneras de dibujarlas, y los programas de `tests/programas` se pasan también con la ventana moviéndolas.
+
 ### `faro`: el programa
 Cada pestaña es un hilo con su `Page` (`src/tab.rs`), y la ventana solo habla con ellas por mensajes. La interfaz es otra página, escrita en HTML y
 JavaScript (`src/interface`): todo lo que le llega de una web pasa por ahí como dato y nunca como orden.
@@ -379,6 +409,8 @@ pintor sigue con lo que había, y si es el pintor el que no da abasto, los dibuj
   Chromium (`crates/web/src/ramp.rs`). Lo cuenta con el cerrojo echado: así a la página le llegan los pasos en el mismo orden que sus números, los dé quien los dé. Lo que
   no puede mover la ventana, como un marco o una lista, lo lleva la página con las mismas cuentas, y también lo que se pide con el teclado. Si la web contesta llevándose la caja a
   otro sitio, los pasos que falten sobran (`Desk::halt`).
+- **Lo que se mueve solo se dibuja en cada refresco** mientras haya algo así a la vista, a la hora del último refresco. El pintor pregunta al rollo cuándo vuelve a cambiar algo
+  (`Desk::stir`): si ya está en marcha, en el siguiente; si le falta para empezar, a su hora; y si no se ve, nunca. Con la pestaña detrás o la ventana tapada, tampoco.
 - **El margen** es de 4.000 píxeles, o de 1.000 si la página no para de cambiar, porque entonces hay que volver a escribirlo cada vez.
 
 **Se dibuja en la misma memoria que enseña la pantalla.** El lienzo de una pestaña (`crates/window/src/pane.rs`) son franjas de 128 filas, y cada una es una

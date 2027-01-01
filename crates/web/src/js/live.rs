@@ -34,6 +34,9 @@ pub(crate) fn tell_news(ctx: &mut Context, world: &World) {
             let [a, b, c] = args;
             world.hook(ctx, "news", &[id.into(), kind.into(), a, b, c]).map(drop)
         });
+        if world.shift().is_over(|| world.live.has_news()) {
+            return;
+        }
     }
 }
 

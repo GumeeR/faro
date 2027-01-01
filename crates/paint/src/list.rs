@@ -11,7 +11,9 @@ use std::sync::{Arc, OnceLock};
 
 use faro_base::{Affine, Color, FillRule, Path, PathCmd, Point, Rect, Sides, Size};
 use faro_font::{Font, GlyphId};
-use faro_gfx::{BoxShadow, Canvas, Filter, Gradient, Layer, LineCap, LineJoin, Projection, Sampling, Stroke, Surface};
+use faro_gfx::{
+    BlendMode, BoxShadow, Canvas, Filter, Gradient, Layer, LineCap, LineJoin, Projection, Sampling, Stroke, Surface,
+};
 use faro_layout::NaturalSize;
 
 use crate::depth::Cut;
@@ -242,8 +244,17 @@ pub struct Group {
     pub(crate) lens: Option<Lens>,
     /// Por dónde lo cortan otros planos que lo atraviesan, en las coordenadas del grupo.
     pub(crate) cuts: Option<Arc<[Cut]>>,
+    /// Lo opaco que es cambia solo: cuál es, entre lo que se mueve así.
+    pub(crate) fade: Option<u32>,
+    /// Está solo por eso: cuando es opaco del todo, sobra.
+    pub(crate) is_thin: bool,
     /// Dónde está su [`Draw::End`].
     pub(crate) end: usize,
+}
+
+/// Lo que es transparente del todo no deja rastro: muchas páginas tienen así lo que solo se ve al pasar el ratón.
+pub(crate) fn is_clear(opacity: f32, group: &Group) -> bool {
+    opacity * 255.0 < 0.5 && group.layer.blend == BlendMode::SourceOver && !group.is_mask
 }
 
 /// Por dónde se mira lo que va inclinado.

@@ -1,5 +1,6 @@
 //! El estado de una página: el documento, y lo que se deduce de él hasta llegar a los píxeles.
 
+mod anchor;
 mod contents;
 mod drawings;
 mod line;
@@ -8,6 +9,7 @@ mod look;
 mod media;
 mod motion;
 mod roll;
+mod shared;
 mod slope;
 
 use faro_base::hash::{HashMap, HashSet};
@@ -45,12 +47,14 @@ use crate::sheets::{Sheets, context, resolver};
 use crate::srcset::{self, Choice};
 use crate::vector::Vector;
 use crate::webfonts::{FaceState, WebFonts};
+use anchor::Anchors;
 use contents::*;
 pub(crate) use line::Line;
 use look::Look;
 use motion::{Glide, Ride};
 pub(crate) use roll::{Asked, Reach};
 use roll::{Rolled, is_illustrated};
+use shared::Shared;
 pub(crate) use slope::{Push, Stop};
 
 /// Cuántas veces se vuelve a maquetar porque un contenedor de consultas ha cambiado de tamaño.
@@ -202,6 +206,10 @@ pub(crate) struct Core {
     captions: HashMap<NodeId, String>,
     /// Lo que se mueve.
     pub animations: Animations,
+    /// Lo que de eso mueve otro.
+    pub shared: Shared,
+    /// Lo que no se tiene que mover cuando cambia de alto lo que tiene por encima.
+    anchors: Anchors,
     glides: Vec<Glide>,
     rides: Vec<Ride>,
     /// Elementos cuyas cajas tienen estilos de antes del último cambio, que no mueve nada pero puede cambiar qué va encima de qué.
@@ -325,6 +333,8 @@ impl Core {
             captions: HashMap::default(),
             embeds: HashMap::default(),
             animations: Animations::default(),
+            shared: Shared::default(),
+            anchors: Anchors::default(),
             glides: Vec::new(),
             rides: Vec::new(),
             repaint: Vec::new(),
@@ -519,17 +529,21 @@ impl Core {
 
     fn settle_layout(&mut self) {
         self.note_changes();
+        let mut holds = None;
         for _ in 0..MAX_CONTAINER_PASSES {
             self.update_styles();
-            if self.view.is_some() && self.stale <= Change::Paint {
+            let is_placed = self.view.is_some() && self.stale <= Change::Paint;
+            self.hold_anchors(&mut holds, is_placed);
+            if is_placed {
                 self.refresh_stacking();
-                return;
+                break;
             }
             self.run_layout();
             if !self.note_containers() {
-                return;
+                break;
             }
         }
+        self.adjust_to_anchors(holds);
     }
 
     /// Lleva los cambios del documento a quien depende de ellos.
@@ -550,6 +564,7 @@ impl Core {
             self.styles.note(&self.document, &mutations);
             self.changes.note(&self.document, &mutations);
             self.note_new_options(&mutations);
+            self.note_fresh(&mutations);
             self.choices.get_mut().clear();
             self.note_wheel_attributes(&mutations);
             if mutations.iter().any(|m| touches_drawings(&self.document, m)) {
@@ -907,7 +922,7 @@ impl Core {
         }
         loop {
             let damage = self.restyle();
-            self.stale = self.stale.max(damage.level);
+            self.stale = self.stale.max(self.weigh(&damage));
             self.changes.note_styles(&damage);
             // Un color no pide letras; `font-family` recoloca.
             self.is_font_due |= damage.level > Change::Paint;
@@ -1052,6 +1067,7 @@ impl Core {
 
     /// Escribe lo que hay que dibujar, poniendo al día lo que haga falta.
     pub fn paint(&mut self) -> DisplayList {
+        self.catch_up_to_paint();
         // Lo que se apunte ahora de las imágenes que se mueven es solo de las que se ven.
         let is_missing_something = self.has_changed() || self.images.is_moving();
         let list = self.write(paint).unwrap_or_else(DisplayList::empty);
@@ -1086,6 +1102,7 @@ impl Core {
         });
         self.request_images();
         (self.stale, self.is_shifted) = (Change::None, false);
+        self.settle_shifts();
         Some(written)
     }
 

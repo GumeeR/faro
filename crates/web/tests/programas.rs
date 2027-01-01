@@ -24,16 +24,33 @@ fn programs(dir: &Path, out: &mut Vec<PathBuf>) {
     }
 }
 
-/// Lo que apunta un programa, y lo que haya salido por la consola.
-fn run(path: PathBuf) -> String {
+/// Adelanta el reloj como lo haría una ventana que mueve ella lo que se anima solo: escribe otro rollo cada vez que hace falta.
+fn show_until(page: &mut Page, now: &mut Duration, end: Duration) {
+    while let Some(next) = page.next_wakeup().filter(|next| *next <= end) {
+        *now = next.max(*now + Duration::from_micros(50));
+        page.advance(*now);
+        if page.needs_roll() {
+            page.roll(1000.0);
+        }
+    }
+    *now = end.max(*now);
+    page.advance(*now);
+}
+
+/// Lo que apunta un programa, y lo que haya salido por la consola. Con `is_shown`, mientras lo enseña una ventana.
+fn run(path: PathBuf, is_shown: bool) -> String {
     let work = move || {
         let url = Url::from_file_path(&path.to_string_lossy()).expect("es una ruta");
         let answer = read_local(&url).expect("se lee");
-        let mut page = Page::open(&answer, Rc::new(Offline), Options::new(Size::new(800.0, 600.0)));
+        let options = Options { moves_alone: is_shown, ..Options::new(Size::new(800.0, 600.0)) };
+        let (mut page, mut now) = (Page::open(&answer, Rc::new(Offline), options), Duration::from_millis(50));
+        let mut wait = |page: &mut Page, until| {
+            if is_shown { show_until(page, &mut now, until) } else { page.run_until(until) }
+        };
         page.run_until(Duration::from_millis(50));
         page.evaluate("registro.terminado().then((text) => { registro.final = text; }); 0").expect("carga el registro");
         for step in 1..=60 {
-            page.run_until(Duration::from_millis(step * 100));
+            wait(&mut page, Duration::from_millis(step * 100));
             if page.evaluate("'final' in registro ? 'sí' : ''").as_deref() == Ok("sí") {
                 break;
             }
@@ -50,6 +67,15 @@ fn run(path: PathBuf) -> String {
 
 #[test]
 fn los_programas_apuntan_lo_mismo_que_en_chromium() {
+    compare(false);
+}
+
+#[test]
+fn y_tambien_si_las_animaciones_las_mueve_la_ventana() {
+    compare(true);
+}
+
+fn compare(is_shown: bool) {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/programas");
     let filter = std::env::var("PROGRAMAS").ok();
     let mut all = Vec::new();
@@ -61,7 +87,7 @@ fn los_programas_apuntan_lo_mismo_que_en_chromium() {
             continue;
         }
         let golden = std::fs::read_to_string(path.with_extension("txt")).expect("falta su respuesta: hay que dorarlo");
-        let ours = run(path);
+        let ours = run(path, is_shown);
         let (mut expected, mut found) = (golden.trim_end().lines(), ours.trim_end().lines());
         loop {
             match (expected.next(), found.next()) {

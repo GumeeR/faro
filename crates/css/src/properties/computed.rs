@@ -6,6 +6,7 @@ use faro_base::Sides;
 
 use super::table::with_longhands;
 use super::{Axes, LonghandId, PropertyValue};
+use crate::animate::Stirring;
 use crate::cascade::Magnified;
 use crate::context::{ComputeContext, Dependencies, ParseContext};
 use crate::syntax::Parser;
@@ -140,6 +141,8 @@ macro_rules! define_computed {
             pub(crate) authored_margins: Sides<bool>,
             /// Es un trozo de línea de un ruby, y tampoco lo de dentro la puede partir.
             pub(crate) in_ruby: bool,
+            /// Lo que le hacen las animaciones por estar en marcha, aparte de los valores que le ponen.
+            pub(crate) stirring: Stirring,
             /// `None` si está a su tamaño natural.
             pub(crate) magnified: Option<Arc<Magnified>>,
             pub(crate) variables: CustomProperties,
@@ -155,6 +158,7 @@ macro_rules! define_computed {
                     restyled: false,
                     authored_margins: Sides::default(),
                     in_ruby: false,
+                    stirring: Stirring::NONE,
                     magnified: None,
                     variables: CustomProperties::default(),
                     dependencies: Dependencies::default(),
@@ -171,6 +175,7 @@ macro_rules! define_computed {
                     restyled: false,
                     authored_margins: Sides::default(),
                     in_ruby: false,
+                    stirring: Stirring::NONE,
                     magnified: parent.inherited_magnification(),
                     variables: CustomProperties::inheriting(&parent.variables),
                     dependencies: Dependencies::default(),
@@ -212,6 +217,7 @@ macro_rules! define_computed {
                     && self.restyled == other.restyled
                     && self.authored_margins == other.authored_margins
                     && self.in_ruby == other.in_ruby
+                    && self.stirring == other.stirring
                     && self.effective_zoom() == other.effective_zoom()
                     && self.dependencies == other.dependencies
                     && self.variables.are_clearly(&other.variables)
@@ -351,7 +357,9 @@ impl ComputedStyle {
         }
         let change = self.change_of_properties(to);
         let folds = |style: &ComputedStyle| *style.visibility() == Visibility::Collapse;
-        let shows = |style: &ComputedStyle| style.has_decorations() || style.makes_group();
+        let shows = |style: &ComputedStyle| {
+            style.has_decorations() || style.makes_group() || style.stirring.has(Stirring::CONTEXT)
+        };
         let is_inline = *self.display() == Display::INLINE;
         let moves_something = || {
             // Dónde queda lo que se sale del flujo, y cuánto mide y cómo se dibuja un control.
@@ -366,7 +374,14 @@ impl ComputedStyle {
                 // Una caja en línea que pinta algo suyo cuenta de otra manera para la altura de su línea.
                 || is_inline && shows(self) != shows(to)
         };
-        if change < Change::Layout && moves_something() { Change::Layout } else { change }
+        if change < Change::Layout && moves_something() {
+            Change::Layout
+        } else if self.stirring != to.stirring {
+            // Puede ir encima de otras cosas, o dejar de ir.
+            change.max(Change::Paint)
+        } else {
+            change
+        }
     }
 
     /// Pinta algo suyo además de lo que lleva dentro y de su borde: un fondo, una sombra o un contorno.
@@ -416,7 +431,13 @@ impl ComputedStyle {
             || !self.backdrop_filter().is_empty()
             || self.contain().contains(Contain::LAYOUT)
             || self.contain().contains(Contain::PAINT)
+            || self.stirring.has(Stirring::CONTAINER)
             || ANNOUNCED.iter().any(|property| self.will_change().contains(property))
+    }
+
+    /// Lo que le hacen las animaciones que tiene en marcha o a punto de empezar, aparte de los valores que le ponen.
+    pub fn stirring(&self) -> Stirring {
+        self.stirring
     }
 
     /// Hacia dónde van las líneas y los bloques.

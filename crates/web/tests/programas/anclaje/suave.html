@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclaje.js"></script>
+<body>
+<div class=f id=a></div><div class=caja id=c><div class=f id=b></div></div><div id=l></div>
+<script>
+// Algo crece mientras se va poco a poco a otro sitio: se apunta a dónde se llega.
+$('c').insertAdjacentHTML('beforeend', filas(60));
+$('l').innerHTML = filas(80, 'y');
+const fin = (e) => Promise.race([new Promise((ok) => e.addEventListener('scrollend', () => ok(), { once: true })), pausa(1800)]);
+const va = async (e, desde, hasta, ...pasos) => {
+  const caja = e === document ? document.scrollingElement : e;
+  caja.scrollTo({ top: desde, behavior: 'instant' }); await fin(e); await fotograma();
+  const f = fin(e); caja.scrollTo({ top: hasta, behavior: 'smooth' });
+  while (Math.abs(caja.scrollTop - desde) < 150) await fotograma();
+  for (const paso of pasos) { const y = caja.scrollTop; paso(); log('salta', Math.round(caja.scrollTop - y)); await fotograma(); }
+  await f; await fotograma(); await fotograma(); log('llega a', caja.scrollTop);
+  alto('a', 50)(); alto('b', 50)(); await fotograma(); await fotograma();
+};
+prueba('la ventana crece', () => va(document, 700, 1500, alto('a', 150)));
+prueba('la ventana encoge', () => va(document, 700, 1500, alto('a', 10)));
+prueba('la ventana, hacia arriba', () => va(document, 1500, 700, alto('a', 150)));
+prueba('la ventana, desde arriba', () => va(document, 0, 1500, alto('a', 150)));
+prueba('la ventana, dos veces', () => va(document, 700, 1500, alto('a', 150), alto('a', 250)));
+prueba('una caja', () => va($('c'), 700, 1500, alto('b', 150)));
+prueba('una caja, hasta el final', () => va($('c'), 1500, 2850, alto('b', 150)));
+prueba('una caja, y crece fuera', () => va($('c'), 700, 1500, alto('a', 150)));
+</script>

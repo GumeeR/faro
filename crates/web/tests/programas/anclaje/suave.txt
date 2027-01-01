@@ -1,0 +1,25 @@
+— la ventana crece
+salta 100
+llega a 1500
+— la ventana encoge
+salta -40
+llega a 1500
+— la ventana, hacia arriba
+salta 100
+llega a 700
+— la ventana, desde arriba
+salta 100
+llega a 1500
+— la ventana, dos veces
+salta 100
+salta 100
+llega a 1500
+— una caja
+salta 100
+llega a 1500
+— una caja, hasta el final
+salta 100
+llega a 2850
+— una caja, y crece fuera
+salta 0
+llega a 1500

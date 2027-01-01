@@ -5,6 +5,9 @@
 //! - El **pintor** duerme aquí hasta que hay algo que dibujar y le toca: tiene un visto bueno, que gasta con cada dibujo y vuelve con el refresco
 //!   siguiente de la pantalla ([`Pace`]). Mientras se desliza, primero es lo que se mueve: ver [`Inside::hold`].
 //!
+//! Lo que se anima solo con transformaciones u opacidad va en el rollo con cómo está a cada hora: mientras haya algo así a la vista, el pintor lo dibuja en
+//! cada refresco sin que nadie se lo pida ([`Desk::stir`]).
+//!
 //! Lo que pide una muesca de la rueda no se mueve de golpe: lo lleva el pintor, un paso por refresco ([`Ride`]).
 //!
 //! El cerrojo es corto: con él echado no se dibuja, no se espera y no se suelta nada grande. Aquí solo duerme el pintor, y solo se le despierta si tiene
@@ -32,6 +35,8 @@ const LEAD: Duration = Duration::from_millis(2);
 /// Lo que escribe la página. No cambia: si hay algo nuevo, se escribe otro.
 pub(super) struct Written {
     pub roll: Roll,
+    /// Desde cuándo cuenta las horas.
+    pub born: Instant,
     /// Píxeles de la pantalla por cada uno de la página.
     pub scale: f32,
     /// Lo que mide en la pantalla.
@@ -43,6 +48,13 @@ pub(super) struct Written {
     pub top: f32,
     /// Lo que mide de alto la página y lo que se ve de ella.
     pub heights: (f32, f32),
+}
+
+impl Written {
+    /// Lo que se ve a una hora.
+    pub fn at(&self, now: Instant) -> Roll {
+        self.roll.at(now.saturating_duration_since(self.born).as_secs_f64() * 1000.0)
+    }
 }
 
 /// Lo que movería la rueda en un punto de la pestaña.
@@ -69,6 +81,8 @@ pub(super) enum Task {
 /// Algo que dibujar.
 pub(super) struct Job {
     pub written: Arc<Written>,
+    /// A qué hora hay que poner lo que se mueve solo.
+    pub hour: Instant,
     /// Por dónde va cada caja, en píxeles enteros de la pantalla.
     pub places: Vec<Point<Lu>>,
     /// Dónde estaba el cursor al escribirlo.
@@ -145,6 +159,12 @@ struct Inside {
     is_moved: bool,
     /// La página ha cambiado otra cosa que no se ha dibujado.
     is_new: bool,
+    /// Algo de lo que se ve se mueve solo, y en este refresco ya está en otro sitio.
+    is_stirring: bool,
+    /// Cuándo empezará a moverse lo que todavía no lo hace.
+    stirs: Option<Instant>,
+    /// La ventana está tapada: lo que se mueve solo no lo ve nadie.
+    is_covered: bool,
     /// Cuándo se dibujó por última vez algo movido.
     slid: Option<Instant>,
     /// El visto bueno: en este refresco aún no se ha dibujado nada.
@@ -186,7 +206,7 @@ impl Inside {
 
     fn has_work(&self) -> bool {
         let can_paint = self.is_open && !self.is_on_way;
-        let is_stale = self.is_moved || self.is_new || !self.rides.is_empty();
+        let is_stale = self.is_moved || self.is_new || !self.rides.is_empty() || self.is_stirring && !self.is_covered;
         self.is_over || self.must_rest || is_stale && self.written.is_some() && can_paint
     }
 
@@ -205,7 +225,8 @@ impl Inside {
     fn deadline(&self, tempo: Tempo) -> Option<Instant> {
         let opens = (!self.is_open).then(|| self.spent + tempo.patience);
         let hold = self.hold(tempo).filter(|_| self.has_work());
-        [opens, hold, self.trim].into_iter().flatten().min()
+        let stirs = self.stirs.filter(|_| !self.is_covered);
+        [opens, hold, stirs, self.trim].into_iter().flatten().min()
     }
 
     /// Da el paso de este refresco en todo lo que va poco a poco, y lo cuenta.
@@ -233,19 +254,22 @@ impl Inside {
         }
         // Un refresco que no llega no deja nada sin dibujar.
         self.is_open |= now >= self.spent + tempo.patience;
+        self.is_stirring |= !self.is_covered && self.stirs.take_if(|at| *at <= now).is_some();
         if !self.has_work() || self.hold(tempo).is_some_and(|until| now < until) {
             return self.trim.take_if(|at| *at <= now).map(|_| Task::Trim);
         }
         let written = self.written.clone()?;
         self.step_rides(now, tempo, tell);
         (self.is_open, self.spent) = (false, now);
-        if !self.is_moved && !self.is_new {
+        if !self.is_moved && !self.is_new && !self.is_stirring {
             return Some(Task::Pass);
         }
         self.slid = if self.is_moved { Some(now) } else { self.slid };
         (self.is_moved, self.is_new, self.is_untaken) = (false, false, false);
+        (self.is_stirring, self.stirs) = (false, None);
         Some(Task::Paint(Job {
             written,
+            hour: tempo.hour(now),
             places: self.course.shown(),
             caret: self.caret,
             is_lost: std::mem::take(&mut self.is_lost),
@@ -272,6 +296,9 @@ impl Desk {
                 is_awaited: false,
                 is_moved: false,
                 is_new: false,
+                is_stirring: false,
+                stirs: None,
+                is_covered: false,
                 slid: None,
                 is_open: true,
                 spent: Instant::now(),
@@ -422,9 +449,23 @@ impl Desk {
         Delivery(self.clone())
     }
 
-    /// No había nada distinto que dibujar, así que el visto bueno sigue valiendo. Si algo va poco a poco, para el refresco siguiente.
+    /// Cuándo hay que volver a dibujar algo que se mueve solo: una hora que ya ha pasado si no para. Se dice después de coger cada dibujo, y vale para ese.
+    pub fn stir(&self, next: Option<Instant>, hour: Instant) {
+        let mut inside = self.lock();
+        // Si mientras tanto ha dejado de verse, ya no hay nada que mover.
+        if inside.is_shown {
+            inside.is_stirring = next.is_some_and(|next| next <= hour);
+            inside.stirs = next.filter(|next| *next > hour);
+        }
+    }
+
+    /// No había nada distinto que dibujar, así que el visto bueno sigue valiendo. Si algo se mueve poco a poco, para el refresco siguiente.
     pub fn keep(self: &Arc<Self>) {
-        if self.lock().rides.is_empty() { self.open() } else { self.pass() }
+        let is_still = {
+            let inside = self.lock();
+            inside.rides.is_empty() && !inside.is_stirring
+        };
+        if is_still { self.open() } else { self.pass() }
     }
 
     /// En este refresco ya no se dibuja nada.
@@ -462,8 +503,14 @@ impl Desk {
             inside.rides.clear();
             (inside.is_moved, inside.is_new, inside.is_untaken, inside.is_awaited) = (false, false, false, false);
             (inside.caret, inside.hint, inside.slid, inside.must_rest) = (None, None, None, true);
+            (inside.is_stirring, inside.stirs) = (false, None);
             inside.written.take()
         }));
+    }
+
+    /// La ventana está tapada o ha dejado de estarlo.
+    pub fn cover(&self, is_covered: bool) {
+        self.with(|inside| inside.is_covered = is_covered);
     }
 
     /// La pestaña se ha acabado.
@@ -491,10 +538,11 @@ impl Desk {
         let (written, page, places) = (written.clone(), inside.page, inside.course.shown());
         drop(inside);
         let at = Point::new(at.x / written.zoom, at.y / written.zoom);
-        if !is_asked && written.roll.asks(&places, at) {
+        let roll = written.at(Instant::now());
+        if !is_asked && roll.asks(&places, at) {
             return Mover::Asked;
         }
-        let chain = chain_at(&written, &places, at);
+        let chain = chain_at(&roll, &places, at);
         let inside = self.lock();
         if inside.page == page { inside.pick(chain, by) } else { Mover::Page }
     }
@@ -543,9 +591,9 @@ fn on_page(delta: Point, zoom: f32) -> Point<Lu> {
 }
 
 /// Las cajas con barra que hay en un punto de la página, de dentro afuera.
-fn chain_at(written: &Written, places: &[Point<Lu>], at: Point) -> Vec<NodeId> {
-    let scrollers = written.roll.scrollers();
-    let first = written.roll.under(places, at);
+fn chain_at(roll: &Roll, places: &[Point<Lu>], at: Point) -> Vec<NodeId> {
+    let scrollers = roll.scrollers();
+    let first = roll.under(places, at);
     // La de fuera va siempre antes.
     let chain = std::iter::successors(first, |i| scrollers[*i].parent.filter(|parent| parent < i));
     chain.map(|i| scrollers[i].node).collect()
@@ -582,6 +630,7 @@ pub(super) mod tests {
     fn page(window: NodeId, zoom: f32) -> Arc<Written> {
         Arc::new(Written {
             roll: Roll::fixed(DisplayList::empty()),
+            born: Instant::now(),
             scale: zoom,
             size: (400, 300),
             zoom,
@@ -1004,6 +1053,49 @@ pub(super) mod tests {
         assert!(task(&desk, start + QUIET - Duration::from_millis(1)).is_none());
         assert!(matches!(task(&desk, start + QUIET), Some(Task::Trim)));
         assert!(desk.lock().deadline(TEMPO).is_none() && task(&desk, start + QUIET * 9).is_none());
+    }
+
+    #[test]
+    fn lo_que_se_mueve_solo_se_dibuja_en_cada_refresco_mientras_se_vea() {
+        let desk = Arc::new(laid(1.0).0);
+        // Lo que haría el pintor en un refresco, con algo que no para.
+        let turn = || {
+            desk.open();
+            let Some(Task::Paint(job)) = task(&desk, Instant::now()) else { return false };
+            desk.stir(Some(job.hour), job.hour);
+            assert!(is_idle(&desk), "una vez en cada refresco");
+            true
+        };
+        assert!((0..5).all(|_| turn()));
+        // Con la ventana tapada nadie lo ve, y al destaparla sigue.
+        desk.cover(true);
+        desk.open();
+        assert!(is_idle(&desk) && !turn() && desk.lock().deadline(TEMPO).is_none());
+        desk.cover(false);
+        assert!(!is_idle(&desk) && turn());
+        // Si no se nota la diferencia, se mira otra vez en el refresco siguiente y no antes.
+        desk.keep();
+        assert!(is_idle(&desk));
+        // Ni con la pestaña detrás.
+        desk.show(false);
+        desk.stir(Some(Instant::now()), Instant::now());
+        assert!(is_rest(&desk) && !turn() && is_idle(&desk));
+    }
+
+    #[test]
+    fn lo_que_va_a_empezar_a_moverse_despierta_al_pintor_a_su_hora() {
+        let desk = laid(1.0).0;
+        let (job, ms) = (job(&desk), Duration::from_millis);
+        desk.open();
+        desk.stir(Some(job.hour + ms(700)), job.hour);
+        assert!(is_idle(&desk));
+        assert_eq!(desk.lock().deadline(TEMPO), Some(job.hour + ms(700)));
+        assert!(task(&desk, job.hour + ms(699)).is_none());
+        assert!(matches!(task(&desk, job.hour + ms(700)), Some(Task::Paint(_))));
+        // Lo que se escriba después dice otra cosa.
+        desk.stir(None, job.hour);
+        desk.open();
+        assert!(is_idle(&desk) && desk.lock().deadline(TEMPO).is_none());
     }
 
     #[test]

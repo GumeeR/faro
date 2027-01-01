@@ -1,6 +1,6 @@
 //! Lo que la maquetación y el pintado preguntan por cada elemento: imágenes, campos y lienzos.
 
-use faro_paint::MediaBar;
+use faro_paint::{MediaBar, Motion};
 
 use super::*;
 use faro_layout::DatePart;
@@ -142,6 +142,14 @@ impl PaintSource for Contents<'_> {
 
     fn composing(&self, node: NodeId) -> Option<std::ops::Range<u32>> {
         self.core.composing.as_ref().filter(|(own, _)| *own == node).map(|(_, range)| range.clone())
+    }
+
+    fn motion(&self, id: BoxId) -> Option<Arc<dyn Motion>> {
+        self.core.motion_of(id)
+    }
+
+    fn hour(&self) -> f64 {
+        self.core.animations.now
     }
 
     fn prefers_dark(&self) -> bool {

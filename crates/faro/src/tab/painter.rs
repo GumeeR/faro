@@ -7,9 +7,10 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
 use std::thread::JoinHandle;
+use std::time::Duration;
 
 use faro_base::{Lu, Point};
-use faro_paint::Rasterizer;
+use faro_paint::{Rasterizer, Roll};
 use faro_web::{Caret, Glide};
 
 use super::desk::{Desk, Handle, Job, Task, Written, box_of, shift_of};
@@ -100,7 +101,7 @@ impl Painter {
     }
 
     fn paint(&mut self, job: Job) {
-        let Job { written, places, caret, is_lost, is_awaited } = job;
+        let Job { written, hour, places, caret, is_lost, is_awaited } = job;
         if is_awaited {
             // Si la página ya no está, no hay a quién decírselo.
             let _ = self.page.send(Command::Wake);
@@ -108,7 +109,10 @@ impl Painter {
         if is_lost {
             self.shown = None;
         }
-        let mut list = written.roll.through(&places);
+        let roll = written.at(hour);
+        let next = roll.next_move(&places).map(|next| written.born + Duration::from_secs_f64(next.max(0.0) / 1000.0));
+        self.desk.stir(next, hour);
+        let mut list = roll.through(&places);
         if !self.is_interface {
             list.float();
         }
@@ -117,7 +121,7 @@ impl Painter {
         self.show_films(&films);
         let drawing = Arc::new(Drawing { list, scale: written.scale, size: written.size });
         let part = if self.is_interface { None } else { written.part(&places) };
-        let look = Look { caret: caret.and_then(|caret| written.caret(caret, &places)), part };
+        let look = Look { caret: caret.and_then(|caret| written.caret(&roll, caret, &places)), part };
         if self.shown.as_ref().is_some_and(|(old, seen)| *seen == look && drawing.looks_like(old)) {
             if self.films != films {
                 self.films.clone_from(&films);
@@ -152,10 +156,10 @@ impl Painter {
 
 impl Written {
     /// Dónde se ve el cursor, en puntos, con las cajas por ahí. `None` si no se ve.
-    fn caret(&self, caret: Caret, places: &[Point<Lu>]) -> Option<Caret> {
-        let mut rect = caret.rect.translate(shift_of(&self.roll, &caret, places));
-        if let Some(i) = box_of(&self.roll, &caret) {
-            rect = rect.intersect(&self.roll.port(i, places)?)?;
+    fn caret(&self, roll: &Roll, caret: Caret, places: &[Point<Lu>]) -> Option<Caret> {
+        let mut rect = caret.rect.translate(shift_of(roll, &caret, places));
+        if let Some(i) = box_of(roll, &caret) {
+            rect = rect.intersect(&roll.port(i, places)?)?;
         }
         Some(Caret { rect: scaled(rect, self.zoom), ..caret })
     }

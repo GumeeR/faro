@@ -114,6 +114,12 @@ impl Playback {
         self.pending.is_some()
     }
 
+    /// Va por el mismo sitio que otro a cualquier hora.
+    pub fn goes_like(&self, other: &Playback) -> bool {
+        let course = |p: &Playback| (p.start, p.hold, p.rate, p.pending, p.has_timeline);
+        course(self) == course(other)
+    }
+
     pub fn state(&self, now: f64, end: f64) -> PlayState {
         let time = self.time(now);
         if time.is_none() && self.start.is_none() && self.pending.is_none() {

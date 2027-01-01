@@ -37,7 +37,8 @@ impl Painter<'_> {
         }
         let style = self.style(root);
         // Casi todas son capas por cómo están colocadas y no piden nada.
-        if !style.makes_group() && !self.blends.contains(&id) {
+        let fade = self.fade_alone(root, place);
+        if !style.makes_group() && !self.blends.contains(&id) && fade.is_none() {
             return groups;
         }
         // Lo que viene de un SVG se mide desde la esquina de la caja.
@@ -73,14 +74,16 @@ impl Painter<'_> {
             blend: BlendMode::from_name(style.mix_blend_mode().as_str()).unwrap_or_default(),
             filters: if has_stencil { Vec::new() } else { filters.clone() },
         };
-        let is_plain = layer == Layer::default() && clip.is_none() && backdrop.is_none() && !has_stencil;
+        let is_alike = Layer { opacity: 1.0, ..layer.clone() } == Layer::default();
+        let is_thin = is_alike && clip.is_none() && backdrop.is_none() && !has_stencil;
         // El grupo de `<html>` lleva también el fondo de la página y ya está abierto.
         let isolates =
             self.blends.contains(&id) && !(self.is_page_grouped && tree.container(root) == Some(tree.root()));
-        if is_plain && !isolates {
+        if is_thin && layer.opacity == 1.0 && !isolates && fade.is_none() {
             return groups;
         }
-        let group = Group { layer, clip, backdrop, ..Group::default() };
+        let is_thin = is_thin && !isolates && fade.is_some();
+        let group = Group { layer, clip, backdrop, fade, is_thin, ..Group::default() };
         // Lo que no se transforma está en las coordenadas de lo que lo contiene, que puede ser lo que se inclina.
         if tree[root].is_transformed() && self.out.is_tilted(place.space) {
             self.out.begin_tilted(space, place.clip, group);

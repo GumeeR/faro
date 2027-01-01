@@ -219,6 +219,7 @@ impl Core {
             return false;
         }
         self.scroll.set(node, to);
+        self.forget_anchors(node);
         self.forget_look();
         self.note_shift(node);
         true

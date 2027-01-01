@@ -93,6 +93,12 @@ impl Changes {
         }
     }
 
+    /// Los nodos en los que se ha apuntado algo; de los que han entrado o salido, quien los contiene. `None` si puede haber cambiado cualquiera.
+    pub fn nodes(&self) -> Option<impl Iterator<Item = NodeId> + '_> {
+        let around = self.children.iter().map(|(parent, _)| parent);
+        (!self.is_everything).then(|| around.chain(&self.inside).chain(&self.itself).copied())
+    }
+
     /// Hay que apuntarlo, y se va a hacer ahora.
     fn is_new(&mut self, note: Note) -> bool {
         if self.is_everything || !self.noted.insert(note) {

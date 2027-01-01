@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclaje.js"></script>
+<body>
+<script>
+// Lo absoluto, lo fijo, lo pegajoso y lo transformado como ancla, y `overflow-anchor`.
+const a = '<div class=f id=a></div>', b = '<div class=f id=b></div>', hueco = '<div style="height: 2000px"></div>';
+const arriba = (id, px) => estilo(id, `top: ${px}px`);
+prueba('absolutos', () => {
+  const lista = (n) => Array.from({ length: n }, (_, i) => `<div style="position: absolute; top: ${i * 50}px; height: 50px; width: 100%" id=x${i}>${i}</div>`).join('');
+  caso('una lista', a + `<div style="position: relative; height: 1000px" id=l>${lista(20)}</div>`, 300, alto('a', 90), arriba('x0', 20), arriba('x5', 270), arriba('x6', 290), arriba('x7', 900), arriba('l', 30));
+  caso('una lista sin alto', a + `<div style="position: relative" id=l>${lista(20)}</div>`, 300, alto('a', 90), alto('x0', 90), arriba('x6', 290));
+  caso('en la caja', a + `<div>${lista(20)}</div>`, 300, alto('a', 90), alto('x0', 90));
+  caso('en la caja, en su sitio', a + `<div><div style="position: absolute; height: 900px; width: 90px" id=z></div></div>`, 300, alto('a', 90), alto('a', 30));
+  caso('en la caja, con más detrás', a + `<div><div style="position: absolute; height: 900px; width: 90px" id=z></div></div>${filas(20)}`, 300, alto('a', 90), alto('x0', 90));
+  caso('en un grupo que no se ve', a + `<div><div style="height: 50px"><div style="position: absolute; top: 200px; height: 300px; width: 90px" id=z></div></div>${b}</div>`, 220, alto('a', 90), alto('b', 90));
+  caso('en uno relativo que no se ve', a + `<div style="position: relative; height: 50px"><div><div style="position: absolute; top: 200px; height: 300px; width: 90px" id=z></div></div>${b}</div>`, 220, alto('a', 90), alto('b', 90));
+  caso('en una caja en línea', a + `<div><span style="position: relative">texto<div style="position: absolute; top: 90px; height: 900px; width: 90px" id=z></div></span></div>`, 180, alto('a', 90), alto('a', 30));
+  const sitio = (css) => `<style>#c { position: static; ${css} }</style>`;
+  caso('de fuera de la caja', sitio('') + a + `<div style="position: absolute; top: 20px; height: 90px; width: 90px" id=z></div>` + filas(20), 120, alto('a', 90), alto('x0', 90));
+  caso('de fuera y con algo dentro', sitio('') + a + `<div style="position: absolute; top: 20px; height: 90px; width: 90px">${b}<div style="position: relative">${filas(2, 'y')}</div></div>` + filas(20), 120, alto('a', 90), alto('b', 20));
+});
+prueba('fijos y pegajosos', () => {
+  caso('fijo', a + `<div style="position: fixed; top: 0; width: 100px">${b}</div>` + filas(20), 120, alto('a', 90), alto('b', 20));
+  caso('fijo en algo transformado', a + `<div style="transform: translateX(1px); height: 300px"><div style="position: fixed; top: 20px; width: 100px; height: 200px" id=z></div>${filas(2)}</div>` + filas(20, 'y'), 120, alto('a', 90), alto('x0', 90), alto('z', 90));
+  caso('pegajoso', a + `<div style="position: sticky; top: 0; width: 100px">${b}</div>` + filas(20), 130, alto('a', 90), alto('b', 20), alto('x0', 90));
+  caso('pegajoso que aún no se pega', a + filas(4, 'y') + `<div style="position: sticky; top: 0; width: 100px">${b}</div>` + filas(20), 230, alto('a', 90), alto('b', 20), alto('x0', 90));
+  caso('pegajoso sin lados', a + filas(4, 'y') + `<div style="position: sticky; width: 100px">${b}</div>` + filas(20), 260, alto('a', 90), alto('b', 20), alto('x0', 90));
+  caso('pegajoso a lo ancho', a + filas(4, 'y') + `<div style="position: sticky; left: 0; width: 100px">${b}</div>` + filas(20), 260, alto('a', 90), alto('b', 20), alto('x0', 90));
+  caso('cabecera pegajosa', `<div style="position: sticky; top: 0; height: 60px; background: #ccc" id=h></div>` + a + filas(20), 330, alto('a', 90), alto('h', 90), alto('x4', 90), alto('x5', 90));
+});
+prueba('transformados', () => {
+  const t = (v) => `style="transform: ${v}"`;
+  caso('movidos', a + `<div ${t('translateY(40px)')} id=g>${filas(20)}</div>`, 330, alto('a', 90), alto('x3', 90), alto('x6', 90));
+  caso('una lista', a + `<div style="position: relative; height: 1000px">${Array.from({ length: 20 }, (_, i) => `<div style="position: absolute; height: 50px; width: 100%; transform: translateY(${i * 50}px)" id=x${i}>${i}</div>`).join('')}</div>`, 300, alto('a', 90), alto('x5', 90));
+  caso('ampliados', a + `<div style="transform: scale(2); transform-origin: 0 0" id=g>${filas(20)}</div>`, 330, alto('a', 90), alto('x0', 60), alto('x1', 90));
+  caso('girados', a + `<div style="transform: rotate(180deg)" id=g>${filas(20)}</div>`, 330, alto('a', 90), alto('x0', 90), alto('x19', 90));
+  caso('con translate', a + `<div style="translate: 0 40px" id=g>${filas(20)}</div>`, 330, alto('a', 90), alto('x3', 90), alto('x6', 90));
+  caso('relativos', a + `<div style="position: relative; top: 40px" id=g>${filas(20)}</div>`, 330, alto('a', 90), alto('x3', 90), alto('x6', 90));
+});
+prueba('overflow-anchor', () => {
+  const no = 'style="overflow-anchor: none"';
+  caso('en la caja', `<style>#c { overflow-anchor: none }</style>` + a + filas(20), 300, alto('a', 90));
+  caso('en todas', a + filas(20, 'x', no), 300, alto('a', 90));
+  caso('en la primera', a + filas(4, 'y') + `<div class=f ${no} id=z></div>` + filas(20), 260, alto('a', 90), alto('z', 90));
+  caso('en un grupo', a + `<div ${no}>${b}<div style="overflow-anchor: auto">${filas(4, 'y')}</div></div>` + filas(20), 120, alto('a', 90), alto('b', 90), alto('y3', 90), alto('x0', 90));
+  caso('en lo que se ve entero', a + filas(4, 'y') + `<div><div class=f ${no} id=z></div></div>` + filas(20), 250, alto('a', 90), alto('z', 90));
+  caso('en una caja en línea', a + `<div style="height: 20px"></div><div><span ${no}>uno<br>dos<br>tres<br>cuatro</span><br>cinco</div>` + filas(20), 75, alto('a', 90));
+  caso('en un texto', a + `<div ${no}>uno<br>dos<br>tres<br>cuatro</div>` + filas(20), 75, alto('a', 90));
+  caso('se pone y se quita', a + filas(20), 300, alto('a', 60), estilo('c', 'overflow-anchor: none'), alto('a', 90), estilo('c', 'overflow-anchor: auto'), alto('a', 120));
+  caso('se pone en el ancla', a + filas(20), 320, alto('a', 60), estilo('x5', 'overflow-anchor: none'), alto('a', 90), estilo('x6', 'overflow-anchor: none'), alto('a', 120), alto('x5', 90));
+  caso('se pone y cambia a la vez', a + filas(20), 300, () => { $('c').style.overflowAnchor = 'none'; $('a').style.height = '90px'; }, () => { $('c').style.overflowAnchor = ''; $('a').style.height = '120px'; });
+});
+</script>

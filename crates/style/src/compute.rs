@@ -31,7 +31,7 @@ pub(crate) struct Entry {
 pub(crate) struct Look {
     pub own: Arc<ComputedStyle>,
     /// Sin lo suyo animado.
-    base: Arc<ComputedStyle>,
+    pub base: Arc<ComputedStyle>,
     /// Sin nada animado, ni suyo ni de aquellos de quienes hereda.
     plain: Arc<ComputedStyle>,
     pub imposed: Option<Rc<Imposed>>,

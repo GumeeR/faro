@@ -216,6 +216,8 @@ fn refresh(world: &World, id: u32) {
     let mut core = world.core.borrow_mut();
     if core.animations.get(id).is_some_and(|animation| animation.owner != Owner::Script) {
         core.current_animations();
+    } else {
+        core.look_at_clock();
     }
 }
 
@@ -227,7 +229,12 @@ fn hold(ctx: &mut Context, world: &World, id: u32) -> Value {
 }
 
 pub(super) const ANIMATION: &[(&str, NativeFn)] = &[
-    ("motionNow", |ctx, _, _| Ok(world(ctx).core.borrow().animations.now.into())),
+    ("motionNow", |ctx, _, _| {
+        let world = world(ctx);
+        let mut core = world.core.borrow_mut();
+        core.look_at_clock();
+        Ok(core.animations.now.into())
+    }),
     ("motionCreate", |ctx, _, _| {
         let world = world(ctx);
         let id = world.core.borrow_mut().animations.create();

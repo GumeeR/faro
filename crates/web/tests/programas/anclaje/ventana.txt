@@ -1,0 +1,76 @@
+— crecer y encoger
+crece: 700 → 800 → 670
+arriba del todo: 0 → 0 → 0
+se mete algo: 700 → 1200 → 700
+carga más al llegar al final: 1400 → 1400
+el tope del final: 450 → 550 → 410 → 380 → 460 → 490
+encoge hasta no tener barra: 50 → 20 → 0 → 0 → 0
+se vacía y se llena: 700 → 0 → 0 → 0
+740 350
+770 350
+se mide y luego cambia: 700 → 710 → 770
+— overflow-anchor en la raíz
+en body: 700 → 700 → 700 → 700 → 730
+en html: 700 → 700 → 700 → 700 → 730
+en body, y html con barra: 700 → 700 → 700 → 700 → 730
+en html, y html con barra: 700 → 700 → 700 → 700 → 730
+en html, y body con barra: 700 → 700 → 700 → 700 → 730
+en body, con un ancla de antes: 700 → 710 → 710 → 710 → 710 → 740
+en html, con un ancla de antes: 700 → 710 → 710 → 710 → 710 → 740
+— la raíz cambia
+html, width: 700px: 700 → 710 → 710 → 740 → 770
+body, width: 700px: 700 → 710 → 710 → 740 → 770
+html, margin: 10px: 700 → 710 → 710 → 740 → 770
+body, margin: 10px: 700 → 710 → 710 → 740 → 770
+html, padding-top: 10px: 700 → 710 → 710 → 740 → 770
+body, padding-top: 10px: 700 → 710 → 710 → 740 → 770
+html, position: relative: 700 → 710 → 710 → 740 → 770
+body, position: relative: 700 → 710 → 710 → 740 → 770
+html, top: 5px: 700 → 710 → 710 → 740 → 770
+body, top: 5px: 700 → 710 → 710 → 740 → 770
+html, transform: translateX(1px): 700 → 710 → 710 → 740 → 770
+body, transform: translateX(1px): 700 → 710 → 710 → 740 → 770
+html, min-height: 100%: 700 → 710 → 710 → 740 → 770
+body, min-height: 100%: 700 → 710 → 710 → 740 → 770
+html, color: red: 700 → 710 → 740 → 770 → 800
+body, color: red: 700 → 710 → 740 → 770 → 800
+html, overflow-y: scroll: 700 → 710 → 740 → 770 → 800
+body, overflow-y: scroll: 700 → 710 → 740 → 770 → 800
+html, font-size: 20px: 700 → 710 → 740 → 770 → 800
+body, font-size: 20px: 700 → 710 → 740 → 770 → 800
+hueco en html: 700 → 700 → 710 → 730 → 730 → 730
+hueco en body: 700 → 700 → 710 → 710 → 710 → 710
+— fijos, absolutos y pegajosos
+cabecera que se queda fija: 700 → 710 → 710 → 740 → 740 → 770
+cabecera fija con su hueco: 700 → 710 → 710 → 740
+cabecera pegajosa: 700 → 710 → 680 → 710
+aviso fijo: 700 → 710 → 710 → 740
+todo en absoluto: 700 → 710 → 710 → 730
+columna absoluta al lado: 700 → 700 → 740
+todo en una capa: 700 → 710 → 710 → 740 → 740 → 770
+— lo que llega tarde
+700
+una foto 980
+otra 800
+una hoja 840
+se va 800
+800
+poco a poco 880
+en la sombra 1000
+— consultas de contenedor
+dos vueltas: 700 → 710 → 810 → 710 → 740
+dos vueltas, en el camino: 700 → 710 → 710 → 710 → 740
+— sombras y ranuras
+ranura: 0 → 0 → 500 → 560 → 600 → 600 → 630
+— se quita el ancla
+ella: 700 → 710 → 660 → 690
+y crece algo a la vez: 700 → 710 → 690 → 720
+se esconde: 700 → 710 → 690 → 740 → 770
+se va a otro sitio: 700 → 710 → 660 → 690
+se va al principio: 700 → 710 → 710 → 740
+se cambia por otra igual: 700 → 710 → 740 → 770
+se rehace la lista: 700 → 710 → 710 → 710
+se quita y se pone: 700 → 710 → 740 → 770
+su texto: 300 → 310 → 340 → 370 → 400
+se envuelve: 700 → 710 → 740 → 770
+cambia el estilo de una caja de en medio: 700 → 710 → 710 → 710

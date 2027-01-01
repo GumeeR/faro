@@ -34,6 +34,7 @@ impl Mover for Hand {
             let Some(keyframes) = moment.keyframes(name) else { continue };
             let timeline = moment.timeline(keyframes, &Easing::LINEAR);
             timeline.sample(progress, moment.base, AnimationComposition::Replace, &mut animations);
+            animations.stir(timeline.stirring());
         }
         Some(Imposed { animations, transitions: AnimatedValues::new() })
     }
@@ -121,6 +122,27 @@ fn si_da_lo_mismo_no_hay_nada_que_hacer() {
     let mut scene = Scene::new("p { opacity: 1 } @keyframes k { from { opacity: 0 } to { opacity: 0 } }");
     assert_eq!(scene.step(Some(0.1)).level, Change::Paint);
     assert_eq!(scene.step(Some(0.2)).level, Change::None);
+}
+
+/// Al empezar y al acabar cambia lo que va encima de qué y quién contiene lo fijo, aunque lo que se anima valga lo que ya valía.
+#[test]
+fn estar_en_marcha_ya_cambia_algo() {
+    for (frames, level) in [
+        ("opacity: 1", Change::Paint),
+        ("clip-path: none", Change::Paint),
+        ("filter: none", Change::Paint),
+        ("transform: none", Change::Layout),
+        ("translate: none", Change::Layout),
+        ("mask-image: none", Change::None),
+        ("left: auto", Change::None),
+    ] {
+        let mut scene = Scene::new(&format!("@keyframes k {{ from, to {{ {frames} }} }}"));
+        let node = scene.hand.node;
+        let levels = [Some(0.1), Some(0.2), None].map(|progress| scene.step(progress).level);
+        assert_eq!(levels, [level, Change::None, level], "{frames}");
+        scene.step(Some(0.5));
+        assert_eq!(scene.get(node, "will-change"), "auto", "{frames}: eso es lo que ha puesto la página");
+    }
 }
 
 #[test]
