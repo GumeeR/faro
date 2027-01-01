@@ -1,5 +1,6 @@
 //! Preguntas sobre la geometría ya calculada: las de JavaScript (`getBoundingClientRect`, `offsetTop`…), las de la selección y las del ratón.
 
+mod descent;
 mod element;
 mod hit;
 mod text;
@@ -7,8 +8,8 @@ mod text;
 use faro_base::{FillRule, Lu, Path, Point, Rect, Sides};
 use faro_css::ComputedStyle;
 use faro_css::values::{
-    AutoOr, BackfaceVisibility, ClipPath, ColumnSpan, Contain, Corners, GeometryBox, LengthOrPercentage, Matrix4,
-    Overflow, PositionScheme, TransformStyle,
+    AutoOr, BlendMode, ClipPath, ColumnSpan, Contain, Corners, GeometryBox, Isolation, LengthOrPercentage, Matrix4,
+    NoneOr, Overflow, PositionScheme, TransformStyle,
 };
 use faro_dom::NodeId;
 
@@ -65,7 +66,10 @@ impl LayoutTree {
             if i > 0 && self[id].continues.0 {
                 let stuck = self.stuck_offset(id, scroll);
                 let strips = self.blocks_between(boxes[i - 1], id);
-                out.extend(strips.map(|(at, rects)| (at, rects.into_iter().map(|r| r.translate(stuck)).collect())));
+                out.extend(strips.map(|(at, rects)| {
+                    let parts = rects.into_iter().flat_map(|r| self.slice(at, r));
+                    (at, parts.map(|r| r.translate(stuck)).collect())
+                }));
             }
             if self[id].is_fragmented() {
                 // Las líneas que un contenedor reparte en columnas van enteras a la suya, aunque alguna letra sobresalga.
@@ -155,7 +159,7 @@ impl LayoutTree {
         rects.into_iter().reduce(|a, b| a.union(&b)).unwrap_or_default()
     }
 
-    /// Los bloques que parten en dos una caja en línea también son parte de ella: una franja de todo el ancho de su contenedor.
+    /// Los bloques que parten en dos una caja en línea también son parte de ella: una franja de todo el ancho de su contenedor, o de una de sus columnas.
     pub(super) fn blocks_between(&self, before: BoxId, after: BoxId) -> Option<(BoxId, Vec<Rect<Lu>>)> {
         let block = |id| self.ancestors(id).find(|a| !self[*a].is_fragmented());
         let (first, last) = (block(before)?, block(after)?);
@@ -175,10 +179,11 @@ impl LayoutTree {
             _ => (all.0, b.1, false),
         })?;
         let (top, bottom) = (self.resting_rect(first).y - self[first].pushed, self.resting_rect(last).bottom());
-        let content = self[container].content_box();
+        let column = self[container].columns.as_ref().and_then(|columns| columns.slices.first());
+        let Rect { x, width, .. } = column.map_or_else(|| self[container].content_box(), |column| column.flow);
         // Se mueven con la caja en línea, y la franja también.
-        let x = content.x + self[first].carried.x;
-        Some((container, vec![Rect::new(x, top, content.width, (bottom - top).non_negative())]))
+        let x = x + self[first].carried.x;
+        Some((container, vec![Rect::new(x, top, width, (bottom - top).non_negative())]))
     }
 
     /// Lleva unos rectángulos de las coordenadas de una caja a otras de más arriba, y devuelve lo que ocupan allí.
@@ -217,7 +222,7 @@ impl LayoutTree {
                         if let Some(perspective) = self.perspective(container) {
                             *m = perspective.then_inner(m);
                         }
-                        if *self[container].style.transform_style() != TransformStyle::Preserve3d {
+                        if !self.keeps_depth(container) {
                             *m = flattened(m);
                         }
                     }
@@ -232,6 +237,24 @@ impl LayoutTree {
                 Some(m) => bounds(m, r.to_f32()),
             })
             .collect()
+    }
+
+    /// Lo que contiene una caja no se aplasta en su plano: cada cosa está a su profundidad (`transform-style: preserve-3d`). No puede ser si hay que
+    /// dibujarlo de una vez para recortarlo o para aplicarle algún efecto (CSS Transforms 2 §4.1).
+    pub fn keeps_depth(&self, id: BoxId) -> bool {
+        let b = &self[id];
+        let s = &*b.style;
+        *s.transform_style() == TransformStyle::Preserve3d
+            && b.is_transformable()
+            && !b.clips()
+            && !matches!(s.clip(), AutoOr::Value(_) if b.is_out_of_flow())
+            && *s.opacity() >= 1.0
+            && *s.mix_blend_mode() == BlendMode::Normal
+            && *s.isolation() == Isolation::Auto
+            && s.filter().is_empty()
+            && s.backdrop_filter().is_empty()
+            && matches!(s.clip_path(), ClipPath::None)
+            && s.mask_image().iter().all(|image| matches!(image, NoneOr::None))
     }
 
     /// El siguiente paso hacia arriba para saber dónde se ve una caja: su bloque contenedor o, si es una caja en línea, quien contiene sus líneas.
@@ -337,61 +360,6 @@ impl LayoutTree {
     /// recorta alguna de las que la contienen, si está de espaldas y no se ve, o si ahí no llega la columna en la que está.
     pub fn from_viewport(&self, id: BoxId, point: Point, scroll: &ScrollOffsets) -> Option<Point> {
         self.lower(id, Spot::point(point), scroll).map(|spot| spot.at)
-    }
-
-    /// Lo mismo con un trozo de la ventana.
-    fn lower(&self, id: BoxId, spot: Spot, scroll: &ScrollOffsets) -> Option<Spot> {
-        let mut chain = vec![id];
-        while let Some(up) = self.step(*chain.last().unwrap_or(&id)) {
-            chain.push(up);
-        }
-        let mut local = spot;
-        // Con `preserve-3d` las transformaciones se acumulan sobre el último plano: aquí está el punto en ese plano y lo acumulado.
-        let mut plane: Option<(Spot, Matrix4)> = None;
-        for pair in chain.windows(2).rev() {
-            let (at, container) = (pair[0], pair[1]);
-            let is_scrolled = !self.is_fixed_to_viewport(at);
-            if is_scrolled && !self.shows(container, &local) {
-                return None;
-            }
-            let mut shift = self.position_in(at, container) + self.stuck_offset(at, scroll);
-            if self.flows_in_columns(at, container) {
-                local = self.to_flow(container, local)?;
-            }
-            if is_scrolled {
-                shift = shift - self.scroll_offset(container, scroll);
-            }
-            let own = self.transform(at);
-            if own.is_none() && plane.is_none() {
-                local = local.moved(-shift.to_f32());
-                if self.clip_rect(at).is_some_and(|rect| !local.touches(&rect.to_f32())) {
-                    return None;
-                }
-                continue;
-            }
-            let mut step = translation(shift);
-            if let Some(own) = &own {
-                step = step.then_inner(own);
-            }
-            if let Some(perspective) = self.perspective(container) {
-                step = perspective.then_inner(&step);
-            }
-            let (base, all) = match plane.take() {
-                Some((base, before)) => (base, before.then_inner(&step)),
-                None => (local, step),
-            };
-            if *self[at].style.backface_visibility() == BackfaceVisibility::Hidden && is_facing_away(&all) {
-                return None;
-            }
-            local = base.through(&flattened(&all).invert()?)?;
-            if self.clip_rect(at).is_some_and(|rect| !local.touches(&rect.to_f32())) {
-                return None;
-            }
-            if *self[at].style.transform_style() == TransformStyle::Preserve3d {
-                plane = Some((base, all));
-            }
-        }
-        Some(local)
     }
 
     /// El contenido de una caja se ve en ese sitio: no lo recorta ella. El sitio va en sus coordenadas.

@@ -1,0 +1,11 @@
+s los bloques de en medio 10,45,155,10 ; 181,10,155,10
+t los bloques de en medio 10,145,326,20
+a la altura 15 c c c b - - -
+a la altura 25 c c c c - - -
+a la altura 35 c c c c - - -
+a la altura 50 b b c c - - -
+a la altura 65 c c c c - - -
+a la altura 115 d d d d - - -
+a la altura 135 d d d d - - -
+a la altura 150 e e e e - - -
+a la altura 170 d d d d - - -

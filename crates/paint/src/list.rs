@@ -4,15 +4,17 @@
 //! CSS lo que se pinta seguido no siempre tiene los mismos recortes: un descendiente `position: fixed` se pinta con el resto de su contexto de
 //! apilamiento, pero se escapa de las cajas con barra que hay por medio. Solo se anidan los grupos, que sí se pintan de una vez.
 
-use faro_base::hash::HashMap;
 use std::any::Any;
 use std::fmt;
+use std::ops::Range;
 use std::sync::{Arc, OnceLock};
 
-use faro_base::{Affine, Color, FillRule, Path, Point, Rect, Sides, Size};
+use faro_base::{Affine, Color, FillRule, Path, PathCmd, Point, Rect, Sides, Size};
 use faro_font::{Font, GlyphId};
-use faro_gfx::{BlendMode, BoxShadow, Canvas, Filter, Gradient, Layer, Sampling, Stroke, Surface};
+use faro_gfx::{BoxShadow, Canvas, Filter, Gradient, Layer, LineCap, LineJoin, Projection, Sampling, Stroke, Surface};
 use faro_layout::NaturalSize;
+
+use crate::depth::Cut;
 
 /// Radios de las esquinas de un rectángulo: arriba a la izquierda y sigue como las agujas del reloj, cada uno `(horizontal, vertical)`.
 pub type Radii = [(f32, f32); 4];
@@ -23,11 +25,18 @@ pub(crate) const SQUARE: Radii = [(0.0, 0.0); 4];
 /// Algo más grande que cualquier página, que todavía se puede sumar sin perder los píxeles.
 pub(crate) const FAR: f32 = 4_000_000.0;
 
-/// Unas coordenadas de la lista. Las primeras son las de la página.
+/// Un rectángulo en el que cabe todo.
+pub(crate) const EVERYTHING: Rect = Rect::new(-FAR, -FAR, 2.0 * FAR, 2.0 * FAR);
+
+/// Unas coordenadas de la lista. Las primeras son las de la ventana.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
 pub struct SpaceId(u32);
 
 impl SpaceId {
+    pub(crate) fn of(index: usize) -> SpaceId {
+        SpaceId(index as u32)
+    }
+
     pub(crate) fn index(self) -> usize {
         self.0 as usize
     }
@@ -36,6 +45,16 @@ impl SpaceId {
 /// Un recorte de la lista, con todos los que hay por fuera de él. El primero no recorta nada.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
 pub struct ClipId(u32);
+
+impl ClipId {
+    pub(crate) fn of(index: usize) -> ClipId {
+        ClipId(index as u32)
+    }
+
+    pub(crate) fn index(self) -> usize {
+        self.0 as usize
+    }
+}
 
 /// Una figura.
 #[derive(Clone, PartialEq, Debug)]
@@ -63,7 +82,7 @@ impl Shape {
         Shape::Path(Arc::new(path), FillRule::EvenOdd)
     }
 
-    fn bounds(&self) -> Option<Rect> {
+    pub(crate) fn bounds(&self) -> Option<Rect> {
         match self {
             Shape::Rect(r) | Shape::Rounded(r, _) => Some(*r),
             Shape::Path(path, _) => path.bounds(),
@@ -219,8 +238,33 @@ pub struct Group {
     pub backdrop: Option<(Arc<[Filter]>, Shape)>,
     /// Es la máscara de lo que ya hay en el grupo de fuera: aunque no dibuje nada, lo borra.
     pub is_mask: bool,
+    /// Se ve en perspectiva: lo que lleva dentro se dibuja de frente, en sus propias coordenadas, y se pone inclinado.
+    pub(crate) lens: Option<Lens>,
+    /// Por dónde lo cortan otros planos que lo atraviesan, en las coordenadas del grupo.
+    pub(crate) cuts: Option<Arc<[Cut]>>,
     /// Dónde está su [`Draw::End`].
     pub(crate) end: usize,
+}
+
+/// Por dónde se mira lo que va inclinado.
+///
+/// Las coordenadas de lo que hay al otro lado no se pueden pasar a las de fuera con una matriz plana, así que empiezan de nuevo: sus límites, y los de
+/// todo lo que cuelga de ellas, están en las suyas y no en las de la página.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Lens {
+    /// De las coordenadas del otro lado a las del grupo.
+    pub projection: Projection,
+    /// Lo que mide la caja que se inclina, que está en el origen del otro lado. Con ella se decide a qué escala se dibuja: lo que ocupa lo que lleva dentro
+    /// depende de lo que se esté viendo, y la escala no puede cambiar al desplazar la página.
+    pub size: Size,
+    /// Las coordenadas del otro lado.
+    pub frame: SpaceId,
+    /// Lo que pasa a esas las coordenadas en las que se miden los filtros del grupo, que se aplican antes de inclinarlo.
+    pub inner: Affine,
+    /// Lo que ocupa lo que lleva dentro, con sus filtros, al otro lado.
+    pub area: Rect,
+    /// El grupo está solo para mirar por ella: no es de ningún elemento.
+    pub is_own: bool,
 }
 
 /// Una orden de dibujo.
@@ -266,13 +310,16 @@ pub enum Draw {
 
 impl Draw {
     /// Lo que puede manchar, en sus coordenadas. `None` si nada.
-    fn bounds(&self) -> Option<Rect> {
+    pub(crate) fn bounds(&self) -> Option<Rect> {
         match self {
             Draw::Fill(shape, _) => shape.bounds(),
             Draw::Stroke(path, stroke, _) => {
-                // Una esquina en punta llega más lejos que medio grosor.
-                let reach = stroke.width * 0.5 * stroke.miter_limit.max(1.5);
-                path.bounds().map(|r| r.outset(Sides::all(reach)))
+                // Una esquina en punta llega más lejos que medio grosor, y un extremo cuadrado, también.
+                let is_line = matches!(path.cmds(), [PathCmd::MoveTo(_), PathCmd::LineTo(_)]);
+                let has_peaks = !is_line && stroke.join == LineJoin::Miter;
+                let square = if stroke.cap == LineCap::Square { 1.5 } else { 1.0 };
+                let reach = if has_peaks { stroke.miter_limit.max(square) } else { square };
+                path.bounds().map(|r| r.outset(Sides::all(stroke.width * 0.5 * reach)))
             }
             Draw::Image { target, .. } | Draw::Drawing(_, target) | Draw::Film { target, .. } => Some(*target),
             Draw::Shadow(rect, _, shadow) if shadow.inset => Some(*rect),
@@ -300,7 +347,7 @@ pub struct Item {
     pub space: SpaceId,
     /// Qué la recorta.
     pub clip: ClipId,
-    /// Fuera de aquí no cambia nada, en las coordenadas de la página.
+    /// Fuera de aquí no cambia nada, en las coordenadas de la página o, en lo que va inclinado, en las suyas.
     pub bounds: Rect,
     /// Qué dibuja.
     pub draw: Draw,
@@ -311,8 +358,8 @@ pub(crate) struct ClipNode {
     pub parent: ClipId,
     pub space: SpaceId,
     pub shape: Shape,
-    /// Lo que dejan ver entre él y los de fuera, en las coordenadas de la página.
-    pub bounds: Rect,
+    /// Lo que ocupa la figura, en sus coordenadas.
+    pub area: Rect,
     /// Cuántos hay por fuera.
     pub depth: u32,
 }
@@ -321,14 +368,19 @@ pub(crate) struct ClipNode {
 #[derive(Clone, Debug)]
 pub struct DisplayList {
     pub(crate) spaces: Vec<Affine>,
-    pub(crate) clips: Vec<ClipNode>,
+    /// Los recortes que comparte con otras listas del mismo rollo.
+    pub(crate) clips: Arc<Vec<ClipNode>>,
+    /// Y los que solo tiene ella, que van detrás.
+    pub(crate) more: Vec<ClipNode>,
     pub(crate) items: Vec<Item>,
+    /// Hay algo inclinado.
+    pub(crate) has_lenses: bool,
 }
 
 impl DisplayList {
     /// Una lista que no dibuja nada.
     pub fn empty() -> DisplayList {
-        Builder::new().finish()
+        crate::builder::Builder::new().finish()
     }
 
     /// Las órdenes, de atrás hacia delante.
@@ -336,13 +388,41 @@ impl DisplayList {
         &self.items
     }
 
-    /// Lo que pasa unas coordenadas a las de la página.
+    /// Lo que pasa unas coordenadas a las de la página o, si están dentro de algo inclinado, a las de eso.
     pub fn space(&self, id: SpaceId) -> Affine {
         self.spaces[id.0 as usize]
     }
 
     pub(crate) fn clip(&self, id: ClipId) -> &ClipNode {
-        &self.clips[id.0 as usize]
+        self.clips.get(id.index()).unwrap_or_else(|| &self.more[id.index() - self.clips.len()])
+    }
+
+    /// El grupo inclinado que está en ese lugar, si lo hay.
+    pub(crate) fn lens(&self, index: usize) -> Option<(&Item, &Group, &Lens)> {
+        let item = self.items.get(index)?;
+        let Draw::Begin(group) = &item.draw else { return None };
+        Some((item, group, group.lens.as_ref()?))
+    }
+
+    /// Dónde empieza y acaba cada grupo inclinado, sin contar los que van dentro de otro.
+    pub(crate) fn lenses(&self) -> impl Iterator<Item = (usize, usize)> {
+        self.lenses_in(0..self.items.len())
+    }
+
+    /// Lo mismo, solo de los que están entre dos elementos.
+    pub(crate) fn lenses_in(&self, range: Range<usize>) -> impl Iterator<Item = (usize, usize)> {
+        let mut at = if self.has_lenses { range.start } else { range.end };
+        std::iter::from_fn(move || {
+            while at < range.end {
+                let start = at;
+                at += 1;
+                if let Some((_, group, _)) = self.lens(start) {
+                    at = group.end + 1;
+                    return Some((start, group.end));
+                }
+            }
+            None
+        })
     }
 
     /// Lo que recorta a un grupo sin contar su propia figura. Esa se le aplica al resultado: lo que lleva dentro no cuelga de ella, sino de este.
@@ -386,27 +466,6 @@ impl DisplayList {
             }
             _ => None,
         })
-    }
-
-    /// Quita lo que no se va a ver si solo se enseña una parte de la página. Los vídeos se quedan: quien los pone tiene que saber dónde están.
-    pub(crate) fn keep_only(&mut self, visible: Rect) {
-        // Lo que asoma del borde al suavizarlo.
-        let visible = visible.outset(Sides::all(1.0));
-        let (mut kept, mut at) = (0, 0);
-        while let Some(item) = self.items.get(at) {
-            let end = if let Draw::Begin(group) = &item.draw { group.end + 1 } else { at + 1 };
-            if matches!(item.draw, Draw::Film { .. }) || item.bounds.intersect(&visible).is_some() {
-                for from in at..end {
-                    if let Draw::Begin(group) = &mut self.items[from].draw {
-                        group.end -= at - kept;
-                    }
-                    self.items.swap(kept + from - at, from);
-                }
-                kept += end - at;
-            }
-            at = end;
-        }
-        self.items.truncate(kept);
     }
 
     /// Lo último que tapa entera una zona, en píxeles, y no deja ver nada de lo que hay debajo. Con `stop`, de lo que va antes de ese elemento.
@@ -489,226 +548,10 @@ pub(crate) fn reach(filters: &[Filter], space: &Affine) -> f32 {
     filters.iter().map(one).sum::<f32>() * stretch
 }
 
-/// Construye una [`DisplayList`].
-#[derive(Debug)]
-pub struct Builder {
-    list: DisplayList,
-    /// Los recortes que ya hay, para no repetirlos: cada paso del pintado vuelve a pedir los mismos.
-    known: HashMap<(ClipId, SpaceId, [u32; 12]), ClipId>,
-    /// Los grupos abiertos.
-    open: Vec<(usize, ClipId)>,
-}
-
-impl Default for Builder {
-    fn default() -> Builder {
-        Builder::new()
-    }
-}
-
-impl Builder {
-    /// Una lista vacía.
-    pub fn new() -> Builder {
-        let everything = Rect::new(-FAR, -FAR, 2.0 * FAR, 2.0 * FAR);
-        let none = ClipNode {
-            parent: ClipId(0),
-            space: SpaceId(0),
-            shape: Shape::Rect(everything),
-            bounds: everything,
-            depth: 0,
-        };
-        Builder {
-            list: DisplayList { spaces: vec![Affine::IDENTITY], clips: vec![none], items: Vec::new() },
-            known: HashMap::default(),
-            open: Vec::new(),
-        }
-    }
-
-    /// Unas coordenadas nuevas. La matriz las pasa a las de la página.
-    pub fn space(&mut self, to_page: Affine) -> SpaceId {
-        self.list.spaces.push(to_page);
-        SpaceId(self.list.spaces.len() as u32 - 1)
-    }
-
-    /// Lo que pasa unas coordenadas a las de la página.
-    pub fn to_page(&self, space: SpaceId) -> Affine {
-        self.list.space(space)
-    }
-
-    /// Un recorte más, por dentro de otro.
-    pub fn clip(&mut self, parent: ClipId, space: SpaceId, shape: Shape) -> ClipId {
-        let mut key = [0; 12];
-        let known = match &shape {
-            Shape::Rect(r) => Some((r, &SQUARE)),
-            Shape::Rounded(r, radii) => Some((r, radii)),
-            Shape::Path(..) => None,
-        };
-        if let Some((r, radii)) = known {
-            let values = [r.x, r.y, r.width, r.height].into_iter().chain(radii.iter().flat_map(|r| [r.0, r.1]));
-            key.iter_mut().zip(values).for_each(|(slot, v)| *slot = v.to_bits());
-            if let Some(found) = self.known.get(&(parent, space, key)) {
-                return *found;
-            }
-        }
-        let outer = self.list.clip(parent);
-        let own = shape.bounds().map(|r| self.list.space(space).apply_rect(&r)).unwrap_or_default();
-        let bounds = outer.bounds.intersect(&own).unwrap_or_default();
-        let depth = outer.depth + 1;
-        let id = ClipId(self.list.clips.len() as u32);
-        let is_known = known.is_some();
-        self.list.clips.push(ClipNode { parent, space, shape, bounds, depth });
-        if is_known {
-            self.known.insert((parent, space, key), id);
-        }
-        id
-    }
-
-    /// Verdadero si un recorte no deja ver nada.
-    pub fn is_hidden(&self, clip: ClipId) -> bool {
-        self.list.clip(clip).bounds.is_empty()
-    }
-
-    /// Añade una orden.
-    pub fn add(&mut self, space: SpaceId, clip: ClipId, draw: Draw) {
-        let Some(local) = draw.bounds() else { return };
-        if !(local.width >= 0.0 && local.height >= 0.0) || self.is_hidden(clip) {
-            return;
-        }
-        let bounds = self.list.space(space).apply_rect(&local);
-        self.list.items.push(Item { space, clip, bounds, draw });
-    }
-
-    /// Abre un grupo. Todo lo que se añada hasta [`end`](Self::end) se pinta de una vez. `outer` es lo que recorta al elemento que lo pide.
-    pub fn begin(&mut self, space: SpaceId, outer: ClipId, group: Group) {
-        self.open.push((self.list.items.len(), outer));
-        let draw = Draw::Begin(Box::new(group));
-        self.list.items.push(Item { space, clip: ClipId(0), bounds: Rect::default(), draw });
-    }
-
-    /// Cierra el último grupo. Si no tiene nada dentro, desaparece.
-    pub fn end(&mut self) {
-        let Some((start, outer)) = self.open.pop() else { return };
-        let end = self.list.items.len();
-        let Draw::Begin(group) = &self.list.items[start].draw else { return };
-        // Un `<filter>` puede pintar aunque no haya nada dentro.
-        let drawn = group.layer.filters.iter().filter_map(|filter| match filter {
-            Filter::Graph(graph) => Some(graph.region),
-            _ => None,
-        });
-        let drawn = drawn.reduce(|a, b| a.union(&b));
-        let is_empty = end == start + 1 && group.backdrop.is_none() && drawn.is_none();
-        // Lo que es transparente del todo no deja rastro: muchas páginas tienen así lo que solo se ve al pasar el ratón.
-        let is_clear = group.layer.opacity * 255.0 < 0.5 && group.layer.blend == BlendMode::SourceOver;
-        if (is_empty || is_clear) && !group.is_mask {
-            self.list.items.truncate(start);
-            return;
-        }
-        // Al grupo entero lo recorta lo mismo que al elemento que lo pide, salvo lo que no recorte a algo de lo que lleva. Los recortes de dentro van
-        // antes, cada uno por su lado: un desenfoque o una sombra se salen de ellos.
-        let mut common = outer;
-        let mut at = start + 1;
-        while at < end {
-            let item = &self.list.items[at];
-            common = self.shared(common, item.clip);
-            at = if let Draw::Begin(inner) = &item.draw { inner.end + 1 } else { at + 1 };
-        }
-        let space = self.list.items[start].space;
-        let own_clip = group.clip.clone();
-        let backdrop = group.backdrop.as_ref().and_then(|(_, shape)| shape.bounds());
-        let page = self.list.space(space);
-        // Los filtros de los grupos de dentro hacen que se salgan de lo que ocupan.
-        let inside = self.list.items[start + 1..end].iter().map(|item| {
-            let own = match &item.draw {
-                Draw::Begin(group) => {
-                    item.bounds.outset(Sides::all(reach(&group.layer.filters, &self.list.space(item.space))))
-                }
-                _ => item.bounds,
-            };
-            self.within(item.clip, common, own)
-        });
-        let bounds = inside
-            .chain(backdrop.into_iter().chain(drawn).map(|r| page.apply_rect(&r)))
-            .reduce(|a, b| a.union(&b))
-            .unwrap_or_default();
-        let mut clip = common;
-        if let Some(shape) = own_clip {
-            clip = self.clip(clip, space, shape);
-        }
-        let item = &mut self.list.items[start];
-        item.clip = clip;
-        item.bounds = bounds;
-        if let Draw::Begin(group) = &mut item.draw {
-            group.end = end;
-        }
-        self.list.items.push(Item { space, clip, bounds, draw: Draw::End });
-    }
-
-    /// Lo que dejan ver de un rectángulo de la página los recortes que hay de uno, incluido, hasta otro que lo contiene.
-    fn within(&self, mut clip: ClipId, outer: ClipId, mut rect: Rect) -> Rect {
-        while clip != outer && self.list.clip(clip).depth > 0 {
-            let ClipNode { parent, space, shape, .. } = self.list.clip(clip);
-            let seen = shape.bounds().and_then(|own| self.list.space(*space).apply_rect(&own).intersect(&rect));
-            (clip, rect) = (*parent, seen.unwrap_or_default());
-        }
-        rect
-    }
-
-    /// El recorte más interior de los que tienen en común dos.
-    fn shared(&self, mut a: ClipId, mut b: ClipId) -> ClipId {
-        while a != b {
-            let (one, other) = (self.list.clip(a), self.list.clip(b));
-            if one.depth >= other.depth {
-                a = one.parent;
-            } else {
-                b = other.parent;
-            }
-        }
-        a
-    }
-
-    /// La lista terminada.
-    pub fn finish(mut self) -> DisplayList {
-        while !self.open.is_empty() {
-            self.end();
-        }
-        // Hasta ahora los límites no contaban los recortes: lo que recorta la vista puede entrar en ella al desenfocarlo.
-        let mut groups: Vec<(f32, Rect)> = Vec::new();
-        for i in 0..self.list.items.len() {
-            let item = &self.list.items[i];
-            let (outer, visible) = groups.last().copied().unwrap_or((0.0, Rect::new(-FAR, -FAR, 2.0 * FAR, 2.0 * FAR)));
-            let own = self.list.clip(item.clip).bounds;
-            let bounds = if let Draw::End = item.draw {
-                groups.pop();
-                item.bounds
-            } else {
-                let is_open = matches!(item.draw, Draw::Begin(_));
-                let around = if let Draw::Begin(group) = &item.draw {
-                    reach(&group.layer.filters, &self.list.space(item.space))
-                } else {
-                    0.0
-                };
-                let grown = item.bounds.outset(Sides::all(outer + around));
-                let limit = if outer > 0.0 { visible } else { own.intersect(&visible).unwrap_or_default() };
-                let mut bounds = grown.intersect(&limit).unwrap_or_default();
-                if let Draw::Begin(group) = &item.draw
-                    && group.is_mask
-                {
-                    // Lo que la máscara no tapa se borra: afecta a todo el grupo.
-                    bounds = visible;
-                }
-                if is_open {
-                    groups.push((outer + around, bounds));
-                }
-                bounds
-            };
-            self.list.items[i].bounds = bounds;
-        }
-        self.list
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::builder::Builder;
 
     fn square(x: f32, y: f32, side: f32) -> Draw {
         Draw::Fill(Shape::Rect(Rect::new(x, y, side, side)), Paint::Color(Color::BLACK))
@@ -790,7 +633,7 @@ mod tests {
 
     #[test]
     fn solo_queda_lo_que_se_puede_ver() {
-        let mut b = Builder::new();
+        let mut b = Builder::for_view(Some(Rect::new(0.0, 0.0, 100.0, 100.0)), Size::default(), 1.0);
         let (space, clip) = (SpaceId::default(), ClipId::default());
         b.add(space, clip, square(0.0, -50.0, 10.0));
         b.begin(space, ClipId::default(), Group::default());
@@ -804,15 +647,14 @@ mod tests {
         b.end();
         b.add(space, clip, square(0.0, 200.0, 10.0));
         b.add(space, clip, square(5.0, 5.0, 10.0));
-        let mut list = b.finish();
-        list.keep_only(Rect::new(0.0, 0.0, 100.0, 100.0));
+        let list = b.finish();
         let ends: Vec<Option<usize>> = list
             .items()
             .iter()
             .map(|item| if let Draw::Begin(group) = &item.draw { Some(group.end) } else { None })
             .collect();
-        assert_eq!(ends, [Some(5), Some(3), None, None, None, None, None]);
-        assert!(matches!(list.items()[5].draw, Draw::End) && matches!(list.items()[6].draw, Draw::Fill(..)));
+        assert_eq!(ends, [Some(4), Some(3), None, None, None, None], "tampoco lo de dentro de un grupo que se ve");
+        assert!(matches!(list.items()[4].draw, Draw::End) && matches!(list.items()[5].draw, Draw::Fill(..)));
     }
 
     #[test]
@@ -842,15 +684,21 @@ mod tests {
 
     #[test]
     fn lo_que_queda_fuera_cuenta_si_se_desenfoca() {
-        let mut b = Builder::new();
-        let space = SpaceId::default();
-        let view = b.clip(ClipId::default(), space, Shape::Rect(Rect::new(0.0, 0.0, 100.0, 100.0)));
-        let layer = Layer { filters: vec![Filter::Blur { x: 5.0, y: 5.0 }], ..Layer::default() };
-        b.begin(space, ClipId::default(), Group { layer, ..Group::default() });
-        b.add(space, view, square(-20.0, 10.0, 15.0));
-        b.end();
-        let list = b.finish();
+        let blurred = |is_group_cut: bool| {
+            let mut b = Builder::new();
+            let space = SpaceId::default();
+            let view = b.clip(ClipId::default(), space, Shape::Rect(Rect::new(0.0, 0.0, 100.0, 100.0)));
+            let layer = Layer { filters: vec![Filter::Blur { x: 5.0, y: 5.0 }], ..Layer::default() };
+            let outer = if is_group_cut { view } else { ClipId::default() };
+            b.begin(space, outer, Group { layer, ..Group::default() });
+            b.add(space, view, square(-20.0, 10.0, 15.0));
+            b.end();
+            b.finish()
+        };
+        let list = blurred(true);
         assert!(!list.items()[0].bounds.is_empty(), "el borrón entra por la izquierda");
         assert!(!list.items()[1].bounds.is_empty());
+        // Si solo recorta a lo de dentro, lo hace antes de desenfocarlo: no queda nada que pueda entrar.
+        assert!(blurred(false).items().is_empty());
     }
 }

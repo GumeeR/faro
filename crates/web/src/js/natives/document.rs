@@ -150,17 +150,14 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
         Ok(world.object_or_null(ctx, root))
     }),
     ("named", |ctx, _, args| {
-        // El elemento al que se llega como `window.nombre`.
+        // El elemento al que se llega como `window.nombre`. Si hay varios, una lista.
         let name = text(ctx, args, 0)?;
         let world = world(ctx);
-        let found = world.read(|d| {
-            let tags = [&names::EMBED, &names::FORM, &names::IMG, &names::OBJECT];
-            let has_name = |n: &NodeId| {
-                tags.iter().any(|tag| d.is_html(*n, tag)) && d.attr(*n, &names::NAME) == Some(name.as_str())
-            };
-            d.element_by_id(&name).or_else(|| d.descendants(d.root()).find(has_name))
-        });
-        Ok(world.object_or_null(ctx, found))
+        Ok(match world.read(|d| d.elements_named(&name))[..] {
+            [] => Value::Null,
+            [one] => world.object(ctx, one).into(),
+            ref all => nodes(ctx, all),
+        })
     }),
     ("canvas2d", |ctx, _, args| Ok(crate::js::canvas::open(ctx, node(ctx, args, 0)))),
     ("canvasPng", |ctx, _, args| {
@@ -248,7 +245,9 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
         Ok(nodes(ctx, &list))
     }),
     ("watchFrames", |ctx, _, args| {
-        world(ctx).watches_frames.set(args.arg(0).to_boolean());
+        let world = world(ctx);
+        world.watches_frames.set(args.arg(0).to_boolean());
+        world.seen_moves.set(None);
         Ok(Value::Undefined)
     }),
     ("hasCustoms", |ctx, _, _| {

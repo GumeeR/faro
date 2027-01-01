@@ -1,5 +1,7 @@
 //! Los cristales esmerilados: `backdrop-filter`.
 
+use std::ops::Range;
+
 use faro_base::hash::HashMap;
 
 use faro_base::{Affine, Point, Rect, Size};
@@ -123,14 +125,27 @@ fn shrunk(image: &Surface, zoom: usize) -> Option<Surface> {
 
 /// Los grupos que tienen un cristal que se ve, en orden, con sus filtros y su figura. Si hay demasiados se quedan los últimos, que son los que se ven
 /// encima.
-pub(crate) fn visible(list: &DisplayList, whole: Size<i32>, scale: f32) -> Vec<(usize, &[Filter], &Shape)> {
+///
+/// Solo de los que están entre dos elementos, los dos sin contar, y no detrás de alguna de las lentes de `lenses`: esos son cosa de ellas. `zoom` pasa las
+/// coordenadas en las que están los límites a los píxeles.
+pub(crate) fn visible<'a>(
+    list: &'a DisplayList,
+    range: Range<usize>,
+    lenses: &[(usize, usize)],
+    whole: Size<i32>,
+    zoom: &Affine,
+) -> Vec<(usize, &'a [Filter], &'a Shape)> {
     let screen = Rect::new(0.0, 0.0, whole.width as f32, whole.height as f32);
-    let zoom = Affine::scale(scale, scale);
     let mut left = MAX_AREA * screen.width * screen.height;
     let mut out = Vec::new();
-    for (i, item) in list.items.iter().enumerate().rev() {
+    let start = range.start;
+    for (i, item) in list.items[range].iter().enumerate().rev() {
+        let i = start + i;
         let Draw::Begin(group) = &item.draw else { continue };
         let Some((filters, shape)) = &group.backdrop else { continue };
+        if lenses.iter().any(|(from, to)| *from < i && i < *to) {
+            continue;
+        }
         let to_device = zoom.then_inner(&list.space(item.space));
         let Some(seen) = shape_bounds(shape).and_then(|r| to_device.apply_rect(&r).intersect(&screen)) else {
             continue;

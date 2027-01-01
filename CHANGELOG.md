@@ -3,6 +3,25 @@
 ## Sin publicar
 
 ### Rendimiento
+- **Desplazarse ya no espera a la página.** La ventana mueve sola lo que hay dibujado, que se escribe con margen por arriba y por abajo: la página, las cajas con
+  barra y lo que se queda pegado (`position: sticky`). Con una web ocupada tres segundos no se movía nada hasta que acababa; ahora sigue a 60 imágenes por
+  segundo. Si la web atiende ella misma la rueda, hay que seguir preguntándole.
+- **Dibujar va en un hilo aparte**, así que desplazar YouTube va a 60 imágenes por segundo aunque la página esté ocupada.
+- **Se dibuja en la misma memoria que enseña la pantalla**, sin copias de por medio, y una vez por cada refresco, sea a 60 o a 120 por segundo.
+- **Con todo junto, desplazar gasta mucha menos energía del procesador:** un 48 % menos en YouTube, un 64 % en Wikipedia y un 81 % en GitHub. Cada web ocupa entre 35 y 75 MB menos, y una
+  página sencilla, 94 MB en vez de 184.
+- Con el equipo ocupado, los hilos que dibujan lo que se está viendo van por delante de los demás programas: al desplazar había parones de hasta 60 ms, y ya no los hay.
+- Una página quieta no se despierta sin motivo. En GitHub lo hacía sesenta veces por segundo.
+- **Con la ventana tapada, minimizada o la pantalla bloqueada, la web se da por escondida**, como en los demás navegadores: no se anima ni se dibuja, y `document.hidden` lo dice. Una
+  página con algo que se mueve se despertaba 141 veces por segundo sin que nadie la viera; ahora, una. El sonido sigue.
+- La rueda solo espera a la página encima de lo que la escucha, y no en toda ella.
+- Una lista de opciones muy larga se recorría entera por cada opción: con 4.000, la página tardaba tres segundos en abrirse.
+- Los temporizadores de una pestaña que no se ve saltan como mucho una vez por segundo, como en los demás navegadores.
+- Lo que se mueve donde no se ve, como un GIF, un lienzo, un vídeo o un marco, ya no obliga a dibujar.
+- Las pestañas que no se ven sueltan sus dibujos: cuatro de una página sencilla, de 318 a 277 MB.
+- Ya no se calculan los estilos de lo que no se dibuja, y buscar qué hay bajo el ratón mira muchas menos cajas. Abrir una búsqueda de YouTube, de 5,4 a 4,9 s.
+- No se abren varios hilos para dibujar algo pequeño.
+- Con un GIF a la vista, si faltaba por llegar una hoja de estilos la página miraba sin parar si ya podía dibujarse, con un núcleo entero ocupado.
 - **Lo que solo se ha movido se traslada**, en vez de calcularse y dibujarse otra vez: al desplazar una página, al llegar un mensaje a un chat o al abrirse
   un apartado. La ventana llega a 60 imágenes por segundo donde se quedaba entre 19 y 50, y gasta entre la mitad y un tercio del procesador de antes.
 - Las listas que crecen ya no obligan a recolocar la página entera. Mil elementos medidos uno a uno, de 1,5 s a 0,05.
@@ -11,10 +30,30 @@
 - Los errores de JavaScript ya no cuentan su columna desde el principio de la línea, que en un programa comprimido puede medir un mega.
 
 ### Cambia
+- **La rueda mueve una sola caja por gesto**, la que elige al empezar, con las reglas de Chrome: pasa a la de fuera si a la de dentro no le queda a dónde ir, y
+  hace caso de `overscroll-behavior`. Lo mismo dentro de los marcos.
+- Todos los pasos de un gesto los oye el elemento en el que empezó, aunque al moverse la página quede otro debajo del ratón. Quien escucha la rueda sin poder pararla la oye
+  cuando ya se ha movido, con `cancelable` a falso, y si entonces manda la página a otro sitio, va allí.
+- **Con un ratón de rueda, y con el teclado, la página llega poco a poco a su sitio** en vez de ir a saltos, con la misma curva que Chrome y aunque la web esté ocupada. Otra muesca
+  a medio camino alarga el recorrido sin frenarlo. Si en los ajustes del equipo se pide reducir el movimiento, va de una vez, como antes.
+- Cada línea de una rueda de muescas mueve 40 píxeles y no 16, y `wheelDelta` cuenta 120 por muesca, como en los demás navegadores.
 - El desplazamiento se dibuja en píxeles enteros de la pantalla, y las imágenes ya no salen borrosas a medio camino. Con la página parada a medio píxel, un
   borde o un texto puede quedar un píxel más arriba o más abajo que antes.
 
 ### Correcciones
+- **Las listas de opciones abiertas** (`<select size>` y `<select multiple>`) salían como un desplegable de una línea. Ahora son una lista con su barra, con el ratón, el teclado y
+  la búsqueda al escribir de los demás navegadores.
+- **Las webs no se enteraban de que se había acabado de desplazar** (`scrollend`), salvo con lo que movían ellas poco a poco. Los carruseles que lo esperan para colocarse se
+  quedaban a medias. Ahora se avisa también al levantar los dedos y pararse la inercia, al soltar la tecla, medio segundo después de la última muesca de una rueda y cuando un guion
+  mueve algo de una vez.
+- Una variable global con el nombre de varios elementos (`window.nombre`) daba solo el primero, y preguntar por una que no existe recorría el documento entero cada vez.
+- Un vídeo corto con todas las imágenes estropeadas se quedaba cargando para siempre. Ahora llega al final sin enseñarlas, como en Chrome.
+- En un `<select multiple>`, `value` y `selectedIndex` daban la última opción elegida y no la primera.
+- Dentro de unas columnas, `elementFromPoint` y `getClientRects` ponían en otro sitio los bloques que parten una línea.
+- `overflow: hidden` en la página entera no impedía moverla con la rueda.
+- Una animación dentro de un marco no se veía moverse si lo demás estaba quieto.
+- **Lo que se gira en 3D no se veía en perspectiva:** se aplanaba, y a veces ni salía. Ahora las tarjetas que se dan la vuelta, los carruseles y los cubos se ven como en Chrome, con
+  lo de delante tapando a lo de detrás aunque se crucen (`preserve-3d`). El clic es para la cara que se ve.
 - **El vídeo se congelaba mientras la página estaba ocupada**: en los directos de Twitch, hasta tres segundos cada medio minuto. Su imagen va ahora directa a la
   ventana.
 - **`fetch` no contestaba hasta tener la respuesta entera**, y `XMLHttpRequest` solo avisaba al final. Ahora entregan cada trozo en cuanto llega. Los
@@ -25,6 +64,7 @@
 - Lo que `overflow` tenía que cortar se salía dentro de un elemento con `clip-path`.
 - Los desenfoques, las sombras y los cristales se cortaban si había algo recortado dentro.
 - Una caja fija dentro de otra que cuelga de un texto partido salía en otro sitio.
+- Una caja fija dentro de otra que se queda pegada (`position: sticky`) se movía a veces con ella. Y lo que se pegaba dentro de la fija, donde no era.
 - Al girar o mover algo con `transform` no cambiaba hasta dónde se podía desplazar la página.
 - Poner fondo o borde a un trozo de línea no volvía a colocar la línea.
 - Tras un cambio de color, el texto suelto podía quedarse con un estilo aproximado.

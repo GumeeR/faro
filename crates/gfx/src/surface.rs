@@ -349,6 +349,34 @@ pub struct Tile<'a> {
     pub(crate) whole: Rect<i32>,
 }
 
+impl<'a> Tile<'a> {
+    /// Una baldosa sobre memoria que no es de una [`Surface`]. `rect` es la zona que ocupa del dibujo entero, que mide `whole`, y `stride`, los
+    /// píxeles que hay de una fila a la siguiente.
+    ///
+    /// ```
+    /// use faro_base::{Color, Rect, Size};
+    /// use faro_gfx::{Canvas, Tile};
+    /// // Las filas 100 y 101 de un dibujo de 3×200, con un píxel de sobra al final de cada una.
+    /// let mut pixels = [[0; 4]; 8];
+    /// let tile = Tile::over(&mut pixels, 4, Rect::new(0, 100, 3, 2), Size::new(3, 200));
+    /// Canvas::on(tile).fill_rect(Rect::new(0.0, 101.0, 9.0, 50.0), Color::BLACK);
+    /// assert_eq!(pixels.map(|p| p[3]), [0, 0, 0, 0, 255, 255, 255, 0]);
+    /// ```
+    ///
+    /// # Panics
+    ///
+    /// Si las filas no caben.
+    pub fn over(pixels: &'a mut [Pixel], stride: usize, rect: Rect<i32>, whole: Size<i32>) -> Tile<'a> {
+        let (width, height) = (rect.width.max(0) as usize, rect.height.max(0) as usize);
+        let needed =
+            if width == 0 || height == 0 { 0 } else { stride.saturating_mul(height - 1).saturating_add(width) };
+        assert!(width <= stride && needed <= pixels.len(), "las filas no caben");
+        let rect = Rect::new(rect.x.clamp(-FAR, FAR), rect.y.clamp(-FAR, FAR), width as i32, height as i32);
+        let whole = Rect::new(0, 0, whole.width.clamp(0, FAR - 1), whole.height.clamp(0, FAR - 1));
+        Tile { pixels, stride, rect, whole }
+    }
+}
+
 impl Tile<'_> {
     /// La zona de la superficie que ocupa.
     pub fn rect(&self) -> Rect<i32> {
@@ -428,6 +456,31 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn una_baldosa_sobre_memoria_de_otro_no_se_sale() {
+        let far = [i32::MIN, -1000, -3, 0, 2, 7, 1000, i32::MAX];
+        let mut rng = Rng::new(7);
+        for _ in 0..4000 {
+            let mut any = || far[rng.below(far.len())];
+            let (rect, whole) = (Rect::new(any(), any(), any(), any()), Size::new(any(), any()));
+            let (stride, area) = (any().max(0) as usize, Rect::new(any(), any(), any(), any()));
+            // Los cuatro del final no son de la baldosa. Si las filas no caben, lo dice al crearla.
+            let mut pixels = [[7; 4]; 24];
+            let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                let mut tile = Tile::over(&mut pixels[..20], stride, rect, whole);
+                if let Some(part) = tile.part(area) {
+                    crate::Canvas::on(part).fill_rect(Rect::new(-1e9, -1e9, 2e9, 2e9), Color::BLACK);
+                }
+                tile.clear();
+            }));
+            assert_eq!(pixels[20..], [[7; 4]; 4], "{rect:?} {whole:?} {stride}");
+        }
+        // Con las filas más largas que la baldosa, lo que sobra de cada una tampoco es suyo.
+        let mut pixels = [[7; 4]; 14];
+        Tile::over(&mut pixels, 5, Rect::new(0, 4, 3, 3), Size::new(3, 9)).clear();
+        assert!(pixels.iter().enumerate().all(|(at, pixel)| (*pixel == [0; 4]) == (at % 5 < 3 && at < 13)));
     }
 
     #[test]

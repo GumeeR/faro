@@ -7,8 +7,17 @@ use faro_web::Dialog;
 
 use super::*;
 
+mod wheel;
+
 /// Lo más que se espera a que pase algo.
 const LIMIT: Duration = Duration::from_secs(12);
+
+/// Una página que se dibuja en cada fotograma.
+const SPIN: &str = "<title>gira</title><div id=a style='width:90px;height:90px;background:red'></div><script>
+    let n = 0; (function f() { a.style.marginLeft = n++ % 200 + 'px'; requestAnimationFrame(f); })()</script>";
+
+/// Un GIF de un píxel que cambia veinte veces por segundo.
+const GIF: &str = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH/C05FVFNDQVBFMi4wAwEAAAAh+QQABQAAACwAAAAAAQABAAACAkQBACH5BAAFAAAALAAAAAABAAEAAAICTAEAOw==";
 
 /// Una pestaña y lo que va contando.
 struct Bench {
@@ -38,7 +47,7 @@ impl Bench {
             hear(&report);
             let _ = sender.lock().unwrap_or_else(PoisonError::into_inner).send(report);
         });
-        let view = View { size: Size::new(400.0, 300.0), scale: 1.0, is_dark: false, is_calm: true };
+        let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: CALM, is_covered: false };
         let tab = spawn(Start::At(Url::parse(url).expect("es una dirección")), view, true, shared.clone(), report);
         Bench { tab, reports, shared, state: State::default() }
     }
@@ -81,6 +90,15 @@ impl Bench {
         all
     }
 
+    /// Cuántos dibujos llegan en un rato. Los suelta según llegan: hasta que no se recoge uno no se hace otro.
+    fn frames(&mut self, time: Duration) -> usize {
+        let (end, mut found) = (Instant::now() + time, 0);
+        while let Ok(report) = self.reports.recv_timeout(end.saturating_duration_since(Instant::now())) {
+            found += usize::from(matches!(report, Report::Frame(_)));
+        }
+        found
+    }
+
     fn click(&self) {
         let (at, plain) = (Point::new(20.0, 20.0), Modifiers::default());
         self.tell(Command::Mouse(at, Mouse::Down { button: 0, clicks: 1 }, plain));
@@ -109,6 +127,10 @@ fn html(body: &str) -> Served {
     Served::ok("text/html;charset=utf-8", format!("<!DOCTYPE html><style>body {{ height: 280px }}</style>{body}"))
 }
 
+/// Quien prefiere que nada se mueva, y quien no ha tocado los ajustes.
+const CALM: Taste = Taste { is_dark: false, is_calm: true, is_gradual: false };
+const LIVELY: Taste = Taste { is_dark: false, is_calm: false, is_gradual: true };
+
 fn count(reports: &[Report], is_it: impl Fn(&Report) -> bool) -> usize {
     reports.iter().filter(|report| is_it(report)).count()
 }
@@ -123,6 +145,67 @@ fn una_pagina_sin_titulo_se_llama_como_su_direccion() {
     assert_eq!(name(" ", "file:///tmp/marco.html?x=1#y"), "marco.html");
     assert_eq!(name("", "https://a.es/"), "a.es");
     assert_eq!(name("", "faro:inicio"), "");
+}
+
+#[test]
+fn se_juntan_los_pasos_seguidos_de_una_misma_cosa() {
+    let ([window, inner], plain) = (super::course::tests::nodes(), Modifiers::default());
+    let (at, down) = (Point::new(3.0, 4.0), Point::new(0.0, 10.0));
+    let wheel = |modifiers| Wheel::fine(at, down, modifiers);
+    let glide = |page, number, wheel, node| {
+        let by = Point::new(faro_base::Lu::ZERO, faro_base::Lu::px(7));
+        Command::Glided(page, number, Glide { wheel, node, by })
+    };
+    let glided = |page, number, node, modifiers| glide(page, number, Some(wheel(modifiers)), node);
+    // Lo que queda en la cola, contado.
+    let run = |commands: Vec<Command>| {
+        let (mut out, mut commands) = (Vec::new(), commands.into_iter());
+        let mut last = commands.next().expect("hay algo");
+        for next in commands {
+            if let Some(next) = last.join(next) {
+                out.push(std::mem::replace(&mut last, next));
+            }
+        }
+        out.push(last);
+        let name = |command| match command {
+            Command::Wheel(wheel) => format!("rueda {} en {}", wheel.delta.y, wheel.notches.y),
+            Command::Ask(wheel) => format!("pregunta {}: {}", wheel.gesture, wheel.delta.y),
+            Command::Glided(page, number, Glide { wheel, by, .. }) => {
+                format!("va {page}.{number}: {} de {}", by.y, wheel.map_or(0.0, |wheel| wheel.delta.y))
+            }
+            Command::Mouse(at, what, _) => format!("{what:?} {}", at.x),
+            _ => "otra cosa".to_owned(),
+        };
+        out.into_iter().map(name).collect::<Vec<_>>()
+    };
+    let shift = Modifiers { shift: true, ..plain };
+    let click = Mouse::Down { button: 0, clicks: 1 };
+    assert_eq!(run((1..4).map(|n| glided(0, n, window, plain)).collect()), ["va 0.3: 21 de 30"]);
+    assert_eq!(
+        run(vec![glided(0, 1, window, plain), glided(0, 2, inner, plain), glided(0, 3, inner, shift)]),
+        ["va 0.1: 7 de 10", "va 0.2: 7 de 10", "va 0.3: 7 de 10"]
+    );
+    assert_eq!(run(vec![glided(0, 1, window, plain), glided(1, 2, window, plain)]).len(), 2, "son de otra página");
+    // Lo que se ha deslizado va antes que el clic que viene después, y no se le suma lo de más tarde.
+    let mouse = |what| Command::Mouse(at, what, plain);
+    let steps = vec![glided(0, 1, window, plain), mouse(click), glided(0, 2, window, plain)];
+    assert_eq!(run(steps), ["va 0.1: 7 de 10", "Down { button: 0, clicks: 1 } 3", "va 0.2: 7 de 10"]);
+    let ask = |gesture| Command::Ask(Wheel { gesture, ..wheel(plain) });
+    assert_eq!(run(vec![ask(1), ask(1), ask(2)]), ["pregunta 1: 20", "pregunta 2: 10"]);
+    let turn = || Command::Wheel(wheel(plain));
+    assert_eq!(run(vec![turn(), turn(), ask(2), mouse(Mouse::Move), mouse(Mouse::Move)]).len(), 3);
+    // Una muesca y los pasos que va dando la ventana son una sola cosa, pero lo que se movió antes de girar la rueda no es suyo.
+    let notch = || Some(Wheel { is_smooth: true, ..wheel(plain) });
+    let step = |number| glide(0, number, None, window);
+    assert_eq!(run(vec![glide(0, 1, notch(), window), step(2), step(3)]), ["va 0.3: 21 de 10"]);
+    assert_eq!(run(vec![step(1), step(2), glide(0, 2, notch(), window)]), ["va 0.2: 14 de 0", "va 0.2: 7 de 10"]);
+    let fine = glided(0, 2, window, plain);
+    assert_eq!(run(vec![glide(0, 1, notch(), window), fine]).len(), 2, "una va poco a poco y la otra no");
+    assert_eq!(run(vec![Command::Wheel(wheel(plain)), Command::Wheel(notch().expect("es una"))]).len(), 2);
+    assert_eq!(run(vec![turn(), turn()]), ["rueda 20 en 0.5"]);
+    let next = Wheel { gesture: 1, ..wheel(plain) };
+    assert_eq!(run(vec![turn(), Command::Wheel(next)]).len(), 2, "son de dos gestos");
+    assert_eq!(run(vec![glided(0, 1, window, plain), glide(0, 2, Some(next), window)]).len(), 2, "también");
 }
 
 #[test]
@@ -288,6 +371,102 @@ fn si_falla_el_motor_en_mitad_de_un_guion_la_pestana_lo_cuenta() {
 }
 
 #[test]
+fn si_falla_el_pintor_se_pierde_solo_esa_pestana() {
+    // Aunque la página esté con un guion que no termina.
+    for code in ["", "while (true);"] {
+        let mut bench = Bench::with(
+            "https://a.es/",
+            move |_| html(&format!("<title>hola</title><script>setTimeout(() => {{ {code} }}, 0)</script>")),
+            |report| assert!(!matches!(report, Report::Frame(..)), "un fallo de mentira"),
+        );
+        let is_it = |report: &Report| matches!(report, Report::Crashed(url) if url == "https://a.es/");
+        bench.wait("el fallo", |_, report| is_it(report).then_some(()));
+        assert!(bench.ends(), "alguien sigue en marcha");
+    }
+}
+
+#[test]
+fn una_pestana_puede_cerrarse_esconderse_o_dormirse_mientras_se_dibuja() {
+    for round in 0..12_u64 {
+        let mut bench = Bench::open("https://a.es/", |_| html(SPIN));
+        bench.arrive("https://a.es/");
+        let end = Instant::now() + Duration::from_millis(30 + round * 7);
+        while Instant::now() < end {
+            let _ = bench.reports.recv_timeout(Duration::from_millis(5));
+        }
+        match round % 3 {
+            0 => bench.tell(Command::Close),
+            1 => {
+                bench.tell(Command::Show(false));
+                bench.tell(Command::Show(true));
+                // El primero puede venir de antes de esconderla.
+                for _ in 0..2 {
+                    let shown = bench.wait("que se vuelva a ver", |_, report| match report {
+                        Report::Frame(frame) => Some(frame.shown.clone()),
+                        _ => None,
+                    });
+                    assert!(shown.size() == (400, 300) && shown.pixels().iter().all(|pixel| pixel[3] == 255));
+                }
+                bench.tell(Command::Close);
+            }
+            _ => {
+                bench.tell(Command::Show(false));
+                bench.tell(Command::Sleep);
+                bench.wait("que se duerma", |_, report| matches!(report, Report::Asleep(_)).then_some(()));
+                // Lo último que cuenta es que se ha dormido: un dibujo después acabaría en la que ocupe su sitio.
+                assert_eq!(count(&bench.listen(Duration::from_millis(50)), |_| true), 0);
+            }
+        }
+        assert!(bench.ends(), "sigue en marcha: {round}");
+    }
+}
+
+#[test]
+fn con_la_ventana_tapada_no_se_trabaja_y_al_destaparla_se_sigue() {
+    const PAGE: &str = "<title>-</title><div id=a style='width:90px;height:90px;background:red'></div><script>
+        let n = 0; (function f() { a.style.marginLeft = n++ % 200 + 'px'; requestAnimationFrame(f); })();
+        const tell = () => { const old = n; setTimeout(() => { document.title = `${document.visibilityState} ${n - old > 5}`; }, 400); };
+        document.onvisibilitychange = tell; tell();</script>";
+    let is_frame = |report: &Report| matches!(report, Report::Frame(_));
+    let mut bench = Bench::open("https://a.es/", |_| html(PAGE));
+    bench.wait("que se mueva", |state, _| (state.title == "visible true").then_some(()));
+    assert!(bench.frames(SOON) > 5);
+    bench.tell(Command::Cover(true));
+    let mut late = 0;
+    bench.wait("que se sepa tapada", |state, report| {
+        late += usize::from(is_frame(report));
+        (state.title == "hidden false").then_some(())
+    });
+    assert!(late <= 2, "solo lo que ya estuviera en camino: {late}");
+    assert_eq!(count(&bench.listen(SOON), |_| true), 0, "nadie la ve");
+    bench.tell(Command::Cover(false));
+    bench.wait("que siga", |state, _| (state.title == "visible true").then_some(()));
+    // Destapar la ventana no trae delante a la que está detrás, ni ponerla delante la enseña si la ventana está tapada.
+    for (command, is_seen) in [
+        (Command::Show(false), false),
+        (Command::Cover(true), false),
+        (Command::Cover(false), false),
+        (Command::Cover(true), false),
+        (Command::Show(true), false),
+        (Command::Cover(false), true),
+    ] {
+        bench.tell(command);
+        bench.frames(Duration::from_millis(80));
+        assert_eq!(bench.frames(Duration::from_millis(200)) > 0, is_seen);
+    }
+    // Y la que se abre con la ventana tapada espera igual.
+    bench.replace(Start::At(Url::parse("https://a.es/").expect("es una dirección")), true);
+    let mut early = 0;
+    bench.wait("que se abra", |state, report| {
+        early += usize::from(is_frame(report));
+        (state.title == "hidden false").then_some(())
+    });
+    assert_eq!(early, 0);
+    bench.tell(Command::Cover(false));
+    bench.wait("que se enseñe", |_, report| is_frame(report).then_some(()));
+}
+
+#[test]
 fn lo_que_dice_una_pagina_tiene_un_limite() {
     let mut bench = Bench::open("https://a.es/", |_| {
         html(
@@ -414,13 +593,18 @@ impl Bench {
 
     /// La vuelve a abrir donde se quedó.
     fn wake(&mut self, nap: Box<Nap>) {
+        self.replace(Start::Again(nap), false);
+    }
+
+    /// Pone otra en su lugar.
+    fn replace(&mut self, first: Start, is_covered: bool) {
         let (sender, reports) = channel();
         let sender = Mutex::new(sender);
         let report: Reporter = Arc::new(move |report| {
             let _ = sender.lock().unwrap_or_else(PoisonError::into_inner).send(report);
         });
-        let view = View { size: Size::new(400.0, 300.0), scale: 1.0, is_dark: false, is_calm: true };
-        self.tab = spawn(Start::Again(nap), view, true, self.shared.clone(), report);
+        let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: CALM, is_covered };
+        self.tab = spawn(first, view, true, self.shared.clone(), report);
         (self.reports, self.state) = (reports, State::default());
     }
 }
@@ -439,7 +623,8 @@ fn una_pestana_dormida_no_tiene_hilo_y_despierta_donde_estaba() {
     bench.arrive("https://a.es/1");
     bench.tell(Command::Open(Url::parse("https://a.es/2").expect("es una dirección")));
     bench.arrive("https://a.es/2");
-    bench.tell(Command::Wheel(Point::new(20.0, 20.0), Point::new(0.0, 900.0), Modifiers::default()));
+    let wheel = Wheel::fine(Point::new(20.0, 20.0), Point::new(0.0, 900.0), Modifiers::default());
+    bench.tell(Command::Wheel(wheel));
     bench.wait("que baje", |state, _| state.title.starts_with("por").then_some(()));
     bench.listen(SOON);
     let nap = bench.sleep().expect("no hay nada que perder");
@@ -546,16 +731,11 @@ fn un_video_sigue_aunque_la_pagina_este_ocupada() {
     let mut until = |title: &str| {
         let (mut films, mut paints) = (0, 0);
         while bench.state.title != title {
-            let (is_film, is_paint, is_frame) = bench.wait(title, |_, report| {
-                let is_frame = matches!(report, Report::Frame(..));
-                Some((matches!(report, Report::Film), is_frame || matches!(report, Report::Films(..)), is_frame))
+            let (is_film, is_paint) = bench.wait(title, |_, report| {
+                Some((matches!(report, Report::Film), matches!(report, Report::Frame(..) | Report::Films(..))))
             });
             films += usize::from(is_film);
             paints += usize::from(is_paint);
-            if is_frame {
-                // La ventana devuelve el lienzo: sin él no se vuelve a pintar.
-                bench.tell(Command::Presented(Sheet::blank()));
-            }
         }
         (films, paints)
     };
@@ -575,8 +755,6 @@ fn un_video_sigue_aunque_la_pagina_este_ocupada() {
 fn el_video_vuelve_con_su_pestana() {
     let mut bench = with_film("<video src=/v.mp4 autoplay muted loop width=160></video>");
     let is_film = |report: &Report| matches!(report, Report::Film);
-    // Hasta que no se ha enseñado la página, las imágenes no van por su cuenta.
-    bench.tell(Command::Presented(Sheet::blank()));
     bench.wait("que empiece", |_, report| is_film(report).then_some(()));
     bench.tell(Command::Show(false));
     bench.listen(SOON);
@@ -584,9 +762,83 @@ fn el_video_vuelve_con_su_pestana() {
     let films = count(&bench.listen(SOON), is_film);
     assert!(films <= 2, "escondida: {films} imágenes");
     bench.tell(Command::Show(true));
-    bench.tell(Command::Presented(Sheet::blank()));
     let seen = bench
-        .wait("que vuelva", |_, report| if let Report::Frame(.., films) = report { Some(films.len()) } else { None });
+        .wait("que vuelva", |_, report| if let Report::Frame(frame) = report { Some(frame.films.len()) } else { None });
     assert_eq!(seen, 1, "la ventana lo había olvidado");
     bench.wait("que siga", |_, report| is_film(report).then_some(()));
+}
+
+/// Una pestaña sin pintor y en este hilo. Devuelve también quien le manda cosas y por dónde le llegan.
+fn alone(server: impl Fn(&Sighting) -> Served + Send + Sync + 'static) -> (Tab, Sender<Command>, Receiver<Command>) {
+    let shared = Arc::new(Shared::with(Client::builder().server(server).build(), Profile::default()));
+    let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: LIVELY, is_covered: false };
+    let (sender, commands) = channel();
+    let start = Start::At(Url::parse("https://a.test/").expect("es una dirección"));
+    let (desk, place) = (Arc::new(Desk::new(true, Arc::default())), Arc::default());
+    let tab = Tab::new(start, view, true, shared, Arc::new(|_| {}), sender.clone(), Arc::default(), desk, place);
+    (tab, sender, commands)
+}
+
+/// Las vueltas que da una pestaña durante un rato.
+fn turns(tab: &mut Tab, sender: &Sender<Command>, commands: &Receiver<Command>, time: Duration) -> usize {
+    let (end, sender) = (Instant::now() + time, sender.clone());
+    // Por si se queda esperando algo que no llega.
+    let alarm = std::thread::spawn(move || {
+        std::thread::sleep(time);
+        let _ = sender.send(Command::Wake);
+    });
+    let mut count = 0;
+    while Instant::now() < end {
+        tab.turn(commands).expect("hay quien mande");
+        count += 1;
+    }
+    alarm.join().expect("no falla");
+    count
+}
+
+/// Se lleva lo que escribe la pestaña hasta que hay dibujado algo que se mueve.
+fn until_it_moves(tab: &mut Tab, sender: &Sender<Command>, commands: &Receiver<Command>) {
+    let end = Instant::now() + LIMIT;
+    while tab.page.next_wakeup().is_none() {
+        assert!(Instant::now() < end, "no se mueve nada");
+        turns(tab, sender, commands, Duration::from_millis(40));
+        if !tab.desk.is_ready()
+            && let desk::Task::Paint(_) = tab.desk.wait(&|_, _, _| {})
+        {
+            tab.desk.keep();
+        }
+    }
+}
+
+#[test]
+fn si_el_pintor_no_da_abasto_se_espera_a_que_avise() {
+    let (mut tab, sender, commands) = alone(|_| html(&format!("<img src='{GIF}' width=50 height=50>")));
+    until_it_moves(&mut tab, &sender, &commands);
+    // Desde aquí nadie se lleva nada, y el GIF sigue pidiendo que se dibuje.
+    let count = turns(&mut tab, &sender, &commands, Duration::from_millis(400));
+    assert!(count < 20, "{count} vueltas en 400 ms sin poder hacer nada");
+}
+
+#[test]
+fn si_vuelve_a_faltar_una_hoja_de_estilos_se_espera_a_que_llegue() {
+    let page = format!(
+        "<img src='{GIF}' width=50 height=50><script>setTimeout(() => {{
+            const link = document.createElement('link');
+            [link.rel, link.href] = ['stylesheet', '/tarda.css'];
+            document.head.append(link);
+        }}, 200)</script>"
+    );
+    let (mut tab, sender, commands) = alone(move |seen| {
+        if seen.url.path() == "/tarda.css" {
+            std::thread::sleep(Duration::from_secs(2));
+        }
+        html(&page)
+    });
+    until_it_moves(&mut tab, &sender, &commands);
+    while !tab.page.is_unready() {
+        assert!(tab.opened.elapsed() < Duration::from_secs(1), "no llega a pedir la hoja");
+        turns(&mut tab, &sender, &commands, Duration::from_millis(20));
+    }
+    let count = turns(&mut tab, &sender, &commands, Duration::from_millis(400));
+    assert!(count < 20, "{count} vueltas en 400 ms sin poder hacer nada");
 }

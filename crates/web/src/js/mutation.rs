@@ -298,9 +298,11 @@ fn update_handler(ctx: &mut Context, world: &World, node: NodeId, kind: &str) {
         (source, d.body(d.root()) == Some(node) && super::event::WINDOW_EVENTS.contains(&kind))
     });
     let object = if is_window { Some(ctx.global()) } else { world.known_object(node) };
-    let Some(target) = object.and_then(|o| o.data::<Target>()) else { return };
+    let Some(object) = object else { return };
+    let Some(target) = object.data::<Target>() else { return };
     if source.is_some() || target.handlers.borrow().contains_key(kind) {
-        target.set_handler(kind, source.map_or(Handler::None, Handler::Source));
+        target.set_handler(kind, source.map_or(Handler::None, Handler::Source), false);
+        super::wheel::note(ctx, &object, kind);
     }
 }
 

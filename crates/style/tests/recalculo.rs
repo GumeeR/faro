@@ -156,6 +156,52 @@ fn lo_que_no_se_dibuja_no_tiene_estilo_pero_se_puede_preguntar() {
 }
 
 #[test]
+fn lo_que_no_se_dibuja_se_recuerda_mientras_no_cambie_nada() {
+    let css = "#a { display: none; margin-left: 1rem } .on #c { color: red } .x + #b { padding: 3px }
+        #c { width: attr(data-w px, 5px); height: 2rem } #otro { font-size: 30px }";
+    let mut page = Page::new(css, |d, body| {
+        let a = element(d, body, "div", "a");
+        element(d, a, "i", "antes");
+        let b = element(d, a, "div", "b");
+        element(d, b, "p", "c");
+        element(d, a, "div", "otro");
+    });
+    let of = |page: &Page, id: &str| page.document.element_by_id(id).unwrap();
+    let ask = |page: &mut Page, id: &str| {
+        page.update();
+        let node = of(page, id);
+        page.styles.compute_for(&page.document, &Mouse(page.hovered), node, None).unwrap()
+    };
+    let first = ask(&mut page, "c");
+    assert_eq!(first.resolved_value("width", None), "5px");
+    assert!(std::sync::Arc::ptr_eq(&first, &ask(&mut page, "c")), "no se vuelve a calcular");
+    let outside = of(&page, "otro");
+    page.document.set_attr(outside, "class", "nadie habla de ella");
+    assert!(std::sync::Arc::ptr_eq(&first, &ask(&mut page, "c")), "lo que cambia no tiene que ver");
+
+    // Lo suyo, lo de un hermano, lo de uno que lo contiene y se dibuja, y lo de la raíz.
+    let (c, before, body) = (of(&page, "c"), of(&page, "antes"), page.document.parent(of(&page, "a")).unwrap());
+    page.document.set_attr(c, "data-w", "9");
+    assert_eq!(ask(&mut page, "c").resolved_value("width", None), "9px");
+    page.document.set_attr(before, "class", "x");
+    assert_eq!(ask(&mut page, "b").resolved_value("padding-top", None), "3px");
+    page.document.set_attr(body, "class", "on");
+    assert_eq!(ask(&mut page, "c").resolved_value("color", None), "rgb(255, 0, 0)");
+    page.document.set_attr(body, "style", "letter-spacing: 4px");
+    assert_eq!(ask(&mut page, "c").resolved_value("letter-spacing", None), "4px");
+    let html = page.document.parent(body).unwrap();
+    page.document.set_attr(html, "style", "font-size: 10px");
+    assert_eq!(ask(&mut page, "c").resolved_value("height", None), "20px");
+    assert_eq!(ask(&mut page, "a").resolved_value("margin-left", None), "10px");
+
+    // Si se va a otro sitio, recibe lo de allí.
+    page.document.append_child(outside, c).unwrap();
+    assert_eq!(ask(&mut page, "c").resolved_value("font-size", None), "30px");
+    page.styles.set_sheets(page.document.root(), &[]);
+    assert_eq!(ask(&mut page, "c").resolved_value("font-size", None), "10px");
+}
+
+#[test]
 fn los_pseudoelementos_aparecen_y_desaparecen() {
     let mut page = Page::new(".x::before { content: 'hola' } li::marker { color: red }", |d, body| {
         element(d, body, "p", "a");

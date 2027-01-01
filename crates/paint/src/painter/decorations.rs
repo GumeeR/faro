@@ -2,17 +2,23 @@
 
 use std::sync::Arc;
 
-use faro_base::{FillRule, Lu, Path, Point, Rect};
+use faro_base::{FillRule, Lu, Path, Point, Rect, Sides};
 use faro_css::ComputedStyle;
-use faro_css::values::{BackgroundClip, BorderCollapse, Direction, EmptyCells, NoneOr, Resize, Shadow};
+use faro_css::values::{Appearance, BackgroundClip, BorderCollapse, Direction, EmptyCells, NoneOr, Resize, Shadow};
+use faro_dom::names;
 use faro_gfx::BoxShadow;
-use faro_layout::{BoxId, BoxKind};
+use faro_layout::{BoxId, BoxKind, LayoutBox, Source};
 
 use super::backgrounds::Backdrop;
 use super::borders::Side;
 use super::boxes::Frame;
 use super::{Painter, Place};
 use crate::list::{Draw, Shape};
+
+/// Verdadero si el estilo de una caja no le pide que pinte nada aparte de lo que lleva dentro: ni fondo, ni borde, ni sombras. Casi todas son así.
+pub(super) fn is_bare(b: &LayoutBox) -> bool {
+    b.border == Sides::default() && !b.style.has_decorations() && matches!(b.style.border_image_source(), NoneOr::None)
+}
 
 impl Painter<'_> {
     /// Las sombras, el fondo y el borde de un bloque.
@@ -36,6 +42,10 @@ impl Painter<'_> {
         {
             return;
         }
+        if b.can_scroll() {
+            // Aunque ahora mismo no se vea nada de lo que lleva dentro, es la que se mueve en este sitio.
+            self.inside(id, place);
+        }
         if matches!(b.kind, BoxKind::TableCell(_))
             && *style.empty_cells() == EmptyCells::Hide
             && *style.border_collapse() == BorderCollapse::Separate
@@ -44,7 +54,7 @@ impl Painter<'_> {
             return;
         }
         let area = b.decorated_box().translate(place.at);
-        if !self.is_in_column(area, place) {
+        if !self.is_in_column(area, place) || (is_bare(b) && !self.has_extras(id)) {
             return;
         }
         let is_collapsed = b.collapsed_border.is_some();
@@ -105,6 +115,16 @@ impl Painter<'_> {
         }
     }
 
+    /// Verdadero si una caja puede llevar algo que no pide su estilo: lo que dibuja el navegador en un control, o las rayas entre columnas.
+    fn has_extras(&self, id: BoxId) -> bool {
+        let b = &self.tree[id];
+        let is_input = || matches!(b.source, Source::Element(node) if self.scene.document.is_html(node, &names::INPUT));
+        b.columns.is_some()
+            || *b.style.resize() != Resize::None
+            || *b.style.appearance() != Appearance::None
+            || is_input()
+    }
+
     /// El borde de una caja, liso o con imagen.
     pub(super) fn border(&mut self, style: &ComputedStyle, frame: &Frame, place: &Place) {
         if let NoneOr::Value(image) = style.border_image_source()
@@ -112,7 +132,9 @@ impl Painter<'_> {
         {
             return;
         }
-        self.border_lines(frame, &Side::all(style, frame.border), place);
+        if frame.border != Sides::default() {
+            self.border_lines(frame, &Side::all(style, frame.border), place);
+        }
     }
 
     /// Las sombras que caen fuera de la caja. La primera de la lista va encima.

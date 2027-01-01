@@ -144,20 +144,23 @@ fn el_registro_cuenta_lo_que_ha_cambiado() {
 }
 
 #[test]
-fn el_indice_de_id_y_el_orden_se_mantienen_al_mover() {
+fn los_indices_y_el_orden_se_mantienen_al_mover() {
     rng::check("id", 200, |rng| {
         let mut doc = Document::new();
         let top = doc.create_element(names::DIV);
         doc.append_child(doc.root(), top).expect("cabe");
         let mut nodes = vec![top];
         for _ in 0..60 {
-            let node = if rng.chance(0.5) { doc.create_element(names::P) } else { *rng.pick(&nodes) };
+            let tag = rng.pick(&[names::P, names::FORM, names::IMG]).clone();
+            let node = if rng.chance(0.5) { doc.create_element(tag) } else { *rng.pick(&nodes) };
             let parent = *rng.pick(&nodes);
             let before = doc.first_child(parent).filter(|_| rng.chance(0.5));
             // Muchas no caben (un nodo dentro de sí mismo), y entonces no debe cambiar nada.
             let _ = doc.insert_before(parent, node, before);
-            if rng.chance(0.4) {
-                doc.set_attr(node, names::ID, *rng.pick(&["a", "b", ""]));
+            for attribute in [names::ID, names::NAME] {
+                if rng.chance(0.4) {
+                    doc.set_attr(node, attribute, *rng.pick(&["a", "b", ""]));
+                }
             }
             if rng.chance(0.1) && node != top {
                 doc.detach(node);
@@ -168,7 +171,15 @@ fn el_indice_de_id_y_el_orden_se_mantienen_al_mover() {
                 let expected: Vec<NodeId> =
                     in_order.iter().copied().filter(|&n| doc.element(n).is_some_and(|e| e.id() == Some(id))).collect();
                 assert_eq!(doc.elements_by_id(id), expected, "{}", doc.outline(top));
+                // Por su `name` solo se llega a unos pocos: un `<p>` no es de esos.
+                let tags = [names::FORM, names::IMG];
+                let is_named =
+                    |n: &NodeId| tags.iter().any(|t| doc.is_html(*n, t)) && doc.attr(*n, &names::NAME) == Some(id);
+                let is_expected = |n: &NodeId| expected.contains(n) || is_named(n);
+                let expected: Vec<NodeId> = in_order.iter().copied().filter(is_expected).collect();
+                assert_eq!(doc.elements_named(id), expected, "{}", doc.outline(top));
             }
+            assert_eq!(doc.elements_named(""), []);
             for pair in in_order.windows(2) {
                 assert_eq!(doc.document_order(pair[0], pair[1]), Some(Ordering::Less));
                 assert_eq!(doc.following(pair[0], doc.root()), Some(pair[1]));

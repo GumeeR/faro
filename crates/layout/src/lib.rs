@@ -50,16 +50,18 @@ use faro_dom::Document;
 use faro_font::FontContext;
 
 pub use again::{Changes, layout_changes};
+pub use build::list_rows;
 pub use fonts::{font_request, unit_metrics};
 pub use grid::TrackList;
 pub use inline::TextMemory;
 pub use input::{ContentSource, DatePart, NaturalSize, StyleSource};
 pub use offsets::TextOffsets;
 pub use query::{Hit, TextPosition};
-pub use scroll::ScrollOffsets;
+pub use scroll::{ScrollOffsets, on_pixel};
 pub use stacking::{
     Broods, Layer, LayerId, Phases, Span, StackingTree, creates_stacking_context, paint_order_children,
 };
+pub use sticky::Peg;
 pub use tree::{
     BorderStrip, BoxId, BoxKind, CellSpan, ColumnSlice, Columns, DatePiece, GlyphRun, InlineFragment, LayoutBox,
     LayoutTree, Line, LineItem, MarkerShape, Pseudo, Replaced, ReplacedKind, Restyled, Source, Sticky, TableData,

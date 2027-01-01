@@ -1,11 +1,12 @@
 //! Las imágenes de una página: se piden la primera vez que alguien las quiere dibujar, y se guardan ya decodificadas.
 
 use faro_base::hash::{HashMap, HashSet};
-use std::cell::RefCell;
+use std::cell::{Ref, RefCell};
 use std::sync::Arc;
 use std::time::Duration;
 
 use faro_base::Size;
+use faro_dom::NodeId;
 use faro_font::FontContext;
 use faro_gfx::Surface;
 use faro_layout::NaturalSize;
@@ -124,8 +125,9 @@ pub(crate) struct Images {
     requests: HashMap<u64, String>,
     /// La hora de la página, desde que se abrió.
     pub now: Duration,
-    /// Cuándo cambia de fotograma alguna de las que se han dibujado.
-    next_change: RefCell<Option<Duration>>,
+    /// Cuándo cambian de fotograma las que se han dibujado: las de cada elemento y las que salen de los estilos, de las que no se sabe quién las lleva.
+    movers: RefCell<Vec<(NodeId, Duration)>>,
+    styled_movers: RefCell<HashMap<String, Duration>>,
 }
 
 impl Images {
@@ -146,21 +148,32 @@ impl Images {
         self.with(url, |image, _| image.natural(density)).unwrap_or_default()
     }
 
-    /// Lo que hay que dibujar ahora mismo.
-    pub fn picture(&self, url: &str) -> Option<Picture> {
+    /// Lo que se ve de una imagen ahora mismo, y cuándo cambia.
+    pub fn picture_now(&self, url: &str) -> Option<(Picture, Option<Duration>)> {
         self.with(url, |image, elapsed| {
             let image = match image {
                 Loaded::Bitmap(image) => image,
-                Loaded::Vector(image) => return Some(Picture::Drawing(Arc::new(image.clone()))),
+                Loaded::Vector(image) => return Some((Picture::Drawing(Arc::new(image.clone())), None)),
             };
             let (surface, rest) = image.frame_at(elapsed)?;
-            if let Some(rest) = rest {
-                let at = self.now + rest;
-                let mut next = self.next_change.borrow_mut();
-                *next = Some(next.map_or(at, |n| n.min(at)));
-            }
-            Some(Picture::Bitmap(surface.clone()))
+            Some((Picture::Bitmap(surface.clone()), rest.map(|rest| self.now + rest)))
         })?
+    }
+
+    /// Lo que hay que dibujar de una imagen que sale de los estilos.
+    pub fn picture(&self, url: &str) -> Option<Picture> {
+        let (picture, next) = self.picture_now(url)?;
+        if let Some(next) = next {
+            self.styled_movers.borrow_mut().insert(url.to_owned(), next);
+        }
+        Some(picture)
+    }
+
+    /// Lo que hay que dibujar de la imagen de un elemento.
+    pub fn picture_of(&self, node: NodeId, url: &str) -> Option<Picture> {
+        let (picture, next) = self.picture_now(url)?;
+        self.movers.borrow_mut().extend(next.map(|next| (node, next)));
+        Some(picture)
     }
 
     /// Lo que se ve de una imagen dentro de un SVG.
@@ -227,12 +240,23 @@ impl Images {
 
     /// Empieza a dibujar otra vez: olvida cuándo tocaba cambiar de fotograma.
     pub fn begin_frame(&mut self) {
-        *self.next_change.get_mut() = None;
+        self.movers.get_mut().clear();
+        self.styled_movers.get_mut().clear();
     }
 
-    /// Cuándo hay que volver a dibujar porque alguna de las que se ven cambia de fotograma.
-    pub fn next_change(&self) -> Option<Duration> {
-        *self.next_change.borrow()
+    /// Alguna de las que se han dibujado cambia de fotograma.
+    pub fn is_moving(&self) -> bool {
+        !self.movers.borrow().is_empty() || !self.styled_movers.borrow().is_empty()
+    }
+
+    /// Los elementos que se han dibujado con una imagen que se mueve, y cuándo cambia.
+    pub fn movers(&self) -> Ref<'_, Vec<(NodeId, Duration)>> {
+        self.movers.borrow()
+    }
+
+    /// Las imágenes de los estilos que se mueven, y cuándo cambian.
+    pub fn styled_movers(&self) -> Ref<'_, HashMap<String, Duration>> {
+        self.styled_movers.borrow()
     }
 }
 

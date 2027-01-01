@@ -1,0 +1,12 @@
+<!-- ventana 300x200 -->
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Cajas con el centro detrás de quien mira y un lado delante: ese lado se ve</title>
+<style>
+body { margin: 0; background: #fff }
+.m { position: absolute; top: 10px; width: 135px; height: 180px; overflow: hidden; background: #eef }
+.e { position: absolute; left: 17px; top: 40px; width: 100px; height: 100px; perspective: 300px }
+.e div { width: 100px; height: 100px; background: #c63 }
+</style>
+<div class="m" style="left: 10px"><div class="e"><div style="transform: translateZ(305px) rotateY(80deg)"></div></div></div>
+<div class="m" style="left: 155px; top: 30px; height: 160px"><div class="e" style="top: 20px"><div style="transform: translateZ(305px) rotateX(80deg)"></div></div></div>

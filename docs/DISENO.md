@@ -75,7 +75,7 @@ cientos de funciones nativas sería un fallo imposible de reproducir.
 
 **El vídeo no pasa por el procesador.** `media` parte el archivo en muestras y el chip las descodifica. Cada `<video>` tiene su hilo
 (`crates/web/src/player`), con el sonido como reloj. En la lista de dibujo el fotograma es un `Film`, y `DisplayList::float` lo deja fuera: la página
-se dibuja con un hueco y `Window::present` pone la imagen en una capa del sistema por debajo. Un fotograma nuevo no obliga a dibujar nada, salvo lo que
+se dibuja con un hueco y `Window::show` pone la imagen en una capa del sistema por debajo. Un fotograma nuevo no obliga a dibujar nada, salvo lo que
 haya encima con `backdrop-filter`. Los que se mezclan, se giran o se tapan entre ellos se dibujan como una imagen más. Dibujarlos todos costaba entre 15 y 25 veces más.
 
 **Y tampoco por la página.** Al dibujar, la pestaña se apunta en el `Screen` de cada vídeo que ha dejado fuera, y desde entonces su hilo avisa derecho a la ventana,
@@ -96,7 +96,7 @@ cualquier instrucción. `FARO_NATIVE=0` lo traduce todo desde el principio y `FA
 los literales, puestos de las variables, traducciones) lleva el número del mundo (`Realm::id`), nunca su dirección, que otro mundo puede volver a ocupar.
 
 **Un hilo para la página, varios para lo demás.** DOM, estilos, maquetación y JavaScript viven en un hilo. La red va en hilos
-aparte y contesta por canales. El rasterizado se reparte por baldosas con hilos de `std::thread::scope`, así que la lista de
+aparte y contesta por canales. Dibujar va en otro, y si hay bastante se reparte. El rasterizado se reparte por baldosas con hilos de `std::thread::scope`, así que la lista de
 dibujo solo contiene datos `Send + Sync` (imágenes y fuentes en `Arc`).
 
 **A un guion, la respuesta le llega según llega.** Quien contesta a una petición lo hace por un `Reply`: el principio, los trozos y el final. Las hojas de estilo, las
@@ -148,14 +148,41 @@ dentro de ninguno. No vale donde hay flotantes, que se meten entre los bloques s
 **Solo se escribe lo que se va a ver.** La lista de dibujo se rehace en cada fotograma, así que lo que cae lejos de la ventana se salta
 (`crates/paint/src/painter/sight.rs`), con margen para sombras, contornos y letras que se salen de su línea. De cada caja se sabe hasta dónde llega lo que
 lleva dentro, y con eso se salta una rama entera sin recorrerla. Dentro de un filtro se escribe todo, porque un filtro puede traer a la vista algo de
-fuera. La ventana se entrega a macOS en superficies compartidas (`IOSurface`): el compositor las lee tal cual, sin convertir los colores de la tira entera
-cada vez que late un punto.
+fuera.
 
 **Lo que solo se ha movido se copia.** Al desplazar una página, al llegar un mensaje o al abrirse un apartado, casi todo lo que hay que dibujar está ya en el
 lienzo, unas filas más arriba o más abajo. Se emparejan los elementos de la lista de dibujo de antes y los de la nueva, y cada pareja vota cuánto se ha
 movido, con más peso cuanto más ocupa. La zona que gana se copia a su sitio nuevo (`Surface::slide`) y se dibuja solo lo que asoma y lo que no se ha movido
 con lo demás, como una cabecera fija. Da igual quién lo haya movido: no hay que saber si ha sido la rueda o un guion. Está en `crates/paint/src/motion.rs`.
 Solo se mueven filas enteras, así que el desplazamiento se dibuja en píxeles enteros de la pantalla (`ScrollOffsets::on_pixels`), aunque se guarde el exacto.
+
+**Desplazarse no espera a la página.** La página no escribe solo lo que se ve: escribe un `Roll`, con margen de más por arriba y por abajo, en el que cada cosa
+va en las coordenadas de lo que la mueve. Al desplazar algo no cambia ninguna orden, solo cómo se pasa de unas coordenadas a otras (`Roll::through`, unas
+centésimas de milisegundo), y eso lo hace otro hilo. Mientras quede margen, moverse no es cambiar y la página no tiene que escribir nada (`Page::needs_roll`).
+
+- **Lo pegado también se mueve solo.** De una caja `sticky` se guarda lo justo para saber dónde queda sin tener el árbol (`faro_layout::Peg`). Lo que lleva dentro se
+  ajusta a los píxeles según dónde haya quedado, así que al pegarse puede bailar un píxel hasta que la página lo vuelve a escribir: el rollo lo dice
+  (`Roll::is_exact`).
+- **Lo que no solo se traslada, se pregunta.** Con columnas o perspectiva por medio, la caja con barra no es libre (`Scroller::is_free`) y la mueve la página.
+- **Hay dos caminos para la rueda y tienen que decir lo mismo:** el de la ventana, con lo que lleva el rollo, y el de la página, con el árbol. Las reglas son las que se han
+  medido en Chrome, y `crates/web/tests/rueda.rs` pasa cada caso por los dos.
+- **Un gesto es de quien empieza** (`Claim`, en `crates/web/src/frames/wheel.rs`). Cada paso lleva el número del suyo: los oye todos el mismo elemento y mueven todos la misma caja,
+  esté en la página o en un marco, mientras siga ahí.
+- **Quién mueve algo decide cuándo se ha acabado** (`crates/web/src/js/scrolls.rs`). Lo de un guion acaba en el mismo fotograma; lo de la persona, cuando lo suelta. De los dedos y
+  las teclas se sabe; una rueda de muescas no lo dice, y se espera medio segundo.
+
+Está en `crates/paint/src/{roll,sheet,builder}.rs` y `crates/web/src/core/{roll,slope}.rs`.
+
+**Lo inclinado se dibuja de frente y luego se inclina.** El lienzo solo sabe de transformaciones en las que las paralelas siguen siéndolo. Lo que va en perspectiva se ve por
+una lente (`Lens`, en `crates/paint/src/list.rs`): lo que lleva dentro se escribe en sus propias coordenadas, se dibuja aparte en una lámina y se pone deformado, averiguando de cada
+píxel de qué sitio de la lámina viene (`crates/gfx/src/projection.rs`). La lámina se prepara una vez, antes de repartir las franjas, y si lo de dentro no cambia vale para el
+siguiente dibujo: a una tarjeta que gira solo hay que volver a ponerla. Lo que queda detrás de quien mira se corta antes de hacer las cuentas.
+
+- **Con `preserve-3d` no manda el orden del documento,** sino la profundidad (`crates/paint/src/depth.rs`). Cada plano separa lo que tiene delante de lo que tiene detrás, y parte en
+  dos lo que lo atraviesa. Con más de 400 planos, o más de 2.000 trozos, se ordenan por la profundidad de su centro y no se parten.
+- **Se pulsa lo que se ve delante:** la búsqueda bajo el ratón baja por las mismas matrices (`crates/layout/src/query/descent.rs`), y `crates/paint/tests/profundidad.rs` comprueba
+  punto por punto que coincide con lo dibujado.
+- **Si no converge, no hay lente.** Una página sin perspectiva no nota nada de esto.
 
 **El tiempo y la red entran por parámetro.** Los protocolos son máquinas de estados sin sockets, y las animaciones reciben el
 instante. Todo se puede probar sin esperar y sin conexión.
@@ -341,11 +368,41 @@ JavaScript (`src/interface`): todo lo que le llega de una web pasa por ahí como
   se guarda una copia `.dañado`. Dos ventanas con el mismo perfil juntan sus cambios, por turnos, con `cerrojo`. En `sesion` están las pestañas
   abiertas, para que la página de inicio ofrezca recuperarlas tras un cierre brusco. Las apunta solo la primera ventana, que es la que tiene cogido `en-uso`.
 
-**Solo se repinta lo que cambia.** Una página que parece quieta casi nunca lo está: hay un punto que late o un cursor que parpadea. La pestaña compara la
-lista de dibujo nueva con la que ya tiene su lienzo (`DisplayList::update_since`), copia lo que se ha movido, redibuja el resto de lo que cambia
-(`Rasterizer::draw_parts`) y dice a la ventana qué filas son. La ventana está partida en franjas, y solo entrega a macOS las que tocan: cada fila se junta en
-ese momento, con la interfaz encima de la página, y no hay otra copia de la ventana. `crates/web/tests/a_trozos.rs` comprueba que el resultado es el mismo que
-dibujándolo todo.
+**Una pestaña son dos hilos y una mesa.** La página deja en la mesa (`src/tab/desk.rs`) lo que escribe y por dónde va cada caja; la ventana, los empujones de la rueda, con un
+número cada uno; y el pintor (`src/tab/painter.rs`) coge lo último de los dos, lo dibuja y se lo da a la ventana. Nadie espera a nadie: si la página está ocupada, el
+pintor sigue con lo que había, y si es el pintor el que no da abasto, los dibujos de en medio no se hacen.
+
+- **Quién manda en dónde está cada caja** (`src/tab/course.rs`). La ventana mueve lo suyo al momento y se lo cuenta a la página, que contesta por dónde va y qué
+  empujones ha atendido ya. Los que falten se vuelven a sumar encima. Así un guion puede mover la página en mitad de un gesto sin que nada salte atrás.
+- **Si la web escucha la rueda y puede pararla,** la ventana le pregunta antes de mover nada, y todo el gesto espera a lo que diga.
+- **Una muesca de la rueda se reparte en varios refrescos.** La ventana apunta a dónde hay que llegar y el pintor da un paso en cada uno (`Inside::step_rides`), con las cuentas de
+  Chromium (`crates/web/src/ramp.rs`). Lo cuenta con el cerrojo echado: así a la página le llegan los pasos en el mismo orden que sus números, los dé quien los dé. Lo que
+  no puede mover la ventana, como un marco o una lista, lo lleva la página con las mismas cuentas, y también lo que se pide con el teclado. Si la web contesta llevándose la caja a
+  otro sitio, los pasos que falten sobran (`Desk::halt`).
+- **El margen** es de 4.000 píxeles, o de 1.000 si la página no para de cambiar, porque entonces hay que volver a escribirlo cada vez.
+
+**Se dibuja en la misma memoria que enseña la pantalla.** El lienzo de una pestaña (`crates/window/src/pane.rs`) son franjas de 128 filas, y cada una es una
+`IOSurface`: la tarjeta gráfica la lee tal cual, sin copiarla ni convertir los colores antes. Nunca se escribe en una que se esté viendo: se coge otra, y la de
+antes queda libre cuando el sistema la suelta. La página, la interfaz, la barra de desplazamiento y el cursor de escribir son capas distintas
+(`crates/window/src/scene.rs`), y de juntarlas se encarga el sistema. La ventana no toca ni un píxel, y no hay otra copia de lo que se ve.
+
+**Un dibujo por refresco, y primero lo que se mueve.** La pantalla avisa cada vez que se refresca (`Pulse`), sea a 60 o a 120 veces por segundo, y con cada aviso el pintor
+tiene permiso para un dibujo (`src/tab/pace.rs`). Lo que haya que dibujar lo gasta en el momento, sin esperar al aviso siguiente. Al deslizar los dedos, en cada
+refresco llega un paso, y si la página cambiara algo un poco antes le quitaría el sitio. Por eso lo de la página espera al paso, y van juntos, o hasta que falte lo
+justo para llegar a la misma imagen (`Inside::hold`). Si nadie dibuja, a los tres refrescos se deja de escuchar, y con todo quieto no se despierta nadie. Si
+pasa una décima sin ningún aviso, se dibuja sin él.
+
+**Una ventana que no se ve no trabaja** (`Event::Covered`): tapada del todo, minimizada, en otro escritorio o con la pantalla bloqueada o apagada. Sus pestañas hacen
+como si estuvieran detrás —ni fotogramas ni dibujos, y `document.hidden` es verdadero—, pero sin soltar el último dibujo, para que al destaparla salga en el acto. En un ensayo
+no se hace caso del sistema: lo dicen `tapa` y `destapa`.
+
+**Los hilos de lo que se ve van por delante** (`put_thread_first`): el pintor, los que le ayudan, el que oye a la pantalla y la página de la pestaña que se está mirando.
+Si no, con el equipo ocupado compiten de igual a igual con cualquier programa, y al desplazar había parones de hasta 60 ms.
+
+**Solo se repinta lo que cambia.** Una página que parece quieta casi nunca lo está: hay un punto que late o un cursor que parpadea. El pintor compara la
+lista de dibujo nueva con la que ya tiene su lienzo (`DisplayList::update_since`), copia lo que se ha movido y redibuja el resto de lo que cambia
+(`Rasterizer::draw_tiles`). Las franjas en las que no cambia nada ni se tocan. `crates/web/tests/a_trozos.rs` comprueba que el resultado es el mismo que dibujándolo
+todo.
 
 **Las pestañas que nadie mira se duermen** (`src/shell/naps.rs`, `src/tab/naps.rs`). A los cinco minutos sueltan la página y su hilo termina; si hay más de
 tres despiertas sin mirar, las que sobran esperan 30 segundos, y si al equipo le falta memoria, cinco. Queda un `Nap`: el historial, por dónde iba la página, lo que

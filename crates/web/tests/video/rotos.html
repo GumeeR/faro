@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="registro.js"></script><script src="clips.js"></script><body>
+<script>
+// Un vídeo corto del que no sale bien ninguna imagen: no enseña nada, pero llega al final igual que los demás.
+const [head, first] = parts(clip('v1'));
+const start = String.fromCharCode(...first).indexOf('mdat') + 4;
+const attempt = async (name, body) => {
+  const v = document.createElement('video'), happens = (...names) => new Promise((yes) => { for (const n of names) v.addEventListener(n, () => yes(n)); });
+  v.muted = true;
+  const ready = happens('loadeddata', 'error'), over = happens('ended', 'error');
+  v.src = URL.createObjectURL(new Blob([head, body], { type: 'video/mp4' }));
+  log(name, await ready, v.readyState, v.videoWidth, v.error);
+  v.play();
+  log(name, await over, v.ended, v.error, v.getVideoPlaybackQuality().totalVideoFrames > 0);
+  const there = happens('seeked', 'error');
+  v.currentTime = 0.1;
+  log(name, await there, v.currentTime, v.readyState);
+};
+prueba('imágenes estropeadas', async () => {
+  await attempt('ninguna', first);
+  await attempt('todas', first.map((byte, i) => (i < start ? byte : 0xa5)));
+});
+</script>

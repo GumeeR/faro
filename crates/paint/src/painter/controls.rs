@@ -6,9 +6,9 @@ use faro_base::{Color, FillRule, Path, Point, Rect, Sides};
 use faro_css::ComputedStyle;
 use faro_css::values::{Appearance, AutoOr, Direction};
 use faro_dom::{NodeId, names};
-use faro_gfx::Stroke;
 use faro_layout::{BoxId, Pseudo, ReplacedKind, Source};
 
+use super::borders::line_of;
 use super::boxes::{Frame, inset};
 use super::{Painter, Place};
 use crate::list::{Draw, Paint, Shape};
@@ -154,6 +154,8 @@ impl Painter<'_> {
         }
         let element = self.scene.document.element(node)?;
         let kind = match *element.local_name() {
+            // Una lista siempre a la vista es una caja corriente, con el fondo y el borde que diga su estilo.
+            names::SELECT if !self.is_menu(node) => return None,
             names::BUTTON | names::SELECT => Theme::Button,
             names::TEXTAREA => Theme::Field,
             names::INPUT => match element.attr(&names::TYPE).unwrap_or("").to_ascii_lowercase().as_str() {
@@ -234,14 +236,19 @@ impl Painter<'_> {
         let r = inset(rect, Sides::all(0.5));
         let path = Path::elliptical_rect(r, [(radius, radius); 4]);
         let clip = self.cut_clip(place);
-        self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), Stroke::new(1.0), Paint::Color(color)));
+        self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), line_of(1.0), Paint::Color(color)));
     }
 
     /// Una lista desplegable conserva la flecha aunque la página le cambie el borde y el fondo.
     pub(super) fn is_native_select(&self, id: BoxId) -> bool {
         let b = &self.tree[id];
         *b.style.appearance() != Appearance::None
-            && matches!(b.source, Source::Element(node) if self.scene.document.is_html(node, &names::SELECT))
+            && matches!(b.source, Source::Element(node) if self.scene.document.is_html(node, &names::SELECT) && self.is_menu(node))
+    }
+
+    /// Es un desplegable, y no una lista siempre a la vista: ni se pueden elegir varias ni pide enseñar más de una fila.
+    fn is_menu(&self, node: NodeId) -> bool {
+        self.scene.document.element(node).is_some_and(|element| faro_layout::list_rows(element).is_none())
     }
 
     /// La punta de flecha de una lista desplegable.
@@ -255,7 +262,7 @@ impl Painter<'_> {
         path.line_to(Point::new(x + 8.0, y));
         let clip = self.cut_clip(place);
         let color = style.color().to_srgb();
-        self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), Stroke::new(2.0), Paint::Color(color)));
+        self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), line_of(2.0), Paint::Color(color)));
     }
 
     /// Las dos rayas de la esquina de la que se tira para cambiar el tamaño de una caja.
@@ -272,7 +279,7 @@ impl Painter<'_> {
         }
         let clip = self.cut_clip(place);
         let color = Color::from_hex(0x767676);
-        self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), Stroke::new(0.8), Paint::Color(color)));
+        self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), line_of(0.8), Paint::Color(color)));
     }
 
     /// Un control que se dibuja entero: casillas, deslizadores, barras.
@@ -336,7 +343,7 @@ impl Painter<'_> {
         let clip = self.cut_clip(place);
         if kind == ReplacedKind::Clock {
             let dial = Path::ellipse(r.center(), r.width * 0.375, r.height * 0.375);
-            let stroke = Stroke::new(r.width / 12.0);
+            let stroke = line_of(r.width / 12.0);
             self.out.add(place.space, clip, Draw::Stroke(Arc::new(dial), stroke, Paint::Color(color)));
             let mut hands = Path::new();
             let corners = [(11.0, 7.0), (12.5, 7.0), (12.5, 12.25), (17.0, 14.92), (16.25, 16.15), (11.0, 13.0)];
@@ -380,7 +387,7 @@ impl Painter<'_> {
             path.line_to(at(0.8, 0.2));
         }
         let clip = self.cut_clip(place);
-        let stroke = Stroke::new(r.height * 0.16);
+        let stroke = line_of(r.height * 0.16);
         self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), stroke, Paint::Color(palette.mark)));
     }
 

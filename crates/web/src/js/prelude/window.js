@@ -13,8 +13,8 @@ Object.setPrototypeOf(G, Window.prototype);
 // Los marcos, por su número o por su nombre, y los elementos con `id` son variables globales, siempre que nadie más use ese nombre.
 const named = (k) => {
   if (typeof k !== 'string' || !k) return null;
-  const id = faro.childCount() ? faro.childNamed(k) : null;
-  return id === null ? faro.named(k) : faro.frameWindow(id);
+  const id = faro.childCount() ? faro.childNamed(k) : null, found = id === null ? faro.named(k) : null;
+  return id !== null ? faro.frameWindow(id) : Array.isArray(found) ? Object.setPrototypeOf(found, HTMLCollection.prototype) : found;
 };
 Object.setPrototypeOf(Window.prototype, new Proxy(EventTarget.prototype, {
   get: (t, k, r) => (k in t ? Reflect.get(t, k, r) : named(k) ?? undefined), has: (t, k) => k in t || !!named(k),

@@ -13,6 +13,7 @@ mod open;
 mod paint;
 mod policy;
 mod trips;
+mod wheel;
 mod worker;
 
 use faro_base::hash::HashMap;
@@ -29,6 +30,7 @@ use faro_js::{Context, Object, Realm};
 use faro_paint::Rasterizer;
 use faro_url::Origin;
 
+use crate::core::Reach;
 use crate::database::Vault;
 use crate::input::Popup;
 use crate::js::{self, ConsoleLine, Navigation, World};
@@ -145,6 +147,8 @@ pub(crate) struct Frame {
     visit: Cell<usize>,
     /// Lo dibujado, mientras valga.
     picture: RefCell<Option<paint::Shot>>,
+    /// Lo cerca que estaba de lo que se ve la última vez que se dibujó el documento que lo contiene. Mientras no se sepa, cerca.
+    reach: Cell<Reach>,
 }
 
 /// Un paso del historial: de qué marco es, y si cambia de documento.
@@ -162,6 +166,8 @@ pub(crate) struct Tree {
     agents: RefCell<Vec<Weak<Agent>>>,
     last_frame: Cell<u32>,
     pub now: Cell<Duration>,
+    /// Cada cuánto refresca la pantalla y cuándo lo hizo la última vez. Sin decirlo, sesenta por segundo desde que se pidan.
+    pub refresh: Cell<Option<(Duration, Duration)>>,
     sender: Sender<(u64, Arrival)>,
     receiver: Receiver<(u64, Arrival)>,
     /// Los documentos que se han pedido, por el número con el que llegarán.
@@ -194,6 +200,8 @@ pub(crate) struct Tree {
     /// El que está bajo el ratón, y el que lo tiene atrapado mientras hay un botón pulsado.
     hovered: Cell<u32>,
     held: Cell<Option<(u32, u8)>>,
+    /// De quién es la rueda en el gesto de ahora.
+    claim: RefCell<wheel::Claim>,
     activated: Cell<Option<Duration>>,
     /// Cambia cada vez que alguien guarda algo en `localStorage` o en `sessionStorage`.
     pub storage_version: Cell<u32>,
@@ -235,6 +243,7 @@ impl Tree {
             agents: RefCell::default(),
             last_frame: Cell::new(0),
             now: Cell::default(),
+            refresh: Cell::default(),
             sender,
             receiver,
             trips: RefCell::default(),
@@ -255,6 +264,7 @@ impl Tree {
             focus_news: RefCell::default(),
             hovered: Cell::new(0),
             held: Cell::new(None),
+            claim: RefCell::default(),
             activated: Cell::new(None),
             storage_version: Cell::new(0),
             vault: OnceCell::new(),
@@ -379,6 +389,7 @@ impl Tree {
             visits: RefCell::new(vec![Visit::Blank]),
             visit: Cell::new(0),
             picture: RefCell::default(),
+            reach: Cell::new(Reach::Near),
         });
         if let Some(parent) = parent {
             parent.children.borrow_mut().push(frame.clone());
@@ -477,6 +488,7 @@ impl Tree {
         frame.trip.set(None);
         frame.lazy.take();
         frame.picture.take();
+        frame.reach.set(Reach::Near);
         self.hub.forget(self, frame.id);
         let living = frame.living.take();
         self.farewells.borrow_mut().extend(living);
@@ -532,7 +544,7 @@ impl Tree {
             js::finish_fonts(ctx);
             js::pump(ctx);
             ctx.release_unused_code();
-            let is_frame = world.next_frame().is_some_and(|at| now >= at);
+            let is_frame = world.is_frame_due();
             if is_frame {
                 world.start_frame();
                 world.run_frame(ctx);
@@ -558,6 +570,21 @@ impl Tree {
 
     /// Cuándo hay que volver a llamar a [`advance`](Self::advance) aunque no llegue nada.
     pub fn next_wakeup(&self) -> Option<Duration> {
+        self.next_task().into_iter().chain(self.next_image()).min()
+    }
+
+    /// Cuándo cambia de fotograma alguna imagen. Las que no se ven no hace falta que se muevan.
+    fn next_image(&self) -> Option<Duration> {
+        let next = |frame: &Rc<Frame>| {
+            let living = frame.living.borrow().clone()?;
+            let at = living.world.core.borrow().next_change().filter(|_| self.is_shown(frame))?;
+            Some(at + living.world.place.opened)
+        };
+        self.all().iter().filter_map(next).min()
+    }
+
+    /// Cuándo hay algo que hacer, sin contar con volver a dibujar.
+    pub fn next_task(&self) -> Option<Duration> {
         if !self.inbox.is_empty()
             || !self.focus_news.borrow().is_empty()
             || !self.landed.borrow().is_empty()
@@ -569,14 +596,11 @@ impl Tree {
         let next = |frame: &Rc<Frame>| {
             let living = frame.living.borrow().clone()?;
             let world = &living.world;
-            // Lo que no se ve no hace falta que se mueva.
-            let is_shown = frame.parent.is_none() || frame.picture.borrow().is_some();
-            let image = world.core.borrow().images.next_change().filter(|_| is_shown);
             let frame = world.next_frame();
             let is_due = world.has_tasks() || world.live.has_news() || world.core.borrow().sheets.has_news();
             let is_due = is_due || world.core.borrow().has_font_news() || world.core.borrow().has_media_news();
             let task = is_due.then(|| world.now.get());
-            let next = [image, world.next_timer(), frame, task].into_iter().flatten().min();
+            let next = [world.next_timer(), frame, task].into_iter().flatten().min();
             next.map(|at| at + world.place.opened)
         };
         self.all().iter().filter_map(next).min()

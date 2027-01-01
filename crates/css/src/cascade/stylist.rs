@@ -368,10 +368,11 @@ impl Stylist {
         rules.any(|rules| rules.styles_pseudo(pseudo))
     }
 
-    /// Prepara la memoria para un recorrido del documento, que tiene estas reglas.
-    pub fn begin(&self, sharing: &Sharing, rules: Option<&RuleSet>) {
+    /// Prepara la memoria para un recorrido del documento, que tiene estas reglas. Verdadero si ha tenido que empezar de cero: los [linajes](Lineage)
+    /// que se hubieran guardado ya no valen.
+    pub fn begin(&self, sharing: &Sharing, rules: Option<&RuleSet>) -> bool {
         let all: Vec<&RuleSet> = std::iter::once(&self.user_agent).chain(&self.user).chain(rules).collect();
-        sharing.begin(&all, self.quirks);
+        sharing.begin(&all, self.quirks)
     }
 
     /// Lo mismo que [`style`](Self::style) o que [`pseudo_style`](Self::pseudo_style), pero si algún otro elemento tiene que salir igual se

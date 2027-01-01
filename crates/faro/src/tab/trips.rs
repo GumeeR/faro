@@ -110,8 +110,9 @@ impl Tab {
         let rest = if is_same && self.is_failed { None } else { self.nap.take().filter(|_| is_same) };
         let options = Options {
             scale: self.view.scale * self.zoom,
-            dark: self.view.is_dark,
-            reduced_motion: self.view.is_calm,
+            dark: self.view.taste.is_dark,
+            reduced_motion: self.view.taste.is_calm,
+            smooth_scroll: self.view.taste.is_gradual,
             is_live: true,
             has_sound: true,
             is_transparent: self.is_interface,
@@ -124,7 +125,9 @@ impl Tab {
         // Antes de abrirla: sus guiones ya miran la hora.
         self.opened = Instant::now();
         self.page = Page::open(&answer, Rc::new(Online::new(self.shared.client.clone())), options);
-        self.page.set_hidden(!self.is_shown);
+        self.page.set_hidden(!self.is_seen());
+        // Hasta aquí se ha podido seguir moviendo la de antes.
+        self.writing.turn(self.desk.turn_page());
         self.is_stale = true;
         self.hovered = (None, None);
         self.is_fresh |= visit.is_by_person;

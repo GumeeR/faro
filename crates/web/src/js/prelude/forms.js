@@ -110,7 +110,9 @@ html('HTMLButtonElement', {
 html('HTMLOptionElement', { disabled: flag('disabled'), defaultSelected: flag('selected'), label: { get() { return this.getAttribute('label') ?? this.text; }, set(v) { this.setAttribute('label', v); } } }, HTMLElement, {
   get value() { return faro.value(this); }, set value(v) { this.setAttribute('value', v); },
   get text() { return this.textContent.split("\n").join(" ").split("\t").join(" ").split(" ").filter(Boolean).join(' '); }, set text(v) { this.textContent = v; },
-  get selected() { return faro.checked(this); }, set selected(v) { faro.setChecked(this, !!v); },
+  get selected() { return faro.checked(this); },
+  // La que un guion elige en una lista se desplaza hasta verse.
+  set selected(v) { const was = faro.checked(this); faro.setChecked(this, !!v); const s = v && !was && this.closest('select'); if (s) faro.picked(s, this, s.multiple); },
   get index() { return [...(this.closest('select')?.options ?? [this])].indexOf(this); }, get form() { return this.closest('select')?.form ?? null; },
 });
 G.Option = function Option(text = '', value, defaultSelected = false, selected = false) {
@@ -120,9 +122,9 @@ G.Option.prototype = HTMLOptionElement.prototype;
 html('HTMLOptGroupElement', { disabled: flag('disabled'), label: text('label') });
 html('HTMLSelectElement', { ...field, multiple: flag('multiple'), size: int('size', 0, 0) }, HTMLElement, validates, {
    get type() { return this.multiple ? 'select-multiple' : 'select-one'; }, get options() { return faro.collection(this, 'options'); }, get length() { return this.options.length; }, set length(n) { while (this.length > n) this.options[this.length - 1].remove(); },
-  get selectedIndex() { const o = faro.selected(this); return o ? [...this.options].indexOf(o) : -1; }, set selectedIndex(i) { faro.select(this, this.options[i] ?? null); },
+  get selectedIndex() { const o = faro.selected(this); return o ? [...this.options].indexOf(o) : -1; }, set selectedIndex(i) { const o = this.options[i] ?? null; faro.select(this, o); if (o) faro.picked(this, o); },
   get selectedOptions() { return [...this.options].filter((o) => o.selected); },
-  get value() { return faro.value(this); }, set value(v) { faro.select(this, [...this.options].find((o) => o.value === String(v)) ?? null); },
+  get value() { return faro.value(this); }, set value(v) { const o = [...this.options].find((o) => o.value === String(v)) ?? null; faro.select(this, o); if (o) faro.picked(this, o); },
   add(o, before = null) { const at = typeof before === 'number' ? this.options[before] ?? null : before; (at?.parentNode ?? this).insertBefore(o, at); },
   remove(i) { i === undefined ? Element.prototype.remove.call(this) : this.options[i]?.remove(); }, item(i) { return this.options[i] ?? null; }, namedItem(n) { return this.options.namedItem(n); },
   [Symbol.iterator]() { return this.options[Symbol.iterator](); }, showPicker() { faro.showPicker(this); },

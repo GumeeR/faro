@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Los elementos con `id` o con `name` son variables globales</title>
+<script src="../registro.js"></script>
+<body><img name="foto" id="retrato"><form name="ficha"></form><p name="parrafo" id="suelto"></p><object name="objeto"></object><embed name="incrustado"><a name="ancla"></a><iframe name="marco"></iframe><img name="">
+<script>
+const what = (v) => v === undefined ? 'nada' : v?.tagName ?? Object.prototype.toString.call(v), all = (...names) => log(names.map((n) => n + ' ' + what(window[n])).join(', '));
+all('foto', 'retrato', 'ficha', 'parrafo', 'suelto', 'objeto', 'incrustado', 'ancla', 'marco', '', 'inventado');
+log('foto' in window, 'inventado' in window, typeof foto, typeof inventado, Object.hasOwn(window, 'foto'), Object.keys(window).includes('foto'));
+// Al cambiarlo, al quitarlo y al volver a ponerlo.
+const photo = foto; photo.name = 'otra'; all('foto', 'otra');
+photo.removeAttribute('name'); all('otra', 'retrato');
+photo.setAttribute('name', 'foto'); photo.remove(); all('foto', 'retrato');
+document.body.prepend(photo); all('foto', 'retrato');
+// Dentro de un árbol de sombra o de uno suelto no cuenta.
+const host = document.createElement('div'); host.attachShadow({ mode: 'open' }).innerHTML = '<img name="escondida">'; document.body.append(host); all('escondida');
+document.createElement('div').innerHTML = '<form name="suelta"></form>'; all('suelta');
+// Lo que ya tiene la ventana va antes, y lo que declara un guion lo tapa.
+photo.name = 'innerWidth'; log(typeof innerWidth); photo.name = 'propia'; window.propia = 5; all('propia'); delete window.propia; all('propia');
+// Uno con ese `id` y otro con ese nombre.
+document.body.insertAdjacentHTML('beforeend', '<form name="doble" title="primero"></form><b id="doble" title="segundo"></b>');
+log(what(window.doble), window.doble.length, [...window.doble].map((e) => e.title).join());
+document.querySelector('b').remove(); all('doble');
+</script>

@@ -4,7 +4,7 @@
 
 Un navegador con ventana, pestañas, historial y marcadores, **sin una sola dependencia externa**. Todo lo que hay entre una dirección y los
 píxeles está en este repositorio: TLS, HTTP/2, HTML, CSS, un motor de JavaScript, fuentes, imágenes, maquetación y dibujo. Son 27 crates y
-unas 312.000 líneas de Rust, contando pruebas y tablas de datos.
+unas 320.000 líneas de Rust, contando pruebas y tablas de datos.
 
 ![Una de las páginas de ejemplo, dibujada por Faro](docs/panel.png)
 
@@ -87,7 +87,7 @@ JavaScript, y `openssl`, `zlib` y las herramientas de macOS para el resto. Las r
 esos programas ni conexión.
 
 ```sh
-cargo test --workspace             # 1.618 pruebas y 197 ejemplos de la documentación
+cargo test --workspace             # 1.789 pruebas y 201 ejemplos de la documentación
 herramientas/comprobar.sh          # además, formato, clippy y documentación
 herramientas/comprobar.sh css      # solo una crate
 ```
@@ -113,10 +113,11 @@ están en archivos `diferencias.txt`, cada una con su motivo, y la prueba falla 
 - **Velocidad.** Dibuja con el procesador, no con la tarjeta gráfica. JavaScript se traduce a código máquina de ARM64, pero sin las optimizaciones de un
   motor grande: en los programas de `herramientas/velocidad` tarda de media unas cinco veces más que Node, que lleva el motor de Chrome. En un Mac con
   procesador de Intel se queda en el intérprete.
-- **Memoria.** Cada pestaña es un hilo y no un proceso: un fallo del código no se contagia a las demás, pero no hay aislamiento del sistema.
-  Las webs más pesadas pasan de 500 MB, y un directo de Twitch llega a 1.900. Las que no se miran se duermen: sueltan la página y al volver
-  se abre como estaba. Doce webs reales ocupan unos 2.070 MB despiertas y 430 con once dormidas. Despiertas gastan el doble que en un
-  Chromium.
+- **Memoria.** Cada pestaña es un hilo y no un proceso: un fallo del código no se contagia a las demás, pero no hay aislamiento del sistema. Las webs
+  más pesadas pasan de 500 MB, y un directo de Twitch llega a 1.900. Las que no se miran se duermen: sueltan la página y al volver se abre como
+  estaba. Doce webs reales ocupan unos 1.150 MB despiertas y 320 con once dormidas. Un Brave, que no las duerme tan pronto, ocupa unos 880. Si cargan
+  muchos anuncios, que Faro no bloquea, llegan a 2.600. Lo que una web quita de la página no se suelta hasta que se cierra la pestaña: en un chat
+  abierto durante horas se nota.
 - **Descargas.** No enseñan cuánto falta ni se pueden cancelar, y tienen un tope de 256 MB.
 - **Maquetación al cambiar algo.** Se recoloca solo lo que cambia, y lo demás se traslada. No vale donde hay flotantes, columnas o textos con un límite
   de líneas: ahí se vuelve a hacer más, y a veces la página entera.

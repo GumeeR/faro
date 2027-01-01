@@ -231,6 +231,7 @@ impl LayoutBox {
         out.shrinks = self.shrinks;
         out.auto_size = self.auto_size;
         out.content_edge = self.content_edge;
+        out.content_indent = self.content_indent;
         out
     }
 
@@ -256,7 +257,16 @@ impl LayoutBox {
         let place = (b.rect, b.margin, b.border, b.padding, b.offset, b.carried, b.pushed, b.is_collapsed);
         let inside = (b.extent, b.scrollable, b.flow_end, b.grid_area, &b.grid_tracks, &b.columns, &b.sticky);
         let links = (b.parent, &b.children, b.enclosing, b.continues, b.splits_inline, b.has_inline, b.counts);
-        let look = (b.inline_level, b.float, b.overflow, b.shrinks, b.auto_size, b.content_edge, b.collapsed_border);
+        let look = (
+            b.inline_level,
+            b.float,
+            b.overflow,
+            b.shrinks,
+            b.auto_size,
+            b.content_edge,
+            b.content_indent,
+            b.collapsed_border,
+        );
         let look = (look, b.traits, b.seen, b.is_uneven, b.resting.as_ref().filter(|_| b.is_out_of_flow()));
         // De los estilos basta con saber si son el de la propia caja: al escribirlos, sus variables pueden salir en otro orden.
         let mut lines = b.lines.clone();

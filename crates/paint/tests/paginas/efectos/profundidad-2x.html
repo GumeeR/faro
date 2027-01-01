@@ -1,0 +1,37 @@
+<!doctype html><!-- ventana 640x460@2 -->
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font: 13px/1.35 Arial; background: #fff }
+  .e { position: absolute; perspective: 500px }
+  .k { width: 110px; height: 110px; transform-style: preserve-3d }
+  .k > * { position: absolute; width: 110px; height: 110px }
+  .cubo > * { font: 40px/104px Arial; text-align: center; border: 3px solid #333 }
+  .p { position: absolute; background: #fc9; transform-style: preserve-3d }
+  .p::before { content: ""; position: absolute; inset: -12px 30px 30px -12px; background: #39c; transform: translateZ(-10px) }
+</style>
+<!-- Las seis caras de un cubo. -->
+<div class="e" style="left:60px;top:50px"><div class="k cubo" style="transform:rotateX(-25deg) rotateY(35deg)">
+  <div style="background:#e66;transform:translateZ(55px)">1</div>
+  <div style="background:#6c6;transform:rotateY(90deg) translateZ(55px)">2</div>
+  <div style="background:#66e;transform:rotateY(180deg) translateZ(55px)">3</div>
+  <div style="background:#ec6;transform:rotateY(-90deg) translateZ(55px)">4</div>
+  <div style="background:#6cc;transform:rotateX(90deg) translateZ(55px)">5</div>
+  <div style="background:#c6c;transform:rotateX(-90deg) translateZ(55px)">6</div></div></div>
+<!-- Un carrusel de cinco. -->
+<div class="e" style="left:350px;top:40px;perspective:700px"><div class="k" style="transform:translateZ(-110px) rotateX(-8deg) rotateY(20deg)">
+  <div style="background:#fda;transform:rotateY(0deg) translateZ(110px)">Uno</div>
+  <div style="background:#adf;transform:rotateY(72deg) translateZ(110px)">Dos</div>
+  <div style="background:#dfa;transform:rotateY(144deg) translateZ(110px)">Tres</div>
+  <div style="background:#fad;transform:rotateY(216deg) translateZ(110px)">Cuatro</div>
+  <div style="background:#daf;transform:rotateY(288deg) translateZ(110px)">Cinco</div></div></div>
+<!-- Tres que se cruzan, una de ellas transparente. -->
+<div class="e k" style="left:60px;top:250px">
+  <div style="background:#e66;transform:rotateY(40deg)"></div>
+  <div style="background:#66e;transform:rotateY(-40deg)"></div>
+  <div style="background:#6c68;transform:rotateX(70deg)"></div></div>
+<!-- Lo que queda detrás de quien lo contiene, sin perspectiva. -->
+<div class="p" style="left:240px;top:250px;width:100px;height:110px"></div>
+<div class="p" style="left:370px;top:250px;width:100px;height:110px;transform:rotateY(30deg)"></div>
+<!-- Lo que se pinta de una vez, por la transparencia, se aplasta: manda el orden del documento. -->
+<div class="p" style="left:500px;top:250px;width:100px;height:110px;opacity:.8"></div>

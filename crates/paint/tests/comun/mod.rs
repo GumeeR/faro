@@ -5,17 +5,19 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use faro_base::{Image, Rect, Size};
+use faro_base::{Image, Lu, Point, Rect, Size};
 use faro_css::values;
 use faro_dom::{Document, NodeId, names};
 use faro_gfx::Surface;
 use faro_layout::{ContentSource, NaturalSize};
-use faro_paint::{DisplayList, PaintSource, Picture, Rasterizer, Scene, paint};
+use faro_paint::{DisplayList, PaintSource, Picture, Rasterizer, Roll, Scene, paint, unroll};
 
 #[path = "../../../layout/tests/comun/mod.rs"]
 #[allow(dead_code)]
 mod layout;
 
+#[allow(dead_code)]
+pub mod azar;
 mod vector;
 
 pub use layout::Fonts;
@@ -110,16 +112,52 @@ pub struct Loaded {
     scale: f32,
 }
 
+#[allow(dead_code)]
 impl Loaded {
     pub fn open(path: &Path, size: Size, scale: f32, fonts: &Fonts) -> Loaded {
         let html = std::fs::read_to_string(path).expect("se puede leer la página");
         load_faces(&html, path, fonts);
-        let document = faro_html::parse_document(&html, faro_html::Options::default());
+        Loaded::written(&html, path, size, scale, fonts)
+    }
+
+    /// Una página de la que se tiene el texto. Lo que pida lo busca al lado de `path`.
+    pub fn written(html: &str, path: &Path, size: Size, scale: f32, fonts: &Fonts) -> Loaded {
+        let document = faro_html::parse_document(html, faro_html::Options::default());
         let files = Files::new(path, &document, size, fonts);
         let page = lay_out(document, size, fonts, &files);
         let image = |href: &str| files.get(href).map(faro_svg::Picture::Bitmap);
         files.vectors.borrow_mut().compile(&page, fonts, &image);
         Loaded { page, files, size, scale }
+    }
+
+    /// Las cajas que se pueden desplazar, y entre qué puntos cada una. La primera es la ventana.
+    pub fn movable(&self) -> Vec<(NodeId, Point<Lu>, Point<Lu>)> {
+        let tree = &self.page.tree;
+        let boxes = tree.ids().filter(|id| tree[*id].can_scroll());
+        let ranges = boxes.map(|id| (tree.node_of(id), tree[id].scroll_range()));
+        ranges.filter(|(_, (min, max))| min != max).map(|(node, (min, max))| (node, min, max)).collect()
+    }
+
+    /// El `id` de un elemento. Vacío si no lo es o no tiene.
+    pub fn name_of(&self, node: NodeId) -> String {
+        self.page.document.attr(node, &names::ID).unwrap_or_default().to_owned()
+    }
+
+    /// El `id` de lo que hay en un punto de la ventana.
+    pub fn name_at(&self, at: Point) -> String {
+        let Page { tree, stacking, scroll, .. } = &self.page;
+        tree.hit_test(stacking, scroll, at).map(|hit| self.name_of(tree.node_of(hit.id))).unwrap_or_default()
+    }
+
+    /// Desplaza una caja, a un píxel entero de la pantalla.
+    pub fn scroll(&mut self, node: NodeId, to: Point<Lu>) {
+        self.page.scroll.set(node, to);
+        self.page.scroll = self.page.scroll.on_pixels(self.scale).into_owned();
+    }
+
+    /// Lo que se ha desplazado una caja.
+    pub fn scrolled(&self, node: NodeId) -> Point<Lu> {
+        self.page.scroll.get(node)
     }
 
     pub fn list(&self, fonts: &Fonts) -> DisplayList {
@@ -128,7 +166,25 @@ impl Loaded {
 
     /// Lo que hace falta para ver esa parte.
     pub fn list_of(&self, fonts: &Fonts, visible: Option<Rect>) -> DisplayList {
-        paint(&Scene {
+        paint(&self.scene(fonts, visible))
+    }
+
+    /// Lo que se ve en la ventana, y lo que hay hasta esa distancia.
+    pub fn roll(&self, fonts: &Fonts, margin: Size) -> Roll {
+        unroll(&self.scene(fonts, Some(self.window())), margin, &[])
+    }
+
+    pub fn window(&self) -> Rect {
+        Rect::from_parts(Point::default(), self.size)
+    }
+
+    /// Píxeles de la pantalla por píxel de CSS.
+    pub fn scale(&self) -> f32 {
+        self.scale
+    }
+
+    fn scene<'a>(&'a self, fonts: &'a Fonts, visible: Option<Rect>) -> Scene<'a> {
+        Scene {
             document: &self.page.document,
             tree: &self.page.tree,
             stacking: &self.page.stacking,
@@ -139,7 +195,7 @@ impl Loaded {
             is_transparent: false,
             visible,
             overview: None,
-        })
+        }
     }
 
     pub fn draw(&self, list: &DisplayList, rasterizer: &Rasterizer) -> Image {

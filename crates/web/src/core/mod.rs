@@ -3,10 +3,14 @@
 mod contents;
 mod drawings;
 mod line;
+mod lists;
+mod look;
 mod media;
 mod motion;
+mod roll;
+mod slope;
 
-use faro_base::hash::HashMap;
+use faro_base::hash::{HashMap, HashSet};
 use std::cell::{OnceCell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -43,7 +47,11 @@ use crate::vector::Vector;
 use crate::webfonts::{FaceState, WebFonts};
 use contents::*;
 pub(crate) use line::Line;
-use motion::Glide;
+use look::Look;
+use motion::{Glide, Ride};
+pub(crate) use roll::{Asked, Reach};
+use roll::{Rolled, is_illustrated};
+pub(crate) use slope::{Push, Stop};
 
 /// Cuántas veces se vuelve a maquetar porque un contenedor de consultas ha cambiado de tamaño.
 const MAX_CONTAINER_PASSES: usize = 4;
@@ -59,29 +67,39 @@ pub(crate) struct View {
     vectors: OnceCell<Vec<BoxId>>,
     /// Las que usan algún filtro, recorte o máscara de un `<svg>`.
     borrowers: OnceCell<Vec<BoxId>>,
+    /// Las que llevan alguna imagen por sus estilos.
+    illustrated: OnceCell<Vec<BoxId>>,
+    /// Dentro de la página hay alguna caja con barra de las que nota la rueda.
+    has_stops: OnceCell<bool>,
 }
 
 impl View {
     fn new(tree: LayoutTree) -> View {
         let (stacking, overview) = (OnceCell::new(), OnceCell::new());
-        View { tree, stacking, overview, vectors: OnceCell::new(), borrowers: OnceCell::new() }
+        let (vectors, borrowers, illustrated) = (OnceCell::new(), OnceCell::new(), OnceCell::new());
+        View { tree, stacking, overview, vectors, borrowers, illustrated, has_stops: OnceCell::new() }
     }
 
     /// Cambia los estilos de algunos elementos, que no mueven nada, y olvida solo lo que dependía de ellos.
     fn restyle(&mut self, document: &Document, styles: &StyleTree, changed: &[NodeId]) {
         let restyled = self.tree.refresh_styles(document, styles, changed);
+        self.has_stops.take();
         if restyled.is_reordered {
             self.stacking.take();
         }
         if let Some(overview) = self.overview.get_mut() {
             overview.note(&self.tree, &restyled);
         }
-        let borrows = |id: &BoxId| {
-            let did = self.borrowers.get().is_some_and(|known| known.binary_search(id).is_ok());
-            did || is_borrower(&self.tree[*id])
-        };
-        if restyled.boxes.iter().any(borrows) {
-            self.borrowers.take();
+        for (known, is_wanted) in
+            [(&mut self.borrowers, is_borrower as fn(&LayoutBox) -> bool), (&mut self.illustrated, is_illustrated)]
+        {
+            let is_one = |id: &BoxId| {
+                let was = known.get().is_some_and(|known| known.binary_search(id).is_ok());
+                was || is_wanted(&self.tree[*id])
+            };
+            if restyled.boxes.iter().any(is_one) {
+                known.take();
+            }
         }
     }
 
@@ -93,6 +111,7 @@ impl View {
         assert!(self.overview().is_careful_as(&Overview::new(tree)), "se saltaría algo que se ve");
         assert_eq!(self.vectors(), find_boxes(tree, is_vector), "los dibujos son de antes");
         assert_eq!(self.borrowers(), find_boxes(tree, is_borrower), "los que usan filtros son de antes");
+        assert_eq!(self.illustrated(), find_boxes(tree, is_illustrated), "los que llevan imágenes son de antes");
     }
 
     fn overview(&self) -> &Overview {
@@ -105,6 +124,10 @@ impl View {
 
     fn borrowers(&self) -> &[BoxId] {
         self.borrowers.get_or_init(|| find_boxes(&self.tree, is_borrower))
+    }
+
+    fn illustrated(&self) -> &[BoxId] {
+        self.illustrated.get_or_init(|| find_boxes(&self.tree, is_illustrated))
     }
 
     pub fn stacking(&self) -> &StackingTree {
@@ -137,10 +160,16 @@ pub(crate) struct Core {
     pub scale: f32,
     /// Lo que falta por rehacer desde la última vez que se dibujó.
     pub stale: Change,
+    /// Desde entonces se ha desplazado algo, o ha cambiado lo que se ve dentro de un lienzo o de un vídeo. Todo lo demás sigue igual.
+    is_shifted: bool,
+    /// Lo que se escribió la última vez para que la ventana lo desplace.
+    rolled: Option<Rolled>,
     /// Dónde ha cambiado algo que mueve las cajas, desde la última vez que se colocaron.
     changes: Changes,
     /// Lo que hay en los campos de los formularios.
     pub fields: Fields,
+    /// Opciones ya elegidas que acaban de llegar, con su lista, a la espera de tener cajas.
+    unrevealed: Vec<(NodeId, NodeId)>,
     /// Los estados que no se deducen del documento: el foco, el ratón, lo que ha registrado la página…
     states: HashMap<NodeId, ElementState>,
     /// Lo que está por encima de todo lo demás: diálogos y avisos.
@@ -174,8 +203,14 @@ pub(crate) struct Core {
     /// Lo que se mueve.
     pub animations: Animations,
     glides: Vec<Glide>,
+    rides: Vec<Ride>,
     /// Elementos cuyas cajas tienen estilos de antes del último cambio, que no mueve nada pero puede cambiar qué va encima de qué.
     repaint: Vec<NodeId>,
+    /// Lo que había en el último punto por el que se preguntó, mientras valga.
+    look: Option<Look>,
+    moves: u64,
+    /// Los elementos en los que se ha escrito alguna vez `onwheel`.
+    wheel_attributes: HashSet<NodeId>,
     /// Lo seleccionado en el documento, y dónde está el cursor si no hay nada, en bytes de un nodo de texto.
     pub selected: Selected,
     pub caret_at: Option<(NodeId, u32)>,
@@ -267,6 +302,8 @@ impl Core {
             view: None,
             scale: device.device_pixel_ratio,
             stale: Change::Rebuild,
+            is_shifted: false,
+            rolled: None,
             changes: Changes::everything(),
             fields: Fields::default(),
             states: HashMap::default(),
@@ -274,6 +311,7 @@ impl Core {
             sheets: Sheets::default(),
             web_fonts: WebFonts::default(),
             text_memory: TextMemory::new(),
+            unrevealed: Vec::new(),
             is_font_due: true,
             base_href: RefCell::default(),
             choices: RefCell::default(),
@@ -288,7 +326,11 @@ impl Core {
             embeds: HashMap::default(),
             animations: Animations::default(),
             glides: Vec::new(),
+            rides: Vec::new(),
             repaint: Vec::new(),
+            look: None,
+            moves: 0,
+            wheel_attributes: HashSet::default(),
             selected: Selected::default(),
             caret_at: None,
             composing: None,
@@ -298,6 +340,7 @@ impl Core {
         };
         core.document.set_recording(Recording::Changes);
         core.sheets.invalidate();
+        core.find_wheel_attributes(&[core.document.root()]);
         core
     }
 
@@ -336,8 +379,13 @@ impl Core {
         self.sheets.is_blocking() || self.web_fonts.is_loading()
     }
 
-    /// Algo ha cambiado desde la última vez que se dibujó.
+    /// Algo ha cambiado o se ha movido desde la última vez que se dibujó.
     pub fn needs_update(&self) -> bool {
+        self.is_shifted || self.has_changed()
+    }
+
+    /// Lo mismo, sin contar lo que solo se ha desplazado ni lo que ha cambiado dentro de un lienzo o de un vídeo.
+    fn has_changed(&self) -> bool {
         self.stale > Change::None
             || self.styles.is_dirty()
             || self.animations.has_touched()
@@ -463,6 +511,13 @@ impl Core {
 
     /// Pone al día los estilos y la posición de todo.
     pub fn update_layout(&mut self) {
+        self.settle_layout();
+        if !self.unrevealed.is_empty() {
+            self.reveal_new_options();
+        }
+    }
+
+    fn settle_layout(&mut self) {
         self.note_changes();
         for _ in 0..MAX_CONTAINER_PASSES {
             self.update_styles();
@@ -494,7 +549,9 @@ impl Core {
             self.sheets.note(&self.document, &mutations);
             self.styles.note(&self.document, &mutations);
             self.changes.note(&self.document, &mutations);
+            self.note_new_options(&mutations);
             self.choices.get_mut().clear();
+            self.note_wheel_attributes(&mutations);
             if mutations.iter().any(|m| touches_drawings(&self.document, m)) {
                 self.forget_drawings();
             }
@@ -587,8 +644,8 @@ impl Core {
 
     /// Han dibujado en él.
     pub fn canvas_changed(&mut self, node: NodeId) {
-        if self.stale < Change::Paint && self.document.is_connected(node) {
-            self.stale = Change::Paint;
+        if self.document.is_connected(node) {
+            self.note_inside(node);
         }
     }
 
@@ -611,7 +668,8 @@ impl Core {
     /// Lo que se ve en un `<img>`, lo que mide y si no se ha podido cargar.
     pub fn element_picture(&mut self, node: NodeId) -> (Option<Picture>, NaturalSize, bool) {
         let (url, natural, _, is_broken) = self.image_info(node);
-        let picture = url.and_then(|url| self.images.picture(&url));
+        // Que la lea un guion no la pone a la vista.
+        let picture = url.and_then(|url| self.images.picture_now(&url)).map(|(picture, _)| picture);
         self.request_images();
         (picture, natural, is_broken)
     }
@@ -839,12 +897,7 @@ impl Core {
         let (min, max) = view.tree[id].scroll_range();
         let clamp = |v: f32, min: Lu, max: Lu| Lu::from_f32(v).max(min).min(max);
         let to = Point::new(clamp(to.x, min.x, max.x), clamp(to.y, min.y, max.y));
-        if self.scroll.get(node) == to {
-            return false;
-        }
-        self.scroll.set(node, to);
-        self.stale = self.stale.max(Change::Paint);
-        true
+        self.put(node, to)
     }
 
     fn update_styles(&mut self) {
@@ -872,6 +925,7 @@ impl Core {
     }
 
     fn run_layout(&mut self) {
+        self.forget_look();
         let changes = std::mem::take(&mut self.changes);
         if self.run_partial_layout(&changes) {
             self.effects = None;
@@ -927,6 +981,7 @@ impl Core {
         let Some(view) = &mut self.view else { return };
         if !self.repaint.is_empty() {
             view.restyle(&self.document, &self.styles, &std::mem::take(&mut self.repaint));
+            self.forget_look();
         }
     }
 
@@ -962,6 +1017,7 @@ impl Core {
     fn forget_drawings(&mut self) {
         self.vectors.clear();
         self.effects = None;
+        self.forget_look();
     }
 
     fn contents(&self) -> Contents<'_> {
@@ -996,16 +1052,27 @@ impl Core {
 
     /// Escribe lo que hay que dibujar, poniendo al día lo que haga falta.
     pub fn paint(&mut self) -> DisplayList {
+        // Lo que se apunte ahora de las imágenes que se mueven es solo de las que se ven.
+        let is_missing_something = self.has_changed() || self.images.is_moving();
+        let list = self.write(paint).unwrap_or_else(DisplayList::empty);
+        if let Some(rolled) = &mut self.rolled {
+            rolled.note_paint(is_missing_something);
+        }
+        list
+    }
+
+    /// Lo pone todo al día y se lo da a quien escribe. `None` si no hay nada que dibujar.
+    fn write<T>(&mut self, write: impl FnOnce(&Scene<'_>) -> T) -> Option<T> {
         self.update_layout();
         self.compile_vectors();
         self.images.begin_frame();
         let contents = self.contents();
-        let Some(view) = &self.view else { return DisplayList::empty() };
+        let view = self.view.as_ref()?;
         #[cfg(debug_assertions)]
         view.check();
         let viewport = self.styles.device().viewport;
         let scroll = self.scroll.on_pixels(self.scale);
-        let list = paint(&Scene {
+        let written = write(&Scene {
             document: &self.document,
             tree: &view.tree,
             stacking: view.stacking(),
@@ -1018,8 +1085,8 @@ impl Core {
             overview: Some(view.overview()),
         });
         self.request_images();
-        self.stale = Change::None;
-        list
+        (self.stale, self.is_shifted) = (Change::None, false);
+        Some(written)
     }
 
     /// Mueve la ventana hasta una posición, sin salirse de la página. Devuelve si se ha movido.
@@ -1029,13 +1096,7 @@ impl Core {
         let (min, max) = view.tree[view.tree.root()].scroll_range();
         let clamp = |v: f32, min: Lu, max: Lu| Lu::from_f32(v).max(min).min(max);
         let to = Point::new(clamp(to.x, min.x, max.x), clamp(to.y, min.y, max.y));
-        let root = self.document.root();
-        if self.scroll.get(root) == to {
-            return false;
-        }
-        self.scroll.set(root, to);
-        self.stale = self.stale.max(Change::Paint);
-        true
+        self.put(self.document.root(), to)
     }
 
     /// Dónde está la ventana dentro de la página.

@@ -2,8 +2,9 @@
 
 use faro_base::hash::HashMap;
 use std::ops::Range;
+use std::time::Duration;
 
-use faro_base::{Color, Point, Rect};
+use faro_base::{Color, Lu, Point, Rect};
 use faro_dom::{NodeId, Position, names};
 use faro_layout::BoxKind;
 
@@ -54,6 +55,75 @@ pub enum Mouse {
     Leave,
 }
 
+/// Lo que ha hecho la rueda, o unos dedos en el panel táctil.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Wheel {
+    /// El número de su gesto. Los pasos de uno son todos para quien estaba bajo el ratón al empezar, y mueven la misma caja. Con 0, va por su cuenta.
+    pub gesture: u64,
+    /// Dónde estaba el ratón, en la ventana.
+    pub at: Point,
+    /// Lo que pide mover, en píxeles.
+    pub delta: Point,
+    /// Las muescas que son. La página las pregunta con `wheelDelta`.
+    pub notches: Point,
+    /// Va a saltos, así que lo que mueva tiene que llegar poco a poco.
+    pub is_smooth: bool,
+    /// Si pasa esto sin que llegue otro paso, se acabó. Ninguno si cuando se acabe lo va a decir [`Page::lift`](crate::Page::lift).
+    pub pause: Option<Duration>,
+    /// Las teclas pulsadas.
+    pub modifiers: Modifiers,
+}
+
+impl Wheel {
+    /// Los píxeles de una muesca, como en Chromium.
+    pub const NOTCH: f32 = 40.0;
+
+    /// Lo de unos dedos, que se mueve tal cual.
+    pub fn fine(at: Point, delta: Point, modifiers: Modifiers) -> Wheel {
+        let notches = Point::new(delta.x / Wheel::NOTCH, delta.y / Wheel::NOTCH);
+        Wheel { gesture: 0, at, delta, notches, is_smooth: false, pause: None, modifiers }
+    }
+}
+
+/// Lo que ha pasado al mover la rueda.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Wheeled {
+    /// La página se ha encargado ella.
+    Taken,
+    /// Mueve esta caja con barra. Ninguna si es de un marco.
+    Moved(Option<NodeId>),
+    /// Nada: no había a dónde ir.
+    Nothing,
+}
+
+impl Wheeled {
+    /// Ha servido para algo.
+    pub fn is_done(self) -> bool {
+        self != Wheeled::Nothing
+    }
+}
+
+/// Lo que movería la rueda en un punto de la ventana.
+#[derive(Clone, PartialEq, Eq, Default, Debug)]
+pub struct Slope {
+    /// Las cajas con barra que hay ahí, de dentro afuera. La ventana es la del documento.
+    pub chain: Vec<NodeId>,
+    /// Antes de mover nada hay que preguntarle a la página con [`Page::wheel`](crate::Page::wheel): alguien escucha la rueda y puede quedársela, hay un
+    /// marco que la aprovecharía, o el último rollo no dice lo mismo que ella de esas cajas.
+    pub asks: bool,
+}
+
+/// Algo que la rueda mueve sin esperar a la página.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Glide {
+    /// Lo que ha hecho la rueda. Nada en los pasos que van después de una muesca, hasta que llega.
+    pub wheel: Option<Wheel>,
+    /// La caja con barra que mueve. La ventana es la del documento.
+    pub node: NodeId,
+    /// Lo que la ha movido ya, que puede ser menos de lo que se pedía.
+    pub by: Point<Lu>,
+}
+
 /// Una orden de edición.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Edit {
@@ -91,6 +161,8 @@ pub struct Caret {
     pub rect: Rect,
     /// De qué color.
     pub color: Color,
+    /// La caja con barra con la que se mueve. Ninguna si al desplazar la página se queda donde está.
+    pub scroller: Option<NodeId>,
 }
 
 /// Algo que la página pide abrir por encima de ella. Lo enseña quien la enseña a ella.
@@ -210,8 +282,8 @@ impl Core {
 
     /// El sitio del texto más cercano a un punto de la ventana: el nodo y la posición, en unidades UTF-16.
     pub fn text_at(&mut self, point: Point) -> Option<(NodeId, usize)> {
+        let hit = self.first_hit(point)?;
         self.with_view(|core, view| {
-            let hit = view.tree.hit_test(view.stacking(), &core.scroll, point)?;
             let found = view.tree.text_position_near(hit.id, hit.local)?;
             let text = core.document.text(found.node)?;
             Some((found.node, units_at(text, found.offset as usize)))
@@ -220,11 +292,8 @@ impl Core {
 
     /// En ese punto hay letras.
     pub fn is_over_text(&mut self, point: Point) -> bool {
-        let is_text = self.with_view(|core, view| {
-            let hit = view.tree.hit_test(view.stacking(), &core.scroll, point);
-            hit.is_some_and(|hit| matches!(view.tree[hit.id].kind, BoxKind::Text(_)))
-        });
-        is_text.unwrap_or(false)
+        let Some(hit) = self.first_hit(point) else { return false };
+        self.view.as_ref().is_some_and(|view| matches!(view.tree[hit.id].kind, BoxKind::Text(_)))
     }
 
     /// La posición de un campo de texto más cercana a un punto, que puede estar fuera de él.
@@ -350,7 +419,8 @@ impl Core {
             faro_css::values::AutoOr::Auto => style.color().to_srgb(),
             faro_css::values::AutoOr::Value(color) => color.to_srgb(*style.color()),
         };
-        Some(Caret { rect, color })
+        let scroller = self.carrier(if is_field { field } else { self.caret_at?.0 });
+        Some(Caret { rect, color, scroller })
     }
 
     /// Selecciona lo que hay entre dos puntos del documento, cada uno un nodo y una posición en él. Si son el mismo, solo es un cursor.

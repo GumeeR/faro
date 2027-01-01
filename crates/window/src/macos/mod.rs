@@ -7,26 +7,29 @@
 //! Todo vive en el hilo principal. El estado compartido con las funciones que llama AppKit está en una variable local al
 //! hilo ([`STATE`]), así que no hace falta guardar punteros dentro de los objetos de Objective-C.
 
+mod layers;
 mod memory;
 mod objc;
+mod pulse;
 mod surface;
 mod view;
 
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::VecDeque;
 use std::ffi::{CString, c_char, c_int, c_void};
-use std::ops::Range;
 use std::path::{Path, PathBuf};
 use std::ptr::null;
 use std::rc::Rc;
-use std::sync::Arc;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
+use self::layers::Layers;
 use self::objc::{
-    CgPoint, CgRect, CgSize, Id, NIL, Owned, autorelease_pool, class, from_ns_string, msg, msg_rect, ns_string, sel,
+    CgPoint, CgRect, CgSize, Id, NIL, Owned, Sel, autorelease_pool, class, from_ns_string, msg, msg_rect, ns_string,
+    sel,
 };
-use self::surface::Strip;
-use crate::{App, Cursor, Error, Event, Film, Menu, Modifiers, MouseButton, WindowOptions};
+pub use self::pulse::Pulse;
+pub(crate) use self::surface::{Held, Surface};
+use crate::{App, Cursor, Error, Event, Menu, Modifiers, MouseButton, Scene, Swipe, WindowOptions};
 
 type CfRef = *const c_void;
 
@@ -75,6 +78,7 @@ unsafe extern "C" {
 unsafe extern "C" {
     static kCGColorSpaceSRGB: CfRef;
     fn CGColorSpaceCreateWithName(name: CfRef) -> CfRef;
+    fn CGColorCreate(space: CfRef, components: *const f64) -> CfRef;
     fn CGBitmapContextCreate(
         data: *mut c_void,
         width: usize,
@@ -87,6 +91,7 @@ unsafe extern "C" {
     fn CGContextDrawImage(context: CfRef, rect: CgRect, image: CfRef);
     fn CGImageGetWidth(image: CfRef) -> usize;
     fn CGImageGetHeight(image: CfRef) -> usize;
+    fn CGEventGetIntegerValueField(event: CfRef, field: u32) -> i64;
 }
 
 /// Lo que comparten el bucle y las funciones que llama AppKit.
@@ -102,7 +107,7 @@ thread_local! {
 
 /// Anota un suceso y, si la aplicación no está ya atendiendo otro, se lo entrega.
 ///
-/// AppKit llama a la vista en medio de otras llamadas nuestras: `present` puede acabar en un cambio de tamaño. Si la
+/// AppKit llama a la vista en medio de otras llamadas nuestras: `show` puede acabar en un cambio de tamaño. Si la
 /// aplicación está ocupada, el suceso espera en la cola a que termine.
 fn deliver(event: Event) {
     let Some(state) = STATE.with(|s| s.get().cloned()) else { return };
@@ -122,9 +127,6 @@ fn drain(state: &State) {
     }
 }
 
-/// Filas de cada franja. Con una pantalla normal o Retina miden un número entero de puntos, y no se ven las juntas.
-const STRIP: usize = 128;
-
 /// Cómo van los colores en una imagen: rojo, verde, azul y opacidad, ya multiplicados por ella.
 const PREMULTIPLIED_LAST: u32 = 1;
 
@@ -142,21 +144,16 @@ pub struct Window {
     app: Id,
     window: Owned,
     view: Owned,
-    layer: Owned,
-    /// La imagen va en franjas, cada una en una capa: así, cuando cambia un trozo, no hay que volver a entregarla entera.
-    strips: RefCell<Vec<Strip>>,
-    /// Las capas de los vídeos, con lo que enseña cada una.
-    films: RefCell<Vec<(Owned, Option<Film>)>>,
-    /// El alto de la imagen cuando se colocaron.
-    film_height: Cell<usize>,
-    /// Las medidas de la imagen que se está viendo, en píxeles, y los píxeles que hay por punto.
-    shown: Cell<(usize, usize, f64)>,
-    _delegate: Owned,
+    layers: RefCell<Layers>,
+    delegate: Owned,
     cursor: Cell<Cursor>,
     closed: Cell<bool>,
     /// Dónde está el cursor de texto, para que la lista de candidatos del sistema de entrada salga a su lado.
     caret: Cell<CgRect>,
     composing: Cell<bool>,
+    is_screen_off: Cell<bool>,
+    /// Lo último que se contó con [`Event::Covered`].
+    was_covered: Cell<bool>,
 }
 
 /// Despierta el bucle de la ventana desde cualquier hilo: llega un [`Event::Woken`].
@@ -205,6 +202,43 @@ fn modifiers(flags: usize) -> Modifiers {
     }
 }
 
+/// Los puntos de cada línea de una rueda de las que van a saltos, como en Chromium.
+const NOTCH: f64 = 40.0;
+
+/// Las muescas de un suceso de una rueda, a lo ancho y a lo alto, tal como han salido de ella.
+///
+/// # Safety
+///
+/// `event` tiene que ser un `NSEvent` de la rueda.
+unsafe fn notches_of(event: Id) -> (f64, f64) {
+    /// `kCGScrollWheelEventDeltaAxis1`, a lo alto, y `kCGScrollWheelEventDeltaAxis2`, a lo ancho.
+    const DOWN: u32 = 11;
+    const ACROSS: u32 = 12;
+    // SAFETY: firmas de NSEvent y de CGEvent.h. El suceso sigue siendo del `NSEvent`.
+    unsafe {
+        let raw = msg![event, c"CGEvent"; CfRef];
+        let read = |field| if raw.is_null() { 0 } else { CGEventGetIntegerValueField(raw, field) };
+        (read(ACROSS) as f64, read(DOWN) as f64)
+    }
+}
+
+/// En qué momento de un gesto está un suceso de la rueda, por sus dos `NSEventPhase`: la de los dedos y la de la inercia.
+fn swipe(fingers: usize, coasting: usize) -> Swipe {
+    const BEGAN: usize = 1;
+    const ENDED: usize = 1 << 3;
+    const CANCELLED: usize = 1 << 4;
+    const MAY_BEGIN: usize = 1 << 5;
+    let is_over = |phase: usize| phase & (ENDED | CANCELLED) != 0;
+    match (fingers, coasting) {
+        (0, 0) => Swipe::Notch,
+        (0, coasting) if is_over(coasting) => Swipe::Rest,
+        (0, _) => Swipe::Coast,
+        (fingers, _) if is_over(fingers) => Swipe::End,
+        (fingers, _) if fingers & (BEGAN | MAY_BEGIN) != 0 => Swipe::Begin,
+        _ => Swipe::Move,
+    }
+}
+
 /// Abre la ventana y atiende sucesos hasta que se cierre.
 ///
 /// # Errors
@@ -221,6 +255,12 @@ pub fn run(options: WindowOptions, app: impl App + 'static) -> Result<(), Error>
     let window = autorelease_pool(|| Window::open(&options));
     let state = Rc::new(State { window, app: RefCell::new(Box::new(app)), queue: RefCell::default() });
     let _ = STATE.with(|s| s.set(state.clone()));
+    // Si se abre con la pantalla bloqueada no ha cambiado nada, y el sistema no avisa: hay que mirarlo. Antes de un segundo puede no saberlo aún.
+    // SAFETY: es de NSObject. Lo llama este mismo hilo desde su bucle, y el sistema retiene al delegado hasta entonces.
+    unsafe {
+        msg![state.window.delegate.id(), c"performSelector:withObject:afterDelay:",
+            sel(c"windowDidChangeOcclusionState:") => Sel, NIL => Id, 1.0 => f64; ()];
+    }
     deliver(Event::Resized);
     while !state.window.closed.get() {
         autorelease_pool(|| state.step());
@@ -303,6 +343,15 @@ impl Window {
             msg![id, c"setDelegate:", delegate.id() => Id; ()];
             // Para enterarse de que se cierra la sesión del equipo, o de «Salir» en el Dock.
             msg![app, c"setDelegate:", delegate.id() => Id; ()];
+            let workspace = msg![class(c"NSWorkspace"), c"sharedWorkspace"; Id];
+            let center = msg![workspace, c"notificationCenter"; Id];
+            for (name, method) in [
+                ("NSWorkspaceScreensDidSleepNotification", c"faroScreensSlept:"),
+                ("NSWorkspaceScreensDidWakeNotification", c"faroScreensWoke:"),
+            ] {
+                msg![center, c"addObserver:selector:name:object:",
+                    delegate.id() => Id, sel(method) => Sel, ns_string(name).id() => Id, NIL => Id; ()];
+            }
             msg![id, c"center"; ()];
             msg![app, c"finishLaunching"; ()];
             msg![id, c"makeKeyAndOrderFront:", NIL => Id; ()];
@@ -311,18 +360,24 @@ impl Window {
                 app,
                 window,
                 view,
-                layer,
-                strips: RefCell::default(),
-                films: RefCell::default(),
-                shown: Cell::default(),
-                film_height: Cell::default(),
-                _delegate: delegate,
+                layers: RefCell::new(Layers::new(layer)),
+                delegate,
                 cursor: Cell::default(),
                 closed: Cell::new(false),
                 caret: Cell::default(),
                 composing: Cell::new(false),
+                is_screen_off: Cell::new(false),
+                was_covered: Cell::new(false),
             }
         }
+    }
+
+    /// No se ve nada de ella.
+    fn is_covered(&self) -> bool {
+        /// `NSWindowOcclusionStateVisible`
+        const VISIBLE: usize = 1 << 1;
+        // SAFETY: es una propiedad de NSWindow desde macOS 10.9.
+        self.is_screen_off.get() || unsafe { msg![self.window.id(), c"occlusionState"; usize] } & VISIBLE == 0
     }
 
     /// Medidas del contenido, en puntos.
@@ -339,28 +394,15 @@ impl Window {
         if scale > 0.0 { scale } else { 1.0 }
     }
 
-    /// Medidas del contenido, en píxeles: las de la imagen que hay que dar a [`present`](Self::present).
+    /// Medidas del contenido, en píxeles: las que tiene que llenar lo que se da a [`show`](Self::show).
     pub fn pixel_size(&self) -> (usize, usize) {
         let ((width, height), scale) = (self.size(), self.scale());
         ((width * scale).round() as usize, (height * scale).round() as usize)
     }
 
-    /// Muestra una imagen de esas medidas, RGBA y premultiplicada. `rows` son las filas que han cambiado desde la última vez; si la imagen mide otra
-    /// cosa, cuentan todas. `paint` las da, contadas desde arriba: se le pide cada una entera, y también alguna de las de alrededor. Los vídeos se ven por
-    /// donde la imagen sea transparente, y son siempre todos los que hay.
-    pub fn present(
-        &self,
-        (width, height): (usize, usize),
-        rows: Range<usize>,
-        films: &[Film],
-        paint: &mut crate::Painter<'_, '_>,
-    ) {
-        if width == 0 || height == 0 {
-            return;
-        }
-        let shape = (width, height, self.scale());
-        let is_new = self.shown.replace(shape) != shape;
-        let mut strips = self.strips.borrow_mut();
+    /// Enseña una escena entera. Lo que siga igual que la última vez no cuesta nada.
+    pub fn show(&self, scene: &Scene<'_>) {
+        let (height, scale) = (self.pixel_size().1, self.scale());
         autorelease_pool(|| {
             let transaction = class(c"CATransaction");
             // SAFETY: son métodos de clase de CATransaction, que se cierra más abajo en el mismo hilo.
@@ -369,42 +411,21 @@ impl Window {
                 // Sin esto, cada fotograma entraría con un fundido de un cuarto de segundo.
                 msg![transaction, c"setDisableActions:", true => bool; ()];
             }
-            if is_new {
-                self.lay_strips(&mut strips, shape);
-            }
-            for (i, strip) in strips.iter_mut().enumerate() {
-                let top = i * STRIP;
-                if is_new || (top < rows.end && rows.start < top + STRIP) {
-                    // Si no hay memoria se queda lo de antes, y ya se cambiará.
-                    strip.show((width, STRIP.min(height - top)), &mut |y, row| paint(top + y, row));
-                }
-            }
-            self.lay_films(films, height, self.scale());
+            self.layers.borrow_mut().show(scene, (height, scale));
             // SAFETY: cierra la que se ha abierto arriba.
             unsafe { msg![transaction, c"commit"; ()] };
         });
     }
 
-    /// Lo que se le ha dado al sistema para que lo enseñe: RGBA premultiplicado, con su anchura y su altura. Es para comprobar que es lo que se ha
+    /// Lo que se le ha dado al sistema para que lo enseñe, juntado aquí: RGBA, con su anchura y su altura. Es para comprobar que es lo que se ha
     /// dibujado, así que es lento.
-    pub fn picture(&self) -> Option<(Vec<u8>, usize, usize)> {
-        let (width, height, _) = self.shown.get();
-        let mut pixels = Vec::with_capacity(width * height * 4);
-        self.strips.borrow().iter().for_each(|strip| strip.read(&mut pixels));
-        if pixels.is_empty() || pixels.len() != width * height * 4 {
-            return None;
-        }
-        // Los vídeos están en la memoria del chip que los ha descodificado: por los huecos se ponen aquí.
-        for (_, film) in self.films.borrow().iter() {
-            if let Some(film) = film {
-                film.lay_under(&mut pixels, width);
-            }
-        }
-        Some((pixels, width, height))
+    pub fn picture(&self) -> (Vec<u8>, usize, usize) {
+        let (width, height) = self.pixel_size();
+        (self.layers.borrow().picture((width, height)), width, height)
     }
 
-    /// La ventana fotografiada por el sistema, con todo lo que ha juntado él: RGBA con su anchura y su altura. No hace falta permiso porque es la nuestra. `None`
-    /// si este sistema ya no sabe hacerlo.
+    /// La ventana fotografiada por el sistema, con todo lo que ha juntado él: RGBA con su anchura y su altura. No hace falta permiso porque es la
+    /// nuestra. `None` si este sistema ya no sabe hacerlo.
     pub fn photograph(&self) -> Option<(Vec<u8>, usize, usize)> {
         type Take = unsafe extern "C" fn(CgRect, u32, u32, u32) -> CfRef;
         /// Solo esa ventana.
@@ -444,81 +465,6 @@ impl Window {
                 }
             }
             is_done.then_some((pixels, width, height))
-        }
-    }
-
-    /// Pone cada vídeo en su capa, por debajo de las franjas.
-    fn lay_films(&self, films: &[Film], height: usize, scale: f64) {
-        /// Que al agrandar la ventana siga a la misma distancia de arriba, como las franjas.
-        const MIN_Y_MARGIN: u32 = 8;
-        let mut layers = self.films.borrow_mut();
-        let kept = films.len().min(layers.len());
-        for (layer, _) in layers.drain(kept..) {
-            // SAFETY: es una capa nuestra; quitarla de la de fuera solo suelta la referencia que tenía ella.
-            unsafe { msg![layer.id(), c"removeFromSuperlayer"; ()] };
-        }
-        while layers.len() < films.len() {
-            // SAFETY: `new` nos da la propiedad de la capa, y la de fuera se queda con su propia referencia.
-            unsafe {
-                let layer = Owned::from_new(msg![class(c"CALayer"), c"new"; Id]);
-                msg![layer.id(), c"setAutoresizingMask:", MIN_Y_MARGIN => u32; ()];
-                msg![layer.id(), c"setZPosition:", -1.0 => f64; ()];
-                msg![self.layer.id(), c"addSublayer:", layer.id() => Id; ()];
-                layers.push((layer, None));
-            }
-        }
-        for ((layer, shown), film) in layers.iter_mut().zip(films) {
-            let is_same_place = shown.as_ref().is_some_and(|old| old.rect == film.rect);
-            let is_same_frame = shown.as_ref().is_some_and(|old| Arc::ptr_eq(&old.frame, &film.frame));
-            let [x, y, w, h] = film.rect;
-            let origin = CgPoint { x: x / scale, y: (height as f64 - y - h) / scale };
-            let frame = CgRect { origin, size: CgSize { width: w / scale, height: h / scale } };
-            // SAFETY: son propiedades de CALayer. Lo que se pone como contenido está vivo mientras lo esté el fotograma, que se guarda aquí al lado, y la capa
-            // se queda con su propia referencia.
-            unsafe {
-                // Al cambiar el alto de la ventana también se mueve, porque las capas cuentan desde abajo.
-                if !is_same_place || self.film_height.get() != height {
-                    msg![layer.id(), c"setFrame:", frame => CgRect; ()];
-                }
-                if !is_same_frame {
-                    msg![layer.id(), c"setContents:", film.frame.layer_contents().cast_mut() => Id; ()];
-                }
-            }
-            *shown = Some(film.clone());
-        }
-        self.film_height.set(height);
-    }
-
-    /// Pone las franjas que hacen falta para una imagen, una debajo de otra.
-    fn lay_strips(&self, strips: &mut Vec<Strip>, (width, height, scale): (usize, usize, f64)) {
-        /// Que el sitio que sobre al agrandar la ventana quede por debajo.
-        const MIN_Y_MARGIN: u32 = 8;
-        let count = height.div_ceil(STRIP);
-        for strip in strips.drain(count.min(strips.len())..) {
-            // SAFETY: es una capa nuestra; quitarla de la de fuera solo suelta la referencia que tenía ella.
-            unsafe { msg![strip.layer.id(), c"removeFromSuperlayer"; ()] };
-        }
-        while strips.len() < count {
-            // SAFETY: `new` nos da la propiedad de la capa, y la de fuera se queda con su propia referencia.
-            unsafe {
-                let strip = Owned::from_new(msg![class(c"CALayer"), c"new"; Id]);
-                // Al cambiar de tamaño se ve la imagen anterior sin deformar hasta que llega la nueva.
-                msg![strip.id(), c"setContentsGravity:", ns_string("topLeft").id() => Id; ()];
-                msg![strip.id(), c"setAutoresizingMask:", MIN_Y_MARGIN => u32; ()];
-                msg![self.layer.id(), c"addSublayer:", strip.id() => Id; ()];
-                strips.push(Strip::new(strip));
-            }
-        }
-        for (i, strip) in strips.iter().enumerate() {
-            let rows = STRIP.min(height - i * STRIP);
-            // Las capas cuentan desde abajo.
-            let origin = CgPoint { x: 0.0, y: (height - i * STRIP - rows) as f64 / scale };
-            let frame = CgRect { origin, size: CgSize { width: width as f64 / scale, height: rows as f64 / scale } };
-            // SAFETY: las dos son propiedades de CALayer, con un CGRect y un CGFloat.
-            unsafe {
-                msg![strip.layer.id(), c"setFrame:", frame => CgRect; ()];
-                msg![strip.layer.id(), c"setContentsScale:", scale => f64; ()];
-            }
         }
     }
 
@@ -658,12 +604,17 @@ impl Window {
                 }
                 EVENT_SCROLL if ours && inside => {
                     let (mut dx, mut dy) = (msg![event, c"scrollingDeltaX"; f64], msg![event, c"scrollingDeltaY"; f64]);
-                    // Una rueda clásica cuenta muescas, no puntos.
-                    if !msg![event, c"hasPreciseScrollingDeltas"; bool] {
-                        (dx, dy) = (dx * 16.0, dy * 16.0);
+                    let mut notches = (dx / NOTCH, dy / NOTCH);
+                    let is_coarse = !msg![event, c"hasPreciseScrollingDeltas"; bool];
+                    if is_coarse {
+                        // Una rueda clásica no cuenta puntos, sino líneas: más cuanto más deprisa se gira. Las muescas van aparte.
+                        (dx, dy) = (dx * NOTCH, dy * NOTCH);
+                        notches = notches_of(event);
                     }
-                    if dx != 0.0 || dy != 0.0 {
-                        deliver(Event::Scroll { x, y, dx: -dx, dy: -dy, modifiers });
+                    let swipe = swipe(msg![event, c"phase"; usize], msg![event, c"momentumPhase"; usize]);
+                    if dx != 0.0 || dy != 0.0 || matches!(swipe, Swipe::Begin | Swipe::End | Swipe::Rest) {
+                        let (dx, dy, notches) = (-dx, -dy, (-notches.0, -notches.1));
+                        deliver(Event::Scroll { x, y, dx, dy, notches, is_coarse, modifiers, swipe });
                     }
                 }
                 EVENT_MAGNIFY if ours => {
@@ -794,12 +745,39 @@ pub fn release_memory() {
     unsafe { malloc_zone_pressure_relief(std::ptr::null_mut(), 0) };
 }
 
+/// Con el equipo ocupado, el sistema atiende antes a este hilo que a los demás, porque lo que hace se está viendo. O deja de hacerlo. Los hilos que abra
+/// no lo heredan.
+pub fn put_thread_first(is_first: bool) {
+    // De `libSystem`, que ya enlaza `std`.
+    unsafe extern "C" {
+        fn pthread_set_qos_class_self_np(class: u32, priority: c_int) -> c_int;
+    }
+    /// `QOS_CLASS_USER_INTERACTIVE`
+    const SEEN: u32 = 0x21;
+    /// `QOS_CLASS_DEFAULT`, con la que nacen todos.
+    const USUAL: u32 = 0x15;
+    // SAFETY: es la firma de `pthread/qos.h`. Solo cambia el hilo que llama, y si el sistema no quiere se queda como estaba.
+    unsafe { pthread_set_qos_class_self_np(if is_first { SEEN } else { USUAL }, 0) };
+}
+
 /// Verdadero si la persona ha pedido en Accesibilidad que las cosas se muevan lo menos posible.
 pub fn system_reduces_motion() -> bool {
     // SAFETY: firmas de NSWorkspace; la propiedad existe desde macOS 10.12.
     autorelease_pool(|| unsafe {
         let workspace = msg![class(c"NSWorkspace"), c"sharedWorkspace"; Id];
         msg![workspace, c"accessibilityDisplayShouldReduceMotion"; bool]
+    })
+}
+
+/// Verdadero si lo que se desplaza a saltos tiene que llegar poco a poco. Viene así de serie: se quita con
+/// `defaults write -g NSScrollAnimationEnabled -bool NO`.
+pub fn system_scrolls_gradually() -> bool {
+    // SAFETY: firmas de NSUserDefaults y NSNumber.
+    autorelease_pool(|| unsafe {
+        let (defaults, key) =
+            (msg![class(c"NSUserDefaults"), c"standardUserDefaults"; Id], ns_string("NSScrollAnimationEnabled"));
+        let choice = msg![defaults, c"objectForKey:", key.id() => Id; Id];
+        choice.is_null() || msg![choice, c"boolValue"; bool]
     })
 }
 
@@ -835,4 +813,37 @@ pub fn pick_save_path(name: &str) -> Option<PathBuf> {
         let url = msg![panel, c"URL"; Id];
         Some(PathBuf::from(from_ns_string(msg![url, c"path"; Id])))
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn las_fases_de_un_gesto_se_entienden() {
+        // Las dos de cada suceso, la de los dedos y la de la inercia, como las manda el sistema.
+        const NONE: usize = 0;
+        const BEGAN: usize = 1;
+        const STATIONARY: usize = 1 << 1;
+        const CHANGED: usize = 1 << 2;
+        const ENDED: usize = 1 << 3;
+        const CANCELLED: usize = 1 << 4;
+        const MAY_BEGIN: usize = 1 << 5;
+        let flick = [
+            ((MAY_BEGIN, NONE), Swipe::Begin),
+            ((BEGAN, NONE), Swipe::Begin),
+            ((CHANGED, NONE), Swipe::Move),
+            ((STATIONARY, NONE), Swipe::Move),
+            ((ENDED, NONE), Swipe::End),
+            ((NONE, BEGAN), Swipe::Coast),
+            ((NONE, CHANGED), Swipe::Coast),
+            ((NONE, ENDED), Swipe::Rest),
+        ];
+        for ((fingers, coasting), expected) in flick {
+            assert_eq!(swipe(fingers, coasting), expected, "{fingers:b} {coasting:b}");
+        }
+        assert_eq!(swipe(CANCELLED, NONE), Swipe::End, "se han apoyado los dedos y no se han movido");
+        assert_eq!(swipe(NONE, CANCELLED), Swipe::Rest, "un toque para la inercia");
+        assert_eq!(swipe(NONE, NONE), Swipe::Notch, "una rueda no tiene fases");
+    }
 }

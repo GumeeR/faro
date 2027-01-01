@@ -3,10 +3,13 @@
 //! `cargo run -p faro-window --example ventana -- --prueba` la abre un instante, se manda sucesos a sí misma, comprueba que
 //! llegan y se cierra.
 
-use faro_window::{App, Cursor, Event, Menu, MenuItem, Modifiers, MouseButton, Window, WindowOptions, run};
+use faro_window::{
+    App, Cursor, Event, Level, Menu, MenuItem, Modifiers, MouseButton, Pane, Scene, Window, WindowOptions, run,
+};
 use std::time::{Duration, Instant};
 
 struct Demo {
+    pane: Pane,
     test: bool,
     dirty: bool,
     seen: Vec<Event>,
@@ -34,11 +37,16 @@ impl App for Demo {
     fn idle(&mut self, window: &Window) -> Option<Instant> {
         if std::mem::take(&mut self.dirty) {
             let (w, h) = window.pixel_size();
-            window.present((w, h), 0..h, &[], &mut |y, row| {
-                let pixel = |x: usize| [(x * 255 / w) as u8, (y * 255 / h) as u8, 160, 255];
-                row.iter_mut().enumerate().for_each(|(x, p)| *p = pixel(x));
-                None
-            });
+            let mut draft = self.pane.draft((w, h), |_| true)?;
+            for part in draft.parts(64).1 {
+                for (y, row) in part.rows.zip(part.pixels.chunks_mut(part.stride)) {
+                    let pixel = |x: usize| [(x * 255 / w) as u8, (y * 255 / h) as u8, 160, 255];
+                    row.iter_mut().enumerate().for_each(|(x, p)| *p = pixel(x));
+                }
+            }
+            let shown = draft.finish(false);
+            let level = Level { shown: Some(&shown), ..Level::default() };
+            window.show(&Scene { levels: [level, Level::default()], ..Scene::default() });
             self.frames += 1;
         }
         if !self.test {
@@ -76,5 +84,5 @@ fn main() -> Result<(), faro_window::Error> {
         }],
         ..WindowOptions::default()
     };
-    run(options, Demo { test, dirty: true, seen: Vec::new(), frames: 0, start: Instant::now() })
+    run(options, Demo { pane: Pane::default(), test, dirty: true, seen: Vec::new(), frames: 0, start: Instant::now() })
 }

@@ -330,7 +330,7 @@ impl Painter<'_> {
         path.move_to(point(start));
         path.line_to(point(end.max(start + 0.001)));
         let (dash, cap) = dashes(line.style, width, length, false).unwrap_or_default();
-        let stroke = Stroke { dash, cap, ..Stroke::new(width) };
+        let stroke = Stroke { dash, cap, ..line_of(width) };
         let draw = Draw::Stroke(Arc::new(path), stroke, Paint::Color(line.color));
         self.out.add(place.space, self.cut_clip(place), draw);
     }
@@ -340,10 +340,15 @@ impl Painter<'_> {
         let mut length = 0.0;
         path.flatten(0.1, |a, b| length += (b - a).length());
         let (dash, cap) = dashes(line.style, line.width, length, is_closed).unwrap_or_default();
-        let stroke = Stroke { dash, cap, ..Stroke::new(line.width) };
+        let stroke = Stroke { dash, cap, ..line_of(line.width) };
         let draw = Draw::Stroke(Arc::new(path), stroke, Paint::Color(line.color));
         self.out.add(place.space, self.cut_clip(place), draw);
     }
+}
+
+/// Una raya que no se dobla más que en ángulo recto. Decirlo ajusta lo que se cuenta que ocupa: sus esquinas no acaban lejos de ella.
+pub(super) fn line_of(width: f32) -> Stroke {
+    Stroke { miter_limit: 2.0, ..Stroke::new(width) }
 }
 
 fn is_plain(style: BorderStyle) -> bool {

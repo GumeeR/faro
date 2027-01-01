@@ -21,6 +21,7 @@ mod online;
 mod page;
 mod pickers;
 mod player;
+mod ramp;
 mod rest;
 mod sheets;
 mod srcset;
@@ -30,7 +31,7 @@ mod workers;
 
 pub use database::Vault;
 pub use embedder::{Dialog, DialogReply, Embedder, StorageArea};
-pub use input::{Caret, Choice, Edit, Modifiers, Mouse, Popup};
+pub use input::{Caret, Choice, Edit, Glide, Modifiers, Mouse, Popup, Slope, Wheel, Wheeled};
 pub use js::{ConsoleLine, Navigation};
 pub use network::{
     Answer, Network, Offline, Order, Outcome, Policy, Purpose, Reply, Socket, SocketSink, StreamSink, mime_for,
@@ -40,4 +41,5 @@ pub use online::Online;
 pub use page::{Options, Page, STACK_SIZE};
 pub use pickers::{Calendar, Suggestion};
 pub use player::Screen;
+pub use ramp::{Ramp, Urge};
 pub use rest::{Awake, Rest};

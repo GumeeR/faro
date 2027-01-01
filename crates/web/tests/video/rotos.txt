@@ -1,0 +1,7 @@
+— imágenes estropeadas
+ninguna loadeddata 4 160 null
+ninguna ended true null true
+ninguna seeked 0.1 4
+todas loadeddata 4 160 null
+todas ended true null false
+todas seeked 0.1 4

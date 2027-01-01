@@ -4,11 +4,12 @@ use std::borrow::Cow;
 
 use crate::document::Document;
 use crate::error::DomError;
+use crate::ids::Key;
 use crate::log::Mutation;
 use crate::name::Name;
 use crate::names;
 use crate::namespace::{Namespace, QualName};
-use crate::node::{Attr, DocumentKind, Element, NodeId};
+use crate::node::{Attr, DocumentKind, NodeId};
 use crate::validate;
 
 /// Atributos. Hay dos juegos: `attr` y `set_attr` son para el código de Rust y buscan por nombre local; `get_attribute` y los demás
@@ -128,7 +129,7 @@ impl Document {
         self.edit(id, &name, |attrs| Some(attrs.remove(at).value))
     }
 
-    /// Todo cambio de un atributo acaba aquí: mantiene al día las clases y el índice de `id` y lo anota. `change` devuelve lo que valía.
+    /// Todo cambio de un atributo acaba aquí: mantiene al día las clases y los índices y lo anota. `change` devuelve lo que valía.
     fn edit(
         &mut self,
         id: NodeId,
@@ -137,18 +138,20 @@ impl Document {
     ) -> Option<String> {
         self.element(id)?;
         self.version += 1;
-        let is = |known: &Name| name.namespace == Namespace::None && name.local == *known;
-        let reindex = is(&names::ID) && self.is_indexed(id);
-        if reindex && let Some(old) = self.element(id).and_then(Element::id).map(str::to_owned) {
-            self.unindex_id(id, &old);
+        let is_plain = name.namespace == Namespace::None;
+        let key = Key::of(&name.local).filter(|_| is_plain && self.is_indexed(id));
+        if let Some(key) = key
+            && let Some(old) = self.element(id).and_then(|element| key.read(element)).map(str::to_owned)
+        {
+            self.drop_from_index(id, key, &old);
         }
         let element = self.element_mut(id)?;
         let old = change(&mut element.attrs);
-        if is(&names::CLASS) {
+        if is_plain && name.local == names::CLASS {
             element.split_classes();
         }
-        if reindex {
-            self.index_id(id);
+        if let Some(key) = key {
+            self.add_to_index(id, key);
         }
         self.record(|| Mutation::Attribute {
             element: id,

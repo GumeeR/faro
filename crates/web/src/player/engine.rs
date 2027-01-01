@@ -388,6 +388,10 @@ impl Engine<'_> {
             let is_over = images.is_flushed && images.decoder_is_empty();
             if images.ready.front().is_some_and(|frame| covers(frame) || is_over) {
                 found = images.ready.pop_front();
+            } else if is_over && images.ready.is_empty() {
+                // No ha salido bien ninguna y no quedan más: se sigue sin ella, que esperarla sería para siempre.
+                self.has_picture = true;
+                return Duration::ZERO;
             }
         }
         if let Some(frame) = found {

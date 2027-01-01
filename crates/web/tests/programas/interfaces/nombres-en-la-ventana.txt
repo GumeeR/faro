@@ -1,0 +1,13 @@
+foto IMG, retrato IMG, ficha FORM, parrafo nada, suelto P, objeto OBJECT, incrustado EMBED, ancla nada, marco [object Window],  nada, inventado nada
+true false object undefined false false
+foto nada, otra IMG
+otra nada, retrato IMG
+foto nada, retrato nada
+foto IMG, retrato IMG
+escondida nada
+suelta nada
+number
+propia [object Number]
+propia IMG
+[object HTMLCollection] 2 primero,segundo
+doble FORM

@@ -1,0 +1,28 @@
+<!doctype html><!-- ventana 640x460@2 -->
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font: 13px/1.35 Arial; background: #fff }
+  .e { position: absolute; width: 140px; height: 120px; perspective: 300px; background: #eef }
+  .e > * { width: 100%; height: 100% }
+  .liso { background: linear-gradient(90deg, #c33, #33c) }
+</style>
+<!-- Una tarjeta con letra, bordes redondos y sombra. -->
+<div class="e" style="left:30px;top:20px;width:190px;height:170px;perspective:600px;background:none">
+  <div style="padding:10px;background:#fff;border:1px solid #889;border-radius:14px;box-shadow:0 6px 18px #0006;transform:rotateY(38deg) rotateX(8deg)">
+    <b>Tarjeta con texto</b><br>La letra de una tarjeta girada tiene que poder leerse.<br><small style="font-size:10px">Y también la letra pequeña.</small></div></div>
+<!-- Muy inclinada, una tan cerca que se sale de la suya, y una imagen. -->
+<div class="e" style="left:260px;top:20px"><div class="liso" style="transform-origin:bottom;transform:rotateX(80deg)"></div></div>
+<div class="e" style="left:440px;top:20px;overflow:hidden"><div class="liso" style="transform:translateZ(120px) rotateY(50deg)"></div></div>
+<div class="e" style="left:260px;top:170px"><img src="../reemplazados/patron.png" style="display:block;transform:rotateX(-40deg) rotateZ(10deg)"></div>
+<!-- Transparente, recortada y con una mezcla dentro. -->
+<div class="e" style="left:440px;top:170px;background:repeating-linear-gradient(45deg, #fff 0 14px, #dde 14px 28px)">
+  <div style="background:#fff;border-radius:24px;opacity:.7;overflow:hidden;transform:rotateY(-40deg)">
+    <div style="height:60px;background:linear-gradient(135deg, #f33, #33f)"></div><div style="margin:-20px 0 0 20px;height:40px;background:#fc9;mix-blend-mode:multiply"></div></div></div>
+<!-- Una dentro de otra, aplastada en ella. -->
+<div class="e" style="left:30px;top:220px;width:190px;height:150px">
+  <div style="padding:15px;background:#f96;perspective:200px;transform:rotateY(35deg)"><div style="width:120px;height:80px;background:#396;transform:rotateX(45deg)"></div></div></div>
+<!-- Dentro de una caja con barra, con un desenfoque y vista por un cristal. -->
+<div class="e" style="left:260px;top:315px;overflow:hidden"><div class="liso" style="margin-top:-30px;transform:rotateX(50deg)"></div></div>
+<div class="e" style="left:440px;top:315px"><div class="liso" style="filter:blur(3px);transform:rotateY(50deg)"></div>
+  <div style="position:absolute;inset:30px 40px 30px 30px;width:auto;height:auto;backdrop-filter:invert(1)"></div></div>

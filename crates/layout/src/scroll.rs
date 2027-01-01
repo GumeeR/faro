@@ -38,8 +38,7 @@ impl ScrollOffsets {
     /// igual de nítido en todas partes, y lo que ya estaba dibujado se puede aprovechar. La posición exacta la sigue guardando este, que un trackpad
     /// avanza menos de un píxel por vez.
     pub fn on_pixels(&self, scale: f32) -> Cow<'_, ScrollOffsets> {
-        let snap = |v: Lu| Lu::from_f32_round((v.to_f32() * scale).round() / scale);
-        let place = |at: &Point<Lu>| Point::new(snap(at.x), snap(at.y));
+        let place = |at: &Point<Lu>| on_pixel(*at, scale);
         if self.offsets.iter().all(|(_, at)| place(at) == *at) {
             return Cow::Borrowed(self);
         }
@@ -57,6 +56,12 @@ impl ScrollOffsets {
         }
         stuck
     }
+}
+
+/// El desplazamiento más cercano a otro que son píxeles enteros de una pantalla con `scale` por cada píxel de la página.
+pub fn on_pixel(offset: Point<Lu>, scale: f32) -> Point<Lu> {
+    let snap = |v: Lu| Lu::from_f32_round((v.to_f32() * scale).round() / scale);
+    Point::new(snap(offset.x), snap(offset.y))
 }
 
 /// Cuánto se mueve cada caja `sticky` por la que ya se ha preguntado. Depende de las que la contienen, y al pintar o al buscar qué hay bajo el

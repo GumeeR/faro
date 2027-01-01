@@ -121,10 +121,11 @@ impl PaintSource for Contents<'_> {
         {
             // Mientras no se haya puesto en marcha se ve el póster, si lo tiene y ha llegado.
             let is_fresh = !media.player.shared().lock().has_played;
-            let poster = self.choice(node).filter(|_| is_fresh).and_then(|poster| self.images.picture(&poster.url));
+            let poster = self.choice(node).filter(|_| is_fresh);
+            let poster = poster.and_then(|poster| self.images.picture_of(node, &poster.url));
             return Some(poster.unwrap_or_else(|| Picture::Film(shown)));
         }
-        self.images.picture(&self.choice(node)?.url)
+        self.images.picture_of(node, &self.choice(node)?.url)
     }
 
     fn caption(&self, node: NodeId) -> Option<&str> {

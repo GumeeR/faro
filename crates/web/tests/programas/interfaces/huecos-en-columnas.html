@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<script src="../registro.js"></script>
+<style>
+body { margin: 0; font: 16px/20px Arial }
+.columnas { position: absolute; left: 10px; top: 10px; columns: 2; column-gap: 16px; width: 326px; height: 60px }
+.normal { position: absolute; left: 10px; top: 110px; width: 326px }
+span div { height: 20px; margin: 15px 0 }
+</style>
+<div class=columnas id=c><span id=s>uno<div id=b></div>dos</span></div>
+<div class=normal id=d><span id=t>uno<div id=e></div>dos</span></div>
+<script>
+// Un bloque que parte una línea también es parte de ella, de lado a lado de su columna.
+const show = (q) => [q.x, q.y, q.width, q.height].map((v) => Math.round(v * 10) / 10).join(',');
+for (const id of ['s', 't']) {
+  const boxes = [...document.getElementById(id).getClientRects()].slice(1, -1);
+  log(id, 'los bloques de en medio', boxes.map(show).join(' ; '));
+}
+for (const y of [15, 25, 35, 50, 65, 115, 135, 150, 170]) {
+  const row = [];
+  for (const x of [60, 150, 173, 300, 345, 480, 520]) row.push(document.elementFromPoint(x, y)?.id || '-');
+  log('a la altura', y, row.join(' '));
+}
+</script>

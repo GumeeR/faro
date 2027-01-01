@@ -5,6 +5,7 @@ use faro_base::Color;
 use crate::gradient::{Gradient, GradientShader};
 use crate::pattern::{ImageShader, Pattern};
 use crate::pixel::Pixel;
+use crate::projection::{Projected, ProjectedShader};
 use crate::vector::Matrix;
 
 /// Lo que rellena una figura, un trazo o una máscara.
@@ -19,6 +20,8 @@ pub enum Paint<'a> {
     Gradient(&'a Gradient),
     /// Una imagen.
     Pattern(Pattern<'a>),
+    /// Una imagen en perspectiva.
+    Projected(Projected<'a>),
 }
 
 impl From<Color> for Paint<'_> {
@@ -39,12 +42,19 @@ impl<'a> From<Pattern<'a>> for Paint<'a> {
     }
 }
 
+impl<'a> From<Projected<'a>> for Paint<'a> {
+    fn from(image: Projected<'a>) -> Self {
+        Paint::Projected(image)
+    }
+}
+
 /// Una pintura preparada para una transformación y una opacidad.
 #[derive(Debug)]
 pub(crate) enum Shader<'a> {
     Color(Pixel),
     Gradient(GradientShader<'a>),
     Image(Box<ImageShader<'a>>),
+    Projected(Box<ProjectedShader<'a>>),
 }
 
 impl<'a> Shader<'a> {
@@ -54,6 +64,7 @@ impl<'a> Shader<'a> {
             Paint::Color(color) => Some(Shader::Color(color.fade(opacity).to_premultiplied8())),
             Paint::Gradient(gradient) => GradientShader::new(gradient, m, opacity).map(Shader::Gradient),
             Paint::Pattern(pattern) => ImageShader::new(&pattern, m, opacity).map(|s| Shader::Image(Box::new(s))),
+            Paint::Projected(image) => ProjectedShader::new(&image, m, opacity).map(|s| Shader::Projected(Box::new(s))),
         }
     }
 
@@ -64,6 +75,7 @@ impl<'a> Shader<'a> {
             Shader::Color(color) => out.fill(*color),
             Shader::Gradient(gradient) => gradient.shade(x, y, out),
             Shader::Image(image) => image.shade(x, y, out),
+            Shader::Projected(image) => image.shade(x, y, out),
         }
     }
 }

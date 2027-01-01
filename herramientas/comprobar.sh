@@ -14,7 +14,7 @@ if [ $# -eq 0 ]; then que="--workspace"; else que=""; for c in "$@"; do [ "$c" =
 # shellcheck disable=SC2086
 (CARGO_TARGET_DIR="$base/clippy" cargo clippy -q $que --all-targets -- -D warnings >"$base/clippy.log" 2>&1; echo $? >"$base/clippy.rc") &
 # shellcheck disable=SC2086
-(CARGO_TARGET_DIR="$base/test" cargo test -q $que >"$base/test.log" 2>&1; echo $? >"$base/test.rc"
+(CARGO_TARGET_DIR="$base/test" cargo test -q --no-fail-fast $que >"$base/test.log" 2>&1; echo $? >"$base/test.rc"
  CARGO_TARGET_DIR="$base/test" RUSTDOCFLAGS="-D warnings" cargo doc -q --no-deps $que >"$base/doc.log" 2>&1; echo $? >"$base/doc.rc") &
 wait
 mal=0

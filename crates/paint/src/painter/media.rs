@@ -5,9 +5,9 @@ use std::sync::Arc;
 use faro_base::{Color, FillRule, Path, Point, Rect, Size};
 use faro_css::ComputedStyle;
 use faro_font::Direction;
-use faro_gfx::Stroke;
 use faro_layout::font_request;
 
+use super::borders::line_of;
 use super::text::Run;
 use super::{Painter, Place};
 use crate::list::{Draw, Paint, Shape};
@@ -174,7 +174,7 @@ impl Painter<'_> {
             let [a, b, d] = points.map(|(x, y)| Point::new(c.x + x, c.y + y));
             path.move_to(a);
             path.quad_to(b, d);
-            self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), Stroke::new(1.8), Paint::Color(ink)));
+            self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), line_of(1.8), Paint::Color(ink)));
         };
         if is_off {
             line([(3.0, -4.0), (7.0, 0.0), (11.0, 4.0)]);

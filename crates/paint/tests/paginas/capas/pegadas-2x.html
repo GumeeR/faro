@@ -1,0 +1,27 @@
+<!-- ventana 320x240@2 -->
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Cajas pegadas en sitios con decimales: cada borde cae en el píxel que le toca donde ha quedado</title>
+<style>
+body { margin: 0; background: #fff }
+.c { position: absolute; width: 58px; height: 52px; overflow: hidden; background: #eef }
+.p { position: sticky; background: #fc8; border: 1px solid #800; height: 22.6px }
+.p b { display: block; margin: 2.3px 3.4px; height: 9.2px; background: #48c }
+.p .p { background: #8c8; height: 12.3px }
+.p .p b { margin: 1.7px 2.6px; height: 5.5px }
+</style>
+<div class="c" style="left: 4px; top: 4px"><div style="height: 0.3px"></div><div class="p" style="top: 6px;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 66px; top: 4px"><div style="height: 3.7px"></div><div class="p" style="top: 6px;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 128px; top: 4px"><div style="height: 10.5px"></div><div class="p" style="top: 14.3px;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 190px; top: 4px"><div style="height: 12.25px"></div><div class="p" style="top: 6px;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 252px; top: 4px"><div style="height: 2.6px"></div><div class="p" style="top: 7.7px; left: 5.3px; width: 40.7px;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 4px; top: 64px"><div style="height: 0.3px"></div><div class="p" style="top: 6px;"><div class="p" style="top: 9.5px"><b></b></div></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 66px; top: 64px"><div style="height: 3.7px"></div><div class="p" style="top: 6px;"><div class="p" style="top: 9.5px"><b></b></div></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 128px; top: 64px"><div style="height: 1.5px"></div><div class="p" style="top: 4.4px;"><div class="p" style="top: 9.5px"><b></b></div></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 190px; top: 64px"><div style="height: 12.25px"></div><div class="p" style="top: 6px;"><div class="p" style="top: 9.5px"><b></b></div></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 252px; top: 64px"><div style="height: 2.6px"></div><div class="p" style="top: 7.7px; left: 5.3px; width: 40.7px;"><div class="p" style="top: 9.5px"><b></b></div></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 4px; top: 124px"><div style="height: 40.2px"></div><div class="p" style="bottom: 3.3px;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 66px; top: 124px"><div style="height: 33.7px"></div><div class="p" style="bottom: 0;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 128px; top: 124px"><div style="height: 60.5px"></div><div class="p" style="bottom: 7.2px;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 190px; top: 124px"><div style="height: 28.4px"></div><div class="p" style="bottom: 1.5px; right: 4.6px; width: 70.4px;"><b></b></div><div style="height: 90px"></div></div>
+<div class="c" style="left: 252px; top: 124px"><div style="height: 44.4px"></div><div class="p" style="bottom: 5.5px;"><div class="p" style="top: 9.5px"><b></b></div></div><div style="height: 90px"></div></div>

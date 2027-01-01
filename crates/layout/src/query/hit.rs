@@ -6,6 +6,7 @@ use faro_base::{Point, Rect};
 use faro_css::values::{PointerEvents, Visibility};
 
 use super::Spot;
+use super::descent::Descent;
 use crate::block::{goes_on, is_piece};
 use crate::scroll::ScrollOffsets;
 use crate::stacking::{Broods, LayerId, Phases, StackingTree, paint_order_children};
@@ -23,29 +24,29 @@ pub struct Hit {
 impl LayoutTree {
     /// Lo primero que se encuentra en un punto de la ventana mirando desde delante (`elementFromPoint`). `None` fuera de la ventana.
     pub fn hit_test(&self, stacking: &StackingTree, scroll: &ScrollOffsets, point: Point) -> Option<Hit> {
-        Search {
-            tree: self,
-            stacking,
-            scroll,
-            spot: Spot::pixel(point),
-            all: false,
-            drawings: false,
-            found: Vec::new(),
-        }
-        .run()
-        .first()
-        .copied()
+        self.search(stacking, scroll, point, false, false).first().copied()
     }
 
     /// Todo lo que hay en un punto, de delante hacia atrás (`elementsFromPoint`). Una misma caja no sale dos veces seguidas.
     pub fn hit_test_all(&self, stacking: &StackingTree, scroll: &ScrollOffsets, point: Point) -> Vec<Hit> {
-        Search { tree: self, stacking, scroll, spot: Spot::pixel(point), all: true, drawings: false, found: Vec::new() }
-            .run()
+        self.search(stacking, scroll, point, true, false)
     }
 
     /// Igual, con los `<svg>` aunque ellos no atrapen el ratón: puede que sí lo haga alguna de sus figuras, y eso lo sabe quien los dibuja.
     pub fn hit_test_drawings(&self, stacking: &StackingTree, scroll: &ScrollOffsets, point: Point) -> Vec<Hit> {
-        Search { tree: self, stacking, scroll, spot: Spot::pixel(point), all: true, drawings: true, found: Vec::new() }
+        self.search(stacking, scroll, point, true, true)
+    }
+
+    fn search(
+        &self,
+        stacking: &StackingTree,
+        scroll: &ScrollOffsets,
+        at: Point,
+        all: bool,
+        drawings: bool,
+    ) -> Vec<Hit> {
+        let (spot, found) = (Spot::pixel(at), Vec::new());
+        Search { tree: self, stacking, scroll, spot, descent: Descent::new(self, scroll, spot), all, drawings, found }
             .run()
     }
 
@@ -62,6 +63,8 @@ struct Search<'a> {
     scroll: &'a ScrollOffsets,
     /// El sitio de la ventana por el que se pregunta.
     spot: Spot,
+    /// Ese sitio visto desde cada capa.
+    descent: Descent<'a>,
     /// Busca todas en vez de quedarse con la primera.
     all: bool,
     /// Cuentan todos los `<svg>`.
@@ -92,6 +95,10 @@ impl Search<'_> {
                     if !self.is_in_clip_path(layer.root) {
                         continue;
                     }
+                    if self.begins_solid(layer.root) {
+                        self.solid(id, &mut pending);
+                        continue;
+                    }
                     // Lo último en entrar es lo primero en mirarse.
                     pending.push(Step::Own(id));
                     pending.extend(layer.below.iter().map(|l| Step::Layer(*l)));
@@ -100,8 +107,9 @@ impl Search<'_> {
                 }
                 Step::Content(id) => {
                     let layer = self.stacking.layer(id);
-                    let parts = layer.parts.iter().filter_map(|part| Some((*part, self.enter(*part)?)));
-                    self.content(layer.root, &parts.collect::<Vec<_>>());
+                    let parts: Vec<_> =
+                        layer.parts.iter().filter_map(|part| Some((*part, self.enter(*part)?))).collect();
+                    self.content(layer.root, &parts);
                 }
                 Step::Own(id) => {
                     let layer = self.stacking.layer(id);
@@ -119,6 +127,40 @@ impl Search<'_> {
         self.found
     }
 
+    /// Con una caja empieza un contexto 3D: lo que lleva está cada cosa a su profundidad.
+    fn begins_solid(&self, root: BoxId) -> bool {
+        let tree = self.tree;
+        tree.keeps_depth(root) && !tree.container(root).is_some_and(|around| tree.keeps_depth(around))
+    }
+
+    /// Lo que hay que mirar de un contexto 3D, con lo que queda más cerca por ese punto al final. A la misma profundidad va como siempre.
+    fn solid(&mut self, id: LayerId, pending: &mut Vec<Step>) {
+        let (stacking, tree) = (self.stacking, self.tree);
+        let mut steps: Vec<(f64, Step)> = Vec::new();
+        let mut open = vec![Step::Layer(id)];
+        while let Some(step) = open.pop() {
+            let (Step::Layer(at) | Step::Content(at) | Step::Own(at)) = step;
+            let layer = stacking.layer(at);
+            // Lo que está en una caja que aplasta lo que lleva queda a la profundidad de ella, aunque dentro haya otro contexto 3D.
+            let is_deep = tree.container(layer.root).is_some_and(|around| tree.keeps_depth(around));
+            if matches!(step, Step::Layer(_)) && tree.keeps_depth(layer.root) && (is_deep || at == id) {
+                // De lo más lejano a lo más cercano, que es como van a quedar.
+                open.extend(layer.above.iter().rev().map(|l| Step::Layer(*l)));
+                open.push(Step::Content(at));
+                open.extend(layer.below.iter().rev().map(|l| Step::Layer(*l)));
+                open.push(Step::Own(at));
+                continue;
+            }
+            let is_own = (is_deep || at == id) && !tree[layer.root].is_fragmented();
+            let plane = if is_own { Some(layer.root) } else { tree.container(layer.root) };
+            let depth = plane.and_then(|plane| self.descent.depth(plane)).filter(|depth| !depth.is_nan());
+            // Dos planos que son el mismo no dan justo el mismo número.
+            steps.push((depth.map_or(f64::NEG_INFINITY, |depth| (depth * 64.0).round() + 0.0), step));
+        }
+        steps.sort_by(|a, b| a.0.total_cmp(&b.0));
+        pending.extend(steps.into_iter().map(|(_, step)| step));
+    }
+
     fn is_done(&self) -> bool {
         !self.all && !self.found.is_empty()
     }
@@ -133,13 +175,13 @@ impl Search<'_> {
     }
 
     /// El punto en las coordenadas de la caja de una capa, si nadie lo tapa.
-    fn enter(&self, root: BoxId) -> Option<Spot> {
+    fn enter(&mut self, root: BoxId) -> Option<Spot> {
         let tree = self.tree;
         if !tree[root].is_fragmented() {
-            return tree.lower(root, self.spot, self.scroll);
+            return self.descent.to(root);
         }
         let container = tree.container(root)?;
-        let p = tree.lower(container, self.spot, self.scroll)?;
+        let p = self.descent.to(container)?;
         let p = tree.to_flow(container, self.contents(container, p)?)?;
         Some(p.moved(-tree.stuck_offset(root, self.scroll).to_f32()))
     }

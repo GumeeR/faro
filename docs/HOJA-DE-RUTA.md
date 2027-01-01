@@ -6,11 +6,10 @@ Lo que falta, ordenado por lo que más se notaría al usarlo. No hay fechas.
 |---|---|---|---|
 | 1 | Que un directo no dependa de la página | Ya se ven seguidos, pero sus datos pasan por ella: si se ocupa tres segundos, el vídeo puede pararse un instante | Media |
 | 2 | Un proceso por web, encerrado por el sistema | Que una web maliciosa no pueda tocar las demás | Muy alta |
-| 3 | Menos memoria por web despierta | YouTube ocupa un 40 % más que en un Chromium | Alta |
+| 3 | Menos memoria por web despierta | Con doce webs abiertas ocupa un 30 % más que un Brave, y más del doble si cargan sus anuncios. Lo que una web quita no se suelta hasta cerrar la pestaña | Alta |
 | 4 | Un segundo nivel de compilación de JavaScript | Las webs con muchos guiones | Muy alta |
-| 5 | Dibujar con la tarjeta gráfica | Fluidez y batería con animaciones | Alta |
-| 6 | Pantalla completa en vídeos; ver y cancelar descargas | Comodidad | Baja |
-| 7 | WebAssembly y WebGL | Juegos, mapas en 3D y editores | Muy alta |
+| 5 | Pantalla completa en vídeos; ver y cancelar descargas | Comodidad | Baja |
+| 6 | WebAssembly y WebGL | Juegos, mapas en 3D y editores | Muy alta |
 
 **Fuera de los planes:** vídeo con sistema anticopia, que exige una licencia, y saltarse las comprobaciones de los sitios que piden demostrar que no se es un robot.
 
@@ -22,5 +21,8 @@ Lo que falta, ordenado por lo que más se notaría al usarlo. No hay fechas.
 - **JavaScript a código máquina** de ARM64.
 - **Hacer menos trabajo:** estilos compartidos, recolocación por partes y dibujo solo de lo visible.
 - **Trasladar en vez de recalcular:** al desplazar una página, y en chats y listas que crecen.
+- **Desplazarse sin esperar a la página,** aunque esté ocupada, y dibujar en un hilo aparte.
+- **Seguir el ritmo de la pantalla,** sea de 60 o de 120 Hz, y dibujar en la misma memoria que enseña el sistema.
+- **Perspectiva en 3D,** con las caras ordenadas por su profundidad.
 
 El detalle está en el [registro de cambios](../CHANGELOG.md).

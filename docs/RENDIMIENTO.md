@@ -19,13 +19,20 @@ versión 0.1.0; después, con las mismas webs grabadas, ha bajado entre un 0 y u
 
 | Qué | Faro | Brave |
 |---|---|---|
-| Artículo de Wikipedia, quieto | **25 mW** | 34 mW |
+| Artículo de Wikipedia, quieto (*) | 21 mW · **193 MB** | **5 mW** · 219 MB |
+| Un repositorio de GitHub, quieto (*) | **0 mW** · **299 MB** | 1 mW · 359 MB |
+| YouTube (búsqueda), quieto (*) | 14 mW · 680 MB | **0 mW** · **615 MB** |
+| Portada de Twitch, quieta (*) | 160 mW · **915 MB** | **52 mW** · 980 MB |
 | Vídeo de 1080p a 60 fotogramas, % de un núcleo | **13 %** | 22 % |
 | Vídeo de 4K a 60 fotogramas, % de un núcleo | **12 %** | 26 % |
 | Directo de Twitch a 1080p, % de un núcleo | **47-50 %** | 69-78 % |
 | Directo de Twitch a 1080p, memoria | 1.870-1.900 MB | **1.060-1.080 MB** |
-| Doce webs abiertas, once sin mirar | **431 MB** (dormidas) | 981 MB |
-| Doce webs abiertas y despiertas | 2.068 MB | **981 MB** |
+| Doce webs abiertas, once sin mirar (*) | **320 MB** (dormidas) | 880 MB |
+| Doce webs abiertas y despiertas (*) | 1.130-2.610 MB | **880 MB** |
+
+(*) Medido después, el 31 de diciembre de 2026, los dos con ventana y una sola web abierta, salvo las doce a la vez, que en Brave fueron sin ventana. Con varias, Brave reparte lo que tienen
+en común y Faro no. Que Faro llegue a 2.610 MB depende de una de ellas, que unas veces carga decenas de anuncios y otras no; Brave los bloquea. Una página sencilla ocupa en Faro 94 MB, donde
+antes 184.
 
 **Al usar la ventana.** Cuánto gasta de un núcleo y, entre paréntesis, cuántas imágenes por segundo consigue. La pantalla da 60. Las webs son copias quietas, sin
 sus programas, que se desplazan solas.
@@ -38,6 +45,26 @@ sus programas, que se desplazan solas.
 | Desplazarse por 4.000 apartados | 87 % (48) | 31 % (60) | 28-47 % (60) |
 | Abrir y cerrar un apartado encima de 4.000 | 110 % (19) | **37 %** (60) | 64-92 % (60) |
 | Chat al que llegan mensajes | 82 % (50) | 33 % (60) | sin medir |
+
+**Desplazarse con todo en marcha.** Aquí las webs están en directo y con sus programas, y se desplazan con un gesto de sesenta pasos por segundo. Imágenes por segundo, el
+parón más largo y la energía que gasta el procesador. «Antes» es cuando desplazarse todavía esperaba a la página y cada imagen se copiaba para enseñarla.
+
+| Página | Antes | Faro | Brave |
+|---|---|---|---|
+| De prueba, tranquila | 60 · 35 ms · 175 mW | 60 · 20 ms · 35 mW | 60 · **14 mW** |
+| De prueba, con algo que no para de moverse | 60 · 18 ms · 249 mW | 60 · 19 ms · 42 mW | 60 · 38 mW |
+| De prueba, ocupada a ratos | 37 · 134 ms · 1.686 mW | **60 · 18 ms** · 1.454 mW | 60 · **1.327 mW** |
+| De prueba, parada tres segundos | 24 · 3.015 ms · 2.887 mW | **60 · 19 ms** · 2.898 mW | 60 · 3.047 mW |
+| Wikipedia | 60 · 26 ms · 377 mW | 60 · 20 ms · 136 mW | 55 · **32 mW** |
+| GitHub, hasta el final de la página | 30 ms · 332 mW | 19 ms · 63 mW | **32 mW** |
+| YouTube | 54 · 87 ms · 4.871 mW | **60 · 18 ms** · 2.528 mW | 59 · **612 mW** |
+| Twitch, mientras carga | 3 · 946 ms · 5.009 mW | 47 · 456 ms · 3.880 mW | **57** · **725 mW** |
+
+Brave dibuja con la tarjeta gráfica, que no está en esa cuenta, y Faro con el procesador. Midiendo el equipo entero con una versión anterior, que gastaba 231 mW donde ahora 136, al
+desplazar Wikipedia eran 6,3-6,7 W con Faro y 6,6 W con Brave; parado, 5,8. En YouTube la diferencia sí era grande, 11,4 W y 7,4 W: es el JavaScript de la página, que en Faro necesita el
+triple de instrucciones.
+
+Lo que se ve responde a la rueda entre 1 y 12 milésimas de segundo después, según en qué momento del refresco de la pantalla llegue, y lo mismo con la página parada.
 
 **Páginas que cambian.** Milisegundos que tarda un guion que cambia algo y mide después, muchas veces seguidas.
 
@@ -53,11 +80,11 @@ sus programas, que se desplazan solas.
 
 ### Lo que hay que saber antes de citar estos números
 
-- **Brave se midió sin ventana**, salvo al usar la ventana, y eso le ahorra trabajo. A cambio, aísla cada web en su proceso, y eso le cuesta memoria; Faro no lo hace.
+- **Brave se midió sin ventana**, salvo al usar la ventana y en lo que lleva (*), y eso le ahorra trabajo. A cambio, aísla cada web en su proceso, y eso le cuesta memoria; Faro no lo hace.
 - **La comparación de la portada de Twitch no es justa.** Cuando se midió, el directo que lleva arriba no arrancaba en Faro, así que hacía menos trabajo.
 - **El directo de Twitch** es el mismo en los dos, uno detrás de otro, en silencio y con la ventana a la vista: dos medidas de un minuto en cada uno. No cuenta lo
   que gasta el sistema en juntar las ventanas, que es parecido.
-- Una diferencia pequeña, como la de Wikipedia, cabe en el ruido de una sola medida.
+- Una diferencia pequeña, como la de Wikipedia al abrirla, cabe en el ruido de una sola medida.
 - **Las páginas que cambian están hechas para que se note el problema.** Una web normal mejora menos. Y el desplazamiento no se ha medido con un trackpad, sino con
   un guion.
 
@@ -74,6 +101,11 @@ sus programas, que se desplazan solas.
 | No escribir lo que no se ve, y entregar la ventana en `IOSurface` | Wikipedia quieta, de 139 a 25 mW; desplazándola, de 705 a 150 |
 | Sumar las letras de los bloques en vez de volver a colocarlos | Lista de mil elementos medidos uno a uno, de 1,48 s a 0,05 |
 | Copiar los píxeles que solo se han movido | Desplazar Wikipedia, de un 75 a un 35 % de un núcleo, y de 43 a 60 imágenes por segundo |
+| Desplazar en otro hilo un dibujo con margen, sin preguntar a la página | Una página parada tres segundos, de quedarse quieta a 60 imágenes por segundo; YouTube, de 40 a 61 |
+| No escribir otra vez lo que solo se ha desplazado, ni lo que se mueve donde no se ve | Desplazar GitHub, de 356 a 152 mW |
+| Dibujar en la memoria que enseña la pantalla, y una vez por refresco | Desplazar una página tranquila, de 138 a 35 mW, y 60 MB menos; GitHub, de 156 a 63 |
+| No despertar a la página por un observador si no ha cambiado nada | GitHub quieto, de 4 a 0 mW |
+| No dibujar en una ventana que no se ve | Con la pantalla bloqueada, de 15-17 a 0 mW |
 | Contar por bloques la columna de cada error de JavaScript | GitHub: 145 millones de vueltas menos al abrirlo |
 
 El porqué de cada uno está en [DISENO.md](DISENO.md#decisiones-que-afectan-a-todos). Las ideas de compartir estilos, de recolocar por partes y de trasladar lo que
@@ -100,5 +132,8 @@ se ha movido son propias, pero se apoyan en trabajos anteriores:
 ## Dónde no se gana nada
 
 - Donde hay flotantes, columnas o textos con un límite de líneas no se pueden sumar letras: se vuelve a colocar más, y a veces la página entera.
+- Una web que atiende ella misma la rueda sigue siendo la que decide, y hay que esperarla. Pasa en YouTube, y no en Wikipedia, GitHub ni Twitch.
+- Con la página quieta y algo pequeño que se mueve, Faro gasta unas tres veces más que Brave: 14 mW frente a 5 en una animación de un botón.
+- Una tarjeta con sombra que gira en 3D sin parar gasta un 15 % más que cuando se dibujaba aplastada, sin perspectiva. Una sencilla, un tercio menos.
 - Al desplazar de lado se vuelve a dibujar todo: solo se copian los píxeles que suben o bajan.
 - El código traducido ocupa sitio: unos 35 MB en YouTube y en Twitch.

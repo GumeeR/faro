@@ -1,19 +1,121 @@
 // Lo que hace la persona: el ratón, el teclado y la edición de texto. Quien enseña la página lo cuenta con los avisos `mouse`, `wheel`, `key`, `text` y `edit`.
-const G = globalThis, { fire, focus } = faro;
+const G = globalThis, { fire, focus, under, scrollFrom } = faro;
 
 const up = (e) => e.assignedSlot ?? e.parentElement ?? (faro.isShadow(e.getRootNode()) ? e.getRootNode().host : null);
 const chain = (e) => { const out = []; for (; e; e = up(e)) out.push(e); return out; };
-const isInert = (e) => { const modal = faro.modal(); return !!e.closest('[inert]') || (modal && !chain(e).includes(modal)); };
 const SHIFT = 1, CONTROL = 2, ALT = 4, META = 8;
 const flags = (m) => ({ shiftKey: !!(m & SHIFT), ctrlKey: !!(m & CONTROL), altKey: !!(m & ALT), metaKey: !!(m & META) });
 const isField = (e) => !!e && faro.isTextField(e);
 const canWrite = (e) => isField(e) && !e.readOnly && !e.matches(':disabled');
 const isEditable = (e) => faro.isElement(e) && e.isContentEditable;
 
+// ---------------------------------------------------------------------- listas de opciones a la vista
+
+// Como en Chromium: lo que va de `anchor` a `end` queda como diga `on`; fuera, con lo que había en `before` o sin nada.
+const isList = (e) => !!e && e.tagName === 'SELECT' && (e.multiple || e.size > 1);
+const lists = new WeakMap();
+const listState = (s) => lists.get(s) ?? lists.set(s, { anchor: null, end: null, on: true, before: new Set(), sent: '', typed: '', when: 0 }).get(s);
+const pickable = (o) => !o.matches(':disabled') && faro.isRendered(o);
+const marks = (s) => [...s.options].map((o) => +o.selected).join('');
+/** `input` y `change`, si lo elegido ya no es lo de antes. */
+const flush = (s) => { const st = listState(s), now = marks(s); if (now !== st.sent) { st.sent = now; faro.changed(s); } };
+const spread = (s, drops) => {
+  const st = listState(s), all = [...s.options], a = all.indexOf(st.anchor), b = all.indexOf(st.end), low = Math.min(a, b), high = Math.max(a, b);
+  all.forEach((o, i) => {
+    if (!pickable(o)) return;
+    const want = i >= low && i <= high ? st.on : !drops && st.before.has(o);
+    if (o.selected !== want) faro.setChecked(o, want);
+  });
+  if (st.end) faro.revealOption(s, st.end);
+};
+/** Elige una sola. */
+const only = (s, o) => { Object.assign(listState(s), { anchor: o, end: o, on: true, before: new Set() }); spread(s, true); };
+/** Un guion ha elegido una: se ve, y desde ella se sigue. Con varias, `option.selected` no cambia por dónde se va. */
+faro.picked = (s, o, keepsPlace) => {
+  if (!isList(s)) return;
+  if (!keepsPlace) Object.assign(listState(s), { anchor: o, end: o, on: true, before: new Set() });
+  faro.revealOption(s, o);
+};
+/** Han bajado el botón sobre una opción. Devuelve el arrastre que empieza. */
+const listDown = (s, o, m) => {
+  const st = listState(s);
+  st.sent = marks(s);
+  if (!o || !pickable(o)) return null;
+  const extends_ = s.multiple && !!(m & SHIFT), toggles = s.multiple && !extends_ && !!(m & (META | CONTROL));
+  const from = extends_ ? st.anchor ?? st.end ?? s.selectedOptions[0] ?? o : o;
+  Object.assign(st, { anchor: from, end: o, on: !(toggles && o.selected), before: new Set(toggles ? s.selectedOptions : []) });
+  spread(s, !toggles);
+  return { kind: 'list', e: s, toggles };
+};
+const listDrag = (drag, e, y) => {
+  const s = drag.e, st = listState(s);
+  let o = e.closest('option');
+  // Arrastrando por encima o por debajo se sigue de una en una.
+  if (o?.closest('select') !== s) {
+    const [, top, , height] = faro.rect(s), by = y < top ? -1 : y > top + height ? 1 : 0, all = [...s.options].filter(pickable);
+    o = by ? all[all.indexOf(st.end) + by] : null;
+  }
+  if (!o || o === st.end) return;
+  st.end = o;
+  if (!s.multiple) st.anchor = o;
+  spread(s, !drag.toggles);
+};
+/** La que se toma como actual al moverse con el teclado. */
+const current = (s) => { const st = listState(s); return s.multiple ? st.end ?? s.selectedOptions[s.selectedOptions.length - 1] : s.selectedOptions[0] ?? st.end; };
+const listKey = (s, key, m) => {
+  const isMove = ['ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(key);
+  // El espacio no desplaza la página: se busca con él.
+  if (key === ' ') return false;
+  if (key === 'Enter') { submitFrom(s); return true; }
+  if (!isMove) return undefined;
+  if (m & META) return true;
+  // Las páginas cuentan también los títulos de los grupos.
+  const rows = [...s.querySelectorAll('option, optgroup, hr')].filter(faro.isRendered), from = current(s), at = rows.indexOf(from);
+  const page = Math.max((s.size || 4) - 1, 1), isBack = key === 'ArrowUp' || key === 'PageUp' || key === 'End';
+  let i = key === 'Home' ? -1 : key === 'End' || (isBack && at < 0) ? rows.length : at, left = key.startsWith('Page') ? page : 1, next = null;
+  for (i += isBack ? -1 : 1; i >= 0 && i < rows.length; i += isBack ? -1 : 1) {
+    left--;
+    if (rows[i].tagName === 'OPTION' && !rows[i].matches(':disabled')) { next = rows[i]; if (left <= 0) break; }
+  }
+  if (!next) return true;
+  const st = listState(s);
+  st.sent = marks(s);
+  if (s.multiple && m & SHIFT) {
+    if (!st.anchor) Object.assign(st, { anchor: from ?? next, before: new Set(s.selectedOptions) });
+    Object.assign(st, { end: next, on: true });
+    spread(s, false);
+  } else only(s, next);
+  flush(s);
+  return true;
+};
+/** Escribir busca: la misma letra repetida va pasando por las que empiezan por ella. */
+const listType = (s, text) => {
+  const st = listState(s), now = performance.now();
+  st.typed = (now - st.when > 1000 ? '' : st.typed) + text.toLowerCase();
+  st.when = now;
+  const isRepeated = [...st.typed].every((c) => c === st.typed[0]), wanted = isRepeated ? st.typed[0] : st.typed;
+  const all = [...s.options], at = all.indexOf(current(s)), from = isRepeated ? at + 1 : Math.max(at, 0);
+  const found = all.map((_, i) => all[(from + i) % all.length]).find((o) => pickable(o) && o.label.trimStart().toLowerCase().startsWith(wanted));
+  if (!found) return;
+  st.sent = marks(s);
+  only(s, found);
+  flush(s);
+};
+const listAll = (s) => {
+  const all = [...s.options].filter(pickable);
+  if (!s.multiple || !all.length) return;
+  const st = listState(s);
+  st.sent = marks(s);
+  Object.assign(st, { anchor: all[0], end: all[all.length - 1], on: true, before: new Set() });
+  spread(s, true);
+  flush(s);
+};
+/** Lo desactivado de una lista no se entera de los botones del ratón. */
+const isMute = (e) => { const s = e.closest('select'); return isList(s) && (s.matches(':disabled') || e.matches(':disabled')); };
+
 // ---------------------------------------------------------------------- ratón
 
 let over = null, pressed = null, held = 0, at = [0, 0], drag = null, clicks = 0;
-const under = (x, y) => { const e = faro.hit(x, y).find((e) => !isInert(e)); return e ?? faro.modal() ?? document.documentElement; };
 const mouse = (target, name, more = {}, init) => {
   const [x, y] = at, own = { bubbles: true, cancelable: true, composed: true, view: faro.view(), clientX: x, clientY: y, screenX: x, screenY: y, buttons: held, ...init, ...more };
   const isPointer = name.startsWith('pointer') || name.endsWith('click') || name === 'contextmenu';
@@ -42,6 +144,8 @@ const down = (e, x, y, m) => {
   if (to || !label) focus(to ?? null);
   if (!to?.closest?.('[popover]')) for (const p of faro.popovers()) if (!p.contains(e) && !e.closest('[popovertarget]')) faro.togglePopover(p, false);
   if (faro.mediaMouse('down', e, x, y)) return;
+  const list = e.closest('select');
+  if (isList(list)) { if (!list.matches(':disabled')) drag = listDown(list, e.closest('option'), m); return; }
   const done = controls.down(e, x, y);
   if (done) { if (done.kind) drag = done; return; }
   if (isField(e)) {
@@ -76,7 +180,7 @@ faro.hook('mouse', (kind, x, y, button, m, count) => {
   if (kind === 'move') {
     faro.mediaMouse('move', e, x, y);
     mouse(target, 'pointermove', { button: -1 }, init); mouse(target, 'mousemove', { button: 0 }, init);
-    if (drag?.kind === 'field' && drag.e.isConnected) { faro.dragged = true; place(drag.e, faro.fieldAt(drag.e, x, y), true); } else if (drag?.kind === 'range') drag.changed = slide(drag.e, x, y) || drag.changed; else if (drag?.kind === 'text') { const spot = faro.textAt(x, y), s = G.getSelection(); if (spot && s.anchorNode && s.anchorNode.getRootNode() === spot[0].getRootNode()) s.extend(...spot); }
+    if (drag?.kind === 'field' && drag.e.isConnected) { faro.dragged = true; place(drag.e, faro.fieldAt(drag.e, x, y), true); } else if (drag?.kind === 'list' && drag.e.isConnected) listDrag(drag, e, y); else if (drag?.kind === 'range') drag.changed = slide(drag.e, x, y) || drag.changed; else if (drag?.kind === 'text') { const spot = faro.textAt(x, y), s = G.getSelection(); if (spot && s.anchorNode && s.anchorNode.getRootNode() === spot[0].getRootNode()) s.extend(...spot); }
     return false;
   }
   if (kind === 'down') {
@@ -84,7 +188,7 @@ faro.hook('mouse', (kind, x, y, button, m, count) => {
     faro.gesture();
     if (!isField(e)) controls.hide();
     if (button === 0) activate(e, true);
-    const detail = { detail: count }, isFree = mouse(target, 'pointerdown', {}, init) & mouse(target, 'mousedown', detail, init);
+    const detail = { detail: count }, isFree = mouse(target, 'pointerdown', {}, init) & (isMute(e) || mouse(target, 'mousedown', detail, init));
     if (isFree && button === 0 && e.isConnected) down(e, x, y, m);
     if (button === 2) return !mouse(e, 'contextmenu', {}, init);
     return !isFree;
@@ -92,43 +196,27 @@ faro.hook('mouse', (kind, x, y, button, m, count) => {
   held &= ~[1, 4, 2][button];
   const from = pressed; pressed = null;
   if (button === 0 && from) activate(from, false);
-  mouse(target, 'pointerup', {}, init); mouse(target, 'mouseup', { detail: count }, init);
+  mouse(target, 'pointerup', {}, init);
+  if (!isMute(target)) mouse(target, 'mouseup', { detail: count }, init);
   faro.captured = null;
   if (button === 0) faro.mediaMouse('up', e, x, y);
-  if (drag) { const d = drag; drag = null; if (d.kind === 'range' && d.changed) fire(d.e, 'change', Event, { bubbles: true }); }
+  if (drag) { const d = drag; drag = null; if (d.kind === 'range' && d.changed) fire(d.e, 'change', Event, { bubbles: true }); if (d.kind === 'list') flush(d.e); }
   const both = from?.isConnected && e.isConnected ? common(from, e) : null;
   if (!both) return false;
   // Los controles desactivados no reciben clics.
-  if (both.closest('button, input, select, textarea')?.matches(':disabled')) return false;
+  if (both.closest('button, input, select, textarea')?.matches(':disabled') || isMute(both)) return false;
   if (button !== 0) { const isFree = mouse(both, 'auxclick', { detail: count }, init), a = both.closest('a[href]'); if (isFree && button === 1 && a) faro.follow(a, { button: 1 }); return !isFree; }
   const wasFree = mouse(both, 'click', { detail: count }, init);
   if (count === 2) mouse(both, 'dblclick', { detail: 2 }, init);
   return !wasFree;
 });
 
-const scrolls = (e, axis) => { const how = getComputedStyle(e)[axis]; return how === 'auto' || how === 'scroll'; };
-/** Mueve lo primero que se pueda mover, de dentro hacia fuera. */
-const scrollFrom = (e, dx, dy) => {
-  for (const n of chain(e)) {
-    if (n === document.body || n === document.documentElement) break;
-    const x = dx && scrolls(n, 'overflowX') ? dx : 0, y = dy && (scrolls(n, 'overflowY') || n.tagName === 'TEXTAREA') ? dy : 0;
-    if (!x && !y) continue;
-    const now = faro.scrollOf(n);
-    if (faro.scrollTo(n, now[0] + x, now[1] + y)) return true;
-    if (getComputedStyle(n).overscrollBehaviorY !== 'auto' && dy) return true;
-  }
-  if (faro.modal() && !faro.modal().contains(e)) return false;
-  const now = faro.scrollOf(document);
-  return faro.scrollTo(document, now[0] + dx, now[1] + dy);
-};
-faro.hook('wheel', (x, y, dx, dy, m, isFromInside) => {
-  if (!document.documentElement) return false;
+/** La rueda. Aquí solo se cuenta: lo que se mueve se decide fuera. No hay `target` si la oye un marco de dentro. Devuelve si la han parado. */
+faro.hook('wheel', (target, x, y, dx, dy, across, down, m, cancelable) => {
   at = [x, y];
   // Lo que se propone está pegado al campo, que ahora se va a mover.
   controls.hide();
-  const e = under(x, y);
-  if (!isFromInside && !fire(e, 'wheel', WheelEvent, { bubbles: true, cancelable: true, composed: true, view: faro.view(), clientX: x, clientY: y, deltaX: dx, deltaY: dy, buttons: held, ...flags(m) })) return true;
-  return scrollFrom(e, dx, dy);
+  return target !== null && !fire(target, 'wheel', WheelEvent, { bubbles: true, cancelable, composed: true, view: faro.view(), clientX: x, clientY: y, deltaX: dx, deltaY: dy, wheelDeltaX: -120 * across, wheelDeltaY: -120 * down, buttons: held, ...flags(m) });
 });
 faro.hook('cursor', () => {
   if (!over?.isConnected) return 'default';
@@ -378,11 +466,12 @@ const act = (e, key, m) => {
   if (key === 'Tab' && !(m & (CONTROL | ALT | META))) return tab(!!(m & SHIFT));
   if (key === 'Escape') { const p = faro.popovers().at(-1), d = faro.modal(); if (p) { faro.togglePopover(p, false); return true; } if (d) { d.requestClose(); return true; } return false; }
   if (controls.key(e, key, m)) return true;
+  if (isList(e) && !e.matches(':disabled')) { const done = listKey(e, key, m); if (done !== undefined) return done; }
   if (isField(e)) { if (key === 'Enter' && e.tagName === 'INPUT') { submitFrom(e); return true; } return fieldKey(e, key, m); }
   if (isEditable(e) && rich.key(e, key, m)) return true;
-  if (m & (META | CONTROL)) { if (key === 'ArrowUp') { G.scrollTo(0, 0); return true; } if (key === 'ArrowDown') { G.scrollTo(0, 1e9); return true; } return false; }
+  if (m & (META | CONTROL)) { if (key === 'ArrowUp' || key === 'ArrowDown') { scrollFrom(e, 0, key === 'ArrowUp' ? -1e9 : 1e9); return true; } return false; }
   const arrow = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[key];
-  if (e.tagName === 'SELECT') { if (arrow) { pick(e, (i) => i + arrow); return true; } if (key === ' ' || key === 'Enter') { faro.openSelect(e); return true; } }
+  if (e.tagName === 'SELECT' && !isList(e)) { if (arrow) { pick(e, (i) => i + arrow); return true; } if (key === ' ' || key === 'Enter') { faro.openSelect(e); return true; } }
   if (e.tagName === 'INPUT' && arrow) {
     if (e.type === 'radio') { const group = faro.radioGroup(e).filter((o) => !o.matches(':disabled')), next = group[(group.indexOf(e) + arrow + group.length) % group.length]; if (next && next !== e) { focus(next, true); next.click(); } return true; }
   }
@@ -393,7 +482,7 @@ const act = (e, key, m) => {
   const [, height] = faro.viewport(), page = height * 0.875;
   const by = { ArrowDown: [0, 40], ArrowUp: [0, -40], ArrowRight: [40, 0], ArrowLeft: [-40, 0], PageDown: [0, page], PageUp: [0, -page], ' ': [0, m & SHIFT ? -page : page] }[key];
   if (by) return scrollFrom(e, ...by);
-  if (key === 'Home' || key === 'End') { G.scrollTo(G.scrollX, key === 'Home' ? 0 : 1e9); return true; }
+  if (key === 'Home' || key === 'End') { scrollFrom(e, 0, key === 'Home' ? -1e9 : 1e9); return true; }
   return false;
 };
 faro.hook('key', (kind, key, code, m, repeat) => {
@@ -426,6 +515,7 @@ faro.hook('text', (text) => {
   if (canWrite(e)) { insert(e, text); return true; }
   if (isEditable(e)) { rich.insert(e, text); return true; }
   if (controls.isDate(e)) { controls.text(e, text); return true; }
+  if (isList(e)) { if (!e.matches(':disabled')) listType(e, text); return true; }
   if (e.tagName === 'SELECT') { const found = [...e.options].find((o) => !o.disabled && o.text.toLowerCase().startsWith(text.toLowerCase())); if (found && found !== faro.selected(e)) { faro.select(e, found); faro.changed(e); } return true; }
   return false;
 });
@@ -449,7 +539,7 @@ faro.hook('edit', (command, text) => {
       return out || null;
     }
     case 'paste': if (clip('paste', text)[0]) { if (canWrite(e)) insert(e, text, 'insertFromPaste'); else if (isEditable(e)) rich.insert(e, text); } return null;
-    case 'selectAll': if (isField(e)) select(e, 0, e.value.length); else G.getSelection().selectAllChildren(isEditable(e) ? e : document.body); return null;
+    case 'selectAll': if (isList(e)) listAll(e); else if (isField(e)) select(e, 0, e.value.length); else G.getSelection().selectAllChildren(isEditable(e) ? e : document.body); return null;
     case 'undo': case 'redo': if (canWrite(e)) revert(e, command === 'redo'); return null;
     default: return null;
   }

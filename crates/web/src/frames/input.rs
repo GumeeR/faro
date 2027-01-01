@@ -3,14 +3,15 @@
 //! Cada documento solo se entera de lo que pasa dentro de él: del ratón, el de fuera ve que ha entrado en su `<iframe>` y nada más; del teclado, nada.
 
 use std::rc::Rc;
+use std::time::Duration;
 
 use faro_base::Point;
 use faro_dom::NodeId;
-use faro_js::Value;
+use faro_js::{Context, Value};
 
 use super::{Frame, Tree};
 use crate::input::{Caret, Modifiers, Mouse};
-use crate::js;
+use crate::js::{self, Hand, World};
 
 /// Un cambio de foco que hay que contar a un documento.
 pub(super) struct FocusNews {
@@ -26,9 +27,20 @@ pub(super) struct FocusNews {
 impl Tree {
     /// Llama a uno de los avisos de la parte escrita en JavaScript de un documento. Lo que devuelve es siempre algo sencillo, nunca un objeto suyo.
     pub fn tell(&self, frame: &Frame, name: &str, args: &[Value]) -> Value {
+        self.tell_with(frame, name, |_, _| args.to_vec())
+    }
+
+    /// Lo mismo, si lo que hay que contar se saca del documento.
+    pub(super) fn tell_with(
+        &self,
+        frame: &Frame,
+        name: &str,
+        args: impl FnOnce(&mut Context, &World) -> Vec<Value>,
+    ) -> Value {
         let Some(living) = frame.living.borrow().clone() else { return Value::Undefined };
         let result = self.enter(&living, |ctx, world| {
-            let result = world.run(ctx, |ctx| world.hook(ctx, name, args));
+            let args = args(ctx, world);
+            let result = world.run(ctx, |ctx| world.hook(ctx, name, &args));
             js::pump(ctx);
             result
         });
@@ -36,12 +48,14 @@ impl Tree {
     }
 
     /// El marco más interior que hay en un punto de la pestaña, y el punto en sus coordenadas.
-    fn under(&self, at: Point) -> (Rc<Frame>, Point) {
+    pub(super) fn under(&self, at: Point) -> (Rc<Frame>, Point) {
         let (mut frame, mut at) = (self.top(), at);
         loop {
             let children = frame.children.borrow().clone();
             let Some(living) = frame.living.borrow().clone().filter(|_| !children.is_empty()) else { break };
-            let first = living.world.core.borrow_mut().elements_at(at).first().copied();
+            // Lo que tapa un diálogo no se puede tocar, tampoco si es un marco.
+            let touched = living.world.core.borrow_mut().touched(at);
+            let first = touched.element.filter(|_| touched.hit.is_some());
             let child = children
                 .into_iter()
                 .find(|child| child.living.borrow().is_some() && first.is_some() && child.owner.get() == first);
@@ -118,16 +132,6 @@ impl Tree {
         }
     }
 
-    pub fn wheel(&self, at: Point, delta: Point, modifiers: Modifiers) -> bool {
-        let (frame, _) = self.under(at);
-        // Lo que un marco no aprovecha lo aprovecha el de fuera, aunque él no reciba el suceso.
-        self.lineage(&frame).iter().enumerate().any(|(i, frame)| {
-            let local = self.local(frame, at);
-            let [x, y, dx, dy] = [local.x, local.y, delta.x, delta.y].map(|v| Value::from(f64::from(v)));
-            self.tell(frame, "wheel", &[x, y, dx, dy, modifiers.bits().into(), (i > 0).into()]).to_boolean()
-        })
-    }
-
     /// El marco que recibe el teclado.
     pub fn focused_frame(&self) -> Rc<Frame> {
         self.frame(self.focused.get()).filter(|frame| frame.living.borrow().is_some()).unwrap_or_else(|| self.top())
@@ -141,6 +145,9 @@ impl Tree {
         let args = [kind.into(), key.into(), code.into(), modifiers.bits().into(), is_repeat.into()];
         let frame = self.focused_frame();
         let mut is_done = self.tell(&frame, "key", &args).to_boolean();
+        if !is_down {
+            self.lift(Hand::Key, Duration::ZERO);
+        }
         if is_down && key == "Tab" && !modifiers.control && !modifiers.alt && !modifiers.meta {
             let back = [modifiers.shift.into()];
             // Al salir por el final de un marco se sigue por el de fuera, desde su `<iframe>`.
@@ -228,7 +235,14 @@ impl Tree {
             let focused = living.world.focused.get();
             living.world.core.borrow_mut().caret(focused)?
         };
-        Some(Caret { rect: self.global_visible(&frame, caret.rect)?, ..caret })
+        let rect = self.global_visible(&frame, caret.rect)?;
+        // Quien lo mueve es la página de la pestaña, y lo de un marco va con su `<iframe>`.
+        let outermost = self.lineage(&frame).into_iter().rev().nth(1).and_then(|child| child.owner.get());
+        let scroller = match outermost {
+            Some(owner) => self.top().living.borrow().as_ref()?.world.core.borrow().carrier(owner),
+            None => caret.scroller,
+        };
+        Some(Caret { rect, scroller, ..caret })
     }
 
     /// El marco que está bajo el ratón.

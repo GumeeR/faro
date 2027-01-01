@@ -33,6 +33,7 @@
 //! Con [`StyleTree::update_moving`], alguien que implementa [`Mover`] dice qué imponen las animaciones y las transiciones a cada elemento.
 //! Cuando solo ha pasado el tiempo basta con avisar de los que se mueven ([`StyleTree::note_time`]): los demás ni se miran.
 
+mod apart;
 mod compute;
 mod element;
 pub mod hints;

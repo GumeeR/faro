@@ -336,6 +336,8 @@ select:is([multiple], [size]:not([size=""], [size="0"], [size="1"])) {
   optgroup option { padding-inline-start: 20px }
   hr { margin-block-end: 0; border: none }
   option:checked { background-color: light-dark(#cecece, #545454); color: light-dark(#101010, #ffffff) }
+  &:focus option:checked { background-color: light-dark(#b3d7ff, #3f638b); color: light-dark(#000000, #ffffff) }
+  &:disabled option:checked { color: light-dark(GrayText, #aaaaaa) }
 }
 
 /* Sin poder tocarlos. */

@@ -3,9 +3,11 @@
 #![allow(dead_code, reason = "cada batería usa una parte")]
 
 pub mod servidor;
+pub mod ventana;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
+use std::fmt::Write;
 use std::rc::Rc;
 use std::time::Duration;
 
@@ -144,4 +146,18 @@ pub fn click(page: &mut Page, x: f32, y: f32) {
     page.mouse(at, Mouse::Down { button: 0, clicks: 1 }, NONE);
     page.mouse(at, Mouse::Up { button: 0, clicks: 1 }, NONE);
     run(page, 1);
+}
+
+/// Un GIF de un píxel que cambia de color cada décima de segundo, sin parar, escrito como una dirección.
+pub fn gif() -> String {
+    let mut bytes = b"GIF89a\x01\0\x01\0\x80\0\0\xff\0\0\0\0\xff!\xff\x0bNETSCAPE2.0\x03\x01\0\0\0".to_vec();
+    for pixel in [0x44, 0x4c] {
+        bytes.extend(b"!\xf9\x04\0\x0a\0\0\0,\0\0\0\0\x01\0\x01\0\0\x02\x02");
+        bytes.extend([pixel, 1, 0]);
+    }
+    bytes.push(b';');
+    bytes.iter().fold("data:image/gif,".to_owned(), |mut out, byte| {
+        let _ = write!(out, "%{byte:02x}");
+        out
+    })
 }

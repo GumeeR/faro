@@ -22,9 +22,11 @@ mod parcel;
 mod ports;
 mod proxy;
 mod script;
+mod scrolls;
 mod style;
 mod target;
 mod tokens;
+mod wheel;
 mod workers;
 mod world;
 
@@ -38,7 +40,10 @@ pub(crate) use parcel::Parcel;
 pub(crate) use ports::Hub;
 pub(crate) use proxy::{attach_window, detach_window};
 pub(crate) use script::{Loader, pump};
+pub(crate) use scrolls::Hand;
+pub(crate) use wheel::{may_stop_at, may_stop_somewhere, stoppers};
 pub(crate) use workers::{deliver, get_ready as get_worker_ready, run_script as run_worker_script};
+pub(crate) use world::FRAME;
 pub use world::{ConsoleLine, Navigation};
 pub(crate) use world::{WebHost, World, world};
 

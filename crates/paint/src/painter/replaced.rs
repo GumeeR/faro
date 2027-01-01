@@ -5,10 +5,10 @@ use std::sync::Arc;
 use faro_base::{FillRule, Lu, Path, Point, Rect, Size};
 use faro_css::ComputedStyle;
 use faro_css::values::{Direction, ObjectFit};
-use faro_gfx::Stroke;
 use faro_layout::{BoxId, BoxKind, MarkerShape, NaturalSize, Replaced, ReplacedKind, font_request};
 
 use super::backgrounds::sampling;
+use super::borders::line_of;
 use super::boxes::Frame;
 use super::{Painter, Place};
 use crate::list::{Draw, Paint, SQUARE, Shape};
@@ -114,7 +114,7 @@ impl Painter<'_> {
             MarkerShape::Circle => {
                 // La línea va por el borde del disco: asoma medio píxel.
                 let path = Path::ellipse(bullet.center(), bullet.width / 2.0, bullet.height / 2.0);
-                self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), Stroke::new(1.0), Paint::Color(color)));
+                self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), line_of(1.0), Paint::Color(color)));
             }
             MarkerShape::Square => self.fill(place, Shape::Rect(bullet), color),
             MarkerShape::DisclosureClosed | MarkerShape::DisclosureOpen => {

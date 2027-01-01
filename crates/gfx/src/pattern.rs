@@ -230,7 +230,7 @@ pub(crate) struct ImageShader<'a> {
 }
 
 /// Píxeles que se calculan de una vez.
-const BLOCK: usize = 64;
+pub(crate) const BLOCK: usize = 64;
 
 impl<'a> ImageShader<'a> {
     /// `None` si no hay nada que pintar.
@@ -391,7 +391,7 @@ impl Layer<'_> {
 ///
 /// Se reúnen todos antes de promediarlos porque leer de sitios salteados no se puede vectorizar y promediar sí: separarlo
 /// va cuatro veces más rápido.
-struct Quads {
+pub(crate) struct Quads {
     /// Los dos de la primera fila y los dos de la segunda.
     corners: [[Pixel; BLOCK]; 4],
     /// Los pesos de la segunda columna y de la segunda fila, en 256 partes y repetidos en cada canal.
@@ -400,17 +400,30 @@ struct Quads {
 }
 
 impl Quads {
-    fn new() -> Quads {
+    pub fn new() -> Quads {
         Quads { corners: [[CLEAR; BLOCK]; 4], x: [[0; 4]; BLOCK], y: [[0; 4]; BLOCK] }
     }
 
     #[inline(always)]
-    fn set(&mut self, i: usize, corners: [Pixel; 4], x: u8, y: u8) {
+    pub fn set(&mut self, i: usize, corners: [Pixel; 4], x: u8, y: u8) {
+        self.place(i, corners);
+        self.weigh(i, x.into(), y.into());
+    }
+
+    /// Solo los vecinos.
+    #[inline(always)]
+    pub fn place(&mut self, i: usize, corners: [Pixel; 4]) {
         for (list, corner) in self.corners.iter_mut().zip(corners) {
             list[i] = corner;
         }
-        self.x[i] = [x; 4];
-        self.y[i] = [y; 4];
+    }
+
+    /// Solo los pesos, de 0 a 255.
+    #[inline(always)]
+    pub fn weigh(&mut self, i: usize, x: u32, y: u32) {
+        // Repetir un byte con un producto es una sola cuenta.
+        self.x[i] = (x * 0x0101_0101).to_ne_bytes();
+        self.y[i] = (y * 0x0101_0101).to_ne_bytes();
     }
 
     /// Reúne `n` píxeles cuyos vecinos están todos en la imagen. Es lo normal, lejos de los bordes, y así no hay que
@@ -428,7 +441,7 @@ impl Quads {
     }
 
     /// Las medias de todo el bloque. Con un número fijo de vueltas, el compilador no deja ninguna sin vectorizar.
-    fn mix(&self) -> [Pixel; BLOCK] {
+    pub fn mix(&self) -> [Pixel; BLOCK] {
         let [a, b, c, d] = self.corners.each_ref().map(|list| list.as_flattened());
         let (x, y) = (self.x.as_flattened(), self.y.as_flattened());
         let mut out = [CLEAR; BLOCK];

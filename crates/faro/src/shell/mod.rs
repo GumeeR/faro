@@ -1,12 +1,13 @@
 //! La ventana: reparte lo que hace la persona entre la interfaz y la pestaña que se ve, y junta los dibujos de las dos.
 
 mod compose;
+pub(crate) mod gestures;
 mod menu;
 mod naps;
 mod orders;
 mod popups;
+mod reports;
 
-use std::ops::Range;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
@@ -18,19 +19,20 @@ use faro_js::ConsoleLevel;
 use faro_url::Url;
 use faro_web::{Caret, Dialog, DialogReply, Edit, Modifiers, Mouse, Popup};
 use faro_window::{
-    App, Cursor, Event, Film, Key, KeyEvent, Menu, MenuItem, MouseButton, Waker, Window, WindowOptions, clipboard_text,
-    pick_files, pick_save_path, set_clipboard_text, system_is_dark, system_reduces_motion,
+    App, Cursor, Event, Film, Key, KeyEvent, Menu, MenuItem, MouseButton, Shown, Waker, Window, WindowOptions,
+    clipboard_text, pick_files, pick_save_path, set_clipboard_text,
 };
 
 use crate::interface::{self, Arg};
 use crate::profile::{Profile, default_dir};
-use crate::rehearsal::{Rehearsal, Step};
+use crate::rehearsal::{Notebook, Rehearsal, Step};
 use crate::tab::{
-    Command, Floating, Line, Nap, Question, Reply, Report, Reporter, Shared, Sheet, Start, State, View, may_follow,
-    spawn,
+    Command, Floating, Frame, Line, Nap, Question, Reply, Report, Reporter, Shared, Start, State, Taste, View,
+    may_follow, spawn,
 };
 use crate::text::{FIELD, address, clip};
 use crate::{Arguments, pages};
+use gestures::{Gestures, Step as Turn};
 use menu::*;
 
 /// Lo que ocupan las pestañas y la barra, en puntos. Es la altura de `header` en la interfaz.
@@ -48,13 +50,8 @@ const SAVE: Duration = Duration::from_secs(5);
 
 /// Lo que se atiende de las páginas antes de volver a mirar qué hace la persona.
 const MAX_HEARD: usize = 500;
-/// Letras de una dirección, y del resultado de la consola, que se le dan a la interfaz.
+/// Letras de una dirección que se le dan a la interfaz.
 const MAX_SHOWN: usize = 4000;
-const MAX_RESULT: usize = 20_000;
-/// Veces que se vuelve a abrir la interfaz si falla. Si falla siempre, insistir no arregla nada.
-const MAX_REVIVALS: u32 = 20;
-/// Filas del árbol del inspector.
-const MAX_ROWS: usize = 5000;
 
 /// El número de la interfaz entre los que cuentan cosas. El de las pestañas empieza en uno.
 const INTERFACE: u64 = 0;
@@ -70,12 +67,13 @@ enum Part {
 struct Side {
     id: u64,
     line: Line,
-    frame: Option<Sheet>,
+    frame: Option<Shown>,
     /// Los vídeos que se ven por los huecos de la página.
     films: Vec<Floating>,
     caret: Option<Caret>,
-    /// Qué parte de la página se ve, si no cabe entera.
+    /// Qué parte de la página se ve, si no cabe entera, y lo que se ha bajado en ella.
     part: Option<(f32, f32)>,
+    depth: f32,
     cursor: String,
     state: State,
     link: Option<String>,
@@ -97,6 +95,7 @@ impl Side {
             films: Vec::new(),
             caret: None,
             part: None,
+            depth: 0.0,
             cursor: String::new(),
             state: State { is_loading: true, zoom: 1.0, ..State::default() },
             link: None,
@@ -122,11 +121,10 @@ struct Browser {
     last_id: u64,
     inbox: Receiver<(u64, Report)>,
     outbox: Sender<(u64, Report)>,
-    has_new_films: bool,
-    /// Hay que volver a juntar toda la ventana.
+    /// Hay algo nuevo que enseñar.
     is_dirty: bool,
-    /// O solo estas filas de píxeles.
-    changed: Range<usize>,
+    /// Las filas de píxeles que se han vuelto a dibujar desde la última vez. Es para medir.
+    changed: usize,
     /// La interfaz tiene algo abierto por encima, y todo es para ella.
     is_modal: bool,
     /// Quién tenía el teclado antes.
@@ -134,13 +132,15 @@ struct Browser {
     has_tools: bool,
     focus: Part,
     is_focused: bool,
+    /// La ventana no se ve.
+    is_covered: bool,
     /// Sobre quién está el ratón, y quién tiene un botón pulsado.
     over: Part,
     held: Option<(Part, u32, MouseButton)>,
+    gestures: Gestures,
     /// Hasta dónde llegan las pestañas; más allá, la barra arrastra la ventana.
     strip_end: f64,
-    is_dark: bool,
-    is_calm: bool,
+    taste: Taste,
     blink: Instant,
     is_caret_on: bool,
     last_save: Instant,
@@ -162,6 +162,7 @@ struct Browser {
     /// Veces que se ha tenido que volver a abrir.
     revivals: u32,
     rehearsal: Option<Rehearsal>,
+    notebook: Option<Notebook>,
 }
 
 /// Abre el navegador, y vuelve al cerrar su ventana.
@@ -171,8 +172,7 @@ pub(crate) fn run(args: Arguments) -> Result<(), String> {
     // Lo que había al cerrarse de golpe está en la página de inicio, y también se puede reabrir como lo cerrado a mano.
     let closed = shared.profile().interrupted.iter().rev().map(|(url, _)| url.clone()).collect();
     let (outbox, inbox) = channel();
-    let is_dark = args.is_dark || system_is_dark();
-    let now = Instant::now();
+    let (now, taste) = (Instant::now(), Taste::read(args.is_dark));
     let rehearsal = args.rehearsal.as_deref().map(Rehearsal::open).transpose()?;
     let browser = Browser {
         shared,
@@ -183,19 +183,19 @@ pub(crate) fn run(args: Arguments) -> Result<(), String> {
         last_id: INTERFACE,
         inbox,
         outbox,
-        has_new_films: false,
         is_dirty: true,
-        changed: 0..0,
+        changed: 0,
         is_modal: false,
         before_modal: None,
         has_tools: false,
         focus: Part::Interface,
         is_focused: true,
+        is_covered: false,
         over: Part::Page,
         held: None,
+        gestures: Gestures::default(),
         strip_end: f64::MAX,
-        is_dark,
-        is_calm: system_reduces_motion(),
+        taste,
         blink: now,
         is_caret_on: true,
         last_save: now,
@@ -210,6 +210,7 @@ pub(crate) fn run(args: Arguments) -> Result<(), String> {
         is_ready: false,
         revivals: 0,
         rehearsal,
+        notebook: None,
     };
     let options = WindowOptions {
         title: "Faro".to_owned(),
@@ -229,12 +230,17 @@ impl App for Browser {
             Event::CloseRequested => self.quit(window),
             Event::Focused(is_focused) => {
                 (self.is_focused, self.is_dirty) = (is_focused, true);
-                let is_dark = self.args.is_dark || system_is_dark();
-                let is_calm = system_reduces_motion();
-                if (is_dark, is_calm) != (self.is_dark, self.is_calm) {
-                    (self.is_dark, self.is_calm) = (is_dark, is_calm);
-                    self.call("faroUI.dark", &[Arg::Flag(is_dark)]);
+                let taste = Taste::read(self.args.is_dark);
+                if taste != self.taste {
+                    self.taste = taste;
+                    self.call("faroUI.dark", &[Arg::Flag(taste.is_dark)]);
                     self.resize(window);
+                }
+            }
+            // En un ensayo lo dice el guion, que tiene que salir igual con la pantalla bloqueada.
+            Event::Covered(is_covered) => {
+                if self.rehearsal.is_none() {
+                    self.cover(is_covered);
                 }
             }
             Event::MouseMoved { x, y, modifiers } => {
@@ -251,10 +257,17 @@ impl App for Browser {
                 self.mouse(part, x, y, Mouse::Up { button: number(button), clicks }, modifiers);
                 self.over(x, y, modifiers);
             }
-            Event::Scroll { x, y, dx, dy, modifiers } => {
+            Event::Scroll { x, y, dx, dy, notches, is_coarse, modifiers, swipe } => {
                 self.over(x, y, modifiers);
-                let command = Command::Wheel(self.place(self.over, x, y), point(dx, dy), convert(modifiers));
-                self.send(self.over, command);
+                self.turn_wheel(&Turn {
+                    at: point(x, y),
+                    delta: point(dx, dy),
+                    notches: point(notches.0, notches.1),
+                    is_smooth: is_coarse && self.taste.is_gradual,
+                    modifiers: convert(modifiers),
+                    swipe,
+                    time: Instant::now(),
+                });
             }
             Event::Magnify { amount, .. } => self.zoom(|zoom| zoom * (1.0 + amount as f32)),
             Event::KeyDown(key) => self.key(window, true, &key),
@@ -294,12 +307,13 @@ impl App for Browser {
             self.shared.save();
             self.keep_session();
         }
-        let has_caret = self.is_focused && self.side(self.focus).is_some_and(|side| side.caret.is_some());
+        let has_caret =
+            self.is_focused && !self.is_covered && self.side(self.focus).is_some_and(|side| side.caret.is_some());
         let turns = now.saturating_duration_since(self.blink).as_millis() / BLINK.as_millis();
         let is_on = turns.is_multiple_of(2);
         if has_caret && is_on != self.is_caret_on {
             self.is_caret_on = is_on;
-            self.touch_caret();
+            self.is_dirty = true;
         }
         self.refresh(window);
         let next = self.blink + BLINK * (turns as u32 + 1);
@@ -399,14 +413,22 @@ impl Browser {
         View {
             size: Size::new(width as f32, height.max(1.0) as f32),
             scale,
-            is_dark: self.is_dark,
-            is_calm: self.is_calm,
+            taste: self.taste,
+            is_covered: self.is_covered,
         }
+    }
+
+    /// La ventana ha dejado de verse o ha vuelto: nadie trabaja para una pantalla que no se mira.
+    fn cover(&mut self, is_covered: bool) {
+        (self.is_covered, self.is_dirty) = (is_covered, true);
+        self.send(Part::Interface, Command::Cover(is_covered));
+        self.tabs.iter().for_each(|tab| tab.tell(Command::Cover(is_covered)));
     }
 
     fn resize(&mut self, window: &Window) {
         (self.is_dirty, self.scale) = (true, window.scale());
         if self.interface.is_none() {
+            self.shared.pace.follow(window);
             let view = self.view(window, Part::Interface);
             let reporter = self.reporter(window, INTERFACE);
             let line = spawn(Start::At(interface::url()), view, true, self.shared.clone(), reporter);
@@ -429,22 +451,39 @@ impl Browser {
     fn rehearse(&mut self, window: &Window) {
         while let Some(step) = self.rehearsal.as_mut().and_then(Rehearsal::next) {
             match step {
-                Step::Event(event) => self.event(window, event),
+                Step::Event(event) => {
+                    if let Some(notebook) = &mut self.notebook {
+                        notebook.event(&event);
+                    }
+                    self.event(window, event);
+                }
+                Step::Note(path) => match Notebook::open(&path) {
+                    Ok(notebook) => self.notebook = Some(notebook),
+                    Err(error) => eprintln!("faro: no se puede escribir en {path}: {error}"),
+                },
                 Step::Photo(path) => {
+                    // Los vídeos siguen mientras se juntan las dos.
+                    let films = self.films();
                     self.refresh(window);
                     // Lo que enseña el sistema, y no lo que se le ha dado: así también se ve si se ha perdido algo por el camino.
-                    let Some((pixels, width, height)) = window.picture() else { continue };
-                    let mut expected = self.composed(window);
-                    self.films().iter().for_each(|film| film.lay_under(&mut expected, width));
-                    if pixels != expected {
+                    let (pixels, width, height) = window.picture();
+                    if pixels != self.composed(window, &films) {
                         eprintln!("faro: la ventana no enseña lo que se ha dibujado");
                     }
                     save_photo(&path, (pixels, width, height));
+                }
+                Step::Capture(path) => {
+                    if let Some(Err(error)) =
+                        self.page_picture().map(|image| std::fs::write(&path, faro_image::png::encode(&image)))
+                    {
+                        eprintln!("faro: no se puede guardar {path}: {error}");
+                    }
                 }
                 Step::Portrait(path) => match window.photograph() {
                     Some(photo) => save_photo(&path, photo),
                     None => eprintln!("faro: el sistema no deja fotografiar la ventana"),
                 },
+                Step::Cover(is_covered) => self.cover(is_covered),
                 Step::Sleep => {
                     let hidden = self.tabs.iter().filter(|tab| tab.id != self.active).map(|tab| tab.id);
                     for id in hidden.collect::<Vec<_>>() {
@@ -452,7 +491,7 @@ impl Browser {
                     }
                 }
                 Step::Close => {
-                    self.rehearsal = None;
+                    (self.rehearsal, self.notebook) = (None, None);
                     self.quit(window);
                 }
             }
@@ -610,11 +649,9 @@ impl Browser {
         if self.is_modal || y < TOP {
             return Part::Interface;
         }
-        let frame = self.interface.as_ref().and_then(|side| side.frame.as_ref()).map(|sheet| &sheet.surface);
-        let is_covered = frame.is_some_and(|frame| {
-            let scale = self.scale;
-            frame.pixel((x * scale) as u32, (y * scale) as u32).is_some_and(|pixel| pixel[3] > 128)
-        });
+        let frame = self.interface.as_ref().and_then(|side| side.frame.as_ref());
+        let at = |v: f64| (v * self.scale) as usize;
+        let is_covered = frame.is_some_and(|frame| frame.pixel(at(x), at(y))[3] > 128);
         if is_covered { Part::Interface } else { Part::Page }
     }
 
@@ -704,204 +741,6 @@ impl Browser {
             self.send(Part::Page, Command::Stop);
         }
         self.send(self.focus, Command::Key(is_down, key, event.code, convert(event.modifiers), event.repeat));
-    }
-
-    // ------------------------------------------------------------------ lo que cuentan las páginas
-
-    fn hear(&mut self, window: &Window, id: u64, report: Report) {
-        let is_active = id == self.active;
-        // Una descarga termina aunque se haya cerrado la pestaña desde la que se pidió.
-        if let Report::Download(name, body) = &report {
-            return self.download(name, body);
-        }
-        let Some(side) = self.side_mut(id) else { return };
-        match report {
-            // Venía de camino cuando se cambió de pestaña. Guardar el de cada una que no se ve son quince megas por pestaña.
-            Report::Frame(..) if !is_active && id != INTERFACE => side.tell(Command::Presented(Sheet::blank())),
-            Report::Films(films) => {
-                side.films = films;
-                self.has_new_films |= is_active;
-            }
-            Report::Film => self.has_new_films |= is_active,
-            Report::Frame(sheet, changed, caret, part, films) => {
-                self.has_new_films |= is_active && side.films != films;
-                let Some(side) = self.side_mut(id) else { return };
-                side.films = films;
-                let size = |sheet: &Sheet| (sheet.surface.width(), sheet.surface.height());
-                let is_other = (side.caret, side.part) != (caret, part)
-                    || side.frame.as_ref().is_none_or(|old| size(old) != size(&sheet));
-                (side.caret, side.part) = (caret, part);
-                let old = side.frame.replace(sheet);
-                side.tell(Command::Presented(old.unwrap_or_else(Sheet::blank)));
-                self.is_dirty |= is_other;
-                if let Some(area) = changed {
-                    let top = if id == INTERFACE { 0 } else { self.top_row() };
-                    self.touch(top + area.y as usize..top + area.bottom() as usize);
-                }
-                if let Some(Caret { rect, .. }) = caret {
-                    let top = if id == INTERFACE { 0.0 } else { TOP };
-                    window.set_caret(f64::from(rect.x), f64::from(rect.y) + top, f64::from(rect.height));
-                }
-            }
-            Report::State(state) => {
-                let zoom = side.state.zoom;
-                side.state = State { zoom, ..state };
-                self.show_tabs();
-                if is_active {
-                    self.show_state();
-                    window.set_title(if self.title.is_empty() { "Faro" } else { &self.title });
-                }
-            }
-            Report::Cursor(cursor) => {
-                side.cursor = cursor;
-                self.point(window);
-            }
-            Report::Hovered(link, image) => {
-                (side.link, side.image) = (link.clone(), image);
-                if is_active {
-                    self.call("faroUI.showStatus", &[Arg::Text(&clip(&link.unwrap_or_default(), MAX_SHOWN))]);
-                }
-            }
-            // Una pestaña que no se ve abriría sus listas, o la ventana de elegir archivos, encima de otra página.
-            Report::Popup(popup) => {
-                if is_active {
-                    self.popup(id, popup);
-                }
-            }
-            Report::NewTab(url, is_front) => self.open(window, url, is_front && is_active, true),
-            Report::Blocked(url) => {
-                if is_active {
-                    let host = self.tab().map(|tab| crate::text::shown_host(&tab.state.url)).unwrap_or_default();
-                    let who = if host.is_empty() { "Esta página" } else { &host };
-                    let text = format!("{who} quería abrir otra pestaña");
-                    self.call("faroUI.showNotice", &[Arg::Text(&text), Arg::Text(&url.href())]);
-                }
-            }
-            Report::Dialog(dialog, reply) => {
-                let is_first = !self.dialogs.iter().any(|(owner, ..)| *owner == id);
-                self.dialogs.push((id, dialog, reply));
-                if is_active && is_first {
-                    self.focus(Part::Interface);
-                    self.ask_next();
-                }
-            }
-            Report::Console(level, text) => {
-                if is_active {
-                    let level = match level {
-                        ConsoleLevel::Error => "error",
-                        ConsoleLevel::Warn => "warn",
-                        _ => "",
-                    };
-                    self.call("faroUI.line", &[Arg::Text(level), Arg::Text(&text)]);
-                }
-            }
-            Report::Evaluated(result) => {
-                let (level, text) = match &result {
-                    Ok(text) => ("", text),
-                    Err(text) => ("error", text),
-                };
-                self.call("faroUI.line", &[Arg::Text(level), Arg::Text(&clip(text, MAX_RESULT))]);
-            }
-            Report::Document(text) => {
-                let rows = interface::orders(&text).take(MAX_ROWS).map(interface::list).collect::<Vec<_>>().join(",");
-                self.call("faroUI.showTree", &[Arg::Code(format!("[{rows}]"))]);
-            }
-            Report::Copied(text) => set_clipboard_text(&text),
-            Report::Found(which, count) => {
-                self.call("faroUI.found", &[Arg::Number(which as f64), Arg::Number(count as f64)]);
-            }
-            Report::Download(..) => {}
-            // Solo manda la interfaz.
-            Report::Orders(_) if id != INTERFACE => {}
-            Report::Orders(text) => {
-                for order in interface::orders(&text) {
-                    self.ask(window, &order);
-                }
-            }
-            Report::ContextMenu(at) => {
-                if is_active {
-                    self.context_menu(at);
-                }
-            }
-            Report::Asleep(nap) => {
-                side.nap = Some(nap);
-                self.has_left = true;
-                // Se ha vuelto a mirar justo cuando se dormía.
-                if is_active {
-                    self.wake(window, id);
-                }
-                self.show_tabs();
-            }
-            Report::Crashed(url) => {
-                eprintln!("faro: el motor ha fallado con {url}");
-                self.revive(window, id, &url);
-            }
-        }
-    }
-
-    /// Pone una pestaña vacía en el sitio de una que ha fallado.
-    fn revive(&mut self, window: &Window, id: u64, url: &str) {
-        let reporter = self.reporter(window, id);
-        if id == INTERFACE {
-            // Sin ella no hay ventana que valga. Al terminar de cargar pide que se le cuente todo.
-            self.revivals += 1;
-            if self.revivals <= MAX_REVIVALS {
-                (self.is_ready, self.is_modal, self.before_modal, self.select) = (false, false, None, None);
-                let view = self.view(window, Part::Interface);
-                self.interface =
-                    Some(Side::new(id, spawn(Start::At(interface::url()), view, true, self.shared.clone(), reporter)));
-            }
-            return;
-        }
-        self.dialogs.retain(|(owner, ..)| *owner != id);
-        if id == self.active {
-            self.call("faroUI.clear", &[]);
-        }
-        let view = self.view(window, Part::Page);
-        let line = spawn(Start::At(pages::crash(url)), view, id == self.active, self.shared.clone(), reporter);
-        if let Some(side) = self.side_mut(id) {
-            *side = Side::new(id, line);
-        }
-    }
-
-    fn context_menu(&self, at: Point) {
-        let Some(tab) = self.tab() else { return };
-        let item = |id: String, text: &str, is_off: bool| {
-            format!("{{id:{},text:{},off:{is_off}}}", crate::text::quote(&id), crate::text::quote(text))
-        };
-        let with = |order: &str, value: &str| format!("{order}{FIELD}{value}");
-        let mut items = Vec::new();
-        // Lo mismo que se podría abrir pulsándolo.
-        let from = Url::parse(&tab.state.url).ok();
-        let is_good = |to: &&String| {
-            from.as_ref().zip(Url::parse(to).ok()).is_some_and(|(from, to)| may_follow(from, &to, false))
-        };
-        if let Some(link) = tab.link.as_ref().filter(is_good) {
-            items.push(item(with("openbehind", link), "Abrir el enlace en otra pestaña", false));
-            items.push(item(with("copytext", link), "Copiar la dirección del enlace", false));
-            items.push("null".to_owned());
-        }
-        if let Some(image) = tab.image.as_ref().filter(is_good) {
-            items.push(item(with("openbehind", image), "Abrir la imagen en otra pestaña", false));
-            items.push(item(with("copytext", image), "Copiar la dirección de la imagen", false));
-            items.push("null".to_owned());
-        }
-        items.push(item("copy".to_owned(), "Copiar", false));
-        items.push("null".to_owned());
-        items.push(item(with("go", "-1"), "Atrás", !tab.state.can_go_back));
-        items.push(item(with("go", "1"), "Adelante", !tab.state.can_go_forward));
-        items.push(item("reload".to_owned(), "Recargar", false));
-        items.push("null".to_owned());
-        let host = crate::text::shown_host(&tab.state.url);
-        if !host.is_empty() {
-            let text = if self.is_sleepless(&tab.state.url) { "Dejar que se duerma" } else { "No dormir nunca" };
-            items.push(item(with("sleepless", &host), &format!("{text} {host}"), false));
-        }
-        items.push(item("source".to_owned(), "Ver el código fuente", false));
-        items.push(item("tools".to_owned(), "Inspector", false));
-        let list = format!("[{}]", items.join(","));
-        let (x, y) = (Arg::Number(f64::from(at.x)), Arg::Number(f64::from(at.y) + TOP));
-        self.call("faroUI.context", &[Arg::Code(list), x, y]);
     }
 }
 

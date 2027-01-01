@@ -9,7 +9,7 @@ use faro_css::values::{BorderStyle, OutlineStyle};
 use faro_gfx::{LineJoin, Stroke};
 use faro_layout::{BoxId, LineItem};
 
-use super::borders::Side;
+use super::borders::{Side, line_of};
 use super::boxes::{Frame, radii};
 use super::{Painter, Place};
 use crate::list::{Draw, Paint, Radii, SQUARE};
@@ -136,7 +136,7 @@ impl Painter<'_> {
         // Varios trozos: una sola línea por el borde de todos juntos.
         let grown: Vec<Rect> = rects.iter().map(|r| r.outset(Sides::all(offset + width))).collect();
         let path = union_outline(&grown, width / 2.0);
-        let stroke = Stroke { join: LineJoin::Miter, ..Stroke::new(width) };
+        let stroke = line_of(width);
         let draw = Draw::Stroke(Arc::new(path), stroke, Paint::Color(color));
         self.out.add(place.space, self.cut_clip(place), draw);
     }

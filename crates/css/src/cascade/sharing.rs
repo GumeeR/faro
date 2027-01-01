@@ -185,8 +185,8 @@ impl std::fmt::Debug for Sharing {
 
 impl Sharing {
     /// Hay que llamarlo antes de cada recorrido, con todas las reglas que le tocan a un elemento del documento que no está en ningún árbol de
-    /// sombra. Si han cambiado, lo de antes no vale.
-    pub(super) fn begin(&self, rules: &[&RuleSet], ignores_case: bool) {
+    /// sombra. Si han cambiado, lo de antes no vale, ni los linajes, y devuelve verdadero.
+    pub(super) fn begin(&self, rules: &[&RuleSet], ignores_case: bool) -> bool {
         let mut inner = self.0.borrow_mut();
         inner.last = None;
         let sources: Vec<u64> = rules.iter().map(|rules| rules.id).chain([u64::from(ignores_case)]).collect();
@@ -197,10 +197,13 @@ impl Sharing {
                 alphabet.add(selector, false);
             }
             *inner = Inner { sources, alphabet, gaps: vec![false], ..Inner::default() };
-        } else if inner.styles.len() > MANY_STYLES.max(2 * inner.in_use) {
+            return true;
+        }
+        if inner.styles.len() > MANY_STYLES.max(2 * inner.in_use) {
             inner.styles.retain(|_, known| known.style.as_ref().is_some_and(|style| Arc::strong_count(style) > 1));
             inner.in_use = inner.styles.len();
         }
+        false
     }
 
     /// Olvida los estilos: ha cambiado algo que no está en las reglas, como la ventana o una fuente.

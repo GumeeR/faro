@@ -3,12 +3,14 @@
 use faro_base::hash::HashMap;
 use std::rc::Rc;
 use std::sync::Arc;
+use std::time::Duration;
 
 use faro_base::{Point, Rect, Size};
 use faro_gfx::Surface;
-use faro_paint::{DisplayList, Film, Picture};
+use faro_paint::{DisplayList, Film, Picture, Roll};
 
-use super::{Frame, Tree};
+use super::{Frame, Living, Tree};
+use crate::core::{Core, Reach};
 use crate::js;
 
 /// Los píxeles que puede tener el dibujo de un marco. Uno más grande se dibuja con menos detalle: a 4 octetos por píxel, son 96 MB.
@@ -17,6 +19,9 @@ const MAX_PIXELS: f32 = 24.0 * 1024.0 * 1024.0;
 /// Los que pueden tener entre todos los de la pestaña. Una página puede poner muchos marcos enormes unos encima de otros.
 const MAX_ALL_PIXELS: f32 = 2.0 * MAX_PIXELS;
 
+/// Cada cuánto se vuelve a dibujar, como mucho, un marco que ha cambiado pero que todavía no se ve.
+const UNSEEN_PACE: Duration = Duration::from_secs(1);
+
 /// Un marco ya dibujado.
 pub(super) struct Shot {
     size: Size,
@@ -24,6 +29,8 @@ pub(super) struct Shot {
     list: DisplayList,
     surface: Arc<Surface>,
     films: Films,
+    /// La hora de la pestaña a la que se dibujó.
+    at: Duration,
 }
 
 /// Los vídeos que se ven por los huecos de un marco, contando como si midiera 1 × 1.
@@ -32,6 +39,14 @@ type Films = Arc<[(Arc<dyn Film>, Rect)]>;
 impl Shot {
     fn picture(&self) -> Picture {
         Picture::Page { image: self.surface.clone(), films: self.films.clone() }
+    }
+
+    fn fits(&self, size: Size, scale: f32) -> bool {
+        self.size == size && self.scale == scale
+    }
+
+    fn pixels(&self) -> f32 {
+        self.surface.width() as f32 * self.surface.height() as f32
     }
 }
 
@@ -68,45 +83,112 @@ impl Tree {
         let Some(living) = frame.living.borrow().clone() else { return false };
         let core = living.world.core.borrow();
         core.needs_update()
-            || core.images.next_change().is_some_and(|at| at <= core.images.now)
-            || frame.children.borrow().iter().any(|child| child.picture.borrow().is_some() && self.needs_paint(child))
+            || core.is_image_due()
+            || frame.children.borrow().iter().any(|child| self.is_outdated(&core, child))
+    }
+
+    /// Verdadero si el último rollo de la pestaña ya no vale.
+    pub fn needs_roll(&self) -> bool {
+        let top = self.top();
+        let Some(living) = top.living.borrow().clone() else { return false };
+        let core = living.world.core.borrow();
+        let is_close =
+            |child: &Frame| child.reach.get() == Reach::Far && is_owner(child, |node| core.is_frame_close(node));
+        core.needs_roll()
+            || top.children.borrow().iter().any(|child| is_close(child) || self.is_outdated(&core, child))
+            || core.is_asked_elsewhere(&self.asked())
+    }
+
+    /// Un marco se ve, y lo que hay dibujado de él ya no vale o no se llegó a dibujar.
+    fn is_outdated(&self, outer: &Core, child: &Frame) -> bool {
+        let is_drawn = child.picture.borrow().is_some();
+        // Si no se ha podido dibujar estando a la vista, no hay que insistir.
+        let may_change = if is_drawn { self.needs_paint(child) } else { child.reach.get() == Reach::Near };
+        may_change && is_owner(child, |node| outer.is_seen(node))
+    }
+
+    /// Un marco y los que lo contienen están a la vista.
+    pub(super) fn is_shown(&self, frame: &Frame) -> bool {
+        let Some(parent) = self.parent(frame) else { return true };
+        let Some(outer) = parent.living.borrow().clone() else { return false };
+        let is_drawn = frame.picture.borrow().is_some();
+        is_drawn && is_owner(frame, |node| outer.world.core.borrow().is_seen(node)) && self.is_shown(&parent)
     }
 
     /// Qué hay que dibujar de un documento, con sus marcos ya dibujados.
     pub fn paint(&self, frame: &Rc<Frame>) -> DisplayList {
-        let Some(living) = frame.living.borrow().clone() else { return DisplayList::empty() };
+        let Some(living) = self.shoot_children(frame, 0.0) else { return DisplayList::empty() };
+        living.world.core.borrow_mut().paint()
+    }
+
+    /// Lo que se ve de la pestaña y lo de alrededor, con `margin` de más.
+    pub fn roll(&self, margin: f32) -> Roll {
+        let Some(living) = self.shoot_children(&self.top(), margin) else { return Roll::fixed(DisplayList::empty()) };
+        let asked = self.asked();
+        living.world.core.borrow_mut().roll(margin, asked)
+    }
+
+    /// Dibuja los marcos de un documento que hacen falta para dibujarlo a él con `margin` de más, y se los da.
+    fn shoot_children(&self, frame: &Rc<Frame>, margin: f32) -> Option<Rc<Living>> {
+        let living = frame.living.borrow().clone()?;
         let children = frame.children.borrow().clone();
-        let mut embeds = HashMap::default();
+        let (mut embeds, mut early) = (HashMap::default(), Vec::new());
         for child in children {
             self.fit(&child);
             let Some(owner) = child.owner.get() else { continue };
-            let (is_seen, scale) = {
+            let (reach, scale) = {
                 let mut core = living.world.core.borrow_mut();
-                let window = core.styles.device().viewport;
-                let window = Rect::new(0.0, 0.0, window.width, window.height);
-                let place = core.with_view(|core, view| {
-                    let id = view.tree.box_of(owner)?;
-                    view.tree.to_viewport(id, view.tree[id].content_box(), &core.scroll).first().copied()
-                });
-                (place.flatten().is_some_and(|place| place.intersect(&window).is_some()), core.scale)
+                core.update_layout();
+                (core.frame_reach(owner, margin), core.scale)
             };
-            if !is_seen {
-                child.picture.take();
-            } else if let Some(picture) = self.shoot(&child, scale) {
-                embeds.insert(owner, picture);
+            child.reach.set(reach);
+            match reach {
+                Reach::Seen => embeds.extend(self.shoot(&child, scale).map(|picture| (owner, picture))),
+                Reach::Near => early.push((child, owner, scale)),
+                Reach::Far => self.forget_pictures(&child),
             }
         }
-        let mut core = living.world.core.borrow_mut();
-        core.embeds = embeds;
-        core.paint()
+        // Los que todavía no se ven van después: se conforman con la memoria que quede.
+        for (child, owner, scale) in early {
+            embeds.extend(self.shoot_early(&child, scale).map(|picture| (owner, picture)));
+        }
+        living.world.core.borrow_mut().embeds = embeds;
+        Some(living)
+    }
+
+    /// Suelta lo dibujado de un marco y de los que lleva dentro.
+    fn forget_pictures(&self, frame: &Frame) {
+        frame.picture.take();
+        frame.children.borrow().iter().for_each(|child| self.forget_pictures(child));
+    }
+
+    /// Los píxeles que ocupan todos los marcos dibujados de la pestaña.
+    fn drawn_pixels(&self) -> f32 {
+        self.all().iter().map(|frame| frame.picture.borrow().as_ref().map_or(0.0, Shot::pixels)).sum()
+    }
+
+    /// Dibuja un marco que todavía no se ve, si sobra sitio. Si ya tiene un dibujo sirve aunque se haya quedado un poco atrás: nadie lo está mirando, y en
+    /// cuanto se vea se pone al día.
+    fn shoot_early(&self, frame: &Rc<Frame>, scale: f32) -> Option<Picture> {
+        let (size, mut own) = (frame.size.get(), 0.0);
+        if let Some(shot) = &*frame.picture.borrow() {
+            if shot.fits(size, scale) && self.now.get() < shot.at + UNSEEN_PACE {
+                return Some(shot.picture());
+            }
+            own = shot.pixels();
+        }
+        if self.drawn_pixels() - own + size.width * size.height * scale * scale > MAX_PIXELS {
+            self.forget_pictures(frame);
+            return None;
+        }
+        self.shoot(frame, scale)
     }
 
     fn shoot(&self, frame: &Rc<Frame>, scale: f32) -> Option<Picture> {
         let size = frame.size.get();
         frame.living.borrow().as_ref()?;
         if let Some(shot) = &*frame.picture.borrow()
-            && shot.size == size
-            && shot.scale == scale
+            && shot.fits(size, scale)
             && !self.needs_paint(frame)
         {
             return Some(shot.picture());
@@ -117,22 +199,24 @@ impl Tree {
         let part =
             |r: Rect| Rect::new(r.x / size.width, r.y / size.height, r.width / size.width, r.height / size.height);
         let films: Films = list.floating().map(|(film, rect)| (film.clone(), part(rect))).collect();
+        let at = self.now.get();
         if let Some(shot) = &mut *frame.picture.borrow_mut()
-            && shot.size == size
-            && shot.scale == scale
+            && shot.fits(size, scale)
             && list.changes_since(&shot.list).is_none()
         {
             // Solo ha avanzado algún vídeo.
-            (shot.list, shot.films) = (list, films);
+            (shot.list, shot.films, shot.at) = (list, films, at);
             return Some(shot.picture());
         }
         frame.picture.take();
-        let area = |frame: &Rc<Frame>| {
-            frame.picture.borrow().as_ref().map_or(0.0, |s| s.surface.width() as f32 * s.surface.height() as f32)
-        };
-        let others: f32 = self.all().iter().map(area).sum();
-        let budget = (MAX_ALL_PIXELS - others).clamp(0.0, MAX_PIXELS);
         let pixels = size.width * size.height * scale * scale;
+        let free = || MAX_ALL_PIXELS - self.drawn_pixels();
+        if pixels.min(MAX_PIXELS) > free() {
+            // Los que no se ven dejan sitio a los que sí.
+            let unseen = self.all().into_iter().filter(|other| other.reach.get() == Reach::Near);
+            unseen.for_each(|other| self.forget_pictures(&other));
+        }
+        let budget = free().clamp(0.0, MAX_PIXELS);
         let zoom = if pixels > budget { scale * (budget / pixels).sqrt() } else { scale };
         let (width, height) = ((size.width * zoom).round(), (size.height * zoom).round());
         if !(width >= 1.0 && height >= 1.0) {
@@ -140,7 +224,7 @@ impl Tree {
         }
         let mut surface = Surface::try_new(width as u32, height as u32)?;
         self.rasterizer.draw(&list, &mut surface, zoom);
-        let shot = Shot { size, scale, list, surface: Arc::new(surface), films };
+        let shot = Shot { size, scale, list, surface: Arc::new(surface), films, at };
         let picture = shot.picture();
         *frame.picture.borrow_mut() = Some(shot);
         Some(picture)
@@ -199,4 +283,9 @@ impl Tree {
         })
         .flatten()
     }
+}
+
+/// Pregunta algo sobre el `<iframe>` de un marco.
+fn is_owner(frame: &Frame, ask: impl FnOnce(faro_dom::NodeId) -> bool) -> bool {
+    frame.owner.get().is_some_and(ask)
 }

@@ -1,6 +1,7 @@
 //! Lo que la persona o un guion han puesto en los campos de los formularios. El documento solo dice cómo empezaron.
 
 use faro_base::hash::HashMap;
+use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -36,6 +37,8 @@ const MARKS: usize = 1000;
 pub(crate) struct Fields {
     known: HashMap<NodeId, Field>,
     patterns: Patterns,
+    /// La opción elegida de las listas por las que se ha preguntado, y la versión del documento con la que valen.
+    chosen: RefCell<(u64, HashMap<NodeId, Option<NodeId>>)>,
 }
 
 /// El tipo de un `<input>`, en minúsculas; `text` si no se dice o no se conoce.
@@ -135,6 +138,7 @@ impl Fields {
     }
 
     pub fn entry(&mut self, node: NodeId) -> &mut Field {
+        self.chosen.get_mut().1.clear();
         self.known.entry(node).or_default()
     }
 
@@ -257,12 +261,24 @@ impl Fields {
 
     /// La opción elegida de una lista: la última marcada o, si ninguna lo está y es desplegable, la primera que se pueda elegir.
     pub fn selected(&self, document: &Document, select: NodeId) -> Option<NodeId> {
-        let options = options(document, select);
-        if let Some(last) = options.iter().rfind(|o| self.is_marked(document, **o)) {
-            return Some(*last);
+        // Con cada estilo nuevo se le pregunta a cada opción si es ella, y buscarla es recorrerlas todas.
+        let mut chosen = self.chosen.borrow_mut();
+        if chosen.0 != document.version() {
+            *chosen = (document.version(), HashMap::default());
         }
-        let shows_many = document.attr(select, &names::MULTIPLE).is_some()
-            || document.attr(select, &names::SIZE).and_then(number).is_some_and(|n| n > 1.0);
+        *chosen.1.entry(select).or_insert_with(|| self.find_selected(document, select))
+    }
+
+    fn find_selected(&self, document: &Document, select: NodeId) -> Option<NodeId> {
+        let options = options(document, select);
+        let is_multiple = document.attr(select, &names::MULTIPLE).is_some();
+        let is_marked = |o: &&NodeId| self.is_marked(document, **o);
+        // Con varias, la elegida es la primera; con una, manda la última que se haya marcado.
+        let marked = if is_multiple { options.iter().find(is_marked) } else { options.iter().rfind(is_marked) };
+        if let Some(option) = marked {
+            return Some(*option);
+        }
+        let shows_many = document.element(select).is_some_and(|element| faro_layout::list_rows(element).is_some());
         // Con `selectedIndex = -1` no hay ninguna.
         if shows_many || self.get(select).is_some_and(|f| f.checked == Some(false)) {
             return None;
@@ -271,23 +287,39 @@ impl Fields {
         options.iter().find(|o| !is_disabled(o)).copied()
     }
 
-    /// Elige una opción, o ninguna.
-    pub fn select(&mut self, document: &Document, select: NodeId, option: Option<NodeId>) {
+    /// Elige una opción, o ninguna. Devuelve lo que ha podido cambiar de aspecto: la lista y las opciones que lo estaban o pasan a estarlo.
+    pub fn select(&mut self, document: &Document, select: NodeId, option: Option<NodeId>) -> Vec<NodeId> {
+        // La primera de un desplegable está elegida sin estar marcada.
+        let before = self.selected(document, select);
+        let mut changed = vec![select];
         for other in options(document, select) {
-            self.entry(other).checked = Some(Some(other) == option);
+            let is_chosen = Some(other) == option;
+            if is_chosen || Some(other) == before || self.is_marked(document, other) {
+                changed.push(other);
+            }
+            self.entry(other).checked = Some(is_chosen);
         }
         self.entry(select).checked = Some(option.is_some());
+        changed
     }
 
     /// Marca o desmarca una casilla. De un grupo de botones de radio solo puede haber uno marcado. Devuelve los que han cambiado.
     pub fn set_checked(&mut self, document: &Document, node: NodeId, value: bool) -> Vec<NodeId> {
         if document.is_html(node, &names::OPTION) {
             let select = owner_select(document, node);
-            match select.filter(|s| document.attr(*s, &names::MULTIPLE).is_none()) {
-                Some(select) if value => self.select(document, select, Some(node)),
-                _ => self.entry(node).checked = Some(value),
+            let Some(select) = select else {
+                self.entry(node).checked = Some(value);
+                return vec![node];
+            };
+            let is_multiple = document.attr(select, &names::MULTIPLE).is_some();
+            if value && !is_multiple {
+                return self.select(document, select, Some(node));
             }
-            return select.map_or(vec![node], |s| options(document, s));
+            let before = self.selected(document, select);
+            self.entry(node).checked = Some(value);
+            // La lista también cambia (`value`, y si vale), y en un desplegable puede pasar a verse otra.
+            let after = if is_multiple { None } else { self.selected(document, select) };
+            return [Some(select), Some(node), before.filter(|_| !is_multiple), after].into_iter().flatten().collect();
         }
         let mut changed = vec![node];
         if value && document.is_html(node, &names::INPUT) && input_type(document, node) == "radio" {
@@ -317,6 +349,7 @@ impl Fields {
 
     /// Vuelve a lo que dice el documento.
     pub fn reset(&mut self, document: &Document, node: NodeId) {
+        self.chosen.get_mut().1.clear();
         self.known.remove(&node);
         if document.is_html(node, &names::SELECT) {
             for option in options(document, node) {

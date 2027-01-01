@@ -56,6 +56,11 @@ fn lo_que_falla_falla_igual() {
 }
 
 #[test]
+fn un_video_corto_con_todo_estropeado_tambien_acaba() {
+    check("rotos.html");
+}
+
+#[test]
 fn se_dice_que_se_puede_ver_lo_que_se_puede() {
     check("tipos.html");
 }
@@ -70,23 +75,61 @@ fn las_pistas_de_texto_se_leen_y_avisan() {
     check("subtitulos.html");
 }
 
+/// Una página con el vídeo de prueba, y la hora a la que se abrió.
+fn playing(html: &str) -> (Page, Instant) {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/video/sonando.html");
+    let url = Url::from_file_path(&path.to_string_lossy()).expect("es una ruta");
+    let answer = Answer::local(url, Some("text/html"), format!("<!DOCTYPE html>{html}").into());
+    let options = Options { is_live: true, ..Options::new(Size::new(800.0, 600.0)) };
+    (Page::open(&answer, Rc::new(Offline), options), Instant::now())
+}
+
+/// Espera a que algo sea verdad en la página.
+fn wait(page: &mut Page, start: Instant, what: &str) {
+    while page.evaluate(what).as_deref() != Ok("true") {
+        assert!(start.elapsed() < Duration::from_secs(10), "no llega: {what}");
+        page.advance(start.elapsed());
+        std::thread::sleep(Duration::from_millis(2));
+    }
+}
+
+#[test]
+fn un_video_que_no_se_ve_no_pide_otro_rollo() {
+    let work = || {
+        let (mut page, start) = playing(
+            "<body style='margin:0;height:3000px'><video id=v src=vp9-opus.webm loop muted autoplay style='position:absolute;top:900px'></video>",
+        );
+        wait(&mut page, start, "document.readyState === 'complete' && v.currentTime > 0.05");
+        // Deja pasar un rato y cuenta en cuántas vueltas hacía falta volver a dibujar, y en cuántas otro rollo.
+        let watch = |page: &mut Page| {
+            let (mut paints, mut rolls, until) = (0, 0, start.elapsed() + Duration::from_millis(400));
+            page.roll(1000.0);
+            while start.elapsed() < until {
+                page.advance(start.elapsed());
+                rolls += usize::from(page.needs_roll());
+                if page.needs_paint() {
+                    paints += 1;
+                    page.roll(1000.0);
+                }
+                std::thread::sleep(Duration::from_millis(2));
+            }
+            (paints, rolls)
+        };
+        let (paints, rolls) = watch(&mut page);
+        assert!(paints > 2 && rolls == 0, "no se ve, y de {paints} veces pide {rolls}");
+        page.scroll_to(Point::new(0.0, 700.0));
+        let (paints, rolls) = watch(&mut page);
+        assert!(paints > 2 && rolls == paints, "se ve, y de {paints} veces pide {rolls}");
+    };
+    let thread = std::thread::Builder::new().stack_size(STACK_SIZE).spawn(work).expect("hay memoria");
+    thread.join().expect("no falla");
+}
+
 #[test]
 fn lo_que_suena_no_se_suelta() {
     let work = || {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/video/sonando.html");
-        let url = Url::from_file_path(&path.to_string_lossy()).expect("es una ruta");
-        let html = "<!DOCTYPE html><video src=vp9-opus.webm loop preload=auto></video>";
-        let answer = Answer::local(url, Some("text/html"), html.into());
-        let options = Options { is_live: true, ..Options::new(Size::new(800.0, 600.0)) };
-        let mut page = Page::open(&answer, Rc::new(Offline), options);
-        let start = Instant::now();
-        let wait = |page: &mut Page, what: &str| {
-            while page.evaluate(what).as_deref() != Ok("true") {
-                assert!(start.elapsed() < Duration::from_secs(10), "no llega: {what}");
-                page.advance(start.elapsed());
-                std::thread::sleep(Duration::from_millis(2));
-            }
-        };
+        let (mut page, start) = playing("<video src=vp9-opus.webm loop preload=auto></video>");
+        let wait = |page: &mut Page, what: &str| wait(page, start, what);
         wait(&mut page, "!!document.querySelector('video')");
         page.evaluate("globalThis.v = document.querySelector('video'); 0").expect("no falla");
         wait(&mut page, "v.readyState >= 2");

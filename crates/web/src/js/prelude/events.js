@@ -48,9 +48,15 @@ const PointerEvent = event('PointerEvent', MouseEvent, {
   pointerId: 0, width: 1, height: 1, pressure: 0, tangentialPressure: 0, tiltX: 0, tiltY: 0, twist: 0, pointerType: '', isPrimary: false,
 });
 faro.mixin(PointerEvent.prototype, { getCoalescedEvents() { return [this]; }, getPredictedEvents() { return []; } });
-const WheelEvent = event('WheelEvent', MouseEvent, { deltaX: 0, deltaY: 0, deltaZ: 0, deltaMode: 0 });
+const WheelEvent = event('WheelEvent', MouseEvent, { deltaX: 0, deltaY: 0, deltaZ: 0, deltaMode: 0, wheelDeltaX: 0, wheelDeltaY: 0 }, { wheelDeltaX: (v) => v | 0, wheelDeltaY: (v) => v | 0 });
 constants(WheelEvent, { DOM_DELTA_PIXEL: 0, DOM_DELTA_LINE: 1, DOM_DELTA_PAGE: 2 });
-faro.mixin(WheelEvent.prototype, { get wheelDelta() { return -this.deltaY; }, get wheelDeltaY() { return -this.deltaY; }, get wheelDeltaX() { return -this.deltaX; } });
+const turned = (e, key) => data.get(e)?.[key] ?? 0;
+faro.mixin(WheelEvent.prototype, {
+  // Si solo se da una de las dos cuentas, la otra sale de ella.
+  get deltaX() { return turned(this, 'deltaX') || 0 - turned(this, 'wheelDeltaX'); }, get deltaY() { return turned(this, 'deltaY') || 0 - turned(this, 'wheelDeltaY'); },
+  get wheelDeltaX() { return turned(this, 'wheelDeltaX') || turned(this, 'deltaX') | 0; }, get wheelDeltaY() { return turned(this, 'wheelDeltaY') || turned(this, 'deltaY') | 0; },
+  get wheelDelta() { return this.wheelDeltaY || this.wheelDeltaX; },
+});
 event('DragEvent', MouseEvent, { dataTransfer: null });
 const KeyboardEvent = event('KeyboardEvent', UIEvent, {
   key: '', code: '', location: 0, repeat: false, isComposing: false, ...modifiers, charCode: 0, keyCode: 0,
@@ -95,7 +101,7 @@ const COMMON = [
   'cancel', 'canplay', 'canplaythrough', 'change', 'click', 'close', 'contextmenu', 'copy', 'cut', 'dblclick', 'drag', 'dragend', 'dragenter',
   'dragleave', 'dragover', 'dragstart', 'drop', 'durationchange', 'ended', 'error', 'focus', 'formdata', 'gotpointercapture', 'input', 'invalid',
   'keydown', 'keypress', 'keyup', 'load', 'loadeddata', 'loadedmetadata', 'loadstart', 'lostpointercapture', 'mousedown', 'mouseenter',
-  'mouseleave', 'mousemove', 'mouseout', 'mouseover', 'mouseup', 'paste', 'pause', 'play', 'playing', 'pointercancel', 'pointerdown',
+  'mouseleave', 'mousemove', 'mouseout', 'mouseover', 'mouseup', 'mousewheel', 'paste', 'pause', 'play', 'playing', 'pointercancel', 'pointerdown',
   'pointerenter', 'pointerleave', 'pointermove', 'pointerout', 'pointerover', 'pointerup', 'progress', 'ratechange', 'reset', 'resize', 'scroll',
   'scrollend', 'seeked', 'seeking', 'select', 'selectionchange', 'selectstart', 'slotchange', 'stalled', 'submit', 'suspend', 'timeupdate',
   'toggle', 'transitioncancel', 'transitionend', 'transitionrun', 'transitionstart',

@@ -1,5 +1,6 @@
 //! Recorre el árbol de cajas en el orden en que se pinta y escribe la lista de dibujo.
 
+mod asked;
 mod backgrounds;
 mod borders;
 mod boxes;
@@ -9,21 +10,24 @@ pub(crate) mod effects;
 mod gradients;
 mod lines;
 pub(crate) mod media;
+mod moving;
 mod outlines;
 mod replaced;
 mod sight;
+mod solid;
 mod tables;
 mod text;
 
 use faro_base::hash::HashMap;
+use std::cell::RefCell;
 use std::rc::Rc;
 
-use faro_base::{Affine, Color, Lu, Point, Rect, Sides};
+use faro_base::{Affine, Color, Lu, Point, Rect, Sides, Size};
 use faro_css::ComputedStyle;
-use faro_css::values::{BackfaceVisibility, ClipMarginBox, Contain, Matrix4, Overflow, TransformStyle, Visibility};
-use faro_dom::{Document, names};
+use faro_css::values::{BackfaceVisibility, ClipMarginBox, Contain, Matrix4, Overflow, Visibility};
+use faro_dom::{Document, NodeId, names};
 use faro_font::FontContext;
-use faro_gfx::{BlendMode, Layer};
+use faro_gfx::{BlendMode, Layer, Projection};
 use faro_layout::{
     BoxId, BoxKind, Broods, LayerId, LayoutTree, Phases, ScrollOffsets, Span, StackingTree, paint_order_children,
 };
@@ -31,7 +35,9 @@ use faro_layout::{
 pub use sight::Overview;
 use sight::Sight;
 
-use crate::list::{Builder, ClipId, DisplayList, Draw, FAR, Group, Paint, Radii, Shape, SpaceId};
+use crate::builder::Builder;
+use crate::list::{ClipId, DisplayList, Draw, FAR, Group, Paint, Radii, Shape, SpaceId};
+use crate::sheet::{Sheet, from_pixel, pixel};
 use crate::source::PaintSource;
 
 /// Todo lo que hace falta para pintar una página.
@@ -60,7 +66,14 @@ pub struct Scene<'a> {
 }
 
 /// Escribe la lista de dibujo de una página, en píxeles de CSS y con el origen en la esquina de la ventana.
+///
+/// Es lo que se ve por un [`Roll`](crate::Roll) sin nada de más.
 pub fn paint(scene: &Scene<'_>) -> DisplayList {
+    write(scene, Size::default(), &[]).into_list()
+}
+
+/// Escribe una página de forma que cada caja con barra se pueda desplazar `margin` por cada lado sin que falte nada.
+pub(crate) fn write(scene: &Scene<'_>, margin: Size, asked: &[NodeId]) -> Sheet {
     let own = if scene.visible.is_some() && scene.overview.is_none() {
         Overview::new(scene.tree)
     } else {
@@ -70,26 +83,28 @@ pub fn paint(scene: &Scene<'_>) -> DisplayList {
     let mut painter = Painter {
         scene: *scene,
         tree: scene.tree,
-        out: Builder::new(),
+        out: Builder::for_view(scene.visible, margin, scene.scale),
         places: HashMap::default(),
-        planes: vec![Plane { to_page: Matrix4::IDENTITY, turned: Matrix4::IDENTITY }],
+        planes: vec![Plane { base: SpaceId::default(), since: Matrix4::IDENTITY, is_upright: true, is_deep: false }],
+        bars: HashMap::default(),
+        contents: HashMap::default(),
+        pegs: HashMap::default(),
         blends: blending_contexts(scene),
         canvas: None,
         is_page_grouped: false,
         only_text: false,
         strips: HashMap::default(),
-        sight: scene.visible.map(|area| Sight { area, overview, filtered: 0 }),
+        solids: Vec::new(),
+        sight: scene.visible.map(|_| Sight { overview, filtered: 0 }),
     };
+    painter.add_window();
     painter.page_background();
     painter.layer(scene.stacking.root());
     if painter.is_page_grouped {
         painter.out.end();
     }
-    let mut list = painter.out.finish();
-    if let Some(visible) = scene.visible {
-        list.keep_only(visible);
-    }
-    list
+    painter.gather_asked(asked);
+    painter.out.sheet()
 }
 
 /// Dónde se pinta una caja.
@@ -97,7 +112,8 @@ pub fn paint(scene: &Scene<'_>) -> DisplayList {
 struct Place {
     /// En qué coordenadas.
     space: SpaceId,
-    /// La esquina de su caja de borde. En una caja en línea, la de la caja que contiene sus líneas, contando lo que se ha desplazado.
+    /// La esquina de su caja de borde. En una caja en línea, la de la caja que contiene sus líneas. Lo que se ha desplazado cada caja con barra lo ponen
+    /// las coordenadas.
     at: Point<Lu>,
     /// Lo que la recorta.
     clip: ClipId,
@@ -117,13 +133,24 @@ struct Column {
     clip: ClipId,
 }
 
-/// El plano en el que está lo que hay dentro de una caja transformada.
+/// El plano en el que están unas coordenadas.
 #[derive(Clone, Copy)]
 struct Plane {
-    /// De sus coordenadas a las de la página, con la profundidad.
-    to_page: Matrix4,
-    /// Lo mismo, solo desde que empezó su contexto 3D: dice si se ve por delante o por detrás.
-    turned: Matrix4,
+    /// Las de fuera, desde las que se ven. En un contexto 3D, las de antes de que empiece.
+    base: SpaceId,
+    /// Lo que hay desde esas, con la profundidad.
+    since: Matrix4,
+    /// Entre ellas y la ventana no hay más que desplazamientos.
+    is_upright: bool,
+    /// Está a su profundidad en un contexto 3D. Si no, aplastado en lo que lo contiene.
+    is_deep: bool,
+}
+
+/// Los sitios de algo: casi siempre uno solo, y entonces no hace falta reservar nada.
+type Sites = std::iter::Chain<std::option::IntoIter<Place>, std::vec::IntoIter<Place>>;
+
+fn one(place: Place) -> Sites {
+    Some(place).into_iter().chain(Vec::new())
 }
 
 struct Painter<'a> {
@@ -132,8 +159,14 @@ struct Painter<'a> {
     out: Builder,
     /// Dónde se pinta cada caja por la que ya se ha preguntado: las que crean capa y sus contenedores.
     places: HashMap<BoxId, Rc<[Place]>>,
-    /// Uno por espacio de la lista.
+    /// Uno por cada una de las coordenadas de la lista.
     planes: Vec<Plane>,
+    /// Lo que se sabe de cada caja que se puede desplazar.
+    bars: HashMap<BoxId, moving::Bar>,
+    /// Las coordenadas de lo que lleva dentro cada una, según en cuáles esté ella.
+    contents: HashMap<(SpaceId, BoxId), SpaceId>,
+    /// El puesto de cada caja `sticky` que se mueve. `None` en las que no.
+    pegs: HashMap<BoxId, Option<u32>>,
     /// Las capas dentro de las que algo se mezcla con lo de debajo: tienen que estar aisladas.
     blends: Vec<LayerId>,
     /// La caja cuyo fondo se ha pintado en toda la ventana.
@@ -144,6 +177,8 @@ struct Painter<'a> {
     only_text: bool,
     /// Las cajas en línea partidas en varias líneas de las que ya se sabe cuánto ocupan sus trozos.
     strips: HashMap<BoxId, lines::Strip>,
+    /// Los contextos 3D que se están pintando, unos dentro de otros.
+    solids: Vec<solid::Solid>,
     /// Qué se va a ver.
     sight: Option<Sight<'a>>,
 }
@@ -166,7 +201,7 @@ impl<'a> Painter<'a> {
             let [l, t, r, b] = [rect.x, rect.y, rect.right(), rect.bottom()].map(|v| v.round() as f32);
             return Rect::from_edges(l, t, r, b);
         }
-        let edge = |v: Lu| (v.to_f32() * scale + 0.5).floor() / scale;
+        let edge = |v: Lu| (pixel(v, scale) / f64::from(scale)) as f32;
         Rect::from_edges(edge(rect.x), edge(rect.y), edge(rect.right()), edge(rect.bottom()))
     }
 
@@ -177,39 +212,55 @@ impl<'a> Painter<'a> {
         if let Some(found) = self.places.get(&id) {
             return found.clone();
         }
-        let mut found = Vec::new();
-        match self.tree.step(id) {
-            None => found.push(Place {
-                space: SpaceId::default(),
-                at: Point::default(),
-                clip: ClipId::default(),
-                column: None,
-            }),
+        let found: Rc<[Place]> = match self.tree.step(id) {
+            None => {
+                let (space, clip) = (SpaceId::default(), ClipId::default());
+                Rc::new([Place { space, at: Point::default(), clip, column: None }])
+            }
             Some(container) => {
-                let shift = self.tree.position_in(id, container) + self.tree.stuck_offset(id, self.scene.scroll);
+                let around = self.places(container);
+                let shift = self.tree.position_in(id, container);
                 let is_fixed = self.tree.is_fixed_to_viewport(id);
-                for outer in self.places(container).iter() {
-                    let inner = if is_fixed { *outer } else { self.inside(container, outer) };
-                    let from = found.len();
-                    self.in_columns(container, &inner, id, &mut found);
-                    for place in &mut found[from..] {
-                        place.at = place.at + shift;
+                let inside = |painter: &mut Self, outer: &Place| {
+                    if is_fixed { *outer } else { painter.inside(container, outer) }
+                };
+                if let [outer] = &*around
+                    && self.tree[container].columns.is_none()
+                {
+                    // Lo de casi siempre, sin listas por el camino.
+                    let inner = inside(self, outer);
+                    match self.put(id, container, outer, inner, shift) {
+                        Some(place) => Rc::new([place]),
+                        None => Rc::new([]),
                     }
-                    let mut entered: Vec<Place> =
-                        found.drain(from..).filter_map(|place| self.enter(id, container, outer, place)).collect();
-                    if let Some(clip) = self.tree.clip_rect(id) {
-                        entered.iter_mut().for_each(|place| self.clip_to(place, clip));
+                } else {
+                    let (mut found, mut columns) = (Vec::new(), Vec::new());
+                    for outer in around.iter() {
+                        let inner = inside(self, outer);
+                        self.in_columns(container, &inner, id, &mut columns);
+                        found.extend(columns.drain(..).filter_map(|at| self.put(id, container, outer, at, shift)));
                     }
-                    found.extend(entered);
+                    found.into()
                 }
             }
-        }
-        let found: Rc<[Place]> = found.into();
+        };
         self.places.insert(id, found.clone());
         found
     }
 
-    /// Lo que contiene una caja: se desplaza con su barra y lo recorta ella.
+    /// Pone una caja dentro de su contenedor, que está en `outer`. `place` es el sitio de lo que contiene, y `shift`, dónde la ha puesto la maquetación.
+    /// `None` si no se ve de ninguna manera.
+    fn put(&mut self, id: BoxId, container: BoxId, outer: &Place, mut place: Place, shift: Point<Lu>) -> Option<Place> {
+        place.at = place.at + shift;
+        self.stick(id, container, &mut place);
+        let mut place = self.enter(id, container, outer, place)?;
+        if let Some(clip) = self.tree.clip_rect(id) {
+            self.clip_to(&mut place, clip);
+        }
+        Some(place)
+    }
+
+    /// Lo que contiene una caja: se desplaza con su barra, si la tiene, y lo recorta ella.
     fn inside(&mut self, id: BoxId, place: &Place) -> Place {
         let b = &self.tree[id];
         let mut inner = *place;
@@ -219,7 +270,9 @@ impl<'a> Painter<'a> {
                 column.clip = self.column_clip(place.space, inner.clip, column.top, column.end, column.cut);
             }
         }
-        inner.at = inner.at - self.tree.scroll_offset(id, self.scene.scroll);
+        if b.can_scroll() {
+            self.scrolled(id, place, &mut inner);
+        }
         inner
     }
 
@@ -328,35 +381,38 @@ impl<'a> Painter<'a> {
     }
 
     /// Los sitios de una hija que va en la misma capa que su madre.
-    fn child_places(&mut self, parent: BoxId, at: &Place, child: BoxId) -> Vec<Place> {
+    fn child_places(&mut self, parent: BoxId, at: &Place, child: BoxId) -> Sites {
         let tree = self.tree;
-        let mut out = Vec::with_capacity(1);
-        let is_split = tree[parent].columns.as_ref().is_some_and(|columns| columns.slices.len() > 1);
+        let shift = if tree[child].is_fragmented() { Point::default() } else { tree[child].rect.origin() };
         if tree[parent].is_fragmented() {
-            out.push(*at);
-        } else {
-            let inner = self.inside(parent, at);
-            self.in_columns(parent, &inner, child, &mut out);
+            return one(Place { at: at.at + shift, ..*at });
         }
-        if !tree[child].is_fragmented() {
-            let shift = tree[child].rect.origin();
-            for place in &mut out {
-                place.at = place.at + shift;
-            }
-            if is_split && tree.flows_in_columns(child, parent) {
-                let extent = tree[child].extent.union(&tree[child].border_box());
-                out.retain(|place| self.is_in_column(extent.translate(place.at), place));
-            }
+        let inner = self.inside(parent, at);
+        let Some(columns) = &tree[parent].columns else {
+            return one(Place { at: inner.at + shift, ..inner });
+        };
+        let mut out = Vec::new();
+        self.in_columns(parent, &inner, child, &mut out);
+        out.iter_mut().for_each(|place| place.at = place.at + shift);
+        if columns.slices.len() > 1 && !tree[child].is_fragmented() && tree.flows_in_columns(child, parent) {
+            let extent = tree[child].extent.union(&tree[child].border_box());
+            out.retain(|place| self.is_in_column(extent.translate(place.at), place));
         }
-        out
+        None.into_iter().chain(out)
     }
 
     /// Entra en las coordenadas propias de una caja, si tiene alguna transformación. `outer` es el sitio de su contenedor.
     fn enter(&mut self, id: BoxId, container: BoxId, outer: &Place, place: Place) -> Option<Place> {
         let tree = self.tree;
         let own = tree.transform(id);
-        let is_in_3d = *self.style(container).transform_style() == TransformStyle::Preserve3d;
-        let around = self.planes[self.space_index(place.space)];
+        let is_hideable = *self.style(id).backface_visibility() == BackfaceVisibility::Hidden;
+        let has_depth = self.has_depth(id);
+        if !has_depth && !is_hideable {
+            return Some(place);
+        }
+        // En un contexto 3D cada caja se pone respecto a donde empieza, y no a la que la contiene.
+        let (is_deep, joins) = (tree.keeps_depth(container), self.shares_depth(container));
+        let around = self.plane(place.space);
         let mut step = Matrix4::IDENTITY;
         let mut inner = place;
         if let Some(own) = &own {
@@ -365,39 +421,71 @@ impl<'a> Painter<'a> {
                 let m = own.to_affine();
                 (m.a, m.b, m.c, m.d) == (1.0, 0.0, 0.0, 1.0)
             };
-            let whole = Point::new(round(place.at.x), round(place.at.y));
-            step = translation(whole).then_inner(own);
+            let scale = self.scene.scale;
+            let [x, y] = [place.at.x, place.at.y].map(|v| pixel(v, scale));
+            let whole = Point::new(from_pixel(x, scale), from_pixel(y, scale));
+            let [x, y] = [x, y].map(|v| v / f64::from(scale));
+            step = Matrix4::translate(x, y, 0.0).then_inner(own);
             inner.at = if is_shift { place.at - whole } else { Point::default() };
-            if let Some(perspective) = tree.perspective(container) {
-                let base = translation(outer.at).then_inner(&perspective).then_inner(&translation(-outer.at));
-                step = base.then_inner(&step);
-            }
         }
-        let turned = if is_in_3d { around.turned.then_inner(&step) } else { step };
-        if *self.style(id).backface_visibility() == BackfaceVisibility::Hidden && is_facing_away(&turned) {
+        if let Some(perspective) = tree.perspective(container).filter(|_| has_depth) {
+            let base = translation(outer.at).then_inner(&perspective).then_inner(&translation(-outer.at));
+            step = base.then_inner(&step);
+        }
+        let (base, since) = if joins { (around.base, around.since.then_inner(&step)) } else { (place.space, step) };
+        if is_hideable && is_facing_away(&since) {
             return None;
         }
         if own.is_none() {
+            if has_depth {
+                // Ella se ve igual, pero lo que lleva y se acerca o se aleja, no.
+                inner.space = self.out.space_in(place.space, Affine::IDENTITY);
+                self.planes.push(Plane { base, since, is_upright: around.is_upright, is_deep });
+            }
             return Some(inner);
         }
-        let to_page = around.to_page.then_inner(&if is_in_3d { step } else { flattened(&step) });
-        let flat = flattened(&to_page).to_affine();
-        if flat.determinant().abs().max(0.0) <= 1e-9 {
-            // Está de canto, o encogida hasta desaparecer.
-            return None;
-        }
-        inner.space = self.out.space(flat);
-        self.planes.push(Plane { to_page, turned });
         if let Some(column) = &mut inner.column {
             // Dentro de una transformación no se corta por columnas.
             inner.clip = column.clip;
             inner.column = None;
         }
+        let size = tree[id].border_box().to_f32().size();
+        inner.space = match seen_flat(&since, size) {
+            // De canto, o encogida hasta desaparecer, no se ve.
+            View::Flat(flat) if (self.out.to_page(base).determinant() * flat.determinant()).abs().max(0.0) > 1e-9 => {
+                self.out.space_in(base, flat)
+            }
+            View::Tilted(projection) => self.out.tilted(base, projection, size, inner.clip),
+            // Lo que lleva puede estar en otro plano: un cubo de lado sigue siendo un cubo.
+            _ if tree.keeps_depth(id) => self.out.space_in(base, Affine::scale(0.0, 0.0)),
+            _ => return None,
+        };
+        self.planes.push(Plane { base, since, is_upright: false, is_deep });
         Some(inner)
     }
 
-    fn space_index(&self, space: SpaceId) -> usize {
-        space.index().min(self.planes.len() - 1)
+    /// Lo transformado que contiene una caja comparte con lo que la rodea un espacio que ya ha empezado: el suyo, si está transformada, o el de alguna de
+    /// fuera. Si solo lo empieza ella, sin transformarse, es como si no lo compartiera: se cuenta desde donde está ella.
+    fn shares_depth(&self, container: BoxId) -> bool {
+        let mut at = Some(container);
+        while let Some(id) = at.filter(|id| self.tree.keeps_depth(*id)) {
+            if self.has_depth(id) {
+                return true;
+            }
+            at = self.tree.step(id);
+        }
+        false
+    }
+
+    /// Una caja tiene coordenadas propias: está transformada, o lo que lleva se ve con la perspectiva de quien la contiene.
+    fn has_depth(&self, id: BoxId) -> bool {
+        let tree = self.tree;
+        let sees_perspective = || tree.step(id).is_some_and(|around| tree.perspective(around).is_some());
+        tree[id].is_transformed() || (tree.keeps_depth(id) && sees_perspective())
+    }
+
+    fn plane(&self, space: SpaceId) -> Plane {
+        self.planes[space.index().min(self.planes.len() - 1)]
     }
 
     // ------------------------------------------------------------------------------------------ la página
@@ -447,7 +535,7 @@ impl<'a> Painter<'a> {
             border: b.border.map(Lu::to_f32),
             padding: b.padding.map(Lu::to_f32),
         };
-        self.background(self.style(from), &origin, &page, &backgrounds::Backdrop { origin, area: Some(view) });
+        self.canvas_background(self.style(from), &origin, &page);
     }
 
     // ------------------------------------------------------------------------------------------ capas
@@ -461,6 +549,7 @@ impl<'a> Painter<'a> {
         if places.is_empty() {
             return;
         }
+        let begins_solid = self.begin_solid(root, &places[0]);
         let groups = self.begin_effects(id, root, &places);
         if let Some(sight) = &mut self.sight {
             sight.filtered += u32::from(groups.is_filtered);
@@ -474,12 +563,15 @@ impl<'a> Painter<'a> {
         for below in &layer.below {
             self.layer(*below);
         }
-        let mut parts = Vec::with_capacity(layer.parts.len());
+        let mut parts = Vec::new();
         for part in &layer.parts {
-            parts.extend(self.places(*part).iter().map(|place| (*part, *place)));
+            let places = self.places(*part);
+            let seen = places.iter().filter(|place| !self.is_branch_out_of_sight(*part, place));
+            parts.extend(seen.map(|place| (*part, *place)));
         }
-        parts.retain(|(part, place)| !self.is_branch_out_of_sight(*part, place));
-        self.contents(root, &parts);
+        if !parts.is_empty() {
+            self.contents(root, &parts);
+        }
         if is_box {
             for place in places.iter() {
                 self.outline(root, place);
@@ -492,6 +584,9 @@ impl<'a> Painter<'a> {
             sight.filtered -= u32::from(groups.is_filtered);
         }
         self.end_effects(groups, root, &places);
+        if begins_solid {
+            self.end_solid();
+        }
     }
 
     /// Lo que contiene una caja que se pinta entera, sin sus capas: los fondos de todos los bloques, los flotantes y después las líneas.
@@ -499,22 +594,28 @@ impl<'a> Painter<'a> {
         let (stacking, tree) = (self.scene.stacking, self.tree);
         let mut phases: Vec<Phases<Place>> = Vec::with_capacity(parts.len());
         let mut broods = Broods::new(self.asks());
-        let scroll = self.scene.scroll;
         for (part, place) in parts {
-            let heights = self.heights_in_sight(place.space);
+            // Lo que se mira de casi todas las cajas es lo mismo.
+            let known = std::cell::Cell::new((place.space, self.heights_in_sight(place.space)));
+            let painter = RefCell::new(&mut *self);
             // Lo que se ve de una caja en la columna en la que está o, si no hay columnas, en la ventana.
             let span = |id: BoxId, at: &Place| {
                 if tree[id].is_fragmented() || tree[id].columns.is_some() {
                     return None;
                 }
+                let inner = if tree[id].can_scroll() { painter.borrow_mut().inside(id, at) } else { *at };
                 let ((top, bottom), asks) = match &at.column {
                     Some(column) => ((column.top, column.cut), false),
-                    None => (heights?, true),
+                    None => {
+                        if known.get().0 != inner.space {
+                            known.set((inner.space, painter.borrow().heights_in_sight(inner.space)));
+                        }
+                        (known.get().1?, true)
+                    }
                 };
-                let from = at.at.y - tree.scroll_offset(id, scroll).y;
-                Some(Span { top: top - from, bottom: bottom - from, asks })
+                Some(Span { top: top - inner.at.y, bottom: bottom - inner.at.y, asks })
             };
-            let child = |parent: BoxId, at: &Place, child: BoxId| self.child_places(parent, at, child);
+            let child = |parent: BoxId, at: &Place, child: BoxId| painter.borrow_mut().child_places(parent, at, child);
             phases.push(stacking.phases(tree, *part, *place, &mut broods, span, child));
         }
         for phase in &phases {
@@ -601,14 +702,17 @@ impl<'a> Painter<'a> {
     }
 
     /// Los sitios en los que se pintan las líneas de un bloque: uno por columna.
-    fn line_places(&mut self, id: BoxId, place: &Place) -> Vec<Place> {
-        let inner = self.inside(id, place);
-        let mut out = Vec::with_capacity(1);
-        match self.tree[id].children().iter().find(|child| self.tree[**child].is_fragmented()) {
-            Some(child) => self.in_columns(id, &inner, *child, &mut out),
-            None => out.push(inner),
+    fn line_places(&mut self, id: BoxId, place: &Place) -> Sites {
+        let (tree, inner) = (self.tree, self.inside(id, place));
+        let mut letters = tree[id].children().iter().filter(|child| tree[**child].is_fragmented());
+        match letters.next().filter(|_| tree[id].columns.is_some()) {
+            Some(child) => {
+                let mut out = Vec::new();
+                self.in_columns(id, &inner, *child, &mut out);
+                None.into_iter().chain(out)
+            }
+            None => one(inner),
         }
-        out
     }
 
     // ------------------------------------------------------------------------------------------ atajos
@@ -620,9 +724,14 @@ impl<'a> Painter<'a> {
 
     /// Las mismas coordenadas con el origen en otro sitio.
     fn shifted(&mut self, space: SpaceId, by: Point) -> SpaceId {
-        let to_page = self.out.to_page(space).then_inner(&Affine::translate(by.x, by.y));
-        self.planes.push(self.planes[self.space_index(space)]);
-        self.out.space(to_page)
+        let is_upright = self.plane(space).is_upright;
+        self.planes.push(Plane {
+            base: space,
+            since: Matrix4::translate(by.x.into(), by.y.into(), 0.0),
+            is_upright,
+            is_deep: false,
+        });
+        self.out.space_in(space, Affine::translate(by.x, by.y))
     }
 
     /// Pinta un fondo que solo se ve a través de unas letras (`background-clip: text`).
@@ -684,15 +793,34 @@ fn translation(by: Point<Lu>) -> Matrix4 {
     Matrix4::translate(by.x.to_f32().into(), by.y.to_f32().into(), 0.0)
 }
 
-/// Lo que se ve de una transformación en el plano de quien la contiene: se pierde la profundidad.
-fn flattened(m: &Matrix4) -> Matrix4 {
-    let mut out = *m;
-    for i in 0..4 {
-        out.0[8 + i] = 0.0;
-        out.0[4 * i + 2] = 0.0;
+/// Cómo se ve algo transformado en el plano de quien lo contiene.
+enum View {
+    /// Como con una matriz plana: no se deforma.
+    Flat(Affine),
+    /// Con los lados que convergen.
+    Tilted(Projection),
+    /// No se ve.
+    Nothing,
+}
+
+/// Cómo se ve de frente una transformación de algo que mide `size`: se pierde la profundidad, pero no la perspectiva.
+fn seen_flat(m: &Matrix4, size: Size) -> View {
+    let flat = m.to_affine();
+    let [x, y, w] = [m.0[3], m.0[7], m.0[15]];
+    if (x, y, w) == (0.0, 0.0, 1.0) {
+        return View::Flat(flat);
     }
-    out.0[10] = 1.0;
-    out
+    // Lo que se aleja un lado del otro no llega a verse: al empezar y al acabar un giro, o de tan lejos.
+    let is_level = (x.abs() * f64::from(size.width) + y.abs() * f64::from(size.height)) <= w.abs() * 1e-5;
+    if is_level {
+        if w <= 0.0 {
+            return View::Nothing;
+        }
+        let k = |v: f32| (f64::from(v) / w) as f32;
+        return View::Flat(Affine::new(k(flat.a), k(flat.b), k(flat.c), k(flat.d), k(flat.e), k(flat.f)));
+    }
+    let projection = Projection::new([m.0[0], m.0[4], m.0[12], m.0[1], m.0[5], m.0[13], x, y, w]);
+    if projection.invert().is_some() { View::Tilted(projection) } else { View::Nothing }
 }
 
 /// Se ve por detrás.

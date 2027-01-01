@@ -74,6 +74,9 @@ pub enum Event {
     Resized,
     /// Ha ganado (`true`) o perdido el foco del teclado.
     Focused(bool),
+    /// Ha dejado de verse del todo (`true`) o ha vuelto a verse: porque la tapan otras, está minimizada o en otro escritorio, o la pantalla está bloqueada
+    /// o apagada. Al abrirla se supone que se ve.
+    Covered(bool),
     /// El ratón se ha movido, con o sin botones pulsados.
     MouseMoved {
         /// Horizontal.
@@ -119,8 +122,14 @@ pub enum Event {
         dx: f64,
         /// Cuánto avanza el contenido hacia abajo, en puntos.
         dy: f64,
+        /// Las muescas que son, hacia la derecha y hacia abajo. De lo que no va a muescas, una cada 40 puntos.
+        notches: (f64, f64),
+        /// Viene de una rueda que va a saltos.
+        is_coarse: bool,
         /// Teclas pulsadas a la vez.
         modifiers: Modifiers,
+        /// En qué momento del gesto. Al empezar y al acabar puede no avanzar nada.
+        swipe: Swipe,
     },
     /// Pellizco en el panel táctil: 0,1 es ampliar un 10 %.
     Magnify {
@@ -144,6 +153,24 @@ pub enum Event {
     Menu(u32),
     /// Otro hilo ha llamado a [`Waker::wake`](crate::Waker::wake).
     Woken,
+}
+
+/// En qué momento de un gesto llega un desplazamiento.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum Swipe {
+    /// No es un gesto, sino la rueda de un ratón: cada paso va por su cuenta.
+    #[default]
+    Notch,
+    /// Los dedos empiezan a deslizarse por el panel.
+    Begin,
+    /// Siguen deslizándose.
+    Move,
+    /// Se han levantado. Puede venir después la inercia.
+    End,
+    /// La inercia que da el sistema al soltar.
+    Coast,
+    /// Se ha acabado la inercia.
+    Rest,
 }
 
 /// Una pulsación.

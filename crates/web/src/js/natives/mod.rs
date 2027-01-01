@@ -32,16 +32,19 @@ use super::mutation::settle;
 use super::node::construct_node;
 use super::ports::PORTS;
 use super::proxy::behind;
+use super::scrolls::Hand;
 use super::style::{Style, style_object};
-use super::target::{Handler, Kind, Target, handler};
+use super::target::{Handler, Kind, Target, handler, is_passive_by_default};
 use super::workers::WORKERS;
 use super::world::{Timer, Waiting, world};
-use super::{Holder, as_node, event, exception, script, text_or_null};
+use super::{Holder, as_node, event, exception, script, text_or_null, wheel};
+use crate::core::Push;
 use crate::embedder::{Dialog, DialogReply, Embedder, StorageArea};
 use crate::fields;
 use crate::frames::Request;
 use crate::input::{Popup, byte_at, units_at};
 use crate::network::{Answer, Arrival, Order, Policy, Purpose};
+use crate::ramp::Urge;
 use codec::CODEC;
 use crypto::CRYPTO;
 pub(crate) use crypto::finished as sum_arrived;
@@ -309,8 +312,10 @@ const EVENTS: &[(&str, NativeFn)] = &[
     ("setHandler", |ctx, _, args| {
         let kind = text(ctx, args, 1)?;
         let new = args.arg(2).as_object().map_or(Handler::None, |f| Handler::Function(f.clone()));
-        if let Some(target) = args.arg(0).as_object().and_then(|o| behind(o).data::<Target>()) {
-            target.set_handler(&kind, new);
+        let Some(object) = args.arg(0).as_object().map(behind) else { return Ok(Value::Undefined) };
+        if let Some(target) = object.data::<Target>() {
+            target.set_handler(&kind, new, is_passive_by_default(&world(ctx), target.kind.get(), &kind));
+            wheel::note(ctx, &object, &kind);
         }
         Ok(Value::Undefined)
     }),
@@ -471,6 +476,38 @@ const LAYOUT: &[(&str, NativeFn)] = &[
         let point = Point::new(number(ctx, args, 0)? as f32, number(ctx, args, 1)? as f32);
         let found = world(ctx).core.borrow_mut().elements_at(point);
         Ok(nodes(ctx, &found))
+    }),
+    ("under", |ctx, _, args| {
+        // El elemento al que le toca lo que haga la persona en un punto.
+        let point = Point::new(number(ctx, args, 0)? as f32, number(ctx, args, 1)? as f32);
+        let world = world(ctx);
+        let found = world.core.borrow_mut().touched(point).element;
+        Ok(world.object_or_null(ctx, found))
+    }),
+    ("scrollFrom", |ctx, _, args| {
+        // (elemento, a lo ancho, a lo alto): mueve lo primero que se pueda mover, de dentro afuera. Devuelve si se ha movido algo.
+        let by = Point::new(number(ctx, args, 1)? as f32, number(ctx, args, 2)? as f32);
+        let element = node(ctx, args, 0);
+        let world = world(ctx);
+        let is_locked = world.place.tree.is_locked(&world.place.frame);
+        let is_smooth = world.place.tree.options.borrow().smooth_scroll;
+        let pushed = {
+            let mut core = world.core.borrow_mut();
+            let stops = core.stops_from(element, is_locked);
+            core.push(&stops, by, is_smooth.then_some(Urge::Key))
+        };
+        let moved = match pushed {
+            Push::Moved(moved) => moved,
+            Push::Led => return Ok(true.into()),
+            Push::Held | Push::Nothing => return Ok(false.into()),
+        };
+        // Hasta que suelte la tecla.
+        world.grip(Hand::Key, None);
+        // Si va poco a poco, se apunta con cada paso.
+        if !is_smooth {
+            world.carried(moved);
+        }
+        Ok(true.into())
     }),
     ("isRendered", |ctx, _, args| {
         let node = node(ctx, args, 0);

@@ -34,7 +34,7 @@ pub(crate) fn length(value: &LengthOrPercentage, base: Option<Lu>) -> Lu {
 }
 
 /// Lo mismo, pero `None` si hace falta una base y no la hay.
-fn definite_length(value: &LengthOrPercentage, base: Option<Lu>) -> Option<Lu> {
+pub(crate) fn definite_length(value: &LengthOrPercentage, base: Option<Lu>) -> Option<Lu> {
     (base.is_some() || !value.has_percentage()).then(|| length(value, base))
 }
 

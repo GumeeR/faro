@@ -9,7 +9,7 @@ use faro_js::{Args, Context, JsResult, NativeData, Object, Trace, Tracer, Value}
 use super::proxy::behind;
 use super::target::{Handler, Kind, Listener, Target, handler};
 use super::world::{World, world};
-use super::{exception, require};
+use super::{exception, require, wheel};
 
 /// Los sucesos cuyos atributos en `<body>` son en realidad de la ventana.
 pub(super) const WINDOW_EVENTS: [&str; 19] = [
@@ -243,6 +243,11 @@ fn is_activatable(document: &Document, node: NodeId) -> bool {
     }
 }
 
+/// Por dónde pasaría un suceso que se mandara a un nodo, de dentro afuera.
+pub(super) fn path_from(document: &Document, node: NodeId, kind: &str) -> Vec<Kind> {
+    node_path(document, node, None, true, kind).into_iter().map(|step| step.kind).collect()
+}
+
 /// Por dónde pasa un suceso, de dentro afuera.
 fn node_path(document: &Document, start: NodeId, related: Option<NodeId>, composed: bool, kind: &str) -> Vec<Step> {
     let mut out = Vec::new();
@@ -310,11 +315,14 @@ fn visit(
         return;
     }
     let kind = data.kind.borrow().clone();
+    let old_name = (&*kind == "wheel" && data.is_trusted.get()).then(|| Rc::<str>::from(wheel::OLD_NAME));
+    let names = || [Some(&kind), old_name.as_ref()].into_iter().flatten();
     let object = match (&step.object, step.kind) {
         (Some(object), _) => object.clone(),
         (None, Kind::Node(node)) => {
-            let has_attribute = !capturing
-                && world.read(|d| d.element(node).is_some() && d.get_attribute(node, &format!("on{kind}")).is_some());
+            let is_written = |d: &Document, kind: &str| d.get_attribute(node, &format!("on{kind}")).is_some();
+            let has_attribute =
+                !capturing && world.read(|d| d.element(node).is_some() && names().any(|kind| is_written(d, kind)));
             match world.known_object(node) {
                 Some(object) => object,
                 None if has_attribute => world.object(ctx, node),
@@ -325,8 +333,28 @@ fn visit(
     };
     let Some(target) = object.data::<Target>() else { return };
     if !capturing {
-        load_attribute(world, &target, &kind);
+        names().for_each(|kind| load_attribute(world, &target, kind));
     }
+    let used = old_name.as_ref().filter(|_| !target.hears(&kind)).unwrap_or(&kind);
+    let own_name = data.kind.replace(used.clone());
+    call_listeners(ctx, world, event, data, index, step, capturing, &object, &target);
+    data.kind.replace(own_name);
+}
+
+/// Llama a las funciones de un sitio, en el orden en que se apuntaron.
+#[allow(clippy::too_many_arguments)]
+fn call_listeners(
+    ctx: &mut Context,
+    world: &Rc<World>,
+    event: &Object,
+    data: &Rc<Event>,
+    index: usize,
+    step: &Step,
+    capturing: bool,
+    object: &Object,
+    target: &Rc<Target>,
+) {
+    let kind = data.kind.borrow().clone();
     let listeners: Vec<Rc<Listener>> =
         target.listeners.borrow().iter().filter(|l| l.kind == kind && l.capture == capturing).cloned().collect();
     if listeners.is_empty() {
@@ -370,7 +398,7 @@ fn visit(
                 });
             }
             None => {
-                let Some(function) = handler(ctx, &object, &kind) else { continue };
+                let Some(function) = handler(ctx, object, &kind) else { continue };
                 let is_error = target.kind.get() == Kind::Window && &*kind == "error";
                 let answer = world.run(ctx, |ctx| {
                     if is_error && event.has_property(ctx, "message")? {
@@ -424,7 +452,7 @@ fn load_attribute(world: &World, target: &Target, kind: &str) {
         if is_body { None } else { d.get_attribute(node, &format!("on{kind}")).map(str::to_owned) }
     });
     if let Some(source) = source {
-        target.set_handler(kind, Handler::Source(source));
+        target.set_handler(kind, Handler::Source(source), false);
     }
 }
 

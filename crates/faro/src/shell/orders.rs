@@ -1,5 +1,8 @@
 //! Lo que se pide: desde los menús, con el teclado o desde la interfaz.
 
+use faro_base::Image;
+use faro_gfx::Surface;
+
 use super::*;
 
 impl Browser {
@@ -84,14 +87,21 @@ impl Browser {
         self.show_state();
     }
 
-    /// Guarda lo que se ve de la página en una imagen.
-    pub(super) fn capture(&mut self) {
-        let Some(tab) = self.tab() else { return };
-        let Some(mut page) = tab.frame.as_ref().map(|sheet| sheet.surface.clone()) else { return };
-        let width = page.width() as usize;
+    /// Lo que se ve de la página, con sus vídeos y sin la interfaz.
+    pub(super) fn page_picture(&self) -> Option<Image> {
+        let tab = self.tab()?;
+        let shown = tab.frame.as_ref()?;
+        let (width, height) = shown.size();
+        let mut page = Surface::new(width as u32, height as u32);
+        page.pixels_mut().copy_from_slice(&shown.pixels());
         let films = tab.films.iter().filter_map(|film| film.now(0.0));
         films.for_each(|film| film.lay_under(page.pixels_mut().as_flattened_mut(), width));
-        let image = page.to_image();
+        Some(page.to_image())
+    }
+
+    /// Guarda lo que se ve de la página en una imagen.
+    pub(super) fn capture(&mut self) {
+        let Some(image) = self.page_picture() else { return };
         let Some(path) = pick_save_path("captura.png") else { return };
         let done = std::fs::write(&path, faro_image::png::encode(&image));
         self.saved(&path, done);
@@ -158,7 +168,7 @@ impl Browser {
             "ready" => {
                 self.is_ready = true;
                 self.call("faroUI.showTools", &[Arg::Flag(self.has_tools)]);
-                self.call("faroUI.dark", &[Arg::Flag(self.is_dark)]);
+                self.call("faroUI.dark", &[Arg::Flag(self.taste.is_dark)]);
                 self.show_tabs();
                 self.show_state();
                 if self.focus == Part::Interface {

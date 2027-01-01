@@ -1,11 +1,19 @@
-//! Una pestaña: un hilo con su página, su historial y su lienzo. La interfaz del navegador es otra, con una página propia.
+//! Una pestaña: un hilo con su página y su historial, y otro que la dibuja. La interfaz del navegador es otra, con una página propia.
+//!
+//! La página escribe lo que se ve y lo que hay alrededor, y lo deja en una mesa ([`desk`]). De ahí lo coge el pintor ([`painter`]), y ahí mismo la ventana
+//! mueve lo que pida la rueda sin esperar a nadie. Así una web se desplaza igual de bien mientras un guion la tiene ocupada.
 
+mod course;
+mod desk;
 mod films;
 mod host;
 mod naps;
+mod pace;
+mod painter;
 mod permits;
 mod sheet;
 mod trips;
+mod writing;
 
 use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -13,25 +21,30 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
-use faro_base::{Point, Rect, Size};
+use faro_base::{Lu, Point, Rect, Size};
 use faro_dom::{NodeId, names};
 use faro_http::{Canceller, Client};
 use faro_js::ConsoleLevel;
-use faro_paint::Rasterizer;
 use faro_url::Url;
 use faro_web::{
-    Answer, Caret, Edit, Modifiers, Mouse, Navigation, Online, Options, Outcome, Page, Popup, STACK_SIZE, Vault,
+    Answer, Caret, Edit, Glide, Modifiers, Mouse, Navigation, Online, Options, Outcome, Page, Popup, STACK_SIZE, Vault,
+    Wheel,
 };
+use faro_window::{Shown, system_is_dark, system_reduces_motion, system_scrolls_gradually};
 
+pub(crate) use self::course::Pushed;
+use self::desk::{Delivery, Desk};
+pub(crate) use self::desk::{Handle, Mover};
 pub(crate) use self::films::Floating;
 use self::host::Host;
 pub(crate) use self::host::{Question, Reply};
 pub(crate) use self::naps::{Nap, Start};
+use self::pace::Pace;
 use self::permits::{Permits, Verdict};
-use self::sheet::Drawing;
-pub(crate) use self::sheet::Sheet;
 pub(crate) use self::trips::may_follow;
 use self::trips::shown_address;
+pub(crate) use self::writing::Reaction;
+use self::writing::Writing;
 use crate::pages;
 use crate::profile::{Profile, cookie_key};
 use crate::text::{clip, plain};
@@ -42,6 +55,8 @@ pub(crate) struct Shared {
     profile: Mutex<Profile>,
     /// Las bases de datos de las páginas.
     pub vault: Arc<Vault>,
+    /// El ritmo de la pantalla en la que se ven.
+    pub pace: Arc<Pace>,
 }
 
 impl Shared {
@@ -52,7 +67,7 @@ impl Shared {
     fn with(client: Client, profile: Profile) -> Shared {
         client.cookies().import(&profile.cookies, client.now());
         let vault = profile.vault();
-        Shared { client, profile: Mutex::new(profile), vault }
+        Shared { client, profile: Mutex::new(profile), vault, pace: Arc::default() }
     }
 
     pub fn profile(&self) -> MutexGuard<'_, Profile> {
@@ -79,6 +94,25 @@ impl Shared {
     }
 }
 
+/// Lo que la persona ha pedido en los ajustes del equipo.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub(crate) struct Taste {
+    /// Colores oscuros.
+    pub is_dark: bool,
+    /// Que las cosas se muevan lo menos posible.
+    pub is_calm: bool,
+    /// Que lo que se desplaza a saltos llegue poco a poco.
+    pub is_gradual: bool,
+}
+
+impl Taste {
+    pub fn read(is_dark: bool) -> Taste {
+        let is_calm = system_reduces_motion();
+        let (is_dark, is_gradual) = (is_dark || system_is_dark(), !is_calm && system_scrolls_gradually());
+        Taste { is_dark, is_calm, is_gradual }
+    }
+}
+
 /// Cómo se ve una pestaña.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub(crate) struct View {
@@ -86,9 +120,9 @@ pub(crate) struct View {
     pub size: Size,
     /// Píxeles por punto.
     pub scale: f32,
-    pub is_dark: bool,
-    /// La persona prefiere que las cosas se muevan lo menos posible.
-    pub is_calm: bool,
+    pub taste: Taste,
+    /// La ventana entera no se ve: la tapan otras, está minimizada o la pantalla está apagada.
+    pub is_covered: bool,
 }
 
 /// Lo que se le pide a una pestaña. Las posiciones van en puntos desde su esquina.
@@ -102,8 +136,17 @@ pub(crate) enum Command {
     Zoom(f32),
     /// Se ve, así que hay que dibujarla.
     Show(bool),
+    /// La ventana ha dejado de verse, o ha vuelto. Es como estar detrás, pero sin soltar el último dibujo: al destaparla tiene que salir en el acto.
+    Cover(bool),
     Mouse(Point, Mouse, Modifiers),
-    Wheel(Point, Point, Modifiers),
+    /// La rueda. Decide la página.
+    Wheel(Wheel),
+    /// Lo mismo, y que diga con un [`Report::Wheeled`] qué ha hecho.
+    Ask(Wheel),
+    /// La ventana mueve algo con la rueda: en qué página, qué número de empujón es y qué ha sido.
+    Glided(u64, u64, Glide),
+    /// La persona ha dejado de mover cosas con la rueda, salvo que antes de esto llegue otro paso.
+    Lift(Duration),
     /// Pulsada o soltada, `key`, `code`, modificadores y si se repite.
     Key(bool, String, &'static str, Modifiers, bool),
     Text(String),
@@ -123,8 +166,6 @@ pub(crate) enum Command {
     Evaluate(String),
     /// Hace falta el árbol del documento para el inspector.
     Inspect,
-    /// Ya se ha enseñado un fotograma: devuelve el lienzo para el siguiente.
-    Presented(Sheet),
     /// Nadie la mira desde hace rato: que suelte la página, si no se pierde nada.
     Sleep,
     /// Ha llegado un documento.
@@ -135,16 +176,30 @@ pub(crate) enum Command {
     Close,
 }
 
+/// Un dibujo de la página, y lo que va con él.
+pub(crate) struct Frame {
+    pub shown: Shown,
+    /// El cursor de texto.
+    pub caret: Option<Caret>,
+    /// Qué parte de la página se ve: por dónde va y cuánto es, de cero a uno.
+    pub part: Option<(f32, f32)>,
+    /// Lo que han bajado entre todas las cajas con barra, en puntos.
+    pub depth: f32,
+    pub films: Vec<Floating>,
+    /// Hasta que no se suelta no se hace otro.
+    pub delivery: Delivery,
+}
+
 /// Lo que cuenta una pestaña.
 pub(crate) enum Report {
     State(State),
-    /// Lo dibujado, qué píxeles cambian respecto a lo anterior, el cursor de texto y qué parte de la página se ve: por dónde va y cuánto es, de cero
-    /// a uno.
-    Frame(Sheet, Option<Rect<i32>>, Option<Caret>, Option<(f32, f32)>, Vec<Floating>),
+    Frame(Frame),
     /// La página está igual, pero ya no tiene los mismos vídeos en los mismos sitios.
     Films(Vec<Floating>),
     /// Alguno de los vídeos que se ven tiene otra imagen. Lo cuenta su hilo, y no el de la página, que puede estar ocupada.
     Film,
+    /// Lo que ha pasado con el paso de la rueda por el que se preguntaba, y de qué gesto era.
+    Wheeled(u64, Reaction),
     Cursor(String),
     /// El enlace y la imagen que hay bajo el ratón.
     Hovered(Option<String>, Option<String>),
@@ -254,12 +309,11 @@ struct Tab {
     view: View,
     zoom: f32,
     is_shown: bool,
-    /// El lienzo, si no lo está enseñando la ventana.
-    sheet: Option<Sheet>,
-    /// Lo que está enseñando la ventana, con el cursor y la parte de la página que se ve.
-    shown: Option<(Arc<Drawing>, Option<Caret>, Option<(f32, f32)>)>,
-    /// Los vídeos que tiene puestos la ventana.
-    films: Vec<Floating>,
+    /// Desde cuándo no la ve nadie.
+    unseen_since: Option<Instant>,
+    /// Donde se deja lo que hay que dibujar.
+    desk: Arc<Desk>,
+    writing: Writing,
     /// Hay que dibujar aunque la página no haya cambiado.
     is_stale: bool,
     state: State,
@@ -267,11 +321,12 @@ struct Tab {
     card: Option<((u64, String), String, String)>,
     cursor: String,
     hovered: (Option<String>, Option<String>),
-    caret: Option<Caret>,
-    /// La última posición del ratón: al desplazarse, cambia lo que tiene debajo.
+    /// La última posición del ratón, en puntos: al desplazarse, cambia lo que tiene debajo.
     mouse: Option<(Point, Modifiers)>,
     is_interface: bool,
     is_closed: bool,
+    /// Se cierra porque se ha dormido, y esto es lo que queda de ella.
+    left: Option<Box<Nap>>,
     /// La página no se ha podido abrir, y lo que se ve es el porqué.
     is_failed: bool,
     /// La página es la respuesta a un formulario: pedirla otra vez sería mandarlo otra vez.
@@ -291,14 +346,11 @@ struct Tab {
     place: Arc<Mutex<String>>,
     hurry: Arc<AtomicBool>,
     host: Rc<Host>,
-    rasterizer: Rasterizer,
     report: Reporter,
     sender: Sender<Command>,
     shared: Arc<Shared>,
 }
 
-/// Lo que se espera a las hojas de estilos y a las fuentes antes de enseñar la página sin ellas.
-const PATIENCE: Duration = Duration::from_millis(1500);
 /// Letras de un título, y de una línea de la consola.
 const MAX_TITLE: usize = 300;
 const MAX_LINE: usize = 4000;
@@ -310,6 +362,7 @@ pub(crate) struct Line {
     sender: Sender<Command>,
     /// Se le ha pedido que se vaya a otro sitio o que se cierre y aún no lo ha hecho. Un guion que no termina no la deja enterarse de otro modo.
     hurry: Arc<AtomicBool>,
+    desk: Arc<Desk>,
 }
 
 impl Line {
@@ -317,8 +370,27 @@ impl Line {
         if command.is_leaving() {
             self.hurry.store(true, Ordering::Relaxed);
         }
+        // Lo que le importa al pintor no espera a que la página lo lea.
+        match command {
+            Command::Show(is_shown) => self.desk.show(is_shown),
+            Command::Close => self.desk.close(),
+            _ => {}
+        }
         // Si su hilo ya no está, no hay a quién decírselo.
         let _ = self.sender.send(command);
+    }
+
+    /// Quién mueve lo que pide la rueda en un punto de la pestaña. Con `is_asked`, a la página ya se le ha preguntado en este gesto.
+    pub fn mover(&self, at: Point, delta: Point, is_asked: bool) -> Mover {
+        self.desk.mover(at, delta, is_asked)
+    }
+
+    /// Mueve una caja sin esperar a la página, y se lo cuenta. De lo que ha dicho la rueda, solo `kept` sirve para moverla.
+    pub fn slide(&self, handle: Handle, wheel: &Wheel, kept: Point) -> Pushed {
+        let tell = |handle: Handle, number: u64, by: Point<Lu>| {
+            self.tell(Command::Glided(handle.page, number, Glide { wheel: Some(*wheel), node: handle.node, by }));
+        };
+        if wheel.is_smooth { self.desk.ride(handle, kept, &tell) } else { self.desk.push(handle, kept, &tell) }
     }
 }
 
@@ -327,22 +399,82 @@ impl Command {
     pub fn is_leaving(&self) -> bool {
         matches!(self, Command::Open(_) | Command::Reload | Command::Stop | Command::Go(_) | Command::Close)
     }
+
+    /// Añade a esta lo que se pide después, si hacer las dos es lo mismo que hacer una. Si no, lo devuelve: de varios movimientos seguidos basta con el
+    /// último, y lo que pide la rueda se suma.
+    fn join(&mut self, next: Command) -> Option<Command> {
+        match (&mut *self, next) {
+            (Command::Mouse(_, Mouse::Move, _), next @ Command::Mouse(_, Mouse::Move, _)) => *self = next,
+            (Command::Wheel(wheel), Command::Wheel(more)) | (Command::Ask(wheel), Command::Ask(more))
+                if can_join(Some(*wheel), Some(more)) =>
+            {
+                add(wheel, &more);
+            }
+            (Command::Glided(page, number, glide), Command::Glided(other, last, more))
+                if (*page, glide.node) == (other, more.node) && can_join(glide.wheel, more.wheel) =>
+            {
+                (*number, glide.by) = (last, glide.by + more.by);
+                match (&mut glide.wheel, more.wheel) {
+                    (Some(wheel), Some(more)) => {
+                        add(wheel, &more);
+                        wheel.at = more.at;
+                    }
+                    (wheel, more) => *wheel = wheel.or(more),
+                }
+            }
+            (_, next) => return Some(next),
+        }
+        None
+    }
+}
+
+/// Suma a un paso de la rueda el siguiente.
+fn add(wheel: &mut Wheel, more: &Wheel) {
+    (wheel.delta, wheel.notches, wheel.pause) = (wheel.delta + more.delta, wheel.notches + more.notches, more.pause);
+}
+
+/// Contarle dos pasos a la página de una vez es lo mismo que contárselos por separado.
+fn can_join(first: Option<Wheel>, second: Option<Wheel>) -> bool {
+    match (first, second) {
+        (Some(first), Some(second)) => {
+            let kind = |wheel: Wheel| (wheel.gesture, wheel.modifiers, wheel.is_smooth);
+            kind(first) == kind(second)
+        }
+        // Lo que se movió antes de girar la rueda tiene que llegar antes.
+        (None, Some(_)) => false,
+        (_, None) => true,
+    }
+}
+
+fn is_interface(url: &Url) -> bool {
+    url.scheme() == "faro" && url.path() == "interfaz"
 }
 
 /// Abre una pestaña en su propio hilo. Se cierra con [`Command::Close`].
 pub(crate) fn spawn(first: Start, view: View, is_shown: bool, shared: Arc<Shared>, report: Reporter) -> Line {
     let (sender, commands) = channel();
-    let line = Line { sender: sender.clone(), hurry: Arc::default() };
-    let (failed, hurry) = (report.clone(), line.hurry.clone());
+    let desk = Arc::new(Desk::new(is_shown, shared.pace.clone()));
+    let line = Line { sender: sender.clone(), hurry: Arc::default(), desk };
+    let (hurry, desk) = (line.hurry.clone(), line.desk.clone());
     let place = Arc::new(Mutex::new(first.url().href()));
     let body = move || {
-        let known = place.clone();
+        let (known, table, last) = (place.clone(), desk.clone(), report.clone());
+        let painter =
+            painter::spawn(desk.clone(), report.clone(), sender.clone(), hurry.clone(), is_interface(first.url()));
         let work = std::panic::AssertUnwindSafe(|| {
-            Tab::new(first, view, is_shown, shared, report, sender, hurry, place).run(&commands);
+            Tab::new(first, view, is_shown, shared, report, sender, hurry, desk, place).run(&commands)
         });
         // Si falla el motor se pierde esta página, y no las demás.
-        if std::panic::catch_unwind(work).is_err() {
-            failed(Report::Crashed(known.lock().unwrap_or_else(PoisonError::into_inner).clone()));
+        let end = std::panic::catch_unwind(work);
+        // La pestaña que ocupe el sitio de esta llevará su número: un dibujo que llegara tarde acabaría en ella.
+        table.close();
+        if let Some(painter) = painter {
+            let _ = painter.join();
+        }
+        match end {
+            Ok(Some(nap)) => last(Report::Asleep(nap)),
+            Ok(None) if !table.is_broken() => {}
+            _ => last(Report::Crashed(known.lock().unwrap_or_else(PoisonError::into_inner).clone())),
         }
     };
     let body = || faro_window::with_own_memory(body);
@@ -361,15 +493,17 @@ impl Tab {
         report: Reporter,
         sender: Sender<Command>,
         hurry: Arc<AtomicBool>,
+        desk: Arc<Desk>,
         place: Arc<Mutex<String>>,
     ) -> Tab {
         let host = Rc::new(Host::new(report.clone(), shared.clone(), hurry.clone()));
-        let is_interface = first.url().scheme() == "faro" && first.url().path() == "interfaz";
+        let is_interface = is_interface(first.url());
         let blank = Answer::local(pages::blank(), Some("text/html"), Vec::new());
         let options = Options {
             scale: view.scale,
-            dark: view.is_dark,
-            reduced_motion: view.is_calm,
+            dark: view.taste.is_dark,
+            reduced_motion: view.taste.is_calm,
+            smooth_scroll: view.taste.is_gradual,
             is_live: true,
             has_sound: true,
             is_transparent: is_interface,
@@ -390,18 +524,18 @@ impl Tab {
             view,
             zoom: 1.0,
             is_shown,
-            sheet: Some(Sheet::blank()),
-            shown: None,
-            films: Vec::new(),
+            unseen_since: (!is_shown || view.is_covered).then(Instant::now),
+            desk,
+            writing: Writing::default(),
             is_stale: true,
             state: State::default(),
             card: None,
             cursor: String::new(),
             hovered: (None, None),
-            caret: None,
             mouse: None,
             is_interface,
             is_closed: false,
+            left: None,
             is_failed: false,
             is_answer: false,
             hidden_title: None,
@@ -413,7 +547,6 @@ impl Tab {
             place,
             hurry,
             host,
-            rasterizer: Rasterizer::new(),
             report,
             sender,
             shared,
@@ -425,61 +558,48 @@ impl Tab {
         tab
     }
 
-    fn run(mut self, commands: &Receiver<Command>) {
-        loop {
-            self.page.advance(self.opened.elapsed());
-            self.follow();
-            self.tell();
-            self.draw();
-            let now = self.opened.elapsed();
-            let next = self.page.next_wakeup().map(|at| at.saturating_sub(now));
-            // Con la pestaña detrás no hay prisa.
-            let next = if self.is_shown { next } else { next.map(|wait| wait.max(Duration::from_millis(250))) };
-            let first = match next {
-                Some(wait) => commands.recv_timeout(wait),
-                None => commands.recv().map_err(|_| RecvTimeoutError::Disconnected),
-            };
-            match first {
-                Ok(command) => self.obey_all(command, commands),
-                Err(RecvTimeoutError::Timeout) => {}
-                Err(RecvTimeoutError::Disconnected) => return,
-            }
-            if self.is_closed {
-                return;
-            }
+    /// Vive hasta que se cierra. Si es porque se ha dormido, devuelve lo que queda de ella.
+    fn run(mut self, commands: &Receiver<Command>) -> Option<Box<Nap>> {
+        faro_window::put_thread_first(self.is_seen());
+        while !self.is_closed {
+            self.turn(commands)?;
         }
+        self.left
     }
 
-    /// Atiende todo lo que haya en la cola. De varios movimientos seguidos basta con el último.
+    /// Hace lo que toque, espera a lo siguiente y lo atiende. `None` si ya no queda quien mande nada.
+    fn turn(&mut self, commands: &Receiver<Command>) -> Option<()> {
+        self.glance();
+        if let Some((every, last)) = self.shared.pace.since(self.opened) {
+            self.page.set_refresh(every, last);
+        }
+        self.page.advance(self.opened.elapsed());
+        self.follow();
+        self.tell();
+        self.draw();
+        self.publish();
+        let first = match self.patience() {
+            Some(wait) => commands.recv_timeout(wait),
+            None => commands.recv().map_err(|_| RecvTimeoutError::Disconnected),
+        };
+        match first {
+            Ok(command) => self.obey_all(command, commands),
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => return None,
+        }
+        Some(())
+    }
+
+    /// Atiende todo lo que haya en la cola, juntando lo que se puede dar de una vez.
     fn obey_all(&mut self, first: Command, commands: &Receiver<Command>) {
         let mut pending = Some(first);
-        while let Some(command) = pending.take().or_else(|| commands.try_recv().ok()) {
-            let command = match command {
-                Command::Mouse(_, Mouse::Move, _) => match commands.try_recv() {
-                    Ok(next @ Command::Mouse(_, Mouse::Move, _)) => {
-                        pending = Some(next);
-                        continue;
-                    }
-                    Ok(next) => {
-                        pending = Some(next);
-                        command
-                    }
-                    Err(_) => command,
-                },
-                Command::Wheel(at, mut delta, modifiers) => {
-                    while let Ok(next) = commands.try_recv() {
-                        match next {
-                            Command::Wheel(_, more, _) => delta = Point::new(delta.x + more.x, delta.y + more.y),
-                            other => {
-                                pending = Some(other);
-                                break;
-                            }
-                        }
-                    }
-                    Command::Wheel(at, delta, modifiers)
+        while let Some(mut command) = pending.take().or_else(|| commands.try_recv().ok()) {
+            while let Ok(next) = commands.try_recv() {
+                pending = command.join(next);
+                if pending.is_some() {
+                    break;
                 }
-                other => other,
-            };
+            }
             self.obey(command);
         }
     }
@@ -513,27 +633,43 @@ impl Tab {
                 self.resize();
             }
             Command::Show(is_shown) => {
-                (self.is_shown, self.is_stale) = (is_shown, true);
-                self.page.set_hidden(!is_shown);
+                self.is_shown = is_shown;
+                self.look();
                 self.hidden_title = (!is_shown).then(|| self.state.title.clone());
-                // Lo que no se ve no ocupa memoria.
-                if let Some(sheet) = self.sheet.as_mut().filter(|_| !is_shown) {
-                    *sheet = Sheet::blank();
-                }
-                self.shown = None;
+                self.writing.rest();
+            }
+            Command::Cover(is_covered) => {
+                self.view.is_covered = is_covered;
+                self.look();
             }
             Command::Mouse(at, what, modifiers) => self.mouse(at, what, modifiers),
-            Command::Wheel(at, delta, modifiers) => {
-                let (at, delta) = (self.to_page(at), self.to_page(delta));
-                self.page.wheel(at, delta, modifiers);
-                self.look_under_mouse();
+            Command::Wheel(wheel) => {
+                self.wheel(&wheel);
             }
+            Command::Ask(wheel) => {
+                let reaction = self.wheel(&wheel);
+                (self.report)(Report::Wheeled(wheel.gesture, reaction));
+            }
+            Command::Glided(page, number, glide) => {
+                self.writing.heard = number;
+                // Los nodos de otra página no significan nada en esta.
+                if page == self.writing.page {
+                    let wheel = glide.wheel.map(|wheel| self.on_page(&wheel));
+                    if !self.page.glide(&Glide { wheel, ..glide }) {
+                        self.desk.halt(Handle { page, node: glide.node });
+                    }
+                    self.writing.slide(glide.wheel.map(|wheel| wheel.at));
+                    // Si la persona se mueve, ya no quiere volver a donde estaba.
+                    self.scroll = self.scroll.filter(|_| glide.by == Point::default());
+                }
+            }
+            Command::Lift(after) => self.page.lift(after),
             Command::Key(is_down, key, code, modifiers, is_repeat) => {
                 if is_down && !matches!(key.as_str(), "Escape" | "Shift" | "Control" | "Alt" | "Meta") {
                     self.touch();
                 }
                 self.page.key(is_down, &key, code, modifiers, is_repeat);
-                self.is_stale = true;
+                self.writing.is_caret_stale = true;
             }
             Command::Text(text) => drop(self.page.text(&text)),
             Command::Edit(edit, text) => {
@@ -549,11 +685,11 @@ impl Tab {
             Command::Pick(node, value, is_done) => self.page.pick(node, &value, is_done),
             Command::Settle => {
                 self.page.settle();
-                self.is_stale = true;
+                self.writing.is_caret_stale = true;
             }
             Command::Compose(text) => {
                 self.page.compose(&text);
-                self.is_stale = true;
+                self.writing.is_caret_stale = true;
             }
             Command::Files(node, paths) => {
                 let files: Vec<_> = paths.iter().filter_map(|path| read_file(path)).collect();
@@ -572,14 +708,9 @@ impl Tab {
                 let text = self.page.evaluate(include_str!("inspect.js"));
                 (self.report)(Report::Document(text.unwrap_or_default()));
             }
-            Command::Presented(sheet) => {
-                self.sheet = Some(if self.is_shown { sheet } else { Sheet::blank() });
-            }
             Command::Sleep => {
-                if let Some(nap) = self.fall_asleep() {
-                    self.is_closed = true;
-                    (self.report)(Report::Asleep(Box::new(nap)));
-                }
+                self.left = self.fall_asleep().map(Box::new);
+                self.is_closed |= self.left.is_some();
             }
             Command::Arrived(trip, visit, outcome) => {
                 if trip == self.trip {
@@ -595,9 +726,25 @@ impl Tab {
         Size::new((self.view.size.width / self.zoom).max(1.0), (self.view.size.height / self.zoom).max(1.0))
     }
 
+    /// La persona la tiene delante.
+    fn is_seen(&self) -> bool {
+        self.is_shown && !self.view.is_covered
+    }
+
+    /// Ha cambiado si se ve.
+    fn look(&mut self) {
+        let is_seen = self.is_seen();
+        self.is_stale = true;
+        self.unseen_since = if is_seen { None } else { self.unseen_since.or_else(|| Some(Instant::now())) };
+        faro_window::put_thread_first(is_seen);
+        self.page.set_hidden(!is_seen);
+    }
+
     fn resize(&mut self) {
-        self.page.set_dark(self.view.is_dark);
-        self.page.set_reduced_motion(self.view.is_calm);
+        let Taste { is_dark, is_calm, is_gradual } = self.view.taste;
+        self.page.set_dark(is_dark);
+        self.page.set_reduced_motion(is_calm);
+        self.page.set_smooth_scroll(is_gradual);
         self.page.resize(self.page_size(), self.view.scale * self.zoom);
         self.is_stale = true;
     }
@@ -606,26 +753,27 @@ impl Tab {
         Point::new(at.x / self.zoom, at.y / self.zoom)
     }
 
+    /// Un paso de la rueda, en las medidas de la página.
+    fn on_page(&self, wheel: &Wheel) -> Wheel {
+        Wheel { at: self.to_page(wheel.at), delta: self.to_page(wheel.delta), ..*wheel }
+    }
+
     fn mouse(&mut self, at: Point, what: Mouse, modifiers: Modifiers) {
         let place = self.to_page(at);
         if matches!(what, Mouse::Down { .. }) {
             self.touch();
         }
-        self.mouse = if what == Mouse::Leave { None } else { Some((place, modifiers)) };
+        self.mouse = if what == Mouse::Leave { None } else { Some((at, modifiers)) };
+        if self.mouse.is_some() {
+            self.writing.point(at);
+        }
+        self.writing.is_caret_stale |= what != Mouse::Move;
         let is_taken = self.page.mouse(place, what, modifiers);
         if matches!(what, Mouse::Down { button: 2, .. }) && !is_taken {
             self.look_at_pointer();
             (self.report)(Report::ContextMenu(at));
         }
         self.look_at_pointer();
-    }
-
-    /// Al moverse la página, el ratón está sobre otra cosa.
-    fn look_under_mouse(&mut self) {
-        if let Some((at, modifiers)) = self.mouse {
-            self.page.mouse(at, Mouse::Move, modifiers);
-            self.look_at_pointer();
-        }
     }
 
     fn look_at_pointer(&mut self) {
@@ -737,63 +885,6 @@ impl Tab {
             None => String::new(),
         }
     }
-
-    // ------------------------------------------------------------------ dibujar
-
-    fn draw(&mut self) {
-        if let Some(to) = self.scroll {
-            self.page.scroll_to(to);
-            if self.page.scroll_position() == to || !self.page.is_loading() {
-                self.scroll = None;
-            }
-        }
-        let is_early = self.page.is_unready() && self.opened.elapsed() < PATIENCE;
-        let is_needed = self.is_stale || self.page.needs_paint();
-        if !self.is_shown || self.sheet.is_none() || !is_needed || is_early {
-            return;
-        }
-        let scale = self.view.scale * self.zoom;
-        let pixels = |points: f32| ((points * self.view.scale).round() as u32).clamp(1, 16_384);
-        let size = (pixels(self.view.size.width), pixels(self.view.size.height));
-        let mut list = self.page.paint();
-        if !self.is_interface {
-            list.float();
-        }
-        let films: Vec<Floating> = list.floating().filter_map(|(film, at)| Floating::new(film, at, scale)).collect();
-        self.show_films(&films);
-        let drawing = Arc::new(Drawing { list, scale, size });
-        self.caret = self.page.caret().map(|caret| Caret { rect: scaled(caret.rect, self.zoom), ..caret });
-        self.is_stale = false;
-        let (whole, seen) = (self.page.size().height, self.page_size().height);
-        let part =
-            (whole > seen + 1.0 && !self.is_interface).then(|| (self.page.scroll_position().y / whole, seen / whole));
-        let old = self.shown.as_ref();
-        let changed = drawing.changes_since(old.map(|(drawing, ..)| &**drawing));
-        if changed.is_none() && old.is_some_and(|(_, caret, old)| (*caret, *old) == (self.caret, part)) {
-            if self.films != films {
-                self.films.clone_from(&films);
-                (self.report)(Report::Films(films));
-            }
-            return;
-        }
-        let Some(mut sheet) = self.sheet.take() else { return };
-        sheet.draw(&drawing, &self.rasterizer, self.is_interface);
-        self.shown = Some((drawing, self.caret, part));
-        self.films.clone_from(&films);
-        (self.report)(Report::Frame(sheet, changed, self.caret, part, films));
-    }
-
-    /// De las imágenes de estos vídeos se entera la ventana sin pasar por la página. De los que ya no van por su cuenta, vuelve a encargarse ella.
-    fn show_films(&self, films: &[Floating]) {
-        let has = |films: &[Floating], film: &Floating| films.iter().any(|other| other.screen == film.screen);
-        for old in self.films.iter().filter(|old| !has(films, old)) {
-            old.screen.unwatch();
-        }
-        for new in films.iter().filter(|new| !has(&self.films, new)) {
-            let report = self.report.clone();
-            new.screen.watch(move || report(Report::Film));
-        }
-    }
 }
 
 fn scaled(r: Rect, by: f32) -> Rect {
@@ -817,5 +908,7 @@ fn read_file(path: &std::path::Path) -> Option<(String, Vec<u8>, String, f64)> {
     Some((name, body, kind.to_owned(), changed.map_or(0.0, |t| t.as_millis() as f64)))
 }
 
+#[cfg(test)]
+pub(crate) use self::desk::tests::Still;
 #[cfg(test)]
 mod tests;

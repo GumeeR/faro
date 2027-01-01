@@ -43,6 +43,9 @@ pub(super) fn bring(ctx: &mut Context, object: &Object) -> Option<NodeId> {
         target.kind.set(Kind::Node(*after));
         object.set_home(&here);
         new.adopt_object(*after, object);
+        if target.is_on_wheel.get() {
+            new.watch_wheel(&target);
+        }
     }
     pairs.first().map(|(_, after)| *after)
 }

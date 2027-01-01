@@ -2,6 +2,7 @@
 
 use crate::document::Document;
 use crate::error::DomError;
+use crate::ids::Key;
 use crate::log::Mutation;
 use crate::node::{Element, NodeId, NodeKind};
 
@@ -323,7 +324,7 @@ impl Document {
         self.settle(node, Place { owner, connected: false, in_shadow: false });
     }
 
-    /// Pone al día lo que un árbol sabe de su sitio después de moverlo: documento al que pertenece, si está conectado e índice de `id`.
+    /// Pone al día lo que un árbol sabe de su sitio después de moverlo: documento al que pertenece, si está conectado e índices.
     pub(crate) fn settle(&mut self, root: NodeId, place: Place) {
         let mut pending = vec![(root, place)];
         // Los que salen del índice se quitan al final, cuando ya se sabe cuáles se han ido todos.
@@ -348,7 +349,7 @@ impl Document {
                     }
                 }
                 match (was_indexed, self.is_indexed(id)) {
-                    (false, true) => self.index_id(id),
+                    (false, true) => Key::ALL.into_iter().for_each(|key| self.add_to_index(id, key)),
                     (true, false) => leaving.push(id),
                     _ => {}
                 }
@@ -356,8 +357,10 @@ impl Document {
             }
         }
         for id in leaving {
-            if let Some(name) = self.element(id).and_then(Element::id).map(str::to_owned) {
-                self.unindex_id(id, &name);
+            for key in Key::ALL {
+                if let Some(value) = self.element(id).and_then(|element| key.read(element)).map(str::to_owned) {
+                    self.drop_from_index(id, key, &value);
+                }
             }
         }
     }

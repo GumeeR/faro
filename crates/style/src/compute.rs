@@ -70,6 +70,11 @@ impl Look {
         }
     }
 
+    /// Verdadero si son los mismos estilos, y no otros iguales.
+    pub fn is_the_same(&self, other: &Look) -> bool {
+        Arc::ptr_eq(&self.own, &other.own) && Arc::ptr_eq(&self.plain, &other.plain)
+    }
+
     /// Verdadero si un hijo hereda lo mismo de los dos, se mire lo que se ve o lo quieto.
     pub fn passes_down_the_same(&self, new: &Look) -> bool {
         self.own.inherits_the_same(&new.own)

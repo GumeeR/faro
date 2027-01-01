@@ -8,12 +8,12 @@
 
 use faro_base::{Lu, Rect, Sides};
 use faro_css::ComputedStyle;
-use faro_css::values::{NoneOr, Shadow};
+use faro_css::values::{NoneOr, Shadow, TextDecorationThickness};
 use faro_layout::{BoxId, BoxKind, LayoutTree, ReplacedKind, Restyled};
 
 use super::outlines::has_outline;
 use super::{Painter, Place};
-use crate::list::SpaceId;
+use crate::list::{ClipId, SpaceId};
 
 /// Lo que hay que saber de todas las cajas para no mirar las que no se ven. Vale mientras no se vuelva a maquetar.
 #[derive(Clone, Default, Debug)]
@@ -98,10 +98,9 @@ fn is_live(kind: &BoxKind) -> bool {
     matches!(kind, BoxKind::Replaced(replaced) if replaced.kind == ReplacedKind::Video)
 }
 
-/// Hasta dónde se mira.
+/// Lo que hay que tener en cuenta para no escribir lo que no se va a ver. Dónde tiene que estar algo para que se vea lo sabe
+/// [`Builder::area`](crate::Builder): lo que lleva dentro una caja con barra también cuenta si asoma al desplazarla.
 pub(super) struct Sight<'a> {
-    /// La parte de la página que se va a ver.
-    pub area: Rect,
     pub overview: &'a Overview,
     /// En cuántos grupos con filtros se está. Un filtro puede traer a la vista algo que estaba fuera, así que dentro se dibuja todo.
     pub filtered: u32,
@@ -110,18 +109,27 @@ pub(super) struct Sight<'a> {
 /// Lo que puede sobresalir una letra: los adornos muy altos, las tildes amontonadas, el subrayado y las sombras.
 fn ink_of(style: &ComputedStyle) -> f32 {
     let shadow = style.text_shadow().0.iter().map(reach).fold(0.0, f32::max);
-    let line = style.text_underline_offset().value().map_or(0.0, |offset| offset.resolve(style.font_size().px).abs());
-    4.0 * style.font_size().px + shadow + line
+    let size = style.font_size().px;
+    let line = style.text_underline_offset().value().map_or(0.0, |offset| offset.resolve(size).abs());
+    let thickness = match style.text_decoration_thickness() {
+        TextDecorationThickness::Length(length) => length.resolve(size).abs(),
+        _ => 0.0,
+    };
+    // Una raya ondulada sube y baja tres veces su grosor, y el contorno de una letra puede acabar en punta.
+    4.0 * size + shadow + line + 5.0 * (thickness + style.text_stroke_width().0)
 }
 
-/// Las sombras de una caja.
+/// Lo que se sale de una caja lo que se cuenta que ocupan sus sombras y su borde.
 fn shadows_of(style: &ComputedStyle) -> f32 {
-    style.box_shadow().iter().map(reach).fold(0.0, f32::max) + 4.0
+    let widths = [style.border_top_width(), style.border_right_width()];
+    let others = [style.border_bottom_width(), style.border_left_width()];
+    let line = widths.into_iter().chain(others).map(|width| width.0).fold(0.0, f32::max);
+    style.box_shadow().iter().map(reach).fold(0.0, f32::max) + line / 2.0 + 4.0
 }
 
-/// Su contorno.
+/// Lo mismo de su contorno.
 fn outline_of(style: &ComputedStyle) -> f32 {
-    style.outline_width().0 + style.outline_offset().0.abs() + 8.0
+    1.5 * style.outline_width().0 + style.outline_offset().0.abs() + 8.0
 }
 
 /// Hasta dónde llega una sombra desde lo que la da.
@@ -147,7 +155,17 @@ impl<'a> Painter<'a> {
     /// Entre qué alturas hay que mirar en unas coordenadas para no perderse nada. `None` si no se sabe.
     pub(super) fn heights_in_sight(&self, space: SpaceId) -> Option<(Lu, Lu)> {
         let sight = self.sight.as_ref().filter(|sight| sight.filtered == 0)?;
-        let area = self.out.to_page(space).invert()?.apply_rect(&sight.area);
+        let to_page = self.out.to_page(space);
+        if to_page.b != 0.0 || to_page.c != 0.0 {
+            // En algo girado, las alturas descartan cosas que el rollo da por vistas al desplazarlo, que solo mira el rectángulo en el que cabe cada una. Se
+            // ve igual, pero parecería que han cambiado.
+            return None;
+        }
+        let Some(area) = self.out.area(space, ClipId::default()) else {
+            // Ahí no se va a ver nada.
+            return Some((Lu::MAX, Lu::MAX));
+        };
+        let area = to_page.invert()?.apply_rect(&area);
         let margin = sight.overview.reach.all + 1.0;
         Some((Lu::from_f32(area.y - margin), Lu::from_f32(area.bottom() + margin)))
     }
@@ -159,10 +177,12 @@ impl<'a> Painter<'a> {
 
     /// Verdadero si nada de lo que hay a menos de `margin` de un rectángulo se va a ver.
     fn is_out_of_sight(&self, rect: Rect<Lu>, margin: f32, place: &Place) -> bool {
-        let Some(sight) = self.sight.as_ref().filter(|sight| sight.filtered == 0) else { return false };
+        if self.sight.as_ref().is_none_or(|sight| sight.filtered > 0) {
+            return false;
+        }
+        let Some(area) = self.out.area(place.space, place.clip) else { return true };
         let rect = rect.to_f32().outset(Sides::all(margin));
         let rect = self.out.to_page(place.space).apply_rect(&rect);
-        let area = &sight.area;
         rect.right() < area.x || rect.x > area.right() || rect.bottom() < area.y || rect.y > area.bottom()
     }
 

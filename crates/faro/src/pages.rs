@@ -139,12 +139,16 @@ pub(crate) fn crash(address: &str) -> Url {
     url
 }
 
+/// Es la página que cuenta que otra ha fallado.
+pub(crate) fn is_crash(url: &Url) -> bool {
+    url.scheme() == "faro" && url.path() == "fallo"
+}
+
 /// La que ha fallado, si esta es la página que lo cuenta.
 pub(crate) fn crashed_address(url: &Url) -> Option<Url> {
-    let is_crash = url.scheme() == "faro" && url.path() == "fallo";
     // Escrita a mano puede traer cualquier cosa.
     let is_page = |url: &Url| matches!(url.scheme(), "http" | "https" | "file" | "data" | "about");
-    url.fragment().filter(|_| is_crash).and_then(|address| Url::parse(address).ok()).filter(is_page)
+    url.fragment().filter(|_| is_crash(url)).and_then(|address| Url::parse(address).ok()).filter(is_page)
 }
 
 fn crashed(url: &Url) -> Answer {

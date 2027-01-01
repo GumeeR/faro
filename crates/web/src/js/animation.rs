@@ -20,9 +20,9 @@ impl NativeData for Handle {
     }
 }
 
-/// Da un paso al reloj de las animaciones y cuenta lo que haya pasado. Va antes de `requestAnimationFrame` (HTML §8.1.7.3).
-pub(super) fn run_step(ctx: &mut Context, world: &World) {
-    let step = world.core.borrow_mut().step(world.now.get().as_secs_f64() * 1000.0);
+/// Lleva el reloj de las animaciones a esa hora, en milisegundos, y cuenta lo que haya pasado. Va antes de `requestAnimationFrame` (HTML §8.1.7.3).
+pub(super) fn run_step(ctx: &mut Context, world: &World, now: f64) {
+    let step = world.core.borrow_mut().step(now);
     tell(ctx, world, &step.watched);
     if step.notices.is_empty() {
         return;

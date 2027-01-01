@@ -17,8 +17,25 @@ impl Waker {
     pub fn wake(&self) {}
 }
 
+/// El refresco de la pantalla. En este sistema no se sabe.
+#[derive(Debug)]
+pub struct Pulse(());
+
+impl Pulse {
+    /// No hace nada.
+    pub fn run(&self, _is_wanted: bool) {}
+
+    /// Nunca se ha avisado.
+    pub fn last(&self) -> Option<(std::time::Duration, std::time::Instant)> {
+        None
+    }
+}
+
 #[allow(missing_docs)]
 impl Window {
+    pub fn pulse(&self, _beat: impl Fn() + Send + 'static) -> Option<Pulse> {
+        None
+    }
     pub fn size(&self) -> (f64, f64) {
         (0.0, 0.0)
     }
@@ -28,16 +45,9 @@ impl Window {
     pub fn pixel_size(&self) -> (usize, usize) {
         (0, 0)
     }
-    pub fn present(
-        &self,
-        _size: (usize, usize),
-        _rows: std::ops::Range<usize>,
-        _films: &[crate::Film],
-        _paint: &mut crate::Painter<'_, '_>,
-    ) {
-    }
-    pub fn picture(&self) -> Option<(Vec<u8>, usize, usize)> {
-        None
+    pub fn show(&self, _scene: &crate::Scene<'_>) {}
+    pub fn picture(&self) -> (Vec<u8>, usize, usize) {
+        (Vec::new(), 0, 0)
     }
     pub fn photograph(&self) -> Option<(Vec<u8>, usize, usize)> {
         None
@@ -79,9 +89,17 @@ pub fn system_is_dark() -> bool {
     false
 }
 
+/// No hace nada.
+pub fn put_thread_first(_is_first: bool) {}
+
 /// Nadie lo ha pedido.
 pub fn system_reduces_motion() -> bool {
     false
+}
+
+/// Nadie ha dicho que no.
+pub fn system_scrolls_gradually() -> bool {
+    true
 }
 
 /// Sin diálogo.
@@ -108,4 +126,45 @@ pub use std::alloc::System as Memory;
 /// Solo hace `work`.
 pub fn with_own_memory<T>(work: impl FnOnce() -> T) -> T {
     work()
+}
+
+/// Una superficie en memoria corriente.
+#[derive(Debug)]
+pub(crate) struct Surface {
+    pixels: Vec<[u8; 4]>,
+    size: (usize, usize),
+}
+
+impl Surface {
+    pub fn new(width: usize, height: usize) -> Option<Surface> {
+        Some(Surface { pixels: vec![[0; 4]; width * height], size: (width, height) })
+    }
+    pub fn is_in_use(&self) -> bool {
+        false
+    }
+}
+
+/// Una superficie con la que se está trabajando.
+#[derive(Debug)]
+pub(crate) struct Held(std::sync::Arc<Surface>);
+
+impl Held {
+    pub fn read(surface: &std::sync::Arc<Surface>) -> Option<Held> {
+        Some(Held(surface.clone()))
+    }
+    pub fn write(mut surface: std::sync::Arc<Surface>) -> Option<Held> {
+        std::sync::Arc::get_mut(&mut surface).is_some().then_some(Held(surface))
+    }
+    pub fn stride(&self) -> usize {
+        self.0.size.0
+    }
+    pub fn pixels(&self) -> &[[u8; 4]] {
+        &self.0.pixels
+    }
+    pub fn pixels_mut(&mut self) -> &mut [[u8; 4]] {
+        std::sync::Arc::get_mut(&mut self.0).map_or(&mut [], |surface| &mut surface.pixels)
+    }
+    pub fn release(self) -> std::sync::Arc<Surface> {
+        self.0
+    }
 }

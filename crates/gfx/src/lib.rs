@@ -77,7 +77,8 @@
 //!
 //! # Lo que no hace
 //!
-//! - Transformaciones con perspectiva: solo afines.
+//! - Dibujar directamente en perspectiva: el lienzo solo tiene transformaciones afines. Lo que se incline se dibuja de frente en otra
+//!   [`Surface`] y se pone con [`Projected`].
 //! - Más de 8 bits por canal, ni otros espacios de color. Un degradado que CSS pida en otro (`in oklab`) se imita con más
 //!   paradas.
 //! - Suavizado de texto por subpíxeles de color.
@@ -98,6 +99,7 @@ mod mask;
 mod paint;
 mod pattern;
 mod pixel;
+mod projection;
 mod raster;
 mod rect;
 mod scratch;
@@ -118,5 +120,6 @@ pub use mask::Mask;
 pub use paint::Paint;
 pub use pattern::{Extend, Pattern, Sampling};
 pub use pixel::Pixel;
+pub use projection::{Projected, Projection};
 pub use stroke::{LineCap, LineJoin, Stroke};
 pub use surface::{Surface, Tile};

@@ -1,0 +1,192 @@
+//! Lo que se mueve sin la página: lo que lleva dentro cada caja con barra, y las cajas `sticky`.
+//!
+//! Se escribe en coordenadas propias, y al desplazar algo solo cambia cómo se pasa de unas a otras. Cuando moverlo no es solo trasladarlo, se escribe donde
+//! está y se apunta que esa caja con barra no se puede mover sola.
+
+use faro_base::{Lu, Point};
+use faro_css::values::{Matrix4, Overflow, OverscrollBehavior};
+use faro_layout::{BoxId, Source};
+
+use super::effects::border_box;
+use super::{Painter, Place, Plane};
+use crate::list::SpaceId;
+use crate::roll::Scroller;
+use crate::sheet::Pegged;
+
+/// Lo que se sabe de una caja que se puede desplazar.
+#[derive(Clone, Copy)]
+pub(super) struct Bar {
+    /// Su puesto en el rollo. `None` si no hace falta que esté: no hay a dónde ir.
+    index: Option<usize>,
+    /// Lo que lleva dentro va en coordenadas propias.
+    has_content: bool,
+    /// Lo que se resta al sitio de lo que lleva dentro.
+    by: Point<Lu>,
+    /// Las últimas coordenadas en las que se ha visto, y las de lo que lleva dentro: casi siempre son las mismas.
+    last: Option<(SpaceId, SpaceId)>,
+}
+
+impl Painter<'_> {
+    /// Apunta la ventana, que va siempre la primera.
+    pub(super) fn add_window(&mut self) {
+        let root = self.tree.root();
+        if let Some(place) = self.places(root).first().copied() {
+            self.inside(root, &place);
+        }
+    }
+
+    /// Lleva `inner`, un sitio de dentro de una caja con barra, a donde está lo que contiene. `place` es el de la caja.
+    pub(super) fn scrolled(&mut self, id: BoxId, place: &Place, inner: &mut Place) {
+        let bar = match self.bars.get(&id) {
+            Some(bar) => *bar,
+            None => {
+                let bar = self.bar(id, place, inner);
+                self.bars.insert(id, bar);
+                bar
+            }
+        };
+        inner.at = inner.at - bar.by;
+        let Some(index) = bar.index else { return };
+        if !bar.has_content {
+            self.out.add_port(index, inner.clip);
+            return;
+        }
+        if let Some((outer, content)) = bar.last.filter(|(outer, _)| *outer == place.space) {
+            debug_assert_eq!(self.contents.get(&(outer, id)), Some(&content));
+            inner.space = content;
+            return;
+        }
+        let key = (place.space, id);
+        inner.space = match self.contents.get(&key) {
+            Some(space) => *space,
+            None => {
+                self.out.add_port(index, inner.clip);
+                let space = self.out.content(index, place.space, inner.clip);
+                self.add_plane(space, place.space);
+                self.contents.insert(key, space);
+                space
+            }
+        };
+        self.bars.insert(id, Bar { last: Some((place.space, inner.space)), ..bar });
+    }
+
+    /// Averigua lo que hay que saber de una caja con barra, y la apunta en el rollo si se puede mover o si corta el paso a las de fuera.
+    fn bar(&mut self, id: BoxId, place: &Place, inner: &Place) -> Bar {
+        let tree = self.tree;
+        let b = &tree[id];
+        let (offset, (min, max)) = (tree.scroll_offset(id, self.scene.scroll), b.scroll_range());
+        let is_window = id == tree.root();
+        let node = tree.node_of(id);
+        let is_for_person = b.overflow.map(|how| matches!(how, Overflow::Auto | Overflow::Scroll));
+        let keeps_rest = self.keeps_rest(id);
+        let can_move = min != max;
+        // La que se queda con el movimiento que le sobra lo hace también cuando no tiene a dónde ir, y aunque no la pueda mover la persona.
+        if !(can_move || is_window || keeps_rest != [false; 2]) {
+            return Bar { index: None, has_content: false, by: offset, last: None };
+        }
+        // Lo que se ha desplazado se apunta por nodo: la de un `::before` se mueve con lo que se mueva la de su elemento, y no se puede mover una sola.
+        let is_own = matches!(tree[id].source, Source::Element(_) | Source::Viewport(_));
+        if !is_own && let Some(index) = tree.box_of(node).and_then(|b| self.bars.get(&b)).and_then(|bar| bar.index) {
+            self.out.hold(index);
+        }
+        // Lo que va en columnas se corta según dónde caiga, y con perspectiva lo de dentro no se mueve todo lo mismo.
+        let is_free = is_own && place.column.is_none() && tree.perspective(id).is_none() && !tree.keeps_depth(id);
+        let mut around = tree.scroller(id);
+        let parent = loop {
+            match around.map(|a| (a, self.bars.get(&a).and_then(|bar| bar.index))) {
+                Some((_, Some(index))) => break Some(index),
+                Some((a, None)) => around = tree.scroller(a),
+                None => break (!is_window).then_some(0),
+            }
+        };
+        let scroller = Scroller { node, parent, offset, min, max, is_for_person, keeps_rest, is_free };
+        let index = self.out.scroller(scroller, place.space, inner.clip);
+        let has_content = is_free && (can_move || is_window);
+        let by = if has_content { self.out.anchor(index) } else { offset };
+        Bar { index: Some(index), has_content, by, last: None }
+    }
+
+    /// Si una caja se queda, a lo ancho y a lo alto, con el movimiento que le sobra. Solo cuenta en las que son de verdad cajas con barra.
+    fn keeps_rest(&self, id: BoxId) -> [bool; 2] {
+        let (tree, document) = (self.tree, self.scene.document);
+        // En la ventana manda el de `<html>`. El `overflow` de `<body>` puede pasar a ella, pero esto no.
+        let from = if id == tree.root() {
+            document.document_element(document.root()).and_then(|html| tree.box_of(html))
+        } else {
+            Some(id).filter(|id| tree[*id].is_scroll_container())
+        };
+        let keeps = |how: &OverscrollBehavior| matches!(how, OverscrollBehavior::Contain | OverscrollBehavior::None);
+        from.map(|from| self.style(from))
+            .map_or([false; 2], |style| [style.overscroll_behavior_x(), style.overscroll_behavior_y()].map(keeps))
+    }
+
+    /// Pone en su sitio una caja `sticky`, o que está en una línea que lo es.
+    pub(super) fn stick(&mut self, id: BoxId, container: BoxId, place: &mut Place) {
+        let tree = self.tree;
+        let mut boxes = tree.stuck_by(id).peekable();
+        if boxes.peek().is_none() {
+            return;
+        }
+        let (mut pegs, mut still) = (Vec::new(), Point::default());
+        for b in boxes {
+            match self.peg(b) {
+                Some(peg) => pegs.push(peg),
+                None => still = still + tree.sticky_offset(b, self.scene.scroll),
+            }
+        }
+        // Con lo de fuera quieto está siempre en el mismo sitio. Y lo que va en columnas, o con perspectiva, no solo se traslada.
+        let is_still = pegs.is_empty() || place.column.is_some();
+        if is_still || tree.keeps_depth(container) || tree.perspective(container).is_some() {
+            place.at = place.at + tree.stuck_offset(id, self.scene.scroll);
+            pegs.iter().for_each(|peg| self.out.hold(self.out.scroller_of(*peg)));
+            return;
+        }
+        // Se escribe donde ha quedado, para que cada borde caiga en el píxel que le toca ahí.
+        place.at = place.at + still + self.out.stuck(&pegs);
+        let area = border_box(tree, id).translate(place.at);
+        let space = self.out.stick(place.space, pegs, area);
+        self.add_plane(space, place.space);
+        place.space = space;
+    }
+
+    /// El puesto de una caja `sticky` entre las que se mueven. `None` si nada la mueve.
+    fn peg(&mut self, id: BoxId) -> Option<u32> {
+        if let Some(known) = self.pegs.get(&id) {
+            return *known;
+        }
+        let tree = self.tree;
+        // Las que la contienen van antes. Se buscan de una vez: puede haber miles, unas dentro de otras.
+        let mut unknown = vec![id];
+        let mut at = id;
+        while let Some(around) = tree.sticky_around(at).filter(|around| !self.pegs.contains_key(around)) {
+            unknown.push(around);
+            at = around;
+        }
+        while let Some(next) = unknown.pop() {
+            let found = self.new_peg(next);
+            self.pegs.insert(next, found);
+        }
+        self.pegs.get(&id).copied().flatten()
+    }
+
+    fn new_peg(&mut self, id: BoxId) -> Option<u32> {
+        let tree = self.tree;
+        let (peg, scroller) = tree.peg(id)?;
+        let scroller = scroller?;
+        // Ya se ha pasado por ella para llegar hasta aquí. Si no está, es que no tiene a dónde ir.
+        let bar = self.bars.get(&scroller)?;
+        let index = bar.index.filter(|index| bar.has_content && self.out.is_free(*index))?;
+        let known = |around: Option<BoxId>| around.and_then(|around| self.pegs.get(&around).copied().flatten());
+        let around = known(tree.sticky_around(id));
+        let is_sticky = tree[scroller].sticky.is_some();
+        let beyond = known(if is_sticky { Some(scroller) } else { tree.sticky_around(scroller) });
+        Some(self.out.peg(Pegged { peg, scroller: index as u32, around, beyond }))
+    }
+
+    /// Apunta en qué plano están unas coordenadas que solo se desplazan respecto a otras.
+    fn add_plane(&mut self, space: SpaceId, parent: SpaceId) {
+        let is_upright = self.plane(parent).is_upright;
+        debug_assert_eq!(space.index(), self.planes.len(), "cada coordenada tiene su plano");
+        self.planes.push(Plane { base: parent, since: Matrix4::IDENTITY, is_upright, is_deep: false });
+    }
+}

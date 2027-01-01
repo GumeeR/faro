@@ -20,6 +20,8 @@ mod replaced;
 mod table;
 mod text;
 
+pub use controls::list_rows;
+
 use std::sync::Arc;
 
 use faro_base::{Lu, Size};
@@ -369,11 +371,13 @@ impl Builder<'_> {
             if proto.b.kind_has_children() && !self.fill_special(node, &style, &mut proto) {
                 let mut children = Vec::new();
                 self.marker(node, &style, &mut proto, &mut children);
+                children.extend(self.group_label(node, &style));
                 self.contents(node, &style, &mut children);
                 if self.document.is_html(node, &names::FIELDSET) {
                     self.legend(&mut proto, &mut children);
                 }
                 self.arrange(&mut proto, children);
+                self.list_height(node, &style, &mut proto);
             }
             out.push(proto);
         }

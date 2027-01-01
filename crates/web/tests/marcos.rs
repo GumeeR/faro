@@ -7,7 +7,7 @@ use std::rc::Rc;
 use comun::*;
 use faro_base::{Color, Point};
 use faro_gfx::Surface;
-use faro_web::{Mouse, Page};
+use faro_web::{Mouse, Page, Wheel};
 
 /// El color de un punto de la página, como `#rrggbb`.
 fn pixel(page: &mut Page, x: u32, y: u32) -> String {
@@ -493,10 +493,11 @@ fn se_ven_y_se_mueven() {
         assert!(!page.needs_paint());
         // La rueda mueve lo de dentro hasta el final; luego, la página.
         let at = Point::new(200.0, 100.0);
-        assert!(page.wheel(at, Point::new(0.0, 100.0), NONE) && page.needs_paint());
+        assert!(page.wheel(&Wheel::fine(at, Point::new(0.0, 100.0), NONE)).is_done() && page.needs_paint());
         assert_eq!(pixel(&mut page, 200, 100), "#ff00ff");
         check(&mut page, &[("[f.contentWindow.scrollY, scrollY].join()", "100,0")]);
-        assert!(page.wheel(at, Point::new(0.0, 100.0), NONE) && page.wheel(at, Point::new(0.0, 30.0), NONE));
+        assert!(page.wheel(&Wheel::fine(at, Point::new(0.0, 100.0), NONE)).is_done());
+        assert!(page.wheel(&Wheel::fine(at, Point::new(0.0, 30.0), NONE)).is_done());
         check(&mut page, &[("[f.contentWindow.scrollY, scrollY].join()", "200,30"), ("scrollTo(0, 0); 0", "0")]);
         // Cambiar de tamaño lo sabe el de dentro.
         check(

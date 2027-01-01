@@ -6,7 +6,7 @@ use std::ops::Index;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::error::DomError;
-use crate::ids::IdIndex;
+use crate::ids::Lookup;
 use crate::log::{Mutation, Recording};
 use crate::name::Name;
 use crate::names;
@@ -33,7 +33,8 @@ pub struct Document {
     /// Huecos que se pueden reutilizar.
     free: Vec<u32>,
     root: NodeId,
-    pub(crate) ids: IdIndex,
+    /// Por cada [`Key`](crate::ids::Key), los elementos que tienen cada valor.
+    pub(crate) lookups: [Lookup; 2],
     /// Lo que se ha asignado a cada `<slot>` con `slot.assign()`. Se usa tan poco que no merece un campo en cada elemento.
     pub(crate) manual_slots: HashMap<NodeId, Vec<NodeId>>,
     /// Formulario al que el analizador ha asociado un control que no está dentro de él.
@@ -69,7 +70,7 @@ impl Document {
             nodes: Vec::new(),
             free: Vec::new(),
             root,
-            ids: IdIndex::default(),
+            lookups: Default::default(),
             manual_slots: HashMap::default(),
             parsed_forms: HashMap::default(),
             recording: Recording::default(),

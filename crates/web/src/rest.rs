@@ -37,6 +37,15 @@ pub enum Awake {
 }
 
 impl Page {
+    fn all_living(&self) -> Vec<Rc<Living>> {
+        self.tree.all().iter().filter_map(|frame| frame.living.borrow().clone()).collect()
+    }
+
+    /// Se está oyendo algo de la página o de sus marcos.
+    pub fn is_sounding(&self) -> bool {
+        self.all_living().iter().any(|living| living.world.is_sounding())
+    }
+
     /// Lo que hay que recordar de la página. No la suelta todavía: para eso, [`leave`](Self::leave).
     ///
     /// # Errors
@@ -46,10 +55,10 @@ impl Page {
         if self.is_loading() {
             return Err(Awake::Loading);
         }
-        let all: Vec<Rc<Living>> = self.tree.all().iter().filter_map(|frame| frame.living.borrow().clone()).collect();
-        if all.iter().any(|living| living.world.is_sounding()) {
+        if self.is_sounding() {
             return Err(Awake::Playing);
         }
+        let all = self.all_living();
         let ask = |name: &str| {
             all.iter().any(|living| {
                 let said = self.tree.enter(living, |ctx, world| world.run(ctx, |ctx| world.hook(ctx, name, &[])));

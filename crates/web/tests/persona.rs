@@ -8,7 +8,7 @@ use faro_base::{Point, Size};
 use faro_url::Url;
 use faro_web::{
     Answer, Dialog, DialogReply, Edit, Embedder, Modifiers, Mouse, Offline, Options, Page, Popup, STACK_SIZE,
-    StorageArea,
+    StorageArea, Wheel,
 };
 
 /// Contesta que sí a todo y se acuerda de lo que le den.
@@ -260,7 +260,7 @@ fn listas_dialogos_y_desplazamiento() {
             assert_eq!(js(page, "s.value"), "3");
             let at = center(page, "#v");
             for _ in 0..4 {
-                page.wheel(at, Point::new(0.0, 60.0), NONE);
+                page.wheel(&Wheel::fine(at, Point::new(0.0, 60.0), NONE));
             }
             assert_eq!(js(page, "v.scrollTop + ' ' + scrollY"), "150 60", "al llegar al final sigue la página");
             js(page, "d.showModal(); 0");

@@ -2,10 +2,9 @@
 
 use std::sync::Arc;
 
-use faro_base::{Affine, Point, Rect};
-use faro_css::values::Overflow;
+use faro_base::{Affine, Rect};
 use faro_dom::{Namespace, NodeId};
-use faro_layout::{BoxId, NaturalSize};
+use faro_layout::NaturalSize;
 use faro_svg::Figure;
 
 use super::{Core, StyleHost};
@@ -34,16 +33,9 @@ impl Core {
     pub fn visible_part(&mut self, node: NodeId, rect: Rect) -> Option<Rect> {
         let window = self.styles.device().viewport;
         self.with_view(|core, view| {
-            let tree = &view.tree;
             let window = Rect::new(0.0, 0.0, window.width, window.height);
-            let around =
-                std::iter::successors(tree.containing_block(tree.box_of(node)?), |id| tree.containing_block(*id));
-            let cuts = |id: &BoxId| *id != tree.root() && tree[*id].overflow.iter().all(|o| *o != Overflow::Visible);
-            let clips = around.filter(cuts).filter_map(|id| {
-                let parts = tree.to_viewport(id, tree[id].padding_box(), &core.scroll);
-                parts.into_iter().reduce(|a, b| a.union(&b))
-            });
-            clips.chain([window]).try_fold(rect, |rect, clip| rect.intersect(&clip))
+            let ports = core.ports(&view.tree, view.tree.box_of(node)?).map(|(port, _)| port);
+            ports.chain([window]).try_fold(rect, |rect, port| rect.intersect(&port))
         })?
     }
 
@@ -53,32 +45,6 @@ impl Core {
             return self.place(node).map(|p| p.to_view.apply_rect(&p.own)).into_iter().collect();
         }
         self.with_view(|core, view| view.tree.client_rects(node, &core.scroll)).unwrap_or_default()
-    }
-
-    /// Los elementos que hay en un punto de la ventana, de delante hacia atrás.
-    pub fn elements_at(&mut self, point: Point) -> Vec<NodeId> {
-        self.update_layout();
-        self.compile_vectors();
-        let Some(view) = &self.view else { return Vec::new() };
-        let document = &self.document;
-        let mut out: Vec<NodeId> = Vec::new();
-        let mut add = |found: Option<NodeId>| {
-            if let Some(element) = found.filter(|e| !out.contains(e)) {
-                out.push(element);
-            }
-        };
-        for hit in view.tree.hit_test_drawings(view.stacking(), &self.scroll, point) {
-            let node = view.tree.node_of(hit.id);
-            if let Some((size, vector)) = self.vectors.get(&node) {
-                let corner = view.tree[hit.id].content_box().to_f32().origin();
-                add(vector.drawing.hit(hit.local - corner, *size));
-            }
-            if view.tree.is_touchable(hit.id) {
-                let element = document.inclusive_ancestors(node).find(|n| document.element(*n).is_some());
-                add(element.or_else(|| document.document_element(document.root())));
-            }
-        }
-        out
     }
 
     /// Es una parte de un `<svg>`, y no su caja.
@@ -160,6 +126,9 @@ impl Core {
             fonts: &self.fonts,
             find: &find,
         };
+        if !wanted.is_empty() {
+            self.look = None;
+        }
         for (node, size) in wanted {
             if let Some(drawing) = faro_svg::compile(&self.document, node, size, &mut source) {
                 let vector = Vector { drawing: Arc::new(drawing), natural: NaturalSize::default() };

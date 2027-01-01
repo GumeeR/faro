@@ -1,15 +1,50 @@
-//! Índice de `id` del documento principal.
+//! Los elementos del documento principal por su `id`, y por el nombre con el que se llega a ellos desde `window`.
 
 use faro_base::hash::HashMap;
 use std::cmp::Ordering;
 
 use crate::document::Document;
+use crate::name::Name;
+use crate::names;
 use crate::node::{Element, Node, NodeId};
 
-/// Los elementos de cada `id`, en orden de documento. Solo los que están en el árbol del documento principal, sin entrar en árboles de
+/// Los elementos de cada `id`, o de cada nombre, en orden de documento. Solo los que están en el árbol del documento principal, sin entrar en árboles de
 /// sombra: `getElementById` no los ve.
 #[derive(Debug, Clone, Default)]
-pub(crate) struct IdIndex(HashMap<Box<str>, Entry>);
+pub(crate) struct Lookup(HashMap<Box<str>, Entry>);
+
+/// Por qué se busca un elemento.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Key {
+    Id,
+    /// El `name` de los que se ven como `window.nombre`. Lo tienen muy pocos, y las páginas preguntan sin parar por variables que no existen.
+    Name,
+}
+
+impl Key {
+    pub const ALL: [Key; 2] = [Key::Id, Key::Name];
+
+    /// El atributo del que sale.
+    pub fn of(attribute: &Name) -> Option<Key> {
+        match () {
+            () if *attribute == names::ID => Some(Key::Id),
+            () if *attribute == names::NAME => Some(Key::Name),
+            () => None,
+        }
+    }
+
+    /// Lo que vale en un elemento. Nunca está vacío.
+    pub fn read(self, element: &Element) -> Option<&str> {
+        match self {
+            Key::Id => element.id(),
+            Key::Name => {
+                let name = element.attr(&names::NAME).filter(|name| !name.is_empty())?;
+                let tags = [&names::EMBED, &names::FORM, &names::IMG, &names::OBJECT];
+                tags.iter().any(|tag| element.is_html(tag)).then_some(name)
+            }
+        }
+    }
+}
 
 /// Casi todos los `id` son únicos: para esos no hace falta una lista.
 #[derive(Debug, Clone)]
@@ -40,7 +75,23 @@ impl Document {
 
     /// Todos los elementos con ese `id` en el árbol del documento principal, en orden.
     pub fn elements_by_id(&self, id: &str) -> &[NodeId] {
-        self.ids.0.get(id).map_or(&[], Entry::nodes)
+        self.indexed(Key::Id, id)
+    }
+
+    /// Los elementos a los que se llega como `window.nombre`, en orden: los que tienen ese `id`, y los `<embed>`, `<form>`, `<img>` y `<object>` con ese
+    /// `name` (HTML §7.2.2.3). No recorre el árbol.
+    pub fn elements_named(&self, name: &str) -> Vec<NodeId> {
+        let (mut all, named) = (self.indexed(Key::Id, name).to_vec(), self.indexed(Key::Name, name));
+        if !named.is_empty() {
+            all.extend(named);
+            all.sort_by(|a, b| self.document_order(*a, *b).unwrap_or(Ordering::Equal));
+            all.dedup();
+        }
+        all
+    }
+
+    fn indexed(&self, key: Key, value: &str) -> &[NodeId] {
+        self.lookups[key as usize].0.get(value).map_or(&[], Entry::nodes)
     }
 
     /// El primero dentro de `top`, que puede ser un fragmento, una raíz de sombra u otro documento. Recorre el árbol salvo si `top` es el
@@ -57,18 +108,19 @@ impl Document {
         self.get(node).is_some_and(|n| n.flags.connected && !n.flags.in_shadow && n.owner == self.root())
     }
 
-    /// Mete `node` en la lista de su `id`, si tiene.
-    pub(crate) fn index_id(&mut self, node: NodeId) {
-        let Some(id) = self.element(node).and_then(Element::id) else { return };
-        let same = self.elements_by_id(id);
+    /// Mete `node` en la lista de su `id` o de su nombre, si tiene.
+    pub(crate) fn add_to_index(&mut self, node: NodeId, key: Key) {
+        let Some(value) = self.element(node).and_then(|element| key.read(element)) else { return };
+        let same = self.indexed(key, value);
         // Lo que añade el analizador va detrás de lo que había: se mira antes de buscar por mitades.
         let precedes = |&other: &NodeId| self.document_order(other, node) == Some(Ordering::Less);
         let at = if same.last().is_none_or(precedes) { same.len() } else { same.partition_point(precedes) };
 
-        let Some(id) = self.nodes[node.index()].as_element().and_then(Element::id) else { return };
-        match self.ids.0.get_mut(id) {
+        let Some(value) = self.nodes[node.index()].as_element().and_then(|element| key.read(element)) else { return };
+        let index = &mut self.lookups[key as usize].0;
+        match index.get_mut(value) {
             None => {
-                self.ids.0.insert(id.into(), Entry::One(node));
+                index.insert(value.into(), Entry::One(node));
             }
             Some(Entry::Many { nodes, .. }) => nodes.insert(at, node),
             Some(entry) => {
@@ -79,10 +131,11 @@ impl Document {
         }
     }
 
-    /// Quita `node` de la lista de `id`. Quien llama ya ha avanzado la versión y ha marcado como desconectados todos los nodos que se van:
-    /// la primera llamada se los lleva de una vez.
-    pub(crate) fn unindex_id(&mut self, node: NodeId, id: &str) {
-        let Some(entry) = self.ids.0.get_mut(id) else { return };
+    /// Quita `node` de la lista en la que estaba con ese valor. Quien llama ya ha avanzado la versión y ha marcado como desconectados todos los nodos que
+    /// se van: la primera llamada se los lleva de una vez.
+    pub(crate) fn drop_from_index(&mut self, node: NodeId, key: Key, value: &str) {
+        let index = &mut self.lookups[key as usize].0;
+        let Some(entry) = index.get_mut(value) else { return };
         let is_empty = match entry {
             Entry::One(only) => *only == node,
             Entry::Many { nodes, purged } => {
@@ -96,7 +149,7 @@ impl Document {
             }
         };
         if is_empty {
-            self.ids.0.remove(id);
+            index.remove(value);
         }
     }
 }

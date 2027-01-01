@@ -4,7 +4,7 @@
 //! den. Con `faro-codec`, son **las únicas crates de Faro con `unsafe`**, y casi todo está en `macos/objc.rs`.
 //!
 //! ```no_run
-//! use faro_window::{App, Event, Window, WindowOptions, run};
+//! use faro_window::{App, Event, Scene, Window, WindowOptions, run};
 //! use std::time::Instant;
 //!
 //! struct Gris;
@@ -15,9 +15,7 @@
 //!         }
 //!     }
 //!     fn idle(&mut self, window: &Window) -> Option<Instant> {
-//!         let (w, h) = window.pixel_size();
-//!         let row = vec![[200, 200, 200, 255]; w];
-//!         window.present((w, h), 0..h, &[], &mut |_, _| Some(&row));
+//!         window.show(&Scene { empty: [200; 3], ..Scene::default() });
 //!         None // hasta el próximo suceso no hay nada que hacer
 //!     }
 //! }
@@ -28,8 +26,9 @@
 //! otros hilos, que avisan con un [`Waker`]. En otros sistemas la crate compila, pero [`run`] devuelve un error.
 
 mod event;
-mod film;
 mod keys;
+mod pane;
+mod scene;
 
 #[cfg(target_os = "macos")]
 #[path = "macos/mod.rs"]
@@ -38,12 +37,13 @@ mod platform;
 #[path = "other.rs"]
 mod platform;
 
-/// Da una fila de una imagen, que se cuenta desde arriba. La escribe en el sitio que se le deja o, si ya está hecha en otro, dice dónde.
-pub type Painter<'f, 'a> = dyn FnMut(usize, &mut [[u8; 4]]) -> Option<&'a [[u8; 4]]> + 'f;
-
-pub use event::{App, Cursor, Error, Event, Key, KeyEvent, Menu, MenuItem, Modifiers, MouseButton, WindowOptions};
-pub use film::Film;
-pub use platform::{
-    Memory, Waker, Window, clipboard_text, is_short_of_memory, mark_as_downloaded, pick_files, pick_save_path,
-    release_memory, run, set_clipboard_text, system_is_dark, system_reduces_motion, with_own_memory,
+pub use event::{
+    App, Cursor, Error, Event, Key, KeyEvent, Menu, MenuItem, Modifiers, MouseButton, Swipe, WindowOptions,
 };
+pub use pane::{Draft, Pane, Part, Seen, Shown};
+pub use platform::{
+    Memory, Pulse, Waker, Window, clipboard_text, is_short_of_memory, mark_as_downloaded, pick_files, pick_save_path,
+    put_thread_first, release_memory, run, set_clipboard_text, system_is_dark, system_reduces_motion,
+    system_scrolls_gradually, with_own_memory,
+};
+pub use scene::{Bar, Film, Level, Scene};

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Las muescas de un suceso de rueda</title>
+<script src="../registro.js"></script>
+<body>
+<script>
+const all = (e) => log(e.deltaX, e.deltaY, e.deltaMode, '|', e.wheelDelta, e.wheelDeltaX, e.wheelDeltaY);
+all(new WheelEvent('wheel'));
+all(new WheelEvent('wheel', { deltaX: 3, deltaY: 10.7 }));
+all(new WheelEvent('wheel', { deltaX: -3.9 }));
+all(new WheelEvent('wheel', { deltaY: 40, wheelDeltaY: -120 }));
+all(new WheelEvent('wheel', { deltaX: 7, deltaY: 40, wheelDeltaX: 5.9, wheelDeltaY: 0, deltaMode: 1 }));
+all(new WheelEvent('wheel', { wheelDeltaX: 5, wheelDeltaY: 9 }));
+</script>

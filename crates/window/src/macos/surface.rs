@@ -1,14 +1,15 @@
-//! La imagen de la ventana en una memoria que también lee la tarjeta gráfica.
+//! Memoria que también lee la tarjeta gráfica.
 //!
 //! Con una imagen corriente, el sistema hace otra copia cada vez que se le entrega y le convierte los colores a los de la pantalla con el
-//! procesador, punto por punto. Un adorno de diez filas que se mueve sin parar gastaba así casi un tercio de un núcleo. Una `IOSurface` no se copia, y
-//! los colores los convierte la gráfica mientras la enseña.
+//! procesador, punto por punto. Un adorno de diez filas que se mueve sin parar gastaba así casi un tercio de un núcleo. Una
+//! `IOSurface` no se copia, y los colores los convierte la gráfica mientras la enseña.
 
 use std::ffi::{c_int, c_void};
+use std::ptr::NonNull;
+use std::sync::Arc;
 
 use super::objc::{Id, Owned, class, msg, ns_string};
 use super::{CfRef, kCGColorSpaceSRGB};
-use crate::Painter;
 
 #[link(name = "IOSurface", kind = "framework")]
 unsafe extern "C" {
@@ -16,6 +17,7 @@ unsafe extern "C" {
     static kIOSurfaceHeight: Id;
     static kIOSurfaceBytesPerElement: Id;
     static kIOSurfacePixelFormat: Id;
+    static kIOSurfaceCacheMode: Id;
     fn IOSurfaceCreate(properties: Id) -> Id;
     fn IOSurfaceSetValue(surface: Id, key: Id, value: CfRef);
     fn IOSurfaceLock(surface: Id, options: u32, seed: *mut u32) -> c_int;
@@ -25,21 +27,31 @@ unsafe extern "C" {
     fn IOSurfaceIsInUse(surface: Id) -> bool;
 }
 
-/// Azul, verde, rojo y opacidad: el orden que entienden todas las gráficas.
-const BGRA: u32 = u32::from_be_bytes(*b"BGRA");
+/// Rojo, verde, azul y opacidad: el orden en el que se dibuja.
+const RGBA: u32 = u32::from_be_bytes(*b"RGBA");
+/// Lo que se escribe pasa enseguida a la memoria (`kIOMapWriteThruCache`). Leer y mezclar cuesta lo mismo que en memoria corriente; copiar filas
+/// enteras, la mitad que con el modo que trae.
+const WRITE_THROUGH: usize = 2 << 8;
 /// Solo se va a leer.
 const READ_ONLY: u32 = 1;
 
-/// Una superficie de `width` por `height` puntos.
+/// Una superficie de `width` por `height` puntos, transparente al crearla. A su memoria se llega con [`Held`].
 #[derive(Debug)]
-struct Surface {
+pub(crate) struct Surface {
     object: Owned,
     width: usize,
     height: usize,
 }
 
+// SAFETY: las funciones de IOSurface se pueden llamar desde cualquier hilo, y soltar la última referencia, también. A la memoria solo se llega con
+// `Held`, que no deja escribir mientras haya alguien más que pueda leerla.
+unsafe impl Send for Surface {}
+// SAFETY: igual.
+unsafe impl Sync for Surface {}
+
 impl Surface {
-    fn new(width: usize, height: usize) -> Option<Surface> {
+    /// `None` si el sistema no da memoria.
+    pub fn new(width: usize, height: usize) -> Option<Surface> {
         let number = |value: usize| {
             // SAFETY: `alloc` e `initWithUnsignedInteger:` son de NSNumber, y el resultado es nuestro.
             unsafe {
@@ -47,15 +59,16 @@ impl Surface {
                 Owned::from_new(msg![number, c"initWithUnsignedInteger:", value => usize; Id])
             }
         };
-        // SAFETY: el diccionario se queda con su propia referencia de cada número. `IOSurfaceCreate` lo lee y da la propiedad de la superficie, o nulo.
-        // El espacio de color es una cadena del sistema que vive siempre.
+        // SAFETY: el diccionario se queda con su propia referencia de cada número. `IOSurfaceCreate` lo lee y da la propiedad de la superficie, o
+        // nulo. El espacio de color es una cadena del sistema que vive siempre.
         unsafe {
             let properties = Owned::from_new(msg![class(c"NSMutableDictionary"), c"new"; Id]);
             for (key, value) in [
                 (kIOSurfaceWidth, width),
                 (kIOSurfaceHeight, height),
                 (kIOSurfaceBytesPerElement, 4),
-                (kIOSurfacePixelFormat, BGRA as usize),
+                (kIOSurfacePixelFormat, RGBA as usize),
+                (kIOSurfaceCacheMode, WRITE_THROUGH),
             ] {
                 msg![properties.id(), c"setObject:forKey:", number(value).id() => Id, key => Id; ()];
             }
@@ -69,92 +82,97 @@ impl Surface {
     }
 
     /// Verdadero si el sistema la está enseñando, o aún no la ha soltado.
-    fn is_in_use(&self) -> bool {
+    pub fn is_in_use(&self) -> bool {
         // SAFETY: la superficie está viva.
         unsafe { IOSurfaceIsInUse(self.object.id()) }
     }
 
-    /// Da sus filas, cada una con `width` puntos. `None` si no se puede llegar a su memoria.
-    fn with_rows<T>(
-        &self,
-        options: u32,
-        work: impl FnOnce(&mut dyn Iterator<Item = &mut [[u8; 4]]>) -> T,
-    ) -> Option<T> {
-        let surface = self.object.id();
-        // SAFETY: entre `Lock` y `Unlock` la memoria es del procesador y mide `stride · height`, con `stride` de al menos `width · 4`. Cada fila se da
-        // una sola vez, y ninguna sale de `work`.
+    /// Lo que se le da a una capa para que la enseñe.
+    pub fn contents(&self) -> Id {
+        self.object.id()
+    }
+}
+
+/// Una superficie con la que está trabajando el procesador.
+#[derive(Debug)]
+pub(crate) struct Held {
+    surface: Arc<Surface>,
+    /// Dónde empieza su memoria, que sigue ahí mientras esté cerrada.
+    base: NonNull<[u8; 4]>,
+    stride: usize,
+    is_ours: bool,
+}
+
+// SAFETY: `base` es memoria de la superficie, que va con ella. Para escribir hace falta una referencia exclusiva.
+unsafe impl Send for Held {}
+// SAFETY: igual.
+unsafe impl Sync for Held {}
+
+impl Held {
+    /// Para leerla. `None` si no se puede llegar a su memoria.
+    pub fn read(surface: &Arc<Surface>) -> Option<Held> {
+        Held::lock(surface.clone(), false)
+    }
+
+    /// Para escribir en ella. `None` si la tiene alguien más, o si no se puede llegar a su memoria.
+    pub fn write(surface: Arc<Surface>) -> Option<Held> {
+        // Es la única referencia y se queda aquí dentro: mientras dure, nadie más la puede leer.
+        if Arc::strong_count(&surface) == 1 { Held::lock(surface, true) } else { None }
+    }
+
+    fn lock(surface: Arc<Surface>, is_ours: bool) -> Option<Held> {
+        let (object, options) = (surface.object.id(), if is_ours { 0 } else { READ_ONLY });
+        // SAFETY: la superficie está viva. La pareja del cierre está en `drop`, y si no se puede usar se vuelve a abrir aquí.
         unsafe {
-            if IOSurfaceLock(surface, options, std::ptr::null_mut()) != 0 {
+            if IOSurfaceLock(object, options, std::ptr::null_mut()) != 0 {
                 return None;
             }
-            let (base, stride) = (IOSurfaceGetBaseAddress(surface).cast::<u8>(), IOSurfaceGetBytesPerRow(surface));
-            let out = (!base.is_null() && stride >= self.width * 4).then(|| {
-                let row = |y: usize| std::slice::from_raw_parts_mut(base.add(y * stride).cast::<[u8; 4]>(), self.width);
-                work(&mut (0..self.height).map(row))
-            });
-            IOSurfaceUnlock(surface, options, std::ptr::null_mut());
-            out
-        }
-    }
-
-    /// Pide a `paint` cada fila, en RGBA, y la deja en su sitio.
-    fn write(&self, paint: &mut Painter<'_, '_>) -> bool {
-        let mut row = vec![[0; 4]; self.width];
-        let write = |rows: &mut dyn Iterator<Item = &mut [[u8; 4]]>| {
-            for (y, to) in rows.enumerate() {
-                let ready = paint(y, &mut row).filter(|ready| ready.len() == row.len());
-                for (to, [r, g, b, a]) in to.iter_mut().zip(ready.unwrap_or(&row)) {
-                    *to = [*b, *g, *r, *a];
+            let (base, stride) = (IOSurfaceGetBaseAddress(object), IOSurfaceGetBytesPerRow(object) / 4);
+            match NonNull::new(base.cast()).filter(|_| stride >= surface.width) {
+                Some(base) => Some(Held { surface, base, stride, is_ours }),
+                None => {
+                    IOSurfaceUnlock(object, options, std::ptr::null_mut());
+                    None
                 }
             }
-        };
-        self.with_rows(0, write).is_some()
-    }
-}
-
-/// Una franja de la ventana. Mientras el sistema enseña una superficie se escribe en otra: si no, se vería a medio cambiar.
-#[derive(Debug)]
-pub(super) struct Strip {
-    pub layer: Owned,
-    /// La última es la que se ve.
-    surfaces: Vec<Surface>,
-}
-
-impl Strip {
-    pub fn new(layer: Owned) -> Strip {
-        Strip { layer, surfaces: Vec::new() }
-    }
-
-    /// Enseña `height` filas de `width` puntos. `paint` escribe cada una, en RGBA premultiplicado. Falso si el sistema no da memoria.
-    pub fn show(&mut self, (width, height): (usize, usize), paint: &mut Painter<'_, '_>) -> bool {
-        /// La que se ve, la que se va a ver y la que se escribe.
-        const MOST: usize = 3;
-        self.surfaces.retain(|surface| (surface.width, surface.height) == (width, height));
-        let hidden = self.surfaces.len().saturating_sub(1);
-        let free = self.surfaces[..hidden].iter().position(|surface| !surface.is_in_use());
-        let next = match free {
-            Some(at) => self.surfaces.remove(at),
-            // Si están todas ocupadas, la que lleva más tiempo sin verse.
-            None if self.surfaces.len() >= MOST => self.surfaces.remove(0),
-            None => match Surface::new(width, height) {
-                Some(surface) => surface,
-                None => return false,
-            },
-        };
-        if !next.write(paint) {
-            return false;
         }
-        // SAFETY: `contents` admite una `IOSurface`, y la capa se queda con su propia referencia.
-        unsafe { msg![self.layer.id(), c"setContents:", next.object.id() => Id; ()] };
-        self.surfaces.push(next);
-        true
     }
 
-    /// Añade a `out` lo que se está viendo, en RGBA.
-    pub fn read(&self, out: &mut Vec<u8>) {
-        let Some(shown) = self.surfaces.last() else { return };
-        shown.with_rows(READ_ONLY, |rows| {
-            rows.for_each(|row| out.extend(row.iter().flat_map(|[b, g, r, a]| [*r, *g, *b, *a])));
-        });
+    /// Cuántos puntos hay de una fila a la siguiente.
+    pub fn stride(&self) -> usize {
+        self.stride
+    }
+
+    fn len(&self) -> usize {
+        self.stride * (self.surface.height - 1) + self.surface.width
+    }
+
+    /// Sus puntos, desde el primero.
+    pub fn pixels(&self) -> &[[u8; 4]] {
+        // SAFETY: desde `base` hay `height` filas de `stride` puntos, que el sistema da a cero y no se mueven mientras esté cerrada. Nadie las
+        // cambia: para escribir hace falta ser el único que la tiene.
+        unsafe { std::slice::from_raw_parts(self.base.as_ptr(), self.len()) }
+    }
+
+    /// Lo mismo, para escribir. Vacío si se cerró solo para leer.
+    pub fn pixels_mut(&mut self) -> &mut [[u8; 4]] {
+        if !self.is_ours {
+            return &mut [];
+        }
+        // SAFETY: igual, y además es la única referencia que hay a la superficie, así que nadie más la está leyendo ni escribiendo.
+        unsafe { std::slice::from_raw_parts_mut(self.base.as_ptr(), self.len()) }
+    }
+
+    /// La deja, para enseñarla o para otra vez.
+    pub fn release(self) -> Arc<Surface> {
+        self.surface.clone()
+    }
+}
+
+impl Drop for Held {
+    fn drop(&mut self) {
+        let options = if self.is_ours { 0 } else { READ_ONLY };
+        // SAFETY: es la pareja del cierre que se hizo al crearla.
+        unsafe { IOSurfaceUnlock(self.surface.object.id(), options, std::ptr::null_mut()) };
     }
 }

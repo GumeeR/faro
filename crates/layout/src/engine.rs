@@ -936,6 +936,8 @@ impl LayoutBox {
         !matches!(self.kind, BoxKind::Block)
             || self.is_topmost()
             || self.is_fieldset
+            // Lo que separa el texto de una lista de su borde se aplica al acabar de colocarlo.
+            || self.content_indent != Lu::ZERO
             || self.float.is_some()
             || self.is_out_of_flow()
             || self.is_scroll_container()

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Una caja fija solo se mueve con la que la contiene, aunque esté dentro de otra que se pega</title><script src="../registro.js"></script>
+<style>
+body { margin: 0; font: 13px/20px Arial }
+.caja { position: absolute; width: 200px; height: 200px; overflow: auto }
+.alto { height: 900px; padding-top: 50px }
+.transformado { transform: translateX(0) }
+.pegada { position: sticky; top: 10px }
+.fija { position: fixed; top: 60px; left: 20px; width: 90px; height: 400px }
+.suelta { position: absolute; top: 40px; left: 20px; width: 90px; height: 200px }
+div.pegada { height: 300px }
+i { display: block; height: 20px }
+.dentro { top: 20px; height: 20px !important }
+</style>
+<div class="caja"><div class="alto transformado"><div class="pegada"><div class="fija"><i></i><div class="pegada dentro"></div></div></div></div></div>
+<div class="caja"><div class="alto"><div class="pegada"><div class="fija"><i></i><div class="pegada dentro"></div></div></div></div></div>
+<div class="caja"><div class="alto"><div class="pegada"><div class="suelta"><i></i><div class="pegada dentro"></div></div></div></div></div>
+<div class="caja"><div class="alto"><span class="pegada">en línea<div class="fija"></div><div class="suelta"></div></span></div></div>
+<div class="caja"><div class="alto transformado"><span class="pegada">en línea<div class="fija"></div><div class="suelta"></div></span></div></div>
+<div class="caja"><div class="alto transformado"><div class="pegada" style="will-change: transform"><div class="fija"><i></i><div class="pegada dentro"></div></div></div></div></div>
+<script>
+const nombres = ['de un transformado de fuera', 'de la ventana', 'una suelta', 'en línea, de la ventana', 'en línea, de un transformado', 'de la que se pega'];
+document.querySelectorAll('.caja').forEach((caja, i) => prueba(nombres[i], () => {
+  for (const y of [0, 30, 90, 200, 420]) {
+    caja.scrollTop = y;
+    log(y, [...caja.querySelectorAll('.pegada, .fija, .suelta')].map((e) => e.getBoundingClientRect().top));
+  }
+}));
+</script>

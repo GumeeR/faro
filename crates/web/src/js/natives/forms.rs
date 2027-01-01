@@ -77,8 +77,14 @@ pub(super) const FORMS: &[(&str, NativeFn)] = &[
         let world = world(ctx);
         let mut core = world.core.borrow_mut();
         let core = &mut *core;
-        core.fields.select(&core.document, node, option);
-        core.note_field(node);
+        for changed in core.fields.select(&core.document, node, option) {
+            core.note_field(changed);
+        }
+        Ok(Value::Undefined)
+    }),
+    ("revealOption", |ctx, _, args| {
+        let (select, option) = (node(ctx, args, 0), node(ctx, args, 1));
+        world(ctx).core.borrow_mut().reveal_option(select, option);
         Ok(Value::Undefined)
     }),
     ("resetField", |ctx, _, args| {

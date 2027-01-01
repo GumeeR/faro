@@ -36,6 +36,10 @@ impl Painter<'_> {
             return groups;
         }
         let style = self.style(root);
+        // Casi todas son capas por cómo están colocadas y no piden nada.
+        if !style.makes_group() && !self.blends.contains(&id) {
+            return groups;
+        }
         // Lo que viene de un SVG se mide desde la esquina de la caja.
         let effects = match tree[root].source {
             Source::Element(node) => self.scene.source.effects(node),
@@ -44,7 +48,7 @@ impl Painter<'_> {
         let (mut space, mut corner) = (place.space, Point::default());
         if let Some(effects) = &effects {
             corner = border_box(tree, root).translate(place.at).origin().to_f32();
-            space = self.out.space(self.out.to_page(space).then_inner(&Affine::translate(corner.x, corner.y)));
+            space = self.shifted(space, corner);
             groups.borrowed = Some((effects.clone(), space));
         }
         let effects = effects.as_deref();
@@ -76,7 +80,13 @@ impl Painter<'_> {
         if is_plain && !isolates {
             return groups;
         }
-        self.out.begin(space, place.clip, Group { layer, clip, backdrop, ..Group::default() });
+        let group = Group { layer, clip, backdrop, ..Group::default() };
+        // Lo que no se transforma está en las coordenadas de lo que lo contiene, que puede ser lo que se inclina.
+        if tree[root].is_transformed() && self.out.is_tilted(place.space) {
+            self.out.begin_tilted(space, place.clip, group);
+        } else {
+            self.out.begin(space, place.clip, group);
+        }
         groups.open = 1;
         if has_stencil && !filters.is_empty() {
             self.out.begin(
@@ -202,5 +212,11 @@ impl Drawing for Stencil {
             Part::Mask(layer) => self.effects.draw_mask(layer, canvas),
         }
         canvas.restore();
+    }
+
+    fn key(&self) -> Option<usize> {
+        // Una dirección distinta por cada parte. Más allá de lo que ocupan los efectos podría haber otra cosa.
+        let part = if let Part::Mask(layer) = self.part { layer + 1 } else { 0 };
+        (part < size_of::<Effects>()).then(|| Arc::as_ptr(&self.effects) as usize + part)
     }
 }

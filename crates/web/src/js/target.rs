@@ -8,8 +8,8 @@ use faro_dom::NodeId;
 use faro_js::{Args, Context, HandlerSource, JsResult, NativeData, Object, Trace, Tracer, Value};
 
 use super::proxy::behind;
-use super::world::{report, world};
-use super::{event, require};
+use super::world::{World, report, world};
+use super::{event, require, wheel};
 
 /// Qué es un objeto que recibe sucesos.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -50,6 +50,8 @@ pub(super) struct Target {
     pub handlers: RefCell<HashMap<Rc<str>, Handler>>,
     /// Por dónde sigue un suceso que sube, en lo que no es un nodo: de una petición de una base de datos a su transacción.
     pub parent: RefCell<Option<Object>>,
+    /// Ya está entre los que a lo mejor paran la rueda.
+    pub is_on_wheel: Cell<bool>,
 }
 
 impl Target {
@@ -59,6 +61,7 @@ impl Target {
             listeners: RefCell::default(),
             handlers: RefCell::default(),
             parent: RefCell::default(),
+            is_on_wheel: Cell::new(false),
         }
     }
 
@@ -66,8 +69,18 @@ impl Target {
         if let Kind::Node(node) = self.kind.get() { Some(node) } else { None }
     }
 
-    /// Pone o quita la función de una propiedad `on…`. La primera vez ocupa su sitio entre las demás, y ya no lo cambia.
-    pub fn set_handler(&self, kind: &str, handler: Handler) {
+    /// Una función apuntada sigue ahí: el hueco de una propiedad `on…` puede haberse quedado vacío.
+    pub fn is_set(&self, listener: &Listener) -> bool {
+        listener.callback.is_some() || !matches!(self.handlers.borrow().get(&listener.kind), None | Some(Handler::None))
+    }
+
+    /// Tiene alguna función para un suceso.
+    pub fn hears(&self, kind: &str) -> bool {
+        self.listeners.borrow().iter().any(|listener| &*listener.kind == kind && self.is_set(listener))
+    }
+
+    /// Pone o quita la función de una propiedad `on…`. La primera vez ocupa su sitio entre las demás, y ya no lo cambia; tampoco si es `passive`.
+    pub fn set_handler(&self, kind: &str, handler: Handler, passive: bool) {
         let kind: Rc<str> = kind.into();
         let is_known = self.handlers.borrow().contains_key(&kind);
         if !is_known && !matches!(handler, Handler::None) {
@@ -76,7 +89,7 @@ impl Target {
                 callback: None,
                 capture: false,
                 once: false,
-                passive: false,
+                passive,
                 is_removed: Cell::new(false),
             }));
         }
@@ -212,25 +225,31 @@ fn add(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     if target.listeners.borrow().iter().any(is_same) {
         return Ok(Value::Undefined);
     }
-    // Los gestos que mueven la página no la frenan salvo que se pida (DOM §2.7).
-    let is_page = match target.kind.get() {
-        Kind::Window => true,
-        Kind::Node(n) => {
-            world(ctx).read(|d| n == d.root() || Some(n) == d.document_element(d.root()) || Some(n) == d.body(d.root()))
-        }
-        Kind::Other => false,
-    };
-    let by_default = is_page && matches!(&*kind, "touchstart" | "touchmove" | "wheel" | "mousewheel");
+    let passive = options.passive;
     let listener = Listener {
-        kind,
+        kind: kind.clone(),
         callback: Some(callback),
         capture: options.capture,
         once: options.once,
-        passive: options.passive.unwrap_or(by_default),
+        passive: passive.unwrap_or_else(|| is_passive_by_default(&world(ctx), target.kind.get(), &kind)),
         is_removed: Cell::new(false),
     };
     target.listeners.borrow_mut().push(Rc::new(listener));
+    let object = this.as_object().cloned().unwrap_or_else(|| ctx.global());
+    wheel::note(ctx, &object, &kind);
     Ok(Value::Undefined)
+}
+
+/// Los gestos que mueven la página no la frenan salvo que se pida, si se escuchan en un sitio por el que pasan todos (DOM §2.7).
+pub(super) fn is_passive_by_default(world: &World, target: Kind, kind: &str) -> bool {
+    matches!(kind, "touchstart" | "touchmove" | "wheel" | "mousewheel")
+        && match target {
+            Kind::Window => true,
+            Kind::Node(n) => {
+                world.read(|d| n == d.root() || Some(n) == d.document_element(d.root()) || Some(n) == d.body(d.root()))
+            }
+            Kind::Other => false,
+        }
 }
 
 fn remove(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {

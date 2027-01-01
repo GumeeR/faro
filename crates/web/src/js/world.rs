@@ -3,7 +3,7 @@
 use faro_base::hash::{HashMap, HashSet};
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, VecDeque};
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -18,6 +18,7 @@ use faro_url::Url;
 
 use super::natives::OwnDesk;
 use super::script::Loader;
+use super::scrolls::{Hand, Scrolls};
 use super::target::{Kind, Target};
 use crate::core::Core;
 use crate::embedder::Embedder;
@@ -34,7 +35,34 @@ const PATIENCE: Duration = Duration::from_secs(20);
 const MANNERS: Duration = Duration::from_millis(500);
 
 /// Cada cuánto hay un fotograma.
-const FRAME: Duration = Duration::from_nanos(16_666_667);
+pub(crate) const FRAME: Duration = Duration::from_nanos(16_666_667);
+
+/// Las horas a las que refresca la pantalla: `phase + n · every`, en nanosegundos la primera.
+#[derive(Clone, Copy)]
+struct Grid {
+    every: Duration,
+    phase: i128,
+}
+
+impl Grid {
+    /// Lo que puede temblar la hora que da la ventana. Lo que llega un pelo antes que un refresco es de ese y no del anterior: si no, habría dos
+    /// fotogramas seguidos, o la página se volvería a dormir para nada.
+    fn slack(self) -> Duration {
+        self.every / 16
+    }
+
+    /// El último refresco que ya ha pasado a una hora.
+    fn at_or_before(self, at: Duration) -> Duration {
+        let (at, every) = (at.as_nanos() as i128, self.every.as_nanos() as i128);
+        Duration::from_nanos((at - (at - self.phase).rem_euclid(every)).max(0) as u64)
+    }
+
+    /// El primero que viene después.
+    fn after(self, at: Duration) -> Duration {
+        let (at, every) = (at.as_nanos() as i128, self.every.as_nanos() as i128);
+        Duration::from_nanos((at - (at - self.phase).rem_euclid(every) + every).max(0) as u64)
+    }
+}
 
 /// Cada cuánto se buscan nodos que ya no usa nadie, si no han aparecido muchos de golpe.
 const COLLECT_EVERY: Duration = Duration::from_secs(1);
@@ -144,12 +172,16 @@ pub(crate) struct World {
     pub(super) failures: Cell<u32>,
     /// Hay observadores que miran la página en cada fotograma.
     pub(super) watches_frames: Cell<bool>,
+    /// Por qué movimiento iba la página la última vez que miraron. Sin ninguno, hay uno nuevo que aún no ha mirado.
+    pub(super) seen_moves: Cell<Option<u64>>,
     /// Los temporizadores anulados mientras se llama a los que tocan.
     pub(super) cleared: RefCell<HashSet<u32>>,
-    /// Lo que se ha movido desde el último fotograma, para contarlo con `scroll`.
-    pub(super) scrolls: RefCell<Vec<NodeId>>,
+    /// Lo que se desplaza, para contarlo en el próximo fotograma.
+    scrolls: RefCell<Scrolls>,
     /// Las imágenes que aún no han contado cómo han acabado.
     pub(super) images: RefCell<Vec<NodeId>>,
+    /// Lo que tiene, o ha tenido, alguna función para la rueda.
+    pub(super) wheel_targets: RefCell<Vec<Weak<Target>>>,
     /// Cuándo se dio la hora por última vez: entre medias, el reloj sigue corriendo.
     pub(super) clock: Cell<Option<Instant>>,
     /// Cuándo se llamó por última vez a lo que va antes de dibujar.
@@ -234,9 +266,11 @@ impl World {
             desk: RefCell::default(),
             failures: Cell::new(0),
             watches_frames: Cell::new(false),
+            seen_moves: Cell::new(None),
             cleared: RefCell::default(),
             scrolls: RefCell::default(),
             images: RefCell::default(),
+            wheel_targets: RefCell::default(),
             clock: Cell::new(None),
             last_frame: Cell::new(Duration::ZERO),
             collected: Cell::default(),
@@ -289,12 +323,36 @@ impl World {
         self.core.borrow().is_loading() || !self.loader.borrow().is_done()
     }
 
-    /// Apunta que algo se ha movido.
+    /// Apunta que algo se ha movido de una vez, sin que lo haga la persona.
     pub fn scrolled(&self, node: NodeId) {
         let mut scrolls = self.scrolls.borrow_mut();
-        if !scrolls.contains(&node) {
-            scrolls.push(node);
+        scrolls.pass(node);
+        scrolls.settle(node);
+    }
+
+    /// Apunta que la persona ha movido algo.
+    pub fn carried(&self, node: NodeId) {
+        self.scrolls.borrow_mut().carry(node);
+    }
+
+    /// La persona sigue moviendo cosas. Con `pause`, si pasa eso sin que haga nada más es que lo ha dejado.
+    pub fn grip(&self, hand: Hand, pause: Option<Duration>) {
+        self.scrolls.borrow_mut().grip(hand, pause.map(|pause| self.now() + pause));
+    }
+
+    /// La persona lo deja, salvo que antes de eso siga.
+    pub fn lift(&self, hand: Hand, after: Duration) {
+        self.scrolls.borrow_mut().lift(hand, self.now() + after);
+    }
+
+    /// Apunta algo que puede tener funciones para la rueda.
+    pub(super) fn watch_wheel(&self, target: &Rc<Target>) {
+        let mut targets = self.wheel_targets.borrow_mut();
+        // Los que ya no existen se quitan cada vez que se dobla la lista.
+        if targets.len().is_power_of_two() {
+            targets.retain(|target| target.strong_count() > 0);
         }
+        targets.push(Rc::downgrade(target));
     }
 
     /// Cambia el elemento que tiene el foco, sin avisar a nadie.
@@ -530,8 +588,24 @@ impl World {
     /// Empieza un fotograma. El siguiente cuenta desde cuando tocaba este, no desde que ha llegado: si no, cada pequeño retraso del reloj se sumaría al
     /// anterior y nunca se llegaría a los sesenta por segundo. Si el retraso es de uno entero, se vuelve a empezar.
     pub fn start_frame(&self) {
+        if let Some(grid) = self.grid() {
+            self.last_frame.set(grid.at_or_before(self.now.get() + grid.slack()));
+            return;
+        }
         let (now, due) = (self.now.get(), self.last_frame.get() + FRAME);
         self.last_frame.set(if now < due + FRAME { due } else { now });
+    }
+
+    /// Ya toca el siguiente fotograma.
+    pub fn is_frame_due(&self) -> bool {
+        let slack = self.grid().map_or(Duration::ZERO, Grid::slack);
+        self.next_frame().is_some_and(|at| self.now.get() + slack >= at)
+    }
+
+    /// La hora de este fotograma. Es la del refresco, aunque la página se haya despertado algo tarde: así lo que se anima avanza siempre lo mismo.
+    fn frame_time(&self) -> Duration {
+        let now = self.now.get();
+        if self.grid().is_some() { self.last_frame.get().min(now) } else { now }
     }
 
     /// Cuándo toca el siguiente fotograma, si alguien lo quiere.
@@ -539,35 +613,63 @@ impl World {
         if self.is_hidden.get() {
             return None;
         }
-        let soon = self.last_frame.get() + FRAME;
+        let grid = self.grid();
+        // Medio refresco de holgura: la hora que da la ventana tiembla, y con eso no puede haber dos en uno.
+        let soon = match grid {
+            Some(grid) => grid.after(self.last_frame.get() + grid.every / 2),
+            None => self.last_frame.get() + FRAME,
+        };
         if self.wants_frame() {
             return Some(soon);
         }
-        let step = self.core.borrow().next_step()?;
         // Lo que no acaba nunca puede estar más lejos de lo que cabe en una duración.
-        let step = Duration::try_from_secs_f64(step.max(0.0) / 1000.0).ok()?;
-        Some(soon.max(step))
+        let step = self.core.borrow().next_step();
+        let step = step.and_then(|step| Duration::try_from_secs_f64(step.max(0.0) / 1000.0).ok());
+        let at = soon.max([step, self.scrolls.borrow().deadline()].into_iter().flatten().min()?);
+        Some(grid.map_or(at, |grid| grid.after(at.saturating_sub(Duration::from_nanos(1)))))
+    }
+
+    /// La rejilla de la pantalla en el reloj de este documento, si la ventana la ha dicho.
+    fn grid(&self) -> Option<Grid> {
+        let (every, last) = self.place.tree.refresh.get()?;
+        let nanos = |at: Duration| at.as_nanos() as i128;
+        Some(Grid { every, phase: nanos(last) - nanos(self.place.opened) })
     }
 
     /// Alguien quiere que se le llame antes de dibujar.
     fn wants_frame(&self) -> bool {
-        !self.frame_callbacks.borrow().is_empty() || !self.scrolls.borrow().is_empty() || self.watches_frames.get()
+        !self.frame_callbacks.borrow().is_empty() || self.scrolls.borrow().is_due() || self.observers_are_behind()
+    }
+
+    /// Los observadores no han visto todavía cómo está ahora la página.
+    fn observers_are_behind(&self) -> bool {
+        if !self.watches_frames.get() {
+            return false;
+        }
+        let core = self.core.borrow();
+        self.seen_moves.get() != Some(core.moves()) || core.is_unsettled()
+    }
+
+    /// Da un paso en todo lo que se desplaza poco a poco. Devuelve lo que hay que contar: quién y qué.
+    fn step_scrolls(&self, now: Duration) -> Vec<(NodeId, &'static str)> {
+        let (mut core, mut scrolls) = (self.core.borrow_mut(), self.scrolls.borrow_mut());
+        let (moved, arrived) = core.step_glides(now.as_secs_f64() * 1000.0);
+        moved.into_iter().for_each(|node| scrolls.pass(node));
+        arrived.into_iter().for_each(|node| scrolls.settle(node));
+        let every = self.grid().map_or(FRAME, |grid| grid.every);
+        core.step_rides(now, every).into_iter().for_each(|node| scrolls.carry(node));
+        scrolls.take(now, |node| core.is_riding(node))
     }
 
     /// Lo que va antes de cada fotograma: `scroll`, las animaciones, `requestAnimationFrame` y los observadores de tamaño y de visibilidad.
     pub fn run_frame(&self, ctx: &mut Context) {
-        let now = self.now.get().as_secs_f64() * 1000.0;
-        let (moved, arrived) = self.core.borrow_mut().step_glides(now);
-        moved.into_iter().for_each(|node| self.scrolled(node));
-        for node in self.scrolls.take() {
+        let time = self.frame_time();
+        let now = time.as_secs_f64() * 1000.0;
+        for (node, kind) in self.step_scrolls(time) {
             let object = self.object(ctx, node);
-            super::event::dispatch_simple(ctx, &object, "scroll", node == self.root(), false);
+            super::event::dispatch_simple(ctx, &object, kind, node == self.root(), false);
         }
-        for node in arrived {
-            let object = self.object(ctx, node);
-            super::event::dispatch_simple(ctx, &object, "scrollend", node == self.root(), false);
-        }
-        super::animation::run_step(ctx, self);
+        super::animation::run_step(ctx, self, now);
         let time = Value::from(now);
         let last = self.last_timer.get();
         // Los que se pidan desde aquí son para el siguiente.
@@ -578,6 +680,12 @@ impl World {
             if let Some(callback) = callback {
                 self.call(ctx, &callback, &Value::Undefined, std::slice::from_ref(&time));
             }
+        }
+        // Se apunta con las cajas puestas y antes de llamarlos: lo que cambien ellos pide otro fotograma.
+        if self.watches_frames.get() {
+            let mut core = self.core.borrow_mut();
+            core.update_layout();
+            self.seen_moves.set(Some(core.moves()));
         }
         self.run(ctx, |ctx| self.hook(ctx, "frame", &[]));
     }

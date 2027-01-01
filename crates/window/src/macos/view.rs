@@ -6,7 +6,7 @@ use std::sync::Once;
 use super::objc::{
     CgPoint, CgRect, CgSize, ClassBuilder, Id, NIL, NOT_FOUND, NsRange, Sel, class, from_ns_string, msg, msg_rect, sel,
 };
-use super::{STATE, deliver, modifiers, redraw_now};
+use super::{STATE, Window, deliver, modifiers, redraw_now};
 use crate::keys::from_key_code;
 use crate::{Event, Key, KeyEvent};
 
@@ -59,6 +59,9 @@ pub(super) fn register_classes() {
                 .method(c"applicationShouldTerminate:", c"Q@:@", should_terminate as *const c_void)
                 .method(c"windowDidBecomeKey:", c"v@:@", became_key as *const c_void)
                 .method(c"windowDidResignKey:", c"v@:@", resigned_key as *const c_void)
+                .method(c"windowDidChangeOcclusionState:", c"v@:@", occlusion_changed as *const c_void)
+                .method(c"faroScreensSlept:", c"v@:@", screens_slept as *const c_void)
+                .method(c"faroScreensWoke:", c"v@:@", screens_woke as *const c_void)
                 .method(c"faroMenu:", c"v@:@", menu as *const c_void);
         }
         delegate.protocol(c"NSWindowDelegate");
@@ -269,6 +272,29 @@ extern "C" fn became_key(_: Id, _: Sel, _: Id) {
 
 extern "C" fn resigned_key(_: Id, _: Sel, _: Id) {
     deliver(Event::Focused(false));
+}
+
+extern "C" fn occlusion_changed(_: Id, _: Sel, _: Id) {
+    look_at_cover(|_| {});
+}
+
+/// Con las pantallas apagadas, el sistema sigue diciendo que la ventana se ve.
+extern "C" fn screens_slept(_: Id, _: Sel, _: Id) {
+    look_at_cover(|window| window.is_screen_off.set(true));
+}
+
+extern "C" fn screens_woke(_: Id, _: Sel, _: Id) {
+    look_at_cover(|window| window.is_screen_off.set(false));
+}
+
+/// Mira si la ventana se ve después de ese cambio, y lo cuenta si es distinto de lo último que se contó.
+fn look_at_cover(change: impl FnOnce(&Window)) {
+    let Some(state) = STATE.with(|s| s.get().cloned()) else { return };
+    change(&state.window);
+    let is_covered = state.window.is_covered();
+    if state.window.was_covered.replace(is_covered) != is_covered {
+        deliver(Event::Covered(is_covered));
+    }
 }
 
 /// Destino de las órdenes de menú. AppKit busca quién las atiende y, tras la vista y la ventana, pregunta a su delegado.

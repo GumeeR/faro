@@ -8,14 +8,16 @@ use std::sync::Arc;
 
 use faro_base::{Rect, Sides};
 
-use crate::list::{ClipId, DisplayList, Draw, Drawing, Film, Group, Item, Paint, Picture, Shape, SpaceId, Text, reach};
+use crate::list::{
+    ClipId, DisplayList, Draw, Drawing, Film, Group, Item, Lens, Paint, Picture, Shape, SpaceId, Text, reach,
+};
 
 impl DisplayList {
     /// La zona fuera de la que las dos listas dibujan exactamente lo mismo, en las coordenadas de la página. `None` si son iguales.
     ///
     /// Puede sobrar, pero no faltar: lo que no se puede comparar cuenta como distinto.
     pub fn changes_since(&self, old: &DisplayList) -> Option<Rect> {
-        let mut pair = Pair { old, new: self, clips: HashMap::default() };
+        let mut pair = Pair::new(old, self);
         let (before, after) = (old.items.as_slice(), self.items.as_slice());
         let start = before.iter().zip(after).take_while(|(a, b)| pair.is_same(a, b)).count();
         let (before, after) = (&before[start..], &after[start..]);
@@ -23,25 +25,36 @@ impl DisplayList {
         let (before, after) = (&before[..before.len() - end], &after[..after.len() - end]);
 
         let mut area: Option<Rect> = None;
-        let mut add = |item: &Item| {
-            if !item.bounds.is_empty() {
-                area = Some(area.map_or(item.bounds, |area| area.union(&item.bounds)));
+        // Lo que se ve por una lente la cambia entera: lo que ocupa cada cosa está en las coordenadas de su otro lado.
+        let lenses = [old, self].map(|list| list.lenses().collect::<Vec<_>>());
+        let mut add = |list: &DisplayList, lenses: &[(usize, usize)], index: usize| {
+            let lens = lenses.get(lenses.partition_point(|(_, end)| *end < index)).filter(|(from, _)| *from < index);
+            let bounds = list.items[lens.map_or(index, |(from, _)| *from)].bounds;
+            if !bounds.is_empty() {
+                area = Some(area.map_or(bounds, |area| area.union(&bounds)));
             }
         };
         if before.len() == after.len() {
-            for (a, b) in before.iter().zip(after) {
+            for (i, (a, b)) in before.iter().zip(after).enumerate() {
                 if !pair.is_same(a, b) {
-                    add(a);
-                    add(b);
+                    add(old, &lenses[0], start + i);
+                    add(self, &lenses[1], start + i);
                 }
             }
         } else {
-            before.iter().chain(after).for_each(add);
+            (start..start + before.len()).for_each(|i| add(old, &lenses[0], i));
+            (start..start + after.len()).for_each(|i| add(self, &lenses[1], i));
         }
+        // Lo que hay detrás de un cristal que se ve por una lente está también dentro de ella: no se ve nada de fuera.
+        let is_outside = |index: usize| !lenses[1].iter().any(|(from, to)| (from + 1..*to).contains(&index));
+        let glasses = || -> Vec<Rect> {
+            let all = self.items.iter().enumerate();
+            all.filter_map(|(index, item)| self.glass_bounds(item).filter(|_| is_outside(index))).collect()
+        };
         // Un vídeo que flota puede cambiar de imagen sin que cambie la página, salvo lo que haya encima que deje ver a través.
         let is_known = |film: &Arc<dyn Film>| old.floating().any(|(other, _)| Arc::ptr_eq(film, other));
         for (_, rect) in self.floating().filter(|(film, _)| !is_known(film)) {
-            for glass in self.items.iter().filter_map(|item| self.glass_bounds(item)) {
+            for glass in glasses() {
                 if glass.intersect(&rect).is_some() {
                     area = Some(area.map_or(glass, |area| area.union(&glass)));
                 }
@@ -49,7 +62,7 @@ impl DisplayList {
         }
         let mut area = area?;
         // Un cristal esmerilado enseña, revuelto, todo lo que tiene debajo: si cambia una parte cambia entero. Y puede haber otro encima.
-        let glasses: Vec<Rect> = self.items.iter().filter_map(|item| self.glass_bounds(item)).collect();
+        let glasses = glasses();
         while let Some(wider) =
             glasses.iter().find(|glass| glass.intersect(&area).is_some() && area.union(glass) != area)
         {
@@ -73,7 +86,27 @@ struct Pair<'a> {
     clips: HashMap<(ClipId, ClipId), bool>,
 }
 
-impl Pair<'_> {
+/// Verdadero si por dos lentes se ve lo mismo, aunque se mire desde otro sitio.
+pub(crate) fn same_inside((old, a): (&DisplayList, usize), (new, b): (&DisplayList, usize)) -> bool {
+    let (Some((outer, one, lens)), Some((other_outer, other, other_lens))) = (old.lens(a), new.lens(b)) else {
+        return false;
+    };
+    let count = one.end - a;
+    let is_same_glass = lens.area == other_lens.area && lens.inner == other_lens.inner;
+    if count != other.end - b || !is_same_glass || one.layer.filters != other.layer.filters {
+        return false;
+    }
+    let mut pair = Pair::new(old, new);
+    // Lo que recorta desde fuera no cambia lo de dentro.
+    pair.clips.insert((old.around(outer.clip, one), new.around(other_outer.clip, other)), true);
+    (1..count).all(|i| pair.is_same(&old.items[a + i], &new.items[b + i]))
+}
+
+impl<'a> Pair<'a> {
+    fn new(old: &'a DisplayList, new: &'a DisplayList) -> Pair<'a> {
+        Pair { old, new, clips: HashMap::default() }
+    }
+
     fn is_same(&mut self, a: &Item, b: &Item) -> bool {
         self.is_same_space(a.space, b.space) && same_draw(&a.draw, &b.draw) && self.is_same_clip(a.clip, b.clip)
     }
@@ -162,7 +195,16 @@ fn same_group(a: &Group, b: &Group) -> bool {
         (None, None) => true,
         _ => false,
     };
-    a.is_mask == b.is_mask && is_same_clip && is_same_backdrop && a.layer == b.layer
+    let is_same_lens = match (&a.lens, &b.lens) {
+        (Some(a), Some(b)) => same_lens(a, b),
+        (None, None) => true,
+        _ => false,
+    };
+    a.is_mask == b.is_mask && a.cuts == b.cuts && is_same_clip && is_same_backdrop && is_same_lens && a.layer == b.layer
+}
+
+fn same_lens(a: &Lens, b: &Lens) -> bool {
+    a.projection == b.projection && a.size == b.size && a.inner == b.inner && a.area == b.area
 }
 
 pub(crate) fn same_paint(a: &Paint, b: &Paint) -> bool {
@@ -203,7 +245,7 @@ mod tests {
     use faro_gfx::{Filter, Layer};
 
     use super::*;
-    use crate::list::Builder;
+    use crate::builder::Builder;
 
     fn square(x: f32, y: f32, color: Color) -> Draw {
         Draw::Fill(Shape::Rect(Rect::new(x, y, 10.0, 10.0)), Paint::Color(color))

@@ -19,6 +19,9 @@ use super::{Painter, Place, gradients};
 use crate::list::{Draw, Drawing, Group, Paint, Picture, Radii, SQUARE, Shape, SpaceId, Tiles};
 use crate::raster::draw_picture;
 
+/// Hasta dónde llega por fuera de su caja una máscara que no se recorta, en píxeles. No puede depender de lo que se vea.
+const FAR_AROUND: f32 = 8192.0;
+
 /// Dónde se pinta un fondo, que no siempre es la caja a la que pertenece: el de `<html>` llena la ventana, y el de una fila va celda a celda.
 #[derive(Clone, Copy)]
 pub(super) struct Backdrop {
@@ -56,6 +59,29 @@ struct ImageLayer<'s> {
 impl Painter<'_> {
     /// El color y las imágenes de fondo de una caja.
     pub(super) fn background(&mut self, style: &ComputedStyle, frame: &Frame, place: &Place, at: &Backdrop) {
+        self.background_on(style, frame, place, at, None);
+    }
+
+    /// El fondo de la página, que se coloca respecto a `origin`. El color y las imágenes fijas llenan la ventana, `window`, y no se mueven: si al
+    /// desplazarla se acaba lo que hay escrito se sigue viendo ese color. Las demás van con la página y llenan todo lo que se puede recorrer.
+    pub(super) fn canvas_background(&mut self, style: &ComputedStyle, origin: &Frame, window: &Place) {
+        let tree = self.tree;
+        let content = self.inside(tree.root(), window);
+        let ((min, max), view) = (tree[tree.root()].scroll_range(), tree[tree.root()].border_box());
+        let all = Rect::from_edges(min.x, min.y, max.x + view.right(), max.y + view.bottom()).translate(content.at);
+        let backdrop = Backdrop { origin: *origin, area: Some(all.to_f32()) };
+        self.background_on(style, origin, &content, &backdrop, Some(window));
+    }
+
+    /// Un fondo. Con `window`, lo que no se mueve con lo demás se pinta ahí y la llena.
+    fn background_on(
+        &mut self,
+        style: &ComputedStyle,
+        frame: &Frame,
+        place: &Place,
+        at: &Backdrop,
+        window: Option<&Place>,
+    ) {
         let color = style.background_color().to_srgb(*style.color());
         let images = style.background_image();
         let has_images = images.iter().any(|image| !matches!(image, NoneOr::None));
@@ -74,7 +100,9 @@ impl Painter<'_> {
         }
         let last = images.len().saturating_sub(1);
         let (rect, radii) = area_of(*style.background_clip().cycled(last));
-        if rect.width > 0.0 && rect.height > 0.0 {
+        if let Some(window) = window {
+            self.fill(window, Shape::Rect(self.viewport()), color);
+        } else if rect.width > 0.0 && rect.height > 0.0 {
             self.fill(place, Shape::rounded(rect, radii), color);
         }
         for i in (0..images.len()).rev() {
@@ -84,14 +112,17 @@ impl Painter<'_> {
                 BackgroundOrigin::PaddingBox => at.origin.padding_box().0,
                 BackgroundOrigin::ContentBox => at.origin.content_box().0,
             };
-            let is_fixed = *style.background_attachment().cycled(i) == Attachment::Fixed && place.space.index() == 0;
+            let clip = area_of(*style.background_clip().cycled(i));
+            // Dentro de algo transformado no hay nada fijo.
+            let is_fixed =
+                *style.background_attachment().cycled(i) == Attachment::Fixed && self.plane(place.space).is_upright;
             let layer = ImageLayer {
                 image,
                 size: style.background_size().cycled(i),
                 position: (style.background_position_x().cycled(i), style.background_position_y().cycled(i)),
                 repeat: *style.background_repeat().cycled(i),
                 positioning: if is_fixed { self.viewport() } else { origin },
-                clip: area_of(*style.background_clip().cycled(i)),
+                clip: if is_fixed { (self.viewport(), SQUARE) } else { clip },
             };
             let blend = BlendMode::from_name(style.background_blend_mode().cycled(i).as_str()).unwrap_or_default();
             if blend != BlendMode::SourceOver {
@@ -101,7 +132,17 @@ impl Painter<'_> {
                     Group { layer: Layer { blend, ..Layer::default() }, ..Group::default() },
                 );
             }
-            self.image_layer(style, &layer, place);
+            match window {
+                _ if !is_fixed => self.image_layer(style, &layer, place),
+                Some(window) => self.image_layer(style, &layer, window),
+                None => {
+                    // La imagen no se mueve de su sitio en la ventana. Lo que se mueve es la caja por la que se ve.
+                    let (area, radii) = clip;
+                    let clip = self.out.clip(self.cut_clip(place), place.space, Shape::rounded(area, radii));
+                    let window = Place { space: SpaceId::default(), at: Point::default(), clip, column: None };
+                    self.image_layer(style, &layer, &window);
+                }
+            }
             if blend != BlendMode::SourceOver {
                 self.out.end();
             }
@@ -135,7 +176,7 @@ impl Painter<'_> {
             let clip = match style.mask_clip().cycled(i) {
                 MaskClip::PaddingBox => frame.padding_box(),
                 MaskClip::ContentBox | MaskClip::FillBox => frame.content_box(),
-                MaskClip::NoClip => (self.viewport().union(&rect), SQUARE),
+                MaskClip::NoClip => (rect.outset(Sides::all(FAR_AROUND)), SQUARE),
                 _ => frame.border_box(),
             };
             let layer = ImageLayer {

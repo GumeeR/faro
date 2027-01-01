@@ -12,6 +12,7 @@ use faro_css::{
 };
 use faro_dom::{Document, Mutation, Name, Namespace, NodeId, NodeMap, QuirksMode, names};
 
+use crate::apart::Apart;
 use crate::compute::{Blocks, Entry, Inherited, Pass, difference};
 use crate::motion::{Cause, Mover, Still};
 use crate::{ElementRef, Host, hints};
@@ -31,6 +32,8 @@ pub struct StyleTree {
     pub(crate) styles: NodeMap<Entry>,
     /// Lo que dicen los atributos de cada elemento, ya analizado.
     pub(crate) blocks: NodeMap<Blocks>,
+    /// Los estilos de lo que no se dibuja por los que ha preguntado alguien.
+    pub(crate) apart: Apart,
     dirty: Dirty,
 }
 
@@ -112,6 +115,7 @@ impl StyleTree {
             has_starting: false,
             styles: NodeMap::new(),
             blocks: NodeMap::new(),
+            apart: Apart::default(),
             dirty: Dirty { everything: true, floor: Change::Rebuild, ..Dirty::default() },
         }
     }
@@ -121,14 +125,27 @@ impl StyleTree {
         let rules = RuleSet::new(sheets, self.stylist.device());
         self.scopes.insert(scope, rules);
         self.update_registry();
-        self.dirty.everything = true;
+        self.start_over();
     }
 
     /// Olvida las hojas de una raíz de sombra que ya no existe.
     pub fn remove_scope(&mut self, scope: NodeId) {
         self.scopes.remove(&scope);
         self.update_registry();
+        self.start_over();
+    }
+
+    /// Nada de lo que se sabía vale.
+    fn start_over(&mut self) {
         self.dirty.everything = true;
+        self.apart.clear();
+    }
+
+    /// Prepara lo que se comparte para un recorrido.
+    pub(crate) fn begin(&mut self, document: &Document) {
+        if self.stylist.begin(&self.sharing, self.scopes.get(&document.root())) {
+            self.apart.clear();
+        }
     }
 
     fn update_registry(&mut self) {
@@ -139,7 +156,7 @@ impl StyleTree {
 
     /// Se pone en el modo de compatibilidad si es el del documento. Quien prepara los estilos lo hace antes de que llegue la primera letra
     /// de la página, y hasta que no se ve si empieza por `<!DOCTYPE html>` no se sabe.
-    fn follow_quirks(&mut self, document: &Document) {
+    pub(crate) fn follow_quirks(&mut self, document: &Document) {
         let quirks = document.quirks() == QuirksMode::Quirks;
         if quirks != self.stylist.quirks() {
             self.stylist.set_quirks(quirks);
@@ -147,7 +164,7 @@ impl StyleTree {
             self.context.quirks = quirks;
             // Los atributos `style` ya leídos se leyeron con las otras reglas.
             self.blocks.clear();
-            self.dirty.everything = true;
+            self.start_over();
         }
     }
 
@@ -176,7 +193,7 @@ impl StyleTree {
         let is_stale = self.scopes.values().any(|rules| !rules.is_current(&device));
         self.stylist.set_device(device);
         self.sharing.forget();
-        self.dirty.everything = true;
+        self.start_over();
         is_stale
     }
 
@@ -191,7 +208,7 @@ impl StyleTree {
     /// Obliga a recalcularlo todo. Hace falta si cambia algo que el documento no sabe, como una fuente que termina de llegar.
     pub fn invalidate(&mut self) {
         self.sharing.forget();
-        self.dirty.everything = true;
+        self.start_over();
     }
 
     /// Obliga a recalcular un elemento.
@@ -241,6 +258,7 @@ impl StyleTree {
                         // Si alguien lo vuelve a poner en otro sitio, todo lo suyo puede ser distinto.
                         for id in document.inclusive_descendants(*node) {
                             self.styles.remove(id);
+                            self.apart.forget(id);
                         }
                     }
                     for node in added {
@@ -359,7 +377,7 @@ impl StyleTree {
         }
         let depends =
             self.styles.get(node).is_some_and(|e| e.look.own.dependencies().intersects(Dependencies::ATTRIBUTES));
-        effect.own |= depends;
+        effect.own |= depends || self.apart.reads_attributes(node);
         self.apply(document, node, effect);
     }
 
@@ -389,7 +407,7 @@ impl StyleTree {
         }
         let element = |key| ElementRef::new(document, host, document.node_at(key)?);
         let Some(flipped) = self.matcher.flipped(|e: &ElementRef<'_>| near.get(e.id()).is_some(), element) else {
-            self.dirty.everything = true;
+            self.start_over();
             return self.matcher.forget_watched();
         };
         let flipped: Vec<(NodeId, Effect)> = flipped
@@ -409,7 +427,7 @@ impl StyleTree {
             self.approach(document, node);
         }
         if effect.anyone {
-            self.dirty.everything = true;
+            self.start_over();
             return;
         }
         if effect.descendants {
@@ -433,6 +451,7 @@ impl StyleTree {
         if self.dirty.everything || document.element(node).is_none() {
             return;
         }
+        self.apart.forget(node);
         let old = self.dirty.nodes.get(node).copied();
         self.dirty.nodes.insert(node, old.map_or(level, |old| level.max(old)));
         self.dirty.list.extend(old.is_none().then_some(node));
@@ -476,7 +495,7 @@ impl StyleTree {
         if let Some(entry) = body.and_then(|body| self.styles.get(body)) {
             pass.body = Some(entry.look.own.clone());
         }
-        self.stylist.begin(&self.sharing, self.scopes.get(&document.root()));
+        self.begin(document);
         let top = Rc::new(Inherited::top(initial));
         let cause = Cause::Time;
         let mut stack = vec![Visit { node: root, up: top, force: false, cause, is_deep: false, parent_changed: false }];
@@ -564,66 +583,6 @@ impl StyleTree {
             stack[from..].reverse();
         }
         damage
-    }
-
-    /// Estilo de cualquier elemento, se dibuje o no: es lo que pregunta `getComputedStyle`. Con `pseudo`, el de ese pseudoelemento, o
-    /// el que tendría si no se muestra.
-    pub fn compute_for(
-        &mut self,
-        document: &Document,
-        host: &dyn Host,
-        node: NodeId,
-        pseudo: Option<&PseudoElement>,
-    ) -> Option<Arc<ComputedStyle>> {
-        let known = |styles: &NodeMap<Entry>| {
-            let entry = styles.get(node)?;
-            match pseudo {
-                None => Some(entry.look.own.clone()),
-                Some(which) => entry.pseudo(which).map(|look| look.own.clone()),
-            }
-        };
-        if let Some(style) = known(&self.styles) {
-            return Some(style);
-        }
-        self.follow_quirks(document);
-        // Se calcula toda la cadena de antepasados que no se dibujan, de arriba abajo.
-        let mut chain: Vec<NodeId> = std::iter::successors(Some(node), |n| document.flat_parent(*n))
-            .filter(|n| document.element(*n).is_some())
-            .collect();
-        chain.reverse();
-        let initial = Arc::new(ComputedStyle::initial().clone());
-        let mut pass = Pass::new(document, host);
-        self.stylist.begin(&self.sharing, self.scopes.get(&document.root()));
-        let mut up = Inherited::top(initial);
-        let mut last = None;
-        for id in chain {
-            let look = match self.styles.get(id) {
-                Some(entry) => entry.look.clone(),
-                None => self.compute_apart(&pass, id, &up),
-            };
-            if pass.root.is_none() {
-                pass.root = Some(look.own.clone());
-            }
-            if document.is_html(id, &names::BODY) {
-                pass.body = Some(look.own.clone());
-            }
-            if id == node {
-                last = Some(match pseudo {
-                    None => Some(look.own),
-                    Some(which) => {
-                        let own = &look.own;
-                        self.compute_pseudo(&pass, id, &up, own, which, None).or_else(|| {
-                            self.with_request(&pass, id, &up, |stylist, request| {
-                                Arc::new(stylist.computed_pseudo_style(request, own, which))
-                            })
-                        })
-                    }
-                });
-                break;
-            }
-            up = self.passed_down(&pass, id, &look, &up);
-        }
-        last.flatten()
     }
 
     /// El estilo que tendría un elemento si colgara de otro sitio: es lo que pasa con lo que copia un `<use>` de SVG. Los selectores lo siguen viendo

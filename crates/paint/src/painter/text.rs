@@ -14,7 +14,7 @@ use faro_font::{Direction, Font, FontMetrics, GlyphId};
 use faro_gfx::{Filter, Layer, Stroke};
 use faro_layout::{BoxKind, Source, TextFragment, TextRole, font_request};
 
-use super::borders::dashes;
+use super::borders::{dashes, line_of};
 use super::lines::InLine;
 use super::{Painter, Place};
 use crate::list::{ClipId, Draw, Group, Paint, Shape, Text};
@@ -306,7 +306,7 @@ impl Painter<'_> {
                 let area = Rect::new(x, top - 1.0, width, height + 2.0);
                 let clip = self.out.clip(clip, place.space, Shape::Rect(area));
                 let clip = self.clip_out(clip, &gaps, area, place);
-                let draw = Draw::Stroke(Arc::new(wave), Stroke::new(d.thickness), Paint::Color(color));
+                let draw = Draw::Stroke(Arc::new(wave), line_of(d.thickness), Paint::Color(color));
                 self.out.add(place.space, clip, draw);
             }
             TextDecorationStyle::Dotted | TextDecorationStyle::Dashed => {
@@ -319,7 +319,7 @@ impl Painter<'_> {
                 path.move_to(Point::new(x + inner, middle));
                 path.line_to(Point::new((x + width - inner).max(x + inner + 1e-3), middle));
                 let (dash, cap) = dashes(style, thick, width.round(), false).unwrap_or_default();
-                let stroke = Stroke { dash, cap, ..Stroke::new(thick) };
+                let stroke = Stroke { dash, cap, ..line_of(thick) };
                 let clip = self.clip_out(clip, &gaps, Rect::new(x, middle - thick, width, 2.0 * thick), place);
                 self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), stroke, Paint::Color(color)));
             }

@@ -12,9 +12,9 @@ use std::sync::Arc;
 
 use faro_base::hash::{FastState, HashMap};
 use faro_base::{Affine, Path, PathCmd, Point, Rect, Sides, Size};
-use faro_gfx::Filter;
+use faro_gfx::{Filter, Projection};
 
-use crate::changes::{same_drawing, same_paint, same_picture};
+use crate::changes::{same_drawing, same_inside, same_paint, same_picture};
 use crate::glyphs::place;
 use crate::list::{ClipId, DisplayList, Draw, Film, Group, Item, Paint, Shape, Text, reach};
 use crate::raster::{BAND, shape_bounds};
@@ -39,6 +39,9 @@ const EPSILON: f32 = 1.0 / 256.0;
 
 const NONE: usize = usize::MAX;
 
+/// Lo que se ve por una lente no se mira suelto: lo que ocupa está en las coordenadas de su otro lado.
+const BEHIND: usize = NONE - 1;
+
 impl DisplayList {
     /// Lo que hay que hacer para que un lienzo de `size` píxeles que tiene dibujada la lista `old` a esa escala tenga esta. `None` si sale más a cuenta
     /// dibujarla entera.
@@ -61,9 +64,9 @@ impl DisplayList {
 /// Una lista con lo que hace falta para buscar en ella.
 struct Side<'a> {
     list: &'a DisplayList,
-    /// Por cada elemento, el grupo en el que está.
+    /// Por cada elemento, el grupo en el que está, o [`BEHIND`].
     parents: Vec<usize>,
-    /// Los que se emparejan por sí mismos, por orden: todos menos los grupos que tienen algo dentro.
+    /// Los que se emparejan por sí mismos, por orden: todos menos los grupos que tienen algo dentro. Lo que va inclinado cuenta como uno solo.
     leaves: Vec<Leaf>,
 }
 
@@ -80,7 +83,19 @@ impl<'a> Side<'a> {
     fn new(list: &'a DisplayList) -> Side<'a> {
         let (mut parents, mut leaves) = (Vec::with_capacity(list.items.len()), Vec::with_capacity(list.items.len()));
         let mut open: Vec<usize> = Vec::new();
+        let mut behind = 0;
         for (index, item) in list.items.iter().enumerate() {
+            if index < behind {
+                parents.push(BEHIND);
+                continue;
+            }
+            if let Some((_, group, _)) = list.lens(index) {
+                parents.push(open.last().copied().unwrap_or(NONE));
+                let (look, y) = look(list, item);
+                leaves.push(Leaf { index, look, y });
+                behind = group.end + 1;
+                continue;
+            }
             if let Draw::End = item.draw {
                 open.pop();
             }
@@ -113,6 +128,10 @@ impl<'a> Side<'a> {
     /// no lo desenfoca un grupo en el que está.
     fn glass(&self, index: usize) -> Option<(Rect, &'a [Filter])> {
         let (filters, shape) = self.group(index)?.backdrop.as_ref()?;
+        if self.parents[index] == BEHIND {
+            // No ve nada de lo de fuera: es parte de lo que se inclina.
+            return None;
+        }
         let around = self.groups(index).filter_map(|group| {
             let layer = &self.group(group)?.layer;
             Some(reach(&layer.filters, &self.list.space(self.item(group).space)))
@@ -256,15 +275,14 @@ impl Motion<'_> {
         for (old, new) in pairs.iter().chain(&groups).map(|pair| (pair.old, pair.new)) {
             (gone[old], fresh[new]) = (false, false);
         }
-        let places = |list: &DisplayList, is_alone: &[bool]| -> Vec<Rect<i32>> {
-            let alone = list
-                .items
-                .iter()
-                .zip(is_alone)
-                .filter(|(item, is_alone)| **is_alone && !matches!(item.draw, Draw::End));
-            alone.map(|(item, _)| self.pixels(&item.bounds)).collect()
+        let places = |side: &Side<'_>, is_alone: &[bool]| -> Vec<Rect<i32>> {
+            let all = side.list.items.iter().zip(is_alone).zip(&side.parents);
+            let alone = all.filter(|((item, is_alone), parent)| {
+                **is_alone && **parent != BEHIND && !matches!(item.draw, Draw::End)
+            });
+            alone.map(|((item, _), _)| self.pixels(&item.bounds)).collect()
         };
-        let (gone, fresh) = (places(self.old.list, &gone), places(self.new.list, &fresh));
+        let (gone, fresh) = (places(self.old, &gone), places(self.new, &fresh));
         // Un grupo no hace nada por sí mismo donde no hay nada suyo, salvo si es un cristal.
         pairs.extend(groups.into_iter().filter(|pair| self.new.glass(pair.new).is_some()));
         let count =
@@ -318,6 +336,9 @@ impl Motion<'_> {
     fn compare(&mut self, old: usize, new: usize, is_moved: bool) -> Option<Rect<i32>> {
         let (a, b) = (self.old.item(old), self.new.item(new));
         let is_same = match (&a.draw, &b.draw) {
+            (Draw::Begin(one), Draw::Begin(other)) if one.lens.is_some() || other.lens.is_some() => {
+                self.is_same_lens((old, a, one), (new, b, other), is_moved)
+            }
             // Un grupo sin nada dentro: importa lo que ocupa.
             (Draw::Begin(one), Draw::Begin(other)) => {
                 self.is_same_group(one, other, a, b, is_moved)
@@ -357,6 +378,31 @@ impl Motion<'_> {
         }
     }
 
+    /// Se ve lo mismo por dos lentes, desde el mismo sitio y puesto donde toca.
+    fn is_same_lens(
+        &self,
+        (old, a, one): (usize, &Item, &Group),
+        (new, b, other): (usize, &Item, &Group),
+        is_moved: bool,
+    ) -> bool {
+        let (Some(from), Some(to)) = (&one.lens, &other.lens) else { return false };
+        let Some(own) = lowered(&from.projection, &to.projection) else { return false };
+        let filters = |group: &Group| group.backdrop.as_ref().map(|(filters, _)| filters.clone());
+        let shapes = |group: &Group| [group.clip.clone(), group.backdrop.as_ref().map(|(_, shape)| shape.clone())];
+        let is_same_shape = shapes(one).iter().zip(&shapes(other)).all(|(a, b)| match (a, b) {
+            (Some(a), Some(b)) => same_shape(a, b, own),
+            (None, None) => true,
+            _ => false,
+        });
+        is_same_shape
+            && from.size == to.size
+            && same_cuts(one, other, own)
+            && one.layer == other.layer
+            && filters(one) == filters(other)
+            && self.is_same_place(a, b, own, is_moved)
+            && same_inside((self.old.list, old), (self.new.list, new))
+    }
+
     /// Lo que cambia un grupo no depende de dónde está, salvo que lleve una figura.
     fn is_same_group(&self, one: &Group, other: &Group, a: &Item, b: &Item, is_moved: bool) -> bool {
         let shapes = |group: &Group| -> [Option<Shape>; 2] {
@@ -372,14 +418,18 @@ impl Motion<'_> {
             (Some(a), Some(b)) => Some(shape_anchor(b).y - shape_anchor(a).y),
             _ => None,
         });
+        let own = own.or_else(|| one.cuts.as_ref()?.first()?.lowered(other.cuts.as_ref()?.first()?));
         let is_same_shape = before.iter().zip(&after).all(|(a, b)| match (a, b) {
             (Some(a), Some(b)) => same_shape(a, b, own.unwrap_or(0.0)),
             (None, None) => true,
             _ => false,
         });
-        let has_place = own.is_some() || has_graph(one);
+        let has_place = own.is_some() || one.cuts.is_some() || has_graph(one);
         let is_far = has_graph(one) && own.is_some_and(|own| own != 0.0);
-        is_same_shape && !is_far && (!has_place || self.is_same_place(a, b, own.unwrap_or(0.0), is_moved))
+        is_same_shape
+            && !is_far
+            && same_cuts(one, other, own.unwrap_or(0.0))
+            && (!has_place || self.is_same_place(a, b, own.unwrap_or(0.0), is_moved))
     }
 
     /// Dónde deja ver lo mismo un recorte que otro, con todos los de fuera, en píxeles. `None` si no son el mismo.
@@ -610,12 +660,31 @@ impl Motion<'_> {
     }
 }
 
+/// Dos grupos se cortan igual, el segundo `by` más abajo.
+fn same_cuts(one: &Group, other: &Group, by: f32) -> bool {
+    let [a, b] = [one, other].map(|group| group.cuts.as_deref().unwrap_or_default());
+    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| a.is_lowered(b, by))
+}
+
 /// Verdadero si algo se rellena de un color liso, que es el mismo en cualquier sitio.
 fn is_flat(draw: &Draw) -> bool {
-    matches!(
-        draw,
-        Draw::Fill(_, Paint::Color(_)) | Draw::Stroke(_, _, Paint::Color(_)) | Draw::Text(_) | Draw::Begin(_)
-    )
+    match draw {
+        Draw::Fill(_, Paint::Color(_)) | Draw::Stroke(_, _, Paint::Color(_)) | Draw::Text(_) => true,
+        Draw::Begin(group) => group.lens.is_none(),
+        _ => false,
+    }
+}
+
+/// Cuánto más abajo se ve lo mismo con una proyección que con otra. `None` si no se ve igual.
+fn lowered(from: &Projection, to: &Projection) -> Option<f32> {
+    let (a, b) = (from.values(), to.values());
+    let by = (b[5] - a[5]) / a[8];
+    let is_same = |i: usize| {
+        let moved = if (3..6).contains(&i) { a[i] + by * a[i + 3] } else { a[i] };
+        // Lo que se separan a mil píxeles no se nota.
+        (b[i] - moved).abs() <= if i % 3 == 2 { 1e-4 } else { 1e-7 }
+    };
+    ((0..9).all(is_same)).then_some(by as f32)
 }
 
 /// Verdadero si unos filtros pueden hacer mayor una diferencia pequeña entre dos colores.

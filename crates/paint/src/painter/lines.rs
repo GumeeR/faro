@@ -4,10 +4,11 @@ use faro_base::hash::HashMap;
 
 use faro_base::{Lu, Rect, Sides};
 use faro_css::values::BackgroundClip;
-use faro_layout::{BoxId, InlineFragment, LayoutTree, Line, LineItem};
+use faro_layout::{BoxId, InlineFragment, LayoutTree, Line, LineItem, Source};
 
 use super::backgrounds::Backdrop;
 use super::boxes::Frame;
+use super::decorations::is_bare;
 use super::{Painter, Place};
 use crate::list::SQUARE;
 
@@ -154,6 +155,9 @@ impl<'a> Painter<'a> {
         }
         let tree = self.tree;
         let b = &tree[fragment.id];
+        if is_bare(b) && !matches!(b.source, Source::Pseudo(..)) {
+            return;
+        }
         let style = &*b.style;
         let rect = self.snap(fragment.rect.translate(place.at));
         let cut = |sides: Sides<Lu>| Sides {

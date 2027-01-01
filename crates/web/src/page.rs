@@ -4,21 +4,21 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use faro_base::{Point, Rect, Size};
+use faro_base::{Lu, Point, Rect, Size};
 use faro_css::Device;
 use faro_dom::{Document, NodeId, names};
 use faro_font::FontContext;
 use faro_html::encoding::{Encoding, decode_page};
 use faro_html::parse_xml;
 use faro_js::{Context, JsResult, Value};
-use faro_paint::DisplayList;
+use faro_paint::{DisplayList, Roll};
 use faro_url::Url;
 
 use crate::database::Vault;
 use crate::embedder::Embedder;
 use crate::frames::{Frame, Fresh, How, Living, Sandbox, Tree, Visit};
-use crate::input::{Caret, Edit, Modifiers, Mouse, Popup};
-use crate::js::{self, ConsoleLine, Navigation, World};
+use crate::input::{Caret, Edit, Glide, Modifiers, Mouse, Popup, Slope, Wheel, Wheeled};
+use crate::js::{self, ConsoleLine, Hand, Navigation, World};
 use crate::network::{Answer, Network};
 use crate::rest::Rest;
 
@@ -33,6 +33,8 @@ pub struct Options {
     pub dark: bool,
     /// La persona prefiere que las cosas se muevan lo menos posible.
     pub reduced_motion: bool,
+    /// Lo que se desplaza con el teclado llega poco a poco.
+    pub smooth_scroll: bool,
     /// Se ejecutan los guiones de la página.
     pub scripting: bool,
     /// Los vídeos y los sonidos se oyen.
@@ -62,6 +64,7 @@ impl Options {
             scale: 1.0,
             dark: false,
             reduced_motion: false,
+            smooth_scroll: false,
             scripting: true,
             has_sound: false,
             is_live: false,
@@ -151,6 +154,14 @@ impl Page {
         self.tree.advance(now);
     }
 
+    /// Cada cuánto refresca la pantalla y cuándo lo hizo la última vez, en el reloj de la página. Desde entonces los fotogramas caen en esa rejilla. Con
+    /// algo que no sea de 30 a 240 por segundo se toman 60.
+    pub fn set_refresh(&mut self, every: Duration, last: Duration) {
+        let sane = Duration::from_nanos(4_166_666)..=Duration::from_nanos(33_333_334);
+        let every = if sane.contains(&every) { every } else { js::FRAME };
+        self.tree.refresh.set(Some((every, last)));
+    }
+
     /// Adelanta el reloj hasta esa hora sin esperar de verdad, atendiendo lo que toque por el camino. Es para generar imágenes y para las pruebas, donde
     /// todo contesta en el momento.
     pub fn run_until(&mut self, end: Duration) {
@@ -158,7 +169,8 @@ impl Page {
         // Un temporizador de cero milisegundos que se repone no debe parar el tiempo.
         for turn in 0u32.. {
             self.advance(now);
-            let next = self.next_wakeup().filter(|_| !(self.is_loading() && turn < 50));
+            // Aquí no se dibuja nada: las imágenes que se mueven no cuentan.
+            let next = self.tree.next_task().filter(|_| !(self.is_loading() && turn < 50));
             match next {
                 None if self.is_loading() && turn < 50 => {}
                 Some(next) if next <= end => now = next.max(now + Duration::from_micros(50)),
@@ -186,6 +198,11 @@ impl Page {
     /// Cuándo hay que volver a llamar a [`advance`](Self::advance) aunque no llegue nada.
     pub fn next_wakeup(&self) -> Option<Duration> {
         self.tree.next_wakeup()
+    }
+
+    /// Lo mismo, sin contar lo que solo hace falta para volver a dibujar.
+    pub fn next_task(&self) -> Option<Duration> {
+        self.tree.next_task()
     }
 
     /// Los mensajes de la consola desde la última vez.
@@ -248,6 +265,21 @@ impl Page {
         self.tree.paint(&self.tree.top())
     }
 
+    /// Lo mismo con `margin` píxeles de más por cada lado, para poder desplazarlo sin volver a preguntar.
+    pub fn roll(&mut self, margin: f32) -> Roll {
+        self.tree.roll(margin)
+    }
+
+    /// El último [`roll`](Self::roll) ya no vale: ha cambiado algo más que por dónde va cada caja con barra, o le queda poco de más.
+    pub fn needs_roll(&self) -> bool {
+        self.tree.needs_roll()
+    }
+
+    /// Por dónde va cada caja con barra del último [`roll`](Self::roll), en el orden de sus [`scrollers`](Roll::scrollers).
+    pub fn offsets(&self) -> Vec<Point<Lu>> {
+        self.world().core.borrow().offsets()
+    }
+
     /// Dónde queda cada elemento del `<body>` en la ventana, con su camino desde la raíz como `html:1>body:2`. Es para pruebas.
     pub fn boxes(&mut self) -> Vec<(String, Rect)> {
         let world = self.world();
@@ -301,6 +333,11 @@ impl Page {
         }
     }
 
+    /// Lo que se desplaza con el teclado llega poco a poco, o de una vez.
+    pub fn set_smooth_scroll(&mut self, is_smooth: bool) {
+        self.tree.options.borrow_mut().smooth_scroll = is_smooth;
+    }
+
     /// La página ha dejado de verse o ha vuelto a verse. Mientras no se ve no hay fotogramas: ni animaciones, ni `requestAnimationFrame`. Los
     /// temporizadores y la red siguen.
     pub fn set_hidden(&mut self, is_hidden: bool) {
@@ -314,9 +351,36 @@ impl Page {
         self.tree.mouse(at, what, modifiers)
     }
 
-    /// La rueda o el panel táctil. Devuelve si se ha movido algo o si la página se ha encargado.
-    pub fn wheel(&mut self, at: Point, delta: Point, modifiers: Modifiers) -> bool {
-        self.tree.wheel(at, delta, modifiers)
+    /// La rueda o el panel táctil: la página puede quedársela y, si no, se mueve lo que haya en ese punto.
+    pub fn wheel(&mut self, wheel: &Wheel) -> Wheeled {
+        self.tree.wheel(wheel)
+    }
+
+    /// Lo que movería la rueda en un punto de la ventana.
+    pub fn slope(&mut self, at: Point) -> Slope {
+        self.tree.slope(at)
+    }
+
+    /// En algún sitio de la página hay que preguntarle antes de mover nada: ver [`Slope::asks`]. En cuáles, lo dice el [`roll`](Self::roll).
+    pub fn asks_somewhere(&self) -> bool {
+        self.tree.asks_somewhere()
+    }
+
+    /// Hay que preguntarle antes de mover nada, sea donde sea: lo pide la ventana, el documento, `<html>` o `<body>`. Si no, las zonas las lleva el
+    /// [`roll`](Self::roll): ver [`Roll::asks`].
+    pub fn asks_everywhere(&self) -> bool {
+        self.tree.asks_everywhere()
+    }
+
+    /// La rueda mueve algo sin esperar a la página. Se entera igual, pero ya no lo puede parar. Devuelve `false` si la caja la está llevando ella a otro
+    /// sitio: lo que quede por llegar de una muesca ya no cuenta.
+    pub fn glide(&mut self, glide: &Glide) -> bool {
+        self.tree.glide(glide)
+    }
+
+    /// La persona ha dejado de mover cosas con la rueda, salvo que antes de eso llegue otro paso: después de levantar los dedos puede venir la inercia.
+    pub fn lift(&mut self, after: Duration) {
+        self.tree.lift(Hand::Wheel, after);
     }
 
     /// Una tecla, con los nombres de `KeyboardEvent`. Devuelve si ha servido para algo.

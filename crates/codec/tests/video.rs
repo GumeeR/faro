@@ -297,9 +297,10 @@ fn si_no_sale_bien_ninguna_se_avisa() {
             data.iter_mut().skip(48).for_each(|byte| *byte = 0xa5);
             with_data(&Sample { is_key: true, ..sample.clone() }, data)
         };
-        let errors = samples.iter().filter(|sample| decoder.decode(&spoil(sample)).is_err()).count();
-        decoder.flush();
-        assert!(errors > 0, "{clip}");
+        // VP9 no lleva nada que compruebe los datos: a veces el chip da por buena una imagen hecha de basura, y entonces hacen falta treinta fallos
+        // seguidos. Por eso se le da mucho más de lo que suele necesitar; casi siempre avisa a la cuarta.
+        let mut all = samples.iter().cycle().take(3000);
+        assert!(all.any(|sample| matches!(decoder.decode(&spoil(sample)), Err(Error::System(..)))), "{clip}");
     }
 }
 
