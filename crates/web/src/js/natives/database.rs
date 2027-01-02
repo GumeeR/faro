@@ -199,8 +199,7 @@ pub(super) const DATABASE: &[(&str, NativeFn)] = &[
     }),
     ("setParent", |ctx, _, args| {
         let (child, parent) = (ctx.receiver::<Target>(args.arg(0))?, args.arg(1).as_object().cloned());
-        let old = child.parent.replace(parent);
-        drop(old);
+        child.set_parent(parent);
         Ok(Value::Undefined)
     }),
     ("canStore", |ctx, _, _| Ok(site_name(&world(ctx)).is_some().into())),
@@ -294,7 +293,7 @@ pub(super) const DATABASE: &[(&str, NativeFn)] = &[
         // (conexión, almacenes, si escribe, si espera al disco): [su número, si puede empezar ya]
         let connection = id(ctx, args, 0)?;
         let mut stores = Vec::new();
-        for store in ctx.list_from_iterable(args.arg(1))? {
+        for store in items(ctx, args.arg(1))? {
             stores.push(store.to_uint32(ctx)?);
         }
         let mode = if args.arg(2).to_boolean() { Mode::Write } else { Mode::Read };
@@ -322,7 +321,7 @@ pub(super) const DATABASE: &[(&str, NativeFn)] = &[
         let (transaction, store, key) = (id(ctx, args, 0)?, small(ctx, args, 1)?, bytes_arg(ctx, args, 2)?);
         let value = bytes_arg(ctx, args, 3)?;
         let mut entries = Vec::new();
-        for [index, entry] in ctx.list_from_iterable(args.arg(4))?.as_chunks::<2>().0 {
+        for [index, entry] in items(ctx, args.arg(4))?.as_chunks::<2>().0 {
             entries.push((index.to_uint32(ctx)?, bytes(&entry.to_js_string(ctx)?).into()));
         }
         let is_new = args.arg(5).to_boolean();
@@ -339,7 +338,7 @@ pub(super) const DATABASE: &[(&str, NativeFn)] = &[
         let (transaction, store) = (id(ctx, args, 0)?, small(ctx, args, 1)?);
         let (index, key) = (small(ctx, args, 2)?, bytes_arg(ctx, args, 3)?);
         let mut entries = Vec::new();
-        for entry in ctx.list_from_iterable(args.arg(4))? {
+        for entry in items(ctx, args.arg(4))? {
             entries.push(bytes(&entry.to_js_string(ctx)?).into());
         }
         attempt(ctx, |desk| desk.fill(transaction, store, index, &key, entries), nothing)

@@ -32,6 +32,7 @@ mod stmt;
 
 use std::rc::Rc;
 
+use faro_base::lifespan::short_lived;
 use faro_js_syntax::ast::Program;
 use faro_js_syntax::parse_again;
 
@@ -83,7 +84,7 @@ pub(crate) fn compile_program(
     kind: ProgramKind,
     scope: Option<Rc<Scope>>,
 ) -> Result<Rc<Code>> {
-    let analysis = Rc::new(Analysis::of(program, kind, env)?);
+    let analysis = Analysis::of(program, kind, env)?;
     let code = emit::Compiler::new(env, source.clone(), analysis, scope).program(program, kind)?;
     source.forget_tree();
     Ok(code)
@@ -99,9 +100,9 @@ pub(crate) fn compile_function(env: &Env<'_>, template: &Template) -> Result<Rc<
         Some(Tree::Whole { body, analysis, .. }) => (body.clone(), analysis.clone()),
         Some(Tree::Released { place, names_itself }) => {
             // Ya se analizó una vez, así que solo puede fallar por falta de pila.
-            let function =
-                parse_again(&source.text, source.is_module.get(), place).map_err(|_| CompileError::TooDeep)?;
-            let analysis = Rc::new(Analysis::of_function(&function, *names_itself, env)?);
+            let function = short_lived(|| parse_again(&source.text, source.is_module.get(), place));
+            let function = function.map_err(|_| CompileError::TooDeep)?;
+            let analysis = Analysis::of_function(&function, *names_itself, env)?;
             (Body::Function(function), analysis)
         }
         None => return Err(CompileError::TooLarge),

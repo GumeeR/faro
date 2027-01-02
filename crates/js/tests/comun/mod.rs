@@ -94,7 +94,7 @@ impl Host for Recorder {
             ctx.set_checkpoint_interval(1 + self.checks.get() / 8);
             match self.checks.get() % 64 {
                 0 => ctx.collect_garbage(),
-                _ => ctx.collect_recent_garbage(),
+                _ => ctx.collect_new_garbage(),
             };
         }
         self.checks.get() > MAX_CHECKS

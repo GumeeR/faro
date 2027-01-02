@@ -35,11 +35,12 @@ ahí ya están puestas: no se añaden otras sin necesidad, y **nunca** externas.
 | `unicode` | Tablas y algoritmos de Unicode | corte de líneas, bidi, grafemas, normalización, guiones |
 | `intl` | Zonas horarias, fechas y números según el idioma | `TimeZone`, `Locales`, `NumberFormat`, `DateTimeFormat` |
 | `compress` | Descomprimir (y comprimir en DEFLATE) | `gzip`, `zlib`, `inflate`, `brotli`, `deflate` |
-| `image` | Decodificar imágenes y codificar PNG | `decode`, `Animation`, `png::encode` |
+| `image` | Decodificar imágenes y codificar PNG | `decode`, `foresee`, `Animation`, `png::encode` |
 | `crypto` | Primitivas para TLS y para `crypto.subtle` | hashes, HKDF, PBKDF2, AEAD, X25519, ECDSA, RSA |
 | `tls` | Cliente TLS sin E/S y certificados X.509 | `Client`, `RootStore`, `Stream` |
 | `url` | URL de WHATWG | `Url`, `Origin`, `Host` |
 | `http` | HTTP/1.1, HTTP/2, caché, cookies, esquemas | `Client`, `Request`, `Response` |
+| `filter` | Decidir qué peticiones son de anuncios o de rastreadores | `Blocker`, `Choice` |
 | `font` | Leer fuentes, componer texto, elegir fuente | `Font`, `FontContext`, `ShapedRun` |
 | `gfx` | Dibujar en 2D por software | `Surface`, `Canvas`, `Paint`, `Stroke` |
 | `regex` | Expresiones regulares de ECMAScript | `Regex` |
@@ -72,6 +73,25 @@ ciclos de `Rc`, y pasar un nodo de una crate a otra es copiar un número.
 nativo guarda valores donde quiera sin registrar raíces, y un objeto se libera en cuanto deja de usarse. De vez en cuando, un
 recolector encuentra los ciclos aislados y los rompe. Con un recolector de marcado puro, olvidar una raíz en una sola de los
 cientos de funciones nativas sería un fallo imposible de reproducir.
+
+**Se limpia cuando no se nota.** Mirar un millón y medio de objetos para encontrar unos pocos ciclos pararía la página más de medio segundo.
+- **Por edades** (`crates/js/src/gc.rs`). En mitad de un guion solo se mira lo nuevo, que son unos milisegundos. Lo reciente, que es lo que muere al cambiar de sitio sin volver a cargar la página,
+  y de vez en cuando todo, esperan a que no haya nada que hacer enseguida ni la persona esté haciendo nada (`crates/web/src/frames/upkeep.rs`).
+- **Se puede dejar a medias.** Buscar no cambia ningún objeto: cada pocos se pregunta si la persona ha vuelto y, si es así, se deja y se reintenta cuando pare.
+- **Cada montón lleva su cuenta** (`crates/js/src/tally.rs`), con lo que ha crecido él. Lo que se crea al cargar se da por bueno sin mirarlo.
+
+**Un objeto de JavaScript cabe en 160 octetos** (`crates/js/src/object`). Las propiedades con índice van en el mismo sitio que los datos propios de las demás clases (`Kind`): un objeto corriente o un array no tiene
+datos, y una función, un nodo o un `Map` casi nunca tienen índices. Si alguno de estos llega a tener uno, va aparte, con lo que casi ningún objeto necesita (`Rare`). Una prueba fija la medida.
+
+**Lo que se recuerda de un prototipo vale mientras no cambien los suyos** (`crates/js/src/object/lineage.rs`). Cada sitio del programa se apunta dónde encontró una propiedad con cada forma. Si estaba en un prototipo, hace
+falta además que no haya cambiado ninguno de los del camino: cada uno apunta la época de su último cambio, o del de aquellos de los que hereda, y basta con preguntar al primero. Solo avisan de sus cambios los que tienen alguna caché
+que depende de ellos, así que definir una clase, que es cambiar cuarenta veces un prototipo que nadie ha usado, no cuesta nada ni estropea lo de los demás.
+
+**Lo que una web quita de la página se suelta.** El mundo recuerda el objeto de cada nodo, para dar siempre el mismo, pero recordarlo no es usarlo. Un árbol suelto vive o muere entero, porque desde uno
+de sus nodos se llega a todos: vive si alguien tiene el objeto de alguno, si algo vivo guarda el número de alguno, o si está a medias, como una imagen que aún no ha llegado (`crates/web/src/js/loose.rs`).
+Solo se sueltan con la pila vacía. Así una función de Rust puede tener números de nodos en sus variables, y solo hay que pensar en lo que se guarda para después: eso guarda el objeto (`held.rs`), o
+cuenta con que el nodo ya no exista. `crates/web/tests/soltar.rs` comprueba que se suelta todo lo que debe, y `tests/programas/sueltos`, con las respuestas de Chromium, que no se pierde nada que la
+página pueda volver a usar: se pasa limpiando a cada paso.
 
 **El vídeo no pasa por el procesador.** `media` parte el archivo en muestras y el chip las descodifica. Cada `<video>` tiene su hilo
 (`crates/web/src/player`), con el sonido como reloj. En la lista de dibujo el fotograma es un `Film`, y `DisplayList::float` lo deja fuera: la página
@@ -110,6 +130,20 @@ en montones separados y solo se cruzan mensajes ya copiados. Así, un fallo en u
 objeto al que llegar. Un objeto del anfitrión recuerda su mundo (`Object::home`) y se atiende en él, llame quien llame. Está en
 `crates/web/src/frames`.
 
+**El mundo de un marco se copia, no se vuelve a preparar.** Prepararlo es ejecutar toda la parte del navegador escrita en JavaScript, y sale siempre igual. Con el
+segundo marco de un origen se guarda uno que nadie ha tocado, y los siguientes se duplican de él sin ejecutar nada (`Context::fork_realm`): se copian los objetos, los
+ámbitos y las formas, y se comparte lo que no cambia, que son los programas, los textos y los símbolos. Lo que depende de en qué documento se está va en `faro.start`,
+que se hace al preparar y otra vez en cada copia: si algo de `prelude` pregunta por la dirección, el marco o la hora fuera de ahí, todas las copias dirían lo del
+primero. Si aparece algo que no se sabe copiar, se prepara como siempre. Está en `crates/js/src/fork.rs` y `crates/web/src/frames/model.rs`.
+
+**Cada cosa del navegador está donde la busca una web.** Hay guiones que, antes de funcionar, miran en qué prototipo está una propiedad, si tiene `get` y si se queja al llamarla con otro objeto. Así que los
+datos de un objeto van dentro, donde la página no los ve (`js/secret.rs`), y se leen con propiedades de su clase: se hacen con `faro.closed`, `faro.fields`, `faro.slots` y `faro.dataClass`, que están en
+`prelude/base.js`. Las listas que solo se pueden leer, como `FileList` o `CSSRuleList`, son objetos propios (`js/listing.rs`) y no arrays.
+
+**A un elemento se llega también por su nombre, y lo que no es un nombre tiene que seguir siendo rápido** (`js/named.rs`). Desde `window` se busca al final, cuando nadie más tiene esa propiedad. En `document`, que
+tapa con ellos lo suyo, cada nombre es una propiedad de verdad que se pone y se quita con sus elementos. A un formulario se le pregunta (`NamedAccess::knows`), y lo que no es un campo suyo se recuerda como en un
+objeto corriente hasta que pueda serlo: cuando cambia la página se avisa solo a los formularios de los que se recordaba algo. Quién se llama cómo lo dice el índice del documento (`dom/src/ids.rs`), sin recorrerlo.
+
 **Un `Worker` es otra pestaña sin nada que ver.** Tiene su hilo, su `Context` y un documento vacío que no se enseña, y reutiliza todo
 lo demás: `fetch`, temporizadores, puertos. Con quien lo creó solo comparte buzones acotados (`mailbox.rs`) por los que pasan copias;
 la página nunca espera por él. Está en `crates/web/src/workers.rs`.
@@ -126,6 +160,15 @@ que los selectores pueden preguntar de él y de lo que lo rodea (`Lineage`), com
 Mismo número, mismas reglas; y con las mismas reglas y la misma herencia, el mismo estilo, compartido y no copiado. Los niveles de los que
 ningún selector habla no cambian el número. Está en `crates/css/src/cascade/sharing.rs`. Lo que depende de los hermanos, de un atributo leído
 con `attr()` o de un contenedor se queda fuera. En las compilaciones de prueba cada estilo compartido se calcula también por el camino largo.
+Los pseudoelementos que solo pueden tener algunos, como el telón de un diálogo, se calculan solo en ellos, aunque sus reglas valgan para cualquiera.
+Lo que un elemento toma de los que lo contienen sin que nadie lo escriba en él se apunta donde cambia, y no se sube a buscarlo desde cada uno: el idioma, si se puede escribir en él (`contenteditable`) y en qué
+ámbitos de `@scope` está. Las raíces de un ámbito en las que está un elemento son las de su padre y, si acaso, él (`crates/css/src/selectors/scope.rs`). Y un selector que cuenta hermanos
+(`:nth-child(… of …)`) solo obliga a mirar a los de la misma familia (`Effect::family`).
+
+**Lo que se vigila se mide cuando puede haber cambiado.** Una web pide que la avisen de lo que entra en pantalla (`IntersectionObserver`) o cambia de tamaño (`ResizeObserver`), y hay que contestar en cada
+imagen. Tres cuentas dicen qué ha pasado desde la última vez: cuántas veces se ha recolocado, cuántas ha podido moverse algo sin que nadie desplazara nada y cuántas ha podido moverse, a secas. Sin
+recolocar no hay tamaños nuevos. Y si solo se ha desplazado una caja con barra, lo que lleva dentro se ha movido lo mismo que ella: cada cosa vigilada tiene apuntado desde qué punto del recorrido hasta cuál
+contesta lo mismo, y solo se miden las que se salen (`crates/web/src/js/sights.rs`). En las compilaciones de prueba se mide también lo que se salta, y tiene que dar lo mismo.
 
 **Recolocar es repetir un interrogatorio.** Lo de fuera de un bloque solo sabe de lo de dentro por lo que pregunta: cuánto mides con este ancho,
 dónde está tu línea base. El motor apunta las preguntas y las respuestas. Si cambia algo dentro, se rehace solo ese bloque y se le vuelve a
@@ -194,6 +237,15 @@ dibujo nuevo llegan juntos a la ventana, así que no se ve ningún paso intermed
 se olvida un ancla y cuándo se cuenta con `scroll`. Hay una diferencia: con una caja con barra dentro de otra, Chromium las ajusta en el orden en que están en su memoria, que cambia
 de una vez a otra, y a veces se pasa; Faro va siempre de dentro afuera. Si no hay nada desplazado, no se busca nada.
 
+**Lo que se ancla a otra cosa se coloca al final** (CSS Anchor Positioning 1, `crates/layout/src/anchored.rs`). Un menú dice a qué botón se ancla, y dónde está el botón no se sabe
+hasta que está todo puesto: la maquetación deja esas cajas para una última pasada, que solo existe si hay alguna. Lo que hay que saber de cada una se guarda aparte, así que a las demás
+cajas no les cuesta memoria. Al recolocar una parte de la página se vuelven a colocar todas las ancladas, que son pocas.
+
+Lo que mueve al ancla sin recolocar nada, como desplazar la caja en la que está, se nota al preparar el siguiente fotograma (`crates/web/src/core/moored.rs`): ahí se colocan otra vez, se
+apunta qué alternativa de `position-try-fallbacks` ha valido y se decide si se esconden. La ventana no espera a eso. En el rollo, lo anclado va en unas coordenadas que se mueven con todo lo que
+mueve a su ancla y a la caja no, y cuando la página se entera lo deja donde ya estaba. Si entre el ancla y la caja hay algo girado o agrandado, o la caja va en columnas o en perspectiva, no
+basta con trasladarla: entonces la página vuelve a dibujar en cada movimiento.
+
 **Lo inclinado se dibuja de frente y luego se inclina.** El lienzo solo sabe de transformaciones en las que las paralelas siguen siéndolo. Lo que va en perspectiva se ve por
 una lente (`Lens`, en `crates/paint/src/list.rs`): lo que lleva dentro se escribe en sus propias coordenadas, se dibuja aparte en una lámina y se pone deformado, averiguando de cada
 píxel de qué sitio de la lámina viene (`crates/gfx/src/projection.rs`). La lámina se prepara una vez, antes de repartir las franjas, y si lo de dentro no cambia vale para el
@@ -204,6 +256,30 @@ siguiente dibujo: a una tarjeta que gira solo hay que volver a ponerla. Lo que q
 - **Se pulsa lo que se ve delante:** la búsqueda bajo el ratón baja por las mismas matrices (`crates/layout/src/query/descent.rs`), y `crates/paint/tests/profundidad.rs` comprueba
   punto por punto que coincide con lo dibujado.
 - **Si no converge, no hay lente.** Una página sin perspectiva no nota nada de esto.
+
+**Los anuncios se paran antes de pedirlos.** `faro-http` no sabe qué es un anuncio: se le da un portero (`Gate`, en `crates/http/src/gate.rs`) y le pregunta por cada petición, antes
+de ponerla en la cola y otra vez en cada redirección. La que no pasa ni sale ni gasta un hilo. Quien contesta es `crates/filter`, con una lista propia de tres clases: anuncios,
+medidores, que siguen a una persona de una web a otra, y rutas de empresas que hacen más cosas.
+
+- **Solo lo de otros.** Lo que pide una página a su propio sitio pasa siempre, y abrir una página, también. Los avisos de consentimiento no se tocan: sin ellos muchas webs no siguen.
+- **La lista no cuesta nada.** Es texto ordenado dentro del programa y se busca por mitades en él: no se lee al arrancar ni se copia a la memoria.
+- **Cinco guiones tienen un suplente** (`crates/filter/src/substitutes`) que hace lo que el de verdad cuando no hay ningún anuncio que poner. Sin ellos hay webs que se quedan esperando.
+- **La página ve un fallo de la red,** el mismo que vería en otro navegador con bloqueador: `error` en un guion, `Failed to fetch`, 1006 en un WebSocket. Las imágenes y los marcos parados
+  no ocupan sitio, y un `EventSource` no vuelve a intentarlo.
+
+**El hueco de un anuncio se reconoce, no se busca en una lista** (`crates/web/src/core/hollows.rs`). Lo reserva cada web con sus propios nombres. Es un hueco lo que da una pista (una
+palabra de anuncio, entera, en su `id`, sus clases, sus `data-*` o su `aria-label`) y no enseña nada más que un rótulo como «Publicidad». Se quita entero: el elemento más alto que
+siga estando vacío, sin llegar a uno que tenga algo que ver ni llevarse por delante otro vacío que no hable de anuncios, porque puede ser el sitio de algo que aún no ha llegado.
+
+- **Solo si falta algo.** Mientras a un documento no se le pare nada, no se mira ni un elemento. Después se miran los nuevos y los que cambian, como mucho dos veces por segundo.
+- **La página no se entera por sus observadores.** Es un estado del elemento (`ElementState::COLLAPSED`) que lo deja sin caja al final de la cascada: no cambia ningún atributo ni hay
+  pseudoclase que lo nombre. `getComputedStyle` sí dice `none`.
+- **Si se llena, vuelve.**
+- **Un rótulo solo no es un hueco.** Puede ser el que dice que lo de al lado es de pago, y ese tiene que verse siempre, o un enlace del pie. Hace falta el sitio del anuncio: un elemento
+  vacío con su pista, o que sobre sitio alrededor del rótulo. Y un rótulo es lo que no dice nada más: «Crear anuncio» no lo es.
+- **Donde los anuncios son lo que se viene a ver no se quita ninguno.** En una web de segunda mano todo se llama `ad`, y lo que está vacío es que aún no ha llegado. Se sabe porque hay más
+  con algo que enseñar que huecos. Tampoco se quita nada mientras la página entera está en blanco.
+- **Una medida sola no basta.** `card-300x250` puede ser una tarjeta que se llena al acercarse, y escondida no se llenaría nunca: hace falta también una palabra, como `banner`.
 
 **El tiempo y la red entran por parámetro.** Los protocolos son máquinas de estados sin sockets, y las animaciones reciben el
 instante. Todo se puede probar sin esperar y sin conexión.
@@ -387,6 +463,17 @@ por fuera, las que van hacia atrás y las de `<html>` o de dentro de un `<svg>`.
   siguiente, y de ahí no pasa mientras dure: es lo que hace Chromium. Así, una transición que da la vuelta a medias sale de donde se está viendo.
 - `crates/web/tests/solas.rs` compara las dos maneras de dibujarlas, y los programas de `tests/programas` se pasan también con la ventana moviéndolas.
 
+**Las imágenes** (`src/images.rs`). De cada una se guarda el archivo y lo que se sabe sin leerlo (`faro_image::foresee`): con eso basta para `load`, para `naturalWidth` y para
+colocarla. Los píxeles son una caché. Se leen al ir a dibujarlos, y de los que no usa nadie se conservan 64 MB, los últimos usados. En una pestaña escondida, ninguno.
+
+- **En otro hilo** (`Options::reads_apart`, `src/reading.rs`). Lo que falta no sale en ese dibujo, y al llegar se hace otro. Solo puede faltar lo que entra desplazándose, que
+  da tiempo a leerlo con el margen del rollo, y lo que ya faltaba. Lo que aparece de golpe a la vista, lo pequeño y lo que pide un lienzo se leen en el momento.
+- **Las que ya no nombra nadie** se olvidan enteras (`Core::forget_images`), menos los últimos 16 MB. Solo se mira cuando ha llegado bastante desde la última vez. Un
+  elemento quitado que la página conserva sigue nombrando la suya. Si una propiedad nueva admite imágenes, hay que añadirla a `ComputedStyle::images`.
+- **Las `blob:`** solo las pueden dar los guiones. La de un elemento se mira en la microtarea siguiente, y la de un estilo, al calcularlo: como en Chromium, si la página libera
+  la dirección antes, no se ve (`src/core/pictures.rs`).
+- `crates/web/tests/imagenes.rs` compara las dos maneras de leerlas, y `crates/image/tests/anticipar.rs` comprueba que lo que se promete sin leerlas se cumple.
+
 ### `faro`: el programa
 Cada pestaña es un hilo con su `Page` (`src/tab.rs`), y la ventana solo habla con ellas por mensajes. La interfaz es otra página, escrita en HTML y
 JavaScript (`src/interface`): todo lo que le llega de una web pasa por ahí como dato y nunca como orden.
@@ -436,6 +523,16 @@ lista de dibujo nueva con la que ya tiene su lienzo (`DisplayList::update_since`
 (`Rasterizer::draw_tiles`). Las franjas en las que no cambia nada ni se tocan. `crates/web/tests/a_trozos.rs` comprueba que el resultado es el mismo que dibujándolo
 todo.
 
+**A pantalla completa manda la persona** (`src/shell/fullscreen.rs`). La página pide (`Report::FullScreen`), la ventana se agranda y solo entonces se le da su nuevo tamaño y
+se le dice que sí (`Command::Fill`), en ese orden. Mientras tanto no hay barra (`Browser::top`), y se dice de quién es lo que se ve: el aviso es de la interfaz, y la web no lo
+puede tapar ni quitar.
+
+- **Escape sale siempre** y la página no se entera de la tecla. También se sale al cambiar de pestaña, al ir a otra página y antes de cualquier diálogo; los del sistema esperan a que
+  la ventana haya vuelto (`Browser::outside`).
+- **Si la ventana ya ocupaba la pantalla,** porque lo había querido la persona, al salir la página se queda así, con su barra.
+- **Encima del vídeo no queda nada.** Cuando se va el aviso, la capa de la interfaz está vacía y se quita de la escena. El vídeo va suelto, como en la ventana.
+- **El sistema tarda casi un segundo en cada cambio** y mientras tanto no atiende otro: `crates/window/src/full.rs` recuerda lo último que se ha querido.
+
 **Las pestañas que nadie mira se duermen** (`src/shell/naps.rs`, `src/tab/naps.rs`). A los cinco minutos sueltan la página y su hilo termina; si hay más de
 tres despiertas sin mirar, las que sobran esperan 30 segundos, y si al equipo le falta memoria, cinco. Queda un `Nap`: el historial, por dónde iba la página, lo que
 guardó con `pushState` y en `sessionStorage`, y la ampliación. Al volver, la página sale de la caché aunque sea vieja.
@@ -446,8 +543,17 @@ guardó con `pushState` y en `sessionStorage`, y la ampliación. Al volver, la p
 - **Cada pestaña tiene su memoria** (`crates/window/src/macos/memory.rs`). Con el asignador del sistema, lo de todas se mezcla en las mismas páginas de memoria
   y al soltar once de doce se quedaban ocupados 480 MB de huecos. El de Faro da a cada pestaña sus hojas y las devuelve en cuanto se vacían. Además es más
   rápido: crear objetos y elementos gasta un 17 % menos de procesador.
+- **Lo que va a morir pronto, en hojas aparte** (`faro_base::lifespan`). Los árboles de los programas se sueltan en cuanto se compilan. Mezclados con los objetos
+  dejaban huecos en todas las hojas: casi 90 MB en YouTube recién cargado. Ahora sus hojas se quedan vacías y se devuelven. Un solo nombre que sobreviva al árbol
+  sujeta una hoja entera, así que lo que se queda se copia fuera (`Heap::lasting_name`). `crates/js/tests/arboles.rs` comprueba que no queda nada.
+- **Se llenan primero las hojas más llenas,** para que las que casi no tienen nada acaben de vaciarse. Solo se mira al cambiar de hoja, así que reservar y soltar
+  cuesta lo mismo.
 
 ### `web` → `faro`
 `Page` recibe sucesos (teclado, ratón, tamaño, paso del tiempo) y contesta cuándo quiere que la vuelvan a llamar y qué hay que pintar.
 No sabe si está en una ventana o generando un PNG. Quien la aloja le dice si se ve (`set_hidden`) y si la persona prefiere menos
 movimiento (`set_reduced_motion`).
+
+La pantalla completa se pide y se contesta: `take_full_screen` dice lo que quiere la página, y `set_full_screen`, lo que ha pasado, después de darle su nuevo tamaño con `resize`.
+Lo que no sea contestar que sí vale como un no, y se puede quitar sin que lo pida. Dentro, cada documento lleva su pila (`src/js/prelude/fullscreen.js`), y quien los reúne es el
+árbol de marcos (`src/frames/stage.rs`): entra el `<iframe>` en todos los de fuera, y se sale de todos a la vez. Quien no sepa ponerla no dice nada, y `fullscreenEnabled` es falso.

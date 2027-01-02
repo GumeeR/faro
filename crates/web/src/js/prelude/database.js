@@ -9,7 +9,7 @@ const GONE = 'The object store has been deleted.', INDEX_GONE = 'The index or it
 const FINISHED = 'The transaction has finished.', INACTIVE = 'The transaction is not active.', READ_ONLY = 'The transaction is read-only.', NOT_UPGRADE = 'The database is not running a version change transaction.', MOVING = 'The cursor is being iterated or has iterated past its end.';
 const AGAIN = Symbol('otra vez'), DIRECTIONS = ['next', 'nextunique', 'prev', 'prevunique'], MAX_VALUE = 127 * 1048576, BATCH = 256;
 
-const names = (all) => G.DOMStringList.from([...all].sort((a, b) => compare(a, b)));
+const names = (all) => faro.stringList([...all].sort((a, b) => compare(a, b)));
 const error = (name, message) => new DOMException(message, name);
 /** Un entero de los de Web IDL con `[EnforceRange]`. */
 const whole = (x, most, what, type) => {
@@ -18,7 +18,7 @@ const whole = (x, most, what, type) => {
   if (n < 0 || n > most) throw new TypeError(`${what}Value is outside the '${type}' value range.`);
   return n + 0;
 };
-const oneOf = (x, list, type, what) => { x = String(x); if (!list.includes(x)) throw new TypeError(`${what}The provided value '${x}' is not a valid enum value of type ${type}.`); return x; };
+const { oneOf } = faro;
 /** Lo que contesta la parte de Rust cuando no puede. `why` es cada motivo, con su error. */
 const KINDS = new Set(['gone', 'exists', 'repeated', 'full', 'disk']), troubleOf = (answer) => (Array.isArray(answer) && answer.length === 2 && KINDS.has(answer[0]) ? answer : null);
 /** Algo que no solo estropea una petición, sino la transacción entera. */
@@ -655,5 +655,5 @@ Object.defineProperty(G, 'indexedDB', { get: () => factory, set: undefined, enum
 if (faro.isSecure()) {
   if (faro.isWorker()) delete StorageManager.prototype.persist;
   const storage = new StorageManager(made);
-  Object.defineProperty(G.Navigator.prototype, 'storage', { get: () => storage, set: undefined, enumerable: true, configurable: true });
+  faro.endow(G.navigator, 'Navigator', { storage });
 }

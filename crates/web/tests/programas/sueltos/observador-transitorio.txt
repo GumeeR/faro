@@ -1,0 +1,3 @@
+— lo quitado de un árbol observado sigue observado hasta el aviso
+childList a null [] ["b"]
+attributes c title [] []

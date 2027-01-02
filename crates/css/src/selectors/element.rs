@@ -87,6 +87,8 @@ element_states! {
 }
 
 impl ElementState {
+    /// El navegador lo ha quitado de la vista: no tiene caja, diga lo que diga la página. No hay pseudoclase que lo nombre, y así ella no se entera.
+    pub const COLLAPSED: ElementState = ElementState(1 << 63);
     /// Ninguno.
     pub const NONE: ElementState = ElementState(0);
     /// Enlace de cualquiera de las dos clases.
@@ -191,9 +193,10 @@ pub trait Element: Clone {
     /// Llama a `f` con el nombre local de cada atributo, tenga o no espacio de nombres.
     fn each_attribute(&self, f: &mut dyn FnMut(&str));
 
-    /// Verdadero si está en alguno de esos estados.
+    /// Verdadero si está en alguno de esos estados por sí mismo. Que se pueda escribir en él ([`READ_WRITE`](ElementState::READ_WRITE)) lo puede decir
+    /// también uno de los que lo contienen: ver [`own_editing`](Self::own_editing).
     fn has_state(&self, state: ElementState) -> bool;
-    /// Todos los estados en los que está. [`READ_WRITE`](ElementState::READ_WRITE) puede faltar, porque a veces cuesta averiguarlo.
+    /// Todos los estados en los que está por sí mismo.
     fn states(&self) -> ElementState {
         let mut out = ElementState::NONE;
         for (_, state) in ElementState::names().iter().filter(|(_, state)| self.has_state(*state)) {
@@ -216,17 +219,15 @@ pub trait Element: Clone {
         Direction::Ltr
     }
 
-    /// Idioma del elemento: `:lang()`. Por defecto, el del antepasado más cercano que lo diga, también fuera de su árbol de sombra.
-    fn language(&self) -> Option<String> {
-        let mut at = Some(self.clone());
-        while let Some(element) = at {
-            let xml = "http://www.w3.org/XML/1998/namespace";
-            if let Some(lang) = element.attribute_in(Some(xml), "lang").or_else(|| element.attribute("lang")) {
-                return Some(lang.to_owned());
-            }
-            at = element.parent().or_else(|| element.containing_host());
-        }
-        None
+    /// Si se puede escribir en él, según su `contenteditable`. Ninguno si no lo dice, y entonces es como el que lo contiene.
+    fn own_editing(&self) -> Option<bool> {
+        self.attribute("contenteditable").and_then(editing)
+    }
+
+    /// El idioma que dice él mismo, con `xml:lang` o con `lang`. Si no lo dice es el del que lo contiene: `:lang()`.
+    fn own_language(&self) -> Option<&str> {
+        let xml = "http://www.w3.org/XML/1998/namespace";
+        self.attribute_in(Some(xml), "lang").or_else(|| self.attribute("lang"))
     }
 
     /// Anfitrión del árbol de sombra en el que está, si está en uno.
@@ -249,4 +250,10 @@ pub trait Element: Clone {
     fn has_part(&self, _name: &str) -> bool {
         false
     }
+}
+
+/// Lo que dice un atributo `contenteditable` con ese valor. Con uno que no existe es como si no estuviera.
+pub fn editing(value: &str) -> Option<bool> {
+    let is = |word: &str| value.eq_ignore_ascii_case(word);
+    if value.is_empty() || is("true") || is("plaintext-only") { Some(true) } else { is("false").then_some(false) }
 }

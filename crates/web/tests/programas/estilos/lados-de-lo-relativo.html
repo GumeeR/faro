@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lo que dice getComputedStyle de top, right, bottom y left</title>
+<script src="../registro.js"></script>
+<body style="margin: 8px">
+<div id="caja" style="width: 400px; height: 200px; padding: 10px; border: 3px solid"></div>
+<script>
+  const mira = (e) => { const s = getComputedStyle(e); return [s.top, s.right, s.bottom, s.left, s.insetInlineStart, s.insetBlockEnd, s.inset].join(' '); };
+  const casos = ['', 'left: 10px', 'right: 10px', 'left: 10px; right: 30px', 'left: 10%; right: 20%', 'top: 5px', 'bottom: 5px; top: 1px', 'bottom: 5%; top: 1%', 'left: 10%', 'right: 10%', 'top: 10%', 'bottom: 10%',
+    'left: calc(10% + 3px)', 'right: calc(10% + 3px)', 'left: 1em; font-size: 20px', 'inset: auto 2px auto auto', 'left: auto; direction: rtl; right: 4px', 'left: 1.3px', 'right: -7px', 'zoom: 2; left: 10%; top: 3px'];
+  for (const position of ['static', 'relative', 'sticky', 'absolute', 'fixed']) {
+    prueba(position, () => {
+      for (const tag of ['div', 'span']) for (const css of casos) {
+        const e = document.createElement(tag);
+        e.style.cssText = `font: 10px/10px Ahem; position: ${position}; width: 50px; height: 20px; ${css}`;
+        if (tag === 'span') e.textContent = 'XXXXX';
+        caja.append(e); log(tag, css || 'nada', '->', mira(e)); e.remove();
+      }
+    });
+  }
+  prueba('en un contenedor de derecha a izquierda', () => {
+    caja.style.direction = 'rtl';
+    for (const css of ['left: 10%; right: 20%', 'left: 10%', 'right: 10%']) { const e = document.createElement('div'); e.style.cssText = `position: relative; ${css}`; caja.append(e); log(css, '->', mira(e)); e.remove(); }
+    caja.style.direction = '';
+  });
+  prueba('sin caja', () => {
+    for (const display of ['none', 'contents']) for (const css of ['', 'left: 10%', 'right: 10px']) { const e = document.createElement('div'); e.style.cssText = `position: relative; display: ${display}; ${css}`; caja.append(e); log(display, css || 'nada', '->', mira(e)); e.remove(); }
+  });
+  prueba('en un contenedor sin alto', () => {
+    for (const tag of ['div', 'span']) {
+      const d = document.createElement('div'), e = document.createElement(tag); d.append(e); caja.append(d); e.textContent = 'x';
+      for (const css of ['top: 10%', 'bottom: 10%', 'bottom: calc(10% + 2px)', 'left: 50%']) { e.style.cssText = 'position: relative; ' + css; log(tag, css, '->', mira(e)); }
+      d.remove();
+    }
+  });
+</script>

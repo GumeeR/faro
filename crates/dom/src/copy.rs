@@ -82,10 +82,11 @@ impl Document {
                 return copy;
             }
             NodeKind::Element(element) => {
-                let (name, attrs, already_started) =
-                    (element.name.clone(), element.attrs.clone(), element.already_started);
+                let (name, attrs) = (element.name.clone(), element.attrs.clone());
+                let (already_started, force_async) = (element.already_started, element.force_async || from.is_none());
                 let copy = self.create_element_in(owner, name, attrs);
                 self.set_already_started(copy, already_started);
+                self.set_force_async(copy, force_async);
                 return copy;
             }
             NodeKind::Fragment(_) | NodeKind::ShadowRoot(_) => NodeKind::Fragment(None),

@@ -308,6 +308,86 @@ mod tests {
     }
 
     #[test]
+    fn a_pantalla_completa_solo_queda_el_aviso_y_luego_nada() {
+        open(|page| {
+            let seen = "[...document.body.children].filter((e) => e.checkVisibility({ visibilityProperty: true }) \
+                && e.getBoundingClientRect().height).map((e) => e.id || e.localName).join(' ')";
+            let before = js(page, seen);
+            assert!(before.contains("header"), "{before}");
+            js(page, "faroUI.showNotice('otra cosa'); faroUI.fill('www.banco.es'); 0");
+            assert_eq!(js(page, seen), "owner");
+            let text = "$('owner').textContent";
+            assert_eq!(js(page, text), "www.banco.es está en pantalla completa · Esc para salir");
+            // Mientras la ventana cambia no se puede leer: no cuenta.
+            page.run_until(Duration::from_secs(5));
+            assert_eq!(js(page, seen), "owner");
+            js(page, "faroUI.settle(); 0");
+            page.run_until(Duration::from_millis(7900));
+            assert_eq!(js(page, seen), "owner");
+            page.run_until(Duration::from_millis(8100));
+            assert_eq!(js(page, seen), "", "encima del vídeo no puede quedar nada");
+            js(page, "faroUI.unfill(); 0");
+            assert_eq!(js(page, seen), before);
+            // Lo que dice una página no es código, y el aviso se va si se sale antes.
+            js(page, "faroUI.fill('<b>x</b>'); faroUI.unfill(); 0");
+            assert_eq!(js(page, text), "<b>x</b> está en pantalla completa · Esc para salir");
+            assert_eq!(js(page, seen), before);
+        });
+    }
+
+    #[test]
+    fn el_escudo_cuenta_lo_que_se_ha_parado_y_deja_elegir() {
+        open(|page| {
+            let show = |page: &mut Page, shield: &str| {
+                let long = "a".repeat(300);
+                js(
+                    page,
+                    &format!("faroUI.showState({{url:'https://web.es/{long}',host:'web.es',shield:{shield}}}); 0"),
+                );
+                js(
+                    page,
+                    "$('shield').hidden ? 'no está' : ($('shield').className + ' ' + $('stopped').textContent + ' ' + $('shield').title).trim()",
+                )
+            };
+            let on = |count: u32| format!("{{site:'web.es',isTrusted:false,isOff:false,count:{count}}}");
+            let fits = "$('shown').getBoundingClientRect().right <= ($('shield').hidden ? $('star') : $('shield')).getBoundingClientRect().left";
+            for (shield, expected) in [
+                ("null", "no está"),
+                (&*on(0), "No se ha parado ningún anuncio"),
+                (&on(1), "on 1 Se ha parado un anuncio o rastreador"),
+                (&on(250), "on 99+ Se han parado 250 anuncios y rastreadores"),
+                ("{site:'web.es',isTrusted:true,isOff:false,count:0}", "off  Aquí no se bloquean los anuncios"),
+                ("{site:'',isTrusted:false,isOff:true,count:3}", "off  Aquí no se bloquean los anuncios"),
+            ] {
+                assert_eq!(show(page, shield), expected);
+                assert_eq!(js(page, fits), "true", "la dirección no se mete debajo: {shield}");
+            }
+            // Lo que se ofrece en cada caso, y lo que se pide al elegir lo primero. El menú no hace caso a lo que se pulse nada más abrir Faro.
+            page.run_until(Duration::from_secs(1));
+            for (shield, expected, asked) in [
+                (&*on(2), "No bloquear en web.es|No bloquear en ninguna web", "site"),
+                (
+                    "{site:'web.es',isTrusted:true,isOff:false,count:0}",
+                    "Volver a bloquear en web.es|No bloquear en ninguna web",
+                    "site",
+                ),
+                ("{site:'web.es',isTrusted:true,isOff:true,count:0}", "Volver a bloquear en todas las webs", "all"),
+                ("{site:'',isTrusted:false,isOff:false,count:0}", "No bloquear en ninguna web", "all"),
+            ] {
+                show(page, shield);
+                js(page, "$('shield').click(); 0");
+                assert_eq!(
+                    js(page, "[...menu.querySelectorAll('.item')].map((e) => e.textContent).join('|')"),
+                    expected
+                );
+                press(page, "ArrowDown");
+                press(page, "Enter");
+                assert_eq!(told(page), format!("modal 1, modal 0, shield {asked}"));
+            }
+        });
+    }
+
+    #[test]
     fn al_cambiar_de_pestana_no_queda_nada_de_la_otra() {
         open(|page| {
             js(page, "faroUI.openDialog('alert', 'a.es dice', 'hola', '', true); 0");

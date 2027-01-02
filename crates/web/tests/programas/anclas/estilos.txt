@@ -1,0 +1,110 @@
+— lados
+anchor(): 100px | 140px | 70px | 140px
+con cuenta: 50px | 138px | 120px | 142px
+con reserva: 0px | 244px | 170px | 36px
+casilla: 0px | 0px | 0px | 0px
+casilla con un lado: 0px | 0px | 0px | 5px
+casilla con porcentaje: 10px | 0px | 0px | 16px
+centrada: 0px | 0px | 0px | 0px
+centrada en un eje: 100px | 0px | 70px | 0px
+sin ancla: 0px | 280px | 170px | 0px
+lógicos: 50px | 140px | 120px | 140px
+en rtl: 50px | 200px | 120px | 80px
+— medidas y márgenes
+width: anchor-size(width); min-height: anchor-size(height): 40px | 30px | 0px | none | 20px | 0px | 0px | 0px
+width: calc(anchor-size(height) * 2); max-width: anchor-size(width): 40px | 30px | 0px | 40px | 0px | 0px | 0px | 0px
+width: 5px; min-width: anchor-size(inline): 40px | 30px | 40px | none | 0px | 0px | 0px | 0px
+margin-left: anchor-size(width); position-area: top: 20px | 30px | 0px | none | 0px | 40px | 0px | 0px
+position-area: bottom; margin: auto: 20px | 30px | 0px | none | 0px | 0px | 0px | 0px
+position-area: bottom; margin: 10%: 20px | 30px | 0px | none | 0px | 30px | 30px | 0px
+left: anchor-size(width): 20px | 30px | 0px | none | 0px | 0px | 0px | 40px
+width: anchor-size(--no width, 33px): 33px | 30px | 0px | none | 0px | 0px | 0px | 0px
+width: anchor-size(--no width): 0px | 30px | 0px | none | 0px | 0px | 0px | 0px
+— después de una alternativa
+position-area: top; height: 100px; margin-bottom: 4px; position-try-fallbacks: flip-block: top | auto | auto | 0px | 4px | 0px | 0px | 0px | 0px | --a | flip-block | 20px 110,0 20x100
+position-area: top; height: 100px; position-try-fallbacks: right: right | auto | auto | 0px | 0px | 0px | 0px | 0px | 0px | --a | right | 20px 140,40 20x100
+bottom: anchor(top); height: 100px; margin-bottom: 4px; align-self: end; position-try-fallbacks: flip-block: none | end | auto | 0px | 4px | -24px | 280px | 120px | 0px | --a | flip-block | 20px 0,-24 20x100
+bottom: anchor(top); height: 100px; position-try-fallbacks: --x: none | center | center | 7px | 7px | 0px | 135px | 86px | 140px | --a | --x | 11px 147,7 11x100
+position-area: top; height: 500px; position-try-fallbacks: flip-block: top | auto | auto | 0px | 0px | 0px | 0px | 0px | 0px | --a | flip-block | 20px 110,0 20x500
+position-area: top !important; height: 100px; position-try-fallbacks: flip-block, --x: top | auto | auto | 0px | 0px | 0px | 0px | 0px | 0px | --a | flip-block, --x | 20px 110,0 20x100
+position-area: top; height: 100px; width: 9px !important; position-try-fallbacks: --x: top | auto | auto | 0px | 0px | 0px | 0px | 0px | 0px | --a | --x | 9px 115.5,0 9x100
+left: 290px; align-self: start; position-try-fallbacks: flip-inline flip-start: none | start | auto | 0px | 0px | 0px | -10px | 170px | 290px | --a | flip-inline flip-start | 20px 290,0 20x30
+— cómo se escriben
+positionArea top → position-area: top;
+positionArea right top → position-area: right top;
+positionArea span-all → position-area: span-all;
+positionArea center center → position-area: center;
+positionArea span-all top → position-area: top;
+positionArea block-start inline-end → position-area: block-start inline-end;
+positionArea self-start end → 
+positionArea x-start y-end → position-area: x-start y-end;
+positionArea top top → 
+positionArea start start → position-area: start;
+positionAnchor auto → position-anchor: auto;
+positionAnchor normal → position-anchor: normal;
+positionAnchor --A → position-anchor: --A;
+positionAnchor a → 
+positionAnchor none → position-anchor: none;
+anchorName --a, --b → anchor-name: --a, --b;
+anchorName none → anchor-name: none;
+anchorName --a --b → 
+anchorScope all → anchor-scope: all;
+anchorScope --a,--b → anchor-scope: --a, --b;
+anchorScope none → anchor-scope: none;
+positionTryFallbacks flip-block → position-try-fallbacks: flip-block;
+positionTryFallbacks flip-start flip-block → position-try-fallbacks: flip-start flip-block;
+positionTryFallbacks --x flip-inline → position-try-fallbacks: --x flip-inline;
+positionTryFallbacks top left, --x → position-try-fallbacks: left top, --x;
+positionTryFallbacks flip-block --x → position-try-fallbacks: --x flip-block;
+positionTryFallbacks none → position-try-fallbacks: none;
+positionTryFallbacks flip-block flip-block → 
+positionTryOrder most-width → position-try-order: most-width;
+positionTryOrder normal → position-try-order: normal;
+positionTryOrder most-block-size → position-try-order: most-block-size;
+positionVisibility always → position-visibility: always;
+positionVisibility anchors-visible → position-visibility: anchor-visible;
+positionVisibility no-overflow → position-visibility: no-overflow;
+positionVisibility anchors-visible no-overflow → position-visibility: anchor-visible no-overflow;
+positionVisibility nada → 
+positionTry most-width flip-block → position-try: most-width flip-block;
+positionTry flip-block → position-try: flip-block;
+positionTry normal none → position-try: none;
+positionTry none → position-try: none;
+left anchor(--a left) → left: anchor(--a left);
+left anchor(left --a) → left: anchor(--a left);
+left anchor(50%, 3px) → left: anchor(50%, 3px);
+left calc(anchor(start) + 1px) → left: calc(1px + anchor(start));
+left anchor(--a) → 
+left anchor(top) → left: anchor(top);
+width anchor-size() → width: anchor-size();
+width anchor-size(width) → width: anchor-size(width);
+width anchor-size(--a height, 4px) → width: anchor-size(--a height, 4px);
+width anchor(left) → 
+placeSelf anchor-center → place-self: anchor-center;
+placeSelf anchor-center start → place-self: anchor-center start;
+alignSelf safe anchor-center → align-self: safe anchor-center;
+— CSS.supports
+anchor-name: --a true true
+position-area: top true true
+left: anchor(left) true true
+color: anchor(left) false false
+width: anchor-size(width) true true
+position-try: flip-block true true
+position-try-options: flip-block false false
+position-visibility: anchors-visible true true
+inset-area: top false false
+align-self: anchor-center true true
+align-items: anchor-center false false
+at-rule true
+— CSSPositionTryRule
+CSSPositionTryRule 0 --x @position-try --x { left: anchor(right); margin-top: 3px; } true
+CSSPositionTryDescriptors true true 2 left: anchor(right); margin-top: 3px;
+anchor(right) 3px 3px 
+--x
+@position-try --x { left: anchor(right); margin-top: 3px; top: 5px; width: 9px !important; height: 8px; }
+@position-try --x { position-area: top; inset: 1px; }
+@position-try --x { position-area: top; right: 1px; bottom: 1px; left: 1px; }
+align-self alignSelf block-size blockSize bottom constructor height inline-size inlineSize inset inset-block inset-block-end inset-block-start inset-inline inset-inline-end inset-inline-start insetBlock insetBlockEnd insetBlockStart insetInline insetInlineEnd insetInlineStart justify-self justifySelf left margin margin-block margin-block-end margin-block-start margin-bottom margin-inline margin-inline-end margin-inline-start margin-left margin-right margin-top marginBlock marginBlockEnd marginBlockStart marginBottom marginInline marginInlineEnd marginInlineStart marginLeft marginRight marginTop max-block-size max-height max-inline-size max-width maxBlockSize maxHeight maxInlineSize maxWidth min-block-size min-height min-inline-size min-width minBlockSize minHeight minInlineSize minWidth place-self placeSelf position-anchor position-area positionAnchor positionArea right top width
+TypeError TypeError true
+— todas las propiedades
+anchor-name anchor-scope position position-anchor position-area position-try-fallbacks position-try-order position-visibility

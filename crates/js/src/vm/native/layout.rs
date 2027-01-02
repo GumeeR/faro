@@ -13,7 +13,7 @@ use crate::binary::{BufferData, View};
 use crate::env::{Env, EnvInner};
 use crate::function::Closure;
 use crate::memory::List;
-use crate::object::{Dense, Elements, Kind, ObjectInner, Props, Slot};
+use crate::object::{Accessor, Dense, Kind, ObjectInner, Props, Slot, Sparse};
 use crate::realm::Lexicals;
 use crate::vm::Frame;
 use crate::{Context, JsString, Object, Value};
@@ -43,10 +43,14 @@ pub(super) struct Layout {
     pub flags: u32,
     pub slots: u32,
     pub slots_len: u32,
-    pub elements_tag: u32,
+    /// Las dos funciones de una propiedad que las tiene, desde el puntero que hay en su puesto, que está donde el contenido de un valor.
+    pub getter: u32,
+    pub setter: u32,
+    /// Lo de un objeto corriente o un array.
     pub dense: u32,
     pub dense_len: u32,
     pub dense_start: u32,
+    /// También si los elementos están en un árbol.
     pub length: u32,
     pub kind_tag: u32,
     pub view_data: u32,
@@ -72,7 +76,7 @@ pub(super) struct Layout {
     pub lexical_value: u32,
 }
 
-/// Números de [`Elements::Dense`], de [`Kind::Typed`] y de [`Kind::Closure`].
+/// Números de [`Kind::Dense`], de [`Kind::Typed`] y de [`Kind::Closure`].
 pub(super) const DENSE: u32 = 0;
 pub(super) const TYPED: u32 = 3;
 pub(super) const CLOSURE: u32 = 1;
@@ -127,9 +131,13 @@ fn values_are_as_expected(ctx: &Context) -> bool {
     };
     let is_tag = |value: Value, tag: u32| u32::from(words(&value).0) == tag;
     // Un puesto con funciones de acceso tiene que distinguirse por el primer octeto.
-    let accessor = Slot::Accessor(Box::default());
+    let pair: Box<Accessor> = Box::default();
+    let pair_at = std::ptr::from_ref(&*pair).addr() as u64;
+    let accessor = Slot::Accessor(pair);
     // SAFETY: el primer octeto de un `Slot` es siempre la clase.
     let accessor_tag = unsafe { std::ptr::from_ref(&accessor).cast::<u8>().read() };
+    // SAFETY: igual; son dos palabras, y la segunda está escrita.
+    let accessor_at = unsafe { std::ptr::from_ref(&accessor).cast::<u64>().add(1).read() };
     is_tag(Value::Undefined, UNDEFINED)
         && is_tag(Value::Null, NULL)
         && is_tag(Value::Bool(false), BOOL)
@@ -144,6 +152,7 @@ fn values_are_as_expected(ctx: &Context) -> bool {
         && counted(&text)
         && counted(&object)
         && u32::from(accessor_tag) > EMPTY
+        && accessor_at == pair_at
 }
 
 fn measure(ctx: &mut Context) -> Option<Layout> {
@@ -157,9 +166,7 @@ fn measure(ctx: &mut Context) -> Option<Layout> {
     let kind = offset_in(inner, inner.kind.as_ptr());
     let object = |offset: usize| (COUNTS + offset) as u32;
     let in_props = |offset: usize| object(props + offset);
-    let dense = offset_of!(Props, elements) + 8;
-    let view = kind + 8;
-    let is_dense = matches!(Elements::default(), Elements::Dense(_)) && tag_of(&Elements::default()) == DENSE;
+    let data = kind + 8;
     let env = Env::sample(ctx.heap());
     let env_slots = offset_in(env.inner(), env.inner().slots.as_ptr());
     let realm = ctx.realm();
@@ -172,21 +179,22 @@ fn measure(ctx: &mut Context) -> Option<Layout> {
         flags: object(offset_of!(ObjectInner, flags)),
         slots: in_props(offset_of!(Props, slots) + pointer),
         slots_len: in_props(offset_of!(Props, slots) + length),
-        elements_tag: in_props(offset_of!(Props, elements)),
-        dense: in_props(dense + offset_of!(Dense, data) + pointer),
-        dense_len: in_props(dense + offset_of!(Dense, data) + length),
-        dense_start: in_props(dense + offset_of!(Dense, start)),
-        length: in_props(offset_of!(Props, length)),
+        getter: offset_of!(Accessor, get) as u32,
+        setter: offset_of!(Accessor, set) as u32,
+        dense: object(data + offset_of!(Dense, data) + pointer),
+        dense_len: object(data + offset_of!(Dense, data) + length),
+        dense_start: object(data + offset_of!(Dense, start)),
+        length: object(data + offset_of!(Dense, length)),
         kind_tag: object(kind),
-        view_data: object(view + offset_of!(View, data)),
-        view_offset: object(view + offset_of!(View, offset)),
-        view_length: object(view + offset_of!(View, length)),
-        view_element: object(view + offset_of!(View, element)),
+        view_data: object(data + offset_of!(View, data)),
+        view_offset: object(data + offset_of!(View, offset)),
+        view_length: object(data + offset_of!(View, length)),
+        view_element: object(data + offset_of!(View, element)),
         bytes: object(bytes + pointer),
         bytes_len: object(bytes + length),
-        closure_template: object(view + offset_of!(Closure, template)),
-        closure_env: object(view + offset_of!(Closure, env)),
-        closure_realm: object(view + offset_of!(Closure, realm)),
+        closure_template: object(data + offset_of!(Closure, template)),
+        closure_env: object(data + offset_of!(Closure, env)),
+        closure_realm: object(data + offset_of!(Closure, realm)),
         vec: [pointer as u32, length as u32, capacity as u32],
         env_parent: object(offset_of!(EnvInner, parent)),
         env_slots: object(env_slots + pointer),
@@ -195,7 +203,11 @@ fn measure(ctx: &mut Context) -> Option<Layout> {
         lexicals: (offset_in(lexicals, lexicals.as_ptr()) + offset_of!(Lexicals, values) + pointer) as u32,
         lexical_value: offset_of!((Value, bool), 0) as u32,
     };
-    let works = is_dense && fits && empty_frames_are_zero() && tag_of(&Kind::Ordinary) == 0 && layout.finds(ctx);
+    let works = tag_of(&Kind::default()) == DENSE
+        && offset_of!(Dense, length) == offset_of!(Sparse, length)
+        && fits
+        && empty_frames_are_zero()
+        && layout.finds(ctx);
     works.then_some(layout)
 }
 
@@ -257,7 +269,7 @@ impl Layout {
         let at = address(&array);
         let first = std::ptr::with_exposed_provenance::<Value>(read(at, self.dense) as usize);
         let has_elements = read(at, self.dense_len) == 3
-            && read(at, self.dense_start) == 0
+            && read(at, self.dense_start) as u32 == 0
             && read(at, self.length) as u32 == 3
             // SAFETY: es el principio de la lista, que tiene tres elementos.
             && matches!(unsafe { &*first }, Value::Int(7));

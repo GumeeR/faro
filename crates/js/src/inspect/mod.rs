@@ -17,6 +17,8 @@ use crate::object::{Object, Path, Property, ProxyData};
 use crate::string::StrView;
 use crate::{Attrs, Context, JsResult, JsString, Value};
 
+pub(crate) use layout::width;
+
 /// Lo que mide como mucho una línea.
 const BREAK_LENGTH: usize = 80;
 /// Elementos de una lista que se enseñan.
@@ -70,6 +72,23 @@ pub struct InspectOptions {
 impl Default for InspectOptions {
     fn default() -> InspectOptions {
         InspectOptions { depth: 2, show_hidden: false, show_proxy: false }
+    }
+}
+
+impl InspectOptions {
+    /// Las que dice un programa: `{ depth: null, showHidden: true }`.
+    pub(crate) fn read(ctx: &mut Context, given: &Value) -> JsResult<InspectOptions> {
+        let mut options = InspectOptions::default();
+        if let Value::Object(given) = given {
+            match given.get(ctx, "depth")? {
+                Value::Undefined => {}
+                Value::Null => options.depth = i32::MAX,
+                depth => options.depth = depth.to_number(ctx)?.min(f64::from(i32::MAX)) as i32,
+            }
+            options.show_hidden = given.get(ctx, "showHidden")?.to_boolean();
+            options.show_proxy = given.get(ctx, "showProxy")?.to_boolean();
+        }
+        Ok(options)
     }
 }
 
@@ -352,16 +371,7 @@ impl Context {
     /// La función `util.inspect`, para dársela a los métodos del programa que dicen cómo se enseñan.
     fn inspect_function(&mut self) -> Object {
         self.new_function("inspect", 2, |ctx, _, args| {
-            let mut options = InspectOptions::default();
-            if let Some(Value::Object(given)) = args.get(1) {
-                match given.get(ctx, "depth")? {
-                    Value::Undefined => {}
-                    Value::Null => options.depth = i32::MAX,
-                    depth => options.depth = depth.to_number(ctx)?.min(f64::from(i32::MAX)) as i32,
-                }
-                options.show_hidden = given.get(ctx, "showHidden")?.to_boolean();
-                options.show_proxy = given.get(ctx, "showProxy")?.to_boolean();
-            }
+            let options = InspectOptions::read(ctx, crate::Args::arg(args, 1))?;
             ctx.inspect_with(crate::Args::arg(args, 0), options).map(Value::from)
         })
     }

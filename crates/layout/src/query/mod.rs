@@ -4,20 +4,23 @@ mod anchor;
 mod descent;
 mod element;
 mod hit;
+mod sight;
 mod text;
 
-use faro_base::{FillRule, Lu, Path, Point, Rect, Sides};
+use faro_base::{FillRule, Lu, Path, Point, Rect, Sides, Size};
 use faro_css::ComputedStyle;
 use faro_css::values::{
-    AutoOr, BlendMode, ClipPath, ColumnSpan, Contain, Corners, GeometryBox, Isolation, LengthOrPercentage, Matrix4,
-    NoneOr, Overflow, PositionScheme, TransformStyle,
+    AutoOr, BlendMode, ClipPath, ColumnSpan, Corners, Direction, GeometryBox, Isolation, LengthOrPercentage, Matrix4,
+    NoneOr, PositionScheme, TextBoxTrim, TransformStyle,
 };
 use faro_dom::NodeId;
 
 pub use hit::Hit;
+pub use sight::{Ride, Sight};
 pub use text::TextPosition;
 
 use crate::scroll::ScrollOffsets;
+use crate::sizing;
 use crate::stacking::creates_stacking_context;
 use crate::tree::{BoxId, BoxKind, ColumnSlice, LayoutTree, Line, LineItem};
 
@@ -30,6 +33,8 @@ enum Until<'a> {
     Ancestor(BoxId, &'a ScrollOffsets),
     /// Hasta la caja de borde de una caja con barra, contándolo todo y también lo que se ha desplazado ella: dónde se ve dentro de ella.
     Scroller(BoxId, &'a ScrollOffsets),
+    /// Hasta la caja de borde de un antepasado, contándolo todo menos lo que se ha desplazado él: dónde está entre lo que contiene.
+    Content(BoxId, &'a ScrollOffsets),
 }
 
 impl LayoutTree {
@@ -59,6 +64,30 @@ impl LayoutTree {
     /// Pasa un rectángulo de las coordenadas de una caja a las de la ventana. Da varios si lo parten las columnas.
     pub fn to_viewport(&self, id: BoxId, rect: Rect<Lu>, scroll: &ScrollOffsets) -> Vec<Rect> {
         self.raise(id, vec![rect], Until::Viewport(scroll))
+    }
+
+    /// Lo que ocupa una caja entre lo que contiene otra, con todos sus trozos y contando lo que la mueve y la transforma por el camino.
+    pub(crate) fn rect_inside(&self, id: BoxId, ancestor: BoxId, scroll: &ScrollOffsets) -> Rect<Lu> {
+        let (at, rect) = if self[id].is_fragmented() {
+            let lines = self.whole_container(id).unwrap_or(ancestor);
+            let moved = if lines == ancestor { Point::default() } else { self.scroll_offset(lines, scroll) };
+            (lines, self.whole_inline(id).translate(self.stuck_offset(id, scroll) - moved))
+        } else {
+            (id, self[id].border_box())
+        };
+        self.seen_in(at, rect, Until::Content(ancestor, scroll))
+    }
+
+    /// Lo que ocupa un rectángulo de una caja tal como se ve por la ventanilla de otra que la contiene.
+    pub(crate) fn rect_in_view(&self, id: BoxId, rect: Rect<Lu>, ancestor: BoxId, scroll: &ScrollOffsets) -> Rect<Lu> {
+        self.seen_in(id, rect, Until::Scroller(ancestor, scroll))
+    }
+
+    fn seen_in(&self, id: BoxId, rect: Rect<Lu>, until: Until<'_>) -> Rect<Lu> {
+        let whole = self.raise(id, vec![rect], until).into_iter().reduce(|all, r| all.union(&r)).unwrap_or_default();
+        let (low, high) =
+            (|v: f32| Lu::from_f32((v * 64.0).floor() / 64.0), |v: f32| Lu::from_f32((v * 64.0).ceil() / 64.0));
+        Rect::from_edges(low(whole.x), low(whole.y), high(whole.right()), high(whole.bottom()))
     }
 
     /// Los trozos de un nodo, cada grupo en las coordenadas de la caja que lo acompaña.
@@ -111,6 +140,7 @@ impl LayoutTree {
             && !b.is_positioned()
             && !creates_stacking_context(self, id)
             && b.continues == (false, false)
+            && *s.text_box_trim() == TextBoxTrim::None
     }
 
     /// Lo que ocupa cada cosa que contiene el trozo de una caja en línea que está en ese lugar de una línea, con la altura a la que empieza la
@@ -194,8 +224,9 @@ impl LayoutTree {
         let (stop, scroll, moves) = match until {
             Until::Viewport(scroll) => (self.root(), scroll, true),
             Until::Ancestor(ancestor, scroll) => (ancestor, scroll, false),
-            Until::Scroller(scroller, scroll) => (scroller, scroll, true),
+            Until::Scroller(scroller, scroll) | Until::Content(scroller, scroll) => (scroller, scroll, true),
         };
+        let is_inside = matches!(until, Until::Content(..));
         // Mientras no aparece ninguna transformación se suma en punto fijo, que es exacto.
         let mut matrix: Option<Matrix4> = None;
         let is_block = rects[..] == [self[id].border_box()];
@@ -206,22 +237,22 @@ impl LayoutTree {
             }
             let Some(container) = self.step(at) else { break };
             let mut shift = self.position_in(at, container) + self.stuck_offset(at, scroll);
-            if moves && !self.is_fixed_to_viewport(at) {
-                shift = shift - self.scroll_offset(container, scroll);
-            }
+            let is_scrolled = moves && !(is_inside && container == stop) && !self.is_fixed_to_viewport(at);
+            let scrolled = if is_scrolled { self.scroll_offset(container, scroll) } else { Point::default() };
+            // En qué columna cae algo no depende de lo que se hayan desplazado.
+            let in_columns = self.flows_in_columns(at, container);
             match &mut matrix {
-                None => {
-                    rects.iter_mut().for_each(|r| *r = r.translate(shift));
-                    if self.flows_in_columns(at, container) {
-                        let slice = if is_block { Self::slice_block } else { Self::slice };
-                        rects = rects.into_iter().flat_map(|r| slice(self, container, r)).collect();
-                    }
+                None if in_columns => {
+                    let slice = if is_block { Self::slice_block } else { Self::slice };
+                    let pieces = rects.into_iter().flat_map(|r| slice(self, container, r.translate(shift)));
+                    rects = pieces.map(|r| r.translate(-scrolled)).collect();
                 }
+                None => rects.iter_mut().for_each(|r| *r = r.translate(shift - scrolled)),
                 Some(m) => {
-                    if self.flows_in_columns(at, container) {
+                    if in_columns {
                         shift = shift + self.column_shift(container, shift.y);
                     }
-                    *m = translation(shift).then_inner(m);
+                    *m = translation(shift - scrolled).then_inner(m);
                     if !m.is_2d() {
                         if let Some(perspective) = self.perspective(container) {
                             *m = perspective.then_inner(m);
@@ -266,6 +297,34 @@ impl LayoutTree {
     pub fn step(&self, id: BoxId) -> Option<BoxId> {
         let block = self.containing_block(id)?;
         if self[block].is_fragmented() { self.whole_container(block) } else { Some(block) }
+    }
+
+    /// Lo que acaban valiendo `top`, `right`, `bottom` y `left` en una caja que se mueve sin salirse del flujo. Ninguno el lado por el que una `sticky` no se
+    /// sujeta a nada.
+    pub fn insets_in_flow(&self, id: BoxId) -> Option<Sides<Option<Lu>>> {
+        let (b, s) = (&self[id], &*self[id].style);
+        if b.position() == PositionScheme::Sticky {
+            return b.sticky.as_ref().map(|sticky| sticky.insets);
+        }
+        let block =
+            self.container(id).filter(|_| b.position() == PositionScheme::Relative).map(|block| &self[block])?;
+        let room = block.content_box().size();
+        let moved = if b.is_fragmented() {
+            // Las que están hechas de trozos no apuntan cuánto se han movido.
+            let height = (!block.style.height().is_auto()).then_some(room.height);
+            sizing::relative_offset(self, id, Size::new(Some(room.width), height))
+        } else {
+            b.offset
+        };
+        // Un lado vale lo contrario que el de enfrente. Si se dan los dos, el que no manda vale lo suyo aunque no haya movido nada.
+        let own = |side: &AutoOr<LengthOrPercentage>, other: &AutoOr<LengthOrPercentage>, base: Lu| {
+            other.value().and(side.value()).map(|side| sizing::length(side, Some(base)))
+        };
+        let is_rtl = *block.style.direction() == Direction::Rtl;
+        let left = own(s.left(), s.right(), room.width).filter(|_| is_rtl).unwrap_or(moved.x);
+        let right = own(s.right(), s.left(), room.width).filter(|_| !is_rtl).unwrap_or(-moved.x);
+        let bottom = own(s.bottom(), s.top(), room.height).unwrap_or(-moved.y);
+        Some(Sides::new(moved.y, right, bottom, left).map(Some))
     }
 
     /// Está sujeta a la ventana: desplazar la página no la mueve.
@@ -368,18 +427,10 @@ impl LayoutTree {
 
     /// El contenido de una caja se ve en ese sitio: no lo recorta ella. El sitio va en sus coordenadas.
     fn shows(&self, id: BoxId, spot: &Spot) -> bool {
+        let Some(area) = self.content_clip(id) else { return true };
         let b = &self[id];
-        if id == self.root() || !b.clips() {
-            return true;
-        }
-        let inner = b.padding_box().to_f32();
-        let paint = b.style.contain().contains(Contain::PAINT);
-        let [clips_x, clips_y] = b.overflow.map(|o| paint || o != Overflow::Visible);
-        const FAR: f32 = 1e9;
-        let (x, width) = if clips_x { (inner.x, inner.width) } else { (-FAR, 2.0 * FAR) };
-        let (y, height) = if clips_y { (inner.y, inner.height) } else { (-FAR, 2.0 * FAR) };
-        spot.touches(&Rect::new(x, y, width, height))
-            && (!(clips_x && clips_y) || self.is_in_corners(id, spot, b.border.map(Lu::to_f32)))
+        // Las esquinas solo son redondas si recorta por los dos ejes y sin dejar asomar nada.
+        spot.touches(&area.to_f32()) && (area != b.view_box() || self.is_in_corners(id, spot, b.border.map(Lu::to_f32)))
     }
 
     /// Radios de las esquinas de la caja de borde: arriba a la izquierda y sigue como las agujas del reloj, cada una `(horizontal, vertical)`.

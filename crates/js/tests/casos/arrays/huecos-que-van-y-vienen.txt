@@ -1,0 +1,22 @@
+array 0 26499
+objeto 0 41563
+pedido 0 18135
+argumentos 0 32444
+enlazados 0 26814
+función 0 44498
+62 M30 M24 undefined [ '1', '2', '4', '8' ] [ '536870912', '1073741824', 'M0', 'M1' ]
+2001 1999 1999000 2002 más 0 1990 [
+  1,    1992,
+  1993, 1994,
+  1995, 1996,
+  1997, 1998,
+  1999, 'último'
+]
+101 99 undefined 3001 { value: 5, writable: false, enumerable: true, configurable: false }
+101 -1 undefined 3001 { value: -1, writable: true, enumerable: true, configurable: false }
+101 -1 undefined 3001 { value: -1, writable: true, enumerable: true, configurable: true }
+leído 1501 undefined
+p0 1 p1999 undefined p false
+{ '5000': 5000, '6000': 6000, '9000': 9000 } [ '5000', '7000', '8000', '9000' ] [ 'padre 6000', 7000 ]
+Cannot assign to read only property '8000' of object '#<Object>'
+Cannot add property 0, object is not extensible

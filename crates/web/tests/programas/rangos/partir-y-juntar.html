@@ -1,0 +1,83 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script><script src="marcas.js"></script>
+<body>
+<script>
+const marcas = (d) => marcar(d, ...[...d.childNodes].filter((n) => n.nodeType === 3));
+
+prueba('splitText', () => {
+  const d = caja('');
+  d.append('abcd', elemento('i'), 'z');
+  const t = d.firstChild, m = marcas(d).concat([['de 1 a 3', rango(t, 1, t, 3)]]);
+  t.splitText(2);
+  contar(m);
+  d.remove();
+});
+prueba('splitText al principio y al final', () => {
+  const d = caja('ab'), m = marcas(d);
+  d.firstChild.splitText(0);
+  contar(m);
+  d.lastChild.splitText(2);
+  contar(m);
+  d.remove();
+});
+prueba('splitText de un texto suelto', () => {
+  const t = document.createTextNode('abcd'), m = marcar(t);
+  t.splitText(2);
+  contar(m);
+});
+const trozos = (...xs) => { const d = caja(''); d.append(...xs.map((x) => (typeof x === 'string' ? document.createTextNode(x) : x))); return d; };
+prueba('normalize', () => {
+  const d = trozos('ab', 'cd', 'ef', elemento('i'), 'gh', 'ij'), m = marcas(d).concat([['a caballo', rango(d.childNodes[1], 1, d.childNodes[5], 1)]]);
+  d.normalize();
+  contar(m);
+  d.remove();
+});
+prueba('normalize con textos vacíos', () => {
+  const d = trozos('', 'ab', '', 'cd', '', elemento('i'), '', elemento('b'), ''), m = marcas(d);
+  d.normalize();
+  contar(m);
+  d.remove();
+});
+prueba('normalize desde arriba', () => {
+  const d = trozos('a', 'b', elemento('i'));
+  d.lastChild.append('c', 'd', 'e');
+  const m = marcar(d, d.lastChild, ...d.lastChild.childNodes);
+  document.body.normalize();
+  contar(m);
+  d.remove();
+});
+const pares = () => { const d = caja('<i>uno dos</i>'); return [d, d.firstChild.firstChild]; };
+prueba('insertNode en un texto', () => {
+  const [d, t] = pares(), r = rango(t, 3), otro = rango(t, 5);
+  r.insertNode(elemento('b'));
+  log(donde(r), donde(otro));
+  d.remove();
+});
+prueba('deleteContents entre elementos', () => {
+  const d = caja('<i>uno</i><b>dos</b><s>tres</s>'), a = d.firstChild.firstChild, b = d.lastChild.firstChild;
+  const r = rango(a, 1, b, 2), m = marcar(d, d.childNodes[1]);
+  r.deleteContents();
+  log(donde(r), d.innerHTML);
+  contar(m);
+  d.remove();
+});
+prueba('extractContents de hijos sueltos', () => {
+  const d = caja('<i>1</i><i>2</i><i>3</i><i>4</i>'), r = rango(d, 1, d, 3), despues = rango(d, 4);
+  const f = r.extractContents();
+  log(donde(r), donde(despues), d.textContent, f.textContent);
+  d.remove();
+});
+prueba('extractContents con principio y final partidos', () => {
+  const d = caja('<i>uno</i>medio<b>dos</b>fin<s>tres</s>'), r = rango(d.firstChild.firstChild, 2, d.lastChild.firstChild, 1);
+  const f = r.extractContents(), tmp = document.createElement('div');
+  tmp.append(f);
+  log(donde(r), d.innerHTML, tmp.innerHTML);
+  d.remove();
+});
+prueba('surroundContents', () => {
+  const d = caja('uno dos tres'), t = d.firstChild, r = rango(t, 4, t, 7), m = marcar(d);
+  r.surroundContents(elemento('b'));
+  log(donde(r), d.innerHTML);
+  contar(m);
+  d.remove();
+});
+</script>

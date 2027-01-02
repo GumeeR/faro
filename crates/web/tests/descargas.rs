@@ -50,7 +50,7 @@ impl Tap {
 
     /// Se corta la conexión.
     fn fail(&self, index: usize) {
-        self.with(index, |_, reply| reply.take().expect("sigue").finish(Err("se ha cortado".to_owned())));
+        self.with(index, |_, reply| reply.take().expect("sigue").finish(Err("se ha cortado".into())));
     }
 
     /// Cuáles ha dejado la página.

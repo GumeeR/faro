@@ -3,6 +3,7 @@
 use std::rc::Rc;
 
 use faro_base::Rect;
+use faro_css::ElementState;
 use faro_js::ConsoleLevel;
 use faro_url::{Origin, Url};
 
@@ -270,8 +271,21 @@ impl Tree {
         }
     }
 
+    /// Quita de la vista un marco que no se ha dejado pedir, o lo devuelve.
+    fn collapse(&self, frame: &Rc<Frame>, is_stopped: bool) {
+        let outer = self.parent(frame).and_then(|parent| parent.living.borrow().clone());
+        let (Some(outer), Some(owner)) = (outer, frame.owner.get()) else { return };
+        let mut core = outer.world.core.borrow_mut();
+        core.set_state(owner, ElementState::COLLAPSED, is_stopped);
+        if is_stopped {
+            core.note_stopped_frame(owner);
+        }
+    }
+
     /// Mira lo que ha llegado y, si se puede, lo deja listo para abrirlo.
     fn arrive(&self, frame: &Rc<Frame>, trip: Trip, outcome: Option<Outcome>) {
+        let is_stopped = matches!(&outcome, Some(Err(why)) if why.is_stopped);
+        self.collapse(frame, is_stopped);
         let outer = self.sandbox_of(frame);
         let is_apart = outer.forbids(Sandbox::ORIGIN);
         let blank = |url: &str, text: &str| {
@@ -300,7 +314,14 @@ impl Tree {
             (Visit::Srcdoc(text), _) => inherited(blank("about:srcdoc", text), true),
             (Visit::Blank, _) => inherited(blank("about:blank", ""), false),
             (Visit::Url(url, _), None) => inherited(blank(url, ""), false),
-            (_, Some(Err(error))) => failure("No se ha podido abrir", &error),
+            (_, Some(Err(_))) if is_stopped => {
+                // No hay nada que avisar: no se ve. Para quien lo enmarca es un documento ajeno, como el de cualquier fallo.
+                let url = if let Visit::Url(url, _) = &trip.visit { url.as_str() } else { "about:blank" };
+                let mut answer = blank("about:blank", "");
+                answer.url = Url::parse(url).unwrap_or(answer.url);
+                Fresh { origin: Origin::opaque(), base: None, ..inherited(answer, false) }
+            }
+            (_, Some(Err(error))) => failure("No se ha podido abrir", &error.text),
             (_, Some(Ok(answer))) if matches!(answer.status, 204 | 205) => return,
             (_, Some(Ok(answer))) if is_attachment(&answer) => {
                 if outer.forbids(Sandbox::DOWNLOADS) {
@@ -352,7 +373,9 @@ impl Tree {
             self.note_visit(&frame, &fresh);
             let agent = self.agent(&fresh.origin);
             if let Ok(mut ctx) = agent.ctx.try_borrow_mut() {
+                ctx.note_memory();
                 super::open(self, &mut ctx, &agent, &frame, fresh);
+                ctx.note_memory();
             }
         }
     }

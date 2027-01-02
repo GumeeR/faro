@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+prueba('attributes es siempre el mismo objeto', async () => {
+  const a = (() => {
+    const e = document.createElement('div');
+    e.title = 't';
+    e.attributes.propia = 'puesta';
+    return e.attributes;
+  })();
+  await pausa();
+  const e = a[0].ownerElement;
+  log(e.attributes === a, e.attributes.propia);
+});
+</script>

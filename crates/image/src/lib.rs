@@ -214,6 +214,18 @@ pub fn decode_with(data: &[u8], options: &Options) -> Result<Decoded> {
     }
 }
 
+/// Ancho y alto de lo que dará [`decode`], si es seguro que va a dar algo. Lee muy poco más que la cabecera: sirve para dejar los píxeles para cuando hagan
+/// falta. Con `None` no se sabe: puede estar cortada o dañada, o ser de un formato en el que hay que leerla entera para saberlo (ICO y WebP sin pérdidas).
+pub fn foresee(data: &[u8]) -> Option<(u32, u32)> {
+    let options = Options::default();
+    match Format::detect(data)? {
+        format @ (Format::Png | Format::Gif | Format::WebP) => animation::foresee(data, format, &options),
+        Format::Jpeg => jpeg::foresee(data, &options),
+        Format::Bmp => bmp::foresee(data, &options),
+        Format::Ico | Format::Cur => None,
+    }
+}
+
 /// Ancho y alto, leyendo solo la cabecera. Son los de la imagen como se ve, ya girada si es un JPEG que lo pide.
 ///
 /// Con [`Error::Truncated`] hay que volver a intentarlo cuando lleguen más datos.

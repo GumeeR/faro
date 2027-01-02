@@ -21,15 +21,21 @@ use faro_native::{Assembler, Cond, D, Label, X, XZR};
 use super::facts::Facts;
 use super::layout::{BOOL_AT, CLOSURE, DENSE, INT_AT, LEXICAL_SIZE, Layout, TYPED, WIDE_AT, address, tag};
 use super::registers::{targets, writes};
-use super::runtime::{Bridge, Exits, call, checkpoint, decide, finish, perform, release, remainder, strict_equals};
+use super::runtime::{
+    Bridge, Exits, access, apply, call, checkpoint, decide, finish, invoke, keep_arguments, perform, release,
+    release_arguments, remainder, strict_equals,
+};
 use super::state::{FLOATS, INTS, Place, State, Ty, Var};
-use super::{Callee, Reach, SENTINEL, Version, reach};
-use crate::binary::{ElementType, TRACKING};
+use super::{Callee, NativeCall, Reach, SENTINEL, Version, native_call, reach};
+use crate::binary::ElementType;
 use crate::code::{CacheKind, Code, Op, PropCache, Reg, Template};
 use crate::context::MAX_FRAMES;
-use crate::object::{Elements, Flags, Kind, Object, Slot};
+use crate::function::{Forward, NativeCode, NativeFunction};
+use crate::object::{Flags, Kind, Object, Slot, WeakObject};
 use crate::shape::Attrs;
 use crate::vm::Frame;
+use crate::vm::create::forwards_as;
+use crate::vm::property::is_current;
 use crate::{Context, Value};
 
 const REGS: X = X(19);
@@ -41,6 +47,8 @@ const FUEL: X = X(22);
 const MAX_VERSIONS: usize = 6;
 /// Veces que se prueba con otra clase de valores en una misma instrucción, antes de tratarlos a todos igual.
 const MAX_GUESSES: u8 = 3;
+/// Veces que se vuelve a traducir una instrucción porque ha cambiado un prototipo, antes de dejársela a Rust.
+pub(super) const MAX_RENEWALS: u8 = 8;
 /// Octetos a partir de los cuales se sigue en otra parte.
 const PART: u32 = 2000;
 /// Lo que está más lejos no se lee directamente.
@@ -55,6 +63,8 @@ pub(super) enum Why {
     Look,
     /// Los valores no eran de la clase que se esperaba. Va por el intento que se dice.
     Guess(u8),
+    /// Los valores eran los esperados, pero ha cambiado un prototipo desde que se tradujo. Lleva el intento por el que va y las veces que le ha pasado.
+    Stale(u8, u8),
     /// El resultado no cabía en un entero.
     Wide,
     /// Es algo que solo sabe hacer el intérprete.
@@ -68,8 +78,9 @@ pub(super) struct Stub {
     pub why: Why,
     pub pc: usize,
     pub state: State,
-    /// Dónde está, para convertirla en un salto.
     pub label: Label,
+    /// La instrucción que se convertirá en un salto, si no es la primera de la salida.
+    pub site: Option<Label>,
 }
 
 /// Un salto pendiente de escribir: desde qué etiqueta, a qué instrucción y con qué valores.
@@ -89,7 +100,7 @@ enum Slow {
     /// Pasar a la función que se ha llamado. A la vuelta hay que recuperar lo que había en los registros del procesador.
     Hop { from: Label, resume: Label, back: Label, state: State },
     /// Dejar que la llamada la haga Rust.
-    Call { from: Label, resume: Label, back: Label, pc: usize },
+    Call { from: Label, resume: Label, back: Label, pc: usize, in_rust: usize },
     /// Dejar que Rust termine la función con lo que hay en un registro.
     Finish { from: Label, src: Option<(Reg, Var)> },
 }
@@ -104,6 +115,8 @@ pub(super) struct Input<'a> {
     pub exits: Exits,
     pub stub_exit: usize,
     pub first_stub: usize,
+    /// Aún compensa repetir lo que ha dejado de valer.
+    pub can_renew: bool,
     /// Los valores que hay ahora mismo.
     pub regs: &'a [Value],
     pub ctx: &'a Context,
@@ -116,6 +129,7 @@ pub(super) struct Part {
     pub stubs: Vec<Stub>,
     /// Las funciones a las que llama directamente.
     pub callees: Vec<Weak<Template>>,
+    pub natives: Vec<WeakObject>,
 }
 
 pub(super) struct Emitter<'a> {
@@ -127,12 +141,14 @@ pub(super) struct Emitter<'a> {
     env_seen: bool,
     pc: usize,
     guesses: u8,
+    renewals: u8,
     pins: Vec<Reg>,
     versions: Vec<(usize, State, Label)>,
     stubs: Vec<Stub>,
     edges: Vec<Edge>,
     slow: Vec<Slow>,
     callees: Vec<Weak<Template>>,
+    natives: Vec<WeakObject>,
     error: Option<Label>,
     /// La comparación en marcha la ha hecho Rust, que da directamente si hay que saltar.
     has_decided: bool,
@@ -201,7 +217,38 @@ enum Bits {
 enum Found {
     Own(usize),
     Inherited(usize, usize),
+    /// La da una función. Está en este puesto de este objeto, que es el primero o uno de los que hereda.
+    Accessor(usize),
     Absent,
+}
+
+/// Una propiedad que se lee o se escribe llamando a una función.
+#[derive(Clone, Copy)]
+struct Access {
+    object: Reg,
+    /// Lo que se asigna, si es para escribir.
+    src: Option<Reg>,
+    dst: Reg,
+}
+
+/// De dónde sale un valor que se le pasa a una función.
+#[derive(Clone, Copy)]
+enum Source<'a> {
+    Register(Reg),
+    /// Siempre es el mismo.
+    Fixed(&'a Value),
+}
+
+/// Una llamada con todo ya en la memoria: `this` en el registro `first` y los argumentos detrás.
+struct Site {
+    first: Reg,
+    argc: Reg,
+    dst: Reg,
+    /// La clase de `this`.
+    this: Ty,
+    /// La función de Rust que la hace cuando no se puede aquí.
+    in_rust: usize,
+    is_setter: bool,
 }
 
 fn slot(reg: Reg) -> u32 {
@@ -212,7 +259,11 @@ impl<'a> Emitter<'a> {
     /// Genera el código que sigue desde `pc`.
     pub fn run(input: Input<'a>, pc: usize, state: State, why: Why) -> Part {
         let size = state.0.len();
-        let guesses = if let Why::Guess(n) = why { n } else { 0 };
+        let (guesses, renewals) = match why {
+            Why::Guess(n) => (n, 0),
+            Why::Stale(n, renewals) => (n, renewals),
+            _ => (0, 0),
+        };
         let mut emitter = Emitter {
             input,
             asm: Assembler::new(),
@@ -221,12 +272,14 @@ impl<'a> Emitter<'a> {
             env_seen: true,
             pc,
             guesses,
+            renewals,
             pins: Vec::new(),
             versions: Vec::new(),
             stubs: Vec::new(),
             edges: Vec::new(),
             slow: Vec::new(),
             callees: Vec::new(),
+            natives: Vec::new(),
             error: None,
             has_decided: false,
         };
@@ -251,10 +304,16 @@ impl<'a> Emitter<'a> {
                 }
             }
             is_start = false;
-            emitter.guesses = 0;
+            (emitter.guesses, emitter.renewals) = (0, 0);
         }
         emitter.close();
-        Part { asm: emitter.asm, versions: emitter.versions, stubs: emitter.stubs, callees: emitter.callees }
+        Part {
+            asm: emitter.asm,
+            versions: emitter.versions,
+            stubs: emitter.stubs,
+            callees: emitter.callees,
+            natives: emitter.natives,
+        }
     }
 
     fn is_long(&self) -> bool {
@@ -323,6 +382,13 @@ impl<'a> Emitter<'a> {
             }
             Op::LoadNull { dst } => {
                 self.set_empty(dst, Ty::Null);
+                next
+            }
+            Op::LoadEmpty { dst } => {
+                self.claim(dst, Ty::Undefined);
+                self.asm.mov_imm_w(X(9), tag::EMPTY as i32);
+                self.asm.str_b(X(9), REGS, slot(dst));
+                self.set_var(dst, Var::UNKNOWN);
                 next
             }
             Op::LoadBool { dst, value } => {
@@ -472,19 +538,19 @@ impl<'a> Emitter<'a> {
                 Flow::Next(self.pc + 3)
             }
 
-            Op::GetProp { dst, object, cache } => self.get_prop(op, dst, object, &code.caches[usize::from(cache)])?,
+            Op::GetProp { dst, object, cache } => self.get_prop(dst, object, &code.caches[usize::from(cache)])?,
             Op::SetProp { object, src, cache } | Op::InitProp { object, src, cache } => {
                 self.set_prop(op, object, src, &code.caches[usize::from(cache)])?
             }
-            Op::GetLength { dst, object, cache } => {
-                self.get_length(op, dst, object, &code.caches[usize::from(cache)])?
-            }
+            Op::GetLength { dst, object, cache } => self.get_length(dst, object, &code.caches[usize::from(cache)])?,
             Op::GetElem { dst, object, key } => self.get_elem(op, dst, object, key)?,
             Op::SetElem { object, key, src } => self.set_elem(op, object, key, src)?,
 
             Op::Call { .. }
             | Op::CallPlain { .. }
             | Op::CallArray { .. }
+            | Op::CallSpread { .. }
+            | Op::CallForward { .. }
             | Op::New { .. }
             | Op::NewArrayArgs { .. }
             | Op::SuperCall { .. }

@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cómo es la propiedad document de la ventana</title><script src="../registro.js"></script>
+<body><iframe id=marco></iframe>
+<script>
+const intenta = (f) => { try { return String(f()); } catch (e) { return e.name + ': ' + e.message; } };
+// Las librerías que vigilan la página guardan este `get` y lo llaman con la ventana de cada marco.
+const d = Object.getOwnPropertyDescriptor(window, 'document'), { get } = d, dentro = marco.contentWindow;
+log(Object.keys(d).join(), typeof get, d.set, d.enumerable, d.configurable, get.name, get.length);
+log(get.call(window) === document, get() === document, get.call(null) === document, get.call(dentro) === marco.contentDocument);
+log(intenta(() => get.call({})), intenta(() => get.call(1)), intenta(() => get.call(document)));
+const { get: suyo } = Object.getOwnPropertyDescriptor(dentro, 'document');
+log(suyo === get, suyo.call(dentro) === marco.contentDocument, suyo.call(window) === document, suyo() === marco.contentDocument);
+log(Object.getOwnPropertyDescriptor(window, 'document').get === get, Object.getOwnPropertyDescriptors(window).document.get === get, Reflect.getOwnPropertyDescriptor(window, 'document').get === get);
+// No hay manera de cambiarla.
+window.document = 1; log(document === get());
+log(intenta(() => { 'use strict'; window.document = 1; }));
+log(intenta(() => Object.defineProperty(window, 'document', { value: 1 })).slice(0, 9), intenta(() => Object.defineProperty(window, 'document', { value: document })).slice(0, 9));
+log(Reflect.defineProperty(window, 'document', { get: () => 1 }), Reflect.defineProperty(window, 'document', {}), Reflect.defineProperty(window, 'document', { enumerable: true }), Reflect.defineProperty(window, 'document', { configurable: true }), Reflect.defineProperty(window, 'document', { get }));
+log(intenta(() => delete window.document), Reflect.deleteProperty(window, 'document'), 'document' in window, Object.hasOwn(window, 'document'), Object.keys(window).includes('document'));
+log(Reflect.get(window, 'document') === document, window['docu' + 'ment'] === document);
+</script>

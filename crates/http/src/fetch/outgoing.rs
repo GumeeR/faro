@@ -3,15 +3,14 @@
 use faro_url::{Origin, Url};
 
 use crate::cookie::SiteContext;
-use crate::fetch::{referrer::ReferrerPolicy, site};
+use crate::fetch::{name, referrer::ReferrerPolicy, site};
 use crate::headers::Headers;
 use crate::request::{Destination, Mode, Priority, Referrer, Request};
 use crate::syntax;
 
-/// Cómo se presenta el navegador.
+/// Lo que se dice de la persona en cada petición. Con qué nombre se presenta Faro está en [`name`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Identity {
-    pub user_agent: String,
     pub languages: String,
 }
 
@@ -133,7 +132,7 @@ impl Trip {
     pub fn headers(&self, identity: &Identity, is_cors: bool, cookies: &str) -> Headers {
         let request = &self.request;
         let mut headers = request.headers.clone();
-        headers.set_default("User-Agent", &identity.user_agent);
+        headers.set_default("User-Agent", name::sent_with(request));
         headers.set_default("Accept", accept(request.destination));
         // Con `Range` interesa el trozo tal cual, no el trozo de algo comprimido.
         headers
@@ -259,12 +258,13 @@ mod tests {
 
     #[test]
     fn cabeceras_de_una_navegacion() {
-        let identity = Identity { user_agent: "Faro".into(), languages: "es".into() };
+        let identity = Identity { languages: "es".into() };
         let mut request = Request::navigate(url("https://ana:cl%C3%A1ve@a.es/"));
         request.headers.append("accept", "x/y");
         let headers = Trip::new(request).headers(&identity, false, "a=1");
         let get = |name| headers.get(name);
-        assert_eq!((get("accept"), get("cookie"), get("user-agent")), (Some("x/y"), Some("a=1"), Some("Faro")));
+        assert_eq!((get("accept"), get("cookie"), get("accept-language")), (Some("x/y"), Some("a=1"), Some("es")));
+        assert_eq!(get("user-agent"), Some(name::user_agent(&url("https://a.es/"))));
         assert_eq!(
             (get("sec-fetch-site"), get("sec-fetch-user"), get("sec-fetch-dest")),
             (Some("none"), Some("?1"), Some("document"))

@@ -2,6 +2,7 @@
 
 use std::ffi::c_void;
 use std::sync::Once;
+use std::time::Instant;
 
 use super::objc::{
     CgPoint, CgRect, CgSize, ClassBuilder, Id, NIL, NOT_FOUND, NsRange, Sel, class, from_ns_string, msg, msg_rect, sel,
@@ -60,6 +61,12 @@ pub(super) fn register_classes() {
                 .method(c"windowDidBecomeKey:", c"v@:@", became_key as *const c_void)
                 .method(c"windowDidResignKey:", c"v@:@", resigned_key as *const c_void)
                 .method(c"windowDidChangeOcclusionState:", c"v@:@", occlusion_changed as *const c_void)
+                .method(c"windowWillEnterFullScreen:", c"v@:@", will_turn as *const c_void)
+                .method(c"windowWillExitFullScreen:", c"v@:@", will_turn as *const c_void)
+                .method(c"windowDidEnterFullScreen:", c"v@:@", is_full as *const c_void)
+                .method(c"windowDidExitFullScreen:", c"v@:@", is_not_full as *const c_void)
+                .method(c"windowDidFailToEnterFullScreen:", c"v@:@", stays_small as *const c_void)
+                .method(c"windowDidFailToExitFullScreen:", c"v@:@", stays_full as *const c_void)
                 .method(c"faroScreensSlept:", c"v@:@", screens_slept as *const c_void)
                 .method(c"faroScreensWoke:", c"v@:@", screens_woke as *const c_void)
                 .method(c"faroMenu:", c"v@:@", menu as *const c_void);
@@ -272,6 +279,48 @@ extern "C" fn became_key(_: Id, _: Sel, _: Id) {
 
 extern "C" fn resigned_key(_: Id, _: Sel, _: Id) {
     deliver(Event::Focused(false));
+}
+
+extern "C" fn will_turn(_: Id, _: Sel, _: Id) {
+    with_window(|window| window.turning.borrow_mut().begin(Instant::now()));
+}
+
+extern "C" fn is_full(_: Id, _: Sel, _: Id) {
+    has_turned(true);
+}
+
+extern "C" fn is_not_full(_: Id, _: Sel, _: Id) {
+    has_turned(false);
+}
+
+fn has_turned(is_full: bool) {
+    let mut goes_back = false;
+    with_window(|window| {
+        goes_back = window.turning.borrow_mut().end(is_full, Instant::now());
+        if goes_back {
+            window.toggle_full_screen();
+        }
+    });
+    // Si vuelve atrás no es así como se va a quedar.
+    if !goes_back {
+        deliver(Event::FullScreen(is_full));
+    }
+}
+
+extern "C" fn stays_small(_: Id, _: Sel, _: Id) {
+    with_window(|window| window.turning.borrow_mut().fail(false));
+    deliver(Event::FullScreen(false));
+}
+
+extern "C" fn stays_full(_: Id, _: Sel, _: Id) {
+    with_window(|window| window.turning.borrow_mut().fail(true));
+    deliver(Event::FullScreen(true));
+}
+
+fn with_window(work: impl FnOnce(&Window)) {
+    if let Some(state) = STATE.with(|s| s.get().cloned()) {
+        work(&state.window);
+    }
 }
 
 extern "C" fn occlusion_changed(_: Id, _: Sel, _: Id) {

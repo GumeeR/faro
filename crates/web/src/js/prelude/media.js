@@ -14,17 +14,19 @@ class TimeRanges {
   }
   start(i) { return this.#at(i, 0, 'start'); } end(i) { return this.#at(i, 1, 'end'); }
 }
-class MediaError {
-  constructor(code, message) { Object.defineProperties(this, { code: { value: code, enumerable: true }, message: { value: message, enumerable: true } }); }
-}
-faro.constants(MediaError, { MEDIA_ERR_ABORTED: 1, MEDIA_ERR_NETWORK: 2, MEDIA_ERR_DECODE: 3, MEDIA_ERR_SRC_NOT_SUPPORTED: 4 });
-expose(TimeRanges, MediaError);
+const Trouble = faro.dataClass('MediaError', ['code', 'message']);
+faro.constants(Trouble.class, { MEDIA_ERR_ABORTED: 1, MEDIA_ERR_NETWORK: 2, MEDIA_ERR_DECODE: 3, MEDIA_ERR_SRC_NOT_SUPPORTED: 4 });
+expose(TimeRanges);
 
 // ---------------------------------------------------------------------- el estado de cada uno
 
 const states = new WeakMap();
-/** Los que están sonando no se pierden aunque la página los suelte. */
-const playing = new Set();
+/** Los que están sonando, buscando o cargando tienen algo que contar, y no se pierden aunque la página los suelte. Lo que trae ella no cuenta como carga. */
+const busy = new Set();
+const cling = (e) => {
+  const s = of(e), isLoading = !s.source && s.net === LOADING && s.ready < 4;
+  if (s.isOpen && (isLoading || s.seeking || (!s.paused && !s.ended))) busy.add(e); else busy.delete(e);
+};
 const of = (e) => {
   let s = states.get(e);
   if (!s) {
@@ -38,7 +40,7 @@ const later = (e, name) => { const { turn } = of(e); faro.queueTask(() => { if (
 const settle = (s, error) => { const all = s.waiting; s.waiting = []; for (const [yes, no] of all) error ? no(error) : yes(); };
 const sync = (e) => {
   const s = of(e);
-  if (!s.paused && !s.ended) playing.add(e); else playing.delete(e);
+  cling(e);
   if (s.isOpen) faro.mediaSet(e, !s.paused, s.rate, s.muted ? 0 : s.volume);
   bar(e);
 };
@@ -55,7 +57,7 @@ const mayPlay = (e) => { const s = of(e); return s.muted || s.volume === 0 || fa
 
 // ---------------------------------------------------------------------- cargar
 
-const close = (e) => { const s = of(e); if (s.isOpen) { s.isOpen = false; faro.mediaClose(e); } const { source: fed } = s; s.source = null; if (fed?.detach) fed.detach(); };
+const close = (e) => { const s = of(e); if (s.isOpen) { s.isOpen = false; faro.mediaClose(e); } const { source: fed } = s; s.source = null; if (fed?.detach) fed.detach(); cling(e); };
 const load = (e) => {
   const s = of(e);
   settle(s, new DOMException('The play() request was interrupted by a new load request. https://goo.gl/LdLk22', 'AbortError'));
@@ -68,7 +70,6 @@ const load = (e) => {
     if (s.rate !== s.defaultRate) later(e, 'ratechange');
   }
   Object.assign(s, { net: NO_SOURCE, ready: 0, ended: false, seeking: false, error: null, autoplaying: true, rate: s.defaultRate, info: null, start: 0, told: 0, played: [], from: null, src: '', hasLoaded: false, known: 0, child: null });
-  playing.delete(e);
   select(e);
 };
 const select = (e) => {
@@ -127,7 +128,7 @@ const begin = (e) => {
 };
 const refuse = (e, code, why) => {
   const s = of(e), { turn } = s;
-  close(e); s.error = new MediaError(code, why); s.net = code === 4 ? NO_SOURCE : IDLE;
+  close(e); s.error = faro.record(Trouble.prototype, Trouble.brand, code, why); s.net = code === 4 ? NO_SOURCE : IDLE;
   faro.queueTask(() => { if (s.turn !== turn) return; faro.fire(e, 'error'); settle(s, new DOMException('Failed to load because no supported source was found.', 'NotSupportedError')); });
   bar(e);
 };
@@ -189,6 +190,7 @@ const hear = (e, kind, a, b) => {
       break;
     case 'failed': fail(e, a, b);
   }
+  cling(e);
 };
 faro.hook('media', (e, kind, a, b) => { if (!(kind === 'metadata' && of(e).source)) hear(e, kind, a, b); });
 const go = (e, at) => {
@@ -235,7 +237,8 @@ faro.mixin(HTMLMediaElement.prototype, {
     if (v !== null && !(v instanceof G.MediaSource)) throw new TypeError("Failed to set the 'srcObject' property on 'HTMLMediaElement': Failed to convert value to 'MediaStream'.");
     const s = of(this); close(this); s.object = v; load(this);
   },
-  preservesPitch: true, disableRemotePlayback: false, mediaKeys: null, sinkId: '',
+  get preservesPitch() { return of(this).pitch ?? true; }, set preservesPitch(v) { of(this).pitch = !!v; }, get disableRemotePlayback() { return this.hasAttribute('disableremoteplayback'); }, set disableRemotePlayback(v) { this.toggleAttribute('disableremoteplayback', !!v); },
+  get mediaKeys() { return null; }, get sinkId() { return ''; },
   setMediaKeys() { return Promise.reject(new DOMException('Unsupported', 'NotSupportedError')); }, setSinkId() { return Promise.resolve(); },
   load() { load(this); },
   canPlayType(type) {
@@ -271,7 +274,16 @@ for (const [name, value] of Object.entries({ NETWORK_EMPTY: 0, NETWORK_IDLE: 1, 
 }
 /** Las llamadas a `requestVideoFrameCallback`, de una en una por imagen. */
 let last = 0; const frames = new WeakMap();
+// Los botones propios de Faro no bajan el vídeo ni cambian su velocidad, así que lo que se quite con esto ya está quitado.
+const lists = new WeakMap();
+faro.properties(HTMLMediaElement.prototype, {
+  controlsList: {
+    get() { return lists.get(this) ?? lists.set(this, faro.tokens(this, 'controlslist', 'nodownload nofullscreen noremoteplayback noplaybackrate')).get(this); },
+    set(v) { this.setAttribute('controlslist', v); },
+  },
+});
 faro.mixin(HTMLVideoElement.prototype, {
+  get webkitDecodedFrameCount() { return faro.mediaFrames(this)?.[0] ?? 0; }, get webkitDroppedFrameCount() { return faro.mediaFrames(this)?.[1] ?? 0; },
   get videoWidth() { const s = of(this); return s.ready > 0 ? s.info[0] : 0; }, get videoHeight() { const s = of(this); return s.ready > 0 ? s.info[1] : 0; },
   getVideoPlaybackQuality() { const [totalVideoFrames, droppedVideoFrames] = faro.mediaFrames(this) ?? [0, 0]; return { creationTime: performance.now(), totalVideoFrames, droppedVideoFrames, corruptedVideoFrames: 0 }; },
   requestVideoFrameCallback(f) {
@@ -285,7 +297,8 @@ faro.mixin(HTMLVideoElement.prototype, {
     all.set(id, f); requestAnimationFrame(wait); return id;
   },
   cancelVideoFrameCallback(id) { frames.get(this)?.delete(id); },
-  requestPictureInPicture() { return Promise.reject(new DOMException('Picture-in-Picture is not available.', 'NotSupportedError')); }, disablePictureInPicture: false,
+  requestPictureInPicture() { return Promise.reject(new DOMException('Picture-in-Picture is not available.', 'NotSupportedError')); },
+  get disablePictureInPicture() { return this.hasAttribute('disablepictureinpicture'); }, set disablePictureInPicture(v) { this.toggleAttribute('disablepictureinpicture', !!v); },
 });
 
 /** Lo que contesta `canPlayType` a un tipo con sus códecs. */
@@ -300,45 +313,75 @@ faro.canPlay = (type) => {
   return list.every((c) => faro.canDecode(c) && (!name.endsWith('webm') || WEBM.test(c))) ? 'probably' : '';
 };
 
-/** `navigator.mediaCapabilities`: aquí todo lo que se sabe descodificar lo descodifica el chip, así que va fluido y gasta poco. */
+/** `navigator.mediaCapabilities`: dice que sí solo a lo que sabe abrir `faro.canPlay`, y eso lo descodifica el chip, así que va fluido y gasta poco. */
+const member = (o, name, from) => { const v = o[name]; if (v === undefined) throw new TypeError(`${from}: Required member is undefined.`); return v; };
+/** Lo que pone en `video` o en `audio`, con sus errores. */
+const partOf = (o, part, what) => {
+  const c = o[part];
+  if (c === undefined || c === null) return null;
+  const C = part === 'video' ? 'VideoConfiguration' : 'AudioConfiguration', from = (name) => `${what}Failed to read the '${part}' property from 'MediaConfiguration': Failed to read the '${name}' property from '${C}'`;
+  const number = (name) => { const n = Number(member(c, name, from(name))); if (!Number.isFinite(n)) throw new TypeError(`${from(name)}: The provided double value is non-finite.`); return n; };
+  if (typeof c !== 'object') throw new TypeError(`${what}Failed to read the '${part}' property from 'MediaConfiguration': The provided value is not of type '${C}'.`);
+  if (part === 'audio') return { type: String(member(c, 'contentType', from('contentType'))) };
+  const bitrate = number('bitrate'), type = String(member(c, 'contentType', from('contentType'))), rate = number('framerate');
+  number('height'); number('width');
+  return { type, isWrong: !(rate > 0) || bitrate < 0 };
+};
 class MediaCapabilities {
-  #ask(what, o, kinds) {
-    const main = o?.video ?? o?.audio;
-    if (!main || !kinds.includes(o.type)) return Promise.reject(new TypeError(`Failed to execute '${what}' on 'MediaCapabilities': The configuration provided is invalid.`));
-    for (const c of [o.video, o.audio]) if (c && !/^(video|audio)\/[^;]+/.test(c.contentType ?? '')) return Promise.reject(new TypeError(`Failed to execute '${what}' on 'MediaCapabilities': The contentType is not valid.`));
-    const supported = what === 'decodingInfo' && !o.keySystemConfiguration && [o.video, o.audio].every((c) => !c || faro.canPlay(c.contentType) === 'probably');
-    return Promise.resolve({ supported, smooth: supported, powerEfficient: supported, configuration: o, ...(what === 'decodingInfo' ? { keySystemAccess: null } : {}) });
+  constructor(key) { if (key !== made) throw new TypeError("Failed to construct 'MediaCapabilities': Illegal constructor"); }
+  #ask(name, type, kinds, given, o) {
+    const what = `Failed to execute '${name}' on 'MediaCapabilities': `;
+    if (!given) throw new TypeError(`${what}1 argument required, but only 0 present.`);
+    if (typeof o !== 'object' || o === null) throw new TypeError(`${what}The provided value is not of type '${type}Configuration'.`);
+    const audio = partOf(o, 'audio', what), video = partOf(o, 'video', what), kind = String(member(o, 'type', `${what}Failed to read the 'type' property from '${type}Configuration'`));
+    if (!kinds.includes(kind)) throw new TypeError(`${what}${type === 'MediaDecoding' ? "Failed to read the 'type' property from 'MediaDecodingConfiguration': " : ''}The provided value '${kind}' is not a valid enum value of type ${type}Type.`);
+    if (!audio && !video) throw new TypeError(`${what}The configuration dictionary has neither |video| nor |audio| specified and needs at least one of them.`);
+    const isWrong = (c, part) => c && (c.isWrong || !new RegExp(`^(?:${part}|application)/[^;\\s]+\\s*(?:;|$)`, 'i').test(c.type));
+    if (isWrong(video, 'video')) throw new TypeError(`${what}The video configuration dictionary is not valid.`);
+    if (isWrong(audio, 'audio')) throw new TypeError(`${what}The audio configuration dictionary is not valid.`);
+    // Hay que nombrar un códec y solo uno: si no, no se sabe por cuál se pregunta.
+    const isKnown = (c, isVideo) => !c || (/codecs\s*=\s*["']?\s*(avc|hvc|hev|vp0?[89]|av01)/i.test(c.type) === isVideo && faro.canPlay(c.type) === 'probably' && !/codecs\s*=\s*("[^"]*|'[^']*),/i.test(c.type) && !/codecs\s*=\s*["']?vp9["']?\s*(;|$)/i.test(c.type));
+    const supported = name === 'decodingInfo' && kind !== 'webrtc' && !o.keySystemConfiguration && isKnown(audio, false) && isKnown(video, true);
+    return { powerEfficient: supported, smooth: supported, supported, ...(name === 'decodingInfo' ? { keySystemAccess: null } : {}) };
   }
-  decodingInfo(o) { return this.#ask('decodingInfo', o, ['file', 'media-source']); }
-  encodingInfo(o) { return this.#ask('encodingInfo', o, ['record', 'webrtc']); }
+  async decodingInfo(o) { return this.#ask('decodingInfo', 'MediaDecoding', ['file', 'media-source', 'webrtc'], arguments.length, o); }
+  async encodingInfo(o) { return this.#ask('encodingInfo', 'MediaEncoding', ['webrtc'], arguments.length, o); }
 }
+const made = Symbol('hecho aquí');
 /** Lo que una página dice que está sonando. Se guarda, pero todavía no se enseña en ningún sitio. */
 class MediaMetadata {
-  constructor(o = {}) { Object.assign(this, { title: String(o.title ?? ''), artist: String(o.artist ?? ''), album: String(o.album ?? ''), artwork: Object.freeze([...(o.artwork ?? [])]) }); }
+  constructor(o) { faro.extend(this, 'MediaMetadata', [String(o?.title ?? ''), String(o?.artist ?? ''), String(o?.album ?? ''), Object.freeze([...(o?.artwork ?? [])])]); }
+  static { faro.slots(this.prototype, 'MediaMetadata', 0, { title: String, artist: String, album: String, artwork: (list) => Object.freeze([...list]) }); }
 }
 class MediaSession {
-  #state = 'none'; metadata = null;
+  #state = 'none'; #metadata = null;
+  get metadata() { return this.#metadata; }
+  set metadata(v) { if (v !== null && faro.peek(v, 'MediaMetadata') === undefined) throw new TypeError("Failed to set the 'metadata' property on 'MediaSession': Failed to convert value to 'MediaMetadata'."); this.#metadata = v; }
   get playbackState() { return this.#state; } set playbackState(v) { if (['none', 'paused', 'playing'].includes(v)) this.#state = v; }
   setActionHandler() {} setPositionState() {} setMicrophoneActive() {} setCameraActive() {}
 }
 expose(MediaCapabilities, MediaMetadata, MediaSession);
-if (G.navigator && !faro.isWorker()) {
-  const capabilities = new MediaCapabilities(), session = new MediaSession();
-  faro.mixin(navigator, {
-    get mediaCapabilities() { return capabilities; }, get mediaSession() { return session; },
+/** Lo que de esto va en `navigator`, que se prepara después. */
+faro.mediaMembers = () => {
+  const capabilities = new MediaCapabilities(made), session = new MediaSession();
+  faro.endow(G.navigator, 'Navigator', { mediaCapabilities: capabilities, mediaSession: session });
+  if (faro.isWorker()) return;
+  faro.mixin(G.Navigator.prototype, {
     // No hay ningún sistema anticopia.
     requestMediaKeySystemAccess() { return Promise.reject(new DOMException('Unsupported keySystem or supportedConfigurations.', 'NotSupportedError')); },
   });
   faro.mixin(Document.prototype, { get pictureInPictureEnabled() { return false; }, get pictureInPictureElement() { return null; }, exitPictureInPicture() { return Promise.reject(new DOMException('There is no Picture-in-Picture element in this document.', 'InvalidStateError')); } });
-}
+};
 
 // ---------------------------------------------------------------------- los controles
 
 /** Pone al día la barra. En un vídeo en marcha se quita cuando el ratón lleva un rato quieto. */
 const bar = (e) => {
   const s = of(e), isShown = e.hasAttribute('controls') && (e.localName === 'audio' || s.paused || s.isOver || s.grabbed);
-  faro.mediaBar(e, isShown, s.paused, s.muted, s.volume);
+  faro.mediaBar(e, isShown, s.paused, s.muted, s.volume, isShown ? faro.screenState(e) : null);
 };
+/** Ha entrado en la pantalla completa, o ha salido. */
+faro.updateBar = (e) => { if (isBar(e)) bar(e); };
 const HIDE = 3000;
 const stir = (e) => {
   const s = of(e);
@@ -364,6 +407,7 @@ faro.mediaMouse = (kind, e, x, y) => {
   const [part, along] = hit;
   if (part === 'play') toggle(e);
   else if (part === 'mute') e.muted = !e.muted;
+  else if (part === 'screen') faro.toggleScreen(e);
   else { grab = { e, part }; of(e).grabbed = true; slideTo(e, part, along); }
   return true;
 };

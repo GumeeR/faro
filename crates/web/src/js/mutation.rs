@@ -1,18 +1,21 @@
 //! Lo que pasa después de cada cambio del documento: `MutationObserver`, los guiones que entran y los elementos definidos por la página.
 
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::rc::Rc;
 
-use faro_dom::{Document, Mutation, NodeId, Recording, names};
+use faro_dom::{Document, Mutation, Name, NodeId, Recording, names};
 use faro_js::{Args, Context, JsResult, NativeData, Object, Trace, Tracer, Value};
 
+use super::secret::{Secret, record};
 use super::target::{Handler, Target};
 use super::world::{World, world};
-use super::{event, script};
+use super::{event, named, script};
 use super::{node_arg, require};
+use crate::core::Core;
 
 /// Qué quiere saber un observador de un nodo.
-#[derive(Clone, Default)]
+#[derive(Clone, Default, PartialEq)]
 struct Interest {
     children: bool,
     attributes: bool,
@@ -28,12 +31,37 @@ pub(super) struct Observer {
     /// Cada nodo con el mundo de su documento.
     targets: RefCell<Vec<(u32, NodeId, Interest)>>,
     records: RefCell<Vec<Value>>,
+    /// Los observadores transitorios: lo que se ha quitado de debajo de algo que se miraba con `subtree` se sigue mirando hasta que se avisa. Cada nodo,
+    /// con qué se quería saber de él y desde qué nodo.
+    transients: RefCell<Transients>,
 }
+
+type Transients = HashMap<(u32, NodeId), Vec<(NodeId, Interest)>>;
 
 impl Trace for Observer {
     fn trace(&self, tracer: &mut Tracer<'_>) {
         self.callback.trace(tracer);
         self.records.borrow().iter().for_each(|r| r.trace(tracer));
+    }
+}
+
+impl Observer {
+    /// Lo que mira en ese mundo.
+    pub fn targets_in(&self, realm: u32) -> Vec<NodeId> {
+        self.targets.borrow().iter().filter(|(own, ..)| *own == realm).map(|(_, node, _)| *node).collect()
+    }
+
+    /// Le queda algo por contar.
+    pub fn has_records(&self) -> bool {
+        !self.records.borrow().is_empty()
+    }
+
+    /// Deja de mirar los nodos de ese mundo que ya no existen. Devuelve si aún mira alguno.
+    pub fn forget_freed(&self, realm: u32, is_alive: impl Fn(NodeId) -> bool) -> bool {
+        let mut targets = self.targets.borrow_mut();
+        targets.retain(|(own, node, _)| *own != realm || is_alive(*node));
+        self.transients.borrow_mut().retain(|(own, node), _| *own != realm || is_alive(*node));
+        targets.iter().any(|(own, ..)| *own == realm)
     }
 }
 
@@ -47,6 +75,7 @@ impl NativeData for Observer {
 pub(super) fn settle(ctx: &mut Context) {
     let world = world(ctx);
     let mutations = world.core.borrow_mut().absorb();
+    named::update_document(ctx, &world);
     if !mutations.is_empty() {
         attend(ctx, &world, &mutations, false);
     }
@@ -56,12 +85,20 @@ pub(super) fn settle(ctx: &mut Context) {
 pub(super) fn settle_parsed(ctx: &mut Context) {
     let world = world(ctx);
     let mutations = world.core.borrow_mut().absorb();
+    named::update_document(ctx, &world);
     if !mutations.is_empty() {
         attend(ctx, &world, &mutations, true);
     }
 }
 
 fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsing: bool) {
+    // Lo que cambie la página desde los avisos de aquí dentro ya no es parte del traslado.
+    let is_moving = world.moving.take();
+    named::note_forms(world, mutations);
+    // Antes que nadie: lo que venga después ya tiene que encontrar los rangos en su sitio.
+    if world.core.borrow().is_followed {
+        tree_changed(ctx, world, mutations);
+    }
     if !world.observers.borrow().is_empty() {
         notify(ctx, world, mutations);
     }
@@ -69,12 +106,25 @@ fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsi
     let has_customs = world.has_customs.get();
     for mutation in mutations {
         match mutation {
+            // Lo que cambia de sitio con `moveBefore` sigue montado: solo se enteran los elementos de la página.
+            Mutation::Children { parent, added, .. } if is_moving => {
+                if has_customs && !added.is_empty() && world.read(|d| d.is_connected(*parent)) {
+                    let moved = world.read(|d| customs_in(d, added));
+                    call_each(ctx, world, "customMoved", &moved);
+                }
+            }
             Mutation::Children { parent, added, removed, .. } => {
                 if !removed.is_empty() {
                     super::frames::removed(world, removed);
                     super::frames::say_goodbye(ctx, world);
                     super::media::removed(ctx, world, removed);
                     lose_focus(world);
+                    // El de toda la página no está entre los que van por encima.
+                    if world.place.frame.filled.get() > 0 {
+                        call_each(ctx, world, "screenLost", removed);
+                    }
+                    let gone = on_top_in(&world.core.borrow(), removed);
+                    call_each(ctx, world, "topRemoved", &gone);
                     if has_customs {
                         // También los que solo cambian de sitio: salen y vuelven a entrar.
                         let gone = world.read(|d| customs_in(d, removed));
@@ -82,7 +132,7 @@ fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsi
                     }
                 }
                 watch_images(world, added);
-                note_hints(world, added);
+                note_hints(ctx, world, added);
                 if added.is_empty() || !world.read(|d| d.is_connected(*parent)) {
                     continue;
                 }
@@ -92,10 +142,11 @@ fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsi
                 });
                 super::frames::added(ctx, world, added);
                 super::media::added(ctx, world, added);
-                call_each(ctx, world, "customAdded", &customs);
+                // Los guiones se ejecutan al entrar. A los elementos de la página se les avisa al acabar, cuando ya está todo puesto.
                 for node in scripts {
                     script::inserted(ctx, node);
                 }
+                call_each(ctx, world, "customAdded", &customs);
             }
             Mutation::Attribute { element, name, old, .. } => {
                 if let Some(kind) = name.as_str().strip_prefix("on") {
@@ -120,6 +171,9 @@ fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsi
                 if matches!(name.as_str(), "src" | "autoplay" | "controls") {
                     super::media::attribute_changed(ctx, world, *element, name.as_str());
                 }
+                if matches!(name.as_str(), "content" | "http-equiv") {
+                    note_meta(ctx, world, *element);
+                }
                 if name.as_str() == "open" && world.read(|d| d.is_html(*element, &names::DETAILS)) {
                     let is_open = world.read(|d| d.attr(*element, &names::OPEN).is_some());
                     if is_open != old.is_some() {
@@ -137,6 +191,37 @@ fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsi
             }
             Mutation::Text { .. } | Mutation::Shadow { .. } => {}
         }
+    }
+    super::frames::give_blobs_later(ctx, world);
+}
+
+/// Cuenta a los rangos, los recorridos y la selección qué hijos han entrado y salido: de cada cambio, `[padre, los quitados, cuántos han entrado, el hermano
+/// de antes, el de después]`.
+fn tree_changed(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation]) {
+    let mut changes = Vec::new();
+    for mutation in mutations {
+        let Mutation::Children { parent, added, removed, previous, next } = mutation else { continue };
+        let parent = world.object(ctx, *parent).into();
+        let removed = removed.iter().map(|node| world.object(ctx, *node).into()).collect();
+        let removed = ctx.new_array(removed).into();
+        let (previous, next) = (world.object_or_null(ctx, *previous), world.object_or_null(ctx, *next));
+        let change = vec![parent, removed, (added.len() as f64).into(), previous, next];
+        changes.push(ctx.new_array(change).into());
+    }
+    if !changes.is_empty() {
+        let changes = ctx.new_array(changes).into();
+        world.run(ctx, |ctx| world.hook(ctx, "treeChanged", &[changes]));
+    }
+}
+
+/// Avisa a los rangos, los recorridos y la selección, si queda alguno, de lo que el registro de cambios no cuenta: qué trozo de un texto ha cambiado, o
+/// que se va a partir o a juntar.
+pub(super) fn follow(ctx: &mut Context, hook: &str, node: NodeId, rest: &[Value]) {
+    let world = world(ctx);
+    if world.core.borrow().is_followed {
+        let mut args = vec![world.object(ctx, node).into()];
+        args.extend_from_slice(rest);
+        world.run(ctx, |ctx| world.hook(ctx, hook, &args));
     }
 }
 
@@ -187,6 +272,7 @@ fn watch_images(world: &World, tops: &[NodeId]) {
 
 fn watch_image(world: &World, node: NodeId) {
     if world.read(|d| d.attr(node, &names::SRC).is_none() && d.attr(node, &names::SRCSET).is_none()) {
+        world.core.borrow_mut().note_stopped_image(node);
         return;
     }
     world.core.borrow_mut().image_state(node);
@@ -196,17 +282,42 @@ fn watch_image(world: &World, node: NodeId) {
     }
 }
 
-/// Los `<link>` que solo adelantan trabajo (`preload` y compañía). Aquí no se adelanta nada, pero hay páginas que esperan a que avisen para usar lo que
-/// nombran, y entonces se pide de verdad.
-fn note_hints(world: &World, tops: &[NodeId]) {
+/// Lo que hacen dos etiquetas de la cabecera al entrar. Los `<link>` que solo adelantan trabajo (`preload` y compañía) avisan: aquí no se adelanta nada, pero
+/// hay páginas que esperan a eso para usar lo que nombran, y entonces se pide de verdad. Y un `<meta>` puede decir que la página se va sola.
+fn note_hints(ctx: &mut Context, world: &Rc<World>, tops: &[NodeId]) {
     let is_hint = |k: &str| ["preload", "modulepreload", "prefetch"].iter().any(|h| k.eq_ignore_ascii_case(h));
+    let mut metas = Vec::new();
     let found: Vec<NodeId> = world.read(|d| {
-        let rel = |n: &NodeId| d.attr(*n, &names::REL).filter(|_| d.is_html(*n, &names::LINK) && d.is_connected(*n));
         let all = tops.iter().flat_map(|top| d.inclusive_descendants(*top));
-        all.filter(|n| rel(n).is_some_and(|rel| rel.split_ascii_whitespace().any(is_hint))).collect()
+        let all = all.filter(|n| {
+            // Casi ninguno es de estos.
+            let Some(element) = d.element(*n).filter(|e| !e.attrs().is_empty()) else { return false };
+            if element.is_html(&names::META) {
+                metas.push(*n);
+            }
+            if !element.is_html(&names::LINK) || !d.is_connected(*n) {
+                return false;
+            }
+            d.attr(*n, &names::REL).is_some_and(|rel| rel.split_ascii_whitespace().any(is_hint))
+        });
+        all.collect()
     });
-    let mut core = world.core.borrow_mut();
-    found.into_iter().for_each(|node| core.sheets.announce(node, true));
+    if !found.is_empty() {
+        let mut core = world.core.borrow_mut();
+        found.into_iter().for_each(|node| core.sheets.announce(node, true));
+    }
+    metas.into_iter().for_each(|node| note_meta(ctx, world, node));
+}
+
+/// Un `<meta>` que puede ser el que dice que la página se va sola.
+fn note_meta(ctx: &mut Context, world: &Rc<World>, node: NodeId) {
+    let text = world.read(|d| {
+        let kind = d.attr(node, &names::HTTP_EQUIV).filter(|_| d.is_html(node, &names::META) && d.is_in_page(node))?;
+        kind.eq_ignore_ascii_case("refresh").then(|| d.attr(node, &names::CONTENT).map(str::to_owned))?
+    });
+    if let Some(text) = text {
+        super::refresh::note(ctx, world, &text);
+    }
 }
 
 /// Avisa a los `<link>` y a los `<style>` de que lo suyo ya está, o de que no ha podido ser.
@@ -261,19 +372,41 @@ pub(super) fn upgrade_new(ctx: &mut Context, tops: &[NodeId]) {
     }
 }
 
+/// Un nodo y todo lo que cuelga de él, también dentro de los árboles de sombra: lo de una sombra va justo detrás de su anfitrión, antes que los hijos de este.
+fn deep(document: &Document, top: NodeId) -> impl Iterator<Item = NodeId> + '_ {
+    let mut trees = vec![document.inclusive_descendants(top)];
+    std::iter::from_fn(move || {
+        loop {
+            let Some(node) = trees.last_mut()?.next() else {
+                trees.pop();
+                continue;
+            };
+            trees.extend(document.shadow_root(node).map(|root| document.descendants(root)));
+            return Some(node);
+        }
+    })
+}
+
 /// Los elementos de la página que hay en unos árboles, también dentro de los de sombra.
 fn customs_in(document: &Document, tops: &[NodeId]) -> Vec<NodeId> {
-    let mut out = Vec::new();
-    let mut pending: Vec<NodeId> = tops.iter().rev().copied().collect();
-    while let Some(top) = pending.pop() {
-        for node in document.inclusive_descendants(top) {
-            if is_custom(document, node) {
-                out.push(node);
-            }
-            pending.extend(document.shadow_root(node));
-        }
-    }
-    out
+    tops.iter().flat_map(|top| deep(document, *top)).filter(|node| is_custom(document, *node)).collect()
+}
+
+/// Los que hay desde un nodo. Con `tag`, solo los que se llaman así; y si eso amplía a uno del navegador, los que además dicen `is`.
+pub(super) fn customs(document: &Document, top: NodeId, tag: Option<&str>, is: Option<&str>) -> Vec<NodeId> {
+    let Some(tag) = tag.map(Name::new) else { return customs_in(document, &[top]) };
+    let says = |node: NodeId| is.is_none_or(|is| document.get_attribute(node, "is") == Some(is));
+    deep(document, top).filter(|node| document.html_name(*node) == Some(&tag) && says(*node)).collect()
+}
+
+/// Lo que está por encima de la página y va dentro de unos árboles.
+fn on_top_in(core: &Core, tops: &[NodeId]) -> Vec<NodeId> {
+    let d = &core.document;
+    let is_inside = |node: &NodeId| {
+        let up = |n: &NodeId| d.parent(*n).or_else(|| d.host(*n));
+        std::iter::successors(Some(*node), up).any(|n| tops.contains(&n))
+    };
+    core.top_layer.iter().copied().filter(is_inside).collect()
 }
 
 fn scripts_in(document: &Document, tops: &[NodeId]) -> Vec<NodeId> {
@@ -332,18 +465,64 @@ fn notify(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation]) {
                         known.old_text |= interest.old_text;
                     }
                 }
+                let transients = observer.transients.borrow();
+                if !transients.is_empty() {
+                    let up = std::iter::successors(Some(target), |n| d.parent(*n));
+                    for (_, interest) in up.filter_map(|n| transients.get(&(here, n))).flatten() {
+                        if wants(interest, mutation) {
+                            let known = found.get_or_insert_with(Interest::default);
+                            known.old_attribute |= interest.old_attribute;
+                            known.old_text |= interest.old_text;
+                        }
+                    }
+                }
                 found
             });
             if let Some(interest) = interest
-                && let Ok(record) = record(ctx, world, mutation, target, &interest)
+                && let Ok(record) = note(ctx, world, mutation, target, &interest)
             {
                 observer.records.borrow_mut().push(record.into());
                 any = true;
+            }
+            if let Mutation::Children { parent, removed, .. } = mutation {
+                any |= world.read(|d| observer.keep_watching(d, here, *parent, removed));
             }
         }
     }
     if any {
         schedule(ctx, world);
+    }
+}
+
+impl Observer {
+    /// Acaban de quitar unos hijos de `parent`: los que miraban todo lo que hubiera por debajo los siguen mirando. Devuelve si hay alguno.
+    fn keep_watching(&self, d: &Document, realm: u32, parent: NodeId, removed: &[NodeId]) -> bool {
+        if removed.is_empty() {
+            return false;
+        }
+        let mut found = Vec::new();
+        for (own, node, interest) in self.targets.borrow().iter() {
+            if *own == realm && interest.subtree && d.contains(*node, parent) {
+                found.push((*node, interest.clone()));
+            }
+        }
+        let mut transients = self.transients.borrow_mut();
+        if !transients.is_empty() {
+            let up = std::iter::successors(Some(parent), |n| d.parent(*n));
+            found.extend(up.filter_map(|n| transients.get(&(realm, n))).flatten().cloned());
+        }
+        if found.is_empty() {
+            return false;
+        }
+        for node in removed {
+            let list = transients.entry((realm, *node)).or_default();
+            for entry in &found {
+                if !list.contains(entry) {
+                    list.push(entry.clone());
+                }
+            }
+        }
+        true
     }
 }
 
@@ -358,17 +537,13 @@ fn wants(interest: &Interest, mutation: &Mutation) -> bool {
     }
 }
 
-fn record(
+fn note(
     ctx: &mut Context,
     world: &Rc<World>,
     mutation: &Mutation,
     target: NodeId,
     interest: &Interest,
 ) -> JsResult<Object> {
-    let record = ctx.new_object();
-    if let Some(proto) = world.prototype("MutationRecord") {
-        record.set_prototype(ctx, Some(proto))?;
-    }
     let (mut added, mut removed): (&[NodeId], &[NodeId]) = (&[], &[]);
     let (mut previous, mut next, mut name, mut namespace, mut old) =
         (Value::Null, Value::Null, Value::Null, Value::Null, Value::Null);
@@ -393,20 +568,11 @@ fn record(
         }
         Mutation::Shadow { .. } => "childList",
     };
-    let list =
-        |ctx: &mut Context, nodes: &[NodeId]| super::list::node_list(ctx, super::list::Source::Fixed(nodes.to_vec()));
-    let (added, removed) = (list(ctx, added), list(ctx, removed));
+    let [added, removed] = [added, removed].map(|nodes| super::list::fixed_list(ctx, nodes.to_vec()));
     let target = world.object(ctx, target);
-    record.create_data_property(ctx, "type", kind)?;
-    record.create_data_property(ctx, "target", target)?;
-    record.create_data_property(ctx, "addedNodes", added)?;
-    record.create_data_property(ctx, "removedNodes", removed)?;
-    record.create_data_property(ctx, "previousSibling", previous)?;
-    record.create_data_property(ctx, "nextSibling", next)?;
-    record.create_data_property(ctx, "attributeName", name)?;
-    record.create_data_property(ctx, "attributeNamespace", namespace)?;
-    record.create_data_property(ctx, "oldValue", old)?;
-    Ok(record)
+    let values = [kind.into(), target.into(), added, removed, previous, next, name, namespace, old];
+    let prototype = world.prototype("MutationRecord").unwrap_or_else(|| ctx.new_object());
+    Ok(record(ctx, &prototype, Secret::new("MutationRecord", values)))
 }
 
 /// Deja para el final de lo que hay en marcha la entrega de lo apuntado.
@@ -421,6 +587,7 @@ fn schedule(ctx: &mut Context, world: &Rc<World>) {
         for object in observers {
             let Some(observer) = object.data::<Observer>() else { continue };
             let records = observer.records.take();
+            observer.transients.borrow_mut().clear();
             if records.is_empty() {
                 continue;
             }
@@ -487,6 +654,11 @@ fn observe(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     targets.retain(|(realm, known, _)| (*realm, *known) != (here, node));
     targets.push((here, node, interest));
     drop(targets);
+    // Lo que seguía mirando por lo que antes se quería de este nodo, ya no.
+    observer.transients.borrow_mut().retain(|_, list| {
+        list.retain(|(source, _)| *source != node);
+        !list.is_empty()
+    });
     let object = this.to_object(ctx)?;
     let mut observers = world.observers.borrow_mut();
     if !observers.iter().any(|o| o.ptr_eq(&object)) {
@@ -499,13 +671,19 @@ pub(super) fn define(ctx: &mut Context) {
     let class = ctx
         .class::<Observer>("MutationObserver", 1, |ctx, _, args| {
             let callback = ctx.callable(args.arg(0))?;
-            let observer = Observer { callback, targets: RefCell::default(), records: RefCell::default() };
+            let observer = Observer {
+                callback,
+                targets: RefCell::default(),
+                records: RefCell::default(),
+                transients: RefCell::default(),
+            };
             ctx.construct_instance(observer).map(Value::from)
         })
         .method("observe", 1, observe)
         .method("disconnect", 0, |ctx, this, _| {
             let observer = ctx.receiver::<Observer>(this)?;
             observer.targets.borrow_mut().clear();
+            observer.transients.borrow_mut().clear();
             let records = observer.records.take();
             let object = this.to_object(ctx)?;
             world(ctx).observers.borrow_mut().retain(|o| !o.ptr_eq(&object));

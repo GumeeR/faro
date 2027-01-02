@@ -26,6 +26,7 @@ use faro_dom::{Document, Mutation, Name, Namespace, NodeId, NodeKind, names};
 use faro_font::FontContext;
 use faro_style::Damage;
 
+use crate::anchored::{self, Around};
 use crate::engine::{Engine, Memo};
 use crate::inline::TextMemory;
 use crate::input::{ContentSource, StyleSource};
@@ -207,13 +208,30 @@ pub fn layout_changes(
     if !work.fix(tree, changes) {
         return false;
     }
-    if work.is_moved {
+    let around = Around { document, styles, content };
+    if work.is_moved || anchored::has_any(tree) {
         let whole = std::mem::replace(tree, LayoutTree::nothing());
-        *tree = Engine::along(whole, document, fonts, work.memory).run();
+        let engine = Engine::along(whole, document, fonts, work.memory);
+        *tree = if work.is_moved { engine.run(around) } else { engine.settle_anchored(around) };
     }
     overflow::finish_stale(tree);
     tree.renew();
     true
+}
+
+/// Vuelve a colocar solo las cajas ancladas: su ancla se ha movido sin que se maquete nada, como al desplazar algo.
+pub fn layout_anchored(
+    tree: &mut LayoutTree,
+    document: &Document,
+    styles: &dyn StyleSource,
+    content: &dyn ContentSource,
+    fonts: &FontContext,
+    memory: &mut TextMemory,
+) {
+    let whole = std::mem::replace(tree, LayoutTree::nothing());
+    let engine = Engine::along(whole, document, fonts, memory);
+    *tree = engine.settle_anchored(Around { document, styles, content });
+    tree.renew();
 }
 
 struct Work<'a> {

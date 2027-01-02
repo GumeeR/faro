@@ -58,6 +58,10 @@ impl Window {
     pub fn stop_composing(&self) {}
     pub fn start_drag(&self) {}
     pub fn toggle_zoom(&self) {}
+    pub fn set_full_screen(&self, _is_full: bool) {}
+    pub fn is_full_screen(&self) -> bool {
+        false
+    }
     pub fn close(&self) {}
     pub fn waker(&self) -> Waker {
         Waker(())
@@ -87,6 +91,13 @@ pub fn set_clipboard_text(_text: &str) {}
 /// Siempre claro.
 pub fn system_is_dark() -> bool {
     false
+}
+
+/// El de la variable `LANG`, como `es-CO`.
+pub fn system_language() -> String {
+    let text = std::env::var("LANG").unwrap_or_default();
+    let tag = text.split(['.', '@']).next().unwrap_or_default();
+    if tag == "C" || tag == "POSIX" { String::new() } else { tag.replace('_', "-") }
 }
 
 /// No hace nada.
@@ -126,6 +137,16 @@ pub use std::alloc::System as Memory;
 /// Solo hace `work`.
 pub fn with_own_memory<T>(work: impl FnOnce() -> T) -> T {
     work()
+}
+
+/// No hace nada.
+pub fn mark_short_lived(_is_short: bool) -> bool {
+    false
+}
+
+/// Aquí no se aparta nada.
+pub fn short_lived_sheets() -> usize {
+    0
 }
 
 /// Una superficie en memoria corriente.

@@ -4,7 +4,7 @@ use faro_base::Point;
 use faro_dom::{Document, NodeId, names};
 use faro_js::{Args, Context, JsResult, NativeFn, Value};
 use faro_media::{Codec, SECOND, Time};
-use faro_paint::MediaPart;
+use faro_paint::{MediaBar, MediaPart};
 use faro_url::Url;
 
 use super::as_node;
@@ -242,6 +242,11 @@ pub(super) const MEDIA: &[(&str, NativeFn)] = &[
         let list = match done {
             None => return Ok(Value::Null),
             Some(Ok(done)) => {
+                if done.has_header
+                    && let Some(node) = as_node(ctx, args.arg(0))
+                {
+                    world(ctx).core.borrow_mut().learn_media_size(node);
+                }
                 let duration = done.duration.map_or(Value::Null, |duration| seconds(duration).into());
                 vec![
                     Value::Null,
@@ -363,11 +368,14 @@ pub(super) const MEDIA: &[(&str, NativeFn)] = &[
         Ok(ctx.new_array(list).into())
     }),
     ("mediaBar", |ctx, _, args| {
-        // (elemento, se ven los controles, parado, sin sonido, volumen)
-        let bar = (args.arg(1).to_boolean(), args.arg(2).to_boolean(), args.arg(3).to_boolean());
+        // (elemento, se ven los controles, parado, sin sonido, volumen, a pantalla completa o nada si no lleva el botón)
+        let (is_shown, is_paused, is_muted) =
+            (args.arg(1).to_boolean(), args.arg(2).to_boolean(), args.arg(3).to_boolean());
         let volume = args.arg(4).to_number(ctx)? as f32;
+        let screen = Some(args.arg(5)).filter(|is_full| !is_full.is_nullish()).map(Value::to_boolean);
+        let bar = is_shown.then(|| MediaBar { is_paused, is_muted, volume, screen, ..MediaBar::default() });
         if let Some(node) = as_node(ctx, args.arg(0)) {
-            world(ctx).core.borrow_mut().set_media_bar(node, bar.0, bar.1, bar.2, volume);
+            world(ctx).core.borrow_mut().set_media_bar(node, bar);
         }
         Ok(Value::Undefined)
     }),
@@ -392,6 +400,7 @@ pub(super) const MEDIA: &[(&str, NativeFn)] = &[
                     MediaPart::Timeline => "timeline",
                     MediaPart::Mute => "mute",
                     MediaPart::Volume => "volume",
+                    MediaPart::Screen => "screen",
                 };
                 ctx.new_array(vec![name.into(), f64::from(along).into()]).into()
             }
@@ -428,4 +437,14 @@ pub(super) const MEDIA: &[(&str, NativeFn)] = &[
 pub(crate) struct Media {
     pub player: Player,
     pub url: Url,
+    /// Lo que va a medir el vídeo según su cabecera, desde que se le ha contado a la página.
+    pub expected: Option<(u32, u32)>,
+}
+
+impl Media {
+    /// Lo que mide el vídeo, si la página ya lo sabe. El reproductor lo averigua antes, en su hilo, y si se le preguntara a él podría cambiar a mitad de
+    /// colocarla.
+    pub fn size(&self) -> Option<(u32, u32)> {
+        self.player.size.or(self.expected).filter(|(width, height)| *width > 0 && *height > 0)
+    }
 }

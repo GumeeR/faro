@@ -5,8 +5,9 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use faro_base::{Point, Rect, Size};
+use faro_base::{Affine, Point, Rect, Size};
 use faro_gfx::Surface;
+use faro_layout::Sight;
 use faro_paint::{DisplayList, Film, Picture, Roll};
 
 use super::{Frame, Living, Tree};
@@ -268,8 +269,39 @@ impl Tree {
         })
     }
 
+    /// Lo que se ve de verdad de algo que está en `rect` de la ventana de un marco y dejan ver las cajas de su documento: falta lo que tapen los marcos en los
+    /// que está y lo que quede fuera de `port`, que es de la pestaña. En las coordenadas de su marco.
+    pub fn sight(&self, frame: &Rc<Frame>, sight: Sight, port: &Rect) -> Sight {
+        if sight == Sight::Outside {
+            return sight;
+        }
+        let (mut sight, mut ways) = (sight, Vec::new());
+        let chain = self.lineage(frame);
+        for pair in chain.windows(2) {
+            let (child, outer) = (&pair[0], &pair[1]);
+            let living = |frame: &Rc<Frame>| frame.living.borrow().clone();
+            let (Some(inside), Some(outside), Some(owner)) = (living(child), living(outer), child.owner.get()) else {
+                return Sight::Hidden;
+            };
+            let window = inside.world.core.borrow().window();
+            let (Sight::Seen(part), Some(way)) = (sight.through(&window), self.way_out(child)) else {
+                return Sight::Hidden;
+            };
+            sight = outside.world.core.borrow_mut().sight(owner, way.apply_rect(&part), true, None);
+            ways.push(way);
+        }
+        let Sight::Seen(part) = sight.through(port) else { return Sight::Hidden };
+        let back = ways.iter().rev().try_fold(part, |part, way| Some(way.invert()?.apply_rect(&part)));
+        back.map_or(Sight::Hidden, Sight::Seen)
+    }
+
     /// Un rectángulo de un marco, visto desde el que lo contiene.
     fn outside(&self, child: &Rc<Frame>, rect: Rect) -> Option<Rect> {
+        self.way_out(child).map(|way| way.apply_rect(&rect))
+    }
+
+    /// De las coordenadas de la ventana de un marco a las del que lo contiene. Si está girado, a lo que ocupa.
+    fn way_out(&self, child: &Rc<Frame>) -> Option<Affine> {
         let outer = self.parent(child)?.living.borrow().clone()?;
         let owner = child.owner.get()?;
         let mut core = outer.world.core.borrow_mut();
@@ -279,7 +311,7 @@ impl Tree {
             let place = view.tree.to_viewport(id, inner, &core.scroll).first().copied()?;
             let size = inner.size().to_f32();
             let (sx, sy) = (place.width / size.width.max(1.0), place.height / size.height.max(1.0));
-            Some(Rect::new(place.x + rect.x * sx, place.y + rect.y * sy, rect.width * sx, rect.height * sy))
+            Some(Affine { a: sx, b: 0.0, c: 0.0, d: sy, e: place.x, f: place.y })
         })
         .flatten()
     }

@@ -1,0 +1,44 @@
+<!DOCTYPE html><meta charset=utf-8>
+<!-- Imágenes de direcciones `blob:`: cuándo se resuelven, y qué pasa si la página las libera. -->
+<script src="../registro.js"></script>
+<body>
+<script>
+// Un BMP de ese tamaño, de un color.
+const bmp = (ancho, alto) => {
+  const fila = Math.ceil(ancho * 3 / 4) * 4, b = new DataView(new ArrayBuffer(54 + fila * alto));
+  b.setUint16(0, 0x424d); b.setUint32(2, b.byteLength, true); b.setUint32(10, 54, true); b.setUint32(14, 40, true);
+  b.setInt32(18, ancho, true); b.setInt32(22, alto, true); b.setUint16(26, 1, true); b.setUint16(28, 24, true);
+  return b.buffer;
+};
+const direccion = (ancho, alto, type = 'image/bmp') => URL.createObjectURL(new Blob([bmp(ancho, alto)], { type }));
+const acaba = (i) => new Promise((ok) => { i.onload = () => ok('load'); i.onerror = () => ok('error'); });
+const di = async (i) => { const como = await acaba(i); log(como, i.complete, i.naturalWidth, i.naturalHeight); };
+const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+prueba('suelta', async () => { const i = new Image(); i.src = direccion(7, 5); log(i.complete, i.naturalWidth); await di(i); });
+prueba('en la página', async () => { const i = new Image(); document.body.append(i); i.src = direccion(8, 6); await di(i); log(i.width, i.height); i.remove(); });
+prueba('liberada en la misma función', async () => { const i = new Image(), u = direccion(7, 5); i.src = u; URL.revokeObjectURL(u); await di(i); });
+prueba('liberada en la microtarea siguiente', async () => { const i = new Image(), u = direccion(7, 5); i.src = u; await null; URL.revokeObjectURL(u); await di(i); });
+prueba('liberada en la tarea siguiente', async () => { const i = new Image(), u = direccion(7, 5); i.src = u; const fin = di(i); setTimeout(() => URL.revokeObjectURL(u)); await fin; });
+prueba('liberada al llegar', async () => { const i = new Image(), u = direccion(7, 5); i.src = u; await di(i); URL.revokeObjectURL(u); await pausa(20); log(i.complete, i.naturalWidth); });
+prueba('liberada antes de ponerla', async () => { const i = new Image(), u = direccion(7, 5); URL.revokeObjectURL(u); i.src = u; await di(i); });
+prueba('con HTML y liberada enseguida', async () => { const d = document.createElement('div'), u = direccion(7, 5); d.innerHTML = `<img src="${u}">`; URL.revokeObjectURL(u); await di(d.firstChild); });
+prueba('otra con la misma, a la vez', async () => { const a = new Image(), b = new Image(), u = direccion(7, 5); a.src = b.src = u; await Promise.all([di(a), di(b)]); });
+prueba('con fragmento', async () => { const i = new Image(); i.src = direccion(7, 5) + '#algo'; await di(i); });
+prueba('en srcset', async () => { const i = new Image(); i.srcset = direccion(14, 10) + ' 2x'; await di(i); });
+prueba('sin tipo', async () => { const i = new Image(); i.src = direccion(7, 5, ''); await di(i); });
+prueba('con un tipo que no es', async () => { const i = new Image(); i.src = direccion(7, 5, 'text/html'); await di(i); });
+prueba('un SVG', async () => { const i = new Image(); i.src = URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="9" height="4"/>'], { type: 'image/svg+xml' })); await di(i); });
+prueba('un SVG sin tipo', async () => { const i = new Image(); i.src = URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="9" height="4"/>'])); await di(i); });
+prueba('lo que no es una imagen', async () => { const i = new Image(); i.src = URL.createObjectURL(new Blob(['hola'], { type: 'image/png' })); await di(i); });
+prueba('vacía', async () => { const i = new Image(); i.src = URL.createObjectURL(new Blob([], { type: 'image/png' })); await di(i); });
+prueba('decode', async () => { const i = new Image(), u = direccion(7, 5); i.src = u; await i.decode(); URL.revokeObjectURL(u); log(i.complete, i.naturalWidth); });
+prueba('decode de una que no está', async () => { const i = new Image(); i.src = 'blob:null/no-hay'; log(await i.decode().then(() => 'vale', (e) => e.name)); });
+prueba('lo que sale de un lienzo', async () => { const c = document.createElement('canvas'); c.width = 12; c.height = 3; const b = await new Promise((ok) => c.toBlob(ok)), i = new Image(); i.src = URL.createObjectURL(b); await di(i); });
+prueba('createImageBitmap', async () => { const b = await createImageBitmap(new Blob([bmp(7, 5)], { type: 'image/bmp' })); log(b.width, b.height); log(await createImageBitmap(new Blob(['hola'])).then(() => 'vale', (e) => e.name)); });
+prueba('los píxeles', async () => {
+  const c = document.createElement('canvas'); c.width = c.height = 2; const g = c.getContext('2d'); g.fillStyle = 'rgb(10, 200, 30)'; g.fillRect(0, 0, 2, 2);
+  const i = new Image(); i.src = URL.createObjectURL(await new Promise((ok) => c.toBlob(ok))); await di(i);
+  const d = document.createElement('canvas').getContext('2d'); d.drawImage(i, 0, 0); log([...d.getImageData(1, 1, 1, 1).data]);
+});
+</script>

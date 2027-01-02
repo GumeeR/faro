@@ -1,6 +1,8 @@
 // Media Source Extensions: la página trae el vídeo por trozos y decide de qué calidad es cada uno. Es lo que usan casi todas las webs de vídeo.
 const G = globalThis, { expose } = faro;
 const inside = Symbol('dentro'), sources = new Map();
+/** Lo que usan de una fuente sus trozos y el elemento que la lleva. */
+const within = (source) => faro.need(source, 'MediaSource');
 const no = (name, text) => faro.fail(name, text);
 
 class SourceBufferList extends EventTarget {
@@ -13,17 +15,19 @@ class SourceBufferList extends EventTarget {
 }
 faro.handlers(SourceBufferList.prototype, ['addsourcebuffer', 'removesourcebuffer']);
 
+/** Si un trozo ya ha dicho de qué es el vídeo. */
+let isReady;
 class SourceBuffer extends EventTarget {
-  #media; #id; #updating = false; #offset = 0; #from = 0; #to = Infinity; #mode = 'segments'; #turn = 0; hasHeader = false;
+  #media; #id; #updating = false; #offset = 0; #from = 0; #to = Infinity; #mode = 'segments'; #turn = 0; #hasHeader = false;
+  static { isReady = (b) => b.#hasHeader; }
   constructor(key, media, id) {
     if (key !== inside) throw new TypeError('Illegal constructor');
     super(); this.#media = media; this.#id = id;
-    Object.defineProperty(this, 'hasHeader', { value: false, writable: true, enumerable: false });
   }
   #check(what, isFree = true) {
-    if (this.#id === null || !this.#media[inside].element) no('InvalidStateError', `Failed to ${what} on 'SourceBuffer': This SourceBuffer has been removed from the parent media source.`);
+    if (this.#id === null || !within(this.#media).element) no('InvalidStateError', `Failed to ${what} on 'SourceBuffer': This SourceBuffer has been removed from the parent media source.`);
     if (isFree && this.#updating) no('InvalidStateError', `Failed to ${what} on 'SourceBuffer': This SourceBuffer is still processing an 'appendBuffer' or 'remove' operation.`);
-    return this.#media[inside];
+    return within(this.#media);
   }
   get updating() { return this.#updating; }
   get mode() { return this.#mode; }
@@ -58,7 +62,7 @@ class SourceBuffer extends EventTarget {
       if (!done || done[0] !== null) { this.#updating = false; m.finish('decode', done?.[0] ?? ''); return false; }
       const [, hasHeader, duration, end, offset] = done;
       if (this.#mode === 'sequence') this.#offset = offset;
-      if (hasHeader) { this.hasHeader = true; m.header(duration); }
+      if (hasHeader) { this.#hasHeader = true; m.header(duration); }
       m.reach(end);
       return true;
     });
@@ -66,7 +70,7 @@ class SourceBuffer extends EventTarget {
   abort() {
     if (this.#id === null) this.#check("execute 'abort'", false);
     if (this.#media.readyState !== 'open') no('InvalidStateError', "Failed to execute 'abort' on 'SourceBuffer': The parent media source's readyState is not 'open'.");
-    const { element } = this.#media[inside];
+    const { element } = within(this.#media);
     if (this.#updating) { this.#turn++; this.#updating = false; faro.queueTask(() => { faro.fire(this, 'abort'); faro.fire(this, 'updateend'); }); }
     faro.feedChange(element, this.#id, 'abort'); this.#from = 0; this.#to = Infinity;
   }
@@ -94,13 +98,13 @@ class MediaSource extends EventTarget {
   constructor() {
     super();
     const own = this;
-    Object.defineProperty(this, inside, { enumerable: false, value: {
+    faro.store(this, 'MediaSource', {
       element: null,
       /** Seguir metiendo cosas después de `endOfStream()` vuelve a abrirla. */
       reopen() { if (own.#state === 'ended') { own.#state = 'open'; own.#tell(); faro.queueTask(() => faro.fire(own, 'sourceopen')); } },
       header(duration) {
         if (Number.isNaN(own.#duration)) { own.#duration = duration ?? Infinity; own.#link.duration(); }
-        const used = own.#all.filter((b) => b.hasHeader), old = own.#used.length;
+        const used = own.#all.filter(isReady), old = own.#used.length;
         if (used.length !== old) { own.#used.splice(0, old, ...used); own.#active[inside](old); faro.fire(own.#active, 'addsourcebuffer'); }
         const isFirst = !own.#isReady && used.length === own.#all.length;
         if (isFirst) own.#isReady = true;
@@ -109,17 +113,17 @@ class MediaSource extends EventTarget {
       },
       reach(end) { if (end > own.#duration) { own.#duration = end; own.#tell(); own.#link.duration(); } },
       finish(why, text) { own.#finish(why, text); },
-    } });
+    });
   }
-  #tell() { faro.feedState(this[inside].element, this.#duration, this.#state === 'ended', this.#isReady); }
+  #tell() { faro.feedState(within(this).element, this.#duration, this.#state === 'ended', this.#isReady); }
   canAttach() { return this.#state === 'closed'; }
   attach(element, link) {
-    this[inside].element = element; this.#link = link;
-    faro.queueTask(() => { if (this[inside].element === element) { this.#state = 'open'; faro.fire(this, 'sourceopen'); } });
+    within(this).element = element; this.#link = link;
+    faro.queueTask(() => { if (within(this).element === element) { this.#state = 'open'; faro.fire(this, 'sourceopen'); } });
   }
   detach() {
     const old = this.#all.length, used = this.#used.length;
-    this[inside].element = null; this.#state = 'closed'; this.#duration = NaN; this.#isReady = false;
+    within(this).element = null; this.#state = 'closed'; this.#duration = NaN; this.#isReady = false;
     for (const b of this.#all.splice(0)) b[inside]();
     this.#used.splice(0); this.#list[inside](old); this.#active[inside](used);
     faro.queueTask(() => faro.fire(this, 'sourceclose'));
@@ -142,7 +146,7 @@ class MediaSource extends EventTarget {
     if (!MediaSource.isTypeSupported(type)) no('NotSupportedError', `Failed to execute 'addSourceBuffer' on 'MediaSource': The type provided ('${type}') is unsupported.`);
     if (this.#state !== 'open') no('InvalidStateError', "Failed to execute 'addSourceBuffer' on 'MediaSource': The MediaSource's readyState is not 'open'.");
     if (this.#isReady || this.#all.length >= 2) no('QuotaExceededError', "Failed to execute 'addSourceBuffer' on 'MediaSource': This MediaSource has reached the limit of SourceBuffer objects it can handle. No additional SourceBuffer objects may be added.");
-    const b = new SourceBuffer(inside, this, faro.feedAdd(this[inside].element));
+    const b = new SourceBuffer(inside, this, faro.feedAdd(within(this).element));
     this.#all.push(b); this.#list[inside](0); faro.queueTask(() => faro.fire(this.#list, 'addsourcebuffer'));
     return b;
   }

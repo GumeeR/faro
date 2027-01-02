@@ -24,7 +24,7 @@ struct Natural {
 impl Natural {
     /// Las medidas naturales, con la proporción que mande: la propia, salvo que `aspect-ratio` diga otra sin `auto`.
     fn new(size: NaturalSize, style: &ComputedStyle, insets: Sides<Lu>) -> Natural {
-        let own = size.ratio.filter(|r| r.is_finite() && *r > 0.0).map(|value| Ratio { value, border_box: false });
+        let own = size.ratio.and_then(|ratio| Ratio::new(ratio, false));
         let specified = Ratio::of(style).filter(|_| own.is_none() || !style.aspect_ratio().auto);
         let width = size.width.map(Lu::from_f32);
         // La altura natural no pinta nada si la proporción es otra.
@@ -200,6 +200,12 @@ pub(crate) fn baselines(engine: &Engine<'_>, id: BoxId, height: Lu, edges: &Edge
     let at = match &engine.tree[id].kind {
         BoxKind::Marker(_) => Lu::px(inline::font_metrics(engine.fonts, &engine.tree[id].style).ascent.round()),
         BoxKind::Replaced(replaced) => match replaced.kind {
+            // La casilla que dibuja la página se apoya como una caja cualquiera.
+            ReplacedKind::Checkbox | ReplacedKind::Radio
+                if *engine.tree[id].style.appearance() == faro_css::values::Appearance::None =>
+            {
+                return Baselines::default();
+            }
             ReplacedKind::Checkbox | ReplacedKind::Radio | ReplacedKind::Range => height,
             // La muestra de color deja cuatro píxeles por arriba y por abajo.
             ReplacedKind::ColorWell => (height - edges.insets().bottom - Lu::px(4)).non_negative(),
@@ -270,8 +276,8 @@ mod tests {
 
     #[test]
     fn un_svg_que_solo_tiene_proporcion_llena_el_ancho() {
-        let two = Ratio { value: 2.0, border_box: false };
-        let natural = Natural { width: None, height: None, ratio: Some(two), insets: Sides::default() };
+        let two = Ratio::new(Size::new(2.0, 1.0), false);
+        let natural = Natural { width: None, height: None, ratio: two, insets: Sides::default() };
         assert_eq!(free_size(&natural, DEFAULT, Some(Lu::px(800))), px(800, 400));
         assert_eq!(free_size(&natural, DEFAULT, None), px(0, 0), "sin ancho que llenar, nada");
         let nothing = Natural { width: None, height: None, ratio: None, insets: Sides::default() };

@@ -182,3 +182,58 @@ fn los_em_siguen_a_la_letra_que_se_anima() {
     scene.step(Some(0.5));
     assert_eq!(scene.get(scene.hand.node, "width"), "20px");
 }
+
+/// A quién se vuelve a mirar cuando cambia un atributo de ese párrafo, por su puesto: 100 es el hijo, 101 la raíz y 102 `<body>`.
+fn touched(css: &str, attribute: &str, paragraph: usize) -> Vec<usize> {
+    let mut scene = Scene::new(css);
+    let body = scene.document.body(scene.document.root()).expect("hay uno");
+    let mut all: Vec<NodeId> = scene.document.children(body).collect();
+    all.extend([scene.child, scene.document.parent(body).expect("está en la raíz"), body]);
+    scene.document.set_attribute(all[paragraph], attribute, "x").unwrap();
+    let changes = scene.document.take_mutations();
+    scene.styles.note(&scene.document, &changes);
+    scene.update();
+    let place = |(node, _): &(NodeId, Cause)| all.iter().position(|id| id == node).expect("es de la página");
+    scene.hand.asked.iter().map(place).collect()
+}
+
+#[test]
+fn el_borde_de_un_ambito_no_obliga_a_mirar_toda_la_pagina() {
+    let css = "@scope ([a], [b] + p) to ([c]) { b { color: red } }";
+    assert_eq!(touched(css, "a", 50), [50, 100]);
+    assert_eq!(touched(css, "c", 50), [50, 100]);
+    assert_eq!(touched(css, "a", 7), [7]);
+    assert_eq!(touched(css, "b", 49), (49..=50).chain([100]).chain(51..100).collect::<Vec<_>>());
+}
+
+#[test]
+fn contar_unos_cuantos_hermanos_solo_les_toca_a_ellos() {
+    let css = "p:nth-child(2 of :not([a])) { color: red }";
+    assert_eq!(touched(css, "a", 50), (0..100).collect::<Vec<_>>());
+    assert_eq!(touched(css, "a", 100), [100]);
+    let inside = "p:nth-child(2 of :not([a])) b { color: red }";
+    assert_eq!(touched(inside, "a", 3), (0..=50).chain([100]).chain(51..100).collect::<Vec<_>>());
+}
+
+/// Lo que no se encuentra con un `@starting-style` es como si no lo hubiera; lo que sí, parte de ahí.
+#[test]
+fn el_estilo_de_partida_solo_cambia_si_alguna_regla_habla_de_el() {
+    struct Starts(Vec<(NodeId, String)>);
+    impl Mover for Starts {
+        fn settle(&mut self, moment: &Moment<'_>) -> Option<Imposed> {
+            let style = moment.starting_style().expect("hay un `@starting-style`");
+            self.0.push((moment.node, style.resolved_value("width", None)));
+            None
+        }
+    }
+    let css = "p { width: 9px } b { width: 7px } .n { width: 5px } @starting-style { .n { width: 1px } p::before { width: 2px } }";
+    let mut scene = Scene::new(css);
+    let (node, child) = (scene.hand.node, scene.child);
+    scene.document.set_attr(node, "class", "n");
+    let changes = scene.document.take_mutations();
+    scene.styles.note(&scene.document, &changes);
+    scene.styles.invalidate_node(&scene.document, child);
+    let mut starts = Starts(Vec::new());
+    scene.styles.update_moving(&scene.document, &Nobody, &mut starts);
+    assert_eq!(starts.0, [(node, "1px".to_owned()), (child, "7px".to_owned())]);
+}

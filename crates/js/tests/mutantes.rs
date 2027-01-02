@@ -129,7 +129,7 @@ impl Host for Impatient {
     }
 
     fn should_stop(&self, ctx: &mut Context) -> bool {
-        ctx.collect_recent_garbage();
+        ctx.collect_new_garbage();
         self.checks.set(self.checks.get() + 1);
         self.checks.get() > 8000 || self.start.elapsed() > Duration::from_secs(1)
     }

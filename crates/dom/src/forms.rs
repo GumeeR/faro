@@ -42,7 +42,7 @@ fn is_one_of(element: &Element, known: &[Name]) -> bool {
 }
 
 /// «Listed elements»: los que salen en `form.elements` y admiten el atributo `form`.
-fn is_listed(element: &Element) -> bool {
+pub(crate) fn is_listed(element: &Element) -> bool {
     is_one_of(
         element,
         &[names::BUTTON, names::FIELDSET, names::INPUT, names::OBJECT, names::OUTPUT, names::SELECT, names::TEXTAREA],

@@ -12,6 +12,8 @@ pub enum ErrorKind {
     UnsupportedScheme,
     /// Una regla de seguridad lo impide: puerto reservado, contenido mixto, una página de internet que pide un archivo local…
     Blocked,
+    /// No ha salido porque no lo ha dejado pasar el [`Gate`](crate::Gate).
+    Filtered,
     /// CORS no permite que esta página lea la respuesta.
     Cors,
     /// No existe un servidor con ese nombre.
@@ -75,6 +77,10 @@ impl Error {
 
     pub(crate) fn cancelled() -> Error {
         Error::new(ErrorKind::Cancelled, "la petición se ha cancelado")
+    }
+
+    pub(crate) fn filtered() -> Error {
+        Error::new(ErrorKind::Filtered, "el bloqueador de anuncios no ha dejado que salga")
     }
 
     pub(crate) fn closed() -> Error {

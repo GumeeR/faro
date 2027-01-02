@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script><script src="marcas.js"></script>
+<body>
+<script>
+const arbol = () => caja('<p id=a>uno</p><p id=b>dos<i id=c>tres</i></p><p id=d>cuatro</p>', 'raiz');
+const todos = (raiz) => [raiz, ...raiz.querySelectorAll('*')];
+const textos = (n, out = [n]) => { for (const h of n.childNodes) { out.push(h); textos(h, out); } return out; };
+// Un recorrido parado en cada nodo del árbol, mirando antes o después de él.
+const parados = (raiz) => textos(raiz).flatMap((destino) => [false, true].map((antes) => {
+  const it = document.createNodeIterator(raiz);
+  let n;
+  while ((n = it.nextNode()) && n !== destino);
+  if (antes) it.previousNode();
+  return [`${nombre(destino)} ${antes ? 'antes' : 'después'}`, it];
+}));
+const caso = (titulo, hacer) => prueba(titulo, () => {
+  const d = arbol(), recorridos = parados(d);
+  hacer(d);
+  for (const [k, it] of recorridos) log(k, '→', nombre(it.referenceNode), it.pointerBeforeReferenceNode);
+  d.remove();
+});
+
+caso('se quita el primero', (d) => d.firstChild.remove());
+caso('se quita el del medio', (d) => d.childNodes[1].remove());
+caso('se quita el último', (d) => d.lastChild.remove());
+caso('se vacía', (d) => d.replaceChildren());
+caso('innerHTML', (d) => { d.innerHTML = '<u id=u></u>'; });
+caso('se mueve al final', (d) => d.append(d.firstChild));
+caso('se quita la raíz', (d) => d.remove());
+caso('normalize', (d) => { d.firstChild.append('x', 'y'); d.normalize(); });
+
+prueba('después de quitar, sigue por donde iba', () => {
+  const d = arbol(), it = document.createNodeIterator(d, NodeFilter.SHOW_ELEMENT), vistos = [];
+  let n;
+  while ((n = it.nextNode())) { vistos.push(nombre(n)); if (n.id === 'b' || n.id === 'a') n.remove(); }
+  log(vistos.join(' '), '|', nombre(it.referenceNode));
+  d.remove();
+});
+</script>

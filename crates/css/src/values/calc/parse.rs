@@ -1,8 +1,11 @@
 //! Del texto al árbol, comprobando que las unidades cuadran.
 
+use std::sync::Arc;
+
 use super::functions::{MathFunction, RoundingStrategy};
 use super::{CalcType, Keyword, Node};
 use crate::syntax::{Parser, Token};
+use crate::values::anchor::{AnchorFunction, AnchorUse};
 use crate::values::units::{Quantity, Unit};
 
 /// Contra qué se resuelven los porcentajes donde aparece la expresión.
@@ -20,11 +23,13 @@ pub(crate) struct CalcSyntax<'k> {
     pub percent: PercentBasis,
     /// Palabras que hacen de valor, con su tipo.
     pub keywords: &'k [(&'static str, Keyword, CalcType)],
+    /// Qué se puede preguntar sobre un ancla.
+    pub anchors: AnchorUse,
 }
 
 impl CalcSyntax<'_> {
     pub const fn new(percent: PercentBasis) -> Self {
-        CalcSyntax { percent, keywords: &[] }
+        CalcSyntax { percent, keywords: &[], anchors: AnchorUse::Nothing }
     }
 }
 
@@ -170,6 +175,9 @@ fn function(name: &str, args: &mut Parser<'_>, syntax: &CalcSyntax<'_>) -> Optio
         let typed = sum(args, syntax)?;
         args.finish()?;
         return Some(typed);
+    }
+    if let Some(function) = AnchorFunction::parse(name, args, syntax.anchors) {
+        return Some(Typed::leaf(Node::Anchor(Arc::new(function)), CalcType::of(Quantity::Length)));
     }
     let mut f = MathFunction::from_name(name)?;
     match f {

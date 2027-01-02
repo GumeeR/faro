@@ -1,0 +1,13 @@
+— lo que se queda como estaba
+<div#dos> true 7 0
+<input#i> 0
+true true running
+["uno +0 -1", "dos +1 -0", "uno +0 -1", "dos +1 -0", "uno +0 -1", "dos +1 -0"]
+— elementos propios
+["a~dos", "b-true", "b+true"]
+— lo que se añade desde el aviso se pone como siempre
+["guion", "c+", "marco dentro"]
+— lo que no se puede
+HierarchyRequestError HierarchyRequestError HierarchyRequestError TypeError NotFoundError TypeError HierarchyRequestError HierarchyRequestError
+no lanza: undefined true no lanza: undefined 3
+<div#dos> function function function undefined

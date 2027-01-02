@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<div id=c style="overflow:auto;width:100px;height:100px"><div id=d style="height:900px;width:900px">a</div></div><div style="height:4000px"></div>
+<script>
+const que = (f) => { let v; try { v = f(); } catch (e) { return 'falla ' + e.name; } v?.catch?.(() => {}); return Object.prototype.toString.call(v).slice(8, -1); };
+const con = async (p) => { try { const v = await p; return v === undefined ? 'undefined' : JSON.stringify(v); } catch (e) { return 'rechaza ' + e.name; } };
+const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
+prueba('qué devuelven', async () => {
+  for (const [n, f] of Object.entries({ 'window.scrollTo': () => scrollTo(0, 10), 'window.scroll': () => scroll(0, 20), 'window.scrollBy': () => scrollBy(0, 5), 'e.scrollTo': () => c.scrollTo(0, 10), 'e.scroll': () => c.scroll(0, 20), 'e.scrollBy': () => c.scrollBy(0, 5), 'e.scrollIntoView': () => d.scrollIntoView(), 'scrollIntoView(false)': () => d.scrollIntoView(false), 'scrollIntoViewIfNeeded': () => d.scrollIntoViewIfNeeded(), 'nada': () => c.scrollTo(), 'objeto vacío': () => c.scrollTo({}) })) log(n, que(f));
+});
+prueba('mal llamadas', async () => {
+  for (const f of [() => c.scrollTo(5), () => c.scroll('a'), () => c.scrollBy(null), () => scrollTo(1), () => c.scrollTo({ behavior: 'x' }), () => d.scrollIntoView({ block: 'x' }), () => scrollBy(undefined)]) log(await con(f()));
+});
+prueba('cuándo se cumple', async () => {
+  c.scrollTop = 0; await pausa(100);
+  let t0 = performance.now(); const va = await con(c.scrollTo({ top: 400, behavior: 'smooth' })); log('suave', va, c.scrollTop, performance.now() - t0 > 60);
+  const b = c.scrollTo({ top: 0, behavior: 'smooth' }); const k = c.scrollTo({ top: 300, behavior: 'smooth' }); log('cortada', await con(b), await con(k), c.scrollTop);
+  log('nada', await con(c.scrollTo(0, 300)), await con(c.scrollTo({ top: 300, behavior: 'smooth' })));
+  const s = c.scrollTo({ top: 0, behavior: 'smooth' }); await pausa(60); log('de golpe corta', await con(c.scrollTo(0, 10)), await con(s), c.scrollTop);
+  const w = scrollTo({ top: 900, behavior: 'smooth' }); log('ventana', await con(w), scrollY);
+  log('por mitades', await con(scrollBy({ top: 100, behavior: 'smooth' })), scrollY);
+  c.scrollTop = 0; log('into view', await con(d.scrollIntoView({ behavior: 'smooth' })), scrollY > 0);
+});
+prueba('orden con los sucesos', async () => {
+  c.scrollTop = 0; await pausa(100);
+  for (const behavior of ['instant', 'smooth']) {
+    const l = []; c.onscroll = () => { if (l.at(-1) !== 'scroll') l.push('scroll'); }; c.onscrollend = () => l.push('scrollend');
+    c.scrollTo({ top: behavior === 'smooth' ? 400 : 60, behavior }).then(() => l.push('promesa'));
+    await pausa(900); log(behavior, l.join());
+  }
+});
+</script>

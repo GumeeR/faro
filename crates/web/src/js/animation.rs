@@ -9,7 +9,7 @@ use faro_js::{Args, Context, JsResult, NativeData, NativeFn, Object, Value};
 
 use super::style::css_name;
 use super::world::{World, world};
-use super::{as_node, text_or_null};
+use super::{as_node, items, text_or_null};
 use crate::animation::{Frames, Handle, NoticeKind, Owner, PlayState, Refusal, Timing};
 
 faro_js::no_trace!(Handle);
@@ -84,7 +84,7 @@ fn optional_number(ctx: &mut Context, value: &Value) -> JsResult<Option<f64>> {
 }
 
 fn list(ctx: &mut Context, value: &Value) -> JsResult<Vec<Value>> {
-    ctx.list_from_iterable(value)
+    items(ctx, value)
 }
 
 /// Los tiempos, en el orden en el que los escribe [`timing_list`].

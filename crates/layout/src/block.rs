@@ -30,7 +30,8 @@ use crate::floats::{Band, Floats};
 use crate::inline::Clamp;
 use crate::sizing::{self, Edges};
 use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, Source};
-use crate::{align, inline, replaced};
+use crate::trim::Trim;
+use crate::{absolute, align, inline, replaced};
 
 /// Márgenes que se han juntado: gana el mayor de los positivos y se le resta el mayor de los negativos.
 #[derive(Clone, Copy, PartialEq, Debug, Default)]
@@ -154,7 +155,7 @@ pub(crate) fn layout_run(engine: &mut Engine<'_>, frame: &Frame, run: Range<usiz
 
 /// Coloca el contenido de una caja que establece un contexto de formato.
 pub(crate) fn layout_root(engine: &mut Engine<'_>, frame: &Frame) -> Filled {
-    let mut flow = Flow { clamp: Clamp::of(&engine.tree[frame.id].style), ..Flow::default() };
+    let mut flow = Flow { clamp: Clamp::of(&engine.tree[frame.id], frame), ..Flow::default() };
     let origin = frame.content_origin();
     let inside = flow.fill(engine, frame, frame.percent(), Point::default(), false);
     // Un contexto de formato contiene sus flotantes.
@@ -169,14 +170,19 @@ pub(crate) fn layout_root(engine: &mut Engine<'_>, frame: &Frame) -> Filled {
         let rtl = *engine.tree[frame.id].style.direction() == Direction::Rtl;
         engine.shift_content(frame.id, Point::new(if rtl { -indent } else { indent }, Lu::ZERO));
     }
-    let edge = engine.tree[frame.id].content_edge;
-    if edge != Edge::Start {
-        let free = frame.used_height(filled.height) - filled.height;
-        let shift = if edge == Edge::Center { free / 2 } else { free };
+    let shift = content_shift(&engine.tree[frame.id], frame, filled.height);
+    if shift != Lu::ZERO {
         engine.shift_content(frame.id, Point::new(Lu::ZERO, shift));
+        engine.tree[frame.id].flow_end = engine.tree[frame.id].flow_end.map(|end| end + shift);
         filled.baselines = filled.baselines.shifted(shift);
     }
     filled
+}
+
+/// Cuánto baja lo de dentro de una caja, que mide `height`, para quedar donde tiene que ir.
+pub(crate) fn content_shift(b: &LayoutBox, frame: &Frame, height: Lu) -> Lu {
+    let free = frame.used_height(height) - height;
+    align::offset(b.content_edge, if b.content_spills { free } else { free.non_negative() })
 }
 
 /// Lo que ha resultado de colocar el contenido de un bloque.
@@ -275,11 +281,23 @@ impl Flow {
                 !b.is_out_of_flow() && b.float.is_none() && !b.is_apart() && !b.splits_inline && !is_piece(tree, c)
             })
         };
+        let ends = {
+            let b = &engine.tree[frame.id];
+            Trim::of(b, frame).ends(&engine.tree, b, &run)
+        };
+        // Sin nadie que recorte, mirarlo en cada hija sería lo que más cuesta al volver a sumarlas.
+        let trims = engine.tree.has_trims || ends != (None, None);
         let mut baselines = Baselines::default();
         let mut marker = None;
         let within = Band { left: origin.x, right: origin.x + frame.width };
         for i in run {
             let child = engine.tree[frame.id].children()[i];
+            if trims {
+                let trimmed = Trim::for_child(&engine.tree[child], i, ends);
+                if engine.tree[child].trimmed != trimmed {
+                    engine.set_trimmed(child, trimmed);
+                }
+            }
             let b = &engine.tree[child];
             if b.is_marker {
                 marker = Some(child);
@@ -621,6 +639,11 @@ impl Flow {
 
     /// Dónde quedaría una caja fuera del flujo: al principio de lo que venga ahora.
     fn note_static_position(&self, engine: &mut Engine<'_>, id: BoxId, frame: &Frame, at: Point<Lu>, y: Lu) {
+        if frame.id == engine.tree.root() && engine.tree[frame.id].children().first() != Some(&id) {
+            // Lo de la capa superior no va detrás de la página, sino en su esquina.
+            engine.set_static_position(id, StaticPosition::default());
+            return;
+        }
         let origin = frame.content_origin();
         let rtl = *engine.tree[frame.id].style.direction() == Direction::Rtl;
         let mut position = StaticPosition::at(Point::new(origin.x, y - at.y));
@@ -630,9 +653,13 @@ impl Flow {
             let band = self.floats.band(y, Lu::ZERO, Band { left, right: left + frame.width });
             position.area.x = inline::empty_line_start(&engine.tree, frame.id, band, frame.width) - at.x;
             position.x = if rtl { Edge::End } else { Edge::Start };
-        } else if rtl {
-            position.area.width = frame.width;
-            position.x = Edge::End;
+        } else {
+            let (across, down) = absolute::own_edges(engine.tree.base_style(id), rtl);
+            if rtl || across.is_some() {
+                position.area.width = frame.width;
+                position.x = across.unwrap_or(Edge::End);
+            }
+            position.y = down.unwrap_or_default();
         }
         engine.set_static_position(id, position);
     }

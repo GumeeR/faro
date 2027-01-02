@@ -6,7 +6,7 @@ const S = faro.streams, G = globalThis;
 /** `StreamPipeOptions`. */
 S.pipeOptions = (options, what) => {
   const o = dictionary(options, 'StreamPipeOptions', what), preventAbort = !!o.preventAbort, preventCancel = !!o.preventCancel, preventClose = !!o.preventClose, { signal } = o;
-  if (signal !== undefined && !(signal instanceof AbortSignal)) throw new TypeError(`${what}Failed to read the 'signal' property from 'StreamPipeOptions': Failed to convert value to 'AbortSignal'.`);
+  if (signal !== undefined && !faro.signalOf(signal)) throw new TypeError(`${what}Failed to read the 'signal' property from 'StreamPipeOptions': Failed to convert value to 'AbortSignal'.`);
   return { preventAbort, preventCancel, preventClose, signal };
 };
 
@@ -191,11 +191,16 @@ S.fromIterable = (source, what) => {
 
 // ---------------------------------------------------------------------- `TransformStream`
 
-let transformOf, controllerOf;
+let transformOf, controllerOf, join;
+const joined = Symbol('ya hecho');
 class TransformStream {
   #s = { readable: null, writable: null, controller: null, isFull: undefined, change: null };
-  static { transformOf = (x) => (isObject(x) && #s in x ? x.#s : null); }
+  static {
+    transformOf = (x) => (isObject(x) && #s in x ? x.#s : null);
+    join = (readable, writable) => { const x = new TransformStream(joined); x.#s.readable = readable; x.#s.writable = writable; return x; };
+  }
   constructor(transformer = undefined, writableStrategy = undefined, readableStrategy = undefined) {
+    if (transformer === joined) return;
     if (transformer === made) { setUpTransform(this.#s, writableStrategy, 1, () => 1, 0, () => 1); return; }
     const what = making('TransformStream'), from = underlying(transformer, what), plain = (v) => (v === undefined || v === null ? {} : Object(v));
     const own = algorithms(from, 'transformer', ['cancel', 'flush', 'start', 'transform'], what);
@@ -288,6 +293,46 @@ class TransformStreamDefaultController {
   }
 }
 const canFail = (t) => t.writable.state === 'writable';
+
+// ---------------------------------------------------------------------- los que se van a otra parte
+
+// Un flujo no se puede copiar: aquí se queda vertiéndose en un puerto, y allí se hace uno nuevo que lo lee. Cada mensaje es de qué va y, detrás, el valor.
+const send = (id, kind, value) => {
+  const out = new List();
+  out.push(kind);
+  if (kind === 'chunk' || kind === 'error') { const all = faro.flat(faro.pack(value, '')); for (let i = 0; i < all.length; i++) out.push(all[i]); }
+  faro.postToPort(id, out);
+};
+/** Lo mismo. Si el valor no se puede copiar, al otro lado le llega por qué. */
+const sendValue = (id, kind, value) => { try { send(id, kind, value); } catch (e) { send(id, 'error', e); throw e; } };
+const valueIn = (list) => { const rest = new List(); for (let i = 1; i < list.length; i++) rest.push(list[i]); return faro.unpack(faro.unflat(rest))[0]; };
+/** Hace que un flujo lea lo que llega por un puerto. */
+const readFrom = (s, id) => {
+  setUp(s, { pull() { send(id, 'pull'); }, cancel(reason) { try { sendValue(id, 'error', reason); } finally { faro.stopListening(id); } } }, 0, () => 1);
+  faro.listen(id, (list) => {
+    if (list[0] === 'chunk') { if (canEnqueue(s.controller)) enqueue(s.controller, valueIn(list), ''); return; }
+    if (list[0] === 'close') { if (canEnqueue(s.controller)) closeDefault(s.controller); } else if (list[0] === 'error') errorDefault(s.controller, valueIn(list)); else return;
+    faro.stopListening(id);
+  });
+};
+/** Hace que lo que se escribe en un flujo salga por un puerto, según lo van pidiendo. */
+const writeInto = (s, id) => {
+  let asked = defer();
+  const free = () => { asked?.ok(undefined); asked = null; };
+  S.setUpWritable(s, {
+    write: (chunk) => then(asked ? asked.promise : resolved(undefined), () => { asked = defer(); try { sendValue(id, 'chunk', chunk); } catch (e) { faro.stopListening(id); throw e; } }),
+    close() { send(id, 'close'); faro.stopListening(id); },
+    abort(reason) { try { sendValue(id, 'error', reason); } finally { faro.stopListening(id); } },
+  }, 1, () => 1);
+  faro.listen(id, (list) => { if (list[0] === 'error') { S.failWritable(s, valueIn(list)); faro.stopListening(id); } if (list[0] === 'pull' || list[0] === 'error') free(); });
+};
+const WHOLE = { preventAbort: false, preventCancel: false, preventClose: false, signal: undefined };
+S.transformOf = (x) => transformOf(x);
+S.sendReadable = (s) => { const [here, there] = faro.newPorts(), out = S.newWritable(); writeInto(out, here); quiet(S.pipe(s, out, WHOLE)); return there; };
+S.sendWritable = (s) => { const [here, there] = faro.newPorts(), from = newStream(); readFrom(from, here); quiet(S.pipe(from, s, WHOLE)); return there; };
+S.receiveReadable = (id) => { const s = newStream(); readFrom(s, id); return wrapStream(s); };
+S.receiveWritable = (id) => { const s = S.newWritable(), x = S.wrapWritable(s); writeInto(s, id); return x; };
+S.receiveTransform = (from, to) => join(S.streamOf(S.receiveReadable(from)), S.writableOf(S.receiveWritable(to)));
 
 // ---------------------------------------------------------------------- estrategias
 

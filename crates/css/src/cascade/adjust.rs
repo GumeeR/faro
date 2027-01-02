@@ -37,26 +37,37 @@ pub(super) struct Wearer<'a> {
     on_top: bool,
     /// Entre su caja y la de su contenedor hay otras que pone el navegador, así que no es uno de sus elementos flex o grid.
     is_wrapped: bool,
+    /// El navegador lo ha quitado de la vista.
+    is_collapsed: bool,
 }
 
 impl<'a> Wearer<'a> {
     pub fn of<E: Element>(element: &'a E) -> Wearer<'a> {
         if element.is_root() {
-            return Wearer { subject: Subject::Root, control: None, on_top: false, is_wrapped: false };
+            return Wearer {
+                subject: Subject::Root,
+                control: None,
+                on_top: false,
+                is_wrapped: false,
+                is_collapsed: false,
+            };
         }
         let on_top = ElementState::MODAL | ElementState::POPOVER_OPEN | ElementState::FULLSCREEN;
         let is_html = element.namespace() == HTML_NAMESPACE;
+        // Casi ninguno está en ninguno de estos estados, y basta con preguntar una vez.
+        let is_special = element.has_state(on_top | ElementState::COLLAPSED);
         Wearer {
             subject: if is_html { Subject::Html(element.local_name()) } else { Subject::Element },
             control: is_html.then(|| Control::of(element)).flatten(),
-            on_top: element.has_state(on_top),
+            on_top: is_special && element.has_state(on_top),
             is_wrapped: element.parent().is_some_and(|parent| wraps(&parent)),
+            is_collapsed: is_special && element.has_state(ElementState::COLLAPSED),
         }
     }
 
     /// Lo que hay que saber de él además de su etiqueta.
-    pub fn traits(&self) -> (Option<Control>, bool, bool) {
-        (self.control, self.on_top, self.is_wrapped)
+    pub fn traits(&self) -> (Option<Control>, [bool; 3]) {
+        (self.control, [self.on_top, self.is_wrapped, self.is_collapsed])
     }
 
     pub fn of_pseudo(pseudo: &PseudoElement) -> Wearer<'static> {
@@ -73,6 +84,7 @@ impl<'a> Wearer<'a> {
             control: is_button.then_some(Control::PushButton),
             on_top: *pseudo == PseudoElement::Backdrop,
             is_wrapped: is_button,
+            is_collapsed: false,
         }
     }
 }
@@ -119,6 +131,12 @@ impl Fitting {
         match display.inside() {
             Some(DisplayInside::Flex | DisplayInside::Grid) => Fitting::Blocks,
             Some(DisplayInside::Ruby) => Fitting::Inlines,
+            // En una lista de opciones la página no decide cómo se reparten, pero lo de dentro se convierte igual.
+            Some(DisplayInside::FlowRoot)
+                if matches!(container.computed_display().inside(), Some(DisplayInside::Flex | DisplayInside::Grid)) =>
+            {
+                Fitting::Blocks
+            }
             _ => Fitting::Free,
         }
     }
@@ -181,6 +199,14 @@ fn is_marker_outside(marker: &ComputedStyle, item: &ComputedStyle) -> bool {
 
 /// Cómo se coloca: `position`, `float` y `display`, que dependen unas de otras.
 fn adjust_box(style: &mut ComputedStyle, container: &ComputedStyle, wearer: &Wearer<'_>, is_native: bool) {
+    if wearer.is_collapsed {
+        (style.display, style.original_display) = (Display::None, Display::None);
+        // De un marco, `getComputedStyle` sigue enseñando lo que diga la página, como en Chromium.
+        if wearer.subject != Subject::Html("iframe") && !style.computed_display().is_none() {
+            Arc::make_mut(&mut style.boxes).computed_display = Display::None;
+        }
+        return;
+    }
     let mut display = *style.computed_display();
     if wearer.on_top && !display.is_none() && !style.position().is_out_of_flow() {
         Arc::make_mut(&mut style.boxes).position = PositionScheme::Absolute;
@@ -212,15 +238,19 @@ fn adjust_box(style: &mut ComputedStyle, container: &ComputedStyle, wearer: &Wea
 }
 
 /// Un campo, un botón y un grupo de campos son siempre una caja entera y con su propio contexto (HTML §15.3.13 y §15.5.2): ni se parten
-/// entre dos líneas, ni son un trozo de una tabla, ni dejan salir a los flotantes. `getComputedStyle` sigue enseñando lo que dice la página.
+/// entre dos líneas, ni son un trozo de una tabla, ni dejan salir a los flotantes. Cómo se reparte lo de dentro solo lo decide la página en los botones
+/// y en los grupos. `getComputedStyle` sigue enseñando lo que dice ella.
 fn whole_display(display: Display, wearer: &Wearer<'_>) -> Display {
-    if !matches!(wearer.subject, Subject::Html("button" | "fieldset" | "input" | "select" | "textarea")) {
-        return display;
-    }
+    let (can_flex, can_be_old) = match wearer.subject {
+        Subject::Html("fieldset") => (true, true),
+        Subject::Html("button") => (true, false),
+        Subject::Html("input" | "select" | "textarea") => (false, false),
+        _ => return display,
+    };
     match display {
-        Display::None
-        | Display::Contents
-        | Display::Box { inside: DisplayInside::Flex | DisplayInside::Grid | DisplayInside::WebkitBox, .. } => display,
+        Display::None | Display::Contents => display,
+        Display::Box { inside: DisplayInside::Flex | DisplayInside::Grid, .. } if can_flex => display,
+        Display::Box { inside: DisplayInside::WebkitBox, .. } if can_be_old => display,
         _ if display.outside() == Some(DisplayOutside::Inline) => Display::INLINE_BLOCK,
         _ => Display::Box { outside: DisplayOutside::Block, inside: DisplayInside::FlowRoot, list_item: false },
     }

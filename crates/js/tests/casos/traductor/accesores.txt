@@ -1,0 +1,51 @@
+1 399 399 399
+[ 399, 399 ] 399
+2 lee,escribe 2,lee,escribe 2
+0 lee,escribe 1,lee,escribe 1
+1 lee,escribe 1,lee,escribe 1
+0 lee,lee,escribe 5
+7 lee,escribe 7,lee,escribe 7
+0 lee,lee
+0 lee,escribe 0,lee,escribe 0
+0 lee,escribe -1,lee,escribe -1
+[ 3 ] escribe 3,escribe 3
+{ a: 4 } escribe 4,escribe 4
+301
+[ true, true ]
+[ 'primero', 'fijo' ]
+399
+último undefined undefined
+después
+undefined 1
+8 2 2
+3 1 TypeError: Cannot set property x of #<Object> which has only a getter TypeError: Cannot assign to read only property 'x' of object '#<Object>'
+TypeError: al leer RangeError: al escribir 399
+399.!.399.
+RangeError: Maximum call stack size exceeded RangeError: Maximum call stack size exceeded 399
+49 2000
+flecha 1 399
+atada [ 'atada', 7 ] 399
+generador [ 'yo' ] 399
+asincrona promesa 399
+asincronaQueGenera [] 399
+clase TypeError: Class constructor clase cannot be invoked without 'new' TypeError: Class constructor clase cannot be invoked without 'new'
+proxy [ 'proxy', 'yo' ] 399
+proxyVacio [ 'apply', 'yo', 0 ] 399
+rust [object Object] 399
+otra TypeError: Function.prototype.call was called on #<Object>, which is an object and not a function TypeError: Function.prototype.call was called on #<Object>, which is an object and not a function
+aplica TypeError: Function.prototype.apply was called on #<Object>, which is an object and not a function TypeError: Function.prototype.apply was called on #<Object>, which is an object and not a function
+compleja [ 'yo', 5, 0, 0 ] 399
+[ 'object', true ] string [ 'object', 399 ] [ 'string', 399 ]
+[ 'object', true ] number [ 'object', 399 ] [ 'number', 399 ]
+[ 'object', true ] boolean [ 'object', 399 ] [ 'boolean', 399 ]
+[ 'object', true ] symbol [ 'object', 399 ] [ 'symbol', 399 ]
+[ 'object', true ] bigint [ 'object', 399 ] [ 'bigint', 399 ]
+objectstring 5 TypeError: Cannot read properties of null (reading 'x') TypeError: Cannot set properties of undefined (setting 'x')
+[ 'B', 'A', 'b' ] [ 'A', 400 ] B de B [ [ 'A', 'b' ], [ 'A', 'A,b!' ] ]
+otro 399 [ 'B', 'A', 9 ]
+directo visto 399 visto
+11 0,1,2,3,4,5,6,7,8,9,10,11,12,13 1999 1988,1,1990,1991,4,1993,1994,7,1996,1997,10,1999,1986,13
+401 404 TypeError: '#only' was defined without a getter TypeError: Receiver must be an instance of class P
+[ 399, 'c3,6', 'c3,6' ]
+399,4,399,3,c3,6,1
+[ 1, 2, 3 ]

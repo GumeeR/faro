@@ -12,6 +12,7 @@ use crate::memory::Meter;
 use crate::names::Names;
 use crate::object::{NativeData, NewObject, Object, Path};
 use crate::realm::{Realm, WeakRealm};
+use crate::tally::Sweep;
 use crate::vm::Frame;
 use crate::{JsResult, Value};
 
@@ -76,7 +77,7 @@ pub struct Context {
 }
 
 /// Dirección aproximada del final de la pila de Rust.
-#[inline(never)]
+#[inline(always)]
 pub(crate) fn stack_pointer() -> usize {
     let marker = 0_u8;
     std::hint::black_box(&raw const marker) as usize
@@ -131,12 +132,23 @@ impl Context {
 
     /// Crea otro mundo, con su propio objeto global y sus propios predefinidos. Es lo que necesita un `iframe`.
     pub fn new_realm(&mut self) -> Realm {
-        self.last_realm += 1;
-        let realm = Realm::new(&self.heap, &self.names, self.last_realm);
-        self.realms.retain(WeakRealm::is_alive);
-        self.realms.push(realm.downgrade());
+        let id = self.next_realm();
+        let realm = Realm::new(&self.heap, &self.names, id);
+        self.adopt_realm(&realm);
         self.in_realm(&realm, Context::install_builtins);
         realm
+    }
+
+    /// El número del próximo mundo.
+    pub(crate) fn next_realm(&mut self) -> u32 {
+        self.last_realm += 1;
+        self.last_realm
+    }
+
+    /// Apunta un mundo recién creado.
+    pub(crate) fn adopt_realm(&mut self, realm: &Realm) {
+        self.realms.retain(WeakRealm::is_alive);
+        self.realms.push(realm.downgrade());
     }
 
     fn install_builtins(&mut self) {
@@ -386,14 +398,58 @@ impl Context {
     /// Libera ahora los ciclos de objetos que ya nadie usa y devuelve cuántos nodos tenían. Normalmente no hace falta: se
     /// hace solo cuando se han creado bastantes objetos.
     pub fn collect_garbage(&mut self) -> usize {
+        self.collect_all(Scope::All)
+    }
+
+    /// Libera ahora los ciclos de objetos que ya nadie usa, y además los que el anfitrión solo recuerda por si vuelven a hacer falta: los que comunica con
+    /// [`Tracer::owns`](crate::Tracer::owns) y a los que nadie más llega. No puede haber ningún guion en marcha, ni ninguna función de Rust que cuente con
+    /// encontrar uno de esos objetos sin tenerlo.
+    ///
+    /// Con [`Sweep::Recent`] tarda según lo que se haya creado desde la última completa, y no según lo que hay.
+    pub fn collect_deeply(&mut self, sweep: Sweep) -> usize {
+        self.try_collect_deeply(sweep, || false).unwrap_or(0)
+    }
+
+    /// Lo mismo, pero se puede dejar a medias: pregunta cada pocos nodos, y en cuanto le dicen que sí devuelve `None` sin haber soltado nada. Se puede volver
+    /// a empezar cuando se quiera. Una vez que empieza a soltar ya no pregunta.
+    ///
+    /// ```
+    /// use faro_js::{Context, Sweep};
+    ///
+    /// let mut ctx = Context::new();
+    /// ctx.eval("{ const o = {}; o.me = o; }").unwrap();
+    /// let before = ctx.live_objects();
+    /// assert_eq!(ctx.try_collect_deeply(Sweep::All, || true), None);
+    /// assert_eq!(ctx.live_objects(), before);
+    /// assert!(ctx.try_collect_deeply(Sweep::All, || false).unwrap() > 0);
+    /// ```
+    pub fn try_collect_deeply(&mut self, sweep: Sweep, is_unwanted: impl Fn() -> bool) -> Option<usize> {
         self.spare_stacks.clear();
         self.ready_stacks.clear();
-        self.collect(Scope::All)
+        self.collect_unless(
+            match sweep {
+                Sweep::Recent => Scope::Recent,
+                Sweep::All => Scope::Deep,
+            },
+            &is_unwanted,
+        )
+    }
+
+    /// Recolecta porque no queda memoria: suelta también lo que se guardaba para no tener que volver a analizarlo.
+    pub(crate) fn collect_everything(&mut self) -> usize {
+        self.heap.release_all_trees();
+        self.collect_all(Scope::All)
+    }
+
+    fn collect_all(&mut self, scope: Scope) -> usize {
+        self.spare_stacks.clear();
+        self.ready_stacks.clear();
+        self.collect(scope)
     }
 
     /// Como [`collect_garbage`](Context::collect_garbage), pero solo entre lo creado desde la última vez. Tarda un par de milisegundos
     /// aunque haya millones de objetos, así que se puede pedir entre tarea y tarea para que la siguiente no tenga que pararse.
-    pub fn collect_recent_garbage(&mut self) -> usize {
+    pub fn collect_new_garbage(&mut self) -> usize {
         self.collect(Scope::New)
     }
 
@@ -403,18 +459,15 @@ impl Context {
         self.heap.release_trees(Scope::New);
     }
 
-    fn collect(&mut self, scope: Scope) -> usize {
-        if scope == Scope::All {
-            self.realm.forget_unused_templates();
-        }
-        self.heap.collect(scope)
+    pub(crate) fn collect(&mut self, scope: Scope) -> usize {
+        self.collect_unless(scope, &|| false).unwrap_or(0)
     }
 
-    /// Recolecta si se ha usado bastante memoria desde la última vez.
-    pub(crate) fn collect_if_due(&mut self) {
-        if let Some(scope) = self.meter.due() {
-            self.collect(scope);
+    fn collect_unless(&mut self, scope: Scope, is_unwanted: &dyn Fn() -> bool) -> Option<usize> {
+        if scope.is_full() {
+            self.realm.forget_unused_templates();
         }
+        self.heap.collect(scope, is_unwanted)
     }
 
     /// Objetos y ámbitos que hay ahora mismo en memoria.

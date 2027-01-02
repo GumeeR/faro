@@ -2,14 +2,14 @@
 
 use std::sync::{Arc, OnceLock};
 
-use faro_base::{Point, Rect, Sides, Size};
+use faro_base::{Affine, Point, Rect, Sides, Size};
 use faro_css::ComputedStyle;
 use faro_css::values::{
     Attachment, AutoOr, BackgroundClip, BackgroundOrigin, BackgroundSize, BorderImageFill, BorderImageOutset,
     BorderImageWidth, Image, ImageRendering, LengthOrPercentage, MaskClip, MaskComposite, MaskOrigin, NoneOr, Repeat,
     RepeatStyle,
 };
-use faro_gfx::{BlendMode, Canvas, Filter, Layer, Sampling, Surface};
+use faro_gfx::{BlendMode, Canvas, Filter, Gradient, Layer, Sampling, Surface};
 use faro_layout::{BoxId, NaturalSize};
 use faro_svg::Effects;
 
@@ -230,7 +230,7 @@ impl Painter<'_> {
                 let (a, b) = (self.natural_size(from), self.natural_size(to));
                 let mix = |a: Option<f32>, b: Option<f32>| Some(a? + (b? - a?) * amount);
                 let (width, height) = (mix(a.width, b.width), mix(a.height, b.height));
-                NaturalSize { width, height, ratio: width.zip(height).map(|(w, h)| w / h) }
+                NaturalSize { width, height, ratio: width.zip(height).map(|(w, h)| Size::new(w, h)) }
             }
             _ => NaturalSize::default(),
         }
@@ -348,11 +348,17 @@ impl Painter<'_> {
         });
         let area = frame.rect.outset(Sides::new(outset[0], outset[1], outset[2], outset[3]));
         // Una imagen sin medidas propias toma las de la zona que ocupa.
-        let natural = self.natural_size(image);
-        let size = natural_or(natural, area.size());
+        let size = natural_or(self.natural_size(image), area.size());
         let Some(picture) = self.picture(style, image, size) else { return false };
-        let Some(bitmap) = self.as_bitmap(&picture, size) else { return false };
-        let zoom = Point::new(bitmap.width() as f32 / size.width, bitmap.height() as f32 / size.height);
+        let (sheet, zoom) = match &picture {
+            // Se calcula en cada trozo: de un degradado del tamaño de la caja suele verse solo la orilla, y hacerlo entero cuesta cien veces más.
+            Picture::Gradient(gradient) => (Sheet::Gradient(gradient.clone()), Point::new(1.0, 1.0)),
+            _ => {
+                let Some(bitmap) = self.as_bitmap(&picture, size) else { return false };
+                let zoom = Point::new(bitmap.width() as f32 / size.width, bitmap.height() as f32 / size.height);
+                (Sheet::Bitmap(bitmap), zoom)
+            }
+        };
 
         let slice = style.border_image_slice();
         let sides = [size.height, size.width, size.height, size.width];
@@ -360,13 +366,8 @@ impl Painter<'_> {
         let widths = &style.border_image_width().0;
         let limits = [area.height, area.width, area.height, area.width];
         let mut width: [f32; 4] = std::array::from_fn(|i| match &widths[i] {
-            BorderImageWidth::Auto => {
-                if natural.width.is_some() {
-                    cut[i]
-                } else {
-                    border[i]
-                }
-            }
+            // También con una imagen sin medidas propias, que según CSS tendría que tomar lo que mide el borde: Chromium no lo hace.
+            BorderImageWidth::Auto => cut[i],
             BorderImageWidth::Number(factor) => factor * border[i],
             BorderImageWidth::Length(length) => length.resolve(limits[i]),
         });
@@ -422,8 +423,7 @@ impl Painter<'_> {
                     for i in 0..count(first_x, step_x, target.width) {
                         let at = Point::new(first_x + i as f32 * step_x, first_y + j as f32 * step_y);
                         let copy = Rect::new(target.x + at.x, target.y + at.y, w, h);
-                        let draw = Draw::Image { image: bitmap.clone(), source, target: copy, sampling };
-                        self.out.add(place.space, clip, draw);
+                        self.out.add(place.space, clip, sheet.draw(source, copy, sampling));
                     }
                 }
             }
@@ -431,30 +431,49 @@ impl Painter<'_> {
         true
     }
 
-    /// Una imagen en píxeles, con la resolución de la pantalla si no los tiene de por sí.
+    /// Una imagen en píxeles, con la resolución de la pantalla si no los tiene de por sí. Un degradado no los necesita.
     fn as_bitmap(&self, picture: &Picture, size: Size) -> Option<Arc<Surface>> {
-        if let Picture::Bitmap(bitmap) | Picture::Page { image: bitmap, .. } = picture {
-            return Some(bitmap.clone());
-        }
-        if let Picture::Film(film) = picture {
-            return film.bitmap();
-        }
+        let drawing = match picture {
+            Picture::Bitmap(bitmap) | Picture::Page { image: bitmap, .. } => return Some(bitmap.clone()),
+            Picture::Film(film) => return film.bitmap(),
+            Picture::Gradient(_) => return None,
+            Picture::Drawing(drawing) => drawing,
+        };
         let side = |v: f32| (v * self.scene.scale).ceil().clamp(1.0, 4096.0) as u32;
         let mut sheet = Surface::try_new(side(size.width), side(size.height))?;
         let (w, h) = (sheet.width() as f32, sheet.height() as f32);
         let mut canvas = Canvas::new(&mut sheet);
-        canvas.set_transform(faro_base::Affine::scale(w / size.width.max(1e-3), h / size.height.max(1e-3)));
-        match picture {
-            Picture::Gradient(gradient) => canvas.fill_rect(Rect::new(0.0, 0.0, size.width, size.height), &**gradient),
-            Picture::Drawing(drawing) => drawing.draw(&mut canvas, size),
-            Picture::Bitmap(_) | Picture::Film(_) | Picture::Page { .. } => {}
-        }
+        canvas.set_transform(Affine::scale(w / size.width.max(1e-3), h / size.height.max(1e-3)));
+        drawing.draw(&mut canvas, size);
         drop(canvas);
         Some(Arc::new(sheet))
     }
 
     pub(super) fn snap_edge(&self, v: f32) -> f32 {
         (v * self.scene.scale + 0.5).floor() / self.scene.scale
+    }
+}
+
+/// De dónde salen los nueve trozos de `border-image`.
+enum Sheet {
+    Bitmap(Arc<Surface>),
+    Gradient(Arc<Gradient>),
+}
+
+impl Sheet {
+    /// Lo que hay en `source`, estirado hasta llenar `target`.
+    fn draw(&self, source: Rect, target: Rect, sampling: Sampling) -> Draw {
+        match self {
+            Sheet::Bitmap(image) => Draw::Image { image: image.clone(), source, target, sampling },
+            Sheet::Gradient(gradient) => {
+                let stretch = Affine::scale(target.width / source.width, target.height / source.height);
+                let through = Affine::translate(target.x, target.y)
+                    .then_inner(&stretch)
+                    .then_inner(&Affine::translate(-source.x, -source.y));
+                let gradient = Gradient::clone(gradient).moved(&through);
+                Draw::Fill(Shape::Rect(target), Paint::Gradient(Arc::new(gradient)))
+            }
+        }
     }
 }
 
@@ -508,7 +527,7 @@ fn moved(shape: &Shape, by: Point) -> Shape {
 
 /// Las medidas naturales, y donde falten, las que salen de la proporción o las de la caja (CSS Images 3 §5.3).
 fn natural_or(natural: NaturalSize, area: Size) -> Size {
-    match (natural.width, natural.height, natural.ratio) {
+    match (natural.width, natural.height, natural.aspect()) {
         (Some(w), Some(h), _) => Size::new(w, h),
         (Some(w), None, Some(ratio)) => Size::new(w, w / ratio),
         (None, Some(h), Some(ratio)) => Size::new(h * ratio, h),
@@ -532,17 +551,17 @@ fn tile_size(size: &BackgroundSize, area: Size, natural: NaturalSize) -> Option<
             match (width, height) {
                 (Some(w), Some(h)) => Size::new(w, h),
                 (Some(w), None) => {
-                    let h = natural.ratio.map(|ratio| w / ratio).or(natural.height).unwrap_or(area.height);
+                    let h = natural.aspect().map(|ratio| w / ratio).or(natural.height).unwrap_or(area.height);
                     Size::new(w, h)
                 }
                 (None, Some(h)) => {
-                    let w = natural.ratio.map(|ratio| h * ratio).or(natural.width).unwrap_or(area.width);
+                    let w = natural.aspect().map(|ratio| h * ratio).or(natural.width).unwrap_or(area.width);
                     Size::new(w, h)
                 }
                 (None, None) => area,
             }
         }
-        BackgroundSize::Cover | BackgroundSize::Contain => match natural.ratio {
+        BackgroundSize::Cover | BackgroundSize::Contain => match natural.aspect() {
             None => area,
             Some(ratio) => {
                 let by_width = area.width / ratio;

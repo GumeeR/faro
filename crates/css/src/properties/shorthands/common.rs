@@ -204,6 +204,26 @@ pub(super) fn write_flex_flow(parts: &Parts) -> Option<String> {
     })
 }
 
+/// `position-try: <orden>? <alternativas>`.
+pub(super) fn parse_position_try(
+    p: &mut Parser<'_>,
+    cx: &ParseContext,
+    out: &mut Expansion,
+    ids: &[LonghandId],
+) -> Option<()> {
+    match p.attempt(|p| ids[0].parse_component(p, cx, false)) {
+        Some(order) => out.push(ids[0], order),
+        None => out.default_text(ids[0], "normal"),
+    }
+    out.push(ids[1], ids[1].parse_component(p, cx, false)?);
+    Some(())
+}
+
+pub(super) fn write_position_try(parts: &Parts) -> Option<String> {
+    let [order, fallbacks] = parts.all()?[..] else { return None };
+    Some(if order == "normal" { fallbacks.to_owned() } else { format!("{order} {fallbacks}") })
+}
+
 /// `columns: <ancho> || <número>`. `auto` puede ser cualquiera de los dos, y da lo mismo cuál.
 pub(super) fn parse_columns(
     p: &mut Parser<'_>,

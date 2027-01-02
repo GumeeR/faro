@@ -1,0 +1,28 @@
+— cadenas
+Window > ([object WindowProperties]) > EventTarget > Object
+HTMLFormElement > HTMLElement > Element > Node > EventTarget > Object
+SVGSymbolElement > SVGGraphicsElement > SVGElement > Element > Node > EventTarget > Object
+CSSStyleRule > CSSRule > Object
+CSSStyleDeclaration > Object
+CSSPageRule > CSSGroupingRule > CSSRule > Object
+CSSKeyframesRule > CSSRule > Object
+CSSKeyframeRule > CSSRule > Object
+CSSMediaRule > CSSConditionRule > CSSGroupingRule > CSSRule > Object
+CSSStyleSheet > StyleSheet > Object
+StyleSheetList > Object
+CSSRuleList > Object
+MediaList > Object
+TrustedTypePolicyFactory > Object
+HTMLDocument > Document > Node > EventTarget > Object
+Navigator > Object
+Screen > EventTarget > Object
+Storage > Object
+true true true true true false true
+— lo que hay entre la ventana y los sucesos
+[object WindowProperties] true false
+suelto,true,false,true object,true,false,true undefined f,true,false,true undefined undefined false true false suelto 
+TypeError TypeError TypeError TypeError TypeError TypeError TypeError
+4 true
+suelto
+undefined
+true function false

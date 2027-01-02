@@ -72,6 +72,9 @@ pub enum Event {
     CloseRequested,
     /// Ha cambiado el tamaño o la densidad de la pantalla.
     Resized,
+    /// Ha terminado de ponerse a pantalla completa (`true`) o de dejar de estarlo, lo haya pedido el programa o la persona. Si el sistema no ha podido, llega
+    /// igual, y dice cómo se ha quedado.
+    FullScreen(bool),
     /// Ha ganado (`true`) o perdido el foco del teclado.
     Focused(bool),
     /// Ha dejado de verse del todo (`true`) o ha vuelto a verse: porque la tapan otras, está minimizada o en otro escritorio, o la pantalla está bloqueada

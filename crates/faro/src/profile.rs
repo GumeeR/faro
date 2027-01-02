@@ -2,6 +2,7 @@
 
 mod disk;
 mod merge;
+mod shield;
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
@@ -11,6 +12,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use faro_filter::Choice;
 use faro_url::Url;
 use faro_web::Vault;
 
@@ -376,7 +378,10 @@ impl Profile {
     pub fn forget(&mut self) {
         self.is_dirty = true;
         self.seen.clear();
+        let choice = self.shield();
         self.storage.clear();
+        // Los sitios en los que no se bloquea dicen por dónde se ha pasado. Que no se bloquee en ninguno es un ajuste, y se queda.
+        self.set_shield(&Choice { is_off: choice.is_off, ..Choice::default() });
         self.cookies.clear();
         self.interrupted.clear();
         if let Some(dir) = &self.dir {

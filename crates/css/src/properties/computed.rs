@@ -384,6 +384,17 @@ impl ComputedStyle {
         }
     }
 
+    /// Las imágenes de todas las propiedades que pueden llevar alguna.
+    pub fn images(&self) -> impl Iterator<Item = &Image> {
+        let layers = self.background_image().iter().chain(self.mask_image().iter());
+        let layers = layers.chain([self.border_image_source(), self.list_style_image()]);
+        let layers = layers.filter_map(|image| if let NoneOr::Value(image) = image { Some(image) } else { None });
+        let content = if let Content::Items { items, .. } = self.content() { &items[..] } else { &[] };
+        let content = content.iter().filter_map(|i| if let ContentItem::Image(image) = i { Some(image) } else { None });
+        let shape = if let ShapeOutside::Image(image) = self.shape_outside() { Some(image) } else { None };
+        layers.chain(content).chain(shape).chain(self.cursor().images.iter().map(|cursor| &cursor.image))
+    }
+
     /// Pinta algo suyo además de lo que lleva dentro y de su borde: un fondo, una sombra o un contorno.
     pub fn has_decorations(&self) -> bool {
         *self.background_color() != Color::TRANSPARENT

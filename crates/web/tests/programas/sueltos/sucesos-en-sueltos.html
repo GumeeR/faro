@@ -1,0 +1,101 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const arbol = () => {
+  const a = document.createElement('div'), b = document.createElement('div'), c = document.createElement('button');
+  a.nombre = 'a'; b.nombre = 'b'; c.nombre = 'c';
+  for (const e of [a, b, c]) {
+    e.addEventListener('click', function (ev) { log('sube', this.nombre, ev.eventPhase, ev.target.nombre); });
+    e.addEventListener('click', function () { log('baja', this.nombre); }, true);
+  }
+  a.append(b); b.append(c);
+  return c;
+};
+
+prueba('suben por los padres', async () => {
+  const c = arbol();
+  await pausa();
+  c.click();
+});
+
+prueba('un oyente quita su árbol en mitad del camino', async () => {
+  const c = (() => {
+    const c = arbol();
+    c.addEventListener('click', function (e) {
+      const b = this.parentNode;
+      b.remove();
+      this.remove();
+      log('quitado', e.composedPath().map((n) => n.nombre));
+    }, { once: true });
+    return c;
+  })();
+  await pausa();
+  c.click();
+  log(c.parentNode);
+  c.click();
+});
+
+prueba('el árbol de la página se va en mitad del suceso', async () => {
+  (() => {
+    const c = arbol(), a = c.parentNode.parentNode;
+    document.body.append(a);
+    c.addEventListener('click', () => { document.body.lastElementChild.remove(); log('fuera'); });
+    c.click();
+  })();
+});
+
+prueba('un oyente espera y luego mira el árbol', async () => {
+  const fin = (() => {
+    const c = arbol();
+    return new Promise((ok) => {
+      c.addEventListener('click', async (e) => {
+        const t = e.target;
+        t.parentNode.parentNode.remove();
+        await pausa();
+        log('después', t.nombre, t.parentNode.nombre, t.parentNode.parentNode.nombre, e.currentTarget, e.composedPath());
+        ok();
+      });
+      c.click();
+    });
+  })();
+  await fin;
+});
+
+prueba('delegación con solo el hijo', async () => {
+  const hoja = (() => {
+    const ul = document.createElement('ul');
+    ul.innerHTML = '<li><span>x</span></li>';
+    ul.nombre = 'lista';
+    ul.addEventListener('elegir', (e) => log('elegido', e.target.textContent, e.currentTarget.nombre, e.detail));
+    return ul.firstChild.firstChild;
+  })();
+  await pausa();
+  hoja.dispatchEvent(new CustomEvent('elegir', { bubbles: true, detail: { n: 7 } }));
+  log(hoja.closest('ul').nombre);
+});
+
+prueba('opciones once, passive y signal', async () => {
+  const [hoja, corte] = (() => {
+    const p = document.createElement('div'), h = p.appendChild(document.createElement('i')), c = new AbortController();
+    p.addEventListener('y', () => log('una vez'), { once: true });
+    p.addEventListener('y', (e) => { e.preventDefault(); log('pasivo', e.defaultPrevented); }, { passive: true });
+    p.addEventListener('y', () => log('con señal'), { signal: c.signal });
+    p.addEventListener('y', { handleEvent(e) { log('objeto', e.type); } });
+    return [h, c];
+  })();
+  await pausa();
+  const y = () => hoja.dispatchEvent(new Event('y', { bubbles: true, cancelable: true }));
+  log(y());
+  corte.abort();
+  log(y());
+});
+
+prueba('composedPath en un árbol suelto', async () => {
+  const c = arbol();
+  await pausa();
+  c.addEventListener('z', (e) => log(e.composedPath(), e.composedPath().map((n) => n.nombre)));
+  c.dispatchEvent(new Event('z'));
+});
+</script>

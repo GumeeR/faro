@@ -10,7 +10,9 @@ use faro_layout::{ContentSource, LayoutTree, ScrollOffsets, StackingTree, layout
 use faro_style::StyleTree;
 
 pub use self::fuentes::Fonts;
+use anclas::Rules;
 
+mod anclas;
 mod fuentes;
 
 /// Lo que nos podemos desviar de Chromium, en píxeles: un paso de su punto fijo por cada suma.
@@ -27,11 +29,11 @@ pub struct Page {
 /// Analiza y maqueta una página sin imágenes.
 pub fn load(html: &str, viewport: Size, fonts: &Fonts) -> Page {
     let document = faro_html::parse_document(html, faro_html::Options::default());
-    lay_out(document, viewport, fonts, &())
+    lay_out(document, viewport, fonts, None)
 }
 
-/// Maqueta una página ya analizada.
-pub fn lay_out(document: Document, viewport: Size, fonts: &Fonts, content: &dyn ContentSource) -> Page {
+/// Maqueta una página ya analizada. Sin `content` no tiene imágenes, pero sí sus reglas `@position-try`.
+pub fn lay_out(document: Document, viewport: Size, fonts: &Fonts, content: Option<&dyn ContentSource>) -> Page {
     let quirks = document.quirks() == QuirksMode::Quirks;
     let mut cx = ParseContext::default();
     cx.quirks = quirks;
@@ -46,7 +48,8 @@ pub fn lay_out(document: Document, viewport: Size, fonts: &Fonts, content: &dyn 
     styles.set_sheets(document.root(), &sources);
     styles.update(&document, fonts);
     let size = Size::new(Lu::from_f32(viewport.width), Lu::from_f32(viewport.height));
-    let tree = layout(&document, &styles, content, &fonts.0, size);
+    let rules = Rules { document: &document, styles: &styles, fonts };
+    let tree = layout(&document, &styles, content.unwrap_or(&rules), &fonts.0, size);
     let stacking = StackingTree::new(&tree);
     Page { document, tree, stacking, scroll: ScrollOffsets::default() }
 }

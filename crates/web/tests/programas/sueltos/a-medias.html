@@ -1,0 +1,116 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+prueba('new Image con onload', async () => {
+  (() => {
+    const i = new Image();
+    i.nombre = 'suelta';
+    i.onload = function () { log('carga', this.nombre, this.width, this.height, this.complete); };
+    i.src = GIF;
+  })();
+  await pausa();
+});
+
+prueba('new Image con onerror', async () => {
+  (() => {
+    const i = new Image();
+    i.nombre = 'rota';
+    i.onload = () => log('no debe cargar');
+    i.onerror = function (e) { log('falla', this.nombre, e.type); };
+    i.src = 'data:image/png;base64,AAAA';
+  })();
+  await pausa();
+});
+
+prueba('imagen con addEventListener y con su árbol', async () => {
+  (() => {
+    const d = document.createElement('div');
+    d.nombre = 'padre';
+    const i = d.appendChild(document.createElement('img'));
+    i.addEventListener('load', (e) => log('carga', e.target.parentNode.nombre));
+    i.src = GIF;
+  })();
+  await pausa();
+});
+
+prueba('setTimeout que lleva el nodo', async () => {
+  (() => {
+    const p = document.createElement('div'), h = p.appendChild(document.createElement('b'));
+    p.nombre = 'padre';
+    p.addEventListener('ping', () => log('ping'));
+    setTimeout((n) => { log('argumento', n.parentNode.nombre); n.dispatchEvent(new Event('ping', { bubbles: true })); }, 150, h);
+    setTimeout(() => log('cierre', h.parentNode.nombre), 160);
+  })();
+  await pausa();
+});
+
+prueba('promesas que llevan el nodo', async () => {
+  const fin = (() => {
+    const e = document.createElement('p');
+    e.nombre = 'prometido';
+    return new Promise((ok) => setTimeout(ok, 150)).then(() => e).then((n) => n.nombre);
+  })();
+  log(await fin);
+});
+
+prueba('una promesa que solo resuelve un oyente del nodo', async () => {
+  const fin = (() => {
+    const i = new Image();
+    i.nombre = 'esperada';
+    const p = new Promise((ok) => { i.onload = () => ok(i); });
+    i.src = GIF;
+    return p;
+  })();
+  await pausa();
+  const i = await fin;
+  log(i.nombre, i.naturalWidth);
+});
+
+prueba('un script de texto añadido y quitado', async () => {
+  (() => {
+    const s = document.createElement('script');
+    s.marca = 'propia';
+    s.textContent = 'log("corre", document.currentScript.marca); setTimeout((s) => log("sigue", s.marca, s.isConnected), 100, document.currentScript);';
+    document.body.append(s);
+    s.remove();
+  })();
+  await pausa();
+});
+
+prueba('un script con src añadido y quitado', async () => {
+  (() => {
+    const s = document.createElement('script');
+    s.marca = 'externa';
+    s.src = 'data:text/javascript,log("corre", document.currentScript.marca)';
+    s.onload = function () { log('carga', this.marca, this.isConnected); };
+    document.body.append(s);
+    s.remove();
+  })();
+  await pausa();
+});
+
+prueba('requestAnimationFrame y microtarea', async () => {
+  (() => {
+    const e = document.createElement('i');
+    e.nombre = 'cuadro';
+    queueMicrotask(() => log('micro', e.nombre));
+    requestAnimationFrame(() => log('cuadro', e.nombre));
+  })();
+  await pausa();
+});
+
+prueba('un mensaje que espera', async () => {
+  (() => {
+    const e = document.createElement('i');
+    e.nombre = 'mensaje';
+    const c = new MessageChannel();
+    c.port1.onmessage = () => log('llega', e.nombre);
+    setTimeout((p) => p.postMessage(1), 150, c.port2);
+  })();
+  await pausa();
+});
+</script>

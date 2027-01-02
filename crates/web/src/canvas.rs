@@ -5,11 +5,12 @@ use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
 
-use faro_base::Color;
+use faro_base::{Color, Image, Point, Rect};
 use faro_css::{ComputedStyle, Device, supports_declaration};
 use faro_dom::{Document, NodeId, Recording, names};
 use faro_font::{FontContext, FontRequest};
 use faro_gfx::{Filter, Surface};
+use faro_js::Reservation;
 use faro_layout::font_request;
 use faro_style::StyleTree;
 
@@ -18,6 +19,8 @@ use crate::core::StyleHost;
 /// Lado máximo de un lienzo, y píxeles que puede tener: los de Chromium.
 const MAX_SIDE: u32 = 32_767;
 const MAX_PIXELS: u64 = 16_384 * 16_384 / 4;
+/// Lo que ocupa cada uno.
+const PIXEL: usize = 4;
 
 /// Los píxeles de un `<canvas>`.
 pub(crate) struct Sheet {
@@ -28,18 +31,34 @@ pub(crate) struct Sheet {
     pub height: u32,
     /// Cambia cada vez que se vacía por cambiar de tamaño: el contexto vuelve entonces a su estado inicial.
     pub epoch: u32,
+    /// Los sujeta un objeto pequeño de JavaScript: sin contar lo que ocupan, el motor no sabría que urge soltarlo.
+    memory: Option<Reservation>,
 }
 
 impl Sheet {
     fn new(width: u32, height: u32, epoch: u32) -> Sheet {
         let fits = width <= MAX_SIDE && height <= MAX_SIDE && u64::from(width) * u64::from(height) <= MAX_PIXELS;
-        let surface = fits.then(|| Surface::try_new(width, height)).flatten().unwrap_or_else(|| Surface::new(0, 0));
-        Sheet { surface: Arc::new(surface), width, height, epoch }
+        let memory = fits.then(|| Reservation::try_new(width as usize * height as usize * PIXEL)).flatten();
+        // Si ya no cabe se queda vacía, como una enorme.
+        let surface =
+            memory.as_ref().and_then(|_| Surface::try_new(width, height)).unwrap_or_else(|| Surface::new(0, 0));
+        Sheet { surface: Arc::new(surface), width, height, epoch, memory }
     }
 
     /// Lo que hay dibujado.
     pub fn surface(&self) -> &Arc<Surface> {
         &self.surface
+    }
+
+    /// Cambia los píxeles por otros, que pueden ser más o menos.
+    pub fn show(&mut self, image: &Image) {
+        let (width, height) = (image.width(), image.height());
+        if (self.surface.width(), self.surface.height()) != (width, height) {
+            self.memory = None;
+            *self = Sheet::new(width, height, self.epoch + 1);
+        }
+        let all = Rect::new(0, 0, width as i32, height as i32);
+        self.surface_mut().write(image, Point::new(0, 0), Some(all));
     }
 
     /// Para dibujar encima.
@@ -67,6 +86,11 @@ impl Canvases {
         sheet
     }
 
+    /// Apunta de quién son unos que ya existen.
+    pub fn keep(&mut self, node: NodeId, sheet: &Rc<RefCell<Sheet>>) {
+        self.sheets.insert(node, Rc::downgrade(sheet));
+    }
+
     /// Los de uno que ya los tenga.
     pub fn get(&self, node: NodeId) -> Option<Rc<RefCell<Sheet>>> {
         self.sheets.get(&node)?.upgrade()
@@ -76,8 +100,10 @@ impl Canvases {
     pub fn reset(&mut self, document: &Document, node: NodeId) {
         if let Some(sheet) = self.get(node) {
             let (width, height) = size(document, node);
-            let epoch = sheet.borrow().epoch + 1;
-            *sheet.borrow_mut() = Sheet::new(width, height, epoch);
+            let mut sheet = sheet.borrow_mut();
+            // Los de antes ya no cuentan al mirar si caben.
+            sheet.memory = None;
+            *sheet = Sheet::new(width, height, sheet.epoch + 1);
         }
     }
 }

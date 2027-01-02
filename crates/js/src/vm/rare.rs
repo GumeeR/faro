@@ -137,7 +137,7 @@ pub(super) fn execute(
         }
         Op::AppendHole { array } => create::append(&reg!(array), vec![Value::Empty]),
         Op::AppendSpread { array, src, is_last_argument } => {
-            let items = iterate::spread(ctx, &reg!(src), is_last_argument)?;
+            let items = iterate::spread(ctx, code, &reg!(src), is_last_argument)?;
             create::append(&reg!(array), items);
         }
         Op::Concat { dst, first, count } => {
@@ -154,8 +154,9 @@ pub(super) fn execute(
 
         // ------------------------------------------------------------------ funciones y clases
         Op::SetHome { func, home } => {
-            let home = reg!(home).as_object().cloned();
-            create::with_extra(&reg!(func), |extra| extra.home = home);
+            if let (Value::Object(func), Value::Object(home)) = (&reg!(func), &reg!(home)) {
+                create::set_home(func, home);
+            }
         }
         Op::SetFunctionName { kind, func, key } => {
             create::set_function_name(ctx, &reg!(func), &reg!(key), kind)?;
@@ -168,8 +169,9 @@ pub(super) fn execute(
             put!(dst + 1, Value::Object(prototype));
         }
         Op::SetFields { class, func } => {
-            let fields = reg!(func).as_object().cloned();
-            create::with_extra(&reg!(class), |extra| extra.fields = fields);
+            if let (Value::Object(class), Value::Object(fields)) = (&reg!(class), &reg!(func)) {
+                class.rare().borrow_mut().fields = Some(fields.clone());
+            }
         }
         Op::GetFields { dst, class } => put!(dst, create::field_initializer(&reg!(class))),
         Op::GetSuperConstructor { dst, class } => put!(dst, create::super_constructor(ctx, &reg!(class))?),
@@ -185,20 +187,9 @@ pub(super) fn execute(
                 None => reg!(this) = value,
             }
         }
-        Op::MakeArguments { dst } => {
-            let (args, callee) = match ctx.frames.last() {
-                Some(frame) => {
-                    (frame.args.as_deref().unwrap_or_default().to_vec(), Value::from(frame.function.as_ref()))
-                }
-                None => return Ok(()),
-            };
-            put!(dst, Value::Object(create::new_arguments(ctx, code, args, callee, env)));
-        }
-        Op::MakeRest { dst } => {
-            let args = ctx.frames.last().and_then(|frame| frame.args.as_deref()).unwrap_or_default();
-            let rest = args.get(usize::from(code.params)..).unwrap_or_default().to_vec();
-            put!(dst, Value::Object(ctx.new_array(rest)));
-        }
+        Op::MakeArguments { dst } => put!(dst, Value::Object(create::gather_arguments(ctx, code, env, false))),
+        Op::MakeRest { dst } => put!(dst, Value::Object(create::gather_arguments(ctx, code, env, true))),
+        Op::SpreadLast { dst, src } => put!(dst, iterate::spread_last(ctx, code, &reg!(src))?),
 
         // ------------------------------------------------------------------ errores
         Op::Throw { src } => {
@@ -215,7 +206,7 @@ pub(super) fn execute(
 
         // ------------------------------------------------------------------ iteración
         Op::GetIterator { dst, src, is_loop, .. } => {
-            iterate::get_iterator(ctx, regs, usize::from(dst), usize::from(src), is_loop)?;
+            iterate::get_iterator(ctx, code, regs, usize::from(dst), usize::from(src), is_loop)?;
         }
         Op::GetAsyncIterator { dst, src } => {
             iterate::get_async_iterator(ctx, regs, usize::from(dst), usize::from(src))?;

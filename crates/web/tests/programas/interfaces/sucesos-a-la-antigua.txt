@@ -1,0 +1,52 @@
+— createEvent
+BeforeUnloadEvent BeforeUnloadEvent ""
+CompositionEvent CompositionEvent ""
+CustomEvent CustomEvent ""
+DeviceMotionEvent DeviceMotionEvent ""
+DeviceOrientationEvent DeviceOrientationEvent ""
+DragEvent DragEvent ""
+Event Event ""
+Events Event ""
+FocusEvent FocusEvent ""
+HashChangeEvent HashChangeEvent ""
+HTMLEvents Event ""
+KeyboardEvent KeyboardEvent ""
+MessageEvent MessageEvent ""
+MouseEvent MouseEvent ""
+MouseEvents MouseEvent ""
+StorageEvent StorageEvent ""
+SVGEvents Event ""
+UIEvent UIEvent ""
+UIEvents UIEvent ""
+TouchEvent NotSupportedError
+PopStateEvent NotSupportedError
+KeyboardEvents KeyboardEvent ""
+WheelEvent NotSupportedError
+Nada NotSupportedError
+InvalidStateError
+— initUIEvent
+x true true [window] 3
+y false false null 0
+TypeError
+— initMouseEvent
+click true true [window] 1 2 3 5 6 true false true false 2 0 <div#b>
+q 0 false 0 null null 0
+z 1
+— initKeyboardEvent
+keydown true true [window]  2 true false true false  0 0
+— otros init
+compositionend ñ [window]
+message {n: 1} https://a.b 7 [window] 0
+null  null
+storage k null v https://a.b/c true
+null null  null
+— fromElement y toElement
+mouseover [<div#a>, <div#b>]
+mouseout [<div#b>, <div#a>]
+mouseenter [<div#a>, <div#b>]
+mouseleave [<div#b>, <div#a>]
+click [<div#a>, <div#b>]
+mousemove [<div#a>, <div#b>]
+null null true
+— getTargetRanges
+[]

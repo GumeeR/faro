@@ -18,8 +18,9 @@ use faro_url::{Origin, Url};
 use crate::database::Vault;
 use crate::frames::{Tree, WorkerSetup};
 use crate::js::{ConsoleLine, Hub, Parcel};
+use crate::languages::Languages;
 use crate::mailbox::Mailbox;
-use crate::network::{Arrival, Network, Order, Outcome, Reply, Socket, SocketSink, StreamSink};
+use crate::network::{Answer, Arrival, Network, Order, Outcome, Reply, Socket, SocketSink, StreamSink};
 use crate::page::Options;
 
 /// Cuántos puede haber a la vez en todo el programa, y cuántos en una pestaña. Cada uno es un hilo.
@@ -47,6 +48,8 @@ pub(crate) enum Mail {
     Port { frame: u32, id: u64, parcel: Parcel },
     /// Uno para un `BroadcastChannel`, con el origen de quien lo manda.
     Channel { frame: u32, id: u64, parcel: Parcel, origin: String },
+    /// Un cerrojo que esperaba ese marco ya es suyo, o se lo han quitado.
+    Lock { frame: u32, id: u64, is_held: bool },
     /// Uno para el propio `Worker`.
     Message(Parcel),
     /// Algo de un `Worker` que ha creado ese marco.
@@ -80,6 +83,8 @@ pub(crate) struct Handle {
     is_over: Arc<AtomicBool>,
     /// Lo que hace falta para ponerlo en marcha, mientras no lo esté.
     pub launch: RefCell<Option<Launch>>,
+    /// Su guion, si es un módulo y su dirección es de las que libera la página.
+    pub kept: RefCell<Option<Answer>>,
 }
 
 /// Lo que se decide al crearlo.
@@ -102,7 +107,7 @@ impl Handle {
     pub fn new(frame: u32, launch: Launch) -> Handle {
         // Quien está dentro espera en el propio buzón, así que no hay que avisar a nadie más.
         let inbox = Arc::new(Mailbox::new(Arc::new(|| {})));
-        Handle { frame, inbox, is_over: Arc::default(), launch: RefCell::new(Some(launch)) }
+        Handle { frame, inbox, is_over: Arc::default(), launch: RefCell::new(Some(launch)), kept: RefCell::default() }
     }
 
     /// Arranca su hilo. `script` es su guion, si no es un módulo. Falso si no puede haber más.
@@ -117,6 +122,7 @@ impl Handle {
             launch,
             script,
             looks: (options.scale, options.dark, options.reduced_motion),
+            languages: options.languages.clone(),
             hub: parent.hub.clone(),
             vault: parent.vault(),
             network: parent.network.share(),
@@ -172,6 +178,7 @@ struct Start {
     launch: Launch,
     script: Option<String>,
     looks: (f32, bool, bool),
+    languages: Languages,
     hub: Hub,
     vault: Arc<Vault>,
     network: Option<Box<dyn Network + Send>>,
@@ -237,10 +244,12 @@ impl Drop for Inside {
 }
 
 fn run(start: Start, guard: Guard) {
-    let Start { launch, script, looks: (scale, dark, reduced_motion), hub, vault, network, inbox, line } = start;
+    let Start { launch, script, looks: (scale, dark, reduced_motion), languages, hub, vault, network, inbox, line } =
+        start;
     let nudged = inbox.clone();
     let options = Options {
         scale,
+        languages,
         dark,
         reduced_motion,
         is_live: true,
@@ -313,6 +322,10 @@ impl Network for Relay {
     fn share(&self) -> Option<Box<dyn Network + Send>> {
         self.direct.as_ref()?.share()
     }
+
+    fn wants_privacy(&self, top: &Url) -> bool {
+        self.direct.as_ref().is_some_and(|network| network.wants_privacy(top))
+    }
 }
 
 /// Pide algo y espera a tenerlo: `importScripts` no deja seguir al `Worker` hasta entonces. Quien lo creó no espera nunca por él, así que siempre
@@ -326,7 +339,7 @@ pub(crate) fn wait_for(tree: &Tree, order: Order) -> Outcome {
             Ok((_, Arrival::Whole(outcome))) => return outcome,
             Ok(_) => {}
             Err(std::sync::mpsc::RecvTimeoutError::Timeout) if !is_over() => {}
-            Err(_) => return Err(faro_http::Error::new(ErrorKind::Cancelled, "ya no hace falta").to_string()),
+            Err(_) => return Err(faro_http::Error::new(ErrorKind::Cancelled, "ya no hace falta").into()),
         }
     }
 }

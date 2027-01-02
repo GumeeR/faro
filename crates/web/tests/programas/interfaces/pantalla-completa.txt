@@ -1,0 +1,71 @@
+— por qué no
+true true true false
+false null false null null
+normal TypeError Permissions check failed
+suelto TypeError Element is not connected
+diálogo TypeError Dialog elements are invalid
+diálogo suelto TypeError Dialog elements are invalid
+popover TypeError The element is already open as a Popover, and therefore cannot be opened via the fullscreen API.
+popover cerrado TypeError Permissions check failed
+svg TypeError Permissions check failed
+rect TypeError Element is not an HTML or SVG element
+math TypeError Element is not an HTML or SVG element
+otro TypeError Element is not an HTML or SVG element
+marco sin permiso TypeError Disallowed by permissions policy
+otro documento TypeError Failed to execute 'requestFullscreen' on 'Element': Document not active
+opción TypeError Failed to execute 'requestFullscreen' on 'Element': Failed to read the 'navigationUI' property from 'FullscreenOptions': The provided value 'x' is not a valid enum value of type FullscreenNavigationUI.
+opciones TypeError Failed to execute 'requestFullscreen' on 'Element': The provided value is not of type 'FullscreenOptions'.
+sin opciones TypeError Permissions check failed
+sin elemento TypeError Failed to execute 'requestFullscreen' on 'Element': Illegal invocation
+salir TypeError Failed to execute 'exitFullscreen' on 'Document': Document not active
+salir de otro TypeError Failed to execute 'exitFullscreen' on 'Document': Document not active
+con prefijo undefined
+y con mayúscula undefined
+salir con prefijo undefined
+cancelar undefined
+— los sucesos
+null
+rechazo x
+rechazo salir
+rechazo p
+documento fullscreenerror true true false #document Event
+ventana fullscreenerror true true false #document Event
+p fullscreenerror true true false p Event
+a fullscreenerror true true false p Event
+onfullscreenerror
+documento fullscreenerror true true false p Event
+ventana fullscreenerror true true false p Event
+a webkitfullscreenerror true true false a Event
+documento webkitfullscreenerror true true false a Event
+onwebkitfullscreenerror
+ventana webkitfullscreenerror true true false a Event
+host fullscreenerror true true false host Event
+documento fullscreenerror true true false host Event
+ventana fullscreenerror true true false host Event
+fotograma 1
+fotograma 2
+null false true
+— qué hay
+Element onfullscreenchange get set true true
+Element onfullscreenerror get set true true
+Element onwebkitfullscreenchange get set true true
+Element onwebkitfullscreenerror get set true true
+Element requestFullscreen 0  true true
+Element webkitRequestFullScreen 0  true true
+Element webkitRequestFullscreen 0  true true
+Document exitFullscreen 0  true true
+Document fullscreen get set true true
+Document fullscreenElement get set true true
+Document fullscreenEnabled get set true true
+Document onfullscreenchange get set true true
+Document onfullscreenerror get set true true
+Document onwebkitfullscreenchange get set true true
+Document onwebkitfullscreenerror get set true true
+Document webkitCancelFullScreen 0  true true
+Document webkitCurrentFullScreenElement get  true true
+Document webkitExitFullscreen 0  true true
+Document webkitFullscreenElement get  true true
+Document webkitFullscreenEnabled get  true true
+Document webkitIsFullScreen get  true true
+ShadowRoot fullscreenElement get set true true
+false true true false

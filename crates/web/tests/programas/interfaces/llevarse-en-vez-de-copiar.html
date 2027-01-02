@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Lo que se lleva un mensaje en vez de copiarse, hojas de documentos sin ventana y la batería</title><script src="../registro.js"></script>
+<body><script>
+const t = async (n, f) => {
+  let v;
+  try { v = await Promise.race([f(), new Promise((r) => setTimeout(() => r('colgado'), 1500))]); } catch (e) { v = e?.name + ' ' + e?.message; }
+  log(n + ':', String(v));
+};
+const lienzo = (c = 'lime') => { const a = new OffscreenCanvas(4, 4), b = a.getContext('2d'); b.fillStyle = c; b.fillRect(0, 0, 4, 4); return a; };
+// Chromium mueve un poco cada color a propósito.
+const px = (x) => [...x.getImageData(0, 0, 1, 1).data].map((n) => (n > 250 ? 255 : n < 5 ? 0 : n)).join();
+prueba('todo', async () => {
+  await t('mapa clonado', async () => { const b = await createImageBitmap(lienzo()); const k = structuredClone(b); return [k instanceof ImageBitmap, k.width, b.width].join(); });
+  await t('mapa transferido', async () => { const b = await createImageBitmap(lienzo()); const k = structuredClone(b, { transfer: [b] }); const c = new OffscreenCanvas(4, 4).getContext('2d'); c.drawImage(k, 0, 0); return [k.width, b.width, px(c)].join(); });
+  await t('mapa cerrado', async () => { const b = await createImageBitmap(lienzo()); b.close(); return structuredClone(b); });
+  await t('mapa cerrado transferido', async () => { const b = await createImageBitmap(lienzo()); b.close(); return structuredClone(b, { transfer: [b] }); });
+  await t('lienzo suelto clonado', () => structuredClone(lienzo()));
+  await t('lienzo suelto con contexto', () => { const a = lienzo(); return structuredClone(a, { transfer: [a] }); });
+  await t('lienzo suelto', () => { const a = new OffscreenCanvas(5, 6); const k = structuredClone(a, { transfer: [a] }); let g; try { a.getContext('2d'); } catch (e) { g = e.name + ' ' + e.message; } return [k instanceof OffscreenCanvas, k.width, k.height, a.width, a.height, g].join(); });
+  await t('lienzo dos veces', () => { const a = new OffscreenCanvas(5, 6); structuredClone(a, { transfer: [a] }); return structuredClone(a, { transfer: [a] }); });
+  await t('lienzo repetido', () => { const a = new OffscreenCanvas(5, 6); return structuredClone(a, { transfer: [a, a] }); });
+  await t('lienzo de pagina', () => structuredClone(document.createElement('canvas')));
+  await t('control', () => { const c = document.createElement('canvas'); c.width = 7; const a = c.transferControlToOffscreen(); return [a.width, a instanceof OffscreenCanvas].join(); });
+  await t('control dos', () => { const c = document.createElement('canvas'); c.transferControlToOffscreen(); c.transferControlToOffscreen(); });
+  await t('control con contexto', () => { const c = document.createElement('canvas'); c.getContext('2d'); c.transferControlToOffscreen(); });
+  await t('control getContext', () => { const c = document.createElement('canvas'); c.transferControlToOffscreen(); return c.getContext('2d'); });
+  await t('control width', () => { const c = document.createElement('canvas'); c.transferControlToOffscreen(); c.width = 3; });
+  await t('control pinta', async () => { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.transferControlToOffscreen().getContext('2d'); x.fillStyle = 'lime'; x.fillRect(0, 0, 4, 4); await new Promise((r) => setTimeout(r, 100)); const d = new OffscreenCanvas(4, 4).getContext('2d'); d.drawImage(c, 0, 0); return px(d); });
+  await t('lectura', async () => { const s = new ReadableStream({ start(k) { k.enqueue({ a: 1 }); k.enqueue('dos'); k.close(); } }); const k = structuredClone(s, { transfer: [s] }); const r = k.getReader(); return [k instanceof ReadableStream, s.locked, JSON.stringify(await r.read()), JSON.stringify(await r.read()), JSON.stringify(await r.read())].join(); });
+  await t('lectura sin transferir', () => structuredClone(new ReadableStream()));
+  await t('escritura sin transferir', () => structuredClone(new WritableStream()));
+  await t('paso sin transferir', () => structuredClone(new TransformStream()));
+  await t('lectura cerrada con llave', () => { const s = new ReadableStream(); s.getReader(); return structuredClone(s, { transfer: [s] }); });
+  await t('escritura cerrada con llave', () => { const s = new WritableStream(); s.getWriter(); return structuredClone(s, { transfer: [s] }); });
+  await t('paso cerrado con llave', () => { const s = new TransformStream(); s.readable.getReader(); return structuredClone(s, { transfer: [s] }); });
+  await t('lectura incopiable', async () => { const s = new ReadableStream({ start(k) { k.enqueue(() => {}); }, cancel(r) { s.r = r?.name; } }); const k = structuredClone(s, { transfer: [s] }); return k.getReader().read().catch((e) => 'rechaza ' + e.name + ' ' + e.message).then(async (x) => (await new Promise((r) => setTimeout(r, 50)), x + ' ' + s.r)); });
+  await t('lectura error', async () => { const s = new ReadableStream({ start(k) { k.error(new RangeError('mal')); } }); const k = structuredClone(s, { transfer: [s] }); return k.getReader().read().catch((e) => 'rechaza ' + e.name + ' ' + e.message); });
+  await t('lectura cancelada', async () => { let m; const s = new ReadableStream({ cancel(r) { m = r; } }); const k = structuredClone(s, { transfer: [s] }); await k.cancel('adiós'); await new Promise((r) => setTimeout(r, 50)); return m; });
+  await t('escritura', async () => { const l = []; const s = new WritableStream({ write(v) { l.push(JSON.stringify(v)); }, close() { l.push('fin'); } }); const k = structuredClone(s, { transfer: [s] }); const g = k.getWriter(); await g.write({ a: 1 }); await g.write(2); await g.close(); await new Promise((r) => setTimeout(r, 50)); return [s.locked, ...l].join(); });
+  await t('escritura abortada', async () => { let m; const s = new WritableStream({ abort(r) { m = r; } }); const k = structuredClone(s, { transfer: [s] }); await k.abort('ya'); await new Promise((r) => setTimeout(r, 50)); return m; });
+  await t('paso', async () => { const s = new TransformStream({ transform(v, k) { k.enqueue(v * 2); } }); const k = structuredClone(s, { transfer: [s] }); const g = k.writable.getWriter(), r = k.readable.getReader(); g.write(4); return [k instanceof TransformStream, s.readable.locked, s.writable.locked, (await r.read()).value].join(); });
+  await t('lectura por ventana', async () => { const s = new ReadableStream({ start(k) { k.enqueue('v'); k.close(); } }); const p = new Promise((r) => addEventListener('message', (e) => r(e.data), { once: true })); postMessage(s, '*', [s]); return (await (await p).getReader().read()).value; });
+  await t('lectura por puerto', async () => { const c = new MessageChannel(); const s = new ReadableStream({ start(k) { k.enqueue('p'); k.close(); } }); const p = new Promise((r) => c.port2.onmessage = (e) => r(e.data)); c.port1.postMessage({ s }, [s]); return (await (await p).s.getReader().read()).value; });
+  for (const [n, x] of [['{}', () => ({})], ['funcion', () => () => {}], ['body', () => document.body], ['Blob', () => new Blob([])], ['numero', () => 1], ['uint8', () => new Uint8Array(1)], ['ImageData', () => new ImageData(1, 1)], ['senal', () => new AbortController().signal]]) {
+  await t('transferir ' + n, () => structuredClone(1, { transfer: [x()] }));
+  await t('ventana ' + n, () => postMessage(1, '*', [x()]));
+  await t('puerto ' + n, () => new MessageChannel().port1.postMessage(1, [x()]));
+  await t('clonar ' + n, () => String(structuredClone(x())));
+  }
+  await t('buffer suelto', () => { const b = new ArrayBuffer(3); structuredClone(b, { transfer: [b] }); return structuredClone(b, { transfer: [b] }); });
+  await t('buffer repetido', () => { const b = new ArrayBuffer(3); return structuredClone(b, { transfer: [b, b] }); });
+  await t('transfer no lista', () => structuredClone(1, { transfer: 4 }));
+  await t('puerto repetido', () => { const b = new MessageChannel().port1; return structuredClone(b, { transfer: [b, b] }); });
+  await t('bateria new', () => new BatteryManager());
+  await t('bateria on', async () => { const b = await navigator.getBattery(); let n = 0; b.onlevelchange = () => n++; b.dispatchEvent(new Event('levelchange')); return n; });
+  const H = (f) => () => { const d = document.implementation.createHTMLDocument(''); return f(d); };
+  await t('hoja sin ventana', H((d) => { const s = d.createElement('style'); s.textContent = 'a{color:red} b{}'; d.head.append(s); return [s.sheet.cssRules.length, s.sheet.cssRules[0].cssText, s.sheet.ownerNode === s, d.styleSheets.length, d.styleSheets[0] === s.sheet].join(); }));
+  await t('hoja sin ventana inserta', H((d) => { const s = d.createElement('style'); d.head.append(s); s.sheet.insertRule('a{color:red}'); return s.sheet.cssRules.length + s.textContent; }));
+  await t('hoja suelta', H((d) => d.createElement('style').sheet));
+  await t('hoja parser', () => { const d = new DOMParser().parseFromString('<style media=print title=x>p{top:1px}</style>', 'text/html'); const s = d.querySelector('style').sheet; return [s?.cssRules.length, s?.media.mediaText, s?.title, d.styleSheets.length].join(); });
+  await t('hoja parser svg', () => { const d = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg"><style>p{top:1px}</style></svg>', 'image/svg+xml'); return d.querySelector('style').sheet?.cssRules.length; });
+  await t('hoja cambia', H((d) => { const s = d.createElement('style'); d.head.append(s); const a = s.sheet; s.textContent = 'i{top:1px}'; return [s.sheet.cssRules.length, a === s.sheet].join(); }));
+  await t('hoja quita', H((d) => { const s = d.createElement('style'); d.head.append(s); s.remove(); return s.sheet; }));
+  await t('hoja link sin ventana', H((d) => { const s = d.createElement('link'); s.rel = 'stylesheet'; s.href = 'data:text/css,a{}'; d.head.append(s); return s.sheet; }));
+  await t('hoja plantilla', () => { const a = document.createElement('template'); a.innerHTML = '<style>a{}</style>'; return a.content.firstChild.sheet; });
+  await t('hoja tipo', H((d) => { const s = d.createElement('style'); s.type = 'text/x'; s.textContent = 'a{}'; d.head.append(s); return s.sheet; }));
+  await t('hoja disabled', H((d) => { const s = d.createElement('style'); d.head.append(s); const r = [s.disabled]; s.disabled = true; r.push(s.disabled, s.sheet.disabled); return r.join(); }));
+  await t('hoja adopta', H((d) => { const s = d.createElement('style'); s.textContent = 'a{}'; d.head.append(s); document.head.append(s); const r = s.sheet?.cssRules.length; s.remove(); return r; }));
+  const svg = (a = '') => { const d = document.createElement('div'); d.innerHTML = `<svg><style ${a}>.q{color:rgb(9,9,9)}</style></svg>`; document.body.append(d); return d.querySelector('style'); };
+  await t('svg style vacio', () => { const s = svg(); return [s.media, s.title, s.type, s.disabled, s.sheet?.cssRules.length].join('|'); });
+  await t('svg style pone', () => { const s = svg(); s.media = 'print'; s.title = 'z'; s.type = 'text/css'; s.disabled = true; return [s.outerHTML, s.sheet.disabled].join(); });
+});
+</script>

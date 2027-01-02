@@ -111,6 +111,10 @@ impl Embedder for Host {
         }
     }
 
+    fn copy(&self, text: &str) {
+        (self.report)(Report::Copied(text.to_owned()));
+    }
+
     fn may_persist(&self, origin: &str) -> bool {
         self.shared.profile().has_bookmark_in(origin)
     }

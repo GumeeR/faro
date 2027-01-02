@@ -1,0 +1,69 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<x-a id=uno></x-a>
+<div id=anfitrion><x-a id=luz></x-a></div>
+<template id=plantilla><x-a id=inerte></x-a></template>
+<button id=b1 is=x-boton></button><button id=b2></button><p id=b3 is=x-boton></p>
+<div id=zona></div>
+<script>
+const calls = [], say = (what) => { log(what + ':', calls.join(' ')); calls.length = 0; };
+const clase = (base, extra = () => {}) => class extends base {
+  constructor() { super(); calls.push('+' + (this.id || '?')); extra(this); }
+  connectedCallback() { calls.push('dentro:' + (this.id || '?')); }
+  disconnectedCallback() { calls.push('fuera:' + (this.id || '?')); }
+};
+const make = (html) => { const t = document.createElement('div'); t.innerHTML = html; return t; };
+const shadow = (host, html, mode = 'open') => { const s = host.attachShadow({ mode }); s.innerHTML = html; return s; };
+
+prueba('en orden, también dentro de las sombras', () => {
+  const s = shadow(anfitrion, '<x-a id=sombra1></x-a><div id=dos><x-a id=luz2></x-a></div><x-a id=sombra2></x-a>');
+  shadow(s.getElementById('dos'), '<x-a id=honda></x-a><x-nada></x-nada>', 'closed');
+  zona.append(document.createElementNS('http://www.w3.org/2000/svg', 'x-a'));
+  const suelto = document.createElement('x-a'); suelto.id = 'suelto';
+  const aparte = document.implementation.createHTMLDocument(''); aparte.body.innerHTML = '<x-a id=otro></x-a>';
+  customElements.define('x-a', clase(HTMLElement));
+  say('definir');
+  log(suelto instanceof customElements.get('x-a'), plantilla.content.firstChild.matches(':defined'), aparte.body.firstChild.matches(':defined'), zona.firstChild.matches(':defined'));
+  customElements.upgrade(suelto); say('a mano');
+});
+
+prueba('los que amplían a uno del navegador', () => {
+  const b4 = document.createElement('button', { is: 'x-boton' }); b4.id = 'b4'; zona.append(b4);
+  zona.append(document.createElement('x-boton')); log(b1.matches(':defined'), b2.matches(':defined'), b3.matches(':defined'), b4.matches(':defined'));
+  customElements.define('x-boton', clase(HTMLButtonElement), { extends: 'button' });
+  say('definir');
+  log(b1.matches(':defined'), b2.matches(':defined'), b3.matches(':defined'), b4 instanceof customElements.get('x-boton'));
+});
+
+prueba('el que se define cambia a los demás mientras', () => {
+  zona.innerHTML = '<x-c id=c1></x-c><x-c id=c2></x-c><x-c id=c3></x-c>';
+  customElements.define('x-c', clase(HTMLElement, (e) => {
+    if (e.id === 'c1') { document.getElementById('c2').remove(); const n = document.createElement('div'); n.innerHTML = '<x-c id=nuevo></x-c>'; zona.append(n); }
+  }));
+  say('definir');
+});
+
+prueba('meter un árbol con sombras', () => {
+  const top = make('<div id=h><x-a id=l1></x-a></div><x-a id=l2></x-a>'); calls.length = 0;
+  shadow(top.firstChild, '<x-a id=s1></x-a>'); say('preparar');
+  zona.append(top); say('meter');
+  top.remove(); say('sacar');
+});
+
+prueba('a mano, con sombras y desde un trozo', () => {
+  const aparte = document.implementation.createHTMLDocument('');
+  const f = document.createDocumentFragment(), d = document.createElement('div'); d.innerHTML = '<x-d id=d1></x-d><div><x-d id=d2></x-d></div>'; f.append(d);
+  shadow(d.lastChild, '<x-d id=ds></x-d>');
+  customElements.define('x-d', clase(HTMLElement)); say('definir');
+  customElements.upgrade(f); say('a mano');
+  customElements.upgrade(f); say('otra vez');
+  customElements.upgrade(document.createTextNode('')); say('un texto');
+});
+
+prueba('muchas definiciones', () => {
+  zona.innerHTML = Array.from({ length: 30 }, (_, i) => `<x-m${i} id=m${i}></x-m${i}>`).join('');
+  for (let i = 29; i >= 0; i -= 7) customElements.define('x-m' + i, clase(HTMLElement));
+  for (let i = 0; i < 40; i++) customElements.define('x-nadie' + i, clase(HTMLElement));
+  say('definir'); log(zona.querySelectorAll(':defined').length, zona.querySelectorAll(':not(:defined)').length);
+});
+</script>

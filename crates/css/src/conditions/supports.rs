@@ -10,7 +10,7 @@ pub(crate) const FONT_FORMATS: [&str; 5] = ["collection", "opentype", "truetype"
 pub(crate) const FONT_TECHNOLOGIES: [&str; 2] = ["features-opentype", "variations"];
 
 /// Reglas que tienen efecto o que al menos se conservan.
-const AT_RULES: [&str; 13] = [
+const AT_RULES: [&str; 14] = [
     "charset",
     "container",
     "counter-style",
@@ -21,6 +21,7 @@ const AT_RULES: [&str; 13] = [
     "media",
     "namespace",
     "page",
+    "position-try",
     "property",
     "scope",
     "starting-style",

@@ -1,0 +1,131 @@
+— todo
+getImageData: 0,0,255,255false
+getImageData al reves: 255,0,0,255
+getImageData {}: TypeError Illegal invocation
+getImageData proto: TypeError Illegal invocation
+getImageData lienzo: TypeError Illegal invocation
+getImageData 0: TypeError Illegal invocation
+getImageData 0b: ajeno IndexSizeError Failed to execute 'getImageData' on 'CanvasRenderingContext2D': The source width is 0.
+canvas get: true
+canvas get {}: TypeError Illegal invocation
+measureText: true
+measureText {}: TypeError Illegal invocation
+getTransform: 1
+getTransform {}: TypeError Illegal invocation
+createImageData: 2
+createImageData {}: TypeError Illegal invocation
+createImageData ajena: 3
+putImageData ajena: 0,255,255,255
+putImageData en ajeno: 255,255,0,255
+putImageData {}: TypeError Failed to execute 'putImageData' on 'CanvasRenderingContext2D': parameter 1 is not of type 'ImageData'.
+putImageData this {}: TypeError Illegal invocation
+drawImage ajeno: 0,0,255,255
+drawImage en ajeno: 0,0,255,255
+drawImage prestado: 0,255,0,255
+drawImage {}: TypeError Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The provided value is not of type '(CSSImageValue or HTMLCanvasElement or HTMLImageElement or HTMLVideoElement or ImageBitmap or OffscreenCanvas or SVGImageElement or VideoFrame)'.
+createPattern ajeno: 0,255,0,255
+toDataURL: true
+toDataURL {}: TypeError Illegal invocation
+toDataURL div: TypeError Illegal invocation
+toBlob: true
+toBlob {}: TypeError Illegal invocation
+getContext: true
+getContext nuevo: true,false,true,true
+getContext {}: TypeError Illegal invocation
+getContext div: TypeError Illegal invocation
+width {}: TypeError Illegal invocation
+adoptado: 0,0,255,255|true|true|255,0,0,255|255,0,0,255
+OffscreenCanvas ajeno: 0,255,0,2554
+OffscreenCanvas getContext: true
+OffscreenCanvas {}: TypeError Illegal invocation
+OffscreenCanvas width {}: TypeError Illegal invocation
+ImageBitmap ajeno: 4,4
+ImageBitmap {}: TypeError Illegal invocation
+Blob en Blob: holaarchivo
+Blob.text: hola
+Blob.size: 4
+Blob.size {}: TypeError Illegal invocation
+Blob.text {}: TypeError Failed to execute 'text' on 'Blob': Illegal invocation
+Blob.slice {}: TypeError Illegal invocation
+File.name: a.txt
+FileReader: hola
+FileReader {}: TypeError Failed to execute 'readAsText' on 'FileReader': parameter 1 is not of type 'Blob'.
+createObjectURL: hola
+createObjectURL {}: TypeError Failed to execute 'createObjectURL' on 'URL': Overload resolution failed.
+Response blob: hola
+Response blob tipo: text/x
+clonar blob: true,hola,true,a.txt,5,text/y
+clonar ImageData: true,2,3
+Response FormData: multipart/form-data; boundary=1
+FormData.get: 1
+FormData.get {}: TypeError Illegal invocation
+FormData append ajeno: true,false,blob,true,a.txt
+FormData form ajeno: 7
+FormData {}: TypeError Failed to construct 'FormData': parameter 1 is not of type 'HTMLFormElement'.
+Response USP: application/x-www-form-urlencoded;charset=UTF-8a=1&b=2
+new USP: a=1&b=2
+USP.get: 2
+USP.get {}: TypeError Illegal invocation
+new Headers: a,1;b,2
+Headers.get: 2
+Headers.get {}: TypeError Illegal invocation
+Response headers: 2
+Request.text: cuerpo
+Request.url: POST
+Request.url {}: TypeError Illegal invocation
+Response.text: r
+Response.status {}: TypeError Illegal invocation
+Response.clone: r
+addEventListener signal: 1
+any: true,3
+aborted: true,3
+aborted {}: TypeError Illegal invocation
+abort: 4
+fetch signal {}: TypeError Failed to execute 'fetch' on 'Window': Failed to read the 'signal' property from 'RequestInit': Failed to convert value to 'AbortSignal'.
+any {}: TypeError Failed to execute 'any' on 'AbortSignal': Failed to convert value to 'AbortSignal'.
+Response flujo: flujo
+getReader: fl
+new Reader: false
+pipeTo: 5
+pipeTo 2: 5
+pipeThrough: flujo
+pipeThrough ajeno: flujo
+pipeThrough decodifica: fl
+tee: 2
+locked: false
+locked {}: TypeError Illegal invocation
+request flujo: flujo
+for await: 5
+pipeTo signal: rechaza no
+puerto ajeno: hola,true
+puerto propio a otra: hola,true
+puerto ajeno con prestada: z
+puerto en puerto: sí
+puerto ya ido: ajeno DataCloneError Failed to execute 'postMessage' on 'Window': Port at index 0 is already neutered.
+puerto sin transferir: ajeno DataCloneError Failed to execute 'postMessage' on 'Window': A MessagePort could not be cloned because it was not transferred.
+structuredClone puerto: true
+postMessage {}: TypeError Illegal invocation
+transferir {}: ajeno DataCloneError Failed to execute 'postMessage' on 'Window': Value at index 0 does not have a transferable type.
+buffer ajeno: 4,0,true
+Event ajeno: true
+dispatch {}: TypeError Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+Event.type: q
+MouseEvent: 5
+MouseEvent {}: TypeError Illegal invocation
+DOMMatrix: 6
+DOMMatrix a: 3
+DOMMatrix {}: TypeError Illegal invocation
+Path2D: true
+DOMRect: true
+DOMRect {}: TypeError Illegal invocation
+URL: /b
+URL {}: TypeError Illegal invocation
+XHR {}: TypeError Illegal invocation
+hoja: ajeno NotAllowedError Failed to set the 'adoptedStyleSheets' property on 'Document': Sharing constructed stylesheets in multiple documents is not allowed
+observar: 1
+observar tam: 1
+observar {}: TypeError Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'.
+observar tam {}: TypeError Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element'.
+getComputedStyle: block
+TextDecoder: A
+IDBKeyRange: 1

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<style>
+  * { color: rgb(1, 1, 1) }
+  :read-write { color: rgb(2, 2, 2) }
+  .solo:read-only { color: rgb(3, 3, 3) }
+  :read-write > .hijo { color: rgb(4, 4, 4) }
+  :read-only .dentro { color: rgb(5, 5, 5) }
+  :not(:read-write) > .fuera { color: rgb(6, 6, 6) }
+</style>
+<div id="a"><p id="a1" class="solo"><b id="a2"></b><i id="a3" class="hijo"></i><u id="a4" class="dentro"></u><s id="a5" class="fuera"></s></p></div>
+<div id="b" contenteditable><p id="b1" class="solo"><b id="b2"></b><i id="b3" class="hijo"></i><u id="b4" class="dentro"></u><s id="b5" class="fuera"></s></p>
+  <p id="b6" contenteditable="false" class="solo"><b id="b7"></b><i id="b8" class="hijo"></i><u id="b9" class="dentro"></u><s id="ba" class="fuera"></s><q id="bb" contenteditable="true"><em id="bc" class="hijo"></em></q></p>
+  <svg id="bh"><g id="bi" class="solo"></g></svg><select id="bj"></select><input id="bk"><input id="bl" type="button"><textarea id="bm" readonly></textarea><p id="bd" contenteditable="inherit"><b id="be" class="hijo"></b></p><p id="bf" contenteditable="otra"><b id="bg" class="hijo"></b></p></div>
+<div id="c" contenteditable="otra"><p id="c1" class="solo"></p></div>
+<div id="d" contenteditable="PlainText-Only"><p id="d1" class="solo"></p><input id="d2" disabled><input id="d3" readonly><button id="d4"></button></div>
+<input id="e"><input id="e1" readonly><input id="e2" type="checkbox"><textarea id="e3"></textarea><textarea id="e4" disabled></textarea><select id="e5"></select>
+<svg id="f" contenteditable><g id="f1"></g></svg>
+<div id="g"><span id="g1" class="solo"><b id="g2" class="hijo"></b></span></div>
+<script>
+  const todo = [...document.querySelectorAll('[id]')], color = (e) => getComputedStyle(e).color.match(/\d+/)[0];
+  const di = (que) => log(que, todo.map((e) => e.id + color(e)).join(' '));
+  di('al abrir');
+  log('casan', todo.filter((e) => e.matches(':read-write')).map((e) => e.id).join(' '));
+  log('no casan', todo.filter((e) => e.matches(':read-only')).length + ' de ' + todo.length);
+  log('overflow-wrap', ['b', 'c', 'bd', 'bf', 'b6', 'd'].map((id) => id + ' ' + getComputedStyle(document.getElementById(id)).overflowWrap).join(', '));
+  g.setAttribute('contenteditable', ''); di('g se puede escribir');
+  g1.contentEditable = 'false'; di('g1 no');
+  g.removeAttribute('contenteditable'); di('g ya no');
+  g1.removeAttribute('contenteditable'); b.append(g1); di('g1 se va a b');
+  a.append(b1); di('b1 se va a a');
+  const sombra = g.attachShadow({ mode: 'open' }); g.contentEditable = 'true'; g.append(b6);
+  sombra.innerHTML = '<style>p { color: rgb(7, 7, 7) } p:read-write { color: rgb(8, 8, 8) }</style><p><slot></slot></p><p contenteditable><b>x</b></p>';
+  log('en la sombra', [...sombra.querySelectorAll('p')].map(color).join(' '));
+  di('en un hueco');
+</script>

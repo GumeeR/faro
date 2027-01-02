@@ -202,7 +202,7 @@ fn ajustes() {
 #[test]
 fn los_campos_son_cajas_enteras() {
     let page = Page::new("", false);
-    for (declared, expected) in [
+    for (declared, all) in [
         ("inline", "inline-block"),
         ("inline-block", "inline-block"),
         ("inline list-item", "inline-block"),
@@ -216,6 +216,7 @@ fn los_campos_son_cajas_enteras() {
         ("inline-flex", "inline-flex"),
         ("grid", "grid"),
         ("-webkit-box", "-webkit-box"),
+        ("-webkit-inline-box", "-webkit-inline-box"),
         ("none", "none"),
     ] {
         let css = format!("form > * {{ appearance: none; display: {declared} }}");
@@ -230,6 +231,14 @@ fn los_campos_son_cajas_enteras() {
             let is_field = matches!(element.local_name(), "button" | "fieldset" | "input" | "select" | "textarea");
             if is_field && element.parent().is_some_and(|parent| parent.local_name() == "form") {
                 fields += 1;
+                // Cómo se reparte lo de dentro solo lo decide la página en los grupos y, menos la caja antigua, en los botones.
+                let expected = match (element.local_name(), all) {
+                    ("input" | "select" | "textarea", "inline-flex") => "inline-block",
+                    ("input" | "select" | "textarea", "grid") => "flow-root",
+                    ("button" | "input" | "select" | "textarea", "-webkit-box") => "flow-root",
+                    ("button" | "input" | "select" | "textarea", "-webkit-inline-box") => "inline-block",
+                    _ => all,
+                };
                 assert_eq!(style.resolved_value("display", None), declared, "{}", element.describe());
                 assert_eq!(style.display().to_css_string(), expected, "{}", element.describe());
             } else if !is_field {

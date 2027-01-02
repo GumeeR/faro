@@ -1,0 +1,46 @@
+— con clave calculada
+a bien | Failed to set a named property 'a' on 'HTMLFormElement': Named property setter is not supported. | INPUT/a object
+submit bien | Cannot redefine property: submit | BUTTON/submit object
+reset bien | Cannot redefine property: reset | INPUT/reset object
+action bien | bien | INPUT/action object
+method bien | bien | INPUT/method object
+length bien | Cannot set property length of #<HTMLFormElement> which has only a getter | INPUT/length object
+title bien | bien | INPUT/title object
+addEventListener bien | Cannot redefine property: addEventListener | INPUT/addEventListener object
+toString bien | Cannot redefine property: toString | INPUT/toString object
+onclick bien | bien | INPUT/onclick object
+constructor bien | Cannot redefine property: constructor | INPUT/constructor object
+id=f action=post method=post title=post
+— con nombre
+id=f action=x method=post title=uno INPUT/action INPUT/title INPUT/a BUTTON/submit
+Failed to set a named property 'a' on 'HTMLFormElement': Named property setter is not supported. | Cannot redefine property: submit | bien | bien | Cannot redefine property: toString
+id=f action=z method=post title=dos
+id=f action=z method=post title=n299
+— lo que hereda de él
+a bien true 1
+submit bien true 1
+reset bien true 1
+action bien true 1
+method bien true 1
+length bien true 1
+title bien true 1
+addEventListener bien true 1
+toString bien true 1
+onclick bien true 1
+constructor bien true 1
+id=f action=z method=post title=n299
+— con otro receptor
+a true {"a":1}
+submit true {"submit":1}
+length true {"length":1}
+— en el documento
+title FORM/title bien | bien | FORM/title
+cookie IMG/cookie bien | bien | IMG/cookie
+createElement FORM/createElement bien | bien | FORM/createElement
+mia FORM/mia bien | bien | FORM/mia
+onclick FORM/onclick bien | bien | FORM/onclick
+URL FORM/URL bien | bien | FORM/URL
+otra nada bien | bien | otra=2
+inicial
+inicial
+otro otro

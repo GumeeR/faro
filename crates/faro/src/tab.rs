@@ -23,12 +23,13 @@ use std::time::{Duration, Instant};
 
 use faro_base::{Lu, Point, Rect, Size};
 use faro_dom::{NodeId, names};
-use faro_http::{Canceller, Client};
+use faro_filter::Blocker;
+use faro_http::{Canceller, Client, ClientBuilder, Tally};
 use faro_js::ConsoleLevel;
 use faro_url::Url;
 use faro_web::{
-    Answer, Caret, Edit, Glide, Modifiers, Mouse, Navigation, Online, Options, Outcome, Page, Popup, STACK_SIZE, Vault,
-    Wheel,
+    Answer, Caret, Edit, Glide, Languages, Modifiers, Mouse, Navigation, Online, Options, Outcome, Page, Popup,
+    STACK_SIZE, Vault, Wheel,
 };
 use faro_window::{Shown, system_is_dark, system_reduces_motion, system_scrolls_gradually};
 
@@ -52,6 +53,9 @@ use crate::text::{clip, plain};
 /// Lo que comparten todas las pestañas.
 pub(crate) struct Shared {
     pub client: Client,
+    /// Los idiomas en los que la persona quiere las webs.
+    pub languages: Languages,
+    blocker: Arc<Blocker>,
     profile: Mutex<Profile>,
     /// Las bases de datos de las páginas.
     pub vault: Arc<Vault>,
@@ -61,17 +65,56 @@ pub(crate) struct Shared {
 
 impl Shared {
     pub fn new(profile: Profile) -> Shared {
-        Shared::with(Client::new(), profile)
+        let languages = Languages::of(&faro_window::system_language());
+        let client = Client::builder().languages(&languages.header());
+        Shared { languages, ..Shared::with(client, profile) }
     }
 
-    fn with(client: Client, profile: Profile) -> Shared {
+    fn with(client: ClientBuilder, profile: Profile) -> Shared {
+        let blocker = Arc::new(Blocker::new());
+        blocker.choose(profile.shield());
+        let client = client.gate(blocker.clone()).build();
         client.cookies().import(&profile.cookies, client.now());
         let vault = profile.vault();
-        Shared { client, profile: Mutex::new(profile), vault, pace: Arc::default() }
+        let (languages, pace) = (Languages::default(), Arc::default());
+        Shared { client, languages, blocker, profile: Mutex::new(profile), vault, pace }
     }
 
     pub fn profile(&self) -> MutexGuard<'_, Profile> {
         self.profile.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Qué se bloquea en la página de esta dirección. `None` en las que son de Faro.
+    pub fn shield(&self, url: &str) -> Option<Shield> {
+        let url = Url::parse(url).ok().filter(|url| matches!(url.scheme(), "http" | "https" | "file"))?;
+        let (site, choice) = (faro_filter::site(&url), self.profile().shield());
+        let is_trusted = site.as_ref().is_some_and(|site| choice.trusted.contains(site));
+        Some(Shield { site, is_trusted, is_off: choice.is_off })
+    }
+
+    /// Deja de bloquear, o vuelve a hacerlo, en el sitio de esa página o en todos. Devuelve cómo contarlo.
+    pub fn turn_shield(&self, url: &str, is_everywhere: bool) -> Option<String> {
+        let Shield { site, is_trusted, is_off } = self.shield(url)?;
+        let mut profile = self.profile();
+        let mut choice = profile.shield();
+        let text = if is_everywhere {
+            choice.is_off = !is_off;
+            if is_off { "Vuelven a bloquearse los anuncios" } else { "Ya no se bloquean los anuncios en ninguna web" }
+                .to_owned()
+        } else {
+            let site = site?;
+            let text = if is_trusted { "Vuelven a bloquearse los anuncios" } else { "Ya no se bloquean los anuncios" };
+            let text = format!("{text} en {site}");
+            if is_trusted {
+                choice.trusted.remove(&site)
+            } else {
+                choice.trusted.insert(site)
+            };
+            text
+        };
+        profile.set_shield(&choice);
+        self.blocker.choose(choice);
+        Some(text)
     }
 
     /// Guarda en disco lo que haya cambiado.
@@ -83,6 +126,8 @@ impl Shared {
             profile.touch();
         }
         let news = profile.save();
+        // Puede haberlo cambiado otra ventana de Faro.
+        self.blocker.choose(profile.shield());
         drop(profile);
         if !news.is_empty() {
             let is_in = |line: &str, c: &faro_http::Cookie| {
@@ -92,6 +137,17 @@ impl Shared {
             self.client.cookies().import(&news, self.client.now());
         }
     }
+}
+
+/// El escudo de una página.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct Shield {
+    /// De quién es. Sin nada, no se puede elegir solo para ella.
+    pub site: Option<String>,
+    /// La persona no quiere que se bloquee aquí.
+    pub is_trusted: bool,
+    /// Ni en ningún sitio.
+    pub is_off: bool,
 }
 
 /// Lo que la persona ha pedido en los ajustes del equipo.
@@ -121,6 +177,8 @@ pub(crate) struct View {
     /// Píxeles por punto.
     pub scale: f32,
     pub taste: Taste,
+    /// La ventana ocupa toda la pantalla.
+    pub is_whole: bool,
     /// La ventana entera no se ve: la tapan otras, está minimizada o la pantalla está apagada.
     pub is_covered: bool,
 }
@@ -134,6 +192,8 @@ pub(crate) enum Command {
     Go(i32),
     View(View),
     Zoom(f32),
+    /// La página ya tiene toda la ventana para un elemento suyo, o ha dejado de tenerla.
+    Fill(bool),
     /// Se ve, así que hay que dibujarla.
     Show(bool),
     /// La ventana ha dejado de verse, o ha vuelto. Es como estar detrás, pero sin soltar el último dibujo: al destaparla tiene que salir en el acto.
@@ -168,6 +228,8 @@ pub(crate) enum Command {
     Inspect,
     /// Nadie la mira desde hace rato: que suelte la página, si no se pierde nada.
     Sleep,
+    /// Que suelte ya lo que no usa nadie, y diga en la salida de errores lo que queda. Es para medir.
+    Clean,
     /// Ha llegado un documento.
     Arrived(u64, Box<Visit>, Outcome),
     /// Hay algo que atender en la página.
@@ -214,6 +276,8 @@ pub(crate) enum Report {
     Evaluated(Result<String, String>),
     Document(String),
     Copied(String),
+    /// La página quiere toda la ventana para un elemento suyo, o ya no la quiere.
+    FullScreen(bool),
     Found(usize, usize),
     Download(String, Vec<u8>),
     /// Lo que pide la interfaz.
@@ -238,6 +302,8 @@ pub(crate) struct State {
     pub is_loading: bool,
     pub can_go_back: bool,
     pub can_go_forward: bool,
+    /// Los anuncios y rastreadores que no se han dejado salir.
+    pub blocked: usize,
     pub zoom: f32,
 }
 
@@ -295,6 +361,8 @@ struct Stop {
 
 struct Tab {
     page: Page,
+    /// Lo que la página ha pedido y no ha salido.
+    tally: Tally,
     /// Desde cuándo cuenta su reloj.
     opened: Instant,
     stops: Vec<Stop>,
@@ -309,6 +377,8 @@ struct Tab {
     view: View,
     zoom: f32,
     is_shown: bool,
+    /// Tiene toda la ventana, o la ha pedido.
+    is_filled: bool,
     /// Desde cuándo no la ve nadie.
     unseen_since: Option<Instant>,
     /// Donde se deja lo que hay que dibujar.
@@ -345,6 +415,8 @@ struct Tab {
     /// Por dónde se va, para contarlo si algo falla.
     place: Arc<Mutex<String>>,
     hurry: Arc<AtomicBool>,
+    /// La de [`Line::told`].
+    told: Arc<AtomicBool>,
     host: Rc<Host>,
     report: Reporter,
     sender: Sender<Command>,
@@ -362,6 +434,8 @@ pub(crate) struct Line {
     sender: Sender<Command>,
     /// Se le ha pedido que se vaya a otro sitio o que se cierre y aún no lo ha hecho. Un guion que no termina no la deja enterarse de otro modo.
     hurry: Arc<AtomicBool>,
+    /// Se le ha dicho algo que aún no ha leído. Lo que le llega por otros lados, como lo que contesta la red, no cuenta: esto es lo que hace la persona.
+    told: Arc<AtomicBool>,
     desk: Arc<Desk>,
 }
 
@@ -379,6 +453,8 @@ impl Line {
         }
         // Si su hilo ya no está, no hay a quién decírselo.
         let _ = self.sender.send(command);
+        // Después de mandarlo: así, quien vea la cola vacía sabe que de lo que llegue se enterará (ver [`Tab::peek`]).
+        self.told.store(true, Ordering::SeqCst);
     }
 
     /// Quién mueve lo que pide la rueda en un punto de la pestaña. Con `is_asked`, a la página ya se le ha preguntado en este gesto.
@@ -456,15 +532,15 @@ pub(crate) fn spawn(first: Start, view: View, is_shown: bool, shared: Arc<Shared
     let (sender, commands) = channel();
     let desk = Arc::new(Desk::new(is_shown, shared.pace.clone()));
     desk.cover(view.is_covered);
-    let line = Line { sender: sender.clone(), hurry: Arc::default(), desk };
-    let (hurry, desk) = (line.hurry.clone(), line.desk.clone());
+    let line = Line { sender: sender.clone(), hurry: Arc::default(), told: Arc::default(), desk };
+    let (hurry, told, desk) = (line.hurry.clone(), line.told.clone(), line.desk.clone());
     let place = Arc::new(Mutex::new(first.url().href()));
     let body = move || {
         let (known, table, last) = (place.clone(), desk.clone(), report.clone());
         let painter =
             painter::spawn(desk.clone(), report.clone(), sender.clone(), hurry.clone(), is_interface(first.url()));
         let work = std::panic::AssertUnwindSafe(|| {
-            Tab::new(first, view, is_shown, shared, report, sender, hurry, desk, place).run(&commands)
+            Tab::new(first, view, is_shown, shared, report, sender, hurry, told, desk, place).run(&commands)
         });
         // Si falla el motor se pierde esta página, y no las demás.
         let end = std::panic::catch_unwind(work);
@@ -495,6 +571,7 @@ impl Tab {
         report: Reporter,
         sender: Sender<Command>,
         hurry: Arc<AtomicBool>,
+        told: Arc<AtomicBool>,
         desk: Arc<Desk>,
         place: Arc<Mutex<String>>,
     ) -> Tab {
@@ -503,11 +580,14 @@ impl Tab {
         let blank = Answer::local(pages::blank(), Some("text/html"), Vec::new());
         let options = Options {
             scale: view.scale,
+            languages: shared.languages.clone(),
             dark: view.taste.is_dark,
             reduced_motion: view.taste.is_calm,
             smooth_scroll: view.taste.is_gradual,
+            is_window_full: view.is_whole,
             is_live: true,
             moves_alone: true,
+            reads_apart: true,
             has_sound: true,
             is_transparent: is_interface,
             embedder: Some(host.clone()),
@@ -518,6 +598,7 @@ impl Tab {
         let mut tab = Tab {
             opened: Instant::now(),
             page: Page::open(&blank, Rc::new(Online::new(shared.client.clone())), options),
+            tally: Tally::default(),
             stops: Vec::new(),
             at: 0,
             trip: 0,
@@ -527,6 +608,7 @@ impl Tab {
             view,
             zoom: 1.0,
             is_shown,
+            is_filled: false,
             unseen_since: (!is_shown || view.is_covered).then(Instant::now),
             desk,
             writing: Writing::default(),
@@ -549,6 +631,7 @@ impl Tab {
             noted: String::new(),
             place,
             hurry,
+            told,
             host,
             report,
             sender,
@@ -581,9 +664,12 @@ impl Tab {
         self.tell();
         self.draw();
         self.publish();
-        let first = match self.patience() {
-            Some(wait) => commands.recv_timeout(wait),
-            None => commands.recv().map_err(|_| RecvTimeoutError::Disconnected),
+        let waiting = self.peek(commands);
+        self.page.keep_up(self.opened.elapsed(), || self.told.load(Ordering::Relaxed));
+        let first = match (waiting, self.patience()) {
+            (Some(command), _) => Ok(command),
+            (None, Some(wait)) => commands.recv_timeout(wait),
+            (None, None) => commands.recv().map_err(|_| RecvTimeoutError::Disconnected),
         };
         match first {
             Ok(command) => self.obey_all(command, commands),
@@ -593,10 +679,28 @@ impl Tab {
         Some(())
     }
 
+    /// Lo primero de la cola, sin esperar. Si no hay nada, la ventana tampoco espera nada.
+    ///
+    /// La señal se apaga **antes** de mirar y se enciende después de mandar, así que nunca se pierde. Sí puede encenderse por algo que ya se ha leído; aquí se
+    /// descubre, y no dura más que una vuelta: si se quedara encendida no se limpiaría nunca a tiempo.
+    fn peek(&self, commands: &Receiver<Command>) -> Option<Command> {
+        let was_told = self.told.swap(false, Ordering::SeqCst);
+        let first = commands.try_recv().ok();
+        if was_told && first.is_some() {
+            self.told.store(true, Ordering::SeqCst);
+        }
+        first
+    }
+
     /// Atiende todo lo que haya en la cola, juntando lo que se puede dar de una vez.
     fn obey_all(&mut self, first: Command, commands: &Receiver<Command>) {
         let mut pending = Some(first);
-        while let Some(mut command) = pending.take().or_else(|| commands.try_recv().ok()) {
+        let told = self.told.clone();
+        let next = || {
+            told.store(false, Ordering::SeqCst);
+            commands.try_recv().ok()
+        };
+        while let Some(mut command) = pending.take().or_else(next) {
             while let Ok(next) = commands.try_recv() {
                 pending = command.join(next);
                 if pending.is_some() {
@@ -634,6 +738,10 @@ impl Tab {
             Command::Zoom(zoom) => {
                 self.zoom = zoom;
                 self.resize();
+            }
+            Command::Fill(is_full) => {
+                self.is_filled = is_full;
+                self.page.set_full_screen(is_full);
             }
             Command::Show(is_shown) => {
                 self.is_shown = is_shown;
@@ -715,6 +823,11 @@ impl Tab {
                 self.left = self.fall_asleep().map(Box::new);
                 self.is_closed |= self.left.is_some();
             }
+            Command::Clean => {
+                self.page.clean();
+                let (nodes, objects) = self.page.counts();
+                eprintln!("faro: quedan {nodes} nodos y {objects} objetos");
+            }
             Command::Arrived(trip, visit, outcome) => {
                 if trip == self.trip {
                     self.arrive(*visit, outcome);
@@ -748,6 +861,7 @@ impl Tab {
         self.page.set_dark(is_dark);
         self.page.set_reduced_motion(is_calm);
         self.page.set_smooth_scroll(is_gradual);
+        self.page.set_window_full(self.view.is_whole);
         self.page.resize(self.page_size(), self.view.scale * self.zoom);
         self.is_stale = true;
     }
@@ -801,6 +915,10 @@ impl Tab {
             }
             (self.report)(Report::Console(line.level, clip(&line.text, MAX_LINE)));
         }
+        while let Some(is_full) = self.page.take_full_screen() {
+            self.is_filled = is_full;
+            (self.report)(Report::FullScreen(is_full));
+        }
         if let Some(popup) = self.page.take_popup() {
             (self.report)(Report::Popup(self.placed(popup)));
         }
@@ -818,6 +936,9 @@ impl Tab {
         // Buscarlos es recorrer el documento, y por aquí se pasa en cada fotograma.
         let now = (self.page.read(|document| document.version()), url.href());
         if self.card.as_ref().is_none_or(|card| card.0 != now) {
+            if self.mouse.is_some() {
+                self.writing.change();
+            }
             self.card = Some((now, plain(&self.page.title(), MAX_TITLE), self.icon(&url)));
         }
         let (title, icon) = self.card.as_ref().map(|card| (card.1.clone(), card.2.clone())).unwrap_or_default();
@@ -829,6 +950,7 @@ impl Tab {
             is_loading: self.is_traveling || self.page.is_loading(),
             can_go_back: behind > 0 || self.at > 0,
             can_go_forward: ahead > 0 || self.at + 1 < self.stops.len(),
+            blocked: self.tally.count(),
             zoom: self.zoom,
         };
         // Lo que diga al terminar de cargar no es una llamada.

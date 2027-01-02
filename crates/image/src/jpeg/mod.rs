@@ -174,6 +174,25 @@ pub(crate) fn dimensions(data: &[u8]) -> Result<(u32, u32)> {
     Err(Error::Truncated)
 }
 
+/// Las medidas, si [`decode`] va a poder enseñar algo. Lee hasta donde empiezan los píxeles de la primera pasada: a partir de ahí nada impide que salga
+/// alguna fila, salvo que el archivo se acabe.
+pub(crate) fn foresee(data: &[u8], options: &Options) -> Option<(u32, u32)> {
+    let (mut decoder, mut pos) = (Decoder::default(), 2);
+    loop {
+        let segment = next_segment(data, &mut pos)?;
+        match segment.marker {
+            0xd9 => return None,
+            0xda => break drop(decoder.open_scan(&segment).ok()?.tables(&decoder.dc_tables, &decoder.ac_tables).ok()?),
+            _ => decoder.segment(&segment, options).ok()?,
+        }
+    }
+    let frame = decoder.frame?;
+    // El marcador del final suele ser lo último, pero hay quien escribe algo detrás.
+    let end = &data[pos.max(data.len().saturating_sub(1024))..];
+    let is_whole = frame.progressive || end.array_windows().any(|pair| *pair == [0xff, 0xd9]);
+    is_whole.then(|| decoder.orientation.unwrap_or(Orientation::NORMAL).size(frame.width as u32, frame.height as u32))
+}
+
 /// Lo que se va reuniendo al leer los marcadores.
 #[derive(Default)]
 struct Decoder {
@@ -251,7 +270,10 @@ impl Decoder {
                 Ok(())
             }
             0xe1 => {
-                self.orientation = self.orientation.or_else(|| read_exif(segment));
+                // Solo cuenta lo que va delante de los píxeles, como en libjpeg.
+                if self.scans == 0 {
+                    self.orientation = self.orientation.or_else(|| read_exif(segment));
+                }
                 Ok(())
             }
             0xe2 => {
@@ -270,9 +292,8 @@ impl Decoder {
                 if self.frame.is_some() {
                     return Err(Error::Invalid("dos imágenes en un JPEG"));
                 }
-                let mut frame = Frame::parse(segment.marker, data)?;
+                let frame = Frame::parse(segment.marker, data)?;
                 options.check(frame.width as u32, frame.height as u32)?;
-                frame.allocate();
                 self.frame = Some(frame);
                 Ok(())
             }
@@ -308,8 +329,8 @@ impl Decoder {
         Ok(())
     }
 
-    /// Lee una pasada: su cabecera y los datos comprimidos que la siguen, hasta donde deja `pos`.
-    fn scan(&mut self, segment: &Segment, data: &[u8], pos: &mut usize) -> Result<scan::Scanned> {
+    /// Lee la cabecera de una pasada.
+    fn open_scan(&mut self, segment: &Segment) -> Result<Scan> {
         let frame = self.frame.as_mut().ok_or(Error::Invalid("píxeles de JPEG antes de la cabecera"))?;
         let scan = Scan::parse(segment.data, frame)?;
         for &(index, ..) in &scan.components {
@@ -319,7 +340,18 @@ impl Decoder {
                 c.quantization = Some(table.ok_or(Error::Invalid("falta una tabla de cuantización de JPEG"))?);
             }
         }
-        let (scanned, end) = scan.run(frame, &self.dc_tables, &self.ac_tables, self.restart_interval, data, *pos)?;
+        Ok(scan)
+    }
+
+    /// Lee una pasada: su cabecera y los datos comprimidos que la siguen, hasta donde deja `pos`.
+    fn scan(&mut self, segment: &Segment, data: &[u8], pos: &mut usize) -> Result<scan::Scanned> {
+        let scan = self.open_scan(segment)?;
+        let frame = self.frame.as_mut().expect("la pasada es de alguna imagen");
+        if self.scans == 0 {
+            frame.allocate();
+        }
+        let tables = scan.tables(&self.dc_tables, &self.ac_tables)?;
+        let (scanned, end) = scan.run(frame, &tables, self.restart_interval, data, *pos)?;
         *pos = end;
         Ok(scanned)
     }

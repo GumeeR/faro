@@ -3,13 +3,19 @@
 mod anchor;
 mod contents;
 mod drawings;
+mod freed;
+mod hollows;
 mod line;
 mod lists;
 mod look;
 mod media;
+mod moored;
 mod motion;
+mod pictures;
+pub(crate) mod reveal;
 mod roll;
 mod shared;
+pub mod sight;
 mod slope;
 
 use faro_base::hash::{HashMap, HashSet};
@@ -20,7 +26,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 
 use faro_base::{Lu, Point, Rect, Size};
 use faro_css::properties::Change;
-use faro_css::values::{ContainerType, Display, Image as CssImage, Url as CssUrl};
+use faro_css::values::{AutoOr, ContainerType, Display, Image as CssImage, LengthOrPercentage, Url as CssUrl};
 use faro_css::{
     ComputedStyle, DeclarationBlock, Device, ElementState, FontMetrics, Matcher, ParseContext, PseudoElement, RuleId,
     SelectorList, UsedValues,
@@ -29,8 +35,8 @@ use faro_dom::{Document, Mutation, NodeId, QuirksMode, Recording, names};
 use faro_font::FontContext;
 use faro_http::Canceller;
 use faro_layout::{
-    BoxId, BoxKind, Changes, ContentSource, LayoutBox, LayoutTree, NaturalSize, ReplacedKind, ScrollOffsets,
-    StackingTree, TextMemory, layout_again, layout_changes, unit_metrics,
+    BoxId, BoxKind, Changes, ContentSource, LayoutBox, LayoutTree, NaturalSize, ReplacedKind, Restyled, ScrollOffsets,
+    StackingTree, TextMemory, layout_again, layout_anchored, layout_changes, unit_metrics,
 };
 use faro_paint::{Control, DisplayList, Overview, PaintSource, Picture, Scene, paint};
 use faro_style::{ElementRef, Host, StyleTree, document_state};
@@ -49,8 +55,11 @@ use crate::vector::Vector;
 use crate::webfonts::{FaceState, WebFonts};
 use anchor::Anchors;
 use contents::*;
+use hollows::Hollows;
+pub(crate) use line::Blob;
 pub(crate) use line::Line;
 use look::Look;
+use moored::Moorings;
 use motion::{Glide, Ride};
 pub(crate) use roll::{Asked, Reach};
 use roll::{Rolled, is_illustrated};
@@ -84,11 +93,12 @@ impl View {
         View { tree, stacking, overview, vectors, borrowers, illustrated, has_stops: OnceCell::new() }
     }
 
-    /// Cambia los estilos de algunos elementos, que no mueven nada, y olvida solo lo que dependía de ellos.
-    fn restyle(&mut self, document: &Document, styles: &StyleTree, changed: &[NodeId]) {
+    /// Cambia los estilos de algunos elementos, que no recolocan nada, y olvida solo lo que dependía de ellos.
+    fn restyle(&mut self, document: &Document, styles: &StyleTree, changed: &[NodeId]) -> Restyled {
         let restyled = self.tree.refresh_styles(document, styles, changed);
         self.has_stops.take();
-        if restyled.is_reordered {
+        // Que se vea una caja anclada puede depender de que se vea su ancla.
+        if restyled.is_reordered || !self.tree.anchored().is_empty() {
             self.stacking.take();
         }
         if let Some(overview) = self.overview.get_mut() {
@@ -105,6 +115,7 @@ impl View {
                 known.take();
             }
         }
+        restyled
     }
 
     /// En las pruebas, lo que se recuerda tiene que ser lo mismo que saldría ahora.
@@ -178,6 +189,8 @@ pub(crate) struct Core {
     states: HashMap<NodeId, ElementState>,
     /// Lo que está por encima de todo lo demás: diálogos y avisos.
     pub top_layer: Vec<NodeId>,
+    /// Hay rangos o recorridos vivos: se les cuenta cada cambio del árbol.
+    pub is_followed: bool,
     pub sheets: Sheets,
     web_fonts: WebFonts,
     /// El texto compuesto la última vez que se maquetó.
@@ -195,13 +208,15 @@ pub(crate) struct Core {
     /// Los recortes, máscaras y filtros que cada elemento toma de un SVG del documento. `None` si hay que volver a mirarlos.
     effects: Option<HashMap<NodeId, Arc<faro_svg::Effects>>>,
     line: Line,
+    /// Los huecos de los anuncios que no han salido, desde que falta alguno.
+    hollows: Option<Hollows>,
     canvases: Canvases,
     /// Lo que se ve en cada `<iframe>`.
     pub embeds: HashMap<NodeId, Picture>,
     /// Los vídeos y los sonidos que tienen de dónde salir.
     pub players: HashMap<NodeId, Media>,
     /// Los controles que hay que enseñar: parado, sin sonido y volumen.
-    media_bars: HashMap<NodeId, (bool, bool, f32)>,
+    media_bars: HashMap<NodeId, faro_paint::MediaBar>,
     /// Los subtítulos que se leen ahora.
     captions: HashMap<NodeId, String>,
     /// Lo que se mueve.
@@ -210,6 +225,8 @@ pub(crate) struct Core {
     pub shared: Shared,
     /// Lo que no se tiene que mover cuando cambia de alto lo que tiene por encima.
     anchors: Anchors,
+    /// Lo que va con otra caja esté donde esté.
+    moorings: Moorings,
     glides: Vec<Glide>,
     rides: Vec<Ride>,
     /// Elementos cuyas cajas tienen estilos de antes del último cambio, que no mueve nada pero puede cambiar qué va encima de qué.
@@ -217,6 +234,10 @@ pub(crate) struct Core {
     /// Lo que había en el último punto por el que se preguntó, mientras valga.
     look: Option<Look>,
     moves: u64,
+    /// Lo mismo, sin contar lo que se desplaza.
+    stirs: u64,
+    /// Y cuántas se ha recolocado algo, que es lo único que cambia lo que miden las cajas.
+    layouts: u64,
     /// Los elementos en los que se ha escrito alguna vez `onwheel`.
     wheel_attributes: HashSet<NodeId>,
     /// Lo seleccionado en el documento, y dónde está el cursor si no hay nada, en bytes de un nodo de texto.
@@ -230,6 +251,8 @@ pub(crate) struct Core {
     pub focused: Option<NodeId>,
     /// Se crea la primera vez que un lienzo tiene que entender un color o una fuente.
     probe: Option<Probe>,
+    /// Se ha desplazado algo desde el último dibujo.
+    is_passing: bool,
 }
 
 /// Lo que la hoja de estilos pregunta a la página.
@@ -332,14 +355,18 @@ impl Core {
             media_bars: HashMap::default(),
             captions: HashMap::default(),
             embeds: HashMap::default(),
+            hollows: None,
             animations: Animations::default(),
             shared: Shared::default(),
             anchors: Anchors::default(),
+            moorings: Moorings::default(),
             glides: Vec::new(),
             rides: Vec::new(),
             repaint: Vec::new(),
             look: None,
             moves: 0,
+            stirs: 0,
+            layouts: 0,
             wheel_attributes: HashSet::default(),
             selected: Selected::default(),
             caret_at: None,
@@ -347,6 +374,8 @@ impl Core {
             is_transparent: false,
             focused: None,
             probe: None,
+            is_followed: false,
+            is_passing: false,
         };
         core.document.set_recording(Recording::Changes);
         core.sheets.invalidate();
@@ -373,6 +402,11 @@ impl Core {
     /// La dirección con la que se presenta: la suya o, si no dice nada, la de quien lo creó.
     pub fn address(&self) -> &Url {
         self.line.page_of(&self.url)
+    }
+
+    /// Con qué nombre se presenta Faro en esta pestaña.
+    pub fn user_agent(&self) -> &'static str {
+        faro_http::user_agent(self.line.top.as_ref().unwrap_or_else(|| self.address()))
     }
 
     fn is_quirky(&self) -> bool {
@@ -404,6 +438,7 @@ impl Core {
 
     /// Reparte lo que haya llegado. Devuelve lo que no era para ninguna de las partes de aquí.
     pub fn receive(&mut self) -> Vec<(u64, Arrival)> {
+        self.take_pixels();
         let quirks = self.is_quirky();
         let mut unclaimed: Vec<(u64, Arrival)> = Vec::new();
         while let Some((id, arrival)) = self.line.receive() {
@@ -428,9 +463,11 @@ impl Core {
                 }
                 continue;
             }
-            if let Some(url) = self.images.receive(id, answer, &self.fonts) {
-                self.image_arrived(&url);
-                self.forget_drawings();
+            if self.images.expects(id) {
+                if let Some(url) = self.images.receive(id, outcome, &self.fonts) {
+                    self.image_arrived(&url);
+                    self.forget_drawings();
+                }
                 continue;
             }
             unclaimed.push((id, Arrival::Whole(outcome)));
@@ -440,6 +477,7 @@ impl Core {
 
     /// Ha llegado una imagen, o no ha podido ser. Solo pueden medir otra cosa los elementos que la enseñan: las de fondo no ocupan sitio.
     fn image_arrived(&mut self, url: &str) {
+        self.recheck_hollows(false);
         self.stale = self.stale.max(Change::Paint);
         if self.images.is_in_styles(url) {
             return self.relayout_everything();
@@ -536,6 +574,7 @@ impl Core {
             self.hold_anchors(&mut holds, is_placed);
             if is_placed {
                 self.refresh_stacking();
+                self.apply_placements();
                 break;
             }
             self.run_layout();
@@ -553,6 +592,8 @@ impl Core {
         if self.sheets.apply(&self.document, &mut self.styles) {
             self.web_fonts.sync(&self.styles, &self.fonts);
             self.is_font_due = true;
+            self.moorings.note_rules();
+            self.recheck_hollows(true);
         }
     }
 
@@ -566,6 +607,7 @@ impl Core {
             self.note_new_options(&mutations);
             self.note_fresh(&mutations);
             self.choices.get_mut().clear();
+            self.note_hollows(&mutations);
             self.note_wheel_attributes(&mutations);
             if mutations.iter().any(|m| touches_drawings(&self.document, m)) {
                 self.forget_drawings();
@@ -657,6 +699,13 @@ impl Core {
         self.canvases.open(&self.document, node)
     }
 
+    /// Un `<canvas>` que viene de otro documento trae lo que tiene dibujado.
+    pub fn take_canvas(&mut self, from: &Core, before: NodeId, after: NodeId) {
+        if let Some(sheet) = from.canvases.get(before) {
+            self.canvases.keep(after, &sheet);
+        }
+    }
+
     /// Han dibujado en él.
     pub fn canvas_changed(&mut self, node: NodeId) {
         if self.document.is_connected(node) {
@@ -684,8 +733,8 @@ impl Core {
     pub fn element_picture(&mut self, node: NodeId) -> (Option<Picture>, NaturalSize, bool) {
         let (url, natural, _, is_broken) = self.image_info(node);
         // Que la lea un guion no la pone a la vista.
-        let picture = url.and_then(|url| self.images.picture_now(&url)).map(|(picture, _)| picture);
-        self.request_images();
+        let picture = url.and_then(|url| self.images.picture_now(&url));
+        self.request_images(true);
         (picture, natural, is_broken)
     }
 
@@ -711,9 +760,24 @@ impl Core {
         self.sheets.construct(owner, css, media, &context(&base, quirks));
     }
 
-    /// Lee las hojas que haya puesto un guion hace un momento.
-    pub fn refresh_sheets(&mut self) {
+    /// El número de la hoja que da un elemento, o 0 si no da ninguna.
+    pub fn sheet_serial(&mut self, owner: NodeId) -> u32 {
         self.note_changes();
+        if self.document.is_in_page(owner) || !self.document.is_connected(owner) {
+            return self.sheets.serial(owner);
+        }
+        let (base, quirks) = (self.base(), self.is_quirky());
+        self.sheets.serial_aside(&self.document, owner, &base, quirks)
+    }
+
+    /// Los elementos que dan hojas a un documento o a una raíz de sombra, por orden.
+    pub fn sheet_owners(&mut self, root: NodeId) -> Vec<NodeId> {
+        self.note_changes();
+        if self.document.is_in_page(root) || !self.document.is_connected(root) {
+            return self.sheets.owners(root).collect();
+        }
+        let all: Vec<NodeId> = self.document.descendants(root).collect();
+        all.into_iter().filter(|node| self.sheet_serial(*node) != 0).collect()
     }
 
     pub fn set_top_layer(&mut self, nodes: Vec<NodeId>) {
@@ -725,8 +789,23 @@ impl Core {
     pub fn image_state(&mut self, node: NodeId) -> (Option<String>, NaturalSize, bool, bool) {
         self.absorb();
         let info = self.image_info(node);
-        self.request_images();
+        self.request_images(true);
+        self.note_stopped_image(node);
         info
+    }
+
+    /// Una imagen que no se ha dejado pedir no ocupa sitio. Si luego enseña otra, sí.
+    pub fn note_stopped_image(&mut self, node: NodeId) {
+        if self.images.has_stopped() {
+            let choice = self.contents().choice(node);
+            let is_stopped = choice.is_some_and(|choice| self.images.is_stopped(&choice.url));
+            self.set_state(node, ElementState::COLLAPSED, is_stopped);
+        }
+    }
+
+    /// A los de esta pestaña hay que decirles que la persona no quiere que se vendan sus datos.
+    pub fn wants_privacy(&self) -> bool {
+        self.line.network.wants_privacy(self.line.top.as_ref().unwrap_or(&self.line.page))
     }
 
     fn style_host(&self) -> StyleHost<'_> {
@@ -786,7 +865,21 @@ impl Core {
             self.note_changes();
             self.update_styles();
         }
-        let used = if needs_layout && pseudo.is_none() { self.used_values(node) } else { None };
+        let is_worn = needs_layout || self.may_be_worn(node, pseudo, name);
+        if is_worn && !needs_layout {
+            self.update_layout();
+        }
+        if is_worn && let Some((tree, own)) = self.anchored(node, pseudo) {
+            return tree[own.id()].style.resolved_value(name, self.used_by(own.id(), node).as_ref());
+        }
+        let used = match pseudo {
+            None if needs_layout => self.used_values(node),
+            // `min-width: auto` significa algo en una caja flexible y en una rejilla. Para saber si está en una no hacen falta medidas.
+            None if name.starts_with("min-") => {
+                Some(UsedValues { is_item: self.is_item(node), ..UsedValues::default() })
+            }
+            _ => None,
+        };
         let host = StyleHost {
             fonts: &self.fonts,
             containers: Some(&self.containers),
@@ -801,15 +894,19 @@ impl Core {
 
     /// Las medidas de la caja de un elemento, si tiene.
     fn used_values(&self, node: NodeId) -> Option<UsedValues> {
+        self.used_by(self.view.as_ref()?.tree.box_of(node)?, node)
+    }
+
+    /// Las de una de sus cajas, o de la de uno de sus pseudoelementos.
+    fn used_by(&self, id: BoxId, node: NodeId) -> Option<UsedValues> {
         let view = self.view.as_ref()?;
-        let id = view.tree.box_of(node)?;
         let b = &view.tree[id];
         let sides = |s: faro_base::Sides<Lu>| s.map(Lu::to_f32);
         let border_box = b.border_box().size().to_f32();
         let is_inline = matches!(b.kind, BoxKind::Inline);
         let is_border = b.style.box_sizing() == &faro_css::values::BoxSizing::BorderBox;
         let size = if is_border { border_box } else { b.content_box().size().to_f32() };
-        let inset = b.is_positioned().then(|| {
+        let far = || {
             let block = view.tree.containing_block(id)?;
             let own = Point::new(b.border_box().x, b.border_box().y);
             let outer = &view.tree[block];
@@ -817,26 +914,42 @@ impl Core {
             let area = outer.padding_box();
             let (left, top) = ((at.x + own.x - area.x).to_f32(), (at.y + own.y - area.y).to_f32());
             let margin = sides(b.margin);
-            Some(faro_base::Sides {
+            let mut inset = faro_base::Sides {
                 top: top - margin.top,
                 left: left - margin.left,
                 right: area.width.to_f32() - left - border_box.width - margin.right,
                 bottom: area.height.to_f32() - top - border_box.height - margin.bottom,
-            })
-        });
+            };
+            let [across, down] = view.tree.anchored_box(id).map_or([None; 2], |own| own.insets());
+            // Lo que se da vale lo suyo, aunque con todo lo demás no quepa.
+            let own = |side: &AutoOr<LengthOrPercentage>, base: Lu| Some(side.value()?.resolve(base.to_f32()));
+            inset.top = own(b.style.top(), area.height).unwrap_or(inset.top);
+            inset.right = own(b.style.right(), area.width).unwrap_or(inset.right);
+            inset.bottom = own(b.style.bottom(), area.height).unwrap_or(inset.bottom);
+            inset.left = own(b.style.left(), area.width).unwrap_or(inset.left);
+            let px = |(a, b): (Lu, Lu)| (a.to_f32(), b.to_f32());
+            (inset.left, inset.right) = across.map_or((inset.left, inset.right), px);
+            (inset.top, inset.bottom) = down.map_or((inset.top, inset.bottom), px);
+            Some(inset.map(Some))
+        };
+        let near = || Some(view.tree.insets_in_flow(id)?.map(|side| side.map(Lu::to_f32)));
         Some(UsedValues {
             size: (!is_inline).then_some(size),
             border_box,
             margin: sides(b.margin),
             padding: sides(b.padding),
-            inset: inset.flatten().filter(|_| b.is_out_of_flow()),
+            inset: if b.is_out_of_flow() { far() } else { near() },
             tracks: b.grid_tracks.as_ref().map(|lists| (lists.0.to_css(), lists.1.to_css())),
             is_item: self.is_item(node),
         })
     }
 
-    /// Está directamente en una caja flexible o en una rejilla.
+    /// Lo coloca una caja flexible o una rejilla. No hacen falta más que los estilos.
     fn is_item(&self, node: NodeId) -> bool {
+        let is_placed = |own: &ComputedStyle| !own.display().is_none() && !own.position().is_out_of_flow();
+        if !self.styles.style(node).is_some_and(|own| is_placed(own)) {
+            return false;
+        }
         let mut parents = std::iter::successors(self.document.flat_parent(node), |n| self.document.flat_parent(*n));
         let displays = |n: NodeId| self.styles.style(n).map(|style| *style.display());
         let display = parents.find_map(|n| displays(n).filter(|d| *d != Display::Contents));
@@ -877,6 +990,10 @@ impl Core {
             self.states.insert(node, new);
         }
         self.styles.note_state(&self.document, node, state);
+        if state.intersects(ElementState::COLLAPSED) {
+            // No lo nombra ninguna regla.
+            self.styles.invalidate_node(&self.document, node);
+        }
         self.stale = self.stale.max(Change::Paint);
     }
 
@@ -940,12 +1057,14 @@ impl Core {
     }
 
     fn run_layout(&mut self) {
+        (self.stirs, self.layouts) = (self.stirs + 1, self.layouts + 1);
         self.forget_look();
+        self.moorings.note_placed();
         let changes = std::mem::take(&mut self.changes);
         if self.run_partial_layout(&changes) {
             self.effects = None;
             self.stale = Change::Paint;
-            self.request_images();
+            self.request_images(false);
             return;
         }
         let size = self.styles.device().viewport;
@@ -958,22 +1077,27 @@ impl Core {
         self.repaint.clear();
         self.effects = None;
         self.stale = Change::Paint;
-        self.request_images();
+        self.request_images(false);
     }
 
     /// Recoloca solo lo que ha cambiado. `false` si hay que hacerlo todo.
     fn run_partial_layout(&mut self, changes: &Changes) -> bool {
         let Some(mut view) = self.view.take() else { return false };
-        let mut memory = std::mem::take(&mut self.text_memory);
+        let (mut memory, repaint) = (std::mem::take(&mut self.text_memory), std::mem::take(&mut self.repaint));
         let contents = self.contents();
-        let (document, styles) = (&self.document, &self.styles);
-        let is_enough = layout_changes(&mut view.tree, changes, document, styles, &contents, &self.fonts, &mut memory);
+        let (document, styles, fonts) = (&self.document, &self.styles, &self.fonts);
+        let is_enough = layout_changes(&mut view.tree, changes, document, styles, &contents, fonts, &mut memory);
+        if is_enough {
+            // En el resto de la página solo puede haber cambiado algún color, o cómo se transforma algo. Lo que esté anclado a eso va detrás.
+            let restyled = view.tree.refresh_styles(document, styles, &repaint);
+            if restyled.is_turned && !view.tree.anchored().is_empty() {
+                layout_anchored(&mut view.tree, document, styles, &contents, fonts, &mut memory);
+            }
+        }
         self.text_memory = memory;
         if !is_enough {
             return false;
         }
-        // En el resto de la página solo puede haber cambiado algún color.
-        view.tree.refresh_styles(&self.document, &self.styles, &std::mem::take(&mut self.repaint));
         #[cfg(debug_assertions)]
         self.check_layout(&view.tree);
         self.view = Some(View::new(view.tree));
@@ -995,7 +1119,11 @@ impl Core {
     fn refresh_stacking(&mut self) {
         let Some(view) = &mut self.view else { return };
         if !self.repaint.is_empty() {
-            view.restyle(&self.document, &self.styles, &std::mem::take(&mut self.repaint));
+            let restyled = view.restyle(&self.document, &self.styles, &std::mem::take(&mut self.repaint));
+            self.stirs += u64::from(restyled.is_moved);
+            if restyled.is_turned {
+                self.moorings.note_turned();
+            }
             self.forget_look();
         }
     }
@@ -1032,6 +1160,7 @@ impl Core {
     fn forget_drawings(&mut self) {
         self.vectors.clear();
         self.effects = None;
+        self.stirs += 1;
         self.forget_look();
     }
 
@@ -1052,19 +1181,6 @@ impl Core {
         }
     }
 
-    /// Va a buscar las imágenes que alguien ha echado en falta.
-    fn request_images(&mut self) {
-        for url in self.images.take_wanted() {
-            match Url::parse(&url) {
-                Ok(parsed) => {
-                    let id = self.line.start(parsed, Purpose::Image);
-                    self.images.started(id, url);
-                }
-                Err(_) => self.images.fail(url),
-            }
-        }
-    }
-
     /// Escribe lo que hay que dibujar, poniendo al día lo que haga falta.
     pub fn paint(&mut self) -> DisplayList {
         self.catch_up_to_paint();
@@ -1074,14 +1190,16 @@ impl Core {
         if let Some(rolled) = &mut self.rolled {
             rolled.note_paint(is_missing_something);
         }
+        self.images.trim();
         list
     }
 
     /// Lo pone todo al día y se lo da a quien escribe. `None` si no hay nada que dibujar.
     fn write<T>(&mut self, write: impl FnOnce(&Scene<'_>) -> T) -> Option<T> {
         self.update_layout();
+        self.follow_anchors();
         self.compile_vectors();
-        self.images.begin_frame();
+        self.images.begin_frame(std::mem::take(&mut self.is_passing));
         let contents = self.contents();
         let view = self.view.as_ref()?;
         #[cfg(debug_assertions)]
@@ -1100,8 +1218,9 @@ impl Core {
             visible: Some(Rect::new(0.0, 0.0, viewport.width, viewport.height)),
             overview: Some(view.overview()),
         });
-        self.request_images();
-        (self.stale, self.is_shifted) = (Change::None, false);
+        self.request_images(false);
+        let has_more = self.images.end_frame();
+        (self.stale, self.is_shifted) = (if has_more { Change::Paint } else { Change::None }, false);
         self.settle_shifts();
         Some(written)
     }

@@ -1,0 +1,31 @@
+— lo que no vale
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': Failed to read the 'type' property from 'MediaDecodingConfiguration': Required member is undefined.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': The provided value is not of type 'MediaDecodingConfiguration'.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': The configuration dictionary has neither |video| nor |audio| specified and needs at least one of them.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': Failed to read the 'type' property from 'MediaDecodingConfiguration': The provided value 'x' is not a valid enum value of type MediaDecodingType.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': The video configuration dictionary is not valid.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': The video configuration dictionary is not valid.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': The audio configuration dictionary is not valid.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': The audio configuration dictionary is not valid.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': The video configuration dictionary is not valid.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': Failed to read the 'video' property from 'MediaConfiguration': Failed to read the 'framerate' property from 'VideoConfiguration': The provided double value is non-finite.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': Failed to read the 'video' property from 'MediaConfiguration': Failed to read the 'height' property from 'VideoConfiguration': Required member is undefined.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': Failed to read the 'video' property from 'MediaConfiguration': Failed to read the 'bitrate' property from 'VideoConfiguration': Required member is undefined.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': Failed to read the 'audio' property from 'MediaConfiguration': Failed to read the 'contentType' property from 'AudioConfiguration': Required member is undefined.
+TypeError: Failed to execute 'decodingInfo' on 'MediaCapabilities': 1 argument required, but only 0 present. TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType.
+— lo que contesta
+video/mp4; codecs="avc1.42E01E" true
+video/webm; codecs="vp09.00.10.08" true
+video/mp4; codecs="av01.0.04M.08" true
+video/mp4; codecs="zzzz" true
+video/x; codecs="avc1.42E01E" true
+true true null ["powerEfficient", "smooth", "supported", "keySystemAccess"]
+false
+false
+false
+false
+false
+— la batería
+true 0 Infinity 1 null [object BatteryManager] true true true
+1 ["charging", "chargingTime", "constructor", "dischargingTime", "level", "onchargingchange", "onchargingtimechange", "ondischargingtimechange", "onlevelchange"]
+TypeError TypeError TypeError

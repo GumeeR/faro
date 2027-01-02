@@ -8,7 +8,6 @@
 @font-palette-values --x{font-family:y;base-palette:1;override-colors:0 red,1 #00f}	regla no implementada
 @font-feature-values x{@styleset{y:1;z:2 3}}	regla no implementada
 @view-transition{navigation:auto}	las transiciones entre vistas no están
-@position-try --x{top:0}	la colocación por anclas no está
 @function --f(){result:1}	las funciones de autor no están
 @import "a" supports(DISPLAY : GRID );	Chromium conserva los espacios del final
 @import "a" supports((display:grid) foo);	Chromium recorta la condición por donde deja de entenderla y la da por buena

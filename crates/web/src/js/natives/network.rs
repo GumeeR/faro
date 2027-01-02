@@ -39,6 +39,23 @@ pub(super) const NETWORK: &[(&str, NativeFn)] = &[
         };
         Ok(parsed.map_or(Value::Null, |url| url_parts(ctx, &url)))
     }),
+    ("userAgent", |ctx, _, _| Ok(world(ctx).core.borrow().user_agent().into())),
+    ("wantsPrivacy", |ctx, _, _| Ok(world(ctx).core.borrow().wants_privacy().into())),
+    ("languages", |ctx, _, _| {
+        let languages = world(ctx).place.tree.options.borrow().languages.clone();
+        let list = languages.all().iter().map(|tag| tag.as_str().into()).collect();
+        Ok(ctx.new_array(list).into())
+    }),
+    ("mayAsk", |ctx, _, args| {
+        // (nombre, valor, si no pide permiso): si un guion puede poner esa cabecera en una petición.
+        let (name, value) = (text(ctx, args, 0)?, text(ctx, args, 1)?);
+        let is_simple = args.arg(2).to_boolean();
+        Ok(match is_simple {
+            true => faro_http::cors::is_simple_request_header(&name, &value),
+            false => !faro_http::cors::is_forbidden_request_header(&name, &value),
+        }
+        .into())
+    }),
     ("isTrustworthy", |ctx, _, args| {
         let url = text(ctx, args, 0)?;
         Ok(Url::parse(&url).is_ok_and(|url| faro_http::is_trustworthy(&url)).into())
@@ -59,6 +76,11 @@ pub(super) const NETWORK: &[(&str, NativeFn)] = &[
         }
         Ok(url_parts(ctx, &url))
     }),
+    ("bareUrl", |ctx, _, args| {
+        // Sin el fragmento.
+        let url = text(ctx, args, 0)?;
+        Ok(url.split('#').next().unwrap_or_default().into())
+    }),
     ("parseQuery", |ctx, _, args| {
         let query = text(ctx, args, 0)?;
         let mut list = Vec::new();
@@ -69,8 +91,8 @@ pub(super) const NETWORK: &[(&str, NativeFn)] = &[
     }),
     ("writeQuery", |ctx, _, args| {
         let mut pairs = Vec::new();
-        for pair in ctx.list_from_iterable(args.arg(0))? {
-            let pair = ctx.list_from_iterable(&pair)?;
+        for pair in items(ctx, args.arg(0))? {
+            let pair = items(ctx, &pair)?;
             pairs.push((pair.arg(0).to_std_string(ctx)?, pair.arg(1).to_std_string(ctx)?));
         }
         Ok(faro_url::form::serialize(pairs).into())
@@ -105,8 +127,8 @@ pub(super) const NETWORK: &[(&str, NativeFn)] = &[
         // (dirección, método, cabeceras, cuerpo o null, función, condiciones): un número para cortarla
         let (href, method) = (text(ctx, args, 0)?, text(ctx, args, 1)?);
         let mut headers = Vec::new();
-        for pair in ctx.list_from_iterable(args.arg(2))? {
-            let pair = ctx.list_from_iterable(&pair)?;
+        for pair in items(ctx, args.arg(2))? {
+            let pair = items(ctx, &pair)?;
             headers.push((pair.arg(0).to_std_string(ctx)?, pair.arg(1).to_std_string(ctx)?));
         }
         let body = if args.arg(3).is_nullish() { None } else { Some(bytes_arg(ctx, args, 3)?) };
@@ -114,7 +136,7 @@ pub(super) const NETWORK: &[(&str, NativeFn)] = &[
         let world = world(ctx);
         let Ok(url) = Url::parse(&href) else { return Ok(Value::Null) };
         let mut words = [const { String::new() }; 4];
-        for (word, value) in words.iter_mut().zip(ctx.list_from_iterable(args.arg(5))?) {
+        for (word, value) in words.iter_mut().zip(items(ctx, args.arg(5))?) {
             *word = value.to_std_string(ctx)?;
         }
         let policy = fetch_policy(words.each_ref().map(String::as_str));

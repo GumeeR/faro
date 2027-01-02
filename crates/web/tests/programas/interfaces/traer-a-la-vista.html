@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Traer algo a la vista: focus(), scrollIntoView() y las anclas</title><script src="../registro.js"></script>
+<style>body{margin:0;height:5000px;width:3000px;position:relative}input,.b{position:absolute;box-sizing:border-box;width:100px;height:40px;margin:0;border:0;padding:0;display:block;left:10px}</style><body><script>
+const H = innerHeight, W = innerWidth;
+const t = (n, f) => { scrollTo(0, 0); const h = document.createElement('div'); document.body.append(h); let v; try { v = f(h); } catch (e) { v = e.name + ' ' + e.message; } h.remove(); log(n + ':', String(v)); };
+const g = (h, s) => { h.innerHTML = s; return h.querySelector('[id=x]'); };
+// dónde queda: distancia al centro, o bordes
+const d = (e, c) => { const r = e.getBoundingClientRect(); const a = c ? c.getBoundingClientRect() : { top: 0, bottom: H, left: 0, right: W }; const m = (x) => Math.round(x); const k = []; 
+ const ar = m(r.top - a.top), ab = m(a.bottom - r.bottom), iz = m(r.left - a.left), de = m(a.right - r.right); k.push(Math.abs(ar - ab) <= 1 ? 'centro' : ar >= 0 && ar < 60 ? 'arriba' + ar : ab >= 0 && ab < 60 ? 'abajo' + ab : 'otro'); k.push(iz >= 0 && iz < 60 ? 'izq' + iz : de >= 0 && de < 60 ? 'der' + de : Math.abs(iz - de) <= 1 ? 'centro' : 'otro'); return k.join() + ' ' + (scrollY === 0 ? 'Y0' : 'Y') + (scrollX === 0 ? 'X0' : 'X'); };
+const foco = (x) => (h) => { const e = g(h, x); const c = h.querySelector('#c'); e.focus(); return d(e, c); };
+prueba('todo', async () => {
+t('focus abajo', foco('<input id=x style="top:3000px">'));
+t('focus visible', foco('<input id=x style="top:100px">'));
+t('focus a medias', (h) => { const e = g(h, `<input id=x style="top:${H - 20}px">`); e.focus(); return d(e); });
+t('focus a medias arriba', (h) => { const e = g(h, `<input id=x style="top:1000px">`); scrollTo(0, 1020); e.focus(); return d(e); });
+t('focus arriba', (h) => { const e = g(h, `<input id=x style="top:1000px">`); scrollTo(0, 3000); e.focus(); return d(e); });
+t('focus derecha', foco('<input id=x style="top:100px;left:2500px">'));
+t('focus diagonal', foco('<input id=x style="top:3000px;left:2500px">'));
+t('focus div', foco('<div class=b tabindex=0 id=x style="top:3000px"></div>'));
+t('focus preventScroll', (h) => { const e = g(h, '<input id=x style="top:3000px">'); e.focus({ preventScroll: true }); return scrollY; });
+t('focus dos veces', (h) => { const e = g(h, '<input id=x style="top:3000px">'); e.focus(); scrollTo(0, 0); e.focus(); return d(e); });
+t('focus margen', foco('<input id=x style="top:3000px;scroll-margin:30px">'));
+t('focus relleno', (h) => { document.documentElement.style.scrollPadding = '100px 0 0'; const e = g(h, '<input id=x style="top:3000px">'); e.focus(); const r = Math.round(e.getBoundingClientRect().top - (H - 40) / 2); document.documentElement.style.scrollPadding = ''; return r; });
+t('focus caja', foco('<div id=c style="position:absolute;top:50px;left:0;width:300px;height:200px;overflow:auto"><div style="height:2000px;position:relative"><input id=x style="top:1000px"></div></div>'));
+t('focus caja lejos', (h) => { const e = g(h, '<div id=c style="position:absolute;top:2500px;left:0;width:300px;height:200px;overflow:auto"><div style="height:2000px;position:relative"><input id=x style="top:1000px"></div></div>'); e.focus(); return d(e, h.querySelector('#c')) + ' ' + d(h.querySelector('#c')) + ' ' + d(e); });
+t('focus caja oculta', foco('<div id=c style="position:absolute;top:50px;left:0;width:300px;height:200px;overflow:hidden"><div style="height:2000px;position:relative"><input id=x style="top:1000px"></div></div>'));
+t('focus caja clip', (h) => { const e = g(h, '<div id=c style="position:absolute;top:50px;left:0;width:300px;height:200px;overflow:clip"><div style="height:2000px;position:relative"><input id=x style="top:1000px"></div></div>'); e.focus(); return h.querySelector('#c').scrollTop + d(e); });
+for (const [n, s] of [['fijo fuera', 'position:fixed;top:-9999px'], ['fijo abajo', 'position:fixed;top:3000px'], ['fijo visible', 'position:fixed;top:10px']]) { t('focus ' + n, (h) => { const e = g(h, `<input id=x style="${s}">`); e.focus(); return scrollX + ',' + scrollY; });
+t('vista ' + n, (h) => { const e = g(h, `<input id=x style="${s}">`); scrollTo(0, 500); e.scrollIntoView(); return scrollX + ',' + scrollY; }); }
+t('focus dentro de fijo', (h) => { const e = g(h, '<div style="position:fixed;top:0;height:200px;width:300px"><input id=x style="top:3000px"></div>'); scrollTo(0, 300); e.focus(); return scrollY; });
+t('vista dentro de fijo', (h) => { const e = g(h, '<div style="position:fixed;top:0;height:200px;width:300px"><input id=x style="top:3000px"></div>'); scrollTo(0, 300); e.scrollIntoView(); return scrollY; });
+t('focus caja en fijo', (h) => { const e = g(h, '<div id=c style="position:fixed;top:0;height:200px;width:300px;overflow:auto"><div style="height:2000px;position:relative"><input id=x style="top:1000px"></div></div>'); scrollTo(0, 300); e.focus(); return scrollY + d(e, h.querySelector('#c')); });
+t('fijo en transform', (h) => { const e = g(h, '<div style="transform:translateX(0);position:absolute;top:0;width:10px;height:10px"><input id=x style="position:fixed;top:3000px"></div>'); e.focus(); return d(e); });
+t('fijo en caja', (h) => { const e = g(h, '<div id=c style="position:absolute;top:0;height:200px;width:300px;overflow:auto"><div style="height:2000px"><input id=x style="position:fixed;top:1000px"></div></div>'); e.scrollIntoView(); return h.querySelector('#c').scrollTop + ',' + scrollY; });
+t('absoluto sale de caja', (h) => { const e = g(h, '<div id=c style="height:200px;width:300px;overflow:auto"><div style="height:2000px"><input id=x style="top:1000px"></div></div>'); e.scrollIntoView(); return h.querySelector('#c').scrollTop + ' ' + d(e); });
+const vista = (a, s = 'top:2000px', p) => (h) => { if (p) document.documentElement.style.scrollPadding = p; const e = g(h, `<div class=b id=x style="${s}"></div>`); e.scrollIntoView(a); const r = e.getBoundingClientRect(); document.documentElement.style.scrollPadding = ''; return d(e) + ' ' + [r.top, H - r.bottom].map((v) => v > -200 && v < 200 ? Math.round(v) : 'x'); };
+t('vista', vista());
+t('vista true', vista(true));
+t('vista false', vista(false));
+t('vista {}', vista({})); for (const b of ['start', 'center', 'end', 'nearest']) { t('vista ' + b, vista({ block: b }));
+t('vista inline ' + b, vista({ inline: b }, 'top:2000px;left:1500px'));
+t('vista margen ' + b, vista({ block: b }, 'top:2000px;scroll-margin:10px 0 25px'));
+t('vista relleno ' + b, vista({ block: b }, 'top:2000px', '12px 0 35px')); } t('vista relleno %', vista({ block: 'start' }, 'top:2000px', '10%').bind(0));
+t('vista nearest visible', vista({ block: 'nearest' }, 'top:100px'));
+t('vista container', (h) => { const e = g(h, '<div id=c style="position:absolute;top:2500px;left:0;width:300px;height:200px;overflow:auto"><div style="height:2000px;position:relative"><input id=x style="top:1000px"></div></div>'); e.scrollIntoView({ container: 'nearest' }); return d(e, h.querySelector('#c')) + scrollY; });
+log('vista mala:', await document.body.scrollIntoView({ block: 'x' }).catch((e) => `${e.name}: ${e.message}`));
+t('vista null', vista(null));
+t('vista numero', vista(3));
+t('vista none', (h) => { const e = g(h, '<div id=x style="display:none"></div>'); scrollTo(0, 50); e.scrollIntoView(); return scrollY; });
+t('vista caja margen', (h) => { const e = g(h, '<div id=c style="position:absolute;top:50px;left:0;width:300px;height:200px;overflow:auto;border:5px solid;scroll-padding:20px"><div style="height:2000px;position:relative"><input id=x style="top:1000px;scroll-margin:7px"></div></div>'); e.scrollIntoView(); return h.querySelector('#c').scrollTop + ',' + scrollY; });
+t('ancla', (h) => { const e = g(h, '<div class=b id=x style="top:2000px;scroll-margin:9px"></div>'); location.hash = '#x'; const r = d(e) + Math.round(e.getBoundingClientRect().top); history.replaceState(0, '', location.pathname); return r; });
+t('focus en marco', (h) => { h.innerHTML = '<iframe style="position:absolute;top:2500px;left:0;width:300px;height:200px;border:0"></iframe>'; const f = h.firstChild, D = f.contentDocument; D.body.innerHTML = '<input id=x style="position:absolute;top:1000px;height:40px;border:0;margin:0;padding:0">'; D.getElementById('x').focus(); const r = D.getElementById('x').getBoundingClientRect(); return f.contentWindow.scrollY + ' ' + Math.round(r.top) + ' ' + d(f); });
+t('pegado', (h) => { const e = g(h, '<div style="position:absolute;top:0;height:4000px;width:200px"><div style="height:2000px"></div><div id=x tabindex=0 style="position:sticky;top:0;height:40px"></div></div>'); scrollTo(0, 2500); e.focus(); return scrollY; });
+t('suave', (h) => { const e = g(h, '<div class=b id=x style="top:2000px"></div>'); e.scrollIntoView({ behavior: 'smooth' }); const r = scrollY < 100; scrollTo({ top: 0, behavior: 'instant' }); return r; });
+t('focus select', (h) => { const e = g(h, '<select id=x style="position:absolute;top:3000px;height:40px"><option>a</select>'); e.focus(); return d(e); });
+// Dos cajas, una dentro de otra, y las dos se mueven.
+t('dos cajas', (h) => { const e = g(h, '<div id=a style="position:absolute;top:1500px;width:400px;height:300px;overflow:auto"><div style="height:900px"></div><div id=b style="width:300px;height:100px;overflow:auto"><div style="height:700px;position:relative"><input id=x style="top:400px"></div></div><div style="height:900px"></div></div>'); e.focus(); const q = (i) => h.querySelector(i); return [q('#b').scrollTop, q('#a').scrollTop, scrollY].map(Math.round).join(); });
+t('en una sombra', (h) => { h.innerHTML = '<div style="position:absolute;top:2000px;width:200px;height:100px;overflow:auto"></div>'; const c = h.firstChild, r = c.attachShadow({ mode: 'open' }); r.innerHTML = '<div style="height:500px"></div><button style="display:block;height:20px">a</button><div style="height:500px"></div>'; r.querySelector('button').focus(); return [c.scrollTop, scrollY].map(Math.round).join(); });
+t('en un dibujo', (h) => { h.innerHTML = '<svg width=100 height=3000 style="display:block"><rect id=x y=2000 width=10 height=10 /></svg>'; h.querySelector('#x').scrollIntoView(); return Math.round(scrollY); });
+t('si hace falta', (h) => { const e = g(h, '<div class=b id=x style="top:2000px"></div>'), r = []; e.scrollIntoViewIfNeeded(); r.push(scrollY); scrollTo(0, 2010); e.scrollIntoViewIfNeeded(); r.push(scrollY); scrollTo(0, 0); e.scrollIntoViewIfNeeded(false); r.push(scrollY); return r.join(); });
+});
+</script>

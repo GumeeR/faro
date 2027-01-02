@@ -1,28 +1,31 @@
 //! Controles de formulario: lo que muestran y cuánto miden (HTML §15.5).
 
+use std::borrow::Cow;
 use std::sync::Arc;
 
 use faro_base::Lu;
 use faro_css::ComputedStyle;
-use faro_css::values::{Appearance, BoxSize, Overflow};
+use faro_css::values::{AlignKeyword, Appearance, BoxSize, Overflow, TextOverflow};
 use faro_dom::{Element, Name, NodeId, names};
 
+use super::replaced::alternative;
 use super::{Builder, Proto};
 use crate::engine::Edge;
 use crate::inline;
 use crate::input::{DatePart, NaturalSize};
 use crate::sizing;
-use crate::tree::{BoxKind, DatePiece, Pseudo, Replaced, ReplacedKind, Source};
+use crate::tree::{BoxKind, DatePiece, FieldText, Pseudo, Replaced, ReplacedKind, Source};
 
 impl Builder<'_> {
     /// Llena la caja de un elemento que no muestra a sus hijos tal cual. `false` si se llena como cualquier otro.
     pub(super) fn fill_special(&mut self, node: NodeId, style: &Arc<ComputedStyle>, proto: &mut Proto) -> bool {
         let document = self.document;
         let Some(element) = document.element(node) else { return false };
+        // Ningún control se estira a lo ancho, ni siendo un bloque: mide lo que lleva dentro.
         match document.html_name(node) {
             Some(&names::BUTTON) => {
                 proto.b.shrinks = true;
-                proto.b.content_edge = Edge::Center;
+                (proto.b.content_edge, proto.b.content_spills) = (Edge::Center, false);
                 false
             }
             Some(&names::INPUT) => {
@@ -39,6 +42,7 @@ impl Builder<'_> {
                 // Deja sitio para la barra aunque no se vea.
                 let has_bar = proto.b.overflow[1] != Overflow::Hidden;
                 let bar = if has_bar { Lu::px(16) } else { Lu::ZERO };
+                proto.b.shrinks = true;
                 proto.b.auto_size.width = Some(inline::field_width(self.fonts, style, columns, false) + bar);
                 let rows = i32::try_from(number(&names::ROWS, 2)).unwrap_or(i32::MAX);
                 proto.b.auto_size.height = Some(inline::line_height(self.fonts, style) * rows);
@@ -46,7 +50,6 @@ impl Builder<'_> {
             }
             // Una lista siempre a la vista lleva sus opciones como cualquier otra caja; el desplegable cerrado, solo la elegida.
             Some(&names::SELECT) if list_rows(element).is_some() => {
-                // Como cualquier control, ni siendo un bloque se estira a lo ancho.
                 proto.b.shrinks = true;
                 false
             }
@@ -61,8 +64,8 @@ impl Builder<'_> {
                 true
             }
             Some(&names::IMG) => {
-                let alt = element.attr(&names::ALT).unwrap_or("");
-                let children = vec![Proto::text(Source::Generated(node), alt, style.clone())];
+                let text = alternative(element).unwrap_or("");
+                let children = vec![Proto::text(Source::Generated(node), text, style.clone())];
                 self.arrange(proto, children);
                 true
             }
@@ -74,7 +77,7 @@ impl Builder<'_> {
         let kind = element.attr(&names::TYPE).unwrap_or("").to_ascii_lowercase();
         let value = self.content.control_text(node);
         let value = value.or_else(|| element.attr(&names::VALUE).map(Arc::from));
-        proto.b.content_edge = Edge::Center;
+        (proto.b.content_edge, proto.b.content_spills, proto.b.shrinks) = (Edge::Center, false, true);
         let label = match kind.as_str() {
             "submit" => Some(value.clone().unwrap_or_else(|| "Enviar".into())),
             "reset" => Some(value.clone().unwrap_or_else(|| "Restablecer".into())),
@@ -82,10 +85,11 @@ impl Builder<'_> {
             _ => None,
         };
         if let Some(label) = label {
-            proto.b.shrinks = true;
             self.arrange(proto, vec![Proto::text(Source::Generated(node), &label, style.clone())]);
             return;
         }
+        // El texto de un campo se queda en medio aunque no quepa.
+        proto.b.content_spills = true;
         if kind == "file" {
             self.file(node, element.attr(&names::MULTIPLE).is_some(), style, proto);
             return;
@@ -95,11 +99,10 @@ impl Builder<'_> {
             self.date(node, &parts, kind == "time", style, proto);
             return;
         }
-        self.shown_text(node, &value.unwrap_or_default(), element, style, proto);
-        proto.b.scrolls_text = true;
+        self.field_text(node, value.as_deref().unwrap_or_default(), element, style, proto);
         let size = positive(element.attr(&names::SIZE)).unwrap_or(20);
         proto.b.auto_size.width = Some(inline::field_width(self.fonts, style, size, true));
-        proto.b.auto_size.height = Some(inline::line_height(self.fonts, style));
+        proto.b.auto_size.height = Some(inline::field_line_height(self.fonts, style));
     }
 
     /// Un campo de fecha: sus partes, y al final el botón que abre el calendario.
@@ -161,10 +164,41 @@ impl Builder<'_> {
         let chosen = self.content.control_text(node).unwrap_or_else(|| "Sin archivos seleccionados".into());
         children.push(Proto::text(Source::Generated(node), &chosen, style.clone()));
         self.arrange(proto, children);
-        proto.b.shrinks = true;
+        proto.b.content_edge = Edge::Start;
     }
 
-    /// Lo escrito en un campo o, si está vacío, el texto de ayuda.
+    /// Lo escrito en un campo de una línea o, si está vacío, el texto de ejemplo. Los saltos que lleve no se ven.
+    fn field_text(
+        &mut self,
+        node: NodeId,
+        value: &str,
+        element: &Element,
+        style: &Arc<ComputedStyle>,
+        proto: &mut Proto,
+    ) {
+        let value = one_line(value);
+        let hint = if value.is_empty() { one_line(element.attr(&names::PLACEHOLDER).unwrap_or("")) } else { "".into() };
+        let (mut text, shows) = if !hint.is_empty() {
+            (self.hint(node, &hint, style), FieldText::Hint)
+        } else if value.is_empty() {
+            (Proto::inline(Source::Generated(node), BoxKind::LineBreak, style.clone()), FieldText::Value)
+        } else {
+            let is_typing = *style.text_overflow() != TextOverflow::Clip && self.content.is_typing(node);
+            let shows = if is_typing { FieldText::Typing } else { FieldText::Value };
+            (Proto::text(Source::Generated(node), &value, style.clone()), shows)
+        };
+        super::text::Collapser::keeping().run(std::slice::from_mut(&mut text));
+        proto.children.push(text);
+        proto.b.field = Some(shows);
+    }
+
+    /// El texto de ejemplo de un campo.
+    fn hint(&self, node: NodeId, text: &str, style: &Arc<ComputedStyle>) -> Proto {
+        let own = self.styles.pseudo(node, Pseudo::Placeholder).cloned();
+        Proto::text(Source::Pseudo(node, Pseudo::Placeholder), text, own.unwrap_or_else(|| style.clone()))
+    }
+
+    /// Lo escrito en un `<textarea>` o, si está vacío, el texto de ejemplo.
     fn shown_text(
         &mut self,
         node: NodeId,
@@ -175,8 +209,7 @@ impl Builder<'_> {
     ) {
         let hint = element.attr(&names::PLACEHOLDER).unwrap_or("");
         let text = if value.is_empty() && !hint.is_empty() {
-            let own = self.styles.pseudo(node, Pseudo::Placeholder).cloned();
-            Proto::text(Source::Pseudo(node, Pseudo::Placeholder), hint, own.unwrap_or_else(|| style.clone()))
+            self.hint(node, hint, style)
         } else if value.is_empty() {
             // Un campo vacío también tiene una línea: es donde está el cursor, y con ella se alinea con el texto de al lado.
             Proto::inline(Source::Generated(node), BoxKind::LineBreak, style.clone())
@@ -268,11 +301,24 @@ impl Builder<'_> {
         } else {
             inline::line_height(self.fonts, style)
         });
-        proto.b.content_edge = Edge::Center;
+        // Es el único control en el que `align-items` mueve el texto.
+        proto.b.content_edge = match style.align_items().keyword {
+            AlignKeyword::Start | AlignKeyword::SelfStart | AlignKeyword::FlexStart | AlignKeyword::FlowStart => {
+                Edge::Start
+            }
+            AlignKeyword::End | AlignKeyword::SelfEnd | AlignKeyword::FlexEnd | AlignKeyword::FlowEnd => Edge::End,
+            _ => Edge::Center,
+        };
+        proto.b.shrinks = true;
         proto.b.content_indent = if is_native { Lu::px(4) } else { Lu::ZERO };
         let text = chosen.map(|o| self.option_label(o)).unwrap_or_default();
         self.arrange(proto, vec![Proto::text(Source::Generated(node), &text, style.clone())]);
     }
+}
+
+/// Un texto sin sus saltos de línea.
+fn one_line(text: &str) -> Cow<'_, str> {
+    if text.contains(['\n', '\r']) { text.replace(['\n', '\r'], "").into() } else { text.into() }
 }
 
 impl crate::tree::LayoutBox {

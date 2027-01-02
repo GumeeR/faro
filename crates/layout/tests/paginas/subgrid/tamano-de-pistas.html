@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<meta charset=utf-8>
+<!-- Lo que llevan dentro cuenta para las pistas de fuera, con lo que rodea a cada rejilla y a cualquier hondura. -->
+<style>
+@font-face { font-family: Cuadros; src: url(../../../../../recursos/fuentes/faro-cuadros.ttf); font-weight: 1 1000 }
+body { margin: 0; font: 20px/1 Cuadros; font-synthesis: none }
+.g { display: grid; width: 400px; margin-bottom: 7px }
+.c { display: grid; grid-template-columns: subgrid }
+.f { display: grid; grid-template-rows: subgrid }
+.d { display: grid; grid-template: subgrid / subgrid }
+.p { padding: 3px 5px 7px 11px; border: 2px solid; margin: 1px 4px 6px 9px }
+</style>
+<div class=g style="grid-template-columns: auto auto 1fr"><div>aaaaa</div><div>b</div><div>c</div>
+<div class=c style="grid-column: 1 / -1"><div>a</div><div>bbbbb</div><div>c</div></div></div>
+<div class=g style="grid-template-columns: auto auto 1fr">
+<div class="c p" style="grid-column: 1 / -1"><div>aa</div><div>bbbbb</div><div>c</div></div><div>aaa</div><div>b</div><div>c</div></div>
+<div class=g style="grid-template-columns: max-content min-content auto 1fr">
+<div class="c p" style="grid-column: span 3"><div>aa bb</div><div class="c p" style="grid-column: span 2"><div>bb bbb</div><div>ccc ccc</div></div></div><div>d</div></div>
+<div class=g style="grid-template-columns: repeat(3, 1fr)">
+<div class="f p" style="grid-row: span 3"><div>a</div><div>b<br>b</div><div>c</div></div>
+<div class="f p" style="grid-row: span 3"><div>a<br>a<br>a</div><div>b</div><div>c</div></div>
+<div class=f style="grid-row: span 3"><div>a</div><div>b</div><div>c<br>c</div></div></div>
+<div class=g style="grid-template: auto auto 30px / auto auto auto; gap: 6px 10px">
+<div class="d p" style="grid-area: 1 / 1 / 4 / 3"><div>aaa</div><div>b<br>b</div><div class="d p" style="grid-area: 2 / 1 / 4 / 3"><div>cccc</div><div>d</div><div>e</div></div></div>
+<div>f</div><div>g<br>g</div><div>h</div></div>
+<div class=g style="grid-template-columns: auto auto; width: fit-content"><div class=c style="grid-column: span 2; padding: 0 20px"><div style="grid-column: span 2">aaaaaaaaaa</div></div></div>
+<div class=g style="grid-template-columns: auto auto; width: fit-content"><div class=c style="grid-column: span 2; padding: 10px 20px 10px 40px"></div><div>a</div></div>

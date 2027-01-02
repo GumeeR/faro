@@ -10,7 +10,7 @@ use faro_dom::{Document, NodeId, names};
 use faro_font::FontContext;
 use faro_html::encoding::{Encoding, decode_page};
 use faro_html::parse_xml;
-use faro_js::{Context, JsResult, Value};
+use faro_js::{Context, JsResult, Sweep, Value};
 use faro_paint::{DisplayList, Roll};
 use faro_url::Url;
 
@@ -19,6 +19,7 @@ use crate::embedder::Embedder;
 use crate::frames::{Frame, Fresh, How, Living, Sandbox, Tree, Visit};
 use crate::input::{Caret, Edit, Glide, Modifiers, Mouse, Popup, Slope, Wheel, Wheeled};
 use crate::js::{self, ConsoleLine, Hand, Navigation, World};
+use crate::languages::Languages;
 use crate::network::{Answer, Network};
 use crate::rest::Rest;
 
@@ -29,12 +30,18 @@ pub struct Options {
     pub viewport: Size,
     /// Píxeles de la pantalla por píxel de CSS.
     pub scale: f32,
+    /// Los idiomas en los que la persona quiere las webs. Tienen que ser los mismos que dice el cliente de la red.
+    pub languages: Languages,
     /// La persona prefiere los colores oscuros.
     pub dark: bool,
     /// La persona prefiere que las cosas se muevan lo menos posible.
     pub reduced_motion: bool,
     /// Lo que se desplaza con el teclado llega poco a poco.
     pub smooth_scroll: bool,
+    /// La ventana ocupa toda la pantalla.
+    pub is_window_full: bool,
+    /// Quien la enseña atiende a [`Page::take_full_screen`]. Si no, la página no puede ponerse a pantalla completa, y lo sabe.
+    pub full_screen: bool,
     /// Se ejecutan los guiones de la página.
     pub scripting: bool,
     /// Los vídeos y los sonidos se oyen.
@@ -44,6 +51,9 @@ pub struct Options {
     pub is_live: bool,
     /// Quien la enseña mueve por su cuenta lo que pueda, según la hora: ver [`Roll::at`]. Si no, hay que pedirle a ella cada postura.
     pub moves_alone: bool,
+    /// Los píxeles de las imágenes se leen en otro hilo cuando van a hacer falta. Lo que aún no esté no sale en el dibujo, y al estar hay que hacer otro. Si no, se
+    /// leen en el momento.
+    pub reads_apart: bool,
     /// Las fuentes. Las que traiga la página se añaden aquí, así que cada una necesita las suyas.
     pub fonts: Rc<FontContext>,
     /// Donde la página no pinta nada se ve lo que haya detrás, en vez del blanco.
@@ -64,13 +74,17 @@ impl Options {
         Options {
             viewport,
             scale: 1.0,
+            languages: Languages::default(),
             dark: false,
             reduced_motion: false,
             smooth_scroll: false,
+            is_window_full: false,
+            full_screen: false,
             scripting: true,
             has_sound: false,
             is_live: false,
             moves_alone: false,
+            reads_apart: false,
             fonts: Rc::new(FontContext::system()),
             is_transparent: false,
             embedder: None,
@@ -84,6 +98,7 @@ impl Options {
         let mut device = Device::new(self.viewport);
         (device.device_pixel_ratio, device.scripting) = (self.scale, self.scripting);
         (device.dark, device.reduced_motion) = (self.dark, self.reduced_motion);
+        device.full_screen = self.is_window_full;
         device
     }
 }
@@ -172,6 +187,7 @@ impl Page {
         // Un temporizador de cero milisegundos que se repone no debe parar el tiempo.
         for turn in 0u32.. {
             self.advance(now);
+            self.keep_up(now, || false);
             // Aquí no se dibuja nada: las imágenes que se mueven no cuentan.
             let next = self.tree.next_task().filter(|_| !(self.is_loading() && turn < 50));
             match next {
@@ -180,7 +196,9 @@ impl Page {
                 _ => break,
             }
         }
-        self.advance(end.max(now));
+        now = end.max(now);
+        self.advance(now);
+        self.keep_up(now, || false);
     }
 
     /// Todavía falta algo por llegar, o no se ha terminado de leer el documento.
@@ -238,6 +256,34 @@ impl Page {
         self.tree.travel.take()
     }
 
+    /// Suelta lo que ya no puede usar nadie, también lo que se sujeta en círculo, si hace falta y es buen momento. Hay que llamarla después de dibujar, con
+    /// la misma hora que a [`advance`](Self::advance): lo que tarda no se nota si no hay nada que hacer enseguida.
+    ///
+    /// Mientras busca pregunta cada poco si la persona está esperando algo, y entonces lo deja para después, si puede esperar.
+    pub fn keep_up(&mut self, now: Duration, is_awaited: impl Fn() -> bool) {
+        self.tree.keep_up(now, &is_awaited);
+    }
+
+    /// Cuándo hay que volver a llamar a [`keep_up`](Self::keep_up) aunque no pase nada.
+    pub fn next_upkeep(&self) -> Option<Duration> {
+        self.tree.upkeep.next()
+    }
+
+    /// Suelta ahora todo lo que ya no puede usar nadie. Recorre el montón entero de una vez, así que se nota.
+    pub fn clean(&mut self) {
+        self.tree.clean(Sweep::All);
+    }
+
+    /// Lo mismo, pero solo entre lo creado desde que cargó la página o desde la última vez que se miró todo.
+    pub fn clean_recent(&mut self) {
+        self.tree.clean(Sweep::Recent);
+    }
+
+    /// Cuántos nodos hay en todos sus documentos, también los sueltos, y cuántos objetos de JavaScript. Es para pruebas y medidas.
+    pub fn counts(&self) -> (usize, usize) {
+        self.tree.counts()
+    }
+
     /// Ejecuta un trozo de JavaScript, como la consola, y devuelve lo que resulta tal como lo enseñaría ella.
     ///
     /// # Errors
@@ -281,6 +327,11 @@ impl Page {
     /// El último [`roll`](Self::roll) ya no vale: ha cambiado algo más que por dónde va cada caja con barra, o le queda poco de más.
     pub fn needs_roll(&self) -> bool {
         self.tree.needs_roll()
+    }
+
+    /// Aún se está leyendo en el otro hilo alguna imagen del último [`roll`](Self::roll): ver [`Options::reads_apart`].
+    pub fn is_reading(&self) -> bool {
+        self.world().core.borrow().is_reading()
     }
 
     /// Por dónde va cada caja con barra del último [`roll`](Self::roll), en el orden de sus [`scrollers`](Roll::scrollers).
@@ -341,6 +392,25 @@ impl Page {
         }
     }
 
+    /// La ventana ocupa ahora toda la pantalla, o ya no, lo haya pedido la página o la persona.
+    pub fn set_window_full(&mut self, is_full: bool) {
+        let old = std::mem::replace(&mut self.tree.options.borrow_mut().is_window_full, is_full);
+        if old != is_full {
+            self.tree.update_display();
+        }
+    }
+
+    /// Lo siguiente que pide la página: toda la ventana para uno de sus elementos (`true`), o dejar de tenerla. Se contesta con
+    /// [`set_full_screen`](Self::set_full_screen), después de decirle su nuevo tamaño.
+    pub fn take_full_screen(&self) -> Option<bool> {
+        self.tree.take_full_screen()
+    }
+
+    /// La página ya tiene toda la ventana, o ha dejado de tenerla: porque lo ha pedido, porque lo ha decidido la persona o porque no se le da.
+    pub fn set_full_screen(&mut self, is_full: bool) {
+        self.tree.set_full_screen(is_full);
+    }
+
     /// Lo que se desplaza con el teclado llega poco a poco, o de una vez.
     pub fn set_smooth_scroll(&mut self, is_smooth: bool) {
         self.tree.options.borrow_mut().smooth_scroll = is_smooth;
@@ -356,11 +426,13 @@ impl Page {
 
     /// Lo que ha hecho el ratón, en un punto de la ventana. Devuelve si la página no quiere que se haga nada más.
     pub fn mouse(&mut self, at: Point, what: Mouse, modifiers: Modifiers) -> bool {
+        self.tree.upkeep.touch();
         self.tree.mouse(at, what, modifiers)
     }
 
     /// La rueda o el panel táctil: la página puede quedársela y, si no, se mueve lo que haya en ese punto.
     pub fn wheel(&mut self, wheel: &Wheel) -> Wheeled {
+        self.tree.upkeep.touch();
         self.tree.wheel(wheel)
     }
 
@@ -383,6 +455,7 @@ impl Page {
     /// La rueda mueve algo sin esperar a la página. Se entera igual, pero ya no lo puede parar. Devuelve `false` si la caja la está llevando ella a otro
     /// sitio: lo que quede por llegar de una muesca ya no cuenta.
     pub fn glide(&mut self, glide: &Glide) -> bool {
+        self.tree.upkeep.touch();
         self.tree.glide(glide)
     }
 
@@ -393,17 +466,20 @@ impl Page {
 
     /// Una tecla, con los nombres de `KeyboardEvent`. Devuelve si ha servido para algo.
     pub fn key(&mut self, is_down: bool, key: &str, code: &str, modifiers: Modifiers, is_repeat: bool) -> bool {
+        self.tree.upkeep.touch();
         self.tree.key(is_down, key, code, modifiers, is_repeat)
     }
 
     /// Texto escrito, que llega después de su tecla. Devuelve si alguien lo ha aprovechado.
     pub fn text(&mut self, text: &str) -> bool {
+        self.tree.upkeep.touch();
         self.tree.tell(&self.tree.focused_frame(), "text", &[text.into()]).to_boolean()
     }
 
     /// Lo que se está componiendo con el teclado: un acento que espera su letra, o una palabra en un idioma que se escribe con varias teclas.
     /// Sustituye a lo anterior, y termina con [`text`](Page::text) o con un texto vacío. Devuelve si hay dónde escribirlo.
     pub fn compose(&mut self, text: &str) -> bool {
+        self.tree.upkeep.touch();
         self.tree.tell(&self.tree.focused_frame(), "compose", &[text.into()]).to_boolean()
     }
 
@@ -487,8 +563,7 @@ impl Page {
 
     /// Han elegido una opción de una lista.
     pub fn choose(&mut self, node: NodeId, index: usize) {
-        self.answer_popup(|ctx, world| {
-            let select = world.object(ctx, node).into();
+        self.answer_popup(node, true, |ctx, world, select| {
             world.hook(ctx, "choose", &[select, (index as f64).into()]).map(drop)
         });
     }
@@ -496,29 +571,39 @@ impl Page {
     /// Han elegido un valor en el calendario, en el selector de color o en las sugerencias: un texto, o un número en el calendario, y vacío para
     /// borrarlo. Mientras siguen buscando, `is_done` es falso.
     pub fn pick(&mut self, node: NodeId, value: &str, is_done: bool) {
-        self.answer_popup(|ctx, world| {
-            let field = world.object(ctx, node).into();
+        self.answer_popup(node, is_done, |ctx, world, field| {
             world.hook(ctx, "pick", &[field, value.into(), is_done.into()]).map(drop)
         });
     }
 
-    /// Entrega lo elegido al documento que lo pidió.
-    fn answer_popup(&self, work: impl FnOnce(&mut Context, &Rc<World>) -> JsResult<()>) {
+    /// Entrega lo elegido al documento que lo pidió, si el elemento sigue existiendo.
+    fn answer_popup(
+        &self,
+        node: NodeId,
+        is_done: bool,
+        work: impl FnOnce(&mut Context, &Rc<World>, Value) -> JsResult<()>,
+    ) {
         let Some(living) =
             self.tree.frame(self.tree.asker.get()).and_then(|frame: Rc<Frame>| frame.living.borrow().clone())
         else {
             return;
         };
         self.tree.enter(&living, |ctx, world| {
-            world.run(ctx, |ctx| work(ctx, world));
+            if !world.read(|document| document.is_alive(node)) {
+                return;
+            }
+            let object = world.object(ctx, node).into();
+            if is_done && world.asking.get() == Some(node) {
+                world.asking.set(None);
+            }
+            world.run(ctx, |ctx| work(ctx, world, object));
             js::pump(ctx);
         });
     }
 
     /// Han elegido archivos: su nombre, su contenido, su tipo y cuándo se cambiaron, en milisegundos desde 1970.
     pub fn give_files(&mut self, node: NodeId, files: &[(String, Vec<u8>, String, f64)]) {
-        self.answer_popup(|ctx, world| {
-            let field = world.object(ctx, node).into();
+        self.answer_popup(node, true, |ctx, world, field| {
             let list = files.iter().map(|(name, body, kind, changed)| {
                 let body = faro_js::JsString::from_latin1(body).into();
                 ctx.new_array(vec![name.as_str().into(), body, kind.as_str().into(), (*changed).into()]).into()

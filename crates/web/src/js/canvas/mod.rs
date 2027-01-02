@@ -10,7 +10,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
-use faro_base::{Affine, Color, FillRule, Path, PathCmd, Point, Rect};
+use faro_base::{Affine, Color, FillRule, Image, Path, PathCmd, Point, Rect};
 use faro_css::ComputedStyle;
 use faro_css::values::PathData;
 use faro_dom::{Name, NodeId, names};
@@ -19,12 +19,13 @@ use faro_gfx::{
     BlendMode, Canvas, Clip, Extend, Filter, Gradient, ImageOptions, Layer, LineCap, LineJoin, Paint, Pattern,
     Sampling, Shadow, Stop, Stroke, Surface,
 };
-use faro_js::{Args, Context, JsResult, NativeData, Object, Trace, Tracer, Value};
+use faro_js::{Args, Context, JsResult, JsString, NativeData, NativeFn, Object, Trace, Tracer, Value};
 use faro_paint::Picture;
 use faro_unicode::{BaseDirection, bidi_levels, visual_order};
 
+use super::exception;
+use super::held::Held;
 use super::world::{World, world};
-use super::{as_node, exception};
 use crate::canvas::{CanvasFont, Sheet};
 use crate::core::Core;
 use image::*;
@@ -107,12 +108,91 @@ fn numbers(ctx: &mut Context, list: &[f32]) -> Value {
     ctx.new_array(list).into()
 }
 
+/// Lo que se mira sin ir al mundo del primer argumento: si no es un contexto, el error es de quien lo usa.
+pub(super) const CHECKS: &[(&str, NativeFn)] =
+    &[("needContext", |ctx, _, args| ctx.receiver::<Context2D>(args.arg(0)).map(|_| Value::Undefined))];
+
+/// Lo que mide un texto, para `measureText`: `(contexto, texto)`.
+pub(super) fn measure(ctx: &mut Context, args: &[Value]) -> JsResult {
+    // [ancho, izquierda, derecha, arriba, abajo, ascendente, descendente, em arriba, em abajo, base colgante, alfabética, ideográfica]
+    let text = args.arg(1).to_std_string(ctx)?;
+    let world = world(ctx);
+    let context = ctx.receiver::<Context2D>(args.arg(0))?;
+    let line = compose(&context, &world, &mut world.core.borrow_mut(), &text);
+    let size = context.font(&mut world.core.borrow_mut()).request.size;
+    let align = context.read(|s| shift(s.align, &line));
+    let ink = line.path.bounds().unwrap_or_default();
+    let em = size / (line.ascent + line.descent);
+    let list = [
+        line.width,
+        align - ink.x,
+        ink.x + ink.width - align,
+        -ink.y - line.drop,
+        ink.y + ink.height + line.drop,
+        line.ascent - line.drop,
+        line.descent + line.drop,
+        line.ascent * em - line.drop,
+        line.descent * em + line.drop,
+        line.ascent * 0.8 - line.drop,
+        -line.drop,
+        -line.descent - line.drop,
+    ];
+    Ok(numbers(ctx, &list))
+}
+
+/// La transformación de un contexto.
+pub(super) fn matrix(ctx: &mut Context, context: &Value) -> JsResult {
+    let m = ctx.receiver::<Context2D>(context)?.read(|s| s.transform);
+    Ok(numbers(ctx, &[m.a, m.b, m.c, m.d, m.e, m.f]))
+}
+
+/// Los píxeles de un contexto.
+pub(super) fn sheet_of(ctx: &mut Context, context: &Value) -> JsResult<Rc<RefCell<Sheet>>> {
+    let context = ctx.receiver::<Context2D>(context)?;
+    context.fresh();
+    Ok(context.sheet.clone())
+}
+
+/// Desde ahora hay que contar lo que se dibuje en él.
+pub(super) fn link(ctx: &mut Context, context: &Value) -> JsResult<()> {
+    ctx.receiver::<Context2D>(context)?.link.set(Link::Idle);
+    Ok(())
+}
+
+/// `[ancho, alto, píxeles]`, como los da `getImageData`.
+pub(super) fn pixels(ctx: &mut Context, context: &Value) -> JsResult {
+    let context = ctx.receiver::<Context2D>(context)?;
+    if context.link.get() == Link::Due {
+        context.link.set(Link::Idle);
+    }
+    let sheet = context.sheet.borrow();
+    let (width, height) = (sheet.surface().width(), sheet.surface().height());
+    let image = sheet.surface().read(Rect::new(0, 0, width as i32, height as i32));
+    let data = image.map_or_else(|| JsString::new(""), |image| JsString::from_latin1(image.data()));
+    Ok(ctx.new_array(vec![width.into(), height.into(), data.into()]).into())
+}
+
+/// Cambia todo lo que hay dibujado, y las medidas.
+pub(super) fn show(ctx: &mut Context, context: &Value, image: &Image) -> JsResult<()> {
+    let context = ctx.receiver::<Context2D>(context)?;
+    context.sheet.borrow_mut().show(image);
+    context.changed(ctx);
+    Ok(())
+}
+
+/// Se han escrito píxeles en un contexto sin dibujar con él.
+pub(super) fn written(ctx: &mut Context, context: &Value) -> JsResult<()> {
+    ctx.receiver::<Context2D>(context)?.changed(ctx);
+    Ok(())
+}
+
 /// Crea el contexto de un lienzo. Quien llama se encarga de no pedirlo dos veces.
-pub(super) fn open(ctx: &mut Context, node: NodeId) -> Value {
+pub(super) fn open(ctx: &mut Context, node: NodeId, owner: Object) -> Value {
     let sheet = world(ctx).core.borrow_mut().canvas(node);
     let epoch = Cell::new(sheet.borrow().epoch);
-    let data =
-        Context2D { node, sheet, epoch, state: RefCell::default(), saved: RefCell::default(), pen: RefCell::default() };
+    let element = Held::new(ctx, node);
+    let (state, saved, pen) = (RefCell::default(), RefCell::default(), RefCell::default());
+    let data = Context2D { element, owner, link: Cell::new(Link::None), sheet, epoch, state, saved, pen };
     ctx.new_instance(data).into()
 }
 
@@ -217,11 +297,10 @@ fn context_class(ctx: &mut Context) -> Object {
             Ok(Value::Undefined)
         })
         .method("reset", 0, |ctx, this, _| {
-            let world = world(ctx);
             let context = ctx.receiver::<Context2D>(this)?;
             context.reset();
             context.sheet.borrow_mut().surface_mut().fill(Color::TRANSPARENT);
-            world.core.borrow_mut().canvas_changed(context.node);
+            context.changed(ctx);
             Ok(Value::Undefined)
         })
         .method("isContextLost", 0, |_, _, _| Ok(false.into()))
@@ -253,17 +332,12 @@ fn context_class(ctx: &mut Context) -> Object {
             ctx.receiver::<Context2D>(this)?.change(|s| s.transform = Affine::IDENTITY);
             Ok(Value::Undefined)
         })
-        .method("_matrix", 0, |ctx, this, _| {
-            let m = ctx.receiver::<Context2D>(this)?.read(|s| s.transform);
-            Ok(numbers(ctx, &[m.a, m.b, m.c, m.d, m.e, m.f]))
-        })
         // Rectángulos.
         .method("fillRect", 4, |ctx, this, args| {
             need(ctx, args, 4, Context2D::NAME, "fillRect")?;
             if let Some([x, y, w, h]) = finite(ctx, args)? {
-                let world = world(ctx);
                 let area = Rect::new(x.min(x + w), y.min(y + h), w.abs(), h.abs());
-                ctx.receiver::<Context2D>(this)?.draw(&world, |canvas, state| {
+                ctx.receiver::<Context2D>(this)?.draw(ctx, |canvas, state| {
                     state.fill.with(state.sampling(), |paint| canvas.fill_rect(area, paint));
                 });
             }
@@ -272,8 +346,7 @@ fn context_class(ctx: &mut Context) -> Object {
         .method("strokeRect", 4, |ctx, this, args| {
             need(ctx, args, 4, Context2D::NAME, "strokeRect")?;
             if let Some(numbers) = finite(ctx, args)? {
-                let world = world(ctx);
-                ctx.receiver::<Context2D>(this)?.draw(&world, |canvas, state| {
+                ctx.receiver::<Context2D>(this)?.draw(ctx, |canvas, state| {
                     let mut pen = Pen::default();
                     pen.rect(numbers);
                     state.stroke.with(state.sampling(), |paint| canvas.stroke_path(&pen.path, &state.line, paint));
@@ -284,7 +357,6 @@ fn context_class(ctx: &mut Context) -> Object {
         .method("clearRect", 4, |ctx, this, args| {
             need(ctx, args, 4, Context2D::NAME, "clearRect")?;
             if let Some([x, y, w, h]) = finite(ctx, args)? {
-                let world = world(ctx);
                 let context = ctx.receiver::<Context2D>(this)?;
                 context.fresh();
                 {
@@ -297,17 +369,16 @@ fn context_class(ctx: &mut Context) -> Object {
                     canvas.set_transform(state.transform);
                     canvas.clear_rect(Rect::new(x.min(x + w), y.min(y + h), w.abs(), h.abs()));
                 }
-                world.core.borrow_mut().canvas_changed(context.node);
+                context.changed(ctx);
             }
             Ok(Value::Undefined)
         })
         // Trazados.
         .method("fill", 0, |ctx, this, args| {
             let (path, rule) = path_and_rule(ctx, args, "fill")?;
-            let world = world(ctx);
             let context = ctx.receiver::<Context2D>(this)?;
             context.with_path(path.as_ref(), |path| {
-                context.draw(&world, |canvas, state| {
+                context.draw(ctx, |canvas, state| {
                     state.fill.with(state.sampling(), |paint| canvas.fill_path(path, rule, paint));
                 });
             });
@@ -315,10 +386,9 @@ fn context_class(ctx: &mut Context) -> Object {
         })
         .method("stroke", 0, |ctx, this, args| {
             let (path, _) = path_and_rule(ctx, &args[..args.len().min(1)], "stroke")?;
-            let world = world(ctx);
             let context = ctx.receiver::<Context2D>(this)?;
             context.with_path(path.as_ref(), |path| {
-                context.draw(&world, |canvas, state| {
+                context.draw(ctx, |canvas, state| {
                     state.stroke.with(state.sampling(), |paint| canvas.stroke_path(path, &state.line, paint));
                 });
             });
@@ -401,31 +471,9 @@ fn context_class(ctx: &mut Context) -> Object {
         })
         .method("createPattern", 2, create_pattern)
         .method("drawImage", 3, draw_image)
+        .getter("canvas", |ctx, this, _| Ok(ctx.receiver::<Context2D>(this)?.owner.clone().into()))
         .method("fillText", 3, |ctx, this, args| draw_text(ctx, this, args, false))
         .method("strokeText", 3, |ctx, this, args| draw_text(ctx, this, args, true))
-        .method("_measure", 1, |ctx, this, args| {
-            // [ancho, izquierda, derecha, arriba, abajo, ascendente, descendente, em arriba, em abajo]
-            let text = args.arg(0).to_std_string(ctx)?;
-            let world = world(ctx);
-            let context = ctx.receiver::<Context2D>(this)?;
-            let line = compose(&context, &mut world.core.borrow_mut(), &text);
-            let size = context.font(&mut world.core.borrow_mut()).request.size;
-            let align = context.read(|s| shift(s.align, &line));
-            let ink = line.path.bounds().unwrap_or_default();
-            let em = size / (line.ascent + line.descent);
-            let list = [
-                line.width,
-                align - ink.x,
-                ink.x + ink.width - align,
-                -ink.y - line.drop,
-                ink.y + ink.height + line.drop,
-                line.ascent - line.drop,
-                line.descent + line.drop,
-                line.ascent * em - line.drop,
-                line.descent * em + line.drop,
-            ];
-            Ok(numbers(ctx, &list))
-        })
         .accessor(
             "fillStyle",
             |ctx, this, _| Ok(ctx.receiver::<Context2D>(this)?.read(|s| s.fill.value())),
@@ -481,9 +529,12 @@ fn context_class(ctx: &mut Context) -> Object {
                 let world = world(ctx);
                 let context = ctx.receiver::<Context2D>(this)?;
                 let mut core = world.core.borrow_mut();
-                let (parent, fonts) = (context.style(&mut core), core.fonts.clone());
+                let (parent, fonts) = (context.style(&world, &mut core), core.fonts.clone());
                 if let Some(font) = core.probe().font(&fonts, &parent, &text) {
-                    context.change(|s| s.font = Some(font));
+                    context.change(|s| {
+                        (s.stretch, s.caps) = variants(&font.request);
+                        s.font = Some(font);
+                    });
                 }
                 Ok(Value::Undefined)
             },
@@ -496,7 +547,7 @@ fn context_class(ctx: &mut Context) -> Object {
                 let world = world(ctx);
                 let context = ctx.receiver::<Context2D>(this)?;
                 let mut core = world.core.borrow_mut();
-                let (parent, fonts) = (context.style(&mut core), core.fonts.clone());
+                let (parent, fonts) = (context.style(&world, &mut core), core.fonts.clone());
                 if let Some(filters) = core.probe().filters(&fonts, &parent, &text) {
                     context.change(|s| (s.filters, s.filter) = (filters, text.into()));
                 }
@@ -567,6 +618,42 @@ fn context_class(ctx: &mut Context) -> Object {
         word!(class, "textBaseline", ["top", "hanging", "middle", "alphabetic", "ideographic", "bottom"], |s| s
             .baseline);
     let class = word!(words, "direction", ["ltr", "rtl", "inherit"], |s| s.direction);
+    let class = word!(class, "fontKerning", ["auto", "normal", "none"], |s| s.kerning);
+    let class = word!(
+        class,
+        "fontStretch",
+        [
+            "ultra-condensed",
+            "extra-condensed",
+            "condensed",
+            "semi-condensed",
+            "normal",
+            "semi-expanded",
+            "expanded",
+            "extra-expanded",
+            "ultra-expanded"
+        ],
+        |s| s.stretch
+    );
+    let class = word!(
+        class,
+        "fontVariantCaps",
+        ["normal", "small-caps", "all-small-caps", "petite-caps", "all-petite-caps", "unicase", "titling-caps"],
+        |s| s.caps
+    );
+    // Las letras se ajustan y se ligan siempre, así que lo que se pida aquí no cambia el dibujo.
+    let class =
+        word!(class, "textRendering", ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"], |s| s
+            .rendering);
+    let class = class.accessor(
+        "lang",
+        |ctx, this, _| Ok(ctx.receiver::<Context2D>(this)?.read(|s| Value::from(&*s.lang))),
+        |ctx, this, args| {
+            let lang = args.arg(0).to_std_string(ctx)?;
+            ctx.receiver::<Context2D>(this)?.change(|s| s.lang = lang.into());
+            Ok(Value::Undefined)
+        },
+    );
     word!(class, "imageSmoothingQuality", ["low", "medium", "high"], |s| s.quality).finish()
 }
 
@@ -575,7 +662,7 @@ fn set_spacing(ctx: &mut Context, this: &Value, value: &Value, put: fn(&mut Stat
     let world = world(ctx);
     let context = ctx.receiver::<Context2D>(this)?;
     let mut core = world.core.borrow_mut();
-    let (parent, fonts) = (context.style(&mut core), core.fonts.clone());
+    let (parent, fonts) = (context.style(&world, &mut core), core.fonts.clone());
     if let Some(length) = core.probe().length(&fonts, &parent, &text) {
         context.change(|s| put(s, (length, text.into())));
     }

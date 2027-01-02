@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<p id=a>Uno dos tres</p><p id=b>DOS <b>do</b>s cuatro</p><p style="display:none">dos</p><div id=c hidden>cinco</div>
+<script>
+const donde = () => { const s = getSelection(); if (!s.rangeCount) return 'nada'; const n = (x) => x.parentElement.closest('p').id + ':' + JSON.stringify(x.data.slice(0, 4)); return n(s.anchorNode) + ':' + s.anchorOffset + ' ' + n(s.focusNode) + ':' + s.focusOffset + ' ' + JSON.stringify(s.toString()); };
+const busca = (...a) => log(JSON.stringify(a), find(...a), donde());
+prueba('find', () => {
+  log(typeof find, find.length);
+  getSelection().removeAllRanges();
+  busca('dos'); busca('dos'); busca('dos'); busca('dos'); busca('dos');
+  busca('dos', false, false, true); busca('dos', false, true); busca('dos', false, true); busca('dos', false, true);
+  busca('dos', false, true, true);
+  getSelection().removeAllRanges(); busca('DOS', true); busca('DOS', true); busca('dos', true, false, true); busca('Dos', true, false, true);
+  getSelection().removeAllRanges(); busca('no está'); busca(''); busca('cinco'); busca();
+  getSelection().removeAllRanges(); busca('tres'); busca('no está'); 
+  getSelection().removeAllRanges(); busca('dos', false, true); busca('dos', false, true, true);
+});
+</script>

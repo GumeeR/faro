@@ -123,6 +123,6 @@ impl Network for Replay {
             return reply.send(faro_web::read_local(&order.url));
         }
         let answer = self.answer(&order.method, &order.url, order.body.as_deref());
-        reply.send(answer.ok_or_else(|| "no está grabado".to_owned()));
+        reply.send(answer.ok_or_else(|| "no está grabado".into()));
     }
 }

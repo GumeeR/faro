@@ -27,8 +27,8 @@ use super::rules::RuleSet;
 use crate::context::Dependencies;
 use crate::properties::{ComputedStyle, INHERITED_GROUPS};
 use crate::selectors::{
-    AttributeSelector, Combinator, Compound, Element, ElementState, HTML_NAMESPACE, PseudoClass, PseudoElement,
-    PseudoElementSelector, Selector, SelectorList, Simple, matches_attribute,
+    AttributeSelector, Combinator, Compound, Element, ElementState, HTML_NAMESPACE, Matcher, PseudoClass,
+    PseudoElement, PseudoElementSelector, Selector, SelectorList, Simple, matches_attribute, matches_ranges,
 };
 
 /// Entradas de cada tabla a partir de las cuales se empieza de cero. Solo se mira entre un recorrido y otro.
@@ -72,8 +72,8 @@ pub(super) struct StyleKey {
     pub pseudo: Option<PseudoElement>,
     pub tag: u32,
     pub control: Option<Control>,
-    /// Está en la capa superior, va dentro de otra caja, es una figura de un `<svg>`.
-    pub traits: [bool; 3],
+    /// Está en la capa superior, va dentro de otra caja, lo ha quitado el navegador, es una figura de un `<svg>`.
+    pub traits: [bool; 4],
 }
 
 /// Lo que un elemento toma de los que lo contienen.
@@ -125,8 +125,14 @@ struct Alphabet {
     /// Por el nombre del atributo, en minúsculas.
     attributes: HashMap<Box<str>, Vec<(AttributeSelector, Atom)>>,
     states: Vec<(ElementState, Atom)>,
+    /// Los idiomas por los que pregunta cada `:lang()`.
+    languages: Vec<(Box<[Box<str>]>, Atom)>,
+    /// El último idioma por el que se ha mirado, y cuáles de esas lo cumplen.
+    spoken: RefCell<Option<(Option<Rc<str>>, Vec<Atom>)>>,
     /// Las de [`GLANCES`], en el mismo orden.
     glances: [Option<Atom>; GLANCES.len()],
+    /// Alguna regla pregunta si se puede escribir en el elemento.
+    asks_editing: bool,
     next: u32,
     ignores_case: bool,
 }
@@ -142,6 +148,10 @@ const GLANCES: [PseudoClass; 5] = [
 
 /// Números que no usa ninguna condición.
 const ROOT: u32 = u32::MAX;
+const SPEAKS: u32 = ROOT - 1;
+/// Uno con `contenteditable`, y uno que lo apaga.
+const EDITED: u32 = ROOT - 2;
+const SEALED: u32 = ROOT - 3;
 const TAGS: u32 = 1 << 31;
 
 #[derive(Default)]
@@ -212,8 +222,8 @@ impl Sharing {
     }
 
     /// El linaje de los hijos de un elemento.
-    pub fn below<E: Element>(&self, lineage: Lineage, element: &E) -> Lineage {
-        let signature = self.signature(element);
+    pub fn below<E: Element>(&self, lineage: Lineage, element: &E, matcher: &Matcher) -> Lineage {
+        let signature = self.signature(element, matcher);
         let inner = &mut *self.0.borrow_mut();
         if signature.above.is_none() && inner.gaps[lineage.0 as usize] {
             // Ninguna regla puede contar cuántos hay seguidos así.
@@ -225,7 +235,7 @@ impl Sharing {
         })
     }
 
-    pub(super) fn signature<E: Element>(&self, element: &E) -> Signature {
+    pub(super) fn signature<E: Element>(&self, element: &E, matcher: &Matcher) -> Signature {
         let inner = &mut *self.0.borrow_mut();
         if let Some((key, signature)) = inner.last
             && key == element.key()
@@ -241,7 +251,7 @@ impl Sharing {
             own.push(ROOT);
             above.push(ROOT);
         }
-        inner.alphabet.read(element, tag, own, above);
+        inner.alphabet.read(element, tag, matcher, own, above);
         for list in [&mut *own, &mut *above] {
             list.sort_unstable();
             list.dedup();
@@ -411,16 +421,27 @@ impl Alphabet {
                 &mut known[at].1
             }
             Simple::PseudoClass(_, PseudoClass::State(state)) => {
+                self.asks_editing |= state.intersects(ElementState::READ_WRITE);
                 let at = self.states.iter().position(|(own, _)| own == state).unwrap_or_else(|| {
                     self.states.push((*state, new));
                     self.states.len() - 1
                 });
                 &mut self.states[at].1
             }
-            Simple::PseudoClass(_, class) => match GLANCES.iter().position(|glance| glance == class) {
-                Some(at) => self.glances[at].get_or_insert(new),
-                None => return,
-            },
+            Simple::Lang(ranges) => {
+                let at = self.languages.iter().position(|(own, _)| own == ranges).unwrap_or_else(|| {
+                    self.languages.push((ranges.clone(), new));
+                    self.languages.len() - 1
+                });
+                &mut self.languages[at].1
+            }
+            Simple::PseudoClass(_, class) => {
+                self.asks_editing |= *class == PseudoClass::ReadOnly;
+                match GLANCES.iter().position(|glance| glance == class) {
+                    Some(at) => self.glances[at].get_or_insert(new),
+                    None => return,
+                }
+            }
             Simple::Is(_, list) | Simple::Where(list) | Simple::Not(list) | Simple::Nesting(Some(list)) => {
                 return self.add_list(list, is_above);
             }
@@ -431,7 +452,25 @@ impl Alphabet {
     }
 
     /// Qué cumple un elemento.
-    fn read<E: Element>(&self, element: &E, tag: u32, own: &mut Vec<u32>, above: &mut Vec<u32>) {
+    fn read<E: Element>(&self, element: &E, tag: u32, matcher: &Matcher, own: &mut Vec<u32>, above: &mut Vec<u32>) {
+        if !self.languages.is_empty() {
+            let language = matcher.language(element);
+            // Los que contiene hablan lo mismo mientras no digan otra cosa: en el linaje basta con apuntar dónde cambia.
+            let speaks = element.own_language().is_some() && self.languages.iter().any(|(_, atom)| atom.is_above);
+            above.extend(speaks.then_some(SPEAKS));
+            // Hay hojas que preguntan por decenas de idiomas, y casi toda la página habla el mismo.
+            let mut spoken = self.spoken.borrow_mut();
+            if spoken.as_ref().is_none_or(|(last, _)| *last != language) {
+                let asked = self.languages.iter();
+                let fits = asked.filter(|(ranges, _)| matches_ranges(ranges, language.as_deref()));
+                let atoms = fits.map(|(_, atom)| *atom).collect();
+                *spoken = Some((language, atoms));
+            }
+            for atom in spoken.iter().flat_map(|(_, atoms)| atoms) {
+                own.push(atom.number);
+                above.extend((speaks && atom.is_above).then_some(atom.number));
+            }
+        }
         let mut push = |atom: &Atom| {
             own.push(atom.number);
             if atom.is_above {
@@ -457,17 +496,7 @@ impl Alphabet {
         });
         if !self.states.is_empty() {
             let states = element.states();
-            for (state, atom) in &self.states {
-                // Si se puede escribir en él hay que averiguarlo aparte.
-                let is_in = if state.intersects(ElementState::READ_WRITE) {
-                    element.has_state(*state)
-                } else {
-                    states.intersects(*state)
-                };
-                if is_in {
-                    push(atom);
-                }
-            }
+            self.states.iter().filter(|(state, _)| states.intersects(*state)).for_each(|(_, atom)| push(atom));
         }
         for (class, atom) in GLANCES.iter().zip(&self.glances) {
             if let Some(atom) = atom
@@ -479,6 +508,15 @@ impl Alphabet {
         if self.types.contains(&*lower(element.local_name())) {
             above.push(tag);
         }
+        // Lo que no dice si se puede escribir en él es como el que lo contiene, y eso ya está en su linaje. Subir a mirarlo con cada uno costaría tanto como
+        // lo hondo que esté.
+        if self.asks_editing
+            && let Some(can_write) = element.own_editing()
+        {
+            let mark = if can_write { EDITED } else { SEALED };
+            own.push(mark);
+            above.push(mark);
+        }
     }
 }
 
@@ -488,6 +526,7 @@ fn at_a_glance<E: Element>(class: PseudoClass, element: &E) -> bool {
         PseudoClass::LastChild => element.next_sibling().is_none(),
         PseudoClass::OnlyChild => element.previous_sibling().is_none() && element.next_sibling().is_none(),
         PseudoClass::Empty => element.is_empty(),
+        // Por sí mismo: ver `Alphabet::asks_editing`.
         PseudoClass::ReadOnly => element.namespace() == HTML_NAMESPACE && !element.has_state(ElementState::READ_WRITE),
         _ => false,
     }
@@ -517,7 +556,7 @@ fn is_plain_for(selector: &Selector, is_above: bool) -> bool {
 fn is_plain_simple(simple: &Simple, is_above: bool) -> bool {
     match simple {
         Simple::Type(selector) => selector.name.is_some() || !selector.has_namespace(),
-        Simple::Id(_) | Simple::Class(_) | Simple::Attribute(_) => true,
+        Simple::Id(_) | Simple::Class(_) | Simple::Attribute(_) | Simple::Lang(_) => true,
         Simple::PseudoClass(_, PseudoClass::State(_) | PseudoClass::Root | PseudoClass::Never) => true,
         // En los de arriba harían distintos dos linajes que para casi todas las reglas son el mismo.
         Simple::PseudoClass(_, class) => !is_above && GLANCES.contains(class),
@@ -530,7 +569,7 @@ fn is_plain_simple(simple: &Simple, is_above: bool) -> bool {
     }
 }
 
-/// Verdadero si no lo puede cumplir alguien de quien no se sabe nada.
+/// Verdadero si no lo puede cumplir alguien de quien no se sabe nada. Un idioma sí, porque se lo da quien lo contiene.
 fn asks_for_something(compound: &Compound) -> bool {
     compound.simples.iter().any(|simple| match simple {
         Simple::Type(selector) => selector.name.is_some(),

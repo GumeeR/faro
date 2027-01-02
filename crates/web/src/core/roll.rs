@@ -74,6 +74,8 @@ impl Core {
         }
         let (outdated, is_old) = (HashSet::default(), false);
         self.rolled = Some(Rolled { roll: roll.clone(), asked, margin, boxes, places, outdated, is_old });
+        // El rollo de antes ya no sujeta las suyas.
+        self.images.trim();
         roll
     }
 
@@ -177,7 +179,7 @@ impl Core {
 
     /// Una caja con barra se ha movido.
     pub(super) fn note_shift(&mut self, node: NodeId) {
-        self.is_shifted = true;
+        (self.is_shifted, self.is_passing) = (true, true);
         if let Some(rolled) = self.rolled.as_mut().filter(|rolled| !rolled.places.contains_key(&node)) {
             rolled.outdated.insert(node);
         }
@@ -275,7 +277,7 @@ impl Core {
     }
 
     /// Se ve alguna de las cajas que tienen esa imagen por sus estilos. Ante la duda, sí.
-    fn is_image_seen(&self, url: &str) -> bool {
+    pub(super) fn is_image_seen(&self, url: &str) -> bool {
         let Some(view) = &self.view else { return true };
         let (tree, document) = (&view.tree, &self.document);
         let page = [document.document_element(document.root()), document.body(document.root())];
@@ -304,7 +306,7 @@ fn images(b: &LayoutBox) -> impl Iterator<Item = &CssImage> {
 }
 
 /// Una caja lleva esa imagen por sus estilos.
-fn shows(b: &LayoutBox, url: &str) -> bool {
+pub(super) fn shows(b: &LayoutBox, url: &str) -> bool {
     fn has(image: &CssImage, url: &str) -> bool {
         match image {
             CssImage::Url(own) => own.as_str() == url,

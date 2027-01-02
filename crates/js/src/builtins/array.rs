@@ -173,7 +173,8 @@ impl Walk {
     }
 
     /// El siguiente, con su índice. Lo que cambie en el array durante el recorrido se ve, como manda la norma.
-    #[inline]
+    // Dentro de cada bucle siempre: si no, unas veces lo está y otras no, según lo que haya cambiado en otro sitio, y se nota.
+    #[inline(always)]
     fn next(&mut self, ctx: &mut Context, object: &Object) -> JsResult<Option<(u64, Value)>> {
         while self.from < self.to {
             let index = if self.backwards { self.to - 1 } else { self.from };

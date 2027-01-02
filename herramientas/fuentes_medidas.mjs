@@ -9,7 +9,7 @@ import { abrir, familias, imprimir } from './fuentes_chromium.mjs';
 const TODOS = [6, 8, 9, 10, 11, 12, 12.5, 13, 13.3333, 14, 14.4, 15, 15.2, 16, 17, 17.6, 18, 19, 20, 21.28, 22, 24, 25.6, 28, 30, 32, 36, 40, 48, 56, 64, 72, 96, 128];
 const POCOS = [10, 13.3333, 16, 37.7];
 const GENERICAS = ['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'math'];
-const FRECUENTES = ['Arial', 'Helvetica', 'Helvetica Neue', 'Times', 'Times New Roman', 'Courier', 'Courier New', 'Georgia', 'Verdana', 'Menlo', 'Monaco', 'Tahoma', 'Trebuchet MS'];
+const FRECUENTES = ['Arial', 'Helvetica', 'Helvetica Neue', 'Times', 'Times New Roman', 'Courier', 'Courier New', 'Georgia', 'Verdana', 'Menlo', 'Monaco', 'Tahoma', 'Trebuchet MS', 'Apple Color Emoji'];
 
 function medir(casos) {
   document.body.innerHTML = '<div style="position:absolute"><span style="display:inline-block;height:0"></span></div>';

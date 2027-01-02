@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<script>
+// `supports` de las listas de palabras: qué palabras se atienden, y en cuáles no se puede preguntar.
+const nueva = (t) => document.createElement(t), lista = { link: nueva('link').relList, a: nueva('a').relList, area: nueva('area').relList, form: nueva('form').relList, 'a de SVG': document.createElementNS('http://www.w3.org/2000/svg', 'a').relList, sandbox: nueva('iframe').sandbox };
+const PALABRAS = ['stylesheet', 'icon', 'alternate', 'canonical', 'next', 'manifest', 'preload', 'PreLoad', 'modulepreload', 'prefetch', 'preconnect', 'dns-prefetch', 'noopener', 'noreferrer', 'opener', 'nofollow', 'search', 'nada', '', 'allow-scripts', 'allow-same-origin', 'allow-forms', 'allow-popups', 'allow-modals', 'allow-downloads', 'allow-top-navigation', 'allow-nada'];
+prueba('las que se atienden', () => { for (const [de, l] of Object.entries(lista)) log(de, PALABRAS.filter((p) => l.supports(p))); });
+prueba('las de la página', () => {
+  const p = nueva('p');
+  for (const f of [() => p.classList, () => p.part, () => nueva('link').sizes, () => nueva('output').htmlFor]) log(lanza(() => f().supports('a')));
+  p.className = 'a'; log(p.classList.contains('a'), lanza(() => p.classList.supports()));
+});
+</script>

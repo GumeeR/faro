@@ -1,0 +1,11 @@
+get,set,enumerable,configurable function undefined true false get document 0
+true true true true
+TypeError: Illegal invocation TypeError: Illegal invocation TypeError: Illegal invocation
+false true true true
+true true true
+true
+TypeError: Cannot set property document of #<Window> which has only a getter
+TypeError TypeError
+false true true false true
+false false true true true
+true true

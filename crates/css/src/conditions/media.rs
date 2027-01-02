@@ -39,6 +39,8 @@ pub struct Device {
     pub touch: bool,
     /// Se ejecutan guiones.
     pub scripting: bool,
+    /// La ventana ocupa toda la pantalla.
+    pub full_screen: bool,
 }
 
 impl Device {
@@ -53,6 +55,7 @@ impl Device {
             reduced_motion: false,
             touch: false,
             scripting: true,
+            full_screen: false,
         }
     }
 
@@ -85,7 +88,7 @@ impl Device {
             "pointer" | "any-pointer" => word(self.touch, "coarse", "fine"),
             "color-gamut" => Actual::Word("srgb"),
             "dynamic-range" => Actual::Word("standard"),
-            "display-mode" => Actual::Word("browser"),
+            "display-mode" => word(self.full_screen, "fullscreen", "browser"),
             "prefers-color-scheme" => word(self.dark, "dark", "light"),
             "prefers-reduced-motion" => word(self.reduced_motion, "reduce", "no-preference"),
             "prefers-reduced-transparency" | "prefers-contrast" => Actual::Word("no-preference"),

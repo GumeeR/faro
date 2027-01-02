@@ -1,31 +1,37 @@
 // Las clases de sucesos y las propiedades `on…`.
 const G = globalThis, { expose, constants } = faro;
 
+/** Las clases de sucesos, para crear los del navegador aunque la página haya puesto otra cosa en su lugar. */
+const Events = { __proto__: null, Event };
+/** De cada clase: cuáles son sus datos, para la página y para quien pregunta, y cuántos lleva delante de los de sus hijas. */
+const brands = new Map([[Event, { brand: '', count: 0 }]]), same = (v) => v;
+const kinds = { number: Number, string: String, boolean: Boolean };
 /** Crea una clase de suceso cuyos datos salen tal cual de lo que se le pasa al construirla. */
 const event = (name, Base, defaults, convert = {}) => {
+  const base = brands.get(Base), brand = base.brand ? `${name} ${base.brand}` : name, keys = Object.keys(defaults), count = keys.length;
+  const others = keys.map((key) => defaults[key]), turns = keys.map((key, i) => convert[key] ?? kinds[typeof others[i]] ?? same);
   const c = { [name]: class extends Base {
     constructor(type, init) {
       if (!arguments.length) throw new TypeError(`Failed to construct '${name}': 1 argument required, but only 0 present.`);
       super(type, init);
-      const own = {};
-      for (const key in defaults) {
-        const given = init?.[key];
-        own[key] = given === undefined ? defaults[key] : (convert[key] ?? kinds[typeof defaults[key]] ?? same)(given);
+      const own = [];
+      for (let i = 0; i < count; i++) {
+        const given = init?.[keys[i]];
+        own[i] = given === undefined || (given === null && typeof others[i] === 'object') ? others[i] : turns[i](given);
       }
-      data.set(this, Object.assign(data.get(this) ?? {}, own));
+      faro.extend(this, brand, own);
     }
   } }[name];
-  for (const key in defaults)
-    Object.defineProperty(c.prototype, key, { get() { return data.get(this)?.[key] ?? defaults[key]; }, configurable: true, enumerable: true });
+  faro.fields(c.prototype, name, keys, base.count);
+  brands.set(c, { brand, count: base.count + count });
   expose(c);
-  return c;
+  return Events[name] = c;
 };
 faro.event = event;
-const data = new WeakMap(), same = (v) => v;
-const kinds = { number: Number, string: String, boolean: Boolean };
+faro.Events = Events;
 
 const UIEvent = event('UIEvent', Event, { view: null, detail: 0 });
-faro.mixin(UIEvent.prototype, { get which() { return data.get(this)?.which ?? 0; }, get sourceCapabilities() { return null; } });
+faro.mixin(UIEvent.prototype, { get which() { return 0; }, get sourceCapabilities() { return null; } });
 const modifiers = { ctrlKey: false, shiftKey: false, altKey: false, metaKey: false };
 const pressed = { getModifierState(key) { return !!{ Control: this.ctrlKey, Shift: this.shiftKey, Alt: this.altKey, Meta: this.metaKey }[key]; } };
 const MouseEvent = event('MouseEvent', UIEvent, {
@@ -38,6 +44,33 @@ faro.mixin(MouseEvent.prototype, {
   get offsetX() { return offset(this)[0]; }, get offsetY() { return offset(this)[1]; },
   get layerX() { return this.offsetX; }, get layerY() { return this.offsetY; },
   get which() { return this.buttons || this.type !== 'mousemove' ? this.button + 1 : 0; },
+  // Los de Internet Explorer: de dónde viene y a dónde va.
+  get fromElement() { return elementOf(leaves(this) ? this.target : this.relatedTarget); }, get toElement() { return elementOf(leaves(this) ? this.relatedTarget : this.target); },
+});
+const leaves = (e) => e.type === 'mouseout' || e.type === 'mouseleave', elementOf = (v) => (v && faro.nodeKind(v) ? v : null);
+
+// ---------------------------------------------------------------------- `init…Event`: rellenar uno ya creado
+
+const { initEvent } = Event.prototype;
+/** Pone los datos de un suceso que no se esté mandando. `at` es dónde empiezan los de su clase. */
+const fill = (e, name, at, type, bubbles, cancelable, values) => {
+  if (e.eventPhase) return;
+  Reflect.apply(initEvent, e, [type, !!bubbles, !!cancelable]);
+  for (const [i, value] of values) faro.change(e, name, at + i, value);
+};
+/** Los de `UIEvent` van delante en todas sus hijas. */
+const fillUI = (e, brand, type, bubbles, cancelable, view = null, detail = 0) => fill(e, brand, 0, type, bubbles, cancelable, [[0, view], [1, Number(detail) | 0]]);
+const required = (args, name, of) => { if (!args.length) throw new TypeError(`Failed to execute '${name}' on '${of}': 1 argument required, but only 0 present.`); };
+faro.mixin(UIEvent.prototype, { initUIEvent(type, bubbles, cancelable, view, detail) { required(arguments, 'initUIEvent', 'UIEvent'); fillUI(this, 'UIEvent', type, bubbles, cancelable, view, detail); } });
+faro.mixin(MouseEvent.prototype, {
+  initMouseEvent(type, bubbles, cancelable, view = null, detail = 0, screenX = 0, screenY = 0, clientX = 0, clientY = 0, ctrlKey = false, altKey = false, shiftKey = false, metaKey = false, button = 0, relatedTarget = null) {
+    required(arguments, 'initMouseEvent', 'MouseEvent');
+    if (this.eventPhase) return;
+    fillUI(this, 'MouseEvent', type, bubbles, cancelable, view, detail);
+    const at = brands.get(UIEvent).count, values = [+screenX, +screenY, +clientX, +clientY, !!ctrlKey, !!shiftKey, !!altKey, !!metaKey, button << 16 >> 16];
+    for (let i = 0; i < values.length; i++) faro.change(this, 'MouseEvent', at + i, values[i]);
+    faro.change(this, 'MouseEvent', at + 10, relatedTarget);
+  },
 });
 const offset = (e) => {
   if (!faro.isElement(e.target)) return [e.clientX, e.clientY];
@@ -50,7 +83,8 @@ const PointerEvent = event('PointerEvent', MouseEvent, {
 faro.mixin(PointerEvent.prototype, { getCoalescedEvents() { return [this]; }, getPredictedEvents() { return []; } });
 const WheelEvent = event('WheelEvent', MouseEvent, { deltaX: 0, deltaY: 0, deltaZ: 0, deltaMode: 0, wheelDeltaX: 0, wheelDeltaY: 0 }, { wheelDeltaX: (v) => v | 0, wheelDeltaY: (v) => v | 0 });
 constants(WheelEvent, { DOM_DELTA_PIXEL: 0, DOM_DELTA_LINE: 1, DOM_DELTA_PAGE: 2 });
-const turned = (e, key) => data.get(e)?.[key] ?? 0;
+const wheelAt = brands.get(MouseEvent).count, WHEEL = ['deltaX', 'deltaY', 'deltaZ', 'deltaMode', 'wheelDeltaX', 'wheelDeltaY'];
+const turned = (e, key) => faro.need(e, 'WheelEvent', wheelAt + WHEEL.indexOf(key));
 faro.mixin(WheelEvent.prototype, {
   // Si solo se da una de las dos cuentas, la otra sale de ella.
   get deltaX() { return turned(this, 'deltaX') || 0 - turned(this, 'wheelDeltaX'); }, get deltaY() { return turned(this, 'deltaY') || 0 - turned(this, 'wheelDeltaY'); },
@@ -62,32 +96,68 @@ const KeyboardEvent = event('KeyboardEvent', UIEvent, {
   key: '', code: '', location: 0, repeat: false, isComposing: false, ...modifiers, charCode: 0, keyCode: 0,
 });
 constants(KeyboardEvent, { DOM_KEY_LOCATION_STANDARD: 0, DOM_KEY_LOCATION_LEFT: 1, DOM_KEY_LOCATION_RIGHT: 2, DOM_KEY_LOCATION_NUMPAD: 3 });
-faro.mixin(KeyboardEvent.prototype, { ...pressed, get which() { return this.keyCode || this.charCode; } });
+faro.mixin(KeyboardEvent.prototype, {
+  ...pressed, get which() { return this.keyCode || this.charCode; },
+  // El quinto era `keyIdentifier`, que ya no está: como en Chromium, no va a ninguna parte.
+  initKeyboardEvent(type, bubbles, cancelable, view = null, identifier = '', location = 0, ctrlKey = false, altKey = false, shiftKey = false, metaKey = false) {
+    required(arguments, 'initKeyboardEvent', 'KeyboardEvent');
+    if (this.eventPhase) return;
+    fillUI(this, 'KeyboardEvent', type, bubbles, cancelable, view);
+    const at = brands.get(UIEvent).count;
+    for (const [i, value] of [[2, location >>> 0], [5, !!ctrlKey], [6, !!shiftKey], [7, !!altKey], [8, !!metaKey]]) faro.change(this, 'KeyboardEvent', at + i, value);
+  },
+});
 event('FocusEvent', UIEvent, { relatedTarget: null });
-event('InputEvent', UIEvent, { data: null, isComposing: false, inputType: '', dataTransfer: null }, { data: (v) => (v === null ? null : String(v)) });
-event('CompositionEvent', UIEvent, { data: '' });
+const InputEvent = event('InputEvent', UIEvent, { data: null, isComposing: false, inputType: '', dataTransfer: null }, { data: (v) => (v === null ? null : String(v)) });
+/** Lo que va a cambiar cada `beforeinput` de un texto editable. Lo pone quien lo manda. */
+const affected = new WeakMap();
+faro.targetRanges = (event, ranges) => { affected.set(event, ranges); };
+faro.mixin(InputEvent.prototype, { getTargetRanges() { faro.need(this, 'InputEvent'); const own = affected.get(this); return own ? own.slice() : []; } });
+const CompositionEvent = event('CompositionEvent', UIEvent, { data: '' });
+faro.mixin(CompositionEvent.prototype, {
+  initCompositionEvent(type, bubbles, cancelable, view = null, data = '') {
+    required(arguments, 'initCompositionEvent', 'CompositionEvent');
+    if (this.eventPhase) return;
+    fillUI(this, 'CompositionEvent', type, bubbles, cancelable, view);
+    faro.change(this, 'CompositionEvent', brands.get(UIEvent).count, String(data));
+  },
+});
 const CustomEvent = event('CustomEvent', Event, { detail: null });
-faro.mixin(CustomEvent.prototype, { initCustomEvent(type, bubbles, cancelable, detail = null) { this.initEvent(type, bubbles, cancelable); data.get(this).detail = detail; } });
+faro.mixin(CustomEvent.prototype, { initCustomEvent(type, bubbles, cancelable, detail = null) { this.initEvent(type, bubbles, cancelable); faro.change(this, 'CustomEvent', 0, detail); } });
 event('ErrorEvent', Event, { message: '', filename: '', lineno: 0, colno: 0, error: undefined });
 event('PromiseRejectionEvent', Event, { promise: null, reason: undefined });
 event('ProgressEvent', Event, { lengthComputable: false, loaded: 0, total: 0 });
-event('MessageEvent', Event, { data: null, origin: '', lastEventId: '', source: null, ports: [] });
+const MessageEvent = event('MessageEvent', Event, { data: null, origin: '', lastEventId: '', source: null, ports: [] });
+faro.mixin(MessageEvent.prototype, {
+  initMessageEvent(type, bubbles = false, cancelable = false, data = null, origin = '', lastEventId = '', source = null, ports = []) {
+    required(arguments, 'initMessageEvent', 'MessageEvent');
+    fill(this, 'MessageEvent', 0, type, bubbles, cancelable, [[0, data], [1, String(origin)], [2, String(lastEventId)], [3, source], [4, Object.freeze([...ports])]]);
+  },
+});
 event('PopStateEvent', Event, { state: null, hasUAVisualTransition: false });
 event('HashChangeEvent', Event, { oldURL: '', newURL: '' });
 event('PageTransitionEvent', Event, { persisted: false });
-event('StorageEvent', Event, { key: null, oldValue: null, newValue: null, url: '', storageArea: null });
+const StorageEvent = event('StorageEvent', Event, { key: null, oldValue: null, newValue: null, url: '', storageArea: null });
+faro.mixin(StorageEvent.prototype, {
+  initStorageEvent(type, bubbles = false, cancelable = false, key = null, oldValue = null, newValue = null, url = '', storageArea = null) {
+    required(arguments, 'initStorageEvent', 'StorageEvent');
+    const text = (v) => (v === null ? null : String(v));
+    fill(this, 'StorageEvent', 0, type, bubbles, cancelable, [[0, text(key)], [1, text(oldValue)], [2, text(newValue)], [3, String(url)], [4, storageArea]]);
+  },
+});
 event('SubmitEvent', Event, { submitter: null });
 event('FormDataEvent', Event, { formData: null });
-event('ToggleEvent', Event, { oldState: '', newState: '' });
+event('ToggleEvent', Event, { oldState: '', newState: '', source: null });
 event('AnimationEvent', Event, { animationName: '', elapsedTime: 0, pseudoElement: '' });
 event('TransitionEvent', Event, { propertyName: '', elapsedTime: 0, pseudoElement: '' });
 event('MediaQueryListEvent', Event, { media: '', matches: false });
 event('ClipboardEvent', Event, { clipboardData: null });
 event('CloseEvent', Event, { wasClean: false, code: 0, reason: '' });
-const warnings = new WeakMap();
-Object.defineProperty(event('BeforeUnloadEvent', Event, {}).prototype, 'returnValue', { configurable: true, enumerable: true, get() { return warnings.get(this) ?? ''; }, set(v) { warnings.set(this, String(v)); } });
+faro.properties(event('BeforeUnloadEvent', Event, { returnValue: '' }, { returnValue: () => '' }).prototype, {
+  returnValue: { get() { return faro.need(this, 'BeforeUnloadEvent'); }, set(v) { faro.change(this, 'BeforeUnloadEvent', 0, String(v)); } },
+});
 /** Verdadero si la página avisa de que se perdería algo al irse. */
-faro.hook('mindsLeaving', () => { const e = new G.BeforeUnloadEvent('beforeunload', { cancelable: true }); return !faro.dispatch(G, e) || e.returnValue !== ''; });
+faro.hook('mindsLeaving', () => { const e = new Events.BeforeUnloadEvent('beforeunload', { cancelable: true }); return !faro.dispatch(G, e) || e.returnValue !== ''; });
 event('TouchEvent', UIEvent, { touches: [], targetTouches: [], changedTouches: [], ...modifiers });
 
 /** Crea un suceso, lo marca como del navegador y lo manda. */
@@ -111,14 +181,6 @@ const WINDOW = [
   'afterprint', 'beforeprint', 'beforeunload', 'hashchange', 'languagechange', 'message', 'messageerror', 'offline', 'online', 'pagehide',
   'pageshow', 'popstate', 'rejectionhandled', 'storage', 'unhandledrejection', 'unload',
 ];
-faro.handlers = (target, names, find = (o) => o) => {
-  for (const name of names)
-    Object.defineProperty(target, 'on' + name, {
-      configurable: true, enumerable: true,
-      get() { return faro.handler(find(this ?? G), name); },
-      set(v) { faro.setHandler(find(this ?? G), name, typeof v === 'function' || (v && typeof v === 'object') ? v : null); },
-    });
-};
 faro.handlers(HTMLElement.prototype, COMMON);
 faro.handlers(SVGElement.prototype, COMMON);
 faro.handlers(Document.prototype, [...COMMON, 'readystatechange', 'visibilitychange', 'DOMContentLoaded'.toLowerCase()]);
@@ -128,21 +190,30 @@ faro.windowEvents = [...WINDOW, 'blur', 'error', 'focus', 'load', 'resize', 'scr
 // ---------------------------------------------------------------------- errores sin capturar
 
 let isReporting = false;
-faro.hook('error', (message, filename, lineno, colno, error) => {
+const tellError = (message, filename, lineno, colno, error) => {
   if (isReporting) return false;
   isReporting = true;
-  try { return !faro.fire(G, 'error', G.ErrorEvent, { message, filename, lineno, colno, error, cancelable: true }); } finally { isReporting = false; }
-});
-faro.hook('rejection', (promise, reason) => !faro.fire(G, 'unhandledrejection', G.PromiseRejectionEvent, { promise, reason, cancelable: true }));
+  try { return !faro.fire(G, 'error', Events.ErrorEvent, { message, filename, lineno, colno, error, cancelable: true }); } finally { isReporting = false; }
+};
+faro.hook('error', tellError);
+/** Un aviso del navegador que la página recibe como un error, aunque no lo haya lanzado nadie. A la consola no va. */
+faro.pageError = (message) => { tellError(message, location.href, 0, 0, null); };
+faro.hook('rejection', (promise, reason) => !faro.fire(G, 'unhandledrejection', Events.PromiseRejectionEvent, { promise, reason, cancelable: true }));
 
 // ---------------------------------------------------------------------- AbortController
 
-const reasons = new WeakMap(), followers = new WeakMap(), made = Symbol('señal');
+const made = Symbol('señal'), signalOf = (s) => faro.need(s, 'AbortSignal');
+/** Lo de una señal, o `undefined` si no lo es. También las de otro marco. */
+faro.signalOf = (v) => faro.peek(v, 'AbortSignal');
 class AbortSignal extends EventTarget {
-  constructor(key) { if (key !== made) throw new TypeError('Illegal constructor'); super(); }
-  get aborted() { return reasons.has(this); }
-  get reason() { return reasons.get(this); }
-  throwIfAborted() { if (this.aborted) throw this.reason; }
+  constructor(key) {
+    if (key !== made) throw new TypeError("Failed to construct 'AbortSignal': Illegal constructor");
+    super();
+    faro.store(this, 'AbortSignal', { isAborted: false, reason: undefined, works: [] });
+  }
+  get aborted() { return signalOf(this).isAborted; }
+  get reason() { return signalOf(this).reason; }
+  throwIfAborted() { const s = signalOf(this); if (s.isAborted) throw s.reason; }
   static abort(reason) { const s = new AbortSignal(made); abort(s, reason); return s; }
   static timeout(ms) {
     const s = new AbortSignal(made);
@@ -150,33 +221,49 @@ class AbortSignal extends EventTarget {
     return s;
   }
   static any(signals) {
-    const s = new AbortSignal(made);
-    const all = [...signals], done = all.find((o) => o.aborted);
-    if (done) { reasons.set(s, done.reason); return s; }
-    for (const other of all) onAbort(other, () => abort(s, other.reason));
-    return s;
+    const out = new AbortSignal(made), own = signalOf(out), all = [...signals];
+    for (const other of all) if (!faro.signalOf(other)) throw new TypeError("Failed to execute 'any' on 'AbortSignal': Failed to convert value to 'AbortSignal'.");
+    const done = all.find((s) => signalOf(s).isAborted);
+    if (done) { own.isAborted = true; own.reason = signalOf(done).reason; return out; }
+    for (const other of all) onAbort(other, () => abort(out, signalOf(other).reason));
+    return out;
   }
 }
 /** Avisa cuando se active una señal. Devuelve cómo dejar de esperarla. */
 const onAbort = (signal, work) => {
-  followers.has(signal) || followers.set(signal, []);
-  followers.get(signal).push(work);
-  return () => { const works = followers.get(signal), at = works?.indexOf(work) ?? -1; if (at >= 0) works.splice(at, 1); };
+  const { works } = signalOf(signal);
+  works[works.length] = work;
+  return () => { for (let i = 0; i < works.length; i++) if (works[i] === work) works[i] = null; while (works.length && works[works.length - 1] === null) works.length--; };
 };
 const abort = (signal, reason = new DOMException('signal is aborted without reason', 'AbortError')) => {
-  if (signal.aborted) return;
-  reasons.set(signal, reason);
-  const works = followers.get(signal) ?? [];
-  followers.delete(signal);
-  works.forEach((work) => work());
+  const own = signalOf(signal);
+  if (own.isAborted) return;
+  const { works } = own;
+  own.isAborted = true; own.reason = reason; own.works = [];
+  for (let i = 0; i < works.length; i++) works[i]?.();
   faro.fire(signal, 'abort');
 };
 faro.handlers(AbortSignal.prototype, ['abort']);
 class AbortController {
-  #signal = new AbortSignal(made);
-  get signal() { return this.#signal; }
-  abort(reason) { abort(this.#signal, reason); }
+  constructor() { faro.store(this, 'AbortController', new AbortSignal(made)); }
+  get signal() { return faro.need(this, 'AbortController'); }
+  abort(reason) { abort(faro.need(this, 'AbortController'), reason); }
 }
 expose(AbortSignal, AbortController);
 faro.onAbort = onAbort;
-faro.hook('removeOnAbort', (signal, target, type, callback, capture) => onAbort(signal, () => target.removeEventListener(type, callback, capture)));
+/** Lo que hay que dejar de oír con cada señal. Una puede durar toda la página, y no por eso se queda todo lo que se oía con ella. */
+const hearers = new WeakMap(), { removeEventListener } = EventTarget.prototype;
+faro.hook('removeOnAbort', (signal, target, type, callback, capture) => {
+  let all = hearers.get(signal);
+  if (!all) {
+    hearers.set(signal, all = new faro.LooseMap());
+    onAbort(signal, () => {
+      const targets = all.keys();
+      for (let i = 0; i < targets.length; i++) { const list = all.get(targets[i]); for (let j = 0; j < list.length; j++) Reflect.apply(removeEventListener, targets[i], list[j]); }
+    });
+  }
+  const list = all.get(target), args = [type, callback, capture];
+  if (!list) { all.set(target, [args]); return; }
+  for (let i = 0; i < list.length; i++) if (list[i][0] === type && list[i][1] === callback && list[i][2] === capture) return;
+  list[list.length] = args;
+});

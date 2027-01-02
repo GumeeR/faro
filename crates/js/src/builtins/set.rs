@@ -7,7 +7,7 @@ use super::map::{CollectionIterator, Wanted};
 use super::table::{Cursor, Table};
 use crate::iteration::IteratorRecord;
 use crate::object::{NativeData, Object};
-use crate::{Args, Context, JsResult, Trace, Tracer, Value};
+use crate::{Args, Context, Forker, JsResult, Trace, Tracer, Value};
 
 /// Contenido de un `Set`: una tabla en la que cada valor es también su clave.
 #[derive(Default)]
@@ -22,6 +22,10 @@ impl Trace for SetData {
 impl NativeData for SetData {
     fn class_name(&self) -> &'static str {
         "Set"
+    }
+
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        Some(Rc::new(SetData(RefCell::new(self.0.borrow().fork(forker)))))
     }
 }
 

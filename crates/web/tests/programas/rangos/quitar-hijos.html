@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script><script src="marcas.js"></script>
+<body>
+<script>
+const tres = () => caja('<i>a</i><b>bb<em>x</em></b><s>c</s>');
+const marcas = (d) => {
+  const b = d.childNodes[1];
+  return marcar(d, b, b.firstChild).concat([['de a a c', rango(d.firstChild.firstChild, 1, d.lastChild.firstChild, 0)], ['de la b a la c', rango(b.firstChild, 1, d.lastChild.firstChild, 1)]]);
+};
+const caso = (titulo, hacer) => prueba(titulo, () => { const d = tres(), m = marcas(d); hacer(d); contar(m); d.remove(); });
+
+caso('el primero', (d) => d.firstChild.remove());
+caso('el del medio', (d) => d.removeChild(d.childNodes[1]));
+caso('el último', (d) => d.lastChild.remove());
+caso('replaceChild', (d) => d.replaceChild(elemento('u'), d.childNodes[1]));
+caso('replaceChild por el hermano de antes', (d) => d.replaceChild(d.childNodes[0], d.childNodes[1]));
+caso('replaceWith de varios', (d) => d.childNodes[1].replaceWith('p', 'q'));
+caso('replaceChildren', (d) => d.replaceChildren(elemento('u'), elemento('em')));
+caso('replaceChildren vacío', (d) => d.replaceChildren());
+caso('innerHTML', (d) => { d.innerHTML = '<u>u</u><u>v</u>'; });
+caso('textContent', (d) => { d.textContent = 'nuevo'; });
+caso('outerHTML', (d) => { d.childNodes[1].outerHTML = '<u></u><u></u>'; });
+caso('mover al final', (d) => d.append(d.childNodes[0]));
+caso('mover al principio', (d) => d.prepend(d.childNodes[2]));
+caso('mover a otra caja', (d) => { const o = caja('', 'otra'); o.append(d.childNodes[1]); o.remove(); });
+caso('mover dos hermanos a la vez', (d) => d.append(d.childNodes[1], d.childNodes[0]));
+caso('adoptado por otro documento', (d) => document.implementation.createHTMLDocument('').body.append(d.childNodes[1]));
+caso('quitar la caja entera', (d) => d.remove());
+caso('un nieto', (d) => d.childNodes[1].lastChild.remove());
+caso('meter dentro de su hermano', (d) => d.childNodes[0].append(d.childNodes[1]));
+</script>

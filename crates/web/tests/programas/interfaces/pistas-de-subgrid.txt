@@ -1,0 +1,27 @@
+0 subgrid [] [] [] [] / none
+1 subgrid [] [] [] [] / subgrid [] [] []
+2 10px 170px / subgrid [p] [] [q r]
+3 subgrid [p] [q r] [] [] / 50px
+4 subgrid [p] [q] [r] [s] / none
+5 subgrid [p] [p] [p] [p] / none
+6 subgrid [p] [q] [r] [s] / none
+7 subgrid [q r] [q r] [] [] / none
+8 subgrid [] [] / 50px
+9 subgrid [] [] / subgrid [] []
+10 subgrid [p] [q] [] [] / none
+11 subgrid [] [] [] / 180px
+12 none / 50px
+13 none / 20px
+14 subgrid / none
+15 subgrid / none
+16 none / 20px
+fuera 40px 20px / [x] 20px [y] 30px
+dentro subgrid [] [] [] / 50px
+más ancho 90px 20px / [x] 20px [y] 30px
+con relleno 97px 27px / [x] 20px [y] 30px
+tres subgrid [] [] [] [] / 50px
+30
+sin rejilla fuera none / 10px 10px
+aparte none / 25px 25px
+otra vez subgrid [] [] [] [] / 50px
+ true

@@ -332,7 +332,7 @@ fn put_dynamic(vars: &RefCell<Vec<(PropertyKey, Value)>>, key: &PropertyKey, val
 pub(super) fn cached_global<'a>(ctx: &'a Context, cache: &PropCache) -> Option<Ref<'a, Value>> {
     let state = cache.state.get();
     let realm = ctx.current_realm();
-    if state.kind == CacheKind::Lexical && state.epoch == realm.id() {
+    if state.kind == CacheKind::Lexical && state.epoch == u64::from(realm.id()) {
         let initialized = |(value, _): &'_ (Value, bool)| !value.is_empty_marker();
         return Ref::filter_map(realm.lexicals().borrow(), |all| {
             Some(&all.get(state.slot).filter(|v| initialized(v))?.0)
@@ -364,7 +364,13 @@ pub(super) fn get_global(ctx: &mut Context, cache: &PropCache) -> JsResult<Optio
 
 /// El puesto es de este mundo: un guion compartido puede ejecutarse en otro, y allí ser el de otra variable.
 fn remember_lexical(cache: &PropCache, slot: u32, realm: &Realm) {
-    cache.state.set(CacheState { shape: NO_SHAPE, slot, hops: 0, epoch: realm.id(), kind: CacheKind::Lexical });
+    cache.state.set(CacheState {
+        shape: NO_SHAPE,
+        slot,
+        hops: 0,
+        epoch: u64::from(realm.id()),
+        kind: CacheKind::Lexical,
+    });
 }
 
 fn global_value(ctx: &mut Context, key: &PropertyKey) -> JsResult<Option<Value>> {
@@ -388,7 +394,7 @@ fn global_value(ctx: &mut Context, key: &PropertyKey) -> JsResult<Option<Value>>
 pub(super) fn set_global(ctx: &mut Context, cache: &PropCache, value: Value, strict: bool) -> JsResult<()> {
     let state = cache.state.get();
     let realm = ctx.current_realm();
-    if state.kind == CacheKind::Lexical && state.epoch == realm.id() {
+    if state.kind == CacheKind::Lexical && state.epoch == u64::from(realm.id()) {
         let mut lexicals = realm.lexicals().borrow_mut();
         if let Some((old, false)) = lexicals.get(state.slot)
             && !old.is_empty_marker()

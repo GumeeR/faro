@@ -1,0 +1,13 @@
+— las que se atienden
+link ["stylesheet", "icon", "alternate", "canonical", "next", "manifest", "preload", "PreLoad", "modulepreload", "prefetch", "preconnect", "dns-prefetch"]
+a ["noopener", "noreferrer", "opener"]
+area ["noopener", "noreferrer", "opener"]
+form ["noopener", "noreferrer", "opener"]
+a de SVG ["noopener", "noreferrer", "opener"]
+sandbox ["allow-scripts", "allow-same-origin", "allow-forms", "allow-popups", "allow-modals", "allow-downloads", "allow-top-navigation"]
+— las de la página
+TypeError
+TypeError
+TypeError
+TypeError
+true TypeError

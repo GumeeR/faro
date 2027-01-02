@@ -104,6 +104,13 @@ pub(crate) struct Source {
 
 impl Source {
     pub fn open(data: &[u8]) -> Result<Source> {
+        let (mut source, space) = Source::read_head(data)?;
+        source.converter = space.converter(source.header.format.is_gray());
+        Ok(source)
+    }
+
+    /// Lee hasta donde empiezan los píxeles. El color queda por preparar.
+    fn read_head(data: &[u8]) -> Result<(Source, color::PngSpace)> {
         let header = read_header(data)?;
         let mut source = Source {
             header,
@@ -145,8 +152,29 @@ impl Source {
         if source.header.format.is_indexed() && source.transparency.palette_len() == 0 && source.pos < data.len() {
             return Err(Error::Invalid("falta la paleta de PNG"));
         }
-        source.converter = space.converter(source.header.format.is_gray());
-        Ok(source)
+        Ok((source, space))
+    }
+
+    /// Las medidas, girada si hace falta, si se va a poder leer al menos una fila del primer fotograma. Solo lee esa.
+    pub fn foresee(data: &[u8]) -> Option<(u32, u32)> {
+        let (mut source, _) = Source::read_head(data).ok()?;
+        let header = source.header;
+        let (kind, width, height) = match (source.animation, source.first) {
+            (None, _) => (b"IDAT", header.width, header.height),
+            (_, Some(first)) => (b"IDAT", first.area.width, first.area.height),
+            _ => {
+                let first = source.next_control(data).ok()??;
+                (b"fdAT", first.area.width, first.area.height)
+            }
+        };
+        // La primera pasada de una entrelazada lleva una de cada ocho filas.
+        let mut rows = Rows::new(header, width, height.min(8));
+        // Si falla más adelante se ve lo que haya hasta ahí.
+        let _ = decompress(data, &mut source.pos, kind, |raw| {
+            rows.push(raw, &source.transparency)?;
+            if rows.has_any() { Err(Stop::Done) } else { Ok(()) }
+        });
+        rows.has_any().then(|| source.orientation.size(header.width, header.height))
     }
 
     pub fn size(&self) -> (u32, u32) {

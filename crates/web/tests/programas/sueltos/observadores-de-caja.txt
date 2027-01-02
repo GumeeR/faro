@@ -1,0 +1,27 @@
+— IntersectionObserver sin guardar, en la página
+cruce fija true 1
+cruce fija false 0
+cruce fija true 1
+cruce fija false 0
+— ResizeObserver sin guardar, en la página
+talla fija 50 20
+talla fija 70 20
+talla fija 0 0
+— IntersectionObserver: se quita, se guarda y vuelve
+cruce viajera true 1
+cruce viajera false 0
+vuelve
+cruce viajera true 1
+cruce viajera false 0
+— ResizeObserver: se quita, se guarda y vuelve
+talla viajera 50 20
+talla viajera 0 0
+vuelve
+talla viajera 50 30
+talla viajera 0 0
+— ResizeObserver desde un hijo del observado
+talla con hijo 50 20
+talla con hijo 0 0
+vuelve
+talla con hijo 50 20
+talla con hijo 0 0

@@ -1,0 +1,18 @@
+— observador sin guardar sobre un árbol suelto
+attributes c title [] []
+attributes b lang [] []
+childList a null [undefined] []
+— removedNodes guarda lo quitado
+childList b null [] ["c"]
+childList a null [] ["b"]
+quitado null null
+ping quitado
+b a true
+— takeRecords y el observador que llega al aviso
+aviso 1 antes luego c 0
+desconectado
+— un observador que se guarda y se desconecta
+1
+0
+— sobre algo de la página que se quita y vuelve
+attributes c title [] []

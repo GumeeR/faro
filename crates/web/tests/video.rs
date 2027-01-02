@@ -71,6 +71,11 @@ fn la_pagina_puede_traer_el_video_por_trozos() {
 }
 
 #[test]
+fn las_medidas_no_cambian_en_medio_de_un_guion() {
+    check("medidas.html");
+}
+
+#[test]
 fn las_pistas_de_texto_se_leen_y_avisan() {
     check("subtitulos.html");
 }

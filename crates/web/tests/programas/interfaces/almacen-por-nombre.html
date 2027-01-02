@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lo guardado se ve como propiedades, y los métodos son del prototipo</title><script src="../registro.js"></script>
+<body><script>
+const intenta = (f) => { try { return f(); } catch (e) { return e.name; } };
+const s = sessionStorage; s.clear();
+prueba('leer y escribir', () => {
+  s.setItem('a', 1); s.b = { toString: () => 'dos' }; s['3'] = null; log(s.a, s.b, s[3], s.length, typeof s.nada, s.getItem('nada'), s.getItem('a'), s.key(9));
+  log(Object.keys(s).sort().join(), JSON.stringify(Object.entries(s).sort()), 'a' in s, 'nada' in s, 'getItem' in s, Object.hasOwn(s, 'a'), Object.hasOwn(s, 'getItem'), Object.hasOwn(s, 'length'));
+  const d = Object.getOwnPropertyDescriptor(s, 'a'); log(d.value, d.writable, d.enumerable, d.configurable);
+  log(delete s.a, s.getItem('a'), delete s.nada, intenta(() => { 'use strict'; return delete s.b; }), s.length); const all = []; for (const k in s) all.push(k); log(all.includes('3'), all.includes('setItem'), all.includes('length'));
+  Object.defineProperty(s, 'x', { value: 5 }); log(s.getItem('x'), intenta(() => Object.defineProperty(s, 'y', { get: () => 1 })), s.length); s.clear(); log(s.length, Object.keys(s).length);
+});
+prueba('nombres que ya tiene', () => {
+  s.setItem('getItem', 'yo'); log(typeof s.getItem, s.getItem('getItem'), s.length); s.clear();
+  s.setItem('__proto__', 'p'); log(s.getItem('__proto__'), s.length); s.clear();
+});
+prueba('lo que falta', () => { log(intenta(() => s.setItem('a')), intenta(() => s.getItem()), intenta(() => s.removeItem()), intenta(() => s.key()), intenta(() => new Storage()), intenta(() => Storage.prototype.getItem.call({}, 'a')), intenta(() => Storage.prototype.length), s.length); });
+prueba('cambiar los métodos', () => {
+  const { setItem } = Storage.prototype, seen = []; Storage.prototype.setItem = function (k, v) { seen.push(k); return setItem.call(this, k, v + '!'); }; s.setItem('a', 'b'); localStorage.setItem('zz', 'c'); s.c = 'sin pasar'; log(seen.join(), s.a, localStorage.zz, s.c); Storage.prototype.setItem = setItem; localStorage.removeItem('zz'); s.clear();
+  Storage.prototype.nuevo = function () { return this.length; }; log(s.nuevo(), 'nuevo' in localStorage); delete Storage.prototype.nuevo;
+});
+prueba('desde un marco', () => {
+  const i = document.createElement('iframe'); document.body.append(i); const o = i.contentWindow.sessionStorage; o.setItem('m', 1); log(o === s, o instanceof Storage, o instanceof i.contentWindow.Storage, Storage.prototype.getItem.call(o, 'm'), typeof i.contentWindow.Storage.prototype.setItem.call(s, 'n', 1), s.n); s.clear(); o.clear(); i.remove();
+});
+</script>

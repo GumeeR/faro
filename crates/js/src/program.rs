@@ -2,13 +2,14 @@
 
 use std::rc::Rc;
 
+use faro_base::lifespan::short_lived;
 use faro_js_syntax::ast::{Name, Program};
 use faro_js_syntax::{DynamicKind, ScriptOptions, SyntaxError, parse_function, parse_script};
 
 use crate::code::{Origin, Source, TREE_BYTES};
 use crate::compiler::{self, ProgramKind, Scope, ScopeKind, hidden};
 use crate::env::{Env, Extra};
-use crate::memory::Reservation;
+use crate::memory::TreeReservation;
 use crate::object::Flags;
 use crate::vm::Frame;
 use crate::{Context, JsResult, JsString, Object, Value};
@@ -98,7 +99,9 @@ impl Context {
     }
 
     /// Como [`run_script`](Self::run_script), con un texto que está siempre en memoria y se va a ejecutar en varios mundos: solo se compila la primera vez. Es
-    /// para lo que el anfitrión prepara igual en cada uno.
+    /// para lo que el anfitrión prepara igual en cada uno. Los campos privados de sus clases se ven también en los objetos que ha hecho otro mundo: en un
+    /// navegador, un método de una ventana sirve para los objetos de las demás. Por eso, una clase escrita dentro de una función que se llame varias veces
+    /// comparte los suyos con las otras veces.
     ///
     /// ```
     /// use faro_js::{Context, Script};
@@ -117,6 +120,7 @@ impl Context {
             return self.run_frame(Frame::program(code, None));
         }
         let source = Source::at_line(script.name, script.source.to_owned(), script.first_line);
+        source.is_shared.set(true);
         let program = self.parse(&source, &ScriptOptions::default())?;
         let heap = self.heap().clone();
         let code = compiler::compile_program(&self.compiler_env(&heap), &source, &program, ProgramKind::Script, None)
@@ -136,7 +140,7 @@ impl Context {
 
     fn parse(&mut self, source: &Rc<Source>, options: &ScriptOptions) -> JsResult<Program> {
         self.check_source(source.text.len())?;
-        parse_script(&source.text, options).map_err(|error| self.syntax_failure(source, &error))
+        short_lived(|| parse_script(&source.text, options)).map_err(|error| self.syntax_failure(source, &error))
     }
 
     /// El error de JavaScript que corresponde a uno del analizador.
@@ -233,10 +237,10 @@ impl Context {
             texts.push(source_text(&arg.to_js_string(self)?));
         }
         let length = texts.iter().map(String::len).sum();
-        let _memory = Reservation::new(length * TREE_BYTES);
+        let _memory = TreeReservation::new(length * TREE_BYTES);
         self.check_source(length)?;
         let body = texts.pop().unwrap_or_default();
-        let function = parse_function(kind, "anonymous", &texts.join(","), &body);
+        let function = short_lived(|| parse_function(kind, "anonymous", &texts.join(","), &body));
         let source = match &function {
             Ok(function) => self.dynamic_source(function.source.clone()),
             Err(_) => self.dynamic_source(body),
@@ -292,7 +296,7 @@ impl Context {
         self.check_source(source.text.len())?;
         // Cada texto tiene que ser correcto por su lado: un cuerpo no puede cerrar la función y abrir otra. El que analiza esto
         // tiene los mismos caracteres delante del cuerpo, así que los errores están en el mismo sitio.
-        if let Err(error) = parse_function(DynamicKind::Normal, name, params, body) {
+        if let Err(error) = short_lived(|| parse_function(DynamicKind::Normal, name, params, body).map(drop)) {
             return Err(self.syntax_failure(&source, &error));
         }
         let program = self.parse(&source, &ScriptOptions::default())?;

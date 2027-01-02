@@ -224,6 +224,17 @@ impl Shown {
         strip.and_then(|held| held.pixels().get(y % STRIP * held.stride() + x).copied()).unwrap_or_default()
     }
 
+    /// No hay nada dibujado: es transparente de arriba abajo.
+    pub fn is_clear(&self) -> bool {
+        let width = self.size.0;
+        self.strips.iter().flatten().all(|strip| {
+            let held = Held::read(strip);
+            held.is_some_and(|held| {
+                held.pixels().chunks(held.stride()).all(|row| row[..width].iter().all(|pixel| pixel[3] == 0))
+            })
+        })
+    }
+
     /// Todos los puntos, por filas. Los copia, así que es solo para comprobar.
     pub fn pixels(&self) -> Vec<[u8; 4]> {
         let mut out = vec![[0; 4]; self.size.0 * self.size.1];

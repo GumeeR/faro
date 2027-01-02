@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Los datos de lo que avisan los observadores están en su clase</title><script src="../registro.js"></script>
+<body><div id=a style="height: 50px; width: 20px">a</div>
+<script>
+const intenta = (f) => { try { return f(); } catch (e) { return `${e.name}: ${e.message}`; } };
+const clase = (x) => {
+  const C = x.constructor, all = Object.getOwnPropertyDescriptors(C.prototype), lee = Object.keys(all).find((n) => all[n].get);
+  log(C.name, C.length, Object.keys(all).map((n) => n + ':' + ['get', 'set', 'enumerable', 'configurable', 'writable'].filter((k) => all[n][k]).map((k) => k[0]).join('')).join(' '));
+  log('propias:', Object.getOwnPropertyNames(x), 'JSON:', JSON.stringify(x).replace(/[\d.]+/g, 'N'), String(x), all[lee].get.name);
+  log(intenta(() => new C()), '|', intenta(() => all[lee].get.call({})), '|', intenta(() => all[lee].get.call(undefined)), '|', intenta(() => C.prototype[lee]));
+  const names = []; for (const k in x) names.push(k); log('al recorrerlo:', names.join());
+};
+prueba('cruces', async () => {
+  const e = await new Promise((r) => new IntersectionObserver((l) => r(l[0])).observe(a)); clase(e);
+  log(e.target, e.isIntersecting, e.isVisible, e.intersectionRatio, e.boundingClientRect.width, e.intersectionRect.height, e.boundingClientRect.constructor.name, e.boundingClientRect === e.boundingClientRect, e.rootBounds === e.rootBounds);
+  log(intenta(() => { 'use strict'; e.time = 1; return 'vale'; }));
+  // Lo que hace el relleno que llevan muchas webs.
+  log(['time', 'rootBounds', 'boundingClientRect', 'intersectionRect', 'isIntersecting', 'intersectionRatio', 'isVisible', 'target'].every((n) => n in IntersectionObserverEntry.prototype));
+});
+prueba('medidas', async () => {
+  const e = await new Promise((r) => new ResizeObserver((l) => r(l[0])).observe(a)); clase(e); clase(e.borderBoxSize[0]);
+  log(e.contentRect.constructor.name, e.contentRect === e.contentRect, Object.isFrozen(e.borderBoxSize), e.borderBoxSize === e.borderBoxSize, e.contentBoxSize[0].inlineSize, e.contentBoxSize[0].blockSize);
+});
+prueba('cambios', async () => {
+  const e = await new Promise((r) => { new MutationObserver((l) => r(l[0])).observe(a, { attributes: true, attributeOldValue: true }); a.title = 'x'; }); clase(e);
+  log(e.type, e.target, e.addedNodes.length, e.addedNodes === e.addedNodes, e.oldValue, e.attributeName, e.attributeNamespace);
+});
+prueba('rendimiento', () => {
+  const mark = performance.mark('x', { detail: 3, startTime: 5 }), measure = performance.measure('y', { start: 1, end: 3 });
+  for (const e of [mark, measure]) log(Object.getOwnPropertyNames(e), String(e), Object.keys(e.toJSON()), e.name, e.entryType, e.startTime, e.duration, e.detail);
+  log(intenta(() => new PerformanceMark()), new PerformanceMark('z', { startTime: 1 }).startTime, PerformanceMark.length, intenta(() => new PerformanceMeasure()), intenta(() => PerformanceEntry.prototype.name));
+  log(['renderBlockingStatus', 'deliveryType', 'firstInterimResponseStart', 'finalResponseHeadersStart', 'contentType', 'contentEncoding'].map((n) => n in PerformanceResourceTiming.prototype));
+});
+prueba('lo que se pide a los observadores', () => {
+  for (const f of [() => new IntersectionObserver(), () => new IntersectionObserver(() => 0, { rootMargin: '3' }), () => new IntersectionObserver(() => 0, { threshold: 2 }), () => new IntersectionObserver(() => 0).observe({}), () => new ResizeObserver(), () => new ResizeObserver(() => 0).observe(3)]) log(intenta(f));
+  const o = new IntersectionObserver(() => 0, { rootMargin: '1px 20%', threshold: [0.5, 0] });
+  log(o.root, o.rootMargin, o.thresholds, Object.getOwnPropertyNames(o), Object.keys(Object.getOwnPropertyDescriptors(IntersectionObserver.prototype)).includes('rootMargin'));
+});
+prueba('copias', () => {
+  const r = structuredClone([new DOMRect(1, 2, 3, 4), new DOMRectReadOnly(1, 2, 3, 4), new DOMPoint(1, 2), DOMMatrix.fromMatrix({ a: 2 })]);
+  log(r.map((x) => x.constructor.name + JSON.stringify(x)));
+  log(intenta(() => structuredClone(performance.mark('w'))), '|', intenta(() => structuredClone(new AbortController())), '|', intenta(() => structuredClone(new Event('x'))));
+});
+</script>

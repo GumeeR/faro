@@ -1,0 +1,87 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const arbol = (opciones, f) => {
+  const a = document.createElement('div'), b = a.appendChild(document.createElement('p')), c = b.appendChild(document.createElement('span'));
+  a.nombre = 'a'; b.nombre = 'b'; c.nombre = 'c';
+  new MutationObserver(f).observe(a, opciones);
+  return c;
+};
+const contar = (rs) => { for (const r of rs) log(r.type, r.target.nombre, r.attributeName, Array.from(r.addedNodes, (n) => n.nombre), Array.from(r.removedNodes, (n) => n.nombre)); };
+
+prueba('observador sin guardar sobre un árbol suelto', async () => {
+  const c = arbol({ subtree: true, attributes: true, childList: true }, contar);
+  await pausa();
+  c.title = 't';
+  await pausa();
+  c.parentNode.setAttribute('lang', 'es');
+  c.parentNode.parentNode.append(document.createElement('hr'));
+});
+
+prueba('removedNodes guarda lo quitado', async () => {
+  const [registros, hecho] = (() => {
+    let dar;
+    const p = new Promise((ok) => { dar = ok; });
+    const c = arbol({ subtree: true, childList: true }, (rs) => dar(rs));
+    c.marca = 'quitado';
+    c.addEventListener('ping', function () { log('ping', this.marca); });
+    const b = c.parentNode;
+    c.remove();
+    b.remove();
+    return [p, true];
+  })();
+  const rs = await registros;
+  await pausa();
+  contar(rs);
+  const c = rs[0].removedNodes[0];
+  log(c.marca, c.parentNode, rs[0].target.parentNode);
+  c.dispatchEvent(new Event('ping'));
+  log(rs[1].removedNodes[0].nombre, rs[1].target.nombre, rs[0].target === rs[1].removedNodes[0]);
+});
+
+prueba('takeRecords y el observador que llega al aviso', async () => {
+  const c = arbol({ subtree: true, characterData: true, characterDataOldValue: true }, (rs, o) => {
+    log('aviso', rs.length, rs[0].oldValue, rs[0].target.data, rs[0].target.parentNode.nombre, o.takeRecords().length);
+    o.disconnect();
+    log('desconectado');
+  });
+  c.append('antes');
+  await pausa();
+  c.firstChild.data = 'luego';
+  await pausa();
+  c.firstChild.data = 'ya no';
+  await pausa();
+});
+
+prueba('un observador que se guarda y se desconecta', async () => {
+  const [c, o] = (() => {
+    const o = new MutationObserver(() => log('no debe salir'));
+    const a = document.createElement('div');
+    o.observe(a, { subtree: true, attributes: true });
+    return [a.appendChild(document.createElement('i')), o];
+  })();
+  await pausa();
+  c.title = 'x';
+  log(o.takeRecords().length);
+  o.disconnect();
+  c.title = 'y';
+  log(o.takeRecords().length);
+});
+
+prueba('sobre algo de la página que se quita y vuelve', async () => {
+  const b = (() => {
+    const c = arbol({ subtree: true, attributes: true }, contar);
+    const b = c.parentNode;
+    document.body.append(b.parentNode);
+    b.parentNode.remove();
+    return b;
+  })();
+  await pausa();
+  document.body.append(b.parentNode);
+  b.firstChild.title = 'de vuelta';
+  await pausa();
+  b.parentNode.remove();
+});
+</script>

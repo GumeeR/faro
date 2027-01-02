@@ -378,7 +378,7 @@ impl Draft {
 
     /// Un texto da a su caja la altura de su línea, y con `line-height: normal`, también la de las fuentes de repuesto que use.
     fn cover_fonts(&mut self, node: usize, p: &Paragraph, style: usize, runs: &[GlyphRun]) {
-        let style = &p.styles[style].text;
+        let (style, is_apart) = (&p.styles[style].text, style != 0);
         let mut extent = Extent::strut(style);
         if style.is_normal_height {
             for run in runs.iter().filter(|run| !Arc::ptr_eq(&run.font, &style.font)) {
@@ -387,6 +387,10 @@ impl Draft {
             }
         }
         let own = &mut self.nodes[node].extent;
+        if p.is_field && is_apart && own.is_some() {
+            // El texto de ejemplo se apoya en la línea de su campo, pero no le da altura.
+            return;
+        }
         *own = Some(own.map_or(extent, |own| own.with(extent)));
     }
 

@@ -33,6 +33,10 @@ fn los_programas_que_acumulan_se_paran() {
         "const a = []; for (let i = 0n;; i++) a.push(1n << 1000000n + i)",
         "const a = []; for (;;) a.push(Symbol())",
         "const a = []; for (;;) { const b = new Array(1e5); b[99999] = 1; a.push(b); }",
+        "const a = []; for (let i = 0;; i++) a[i * 7] = i",
+        "const a = []; for (let i = 0;; i++) a[i * 12] = i",
+        "const o = {}; for (let i = 0;; i++) o[i * 2000] = i",
+        "const f = () => {}; for (let i = 0;; i++) f[i] = i",
         "const m = new Map(); for (let i = 0;; i++) m.set(i, i)",
         "const s = new Set(); for (let i = 0;; i++) s.add('k' + i)",
         "const o = {}; for (let i = 0;; i++) o['k' + i] = i",
@@ -118,6 +122,22 @@ fn lo_que_no_se_guarda_no_cuenta() {
     }
 }
 
+/// Los nombres de una enumeración de TypeScript van doblando: los huecos no pueden ocupar.
+#[test]
+fn los_huecos_no_ocupan() {
+    let bits = "const all = []; for (let k = 0; k < 1000; k++) { const e = MAKE; for (let i = 0; i < 31; i++) e[e['N' + i] = 1 << i] = i; all.push(e); } 'bien'";
+    for make in ["{}", "[]", "(function () { return arguments; })()", "() => {}"] {
+        assert_eq!(outcome(&bits.replace("MAKE", make)), "bien", "{make}");
+    }
+    for source in [
+        "const a = []; for (let i = 0; i < 2e4; i++) a[i * 1000] = i; 'bien'",
+        "const o = {}; for (let i = 1; i < 2 ** 31; i *= 1.5) o[i | 0] = i; 'bien'",
+        "const a = []; for (let i = 0; i < 1e6; i++) { a[5000] = i; a[i % 900] = i; a.length = 0; } 'bien'",
+    ] {
+        assert_eq!(outcome(source), "bien", "{source}");
+    }
+}
+
 #[test]
 fn despues_de_pararse_se_puede_seguir() {
     let mut ctx = Context::new();
@@ -153,8 +173,13 @@ impl Host for Files {
 #[test]
 fn al_cerrar_un_contexto_no_queda_nada() {
     let mut first = Context::new();
-    let base = first.memory_used();
-    for _ in 0..3 {
+    let mut base = first.memory_used();
+    for turn in 0..4 {
+        if turn == 1 {
+            // Las cadenas de un solo carácter se guardan para siempre: las que salen aquí ya están todas.
+            first.collect_garbage();
+            base = first.memory_used();
+        }
         let mut ctx = Context::with_host(Rc::new(Files));
         ctx.eval(
             "globalThis.o = { self: null, m: new Map(), f() { return super.x; } }; o.self = o; o.m.set(o, o);

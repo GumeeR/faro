@@ -1,0 +1,84 @@
+— todo
+mapa clonado: true,4,4
+mapa transferido: 4,0,0,255,0,255
+mapa cerrado: DataCloneError Failed to execute 'structuredClone' on 'Window': An ImageBitmap is detached and could not be cloned.
+mapa cerrado transferido: DataCloneError Failed to execute 'structuredClone' on 'Window': An ImageBitmap is detached and could not be cloned.
+lienzo suelto clonado: DataCloneError Failed to execute 'structuredClone' on 'Window': An OffscreenCanvas could not be cloned because it was not transferred.
+lienzo suelto con contexto: InvalidStateError Failed to execute 'structuredClone' on 'Window': An OffscreenCanvas could not be transferred because it had a rendering context.
+lienzo suelto: true,5,6,0,0,InvalidStateError Failed to execute 'getContext' on 'OffscreenCanvas': OffscreenCanvas object is detached
+lienzo dos veces: DataCloneError Failed to execute 'structuredClone' on 'Window': An OffscreenCanvas could not be transferred because it was detached.
+lienzo repetido: DataCloneError Failed to execute 'structuredClone' on 'Window': OffscreenCanvas at index 1 is a duplicate of an earlier OffscreenCanvas.
+lienzo de pagina: DataCloneError Failed to execute 'structuredClone' on 'Window': HTMLCanvasElement object could not be cloned.
+control: 7,true
+control dos: InvalidStateError Failed to execute 'transferControlToOffscreen' on 'HTMLCanvasElement': Cannot transfer control from a canvas for more than one time.
+control con contexto: InvalidStateError Failed to execute 'transferControlToOffscreen' on 'HTMLCanvasElement': Cannot transfer control from a canvas that has a rendering context.
+control getContext: InvalidStateError Failed to execute 'getContext' on 'HTMLCanvasElement': Cannot get context from a canvas that has transferred its control to offscreen.
+control width: InvalidStateError Failed to set the 'width' property on 'HTMLCanvasElement': Cannot resize canvas after call to transferControlToOffscreen().
+control pinta: 0,255,0,255
+lectura: true,true,{"done":false,"value":{"a":1}},{"done":false,"value":"dos"},{"done":true}
+lectura sin transferir: DataCloneError Failed to execute 'structuredClone' on 'Window': A ReadableStream could not be cloned because it was not transferred.
+escritura sin transferir: DataCloneError Failed to execute 'structuredClone' on 'Window': A WritableStream could not be cloned because it was not transferred.
+paso sin transferir: DataCloneError Failed to execute 'structuredClone' on 'Window': A TransformStream could not be cloned because it was not transferred.
+lectura cerrada con llave: DataCloneError Failed to execute 'structuredClone' on 'Window': A ReadableStream could not be cloned because it was locked
+escritura cerrada con llave: DataCloneError Failed to execute 'structuredClone' on 'Window': A WritableStream could not be cloned because it was locked
+paso cerrado con llave: DataCloneError Failed to execute 'structuredClone' on 'Window': A TransformStream could not be cloned because it was locked
+lectura incopiable: rechaza DataCloneError () => {} could not be cloned. DataCloneError
+lectura error: rechaza RangeError mal
+lectura cancelada: adiós
+escritura: false,{"a":1},2,fin
+escritura abortada: ya
+paso: true,true,true,8
+lectura por ventana: v
+lectura por puerto: p
+transferir {}: DataCloneError Failed to execute 'structuredClone' on 'Window': Value at index 0 does not have a transferable type.
+ventana {}: DataCloneError Failed to execute 'postMessage' on 'Window': Value at index 0 does not have a transferable type.
+puerto {}: DataCloneError Failed to execute 'postMessage' on 'MessagePort': Value at index 0 does not have a transferable type.
+clonar {}: [object Object]
+transferir funcion: DataCloneError Failed to execute 'structuredClone' on 'Window': Value at index 0 does not have a transferable type.
+ventana funcion: DataCloneError Failed to execute 'postMessage' on 'Window': Value at index 0 does not have a transferable type.
+puerto funcion: DataCloneError Failed to execute 'postMessage' on 'MessagePort': Value at index 0 does not have a transferable type.
+clonar funcion: DataCloneError Failed to execute 'structuredClone' on 'Window': () => {} could not be cloned.
+transferir body: DataCloneError Failed to execute 'structuredClone' on 'Window': Value at index 0 does not have a transferable type.
+ventana body: DataCloneError Failed to execute 'postMessage' on 'Window': Value at index 0 does not have a transferable type.
+puerto body: DataCloneError Failed to execute 'postMessage' on 'MessagePort': Value at index 0 does not have a transferable type.
+clonar body: DataCloneError Failed to execute 'structuredClone' on 'Window': HTMLBodyElement object could not be cloned.
+transferir Blob: DataCloneError Failed to execute 'structuredClone' on 'Window': Value at index 0 does not have a transferable type.
+ventana Blob: DataCloneError Failed to execute 'postMessage' on 'Window': Value at index 0 does not have a transferable type.
+puerto Blob: DataCloneError Failed to execute 'postMessage' on 'MessagePort': Value at index 0 does not have a transferable type.
+clonar Blob: [object Blob]
+transferir numero: TypeError Failed to execute 'structuredClone' on 'Window': Failed to read the 'transfer' property from 'StructuredSerializeOptions': Failed to convert value to 'object'.
+ventana numero: TypeError Failed to execute 'postMessage' on 'Window': Failed to convert value to 'object'.
+puerto numero: TypeError Failed to execute 'postMessage' on 'MessagePort': Failed to convert value to 'object'.
+clonar numero: 1
+transferir uint8: DataCloneError Failed to execute 'structuredClone' on 'Window': Value at index 0 does not have a transferable type.
+ventana uint8: DataCloneError Failed to execute 'postMessage' on 'Window': Value at index 0 does not have a transferable type.
+puerto uint8: DataCloneError Failed to execute 'postMessage' on 'MessagePort': Value at index 0 does not have a transferable type.
+clonar uint8: 0
+transferir ImageData: DataCloneError Failed to execute 'structuredClone' on 'Window': Value at index 0 does not have a transferable type.
+ventana ImageData: DataCloneError Failed to execute 'postMessage' on 'Window': Value at index 0 does not have a transferable type.
+puerto ImageData: DataCloneError Failed to execute 'postMessage' on 'MessagePort': Value at index 0 does not have a transferable type.
+clonar ImageData: [object ImageData]
+transferir senal: DataCloneError Failed to execute 'structuredClone' on 'Window': Value at index 0 does not have a transferable type.
+ventana senal: DataCloneError Failed to execute 'postMessage' on 'Window': Value at index 0 does not have a transferable type.
+puerto senal: DataCloneError Failed to execute 'postMessage' on 'MessagePort': Value at index 0 does not have a transferable type.
+clonar senal: DataCloneError Failed to execute 'structuredClone' on 'Window': AbortSignal object could not be cloned.
+buffer suelto: DataCloneError Failed to execute 'structuredClone' on 'Window': ArrayBuffer at index 0 is already detached.
+buffer repetido: DataCloneError Failed to execute 'structuredClone' on 'Window': ArrayBuffer at index 1 is a duplicate of an earlier ArrayBuffer.
+transfer no lista: TypeError Failed to execute 'structuredClone' on 'Window': Failed to read the 'transfer' property from 'StructuredSerializeOptions': The provided value cannot be converted to a sequence.
+puerto repetido: DataCloneError Failed to execute 'structuredClone' on 'Window': Message port at index 1 is a duplicate of an earlier port.
+bateria new: TypeError Failed to construct 'BatteryManager': Illegal constructor
+bateria on: 1
+hoja sin ventana: 2,a { color: red; },true,1,true
+hoja sin ventana inserta: 1
+hoja suelta: null
+hoja parser: 1,print,x,1
+hoja parser svg: 1
+hoja cambia: 1,false
+hoja quita: null
+hoja link sin ventana: null
+hoja plantilla: null
+hoja tipo: null
+hoja disabled: false,true,true
+hoja adopta: 1
+svg style vacio: |||false|1
+svg style pone: <style media="print" title="z" type="text/css">.q{color:rgb(9,9,9)}</style>,true

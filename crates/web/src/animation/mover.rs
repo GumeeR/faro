@@ -26,7 +26,7 @@ impl Mover for Animations {
             return None;
         }
         if is_change {
-            if moment.before.is_none() {
+            if moment.before.is_none() && !self.moved_along.contains(&moment.node) {
                 // Acaba de aparecer: lo que hubiera era de antes de desaparecer.
                 self.forget_rules(&place);
             }

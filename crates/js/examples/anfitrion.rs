@@ -290,6 +290,7 @@ impl NativeData for Dataset {
             delete: Some(|ctx, set, name| with_data(ctx, set, |data| drop(data.remove(&name.to_std_string())))),
             handles: |_| true,
             overrides: true,
+            knows: None,
             enumerable: true,
         };
         Some(&ACCESS)

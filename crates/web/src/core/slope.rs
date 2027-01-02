@@ -238,7 +238,8 @@ impl Core {
             }
             let is_sticky = |id: &BoxId| tree[*id].position() == PositionScheme::Sticky;
             let mut inlines = tree.flow_ancestors(at).take_while(|id| tree[*id].is_fragmented());
-            if tree.is_fixed_to_viewport(at) || is_sticky(&at) || inlines.any(|id| is_sticky(&id)) {
+            let is_held = tree.is_fixed_to_viewport(at) || tree.pull(at).is_some();
+            if is_held || is_sticky(&at) || inlines.any(|id| is_sticky(&id)) {
                 return None;
             }
             at = tree.containing_block(at)?;

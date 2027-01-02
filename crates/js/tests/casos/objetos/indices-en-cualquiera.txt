@@ -1,0 +1,530 @@
+== objeto
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== vacio
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== lista
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 5
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 3000001
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== hueca
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 5
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 3000001
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+5 3:xwec 4:ywec 4 y 3:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== funcion
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 0
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 0
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError 0:xwec 1:ywec -1 TypeError 0:xwec 1:ywec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== flecha
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 0
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 0
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError 0:xwec 1:ywec -1 TypeError 0:xwec 1:ywec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== clase
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 0
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3,y
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 0
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000,y [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError 0:xwec 1:ywec -1 TypeError 0:xwec 1:ywec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== atada
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 0
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 0
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError 0:xwec 1:ywec -1 TypeError 0:xwec 1:ywec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== deRust
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 1
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 1
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError 1:xwec 2:ywec -1 TypeError 1:xwec 2:ywec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== generador
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== mapa
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== fecha
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== error
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== patron
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== texto
+undefined 0:ae 1:be 2:v2wec 3:v3wec 4:v4wec abv2v3v4undefined true false 2
+true false 0:ae 1:be 2:v2wec 3:v3wec 0,1,2,3
+undefined 0:ae 1:be 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 2
+objeto otra 0:ae 1:be 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:ae 1:be 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,1,3,70,3000000 [["0","a"],["1","b"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:ae 1:be 2:v2wec 3:v3wec 4:v4wec
+TypeError TypeError TypeError 0:ae 1:be 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:ae 1:be 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+TypeError TypeError TypeError 0:ae 1:be 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:ae 1:be 2:v2we 3:v3we 4:v4we
+TypeError TypeError TypeError 0:ae 1:be 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:ae 1:be 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+TypeError TypeError TypeError 0:ae 1:be 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:ae 1:be 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:ae 1:be 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:ae 1:be 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:ae 1:be 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError 0:ae 1:be 2:xwec 3:ywec -1 TypeError 0:ae 1:be 2:xwec 3:ywec
+abv2 apropiov2v3 aa 
+== numero
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== promesa
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== bufer
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== vista
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== octetos
+undefined 0:0wec 1:0wec 2:0wec 3:0wec 0000undefinedundefined true false 4
+true false 0:0wec 1:0wec 2:0wec 3:0wec 0,1,2,3
+undefined 0:0wec 1:0wec 2:0wec 3:0wec 4
+TypeError 0 0:0wec 1:0wec 2:0wec 3:0wec
+TypeError 0:0wec 1:0wec 2:0wec 3:0wec true
+0,1,2,3 [["0",0],["1",0],["2",0],["3",0]]
+preventExtensions objeto true false 0:0wec 1:0wec 2:0wec 3:0wec
+undefined undefined TypeError 0:0wec 1:0wec 2:0wec 3:0wec
+preventExtensions objeto true false 0:0wec 1:0wec 2:0wec 3:0wec
+undefined undefined TypeError 0:0wec 1:0wec 2:0wec 3:0wec
+seal TypeError true false 0:0wec 1:0wec 2:0wec 3:0wec
+undefined undefined TypeError 0:0wec 1:0wec 2:0wec 3:0wec
+seal TypeError true false 0:0wec 1:0wec 2:0wec 3:0wec
+undefined undefined TypeError 0:0wec 1:0wec 2:0wec 3:0wec
+freeze TypeError true false 0:0wec 1:0wec 2:0wec 3:0wec
+undefined undefined TypeError 0:0wec 1:0wec 2:0wec 3:0wec
+freeze TypeError true false 0:0wec 1:0wec 2:0wec 3:0wec
+undefined undefined TypeError 0:0wec 1:0wec 2:0wec 3:0wec
+TypeError 0:0wec 1:0wec 2:0wec 3:0wec -1 TypeError 0:0wec 1:0wec 2:0wec 3:0wec
+000 0propio00 suyo0 0:suyowec
+== debil
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== estricto
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 2
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 2
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+4 0:awec 1:bwec 2:xwec 3:ywec 3 y 0:awec 1:bwec 2:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== enlazado
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 3
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 3
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+5 0:awec 1:bwec 2:cwec 3:xwec 4:ywec 4 y 0:awec 1:bwec 2:cwec 3:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== hija
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false undefined
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec undefined
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+2 0:xwec 1:ywec 1 y 0:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+== lejana
+undefined 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec v0v1v2v3v4undefined true false 5
+true true 0:v0wec 2:v2wec 3:v3wec 0,2,3
+undefined 0:v0wec 2:v2wec 3:v3wec 70:cercawec 3000000:lejoswec 3000001
+objeto otra 0:v0wec 2:otrawc 3:v3wec 70:cercawec 3000000:lejoswec
+objeto 0:v0wec 2:otrawc 3:v3wec 7:get truec 70:cercawec 3000000:lejoswec true
+0,3,70,3000000 [["0","v0"],["3","v3"],["70","cerca"]]
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec
+preventExtensions objeto false false 0:v0wec 1:v1wec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+undefined TypeError undefined 0:nuevowec 2:v2wec 3:v3wec 4:v4wec 2000000:lejoswec
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we
+seal objeto true false 0:v0we 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+undefined TypeError TypeError 0:nuevowe 1:v1we 2:v2we 3:v3we 4:v4we 2000000:lejoswe
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e
+freeze objeto true true 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+TypeError TypeError TypeError 0:v0e 1:v1e 2:v2e 3:v3e 4:v4e 2000000:lejose
+4 2:xwec 3:ywec 3 y 2:xwec
+v0v1v2 v0propiov2v3 suyov0 0:suyowec
+51 8 50 undefined true
+51 8 50 undefined true
+51 8 50 undefined true
+80 80 0:80wec 1:80wec {"a":81,"b":81}
+9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined abundefined 9997undefined 9997undefined 9997undefined 9997undefined 99970 9997undefined 9997undefined 9997undefined 9997undefined 9997undefined

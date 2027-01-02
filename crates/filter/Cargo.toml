@@ -1,0 +1,18 @@
+[package]
+name = "faro-filter"
+description = "El bloqueador de anuncios y rastreadores: la lista, las reglas y los suplentes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+faro-url.workspace = true
+faro-http.workspace = true
+
+[dev-dependencies]
+faro-js.workspace = true
+
+[lints]
+workspace = true

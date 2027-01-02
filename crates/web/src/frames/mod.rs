@@ -9,11 +9,14 @@
 //! una tarea de su [`World`] o en [`Tree::landed`]— y se atiende al volver a [`Tree::advance`].
 
 mod input;
+mod model;
 mod open;
 mod paint;
 mod policy;
 mod shift;
+mod stage;
 mod trips;
+mod upkeep;
 mod wheel;
 mod worker;
 
@@ -40,9 +43,10 @@ use crate::network::{Arrival, Network};
 use crate::page::Options;
 use crate::workers::{Handle, Inside, Mail};
 pub(crate) use open::{Fresh, How, open};
-pub(crate) use policy::{Sandbox, may_open};
+pub(crate) use policy::{Filling, Sandbox, may_open};
 pub(crate) use shift::Shift;
 pub(crate) use trips::Request;
+use upkeep::Upkeep;
 pub(crate) use worker::WorkerSetup;
 
 /// Hasta qué profundidad puede haber marcos dentro de marcos.
@@ -90,6 +94,8 @@ pub(crate) type Ending = Box<dyn FnOnce(&mut Context)>;
 /// Un montón de JavaScript, con todos los documentos de un origen.
 pub(crate) struct Agent {
     pub origin: Origin,
+    /// De dónde se copian los mundos de sus marcos.
+    models: RefCell<model::Models>,
     ctx: RefCell<Context>,
     pub pulse: Rc<Pulse>,
     /// Todavía no ha tenido ningún documento.
@@ -112,6 +118,8 @@ pub(crate) struct Place {
     pub agent: Weak<Agent>,
     pub origin: Origin,
     pub sandbox: Sandbox,
+    /// Si puede ponerse a pantalla completa.
+    pub filling: Filling,
     /// La hora de la pestaña a la que se abrió: la suya empieza a contar ahí.
     pub opened: Duration,
     /// Se ejecutan sus guiones.
@@ -153,6 +161,9 @@ pub(crate) struct Frame {
     picture: RefCell<Option<paint::Shot>>,
     /// Lo cerca que estaba de lo que se ve la última vez que se dibujó el documento que lo contiene. Mientras no se sepa, cerca.
     reach: Cell<Reach>,
+    /// Cuántos elementos de su documento hay a pantalla completa, y si su `<iframe>` lo está porque lo ha pedido él, y no algo de dentro.
+    pub filled: Cell<u32>,
+    pub is_asked: Cell<bool>,
 }
 
 /// Un paso del historial: de qué marco es, y si cambia de documento.
@@ -174,6 +185,8 @@ pub(crate) struct Tree {
     pub refresh: Cell<Option<(Duration, Duration)>>,
     /// Lo que puede trabajar la página antes de que toque dibujarla.
     pub shift: Shift,
+    /// Cuándo se suelta lo que ya no se usa.
+    pub upkeep: Upkeep,
     sender: Sender<(u64, Arrival)>,
     receiver: Receiver<(u64, Arrival)>,
     /// Los documentos que se han pedido, por el número con el que llegarán.
@@ -209,6 +222,10 @@ pub(crate) struct Tree {
     /// De quién es la rueda en el gesto de ahora.
     claim: RefCell<wheel::Claim>,
     activated: Cell<Option<Duration>>,
+    /// Lo último que ha hecho la persona ya se ha gastado en algo.
+    is_spent: Cell<bool>,
+    /// La pantalla completa.
+    stage: stage::Stage,
     /// Cambia cada vez que alguien guarda algo en `localStorage` o en `sessionStorage`.
     pub storage_version: Cell<u32>,
     vault: OnceCell<Arc<Vault>>,
@@ -251,6 +268,7 @@ impl Tree {
             now: Cell::default(),
             refresh: Cell::default(),
             shift: Shift::default(),
+            upkeep: Upkeep::default(),
             sender,
             receiver,
             trips: RefCell::default(),
@@ -273,6 +291,8 @@ impl Tree {
             held: Cell::new(None),
             claim: RefCell::default(),
             activated: Cell::new(None),
+            is_spent: Cell::new(false),
+            stage: stage::Stage::default(),
             storage_version: Cell::new(0),
             vault: OnceCell::new(),
             is_hidden: Cell::new(false),
@@ -307,7 +327,9 @@ impl Tree {
     pub fn start(self: &Rc<Tree>, fresh: Fresh) {
         let agent = self.agent(&fresh.origin);
         let mut ctx = agent.ctx.borrow_mut();
+        ctx.note_memory();
         open(self, &mut ctx, &agent, &self.top(), fresh);
+        ctx.note_memory();
     }
 
     /// Se despide de todos los documentos: la pestaña se va.
@@ -341,6 +363,11 @@ impl Tree {
 
     /// Han cambiado las medidas de la ventana, su escala o los colores que prefiere la persona.
     pub fn update_device(&self) {
+        self.tell_device("resized");
+    }
+
+    /// Cambia el medio en el que se ven los documentos, y se lo cuenta.
+    fn tell_device(&self, news: &'static str) {
         let options = self.options.borrow().clone();
         for frame in self.all() {
             let Some(living) = frame.living.borrow().clone() else { continue };
@@ -350,16 +377,24 @@ impl Tree {
                 device.viewport = frame.size.get();
             }
             living.world.core.borrow_mut().set_device(device);
-            living.world.queue(|ctx| js::world(ctx).hook(ctx, "resized", &[]).map(drop));
+            living.world.queue(move |ctx| js::world(ctx).hook(ctx, news, &[]).map(drop));
         }
+    }
+
+    /// La ventana ocupa ahora toda la pantalla, o ya no. Su tamaño se dice aparte.
+    pub fn update_display(&self) {
+        self.tell_device("preferred");
     }
 
     /// La pestaña ha dejado de verse o ha vuelto a verse.
     pub fn set_hidden(&self, is_hidden: bool) {
+        if is_hidden != self.is_hidden.get() {
+            self.upkeep.hide(is_hidden);
+        }
         self.is_hidden.set(is_hidden);
         for living in self.all().iter().filter_map(|frame| frame.living.borrow().clone()) {
             if living.world.is_hidden.replace(is_hidden) != is_hidden {
-                living.world.core.borrow().hide_players(is_hidden);
+                living.world.core.borrow_mut().set_hidden(is_hidden);
                 living.world.queue(|ctx| js::world(ctx).hook(ctx, "shown", &[]).map(drop));
             }
         }
@@ -397,6 +432,8 @@ impl Tree {
             visit: Cell::new(0),
             picture: RefCell::default(),
             reach: Cell::new(Reach::Near),
+            filled: Cell::new(0),
+            is_asked: Cell::new(false),
         });
         if let Some(parent) = parent {
             parent.children.borrow_mut().push(frame.clone());
@@ -436,7 +473,10 @@ impl Tree {
     /// Hace algo en el mundo de un documento. `None` si su montón está ocupado: solo pasa si se llama desde dentro de él.
     pub fn enter<T>(&self, living: &Living, work: impl FnOnce(&mut Context, &Rc<World>) -> T) -> Option<T> {
         let mut ctx = living.agent.ctx.try_borrow_mut().ok()?;
-        Some(ctx.in_realm(&living.realm, |ctx| work(ctx, &living.world)))
+        ctx.note_memory();
+        let out = ctx.in_realm(&living.realm, |ctx| work(ctx, &living.world));
+        ctx.note_memory();
+        Some(out)
     }
 
     /// El montón de los documentos de un origen.
@@ -446,11 +486,15 @@ impl Tree {
         if let Some(agent) = agents.iter().filter_map(Weak::upgrade).find(|agent| agent.origin == *origin) {
             return agent;
         }
-        let mut ctx = Context::with_host(Rc::new(js::WebHost));
+        let languages = self.options.borrow().languages.clone();
+        let mut ctx = Context::with_host(Rc::new(js::WebHost(languages)));
         ctx.set_stack_size(self.limits.0);
         ctx.set_memory_limit(self.limits.1);
+        // Un `Worker` puede no devolver nunca el control, y a nadie le molesta que se pare.
+        ctx.leave_sweeping_to_host(self.inside.is_none());
         let agent = Rc::new(Agent {
             origin: origin.clone(),
+            models: RefCell::default(),
             ctx: RefCell::new(ctx),
             pulse: Rc::default(),
             is_new: Cell::new(true),
@@ -496,6 +540,7 @@ impl Tree {
         frame.lazy.take();
         frame.picture.take();
         frame.reach.set(Reach::Near);
+        self.clear_stage(frame);
         self.hub.forget(self, frame.id);
         let living = frame.living.take();
         self.farewells.borrow_mut().extend(living);
@@ -518,12 +563,17 @@ impl Tree {
             self.stride();
             self.land();
             self.advance_frames();
+            self.tend_stage();
             if self.landed.borrow().is_empty() || self.shift.is_cut() {
                 break;
             }
         }
         self.say_goodbye();
         self.shift.end();
+        // Una pestaña lo pide después de dibujar. Un `Worker` no dibuja.
+        if self.inside.is_some() {
+            self.keep_up(self.now.get(), &|| false);
+        }
     }
 
     /// Lo que falta para que toque dibujar. Un `Worker` no dibuja nunca, y una página que no se ve, tampoco: se la atiende de tarde en tarde, y a trozos
@@ -580,6 +630,15 @@ impl Tree {
         });
     }
 
+    /// Cuántos nodos hay en todos los documentos, y cuántos objetos en todos los montones.
+    pub fn counts(&self) -> (usize, usize) {
+        let living = self.all().into_iter().filter_map(|frame| frame.living.borrow().clone());
+        let nodes = living.map(|living| living.world.read(faro_dom::Document::len)).sum();
+        let agents = self.agents.borrow();
+        let agents = agents.iter().filter_map(Weak::upgrade);
+        (nodes, agents.filter_map(|agent| Some(agent.ctx.try_borrow().ok()?.live_objects())).sum())
+    }
+
     /// Hace lo que un documento tiene pendiente. De cada clase de cosa, al menos una, aunque ya no quede tiempo: así ninguna deja a otra sin turno.
     fn work(self: &Rc<Tree>, frame: &Rc<Frame>) {
         self.attend(frame, |ctx, world, now| {
@@ -612,6 +671,7 @@ impl Tree {
             }
             // Al colocar las cajas se descubre qué más hace falta: imágenes de fondo, fuentes…
             world.core.borrow_mut().update_layout();
+            self.close_hollows(frame, world, now);
             if is_frame {
                 js::get_ready(ctx);
             }
@@ -625,6 +685,27 @@ impl Tree {
         }
     }
 
+    /// Quita de la vista los huecos de los anuncios que no han salido, si toca mirarlo.
+    fn close_hollows(&self, frame: &Rc<Frame>, world: &World, now: Duration) {
+        if world.core.borrow().next_hollows().is_none_or(|at| at > now) {
+            return;
+        }
+        let is_blank = |child: &&Rc<Frame>| {
+            let living = child.living.borrow().clone();
+            living.is_some_and(|living| {
+                let core = living.world.core.borrow();
+                core.has_stopped() && core.is_blank()
+            })
+        };
+        let blank = frame.children.borrow().iter().filter(is_blank).filter_map(|child| child.owner.get()).collect();
+        world.core.borrow_mut().close_hollows(now, &blank);
+        // A quien lo enmarca le puede haber quedado un hueco con este marco dentro.
+        let outer = self.parent(frame).and_then(|outer| outer.living.borrow().clone());
+        if let (Some(outer), Some(owner)) = (outer, frame.owner.get()) {
+            outer.world.core.borrow_mut().note_stopped_frame(owner);
+        }
+    }
+
     /// Cuenta a los documentos que se han cerrado que ya no están.
     fn say_goodbye(&self) {
         for living in self.farewells.take() {
@@ -634,7 +715,8 @@ impl Tree {
 
     /// Cuándo hay que volver a llamar a [`advance`](Self::advance) aunque no llegue nada.
     pub fn next_wakeup(&self) -> Option<Duration> {
-        self.next_task().into_iter().chain(self.next_image()).min()
+        let upkeep = self.upkeep.next().filter(|_| self.inside.is_some());
+        self.next_task().into_iter().chain(self.next_image()).chain(upkeep).min()
     }
 
     /// Cuándo cambia de fotograma alguna imagen. Las que no se ven no hace falta que se muevan.
@@ -654,6 +736,7 @@ impl Tree {
             || !self.landed.borrow().is_empty()
             || !self.farewells.borrow().is_empty()
             || self.strides.get() != 0
+            || self.stage.is_due()
         {
             return Some(self.now.get());
         }
@@ -664,7 +747,8 @@ impl Tree {
             let is_due = world.has_tasks() || world.live.has_news() || world.core.borrow().sheets.has_news();
             let is_due = is_due || world.core.borrow().has_font_news() || world.core.borrow().has_media_news();
             let task = is_due.then(|| world.now.get());
-            let next = [world.next_timer(), frame, task].into_iter().flatten().min();
+            let hollows = world.core.borrow().next_hollows();
+            let next = [world.next_timer(), frame, task, hollows].into_iter().flatten().min();
             next.map(|at| at + world.place.opened)
         };
         self.all().iter().filter_map(next).min()
@@ -689,11 +773,19 @@ impl Tree {
     /// La persona acaba de hacer algo.
     fn note_activation(&self) {
         self.activated.set(Some(self.now.get()));
+        self.is_spent.set(false);
     }
 
     /// Hace poco que la persona ha hecho algo.
     pub fn is_activated(&self) -> bool {
-        self.activated.get().is_some_and(|at| self.now.get().saturating_sub(at) <= ACTIVATION)
+        !self.is_spent.get() && self.activated.get().is_some_and(|at| self.now.get().saturating_sub(at) <= ACTIVATION)
+    }
+
+    /// Lo mismo, para algo que solo se puede hacer una vez por gesto: con el mismo no se puede después abrir otra pestaña.
+    pub fn spend_activation(&self) -> bool {
+        let is_activated = self.is_activated();
+        self.is_spent.set(self.is_spent.get() || is_activated);
+        is_activated
     }
 
     /// La persona ha hecho algo en esta página, aunque haga mucho.

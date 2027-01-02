@@ -40,6 +40,24 @@ impl Compiler<'_> {
         let receiver = self.callee(callee, func)?;
         let span = if spreads_early(args) { SPREAD_CALL } else { self.cited_callee(callee, e) };
         let blame = Blame { span, ..self.blame(e) };
+        if !is_direct_eval(callee) {
+            if let Some(list) = self.forwarded_list(callee, args) {
+                let first = self.alloc_many(2)?;
+                if let Element::Expr(this) = &args[0] {
+                    self.expr(this, first)?;
+                }
+                self.emit_for(Op::CallForward { dst, func, list }, blame);
+                return Ok(());
+            }
+            if let Some((Element::Spread(last), fixed)) = args.split_last()
+                && fixed.iter().all(|arg| matches!(arg, Element::Expr(_)))
+            {
+                self.set_receiver(receiver, func);
+                let op = self.spread_last(fixed, last, func, dst, blame.at)?;
+                self.emit_for(op, blame);
+                return Ok(());
+            }
+        }
         let count = self.args(args, func + 2, blame.at)?;
         let op = match count {
             Args::Registers(argc) if is_direct_eval(callee) => {
@@ -55,6 +73,33 @@ impl Compiler<'_> {
         };
         self.emit_for(op, blame);
         Ok(())
+    }
+
+    /// La variable de `f.apply(x, arguments)` o `f.apply(x, resto)`, si es la de esta función y está en un registro.
+    fn forwarded_list(&self, callee: &Expr, args: &[Element]) -> Option<Reg> {
+        let ExprKind::Member(_, name) = &callee.kind else { return None };
+        let [Element::Expr(_), Element::Expr(Expr { kind: ExprKind::Ident(list), .. })] = args else { return None };
+        match self.lookup(list) {
+            Target::Register { reg, check: false, .. } if self.argument_lists.contains(&reg) => {
+                (**name == *"apply").then_some(reg)
+            }
+            _ => None,
+        }
+    }
+
+    /// Prepara `f(a, b, ...last)`: los argumentos sueltos van en sus registros y la lista detrás, sin juntarlos antes en un array.
+    fn spread_last(&mut self, fixed: &[Element], last: &Expr, func: Reg, dst: Reg, call: u32) -> Result<Op> {
+        let argc = u16::try_from(fixed.len()).map_err(|_| CompileError::TooLarge)?;
+        let list = self.alloc_many(fixed.len() + 1)? + argc;
+        self.skip_start();
+        for (dst, arg) in (func + 2..).zip(fixed) {
+            if let Element::Expr(e) = arg {
+                self.expr(e, dst)?;
+            }
+        }
+        let src = self.operand(last)?;
+        self.emit_for(Op::SpreadLast { dst: list, src }, Blame { at: call, span: last.span });
+        Ok(Op::CallSpread { dst, func, argc })
     }
 
     fn set_receiver(&mut self, receiver: Receiver, func: Reg) {

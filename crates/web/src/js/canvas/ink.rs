@@ -173,7 +173,7 @@ pub(super) fn parse_color(ctx: &mut Context, context: &Context2D, value: &Value)
     let mut core = world.core.borrow_mut();
     // Solo hace falta el estilo del lienzo para `currentcolor`, y calcularlo no es gratis.
     let parent = if text.to_ascii_lowercase().contains("currentcolor") {
-        context.style(&mut core)
+        context.style(&world, &mut core)
     } else {
         Arc::new(ComputedStyle::initial().clone())
     };

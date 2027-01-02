@@ -1,0 +1,109 @@
+— splitText
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:2
+div#caja:2 → div#caja:3
+div#caja:3 → div#caja:4
+"abcd":0 → "ab":0
+"abcd":1 → "ab":1
+"abcd":2 → "ab":2
+"abcd":3 → "cd":1
+"abcd":4 → "cd":2
+"z":0 → "z":0
+"z":1 → "z":1
+de 1 a 3 → "ab":1.."cd":1
+— splitText al principio y al final
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:2
+"ab":0 → "":0
+"ab":1 → "ab":1
+"ab":2 → "ab":2
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:3
+"ab":0 → "":0
+"ab":1 → "ab":1
+"ab":2 → "ab":2
+— splitText de un texto suelto
+"abcd":0 → "ab":0
+"abcd":1 → "ab":1
+"abcd":2 → "ab":2
+"abcd":3 → "ab":2
+"abcd":4 → "ab":2
+— normalize
+div#caja:0 → div#caja:0
+div#caja:1 → "abcdef":2
+div#caja:2 → "abcdef":4
+div#caja:3 → div#caja:1
+div#caja:4 → div#caja:2
+div#caja:5 → "ghij":2
+div#caja:6 → div#caja:3
+"ab":0 → "abcdef":0
+"ab":1 → "abcdef":1
+"ab":2 → "abcdef":2
+"cd":0 → "abcdef":2
+"cd":1 → "abcdef":3
+"cd":2 → "abcdef":4
+"ef":0 → "abcdef":4
+"ef":1 → "abcdef":5
+"ef":2 → "abcdef":6
+"gh":0 → "ghij":0
+"gh":1 → "ghij":1
+"gh":2 → "ghij":2
+"ij":0 → "ghij":2
+"ij":1 → "ghij":3
+"ij":2 → "ghij":4
+a caballo → "abcdef":3.."ghij":3
+— normalize con textos vacíos
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:0
+div#caja:2 → "abcd":2
+div#caja:3 → "abcd":2
+div#caja:4 → div#caja:1
+div#caja:5 → div#caja:1
+div#caja:6 → div#caja:2
+div#caja:7 → div#caja:2
+div#caja:8 → div#caja:3
+div#caja:9 → div#caja:3
+"":0 → div#caja:0
+"ab":0 → "abcd":0
+"ab":1 → "abcd":1
+"ab":2 → "abcd":2
+"":0 → "abcd":2
+"cd":0 → "abcd":2
+"cd":1 → "abcd":3
+"cd":2 → "abcd":4
+"":0 → div#caja:1
+"":0 → div#caja:2
+"":0 → div#caja:3
+— normalize desde arriba
+div#caja:0 → div#caja:0
+div#caja:1 → "ab":1
+div#caja:2 → div#caja:1
+div#caja:3 → div#caja:2
+i:0 → i:0
+i:1 → "cde":1
+i:2 → "cde":2
+i:3 → i:1
+"c":0 → "cde":0
+"c":1 → "cde":1
+"d":0 → "cde":1
+"d":1 → "cde":2
+"e":0 → "cde":2
+"e":1 → "cde":3
+— insertNode en un texto
+"uno":3..i:2 " dos":2
+— deleteContents entre elementos
+div#caja:1 <i>u</i><s>es</s>
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+div#caja:2 → div#caja:1
+div#caja:3 → div#caja:2
+b:0 → div#caja:1
+b:1 → div#caja:1
+— extractContents de hijos sueltos
+div#caja:1 div#caja:2 14 23
+— extractContents con principio y final partidos
+div#caja:1 <i>un</i><s>res</s> <i>o</i>medio<b>dos</b>fin<s>t</s>
+— surroundContents
+div#caja:1..div#caja:2 uno <b>dos</b> tres
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:3

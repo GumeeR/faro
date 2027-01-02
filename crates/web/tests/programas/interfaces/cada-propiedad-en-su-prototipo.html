@@ -1,0 +1,68 @@
+<!DOCTYPE html><meta charset=utf-8><title>Las propiedades de cada interfaz están en su prototipo</title><script src="../registro.js"></script>
+<body><style id=st media=print>p { color: red } @media print { p { top: 0 } } @keyframes k { from { top: 0 } } @page { margin: 1px }</style><div id=d>hola</div><video id=v></video><canvas id=c></canvas><iframe id=marco></iframe>
+<script>
+const intenta = (f) => { try { const v = f(); return typeof v === 'object' && v ? 'objeto' : String(v); } catch (e) { return e.name + (e.name === 'TypeError' && e.message === 'Illegal invocation' ? ' de llamada' : ''); } };
+// De cada propiedad: en qué prototipo está, qué es y qué pasa si se lee con otro objeto.
+const donde = (o, k) => {
+  if (Object.hasOwn(o, k)) return 'propia';
+  for (let p = Object.getPrototypeOf(o); p; p = Object.getPrototypeOf(p)) {
+    const x = Object.getOwnPropertyDescriptor(p, k); if (!x) continue;
+    const que = x.get ? (x.set ? 'get+set' : 'get') + ' ' + intenta(() => x.get.call({})) + ' ' + intenta(() => p[k]) : typeof x.value === 'function' ? 'función' : 'valor';
+    return `${p[Symbol.toStringTag]} ${que}${x.enumerable ? ' e' : ''}${x.configurable ? ' c' : ''}${x.writable ? ' w' : ''}`;
+  }
+  return 'no está';
+};
+const mira = (nombre, o, names) => prueba(nombre, () => { log(Object.prototype.toString.call(o), Object.getOwnPropertyNames(o).filter((k) => k !== 'stack').join()); for (const k of names.split(' ')) log(k, donde(o, k)); });
+mira('navigator', navigator, 'userAgent appName appCodeName appVersion product productSub vendor platform language languages onLine cookieEnabled doNotTrack hardwareConcurrency maxTouchPoints webdriver pdfViewerEnabled plugins mimeTypes permissions userActivation geolocation sendBeacon javaEnabled vibrate getGamepads mediaSession');
+mira('screen', screen, 'width height availWidth availHeight availLeft availTop colorDepth pixelDepth orientation');
+mira('orientación', screen.orientation, 'type angle onchange lock unlock addEventListener');
+mira('historial', history, 'length state scrollRestoration back forward go pushState replaceState');
+mira('almacén', localStorage, 'length getItem setItem removeItem key clear');
+mira('petición', new XMLHttpRequest(), 'timeout withCredentials responseType readyState status statusText responseURL response responseText responseXML upload onreadystatechange onload open send abort');
+mira('lector', new FileReader(), 'readyState result error onload readAsText abort');
+mira('canal', new MessageChannel(), 'port1 port2');
+mira('punto', new DOMPoint(1, 2), 'x y z w toJSON'); mira('cuadrilátero', new DOMQuad(), 'p1 p2 p3 p4 getBounds toJSON'); mira('rectángulo', new DOMRect(), 'x y width height top right bottom left');
+mira('excepción', new DOMException('a', 'b'), 'name message code ABORT_ERR');
+mira('tiempos', performance, 'timing navigation timeOrigin now mark'); mira('tiempos de la carga', performance.timing, 'navigationStart responseStart domLoading loadEventEnd toJSON');
+mira('hoja', st.sheet, 'type href ownerNode parentStyleSheet title media disabled ownerRule cssRules rules insertRule deleteRule replaceSync');
+mira('regla de estilo', st.sheet.cssRules[0], 'selectorText style cssRules insertRule type cssText parentRule parentStyleSheet'); mira('regla de medio', st.sheet.cssRules[1], 'media conditionText cssRules insertRule type cssText');
+mira('regla de fotogramas', st.sheet.cssRules[2], 'cssRules length appendRule findRule deleteRule type'); mira('fotograma', st.sheet.cssRules[2][0], 'style cssText');
+mira('recorrido', document.createTreeWalker(document), 'root whatToShow filter currentNode nextNode parentNode'); mira('recorrido plano', document.createNodeIterator(document), 'root whatToShow filter referenceNode pointerBeforeReferenceNode nextNode');
+mira('rango', document.createRange(), 'startContainer startOffset endContainer endOffset collapsed commonAncestorContainer setStart'); mira('rango fijo', new StaticRange({ startContainer: d, startOffset: 0, endContainer: d, endOffset: 1 }), 'startContainer startOffset endContainer endOffset collapsed');
+const t = v.addTextTrack('captions', 'a', 'es'), linea = new VTTCue(0, 1, 'x'); t.addCue(linea);
+mira('pista', t, 'kind label language id mode cues activeCues addCue removeCue'); mira('línea', linea, 'id startTime endTime pauseOnExit track vertical snapToLines line position size align text getCueAsHTML');
+mira('lo que se copia', new DataTransfer(), 'dropEffect effectAllowed types files getData setData'); mira('lo que suena', new MediaMetadata({ title: 'x' }), 'title artist album artwork');
+mira('medidas de un texto', c.getContext('2d').measureText('a'), 'width actualBoundingBoxLeft'); mira('política', trustedTypes.createPolicy('x', {}), 'name createHTML');
+prueba('puntos de una imagen', () => { const x = Object.getOwnPropertyDescriptor(ImageData.prototype, 'data'); log(x ? x.enumerable : 'propia', donde(new ImageData(1, 1), 'width')); });
+const acaba = registro.espera();
+(async () => {
+  const de = (f) => new Promise((ok) => f(ok)), lista = [];
+  lista.push(await de((ok) => new IntersectionObserver((l) => ok([l[0], 'time rootBounds boundingClientRect intersectionRect isIntersecting intersectionRatio target'])).observe(d)));
+  lista.push(await de((ok) => new ResizeObserver((l) => ok([l[0], 'target contentRect contentBoxSize borderBoxSize'])).observe(d)));
+  lista.push(await de((ok) => { new MutationObserver((l) => ok([l[0], 'type target addedNodes removedNodes previousSibling nextSibling attributeName oldValue'])).observe(d, { attributes: true }); d.title = 'x'; }));
+  for (const [o, names] of lista) mira('lo que dan los que miran', o, names);
+  acaba();
+})();
+prueba('lo que hacen las páginas', () => {
+  log(typeof Object.getOwnPropertyDescriptor(Navigator.prototype, 'languages').get.call(navigator), ['open', 'timeout', 'withCredentials', 'responseType', 'upload', 'onload', 'ontimeout'].map((k) => k in XMLHttpRequest.prototype).join());
+  Object.defineProperty(Navigator.prototype, 'language', { get: () => 'xx', configurable: true }); log(navigator.language);
+  Object.defineProperty(navigator, 'platform', { value: 'mío', configurable: true }); log(navigator.platform); delete navigator.platform; log(navigator.platform !== 'mío');
+  navigator.onLine = 5; log(navigator.onLine); log(intenta(() => { 'use strict'; navigator.onLine = 5; }), intenta(() => { 'use strict'; screen.width = 5; }));
+  const de = (nombre, k) => Object.getOwnPropertyDescriptor(marco.contentWindow[nombre].prototype, k).get; log(typeof de('Navigator', 'languages').call(navigator), de('XMLHttpRequest', 'timeout').call(new XMLHttpRequest()), de('DOMPoint', 'x').call(new DOMPoint(3)), typeof de('Screen', 'width').call(screen));
+  log(Object.keys(navigator).length, Object.keys(screen).length, Object.keys(new DOMPoint()).length, JSON.stringify(new DOMPoint(1, 2)), JSON.stringify(screen.orientation)); const all = []; for (const k in screen) all.push(k); log(all.includes('width'), all.includes('addEventListener'));
+});
+prueba('lo que se puede escribir', () => {
+  const x = new XMLHttpRequest(); x.timeout = '12'; x.withCredentials = 1; x.responseType = 'json'; log(x.timeout, x.withCredentials, x.responseType); x.responseType = 'nada'; log(x.responseType, intenta(() => x.responseText)); x.responseType = '';
+  history.scrollRestoration = 'manual'; log(history.scrollRestoration); history.scrollRestoration = 'otra'; log(history.scrollRestoration); history.scrollRestoration = 'auto';
+  const w = document.createTreeWalker(document.body); w.currentNode = d; log(w.currentNode.id, intenta(() => { w.currentNode = 1; }));
+  const l = new VTTCue(0, 1, 'x'); l.vertical = 'nada'; log(l.vertical === ''); l.vertical = 'rl'; l.align = 'start'; l.size = 20; l.line = 3; l.id = 7; log(l.vertical, l.align, l.size, l.line, l.id === '7', intenta(() => { l.size = 200; }));
+  const m = new MediaMetadata({ title: 1 }); m.title = 2; log(m.title === '2', intenta(() => { navigator.mediaSession.metadata = {}; })); navigator.mediaSession.metadata = m; log(navigator.mediaSession.metadata === m); navigator.mediaSession.metadata = null;
+  const t = new DataTransfer(); t.setData('Text', 'a'); t.setData('text/HTML', 'b'); log(t.types.join(), t.getData('text/plain'), t.getData('TEXT/html')); t.dropEffect = 'nada'; log(t.dropEffect); t.clearData(); log(t.types.length);
+  const media = st.sheet.media; st.sheet.media = 'screen, print'; log(media.length, media === st.sheet.media); media.deleteMedium('screen'); log(media.mediaText, media[0], media.length, intenta(() => media.deleteMedium('tv'))); media.appendMedium('tv'); log([...media].join()); st.media = 'all'; log(media.mediaText);
+});
+prueba('copias', () => {
+  const q = structuredClone(DOMQuad.fromRect({ width: 2, height: 3 })); log(q instanceof DOMQuad, q.p3.x, q.p3.y, q.p3 instanceof DOMPoint);
+  const i = document.createElement('input'); i.type = 'file'; const f = structuredClone(i.files); log(f instanceof FileList, f.length);
+  for (const o of [navigator, d.getClientRects(), st.sheet, st.sheet.cssRules, localStorage]) log(intenta(() => structuredClone(o)));
+});
+</script>

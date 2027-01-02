@@ -1,0 +1,44 @@
+— quién se ve
+uno FORM/uno/dos true, dos nada false, foto IMG/foto/fotoid true, fotoid IMG/foto/fotoid true, soloid nada false, marco [object Window] true, marcoid nada false, emb EMBED/emb/embid true, embid nada false, obj OBJECT/objn/obj true, objn OBJECT/objn/obj true, rep [object HTMLCollection] true, divn nada false, divi nada false, enlace nada false, fuera OBJECT/fueran/fuera true, fueran OBJECT/fueran/fuera true, dentro OBJECT//dentro true, conotro OBJECT//conotro true,  nada false, 7 FORM/7/ true, nadie nada false
+true true 7 2 true true true
+— tapan lo del documento
+FORM/cookie/ string
+FORM/getElementById/ object
+function
+FORM/body/
+BODY// FORM/otra/
+— como propiedad
+true false 7,location,uno,fotoid,foto,marco,emb,obj,objn,rep,cookie,fuera,fueran,dentro,conotro 7,location,uno,fotoid,foto,marco,emb,obj,objn,rep,cookie,fuera,fueran,dentro,conotro
+FORM/uno/dos true true true
+false
+— escribir y borrar
+FORM/uno/dos
+FORM/uno/dos
+IMG/foto/fotoid
+true nada
+3 true
+FORM/mia/
+undefined
+undefined
+— sigue a la página
+["nada", "FORM/nueva/", "nada", "FORM/nueva/", "nada", "FORM/nueva/", "nada", "FORM/nueva/", "nada", "FORM/nueva/", "nada", "FORM/nueva/"]
+nada
+IMG/x/nueva
+nada
+IMG/x/nueva
+nada
+OBJECT//nueva
+OBJECT//nueva
+OBJECT//nueva
+nada
+FORM/nueva/
+nada
+FORM/nueva/
+nada
+— otros documentos
+nada nada nada false
+XMLDocument nada
+nada
+FORM/z/ z nada
+— desde un atributo
+dos

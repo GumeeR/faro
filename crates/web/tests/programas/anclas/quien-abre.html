@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclas.js"></script>
+<body>
+<script>
+// El ancla de un `popover` es lo que lo ha abierto, y la de un pseudoelemento, su elemento.
+const boton = (mas = '', id = 'b', sitio = 'left: 100px; top: 80px') => `<button id=${id} style="position: absolute; ${sitio}; width: 40px; height: 20px; padding: 0; border: 0" ${mas}></button>`;
+const aviso = (mas = 'position-area: bottom right') => `<div id=p popover class=t style="position-anchor: normal; ${mas}"></div>`;
+const abierto = async (nombre) => { await fotograma(); log(nombre + ':', $('p').matches(':popover-open'), caja($('p'))); };
+prueba('según cómo se abre', async () => {
+  pon(boton('popovertarget=p') + aviso()); $('b').click(); await abierto('popovertarget');
+  $('b').click(); await abierto('otra vez');
+  pon(aviso() + boton('popovertarget=p')); $('b').click(); await abierto('el botón va detrás');
+  pon(boton('commandfor=p command=show-popover') + aviso()); $('b').click(); await abierto('commandfor');
+  $('b').command = 'toggle-popover'; $('b').click(); await abierto('y lo cierra');
+  pon(boton() + aviso()); $('p').showPopover({ source: $('b') }); await abierto('showPopover con source');
+  pon(boton() + aviso()); $('p').togglePopover({ source: $('b') }); await abierto('togglePopover con source');
+  pon(boton() + aviso()); $('p').showPopover(); await abierto('showPopover sin nada');
+  pon(boton('popovertarget=p') + aviso()); $('p').showPopover(); await abierto('sin usar su botón');
+  pon(`<div id=p2></div>` + boton('popovertarget=p') + aviso()); $('b').click(); await abierto('primero con botón');
+  $('p').hidePopover(); $('p').showPopover(); await abierto('después sin él');
+});
+prueba('qué dice position-anchor', async () => {
+  for (const como of ['normal', 'auto', 'none', '--a', '--otro']) {
+    pon(boton() + `<div class=a style="left: 200px; top: 30px"></div>` + aviso(`position-anchor: ${como}; position-area: bottom right`));
+    $('p').showPopover({ source: $('b') }); await abierto(como + ' con casilla');
+    pon(boton() + `<div class=a style="left: 200px; top: 30px"></div>` + aviso(`position-anchor: ${como}; left: anchor(right, 7px); top: anchor(bottom, 9px)`));
+    $('p').showPopover({ source: $('b') }); await abierto(como + ' con anchor()');
+    pon(boton() + aviso(`position-anchor: ${como}; place-self: anchor-center; inset: 0`));
+    $('p').showPopover({ source: $('b') }); await abierto(como + ' centrado');
+  }
+});
+prueba('si cambia el botón', async () => {
+  pon(boton() + aviso()); $('p').showPopover({ source: $('b') }); await abierto('abierto');
+  $('b').style.left = '150px'; await abierto('se mueve');
+  $('b').style.display = 'none'; await abierto('se esconde');
+  $('b').style.display = ''; await abierto('vuelve');
+  $('b').remove(); await abierto('se va');
+  pon(boton() + boton('', 'c', 'left: 200px; top: 120px') + aviso()); $('p').showPopover({ source: $('b') }); await abierto('el primero');
+  $('p').hidePopover(); $('p').showPopover({ source: $('c') }); await abierto('el segundo');
+});
+prueba('sin sitio propio', async () => {
+  // En la capa superior, lo que no dice dónde va se queda en la esquina.
+  for (const mas of ['', 'position: absolute', 'left: anchor(right)', 'top: anchor(bottom)']) { pon(boton() + aviso(mas)); $('p').showPopover({ source: $('b') }); await abierto(mas); }
+  pon('<dialog id=p class=t></dialog>'); $('p').showModal(); await fotograma(); log('dialog:', caja($('p')));
+});
+prueba('pseudoelementos', async () => {
+  for (const como of ['normal', 'auto', 'none']) {
+    pon(`<style>#e::before { content: ''; position: absolute; position-anchor: ${como}; position-area: bottom; width: 10px; height: 12px; }</style><div id=e style="margin: 50px 0 0 60px; width: 80px; height: 20px"></div>`);
+    const s = getComputedStyle($('e'), '::before');
+    log(como + ':', s.top, s.left, s.width, s.height, s.positionArea);
+  }
+  pon(`<style>#e::after { content: ''; position: absolute; position-anchor: auto; left: anchor(right); top: anchor(top); width: anchor-size(height); height: 12px; }</style><div id=e style="margin: 50px 0 0 60px; width: 80px; height: 20px"></div>`);
+  const s = getComputedStyle($('e'), '::after');
+  log('con anchor():', s.top, s.left, s.width, s.height);
+});
+prueba('órdenes de un botón', () => {
+  pon(boton('commandfor=p command=toggle-popover') + aviso() + '<dialog id=d></dialog><div id=n></div>');
+  const visto = [], b = $('b');
+  for (const e of [$('p'), $('d'), $('n')]) for (const t of ['command', 'beforetoggle']) e.addEventListener(t, (x) => visto.push(`${e.id} ${t} ${x.command ?? x.newState} ${x.source === b}`));
+  const pulsa = (nombre) => { b.click(); log(nombre + ':', visto.join(', '), $('p').matches(':popover-open'), $('d').open, b.command); visto.length = 0; };
+  pulsa('abre'); pulsa('cierra');
+  b.command = 'SHOW-popover'; pulsa('solo abre'); pulsa('ya está'); b.command = 'hide-popover'; pulsa('solo cierra');
+  b.command = 'nada'; pulsa('no es ninguna'); b.command = '--mia'; pulsa('de la página');
+  b.commandForElement = $('n'); pulsa('a otro'); b.command = 'toggle-popover'; pulsa('no es un popover');
+  $('p').addEventListener('command', (e) => e.preventDefault()); b.commandForElement = $('p'); pulsa('se lo impiden');
+  b.disabled = true; pulsa('apagado'); b.disabled = false;
+  b.removeAttribute('commandfor'); pulsa('a nadie');
+  log(b.commandForElement, b.getAttribute('commandfor'));
+});
+</script>

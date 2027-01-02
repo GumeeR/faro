@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const lista = () => {
+  const d = document.createElement('div');
+  document.body.append(d);
+  d.innerHTML = '<p class=a>uno <b>negrita</b></p><p class=a>dos</p><p class=a>tres</p>';
+  let n = 0;
+  for (const p of d.querySelectorAll('p')) {
+    p.numero = ++n;
+    p.addEventListener('click', function () { log('oyente', this.numero); });
+  }
+  d.querySelector('b').marca = { fuerte: true };
+  const l = d.querySelectorAll('.a');
+  d.innerHTML = '';
+  d.remove();
+  return l;
+};
+
+prueba('querySelectorAll tras innerHTML vacío, con propiedades', async () => {
+  const l = lista();
+  await pausa();
+  log(l.length);
+  for (const p of l) { log(p, p.numero, p.textContent, p.parentNode); p.click(); }
+  log(l[0].lastChild.marca);
+});
+
+prueba('la lista como única referencia, dos veces', async () => {
+  const l = lista();
+  await pausa();
+  const primero = l[0];
+  primero.visto = 'sí';
+  await pausa();
+  log(l[0] === primero, l[0].visto, l[1].numero);
+});
+</script>

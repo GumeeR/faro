@@ -21,7 +21,7 @@ fn pixel(page: &mut Page, x: u32, y: u32) -> String {
 
 #[test]
 fn del_mismo_origen() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://a.test/dir/hijo.html", "", "<!DOCTYPE html><title>hijo</title><body id=b><p>Hola<script>var propio = 5; parent.visto = document.title; window.name += '!'</script>");
         let mut page = open(
@@ -70,7 +70,7 @@ fn del_mismo_origen() {
 
 #[test]
 fn en_blanco_y_con_srcdoc() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         let mut page = open(
             &web,
@@ -113,7 +113,7 @@ fn en_blanco_y_con_srcdoc() {
 
 #[test]
 fn nodos_que_cambian_de_documento() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         let mut page = open(
             &web,
@@ -171,7 +171,7 @@ fn nodos_que_cambian_de_documento() {
 
 #[test]
 fn de_otro_origen_no_se_ve_nada() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://b.test/x.html", "", "<title>secreto</title><body><iframe name=dentro srcdoc=x></iframe><script>addEventListener('message', (e) => e.source.postMessage({ eco: e.data, de: e.origin, yo: origin, padre: (() => { try { return parent.document } catch (e) { return e.name } })() }, e.origin)); try { frameElement } catch (e) {} parent.postMessage(['listo', frameElement], '*')</script>");
         let mut page = open(
@@ -243,7 +243,7 @@ fn de_otro_origen_no_se_ve_nada() {
 
 #[test]
 fn aislados() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://a.test/x.html", "", "<body><script>const f = (g) => { try { return String(g()) } catch (e) { return e.name } }; parent.postMessage([origin, f(() => document.cookie), f(() => localStorage), f(() => parent.document), f(() => { top.location = '/robo'; return 'nada' })], '*')</script>");
         web.put("https://a.test/form.html", "", "<form action=/enviado><input name=a value=1></form><script>document.forms[0].submit(); parent.postMessage('sigo', '*'); open('/ventana')</script>");
@@ -307,7 +307,7 @@ fn aislados() {
 
 #[test]
 fn quien_se_deja_enmarcar() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put(
             "https://b.test/no.html",
@@ -355,7 +355,7 @@ fn quien_se_deja_enmarcar() {
 
 #[test]
 fn ni_sin_fin_ni_demasiados() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://a.test/yo.html", "", "<title>yo</title><iframe src=/yo.html></iframe>");
         web.put("https://b.test/?1", "", "<iframe src=https://c.test/?2></iframe>");
@@ -395,7 +395,7 @@ fn ni_sin_fin_ni_demasiados() {
 
 #[test]
 fn navegar_dentro() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put(
             "https://a.test/1",
@@ -466,7 +466,7 @@ fn quiet_except(page: &Page, wanted: &str) {
 
 #[test]
 fn se_ven_y_se_mueven() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         let mut page = open(
             &web,
@@ -520,7 +520,7 @@ fn se_ven_y_se_mueven() {
 
 #[test]
 fn la_persona_toca_dentro() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://b.test/", "", "<style>body{margin:0}input{position:absolute;left:0;top:0;width:100px;height:20px}button{position:absolute;left:0;top:40px;width:50px;height:20px}</style><input id=i><button>x</button><script>const m = []; for (const n of ['mousedown', 'click', 'mouseover', 'mouseleave', 'keydown', 'focus', 'blur']) addEventListener(n, (e) => { m.push(n + (e.clientX ?? e.key ?? '') + (e.target === window ? 'w' : '')); parent.postMessage([m.join(), i.value, document.activeElement.tagName, document.hasFocus()], '*') }, n === 'mouseleave')</script>");
         let mut page = open(
@@ -596,7 +596,7 @@ fn la_persona_toca_dentro() {
 
 #[test]
 fn para_luego() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://a.test/x", "", "<title>x</title>");
         web.put("https://a.test/y", "", "<title>y</title>");
@@ -638,7 +638,7 @@ fn para_luego() {
 
 #[test]
 fn mensajes_copiados() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://b.test/", "", "<script>onmessage = ({ data, ports, source }) => { if (ports[0]) { ports[0].onmessage = (e) => { e.target.postMessage(e.data * 2) }; ports[0].postMessage('hola'); return } parent.postMessage([Object.prototype.toString.call(data.m), data.m.get('k') === data.o, data.o.yo === data.o, data.b instanceof ArrayBuffer, data.v[1], data.v.buffer === data.b, data.e instanceof RangeError, data.e.message, data.big, data.d.getTime(), data.r.flags, data.s.has(3), 1 in data.h, data.h.length, data.h.x, data.t], '*') }</script>");
         let mut page = open(
@@ -688,7 +688,7 @@ fn mensajes_copiados() {
 
 #[test]
 fn lo_que_queda_al_irse() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://a.test/x", "", "<body><script>onunload = () => parent.adiós = (parent.adiós ?? 0) + 1; setInterval(() => parent.pasos++, 5); class Mía { constructor() { this.a = document.body } } var mía = new Mía()</script>");
         let mut page = open(&web, "<body><script>var pasos = 0</script><iframe id=f src=/x></iframe>");
@@ -724,7 +724,7 @@ fn lo_que_queda_al_irse() {
 
 #[test]
 fn guardado_y_cookies() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://b.test/", "", "<script>parent.postMessage(document.cookie, '*')</script><img src=/foto.png>");
         let mut page = open(
@@ -741,10 +741,34 @@ fn guardado_y_cookies() {
     });
 }
 
+/// `cookieStore` avisa de lo que cambia la página, y solo si cambia algo.
+#[test]
+fn avisos_de_las_cookies() {
+    both_ways(|| {
+        let web = Rc::new(Web::default());
+        let mut page = open(
+            &web,
+            "<script>var avisos = []; const dice = (l) => l.map((c) => c.name + '=' + c.value).join();
+            cookieStore.onchange = (e) => avisos.push(dice(e.changed) + '/' + dice(e.deleted));</script>",
+        );
+        let steps = [
+            ("document.cookie = 'x=1'; avisos.length", "0", "x=1/"),
+            ("document.cookie = 'x=1'; 0", "0", ""),
+            ("document.cookie = 'x=2; path=/'; 0", "0", "x=2/"),
+            ("document.cookie = 'x=; max-age=0'; 0", "0", "/x=undefined"),
+        ];
+        for (code, now, told) in steps {
+            check(&mut page, &[(code, now)]);
+            run(&mut page, 10);
+            check(&mut page, &[("avisos.splice(0).join()", told)]);
+        }
+    });
+}
+
 /// Al cerrar la página no queda nada: ni ella, ni sus marcos, ni la red.
 #[test]
 fn se_suelta_todo() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://b.test/", "", "<iframe srcdoc=x></iframe><script>var yo = parent</script>");
         let mut page = open(
@@ -760,7 +784,7 @@ fn se_suelta_todo() {
 /// Muchos marcos enormes, unos encima de otros: se dibujan con menos detalle o no se dibujan, pero no se come la memoria.
 #[test]
 fn enormes() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         let mut page = open(
             &web,
@@ -775,7 +799,7 @@ fn enormes() {
 /// Una web entrometida prueba todo lo que se le ocurre para llegar al documento de quien la enmarca.
 #[test]
 fn escalar_desde_otro_origen() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         web.put("https://b.test/", "", "<iframe id=n></iframe><script>const casos = {
             documento: () => parent.document, eval: () => parent.eval('1'), constructor: () => parent.constructor, prototipo: () => Object.getPrototypeOf(parent).constructor,
@@ -798,7 +822,7 @@ fn escalar_desde_otro_origen() {
 /// Cuánto cuesta un documento más: lo que se tarda en abrirlo. Sirve para darse cuenta si se dispara.
 #[test]
 fn abrir_no_es_caro() {
-    spacious(|| {
+    both_ways(|| {
         let web = Rc::new(Web::default());
         let mut page = open(&web, "<body>");
         let start = std::time::Instant::now();

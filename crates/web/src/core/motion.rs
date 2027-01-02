@@ -20,7 +20,7 @@ const GLIDE_PACE: f64 = 1000.0 / 60.0;
 
 /// Un desplazamiento suave en marcha.
 pub(crate) struct Glide {
-    node: NodeId,
+    pub(super) node: NodeId,
     from: Point,
     to: Point,
     /// La hora del primer fotograma. `None` si aún no ha llegado.
@@ -30,7 +30,7 @@ pub(crate) struct Glide {
 
 /// Algo que va poco a poco a donde ha mandado la persona. Va contado desde donde empezó: si mientras un guion lo lleva a otra parte, sigue desde ahí.
 pub(crate) struct Ride {
-    node: NodeId,
+    pub(super) node: NodeId,
     ramp: Ramp,
 }
 

@@ -9,17 +9,11 @@ use super::{Client, Inner};
 use crate::cache::Cache;
 use crate::cookie::CookieJar;
 use crate::fetch::outgoing::Identity;
+use crate::gate::Gate;
 use crate::headers::Headers;
 use crate::net::{Connector, Pool, PoolConfig, TcpConnector, Tls, TlsProvider};
 use crate::scheme::BlobStore;
 use crate::workers::Workers;
-
-/// Con esto se presenta Faro. Los sitios miran si se parece a lo que mandan los navegadores antes de contestar, y por eso lleva los nombres de
-/// siempre; el propio va al final. No cuenta nada del equipo ni de la persona.
-const USER_AGENT: &str = concat!(
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36 Faro/",
-    env!("CARGO_PKG_VERSION")
-);
 
 pub(super) type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 pub(super) type Server = Arc<dyn Fn(&Sighting) -> Served + Send + Sync>;
@@ -100,6 +94,7 @@ pub struct ClientBuilder {
     connector: Arc<dyn Connector>,
     tls: Arc<dyn TlsProvider>,
     server: Option<Server>,
+    gate: Option<Arc<dyn Gate>>,
     clock: Clock,
     cache_size: usize,
     connect_timeout: Duration,
@@ -126,10 +121,11 @@ impl ClientBuilder {
                 .map_or(0, |time| i64::try_from(time.as_secs()).unwrap_or(i64::MAX))
         };
         ClientBuilder {
-            identity: Identity { user_agent: USER_AGENT.into(), languages: "es-ES,es;q=0.9,en;q=0.8".into() },
+            identity: Identity { languages: "es-ES,es;q=0.9,en;q=0.8".into() },
             connector: Arc::new(TcpConnector),
             tls: Arc::new(Tls::system()),
             server: None,
+            gate: None,
             clock: Arc::new(system_clock),
             cache_size: 64 << 20,
             connect_timeout: Duration::from_secs(30),
@@ -140,13 +136,6 @@ impl ClientBuilder {
             max_message: 64 << 20,
             files_read_files: false,
         }
-    }
-
-    /// `User-Agent`, que es también `navigator.userAgent`.
-    #[must_use]
-    pub fn user_agent(mut self, text: &str) -> ClientBuilder {
-        self.identity.user_agent = text.into();
-        self
     }
 
     /// `Accept-Language`.
@@ -174,6 +163,13 @@ impl ClientBuilder {
     #[must_use]
     pub fn server(mut self, server: impl Fn(&Sighting) -> Served + Send + Sync + 'static) -> ClientBuilder {
         self.server = Some(Arc::new(server));
+        self
+    }
+
+    /// Quien decide qué no llega a salir.
+    #[must_use]
+    pub fn gate(mut self, gate: Arc<dyn Gate>) -> ClientBuilder {
+        self.gate = Some(gate);
         self
     }
 
@@ -243,10 +239,11 @@ impl ClientBuilder {
             keep_alive: self.keep_alive,
             max_per_host: self.max_per_host,
         };
-        Client(Arc::new(Inner {
+        let inner = Inner {
             identity: self.identity,
             pool: Pool::new(config),
             server: self.server,
+            gate: self.gate,
             cookies: CookieJar::new(),
             cache: Mutex::new(Cache::new(self.cache_size)),
             hsts: Mutex::default(),
@@ -258,6 +255,7 @@ impl ClientBuilder {
             max_body: self.max_body,
             max_message: self.max_message,
             files_read_files: self.files_read_files,
-        }))
+        };
+        Client { inner: Arc::new(inner), tally: None }
     }
 }

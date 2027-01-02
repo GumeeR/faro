@@ -46,6 +46,8 @@ pub(super) struct Compiler<'a> {
     pub(super) is_generator: bool,
     pub(super) is_derived: bool,
     pub(super) needs_arguments: bool,
+    /// Las variables de `arguments` y de `...resto` que tienen un registro suyo.
+    pub(super) argument_lists: [Reg; 2],
     /// Punto del fuente que se señala cuando no hay otro mejor.
     pub(super) start: u32,
     /// Verdadero dentro de lo que los mensajes de error no citan.
@@ -114,6 +116,7 @@ impl<'a> Compiler<'a> {
             is_generator: false,
             is_derived: false,
             needs_arguments: false,
+            argument_lists: [NO_REG; 2],
             start: 0,
             hides_expressions: false,
             iterated: None,
@@ -434,7 +437,7 @@ impl<'a> Compiler<'a> {
             + self.caches.len() * size_of::<PropCache>()
             + self.functions.len() * size_of::<Template>()
             + positions.len() * size_of::<Position>();
-        Ok(Rc::new(Code {
+        let mut code = Code {
             _memory: Reservation::new(bytes),
             native: Default::default(),
             ops: self.ops.into(),
@@ -457,9 +460,14 @@ impl<'a> Compiler<'a> {
             is_async: self.is_async,
             is_generator: self.is_generator,
             needs_arguments: self.needs_arguments,
+            rest: self.argument_lists[1],
             is_derived: self.is_derived,
             source: self.source,
-        }))
+        };
+        if self.needs_arguments {
+            code.skip_unread_arguments();
+        }
+        Ok(Rc::new(code))
     }
 }
 

@@ -1,0 +1,61 @@
+<!DOCTYPE html><meta charset=utf-8><!-- avisa --><script src="../registro.js"></script>
+<div id=a><p id=p></p></div><dialog id=d></dialog><div id=pop popover></div><svg id=s><rect id=r /></svg><math id=m></math>
+<iframe id=f srcdoc="<p>x"></iframe><iframe id=g srcdoc="<p>x" allow="fullscreen 'none'"></iframe>
+<script>
+// Nadie ha tocado nada, así que aquí no entra ninguno: lo que se mira es por qué dice que no, y cuándo.
+const ask = async (name, work) => { try { const got = work(); log(name, got?.then ? 'sí ' + (await got) : String(got)); } catch (e) { log(name, e.name, e.message); } };
+const frames2 = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+prueba('por qué no', async () => {
+  await new Promise((done) => addEventListener('load', done));
+  log(document.fullscreenEnabled, document.webkitFullscreenEnabled, f.contentDocument.fullscreenEnabled, g.contentDocument.fullscreenEnabled);
+  log(document.fullscreen, document.fullscreenElement, document.webkitIsFullScreen, document.webkitFullscreenElement, document.webkitCurrentFullScreenElement);
+  await ask('normal', () => a.requestFullscreen());
+  await ask('suelto', () => document.createElement('div').requestFullscreen());
+  await ask('diálogo', () => d.requestFullscreen());
+  await ask('diálogo suelto', () => document.createElement('dialog').requestFullscreen());
+  await ask('popover', () => { pop.showPopover(); return pop.requestFullscreen(); });
+  await ask('popover cerrado', () => { pop.hidePopover(); return pop.requestFullscreen(); });
+  await ask('svg', () => s.requestFullscreen());
+  await ask('rect', () => r.requestFullscreen());
+  await ask('math', () => m.requestFullscreen());
+  await ask('otro', () => document.body.appendChild(document.createElementNS('urn:x', 'x')).requestFullscreen());
+  await ask('marco sin permiso', () => g.contentDocument.body.requestFullscreen());
+  await ask('otro documento', () => new DOMParser().parseFromString('<p>', 'text/html').body.requestFullscreen());
+  await ask('opción', () => a.requestFullscreen({ navigationUI: 'x' }));
+  await ask('opciones', () => a.requestFullscreen(3));
+  await ask('sin opciones', () => a.requestFullscreen(null));
+  await ask('sin elemento', () => Element.prototype.requestFullscreen.call({}));
+  await ask('salir', () => document.exitFullscreen());
+  await ask('salir de otro', () => document.implementation.createHTMLDocument('').exitFullscreen());
+  await ask('con prefijo', () => a.webkitRequestFullscreen());
+  await ask('y con mayúscula', () => a.webkitRequestFullScreen());
+  await ask('salir con prefijo', () => document.webkitExitFullscreen());
+  await ask('cancelar', () => document.webkitCancelFullScreen());
+  await frames2();
+});
+prueba('los sucesos', async () => {
+  const hear = (o, name) => { for (const type of ['fullscreenerror', 'webkitfullscreenerror', 'fullscreenchange']) o.addEventListener(type, (e) => log(name, type, e.bubbles, e.composed, e.cancelable, e.target.id || e.target.nodeName, e.constructor.name)); };
+  const host = document.body.appendChild(document.createElement('div')), inner = host.attachShadow({ mode: 'open' }).appendChild(document.createElement('b')), x = document.createElement('i');
+  host.id = 'host'; x.id = 'x';
+  hear(window, 'ventana'); hear(document, 'documento'); hear(a, 'a'); hear(p, 'p'); hear(host, 'host'); hear(x, 'x');
+  a.onfullscreenerror = () => log('onfullscreenerror'); document.onwebkitfullscreenerror = () => log('onwebkitfullscreenerror');
+  log(host.shadowRoot.fullscreenElement);
+  requestAnimationFrame(() => log('fotograma 1'));
+  p.requestFullscreen().catch(() => log('rechazo p')); a.webkitRequestFullscreen();
+  x.requestFullscreen().catch(() => log('rechazo x')); inner.requestFullscreen().catch(() => {});
+  document.exitFullscreen().catch(() => log('rechazo salir'));
+  requestAnimationFrame(() => log('fotograma 2'));
+  await frames2();
+  document.fullscreenElement = 3; document.fullscreen = 3; document.fullscreenEnabled = false;
+  log(document.fullscreenElement, document.fullscreen, document.fullscreenEnabled);
+});
+prueba('qué hay', () => {
+  for (const C of [Element, Document, HTMLElement, HTMLMediaElement, HTMLVideoElement, ShadowRoot, Window]) {
+    for (const name of Object.getOwnPropertyNames(C.prototype).filter((k) => /fullscreen/i.test(k)).sort()) {
+      const { get, set, value, enumerable, configurable } = Object.getOwnPropertyDescriptor(C.prototype, name);
+      log(C.name, name, get ? 'get' : value.length, set ? 'set' : '', enumerable, configurable);
+    }
+  }
+  log(matchMedia('(display-mode: fullscreen)').matches, CSS.supports('selector(:fullscreen)'), CSS.supports('selector(:-webkit-full-screen)'), a.matches(':fullscreen'));
+});
+</script>

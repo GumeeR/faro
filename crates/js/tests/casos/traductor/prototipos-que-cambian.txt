@@ -1,0 +1,18 @@
+A: A.f undefined A nuevo A cambiado undefined A otra vez A undefined
+B: A.f undefined B nuevo B cambiado A.f B otra vez B undefined
+C: A.f undefined C nuevo C cambiado A.f C otra vez C undefined
+D: A.f undefined D nuevo D cambiado A.f D otra vez D undefined
+de quién hereda: A.f de otro false A.f true undefined B.f A.f literal B.f
+lo de la clase: A.s otra clase C.s undefined A.s
+de valor a función y al revés: valor otro valor leído de D otra función false 1000 false fijo corriente true propio propio true corriente true no se ve
+añadir: ab ac ab b ab
+herederos: vez 0 vez 0 vez 1 vez 1 vez 2 vez 2 vez 3 vez 3 vez 4 vez 4 vez 5 vez 5 vez 6 vez 6 vez 7 vez 7 vez 8 vez 8 vez 9 vez 9 vez 10 vez 10 vez 11 vez 11
+recorrer: 612 1224 612 1578 612 612 1000 612 0
+lo predefinido: 5 tapada 5 otra 5 undefined ABC de todos undefined
+una y otra vez: vez 0 vez 5 vez 10 vez 15 vez 20 vez 25 vez 30 vez 35
+sobre la marcha: 500500
+con 0: undefined está está 1 TypeError está false true
+con 3: undefined está está 2 TypeError está false true
+con 20: undefined está está 11 TypeError está false true
+con 600: undefined está está 301 TypeError está false true
+sin clases: [Tim calla, sentado] [Tim calla y ladra, sentado] [constructor,sit,speak] [true] [Dog] [Tim calla y ladra, sentado] [de pie] [false]

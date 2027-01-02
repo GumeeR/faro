@@ -3,6 +3,7 @@
 use faro_url::Origin;
 
 use super::*;
+use crate::js::storage::storage_object;
 
 pub(super) const INPUT: &[(&str, NativeFn)] = &[
     ("textAt", |ctx, _, args| {
@@ -30,6 +31,12 @@ pub(super) const INPUT: &[(&str, NativeFn)] = &[
     ("showCaret", |ctx, _, args| {
         let at = args.arg(1).to_uint32(ctx)? as usize;
         world(ctx).core.borrow_mut().reveal_caret(node(ctx, args, 0), at);
+        Ok(Value::Undefined)
+    }),
+    ("turnField", |ctx, _, args| {
+        // (campo, si empieza a escribirse en él)
+        let is_typing = args.arg(1).to_boolean();
+        world(ctx).core.borrow_mut().turn_field(node(ctx, args, 0), is_typing);
         Ok(Value::Undefined)
     }),
     ("typeNumber", |ctx, _, args| {
@@ -99,30 +106,18 @@ pub(super) const INPUT: &[(&str, NativeFn)] = &[
             reply => (reply != DialogReply::Cancel).into(),
         })
     }),
-    ("loadStorage", |ctx, _, args| {
-        // [[clave, valor]…]; undefined si no hay dónde guardar
-        let area = storage_area(&text(ctx, args, 0)?);
-        let world = world(ctx);
-        let Some((embedder, origin)) = storage(&world) else { return Ok(Value::Undefined) };
-        let items = embedder.load_storage(&origin, area).into_iter();
-        let pairs = items.map(|(k, v)| ctx.new_array(vec![k.into(), v.into()]).into()).collect();
-        Ok(ctx.new_array(pairs).into())
-    }),
-    ("saveStorage", |ctx, _, args| {
-        let area = storage_area(&text(ctx, args, 0)?);
-        let world = world(ctx);
-        let Some((embedder, origin)) = storage(&world) else { return Ok(Value::Undefined) };
-        let mut items = Vec::new();
-        for pair in ctx.list_from_iterable(args.arg(1))? {
-            if let [key, value] = &ctx.list_from_iterable(&pair)?[..] {
-                items.push((key.to_std_string(ctx)?, value.to_std_string(ctx)?));
-            }
+    ("copy", |ctx, _, args| {
+        let text = text(ctx, args, 0)?;
+        if let Some(embedder) = world(ctx).embedder() {
+            embedder.copy(&text);
         }
-        embedder.save_storage(&origin, area, items);
-        // Los demás documentos del mismo origen tienen que volver a leerlo.
-        let version = &world.place.tree.storage_version;
-        version.set(version.get().wrapping_add(1));
         Ok(Value::Undefined)
+    }),
+    ("storage", |ctx, _, args| {
+        // Lo que es `localStorage`, o `sessionStorage` con `session`.
+        let area = text(ctx, args, 0)?;
+        let area = if area == "session" { StorageArea::Session } else { StorageArea::Local };
+        Ok(storage_object(ctx, area).into())
     }),
     ("openSelect", |ctx, _, args| {
         let world = world(ctx);
@@ -139,12 +134,8 @@ pub(super) const INPUT: &[(&str, NativeFn)] = &[
     }),
 ];
 
-pub(super) fn storage_area(name: &str) -> StorageArea {
-    if name == "session" { StorageArea::Session } else { StorageArea::Local }
-}
-
 /// Dónde guarda sus cosas la página, y con qué nombre. Lo que no viene de un servidor no comparte nada con nadie, así que no se guarda.
-pub(super) fn storage(world: &crate::js::World) -> Option<(std::rc::Rc<dyn Embedder>, String)> {
+pub(in crate::js) fn storage(world: &crate::js::World) -> Option<(std::rc::Rc<dyn Embedder>, String)> {
     let name = site_name(world).filter(|name| !name.starts_with("file"));
     world.embedder().zip(name)
 }

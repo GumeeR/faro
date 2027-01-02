@@ -30,17 +30,22 @@
 use faro_base::hash::HashMap;
 use std::ops::{Index, IndexMut, Range};
 use std::rc::Rc;
+use std::sync::Arc;
 
 use faro_base::{Lu, Point, Rect, Sides, Size};
+use faro_css::ComputedStyle;
 use faro_css::values::{AutoOr, BoxSize, Clear, PositionScheme, SizeKeyword};
 use faro_dom::Document;
 use faro_font::FontContext;
 
+use crate::anchored::{self, Around};
 use crate::block::FillAnswer;
+use crate::grid::Lent;
 use crate::inline::{Paragraph, TextMemory};
 use crate::sizing::{self, Edges};
 use crate::table::Table;
 use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, Source, Traits};
+use crate::trim::Trim;
 use crate::{absolute, block, columns, fieldset, flex, grid, inline, replaced, table};
 
 /// El sitio que un contenedor ofrece a una caja.
@@ -61,6 +66,8 @@ pub(crate) struct Space {
     pub shrink: bool,
     /// Su `height` no cuenta: se quiere saber cuánto mide lo que lleva dentro.
     pub ignores_height: bool,
+    /// Su `aspect-ratio` tampoco, así que lo de dentro no tiene a qué referir sus porcentajes de alto.
+    pub ignores_ratio: bool,
 }
 
 impl Space {
@@ -74,6 +81,7 @@ impl Space {
             forced_height_is_definite: true,
             shrink: false,
             ignores_height: false,
+            ignores_ratio: false,
         }
     }
 
@@ -454,7 +462,7 @@ impl<'a> Engine<'a> {
     }
 
     /// Coloca todo el documento y devuelve el árbol.
-    pub fn run(mut self) -> LayoutTree {
+    pub fn run(mut self, around: Around<'_>) -> LayoutTree {
         let root = self.tree.root();
         let size = self.tree[root].rect.size();
         let space = Space::new(size.width, Size::new(Some(size.width), Some(size.height)))
@@ -464,7 +472,27 @@ impl<'a> Engine<'a> {
         if !self.is_along {
             crate::overflow::finish(&mut self.tree);
         }
+        self.settle_anchored(around)
+    }
+
+    /// Coloca las cajas ancladas, que van después de todo lo demás, y devuelve el árbol.
+    pub fn settle_anchored(mut self, around: Around<'_>) -> LayoutTree {
+        if anchored::has_any(&self.tree) {
+            anchored::place_all(&mut self, around);
+            crate::overflow::finish_stale(&mut self.tree);
+        }
         self.tree
+    }
+
+    /// Desde aquí se apunta por dónde se pasa.
+    pub fn go_along(&mut self) {
+        self.is_along = true;
+    }
+
+    /// Ha cambiado el estilo de una caja y no el de lo que lleva dentro: hay que volver a medirla.
+    pub fn disown(&mut self, id: BoxId) {
+        self.tree.memos[id.index()] = None;
+        self.tree.letters[id.index()] = None;
     }
 
     /// Vuelve a preguntar a una caja lo mismo que la otra vez. Devuelve el árbol, y si contesta lo mismo.
@@ -549,6 +577,33 @@ impl<'a> Engine<'a> {
                 outcome
             }
             _ => self.run_box(id, space),
+        }
+    }
+
+    /// Quien la contiene le pide a una caja que recorte sus líneas por otro sitio que antes: lo que se sabía de ella ya no vale.
+    pub fn set_trimmed(&mut self, id: BoxId, trimmed: Trim) {
+        self.tree[id].trimmed = trimmed;
+        self.tree.has_trims = true;
+        self.tree.memos[id.index()] = None;
+        self.tree.letters[id.index()] = None;
+    }
+
+    /// A una rejilla le cambian las pistas que usa de la que la contiene: lo que se sabía de ella con las de antes ya no vale, salvo los anchos que pide
+    /// su contenido si son las mismas y solo han cambiado de sitio.
+    pub fn set_lent(&mut self, id: BoxId, lent: Lent, keeps_widths: bool) {
+        self.tree[id].lent = Some(Arc::new(lent));
+        self.tree.letters[id.index()] = None;
+        let Some(memo) = self.tree.memos[id.index()].take() else { return };
+        if keeps_widths && !memo.intrinsic.is_empty() {
+            let (intrinsic, is_partial) = (memo.intrinsic, memo.is_partial);
+            self.tree.memos[id.index()] = Some(Box::new(Memo { intrinsic, is_partial, ..Memo::default() }));
+        }
+    }
+
+    /// Se va a medir por su cuenta lo que lleva dentro una caja: habrá que volver a colocarlo.
+    pub fn disturb(&mut self, id: BoxId) {
+        if let Some(memo) = &mut self.tree.memos[id.index()] {
+            memo.is_settled = false;
         }
     }
 
@@ -699,7 +754,9 @@ impl<'a> Engine<'a> {
         }
         for i in 0..self.out_of_flow[id].len() {
             let child = self.out_of_flow[id][i];
-            absolute::layout(self, child, id);
+            if !anchored::is_anchored(&self.tree[child].style) {
+                absolute::layout(self, child, id);
+            }
         }
     }
 
@@ -841,8 +898,7 @@ impl<'a> Engine<'a> {
 }
 
 /// Lo que se sabe de una caja con solo mirar los estilos, si de las que lleva dentro se sabe `inside`.
-fn traits(b: &LayoutBox, inside: Traits) -> Traits {
-    let s = &*b.style;
+fn traits(b: &LayoutBox, s: &ComputedStyle, inside: Traits) -> Traits {
     // Las cajas anónimas dejan pasar los porcentajes.
     let is_open = b.source == Source::Anonymous || b.is_fragmented();
     let heights = [s.height(), s.min_height(), s.max_height()];
@@ -871,7 +927,8 @@ impl LayoutTree {
                 minds_height: all.minds_height | own.minds_height,
             }
         });
-        traits(&self[id], inside)
+        // El que lleva puesto una caja anclada depende de dónde está su ancla, y esto se averigua antes.
+        traits(&self[id], self.base_style(id), inside)
     }
 
     /// Averigua lo que se puede saber de las cajas de un tramo antes de colocarlas.
@@ -921,8 +978,13 @@ impl LayoutTree {
 
 impl LayoutBox {
     /// Se puede rehacer con lo que lleva dentro sin que quien la contiene tenga que volver a repartir sus hijos.
+    ///
+    /// Con `subgrid` no: quien la contiene mira lo que lleva dentro para medir sus pistas.
     pub(crate) fn can_stand_alone(&self) -> bool {
-        matches!(self.kind, BoxKind::Block | BoxKind::Flex | BoxKind::Grid)
+        use faro_css::values::GridTemplate::Subgrid;
+        let templates = (self.style.grid_template_columns(), self.style.grid_template_rows());
+        !matches!(templates, (Subgrid(_), _) | (_, Subgrid(_)))
+            && matches!(self.kind, BoxKind::Block | BoxKind::Flex | BoxKind::Grid)
             && matches!(self.source, Source::Element(_))
             && !(self.is_topmost() || self.is_fieldset || self.is_apart() || self.splits_inline)
             && self.continues == (false, false)

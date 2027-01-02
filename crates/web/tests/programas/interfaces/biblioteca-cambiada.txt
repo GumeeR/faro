@@ -1,0 +1,31 @@
+— se rompe
+— cruces
+[1, true, "a"] 
+— medidas
+[1, 20] 
+— cambios
+[1, "title"] 
+— sucesos
+["x", 3, true] 
+— medios
+true 
+— abortar
+["abort", true, "AbortError"] 
+— a su hora
+TimeoutError 
+— puertos
+[[1, Map(1) {1 => 2}], 0] 
+— leer un archivo
+hola 
+— respuestas
+{"a":1} 
+— pedir
+[200, true, "basic"] 
+— pedir a la antigua
+[200, "hola"] 
+— rendimiento
+uno 
+— historial
+hashchange 
+— fotogramas
+number 

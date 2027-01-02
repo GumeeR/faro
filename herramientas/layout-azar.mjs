@@ -167,6 +167,35 @@ const TEMAS = {
       }));
   },
 
+  /** Rejillas que usan las pistas de la que las contiene, unas dentro de otras. */
+  subgrid(r, hondura = 2) {
+    const pista = () => r.de(['50px', '1fr', '2fr', 'auto', 'auto', 'auto', 'min-content', 'max-content', 'minmax(20px,1fr)', 'minmax(auto,60px)', 'fit-content(70px)', '20%', 'minmax(0,1fr)', '33.3px']);
+    const linea = () => r.de(['', '', '[a] ', '[b] ', '[a b] ', '[c] ']);
+    const pistas = (n) => veces(n, () => linea() + pista()).join(' ') + r.de(['', ' [a]', ' [z]']);
+    // Nada que empiece antes de la primera línea de una de dentro: con eso Chromium se queda colgado.
+    const sitio = (n) => r.quizas(0.7, ['1/-1', `span ${r.entre(1, n)}`, `span ${r.entre(1, n)}`, `${r.entre(1, n)}/span ${r.entre(1, 3)}`, `${r.entre(1, n)}`, 'a', 'b/z', 'span 1/-1', '-1', '-2']);
+    const sub = () => r.de(['subgrid', 'subgrid', 'subgrid', 'subgrid [a] [b] [c]', 'subgrid repeat(auto-fill,[a] [c])', 'subgrid [b] repeat(auto-fill,[a])', 'subgrid [] [b]']);
+    const comun = () => ({ gap: r.quizas(0.35, ['5px', '10px 3px', '0', '20px', '7.7px', '10%']), 'grid-auto-flow': r.quizas(0.15, ['column', 'dense', 'column dense']), 'justify-items': r.quizas(0.15, JUSTIFICAR), 'align-items': r.quizas(0.3, ALINEAR),
+      'justify-content': r.quizas(0.12, REPARTIR), 'align-content': r.quizas(0.12, REPARTIR), direction: r.quizas(0.07, ['rtl', 'ltr']), 'grid-auto-rows': r.quizas(0.12, [pista(), '20px 10px']), 'grid-auto-columns': r.quizas(0.08, [pista()]) });
+    const dentro = (n, h) => veces(r.entre(1, 5), () => {
+      if (r.si(0.05)) return texto(r, 3);
+      const estilo = { ...caja(r, 0.12), 'grid-column': sitio(n), 'grid-row': r.quizas(0.4, [sitio(3)]), 'justify-self': r.quizas(0.1, JUSTIFICAR), 'align-self': r.quizas(0.12, ALINEAR), order: r.quizas(0.03, ['1', '-1']), 'font-size': r.quizas(0.12, ['15px', '7px']),
+        overflow: r.quizas(0.05, ['hidden', 'auto']), position: r.quizas(0.05, ['absolute', 'relative']) };
+      if (h && r.si(0.5)) {
+        const ejes = r.de(['columnas', 'columnas', 'filas', 'los dos', 'los dos']), k = r.entre(1, 3);
+        // Con márgenes o rellenos en porcentaje Chromium no se pone de acuerdo consigo mismo: según la pasada los cuenta o no.
+        for (const p of ['margin', 'padding']) if (estilo[p]?.includes('%')) estilo[p] = undefined;
+        return el('div', { ...estilo, ...comun(), position: undefined, display: 'grid', 'grid-template-columns': ejes === 'filas' ? r.quizas(0.7, [pistas(k), 'repeat(auto-fill,40px)']) : sub(),
+          'grid-template-rows': ejes === 'columnas' ? r.quizas(0.2, [pistas(k)]) : sub() }, dentro(k, h - 1));
+      }
+      if (r.si(0.07)) return lienzo(r, estilo);
+      return el('div', estilo, r.si(0.85) ? texto(r, 4) : '');
+    });
+    const n = r.entre(1, 4);
+    return el('div', { ...caja(r, 0.12), ...comun(), display: r.si(0.93) ? 'grid' : 'inline-grid', width: r.quizas(0.6, ['100px', '200px', '333px', '50%']), height: r.quizas(0.2, ['60px', '100px', '151px']),
+      'grid-template-columns': r.quizas(0.9, [pistas(n)]), 'grid-template-rows': r.quizas(0.4, [pistas(r.entre(1, 3))]), 'grid-template-areas': n === 2 && r.quizas(0.3, ["'a b' 'a c'", "'a a' 'b c'"]) }, dentro(n, hondura));
+  },
+
   /** Tablas. */
   tablas(r) {
     const celda = () => el(r.si(0.9) ? 'td' : 'th', { ...caja(r, 0.15), padding: r.quizas(0.5, ['0', '3px', '5px 2px']), border: r.quizas(0.25, ['1px solid', '4px solid', '2px double', '3px hidden']),
@@ -232,6 +261,61 @@ const TEMAS = {
     return lista(1);
   },
 
+  /** Cajas ancladas a otras: `anchor()`, `position-area`, `anchor-center` y lo que se prueba cuando no caben. */
+  anclas(r) {
+    const nombre = () => r.de(['--a', '--a', '--b', '--c']);
+    const px = (...lista) => `${r.de(lista)}px`;
+    const LADOS = ['top', 'bottom', 'left', 'right', 'start', 'end', 'self-start', 'self-end', 'center', 'inside', 'outside', '0%', '25%', '120%', '-10%'];
+    const ancla = (lado) => {
+      const propio = ['top', 'bottom'].includes(lado) ? ['top', 'bottom', 'start', 'end', 'center', '30%'] : ['left', 'right', 'start', 'self-end', 'center', '70%'];
+      const cual = r.si(0.6) ? r.de(propio) : r.de(LADOS);
+      const f = `anchor(${r.si(0.3) ? nombre() + ' ' : ''}${cual}${r.si(0.15) ? ', 7px' : ''})`;
+      return r.si(0.25) ? `calc(${f} ${r.de(['+', '-'])} ${px(3, 10)})` : f;
+    };
+    const medida = () => { const f = `anchor-size(${r.quizas(0.2, ['--a ', '--b ']) ?? ''}${r.de(['width', 'height', 'inline', 'self-block', ''])})`.replace(' )', ')'); return r.si(0.3) ? `calc(${f} ${r.de(['* 2', '/ 2', '+ 5px'])})` : f; };
+    const lados = () => {
+      const dos = [r.de(['top', 'bottom', 'inset-block-start']), r.de(['left', 'right', 'inset-inline-end'])];
+      const out = Object.fromEntries(dos.map((l) => [l, r.si(0.8) ? ancla(l) : r.de(['0', '10px', '20%'])]));
+      if (r.si(0.15)) out[r.de(['top', 'bottom', 'left', 'right'])] = r.de(['0', '10px']);
+      return out;
+    };
+    const X = ['left', 'center', 'right', 'span-left', 'span-right', 'span-all', 'x-start', 'span-x-end', 'self-x-end', 'span-self-x-start'];
+    const Y = ['top', 'center', 'bottom', 'span-top', 'span-bottom', 'span-all', 'y-start', 'span-y-end', 'self-y-end'];
+    const LOGICAS = ['start', 'end', 'center', 'span-start', 'span-end', 'span-all', 'self-start', 'span-self-end'];
+    const casilla = () => r.si(0.75) ? (r.si(0.25) ? r.de([...X, ...Y]) : `${r.de(X)} ${r.de(Y)}`)
+      : r.si(0.5) ? r.de(['block-start', 'block-end', 'inline-start', 'inline-end', 'span-block-end', 'block-end span-inline-end', 'block-start span-inline-start', 'start', 'end span-start']) : (() => { const a = r.de(LOGICAS.slice(0, 6)), b = r.de(LOGICAS.slice(0, 6)); return `${a} ${b}`; })();
+    const ALIN = ['start', 'end', 'center', 'stretch', 'anchor-center', 'anchor-center', 'self-end', 'flex-start', 'safe end', 'unsafe center', 'safe anchor-center', 'unsafe end', 'normal'];
+    const otra = () => r.si(0.55) ? r.de(['flip-block', 'flip-inline', 'flip-start', 'flip-block flip-inline', 'flip-inline flip-start', '--x', '--y', '--y flip-inline', '--z', '--nada']) : casilla();
+    const anclada = (i, hijo = '') => {
+      const clase = r();
+      const estilo = { position: r.si(0.9) ? 'absolute' : 'fixed', 'position-anchor': r.quizas(0.9, ['--a', '--a', '--b', '--c', 'none']),
+        ...(clase < 0.35 ? lados() : clase < 0.8 ? { 'position-area': casilla() } : { [r.de(['align-self', 'justify-self', 'place-self'])]: 'anchor-center', ...(r.si(0.5) ? lados() : {}) }),
+        width: r.quizas(0.6, ['20px', '50px', '90px', '150px', '230px', '50%', 'auto', 'max-content', medida()]), height: r.quizas(0.5, ['10px', '30px', '70px', '130px', '50%', medida()]),
+        'align-self': r.quizas(0.12, ALIN), 'justify-self': r.quizas(0.12, ALIN), margin: r.quizas(0.2, ['5px', '0 10px', 'auto', '-4px', '3px 7px 11px 13px', medida()]),
+        padding: r.quizas(0.1, ['3px']), border: r.quizas(0.1, ['1px solid']), 'box-sizing': r.quizas(0.1, ['border-box']), direction: r.quizas(0.06, ['rtl']),
+        'min-width': r.quizas(0.06, ['30px', medida()]), 'max-width': r.quizas(0.08, ['60px', medida()]), 'max-height': r.quizas(0.06, ['20px', '100%', medida()]),
+        'position-try-fallbacks': r.si(0.4) && veces(r.entre(1, 3), otra).join(','), 'position-try-order': r.quizas(0.1, ['most-width', 'most-height', 'most-inline-size', 'most-block-size']),
+        'position-visibility': r.si(0.9) ? 'always' : 'no-overflow', 'anchor-name': r.quizas(0.15, ['--c', '--b']), display: r.quizas(0.06, ['flex', 'table', 'inline']) };
+      for (const k of ['left', 'top', 'right', 'bottom']) if (clase >= 0.35 && clase < 0.8 && r.si(0.06)) estilo[k] = r.de(['0', '5px', '10%', ancla(k)]);
+      // Lo que se dice así no lo cambia ninguna alternativa.
+      if (estilo['position-try-fallbacks'] && r.si(0.2)) for (const k in estilo) if (/^(top|right|bottom|left|inset|margin|position-area|width|height|align|justify)/.test(k) && estilo[k] && r.si(0.4)) estilo[k] += '!important';
+      return el('div', estilo, hijo || (r.si(0.7) ? texto(r, 4) : ''));
+    };
+    const suelo = (hondura) => veces(r.entre(1, 3), () => {
+      const n = r.quizas(0.55, ['--a', '--b', '--c', '--a, --b']);
+      const clase = r();
+      if (clase < 0.15) return el('p', { margin: '0', width: r.quizas(0.5, ['60px', '100px']) }, `${texto(r, 2)} ${el('span', { 'anchor-name': n, padding: r.quizas(0.3, ['2px']), border: r.quizas(0.2, ['1px solid']) }, texto(r, 4))} ${texto(r, 2)}`);
+      const estilo = { 'anchor-name': n, width: px(20, 40, 70, 120), height: px(10, 20, 45), margin: r.quizas(0.5, ['10px', '20px 0 0 60px', '40px', '0 auto', '-5px', '30px 0 0 130px']),
+        position: r.quizas(0.25, ['relative', 'absolute']), float: r.quizas(0.1, ['left', 'right']), 'anchor-scope': r.quizas(0.08, ['all', '--a']), transform: r.quizas(0.07, ['translate(10px,5px)', 'scale(1.5)']), visibility: r.quizas(0.03, ['hidden']) };
+      if (estilo.position) Object.assign(estilo, { left: r.quizas(0.7, ['10px', '60px', '180px', '-20px']), top: r.quizas(0.7, ['5px', '40px', '110px']) });
+      if (hondura && clase > 0.75) { Object.assign(estilo, { width: r.de(['auto', '150px', '220px']), height: r.de(['auto', '60px', '120px']), overflow: r.quizas(0.35, ['hidden', 'auto', 'clip']) }); return el('div', estilo, suelo(hondura - 1) + (r.si(0.3) ? anclada(0) : '')); }
+      return el('div', estilo, r.si(0.4) ? texto(r, 2) : '');
+    }).join('');
+    const reglas = `<style>@position-try --x{position-area:${casilla()};${r.si(0.3) ? 'width:40px' : ''}}@position-try --y{inset:auto;left:${ancla('left')};top:${ancla('top')};${r.si(0.3) ? 'margin:2px' : ''}}@position-try --z{${r.de(['width:15px;height:8px', 'justify-self:center;position-area:bottom', 'margin:0;max-width:30px', 'position-anchor:--b'])}}</style>`;
+    const bloque = { position: r.si(0.85) ? 'relative' : undefined, width: r.de(['200px', '300px', '100%', '150px']), height: r.de(['100px', '200px', '150px']), margin: r.quizas(0.3, ['20px', '30px 0 0 50px']), padding: r.quizas(0.15, ['8px']), border: r.quizas(0.15, ['3px solid']), direction: r.quizas(0.12, ['rtl']), overflow: r.quizas(0.1, ['hidden', 'auto']) };
+    return (r.si(0.5) ? reglas : '') + el('div', bloque, suelo(1) + veces(r.entre(1, 3), (i) => anclada(i)).join('') + (r.si(0.3) ? suelo(0) : ''));
+  },
+
   /** Todo dentro de todo. */
   mezcla(r, hondura = 3) {
     const D = ['block', 'block', 'flex', 'grid', 'inline-block', 'table', 'inline', 'flow-root', 'inline-flex', 'table-cell', 'list-item', 'inline-grid'];
@@ -248,6 +332,7 @@ const TEMAS = {
 const ALINEACIONES = ['top', 'bottom', 'middle', 'super', 'sub', '5px', '-3px', '50%', 'text-top', 'text-bottom', 'baseline'];
 const BLANCOS = ['nowrap', 'pre', 'pre-wrap', 'pre-line', 'normal', 'break-spaces'];
 const ALINEAR = ['start', 'end', 'center', 'stretch', 'baseline', 'flex-start', 'flex-end', 'normal', 'last baseline'];
+const JUSTIFICAR = ALINEAR.filter((a) => !a.endsWith('baseline'));
 const REPARTIR = ['start', 'end', 'center', 'space-between', 'space-around', 'space-evenly', 'stretch', 'flex-end', 'normal'];
 
 // ------------------------------------------------------------------ preguntar a los dos
@@ -286,10 +371,21 @@ async function chromium(casos) {
 }
 let pagina;
 
+/** Lo mismo, pero si alguna página cuelga a Chromium, la busca partiendo la lista y la deja sin geometría. Con `subgrid` pasa. */
+async function chromiumEntero(casos) {
+  try { return await chromium(casos); }
+  catch (e) {
+    if (!/plazo agotado/.test(e.message)) throw e;
+    if (casos.length === 1) return [null];
+    const mitad = casos.length >> 1;
+    return [...await chromiumEntero(casos.slice(0, mitad)), ...await chromiumEntero(casos.slice(mitad))];
+  }
+}
+
 /** Las diferencias de cada página, o nada si sale igual. */
 async function comparar(casos) {
   const geometrias = [], reloj = [performance.now()];
-  for (let i = 0; i < casos.length; i += 400) geometrias.push(...(await chromium(casos.slice(i, i + 400))));
+  for (let i = 0; i < casos.length; i += 400) geometrias.push(...(await chromiumEntero(casos.slice(i, i + 400))));
   const archivo = join(dirname(pagina), 'casos.json');
   writeFileSync(archivo, JSON.stringify({ antes: ANTES, casos: casos.map((html, i) => ({ html, geometria: geometrias[i] })) }));
   reloj.push(performance.now());
@@ -305,6 +401,17 @@ async function comparar(casos) {
 }
 
 // ------------------------------------------------------------------ reducir
+
+/** Tiene un `subgrid` que no está en una rejilla. Ahí tendría que valer `none`, pero Chromium no deja crecer sus pistas: no se comparan. */
+function suelta(html) {
+  const abiertas = [];
+  for (const [, cierra, tag, estilo = ''] of html.matchAll(/<(\/?)(\w+)(?:\s+style="([^"]*)")?[^>]*>/g)) {
+    if (cierra) { abiertas.pop(); continue; }
+    if (/:subgrid/.test(estilo) && (!/display:(inline-)?grid/.test(abiertas.at(-1) ?? '') || /position:(absolute|fixed)|contain:layout/.test(estilo))) return true;
+    if (!SIN_CIERRE.has(tag)) abiertas.push(estilo);
+  }
+  return false;
+}
 
 /** Todas las maneras de quitar una sola cosa de una página: un elemento, una propiedad, un atributo o un texto. */
 function reducciones(html) {
@@ -341,7 +448,7 @@ function reducciones(html) {
     if (t.length > 1 && t.trim() !== 'a') out.add(antes + 'a' + despues);
   }
   out.delete(html);
-  return [...out];
+  return [...out].filter((h) => !suelta(h));
 }
 
 /** Se quita todo lo que se pueda mientras siga sin salir igual. En cada vuelta se prueban todas las maneras a la vez. */
@@ -374,7 +481,7 @@ if (orden === 'ver') {
   console.log(`${tema}: ${casos.length - mal.length} de ${casos.length} iguales (${((1 - mal.length / casos.length) * 100).toFixed(1)} %)`);
   if (orden === 'guardar') {
     const dir = join(RAIZ, 'crates/layout/tests/azar'); mkdirSync(dir, { recursive: true });
-    const filas = casos.map((html, i) => JSON.stringify({ html, geometria: geometrias[i] }));
+    const filas = casos.map((html, i) => ({ html, geometria: geometrias[i] })).filter((c) => c.geometria).map((c) => JSON.stringify(c));
     writeFileSync(join(dir, `${tema}.json`), `{"antes":${JSON.stringify(ANTES)},"casos":[\n${filas.join(',\n')}\n]}\n`);
   } else {
     const vistos = new Set();

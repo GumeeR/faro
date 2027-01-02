@@ -63,7 +63,7 @@ mod text;
 mod traverse;
 pub mod validate;
 
-pub use document::Document;
+pub use document::{Document, Trees};
 pub use error::{DomError, ErrorKind};
 pub use log::{Mutation, Recording};
 pub use name::Name;

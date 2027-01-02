@@ -181,9 +181,11 @@ impl Live {
                 Event::End => lose(true, reader.retry, String::new()),
                 Event::Failed(error) => {
                     // Lo que está prohibido lo seguirá estando la próxima vez.
-                    use ErrorKind::{Blocked, Cors, InvalidRequest, Redirect, UnsupportedScheme};
-                    let is_final =
-                        matches!(error.kind(), Blocked | Cors | InvalidRequest | Redirect | UnsupportedScheme);
+                    use ErrorKind::{Blocked, Cors, Filtered, InvalidRequest, Redirect, UnsupportedScheme};
+                    let is_final = matches!(
+                        error.kind(),
+                        Blocked | Cors | Filtered | InvalidRequest | Redirect | UnsupportedScheme
+                    );
                     lose(!is_final, reader.retry, error.to_string());
                 }
             }

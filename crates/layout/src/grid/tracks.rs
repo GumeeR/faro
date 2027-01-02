@@ -36,6 +36,8 @@ pub(super) struct Track {
     pub base: Lu,
     /// Hasta dónde puede crecer. [`Lu::MAX`] es sin límite.
     limit: Lu,
+    /// Lo que mide como poco si depende del contenido: lo que rodea a las rejillas de dentro que la usan, estén vacías o no.
+    pub floor: Lu,
     /// Su límite acaba de dejar de ser infinito: en el paso siguiente todavía puede crecer sin tope.
     grows_freely: bool,
 }
@@ -82,7 +84,7 @@ impl Track {
             (_, TrackBreadth::Auto) => MaxSize::Auto,
             (_, TrackBreadth::Flex(fr)) => MaxSize::Flex(*fr),
         };
-        Track { min, max, base: Lu::ZERO, limit: Lu::MAX, grows_freely: false }
+        Track { min, max, base: Lu::ZERO, limit: Lu::MAX, floor: Lu::ZERO, grows_freely: false }
     }
 
     /// Una pista que no mide nada, como las vacías de `auto-fit`.
@@ -91,8 +93,17 @@ impl Track {
         max: MaxSize::Fixed(Lu::ZERO),
         base: Lu::ZERO,
         limit: Lu::ZERO,
+        floor: Lu::ZERO,
         grows_freely: false,
     };
+
+    /// Lo que mide, si es un tamaño fijo.
+    pub fn known(&self) -> Option<Lu> {
+        match (self.min, self.max) {
+            (MinSize::Fixed(min), MaxSize::Fixed(max)) if max <= min => Some(min),
+            _ => None,
+        }
+    }
 
     fn is_flexible(&self) -> bool {
         matches!(self.max, MaxSize::Flex(_))
@@ -132,9 +143,7 @@ pub(super) struct Context {
 /// Calcula [`base`](Track::base) de cada pista.
 pub(super) fn size(tracks: &mut [Track], items: &[Demand], cx: &Context) {
     for track in tracks.iter_mut() {
-        if let MinSize::Fixed(size) = track.min {
-            track.base = size;
-        }
+        track.base = if let MinSize::Fixed(size) = track.min { size } else { track.floor };
         if let MaxSize::Fixed(size) = track.max {
             track.limit = size.max(track.base);
         }
@@ -443,7 +452,7 @@ mod tests {
     use super::*;
 
     fn track(min: MinSize, max: MaxSize) -> Track {
-        Track { min, max, base: Lu::ZERO, limit: Lu::MAX, grows_freely: false }
+        Track { min, max, base: Lu::ZERO, limit: Lu::MAX, floor: Lu::ZERO, grows_freely: false }
     }
 
     fn fixed(px: i32) -> Track {
@@ -454,8 +463,14 @@ mod tests {
         track(MinSize::Auto, MaxSize::Flex(n))
     }
 
-    const AUTO: Track =
-        Track { min: MinSize::Auto, max: MaxSize::Auto, base: Lu::ZERO, limit: Lu::MAX, grows_freely: false };
+    const AUTO: Track = Track {
+        min: MinSize::Auto,
+        max: MaxSize::Auto,
+        base: Lu::ZERO,
+        limit: Lu::MAX,
+        floor: Lu::ZERO,
+        grows_freely: false,
+    };
 
     /// Un elemento que se puede encoger hasta `min` y se siente a gusto con `max`.
     fn item(from: usize, to: usize, min: i32, max: i32) -> Demand {

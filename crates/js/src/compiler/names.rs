@@ -110,7 +110,7 @@ impl Compiler<'_> {
         for binding in bindings {
             let place = if binding.captured || self.mark() >= MAX_LOCALS {
                 vars.push(ScopeVar {
-                    name: binding.name.clone(),
+                    name: self.env.heap.lasting_name(&binding.name),
                     kind: binding.kind,
                     starts_empty: binding.needs_check || binding.kind.is_lexical(),
                 });

@@ -7,6 +7,7 @@
 mod combine;
 
 use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 
 use combine::{Element, Kind, combine};
 
@@ -16,7 +17,7 @@ use crate::function::attached_object;
 use crate::jobs::Job;
 use crate::object::{NativeData, Object};
 use crate::vm::coroutine;
-use crate::{Args, Context, JsResult, Trace, Tracer, Value};
+use crate::{Args, Context, Forker, JsResult, Trace, Tracer, Value};
 
 /// Contenido de una promesa.
 pub(crate) struct PromiseData {
@@ -124,6 +125,18 @@ impl Trace for PromiseData {
 impl NativeData for PromiseData {
     fn class_name(&self) -> &'static str {
         "Promise"
+    }
+
+    /// Si alguien la espera, no: lo que haya que hacer entonces puede ser cualquier cosa.
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        let state = match &*self.state.borrow() {
+            State::Pending(reactions) if reactions.is_empty() => State::Pending(Vec::new()),
+            State::Pending(_) => return None,
+            State::Fulfilled(value) => State::Fulfilled(forker.value(value)),
+            State::Rejected(value) => State::Rejected(forker.value(value)),
+        };
+        let (is_handled, was_reported) = (self.is_handled.clone(), self.was_reported.clone());
+        Some(Rc::new(PromiseData { state: RefCell::new(state), is_handled, was_reported }))
     }
 }
 
@@ -438,6 +451,10 @@ impl Trace for Resolving {
 impl NativeData for Resolving {
     fn class_name(&self) -> &'static str {
         "Resolving"
+    }
+
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        Some(Rc::new(Resolving { promise: forker.object(&self.promise), is_done: self.is_done.clone() }))
     }
 }
 

@@ -193,8 +193,7 @@ impl WebFonts {
         let families = self.known.iter().filter(|k| k.is_offered).map(|k| k.rule.family.to_lowercase()).collect();
         let mut has_new = false;
         for (request, letters) in used(document, fields, styles, &families) {
-            let letters: Vec<char> = letters.into_iter().collect();
-            for key in self.matching(&request, &letters) {
+            for key in self.matching(&request, &letters.list()) {
                 has_new |= self.load(key, fonts, start);
             }
         }
@@ -252,6 +251,32 @@ impl WebFonts {
     }
 }
 
+/// Unas letras sin repetir. Hay que mirar las de toda la página, y casi todas son ASCII: para esas basta con un sitio por letra.
+struct Letters {
+    ascii: [bool; 128],
+    others: HashSet<char>,
+}
+
+impl Letters {
+    fn add(&mut self, text: &str) {
+        if text.is_ascii() {
+            text.bytes().for_each(|byte| self.ascii[usize::from(byte & 127)] = true);
+            return;
+        }
+        for c in text.chars() {
+            match self.ascii.get_mut(c as usize) {
+                Some(place) => *place = true,
+                None => _ = self.others.insert(c),
+            }
+        }
+    }
+
+    fn list(&self) -> Vec<char> {
+        let ascii = (0..128u8).filter(|byte| self.ascii[usize::from(*byte)]).map(char::from);
+        ascii.chain(self.others.iter().copied()).collect()
+    }
+}
+
 /// Lo que distingue a una fuente de otra de la misma familia: las familias, el peso, la anchura y la inclinación.
 type Look = (Arc<[Family]>, u32, u32, (u8, u32));
 
@@ -259,7 +284,7 @@ type Look = (Arc<[Family]>, u32, u32, (u8, u32));
 struct Used<'a> {
     /// Las familias que interesan, en minúsculas.
     families: &'a HashSet<String>,
-    groups: Vec<(FontRequest, HashSet<char>)>,
+    groups: Vec<(FontRequest, Letters)>,
     places: HashMap<Look, usize>,
     /// El grupo de cada estilo, si alguno de los suyos interesa.
     styles: HashMap<*const ComputedStyle, Option<usize>>,
@@ -281,7 +306,7 @@ impl Used<'_> {
         let next = self.groups.len();
         let place = *self.places.entry(look).or_insert(next);
         if place == next {
-            self.groups.push((request, HashSet::default()));
+            self.groups.push((request, Letters { ascii: [false; 128], others: HashSet::default() }));
         }
         Some(place)
     }
@@ -299,7 +324,7 @@ impl Used<'_> {
             }
         };
         if let Some(group) = group {
-            self.groups[group].1.extend(text.chars());
+            self.groups[group].1.add(text);
         }
     }
 
@@ -323,7 +348,7 @@ fn used(
     fields: &Fields,
     styles: &StyleTree,
     families: &HashSet<String>,
-) -> Vec<(FontRequest, HashSet<char>)> {
+) -> Vec<(FontRequest, Letters)> {
     let mut used = Used { families, groups: Vec::new(), places: HashMap::default(), styles: HashMap::default() };
     for node in document.descendants(document.root()) {
         if let Some(text) = document.text(node) {

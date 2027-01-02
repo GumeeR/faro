@@ -1,0 +1,66 @@
+— todo
+focus abajo: centro,izq10 YX0
+focus visible: otro,izq10 Y0X0
+focus a medias: abajo0,izq10 YX0
+focus a medias arriba: arriba0,izq10 YX0
+focus arriba: centro,izq10 YX0
+focus derecha: otro,centro Y0X
+focus diagonal: centro,centro YX
+focus div: centro,izq10 YX0
+focus preventScroll: 0
+focus dos veces: otro,izq10 Y0X0
+focus margen: centro,izq10 YX0
+focus relleno: 50
+focus caja: centro,izq10 Y0X0
+focus caja lejos: centro,izq10 YX0 centro,izq0 YX0 centro,izq10 YX0
+focus caja oculta: centro,izq10 Y0X0
+focus caja clip: 0centro,izq10 YX0
+focus fijo fuera: 0,0
+vista fijo fuera: 0,500
+focus fijo abajo: 0,0
+vista fijo abajo: 0,500
+focus fijo visible: 0,0
+vista fijo visible: 0,500
+focus dentro de fijo: 300
+vista dentro de fijo: 300
+focus caja en fijo: 300centro,izq10 YX0
+fijo en transform: centro,izq10 YX0
+fijo en caja: 0,0
+absoluto sale de caja: 0 arriba0,izq10 YX0
+vista: arriba0,izq10 YX0 0,x
+vista true: arriba0,izq10 YX0 0,x
+vista false: abajo0,izq10 YX0 x,0
+vista {}: arriba0,izq10 YX0 0,x
+vista start: arriba0,izq10 YX0 0,x
+vista inline start: arriba0,izq0 YX 0,x
+vista margen start: arriba10,izq10 YX0 10,x
+vista relleno start: arriba12,izq10 YX0 12,x
+vista center: centro,izq10 YX0 x,x
+vista inline center: arriba0,centro YX 0,x
+vista margen center: otro,izq10 YX0 x,x
+vista relleno center: otro,izq10 YX0 x,x
+vista end: abajo0,izq10 YX0 x,0
+vista inline end: arriba0,der0 YX 0,x
+vista margen end: abajo25,izq10 YX0 x,25
+vista relleno end: abajo35,izq10 YX0 x,35
+vista nearest: abajo0,izq10 YX0 x,0
+vista inline nearest: arriba0,der0 YX 0,x
+vista margen nearest: abajo25,izq10 YX0 x,25
+vista relleno nearest: abajo35,izq10 YX0 x,35
+vista relleno %: otro,izq10 YX0 60,x
+vista nearest visible: otro,izq10 Y0X0 100,x
+vista container: arriba0,izq10 Y0X00
+vista mala: TypeError: Failed to execute 'scrollIntoView' on 'Element': Failed to read the 'block' property from 'ScrollIntoViewOptions': The provided value 'x' is not a valid enum value of type ScrollLogicalPosition.
+vista null: arriba0,izq10 YX0 0,x
+vista numero: arriba0,izq10 YX0 0,x
+vista none: 50
+vista caja margen: 973,75
+ancla: arriba9,izq10 YX09
+focus en marco: 840 160 otro,izq0 YX0
+pegado: 2500
+suave: true
+focus select: centro,izq0 YX0
+dos cajas: 370,800,1350
+en una sombra: 460,1750
+en un dibujo: 2000
+si hace falta: 1720,2000,1440

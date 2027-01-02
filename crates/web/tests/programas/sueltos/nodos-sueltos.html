@@ -1,0 +1,134 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+// Pone propiedades y oyentes; ninguno captura nada, así que no sujetan a nadie más.
+const vestir = (e, n) => {
+  e.nombre = n;
+  e.datos = { n, lista: [1, 2] };
+  e.addEventListener('click', function () { log('oyente', this.nombre); });
+  e.onclick = function () { log('onclick', this.nombre, this.datos); };
+  return e;
+};
+const crear = (tag, n) => vestir(document.createElement(tag), n);
+
+const familia = () => {
+  const padre = crear('div', 'padre'), hijo = crear('p', 'hijo'), hermano = crear('span', 'hermano');
+  const texto = document.createTextNode('hola'), nota = document.createComment('nota');
+  texto.marca = 'del texto';
+  nota.marca = 'del comentario';
+  hermano.setAttribute('onclick', "log('atributo', this.nombre)");
+  hermano.append(texto);
+  padre.append(hijo, hermano, nota);
+  return hijo;
+};
+
+prueba('un nodo suelto en una variable', async () => {
+  const e = crear('div', 'solo');
+  await pausa();
+  log(e, e.nombre, e.datos, e.isConnected, e.parentNode);
+  e.click();
+});
+
+prueba('desde un hijo al padre y al hermano', async () => {
+  const hijo = familia();
+  await pausa();
+  const padre = hijo.parentNode;
+  log(padre, padre.nombre, padre.datos, padre.childNodes.length);
+  padre.click();
+  const hermano = hijo.nextSibling;
+  log(hermano.nombre, hermano.datos);
+  hermano.onclick = null;
+  hermano.click();
+  log(hermano.firstChild.marca, hermano.firstChild.data, padre.lastChild.marca, padre.lastChild.data);
+  log(hijo.parentNode === padre, padre.firstChild === hijo, hermano.previousSibling === hijo);
+});
+
+prueba('el atributo onclick, sin haberlo leído antes', async () => {
+  const hijo = (() => {
+    const p = document.createElement('div');
+    p.innerHTML = '<b></b><i onclick="log(\'del atributo\', this.title, event.type)" title="t"></i>';
+    return p.firstChild;
+  })();
+  await pausa();
+  hijo.nextSibling.click();
+  log(typeof hijo.nextSibling.onclick, hijo.parentNode.innerHTML);
+});
+
+prueba('del fondo a la raíz', async () => {
+  const fondo = (() => {
+    let e = crear('div', 'nivel 0');
+    for (let i = 1; i < 6; i++) e = e.appendChild(crear('div', 'nivel ' + i));
+    return e;
+  })();
+  await pausa();
+  for (let e = fondo; e; e = e.parentNode) log(e.nombre, e.datos.n);
+  fondo.click();
+});
+
+prueba('solo queda un nodo de texto', async () => {
+  const t = (() => {
+    const e = crear('p', 'con texto');
+    e.append('uno');
+    return e.firstChild;
+  })();
+  await pausa();
+  log(t.data, t.parentNode.nombre);
+  t.parentNode.click();
+});
+
+prueba('cloneNode no copia propiedades', async () => {
+  const copia = (() => {
+    const e = crear('div', 'original');
+    e.setAttribute('onclick', "log('atributo de', this.className, this.nombre)");
+    e.onclick = null;
+    e.setAttribute('onclick', "log('atributo de', this.className, this.nombre)");
+    e.className = 'c';
+    e.appendChild(crear('b', 'nieto'));
+    return e.cloneNode(true);
+  })();
+  await pausa();
+  log(copia, copia.nombre, copia.datos, copia.firstChild.nombre, copia.firstChild.onclick);
+  copia.click();
+  copia.firstChild.addEventListener('x', () => log('x'));
+  copia.firstChild.dispatchEvent(new Event('x'));
+});
+
+prueba('se quita de la página y se vuelve a poner', async () => {
+  const hijo = (() => {
+    const s = crear('section', 'seccion');
+    s.id = 'vuelve';
+    const h = crear('button', 'boton');
+    h.id = 'boton';
+    s.append(h);
+    document.body.append(s);
+    s.remove();
+    return h;
+  })();
+  await pausa();
+  log(document.getElementById('boton'), hijo.isConnected);
+  document.body.append(hijo.parentNode);
+  const s = document.getElementById('vuelve');
+  log(s.nombre, s.datos, document.getElementById('boton') === hijo, hijo.isConnected);
+  document.getElementById('boton').click();
+  s.click();
+  s.remove();
+});
+
+prueba('un trozo de la página del que solo queda un nieto', async () => {
+  const nieto = (() => {
+    const d = document.createElement('div');
+    document.body.append(d);
+    d.innerHTML = '<ul><li>a</li><li>b</li></ul>';
+    vestir(d, 'caja');
+    vestir(d.querySelector('ul'), 'lista');
+    const li = d.querySelector('li');
+    d.remove();
+    return li;
+  })();
+  await pausa();
+  log(nieto.parentNode.nombre, nieto.parentNode.parentNode.nombre, nieto.parentNode.parentNode.innerHTML);
+  nieto.click();
+});
+</script>

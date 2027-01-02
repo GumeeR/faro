@@ -3,55 +3,103 @@ const G = globalThis, { text, flag, int, float, link, choice } = faro.reflect;
 
 // ---------------------------------------------------------------------- Element: medidas, desplazamiento y foco
 
+const SIDES = ['x', 'y', 'width', 'height'], rectBrand = 'DOMRect DOMRectReadOnly', pointBrand = 'DOMPoint DOMPointReadOnly';
+/** Las cuatro medidas se guardan en el objeto, y las dan funciones de Rust: se leen sin parar. */
 class DOMRectReadOnly {
-  constructor(x = 0, y = 0, width = 0, height = 0) { this._ = [+x, +y, +width, +height]; Object.defineProperty(this, '_', { enumerable: false }); }
-  get x() { return this._[0]; } get y() { return this._[1]; } get width() { return this._[2]; } get height() { return this._[3]; }
-  get top() { return Math.min(this.y, this.y + this.height); } get bottom() { return Math.max(this.y, this.y + this.height); }
-  get left() { return Math.min(this.x, this.x + this.width); } get right() { return Math.max(this.x, this.x + this.width); }
+  constructor(x = 0, y = 0, width = 0, height = 0) { faro.extend(this, 'DOMRectReadOnly', [+x, +y, +width, +height]); }
+  static { faro.fields(this.prototype, 'DOMRectReadOnly', SIDES); faro.rectEdges(this.prototype); }
   toJSON() { const { x, y, width, height, top, right, bottom, left } = this; return { x, y, width, height, top, right, bottom, left }; }
   static fromRect(r = {}) { return new this(r.x, r.y, r.width, r.height); }
 }
-class DOMRect extends DOMRectReadOnly {
-  get x() { return this._[0]; } set x(v) { this._[0] = +v; } get y() { return this._[1]; } set y(v) { this._[1] = +v; }
-  get width() { return this._[2]; } set width(v) { this._[2] = +v; } get height() { return this._[3]; } set height(v) { this._[3] = +v; }
-}
-class DOMRectList extends Array { item(i) { return this[i] ?? null; } }
+/** Las mismas que en la que no se puede cambiar, con cómo se escriben. */
+const writable = (c, brand, names) => faro.slots(c.prototype, brand, 0, Object.fromEntries(names.map((name) => [name, (v) => +v])));
+class DOMRect extends DOMRectReadOnly { constructor(x, y, width, height) { super(x, y, width, height); faro.extend(this, rectBrand, []); } }
+writable(DOMRect, 'DOMRect', SIDES);
+faro.register('DOMRect', DOMRect.prototype);
+const listRects = faro.listing('DOMRectList');
 class DOMPointReadOnly {
-  constructor(x = 0, y = 0, z = 0, w = 1) { Object.assign(this, { x: +x, y: +y, z: +z, w: +w }); }
+  constructor(x = 0, y = 0, z = 0, w = 1) { faro.extend(this, 'DOMPointReadOnly', [+x, +y, +z, +w]); }
+  static { faro.fields(this.prototype, 'DOMPointReadOnly', ['x', 'y', 'z', 'w']); }
   static fromPoint(p = {}) { return new this(p.x, p.y, p.z, p.w); }
   toJSON() { return { x: this.x, y: this.y, z: this.z, w: this.w }; }
 }
-class DOMPoint extends DOMPointReadOnly {}
-faro.expose(DOMRectReadOnly, DOMRect, DOMRectList, DOMPointReadOnly, DOMPoint);
-faro.rectList = (list) => { const out = new DOMRectList(); for (const r of list) out.push(new DOMRect(...r)); return out; };
+class DOMPoint extends DOMPointReadOnly { constructor(x, y, z, w) { super(x, y, z, w); faro.extend(this, pointBrand, []); } }
+writable(DOMPoint, 'DOMPoint', ['x', 'y', 'z', 'w']);
+faro.expose(DOMRectReadOnly, DOMRect, DOMPointReadOnly, DOMPoint);
+/** Lo que se copia en los mensajes con sus datos y nada más. */
+faro.shapes = { __proto__: null, DOMRect: DOMRect.prototype, DOMRectReadOnly: DOMRectReadOnly.prototype, DOMPoint: DOMPoint.prototype, DOMPointReadOnly: DOMPointReadOnly.prototype };
+faro.rectList = (list) => { const out = []; for (let i = 0; i < list.length; i++) { const r = list[i]; out[i] = faro.record(DOMRect.prototype, rectBrand, r[0], r[1], r[2], r[3]); } return listRects(out); };
 
 /** A quién hay que mover cuando se pide mover un elemento: el de fuera del todo mueve la ventana. */
 const scroller = (e) => (e === document.documentElement && document.compatMode === 'CSS1Compat') || (e === document.body && document.compatMode !== 'CSS1Compat') ? document : e;
-const options = (args, now) => {
-  if (args.length === 1 && typeof args[0] === 'object') return [args[0]?.left ?? now[0], args[0]?.top ?? now[1]];
-  return args.length ? [args[0], args[1]] : now;
-};
 const number = (v) => (Number.isFinite(+v) ? +v : 0);
-/** Mueve lo de dentro de un elemento: poco a poco si lo pide `how` o, cuando no dice nada, `scroll-behavior`. */
-const move = (e, x, y, how) => faro.scrollTo(e, x, y, how === 'smooth' || (how !== 'instant' && faro.scrollsSmoothly(e)));
-faro.scrolling = (find) => ({
-  scroll(...args) { this.scrollTo(...args); },
-  scrollTo(...args) { const e = find(this), [x, y] = options(args, faro.scrollOf(e)); move(e, number(x), number(y), args.length === 1 ? args[0]?.behavior : undefined); },
-  scrollBy(...args) { const e = find(this), now = faro.scrollOf(e), [x, y] = options(args, [0, 0]); move(e, now[0] + number(x), now[1] + number(y), args.length === 1 ? args[0]?.behavior : undefined); },
+const BEHAVIORS = ['auto', 'instant', 'smooth'];
+/** Lo que se pide con los argumentos de `scroll`, `scrollTo` y `scrollBy`: [x, y, cómo]. Un argumento solo tiene que ser un diccionario. */
+const asked = (what, args, now) => {
+  if (!args.length) return now;
+  if (args.length > 1) return [args[0], args[1]];
+  const [o] = args, fail = (why) => { throw new TypeError(`Failed to execute '${what}': ${why}`); };
+  if (o !== undefined && o !== null && typeof o !== 'object' && typeof o !== 'function') fail("The value provided is not of type 'ScrollToOptions'.");
+  const how = o?.behavior;
+  if (how !== undefined && !BEHAVIORS.includes(String(how))) fail(`Failed to read the 'behavior' property from 'ScrollOptions': The provided value '${how}' is not a valid enum value of type ScrollBehavior.`);
+  return [o?.left ?? now[0], o?.top ?? now[1], how === undefined ? how : String(how)];
+};
+
+// ---------------------------------------------------------------------- las promesas de lo que se manda desplazar
+
+// Cada una espera a que lleguen los nodos que se han quedado moviéndose. Se cumple con `{ interrupted }`.
+let jobs = [];
+const arrivalOf = (nodes) => (nodes.length ? new Promise((done) => { jobs[jobs.length] = { left: nodes, isCut: false, done }; }) : Promise.resolve({ interrupted: false }));
+/** Quita de lo que se espera lo que diga `isOver`, y cumple las que ya no esperan nada. */
+const settleJobs = (isOver) => {
+  const waiting = [];
+  for (let i = 0; i < jobs.length; i++) {
+    const job = jobs[i], left = [];
+    for (let k = 0; k < job.left.length; k++) { const node = job.left[k]; if (!isOver(node, job)) left[left.length] = node; }
+    job.left = left;
+    if (left.length) waiting[waiting.length] = job; else job.done({ interrupted: job.isCut });
+  }
+  jobs = waiting;
+};
+/** Mandar otra cosa corta lo que iba de camino. */
+const interrupt = (node) => { if (jobs.length) settleJobs((n, job) => n === node && (job.isCut = true)); };
+// Han llegado unos; los que ya no se mueven sin haber llegado es que los ha parado algo.
+faro.hook('glided', (arrived) => {
+  if (!jobs.length) return;
+  settleJobs((node, job) => { for (let i = 0; i < arrived.length; i++) if (arrived[i] === node) return true; if (faro.isGliding(node)) return false; return (job.isCut = true); });
 });
-const overflows = (e) => { const s = getComputedStyle(e); return s.overflowX !== 'visible' || s.overflowY !== 'visible'; };
-const place = (how, from, to, size, extent) => {
-  // Dónde tiene que quedar algo que va de `from` a `to` en una ventana de `size`.
-  if (how === 'start') return from;
-  if (how === 'end') return to - size;
-  if (how === 'center') return (from + to) / 2 - size / 2;
-  if (from >= 0 && to <= size) return 0;
-  if (from < 0 && to > size) return 0;
-  return (from < 0) === (extent <= size) ? from : to - size;
+
+/** Mueve lo de dentro de un elemento: poco a poco si lo pide `how` o, cuando no dice nada, `scroll-behavior`. Devuelve si se ha quedado moviéndose. */
+const move = (e, x, y, how) => {
+  interrupt(e);
+  faro.scrollTo(e, x, y, how === 'smooth' || (how !== 'instant' && faro.scrollsSmoothly(e)));
+  return faro.isGliding(e);
+};
+faro.scrolling = (find) => {
+  const go = (what, self, args, isBy) => {
+    try {
+      const e = find(self), now = faro.scrollOf(e), [x, y, how] = asked(what, args, isBy ? [0, 0] : now);
+      return arrivalOf(move(e, (isBy ? now[0] : 0) + number(x), (isBy ? now[1] : 0) + number(y), how) ? [e] : []);
+    } catch (error) { return Promise.reject(error); }
+  };
+  return {
+    scroll(...args) { return go("scroll' on 'Element", this, args, false); },
+    scrollTo(...args) { return go("scrollTo' on 'Element", this, args, false); },
+    scrollBy(...args) { return go("scrollBy' on 'Element", this, args, true); },
+  };
+};
+/** `scrollIntoView`: puede mover varias cajas, y la promesa espera a todas las de este documento. */
+const reveal = (e, ...how) => { const nodes = faro.reveal(e, ...how) ?? []; for (let i = 0; i < nodes.length; i++) interrupt(nodes[i]); return arrivalOf(nodes); };
+const PLACES = ['start', 'center', 'end', 'nearest'];
+/** Lo que se le dice a `scrollIntoView`: dónde, cómo y si solo cuenta la caja más cercana. */
+const wanted = (o) => {
+  const one = (name, type, all, other) => { const v = o[name]; if (v === undefined) return other; if (!all.includes(String(v))) throw new TypeError(`Failed to execute 'scrollIntoView' on 'Element': Failed to read the '${name}' property from 'ScrollIntoViewOptions': The provided value '${v}' is not a valid enum value of type ${type}.`); return String(v); };
+  const how = one('behavior', 'ScrollBehavior', ['auto', 'instant', 'smooth'], 'auto'), block = one('block', 'ScrollLogicalPosition', PLACES, 'start'), container = one('container', 'ScrollIntoViewContainer', ['all', 'nearest'], 'all');
+  return [one('inline', 'ScrollLogicalPosition', PLACES, 'nearest'), block, how === 'auto' ? undefined : how === 'smooth', container === 'nearest'];
 };
 faro.mixin(Element.prototype, {
   ...faro.scrolling(scroller),
-  getBoundingClientRect() { return new DOMRect(...faro.rect(this)); },
+  getBoundingClientRect() { return faro.box(this); },
   getClientRects() { return faro.rectList(faro.rects(this)); },
   get clientLeft() { return faro.client(this)[0]; }, get clientTop() { return faro.client(this)[1]; },
   get clientWidth() { return faro.client(this)[2]; }, get clientHeight() { return faro.client(this)[3]; },
@@ -59,23 +107,17 @@ faro.mixin(Element.prototype, {
   get scrollLeft() { return faro.scrollOf(scroller(this))[0]; }, set scrollLeft(v) { const e = scroller(this); move(e, number(v), faro.scrollOf(e)[1]); },
   get scrollTop() { return faro.scrollOf(scroller(this))[1]; }, set scrollTop(v) { const e = scroller(this); move(e, faro.scrollOf(e)[0], number(v)); },
   scrollIntoView(how = true) {
-    const block = typeof how === 'object' ? how?.block ?? 'start' : how ? 'start' : 'end', inline = (typeof how === 'object' && how?.inline) || 'nearest', behavior = typeof how === 'object' ? how?.behavior : undefined;
-    for (let e = this.parentElement; e; e = e.parentElement) {
-      if (scroller(e) === document || !overflows(e)) continue;
-      const [x, y, w, h] = faro.rect(this), [ex, ey] = faro.rect(e), [cl, ct, cw, ch] = faro.client(e);
-      e.scrollBy({ left: place(inline, x - ex - cl, x + w - ex - cl, cw, w), top: place(block, y - ey - ct, y + h - ey - ct, ch, h), behavior });
-    }
-    const [x, y, w, h] = faro.rect(this), [vw, vh] = faro.viewport();
-    G.scrollBy({ left: place(inline, x, x + w, vw, w), top: place(block, y, y + h, vh, h), behavior });
+    if (typeof how !== 'object') return reveal(this, 'nearest', how ? 'start' : 'end');
+    // Como el resto de lo que contesta con una promesa, no lanza: la rechaza.
+    try { return reveal(this, ...wanted(how ?? {})); } catch (e) { return Promise.reject(e); }
   },
-  scrollIntoViewIfNeeded() { this.scrollIntoView({ block: 'nearest' }); },
+  scrollIntoViewIfNeeded(isCentered = true) { const how = isCentered ? 'needed' : 'nearest'; faro.reveal(this, how, how); },
   checkVisibility(o = {}) {
     if (!faro.isRendered(this)) return false;
     const s = getComputedStyle(this);
     return !((o.checkVisibilityCSS || o.visibilityProperty) && s.visibility !== 'visible') && !((o.checkOpacity || o.opacityProperty) && s.opacity === '0');
   },
   setPointerCapture(id) { faro.captured = this; }, releasePointerCapture(id) { if (faro.captured === this) faro.captured = null; }, hasPointerCapture(id) { return faro.captured === this; },
-  requestFullscreen() { return Promise.reject(new TypeError('fullscreen error')); },
   getHTML() { return this.innerHTML; }, setHTMLUnsafe(html) { this.innerHTML = html; },
   computedStyleMap() { const s = getComputedStyle(this); return { get: (n) => s.getPropertyValue(n) }; },
 });
@@ -105,6 +147,8 @@ const datasets = new WeakMap(), dataset = (e) => {
   return datasets.get(e);
 };
 faro.expose(DOMStringMap);
+const maps = new WeakMap(), { get: attributes } = Object.getOwnPropertyDescriptor(Element.prototype, 'attributes');
+faro.properties(Element.prototype, { attributes: { get() { let own = maps.get(this); if (!own) maps.set(this, own = attributes.call(this)); return own; } } });
 const styles = new WeakMap();
 const inline = { get() { if (!styles.has(this)) styles.set(this, faro.inlineStyle(this)); return styles.get(this); }, set(v) { this.style.cssText = v; } };
 
@@ -117,7 +161,7 @@ faro.isFocusable = (e) => faro.isElement(e) && e.isConnected && !isDisabled(e) &
 faro.focus = (e, byKeyboard = false) => {
   const old = faro.focused();
   if (e === old) return;
-  const { FocusEvent } = G;
+  const { FocusEvent } = faro.Events;
   const before = old && valueWhenFocused.get(old);
   // Lo que se estuviera componiendo se queda como está antes de irse.
   faro.settle?.(old);
@@ -143,7 +187,7 @@ faro.activeIn = (root) => {
   return e;
 };
 const focusing = {
-  focus(o) { let e = this; const root = faro.shadowRoot(this); if (!faro.isFocusable(e) && root) e = [...root.querySelectorAll('*')].find(faro.isFocusable) ?? e; if (faro.isFocusable(e)) { faro.focus(e); if (!o?.preventScroll) e.scrollIntoView({ block: 'nearest' }); } },
+  focus(o) { let e = this; const root = faro.shadowRoot(this); if (!faro.isFocusable(e) && root) e = [...root.querySelectorAll('*')].find(faro.isFocusable) ?? e; if (faro.focused() === e || !faro.isFocusable(e)) return; faro.focus(e); if (!o?.preventScroll) faro.reveal(e, 'needed', 'needed'); },
   blur() { if (faro.focused() === this) faro.focus(null); },
 };
 
@@ -154,7 +198,7 @@ faro.mixin(HTMLElement.prototype, {
   ...focusing,
   click() {
     if (isDisabled(this)) return;
-    faro.dispatch(this, new G.PointerEvent('click', { bubbles: true, cancelable: true, composed: true, view: faro.view(), detail: 0, pointerId: -1 }));
+    faro.dispatch(this, new faro.Events.PointerEvent('click', { bubbles: true, cancelable: true, composed: true, view: faro.view(), detail: 0, pointerId: -1 }));
   },
   get dataset() { return dataset(this); },
   get innerText() { return faro.isRendered(this) ? faro.innerText(this) : this.textContent; },
@@ -169,8 +213,12 @@ faro.mixin(HTMLElement.prototype, {
   get offsetWidth() { return faro.offset(this)[2]; }, get offsetHeight() { return faro.offset(this)[3]; },
   get isContentEditable() { return this.matches(':read-write') && !['INPUT', 'TEXTAREA'].includes(this.tagName); },
   attachInternals() { return new ElementInternals(this); },
-  showPopover() { faro.togglePopover(this, true); }, hidePopover() { faro.togglePopover(this, false); },
-  togglePopover(force) { const open = this.matches(':popover-open'); if ((force ?? !open) !== open) faro.togglePopover(this, !open); return !open; },
+  showPopover(options) { faro.togglePopover(this, true, options?.source); }, hidePopover() { faro.togglePopover(this, false); },
+  togglePopover(options) {
+    const open = this.matches(':popover-open'), force = options && typeof options === 'object' ? options.force : options;
+    if ((force ?? !open) !== open) faro.togglePopover(this, !open, options?.source);
+    return this.matches(':popover-open');
+  },
 });
 faro.properties(HTMLElement.prototype, {
   style: inline, title: text('title'), lang: text('lang'), accessKey: text('accesskey'), nonce: text('nonce'),
@@ -255,7 +303,7 @@ const svg = (name, Base = G.SVGGraphicsElement ?? SVGElement, methods = {}) => {
 for (const name of ['Div', 'Span', 'Heading', 'Paragraph', 'Pre', 'DList', 'UList', 'Menu', 'Head', 'Html', 'Picture', 'Unknown', 'HR', 'BR'])
   html(`HTML${name}Element`, { align: text('align') });
 html('HTMLBodyElement', { bgColor: text('bgcolor'), text: text('text'), background: text('background') });
-faro.handlers(HTMLBodyElement.prototype, faro.windowEvents, () => G);
+faro.handlers(HTMLBodyElement.prototype, faro.windowEvents, true);
 html('HTMLOListElement', { start: int('start', 1), reversed: flag('reversed'), type: text('type') });
 html('HTMLLIElement', { value: int('value'), type: text('type') });
 html('HTMLQuoteElement', { cite: link('cite') });
@@ -266,7 +314,9 @@ html('HTMLBaseElement', { href: { get() { return faro.url(this.getAttribute('hre
 html('HTMLMetaElement', { name: text('name'), content: text('content'), httpEquiv: text('http-equiv'), media: text('media') });
 html('HTMLTitleElement', { text: { get() { return [...this.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join(''); }, set(v) { this.textContent = v; } } });
 html('HTMLFontElement', { color: text('color'), face: text('face'), size: text('size') });
-html('HTMLMapElement', { name: text('name') });
+// Las áreas de un mapa, que son siempre la misma colección.
+const areas = new WeakMap();
+html('HTMLMapElement', { name: text('name') }, HTMLElement, { get areas() { return areas.get(this) ?? areas.set(this, this.getElementsByTagName('area')).get(this); } });
 html('HTMLParamElement', { name: text('name'), value: text('value') });
 html('HTMLSourceElement', { src: link('src'), srcset: text('srcset'), sizes: text('sizes'), media: text('media'), type: text('type'), width: int('width'), height: int('height') });
 html('HTMLSlotElement', { name: text('name') }, HTMLElement, {
@@ -282,7 +332,7 @@ html('HTMLTemplateElement', { content: { get() { return faro.templateContent(thi
 const anchor = {
   href: link('href'), target: text('target'), download: text('download'), ping: text('ping'), rel: text('rel'), hreflang: text('hreflang'), type: text('type'),
   referrerPolicy: text('referrerpolicy'),
-  relList: { get() { return faro.tokens(this, 'rel'); }, set(v) { this.rel = v; } },
+  relList: { get() { return faro.tokens(this, 'rel', 'noopener noreferrer opener'); }, set(v) { this.rel = v; } },
 };
 html('HTMLAnchorElement', { ...anchor, text: { get() { return this.textContent; }, set(v) { this.textContent = v; } }, name: text('name') }, HTMLElement, { toString() { return this.href; } });
 html('HTMLAreaElement', { ...anchor, alt: text('alt'), coords: text('coords'), shape: text('shape') }, HTMLElement, { toString() { return this.href; } });
@@ -307,15 +357,22 @@ html('HTMLImageElement', {
 });
 G.Image = function Image(width, height) { const e = document.createElement('img'); if (width !== undefined) e.width = width; if (height !== undefined) e.height = height; return e; };
 G.Image.prototype = HTMLImageElement.prototype;
+// `blocking="render"` se lee y se escribe, pero no cambia cuándo se pinta: `supports` dice que no.
+const blockings = new WeakMap();
+faro.blocking = {
+  get() { return blockings.get(this) ?? blockings.set(this, faro.tokens(this, 'blocking', '')).get(this); },
+  set(v) { this.setAttribute('blocking', v); },
+};
 html('HTMLScriptElement', {
+  blocking: faro.blocking,
   src: link('src'), type: text('type'), noModule: flag('nomodule'), defer: flag('defer'), charset: text('charset'), integrity: text('integrity'),
-  async: { get() { return this.hasAttribute('async') || false; }, set(v) { this.toggleAttribute('async', !!v); faro.orderScript(this, !v); } },
+  async: { get() { return faro.isAsync(this); }, set(v) { faro.unforceAsync(this); this.toggleAttribute('async', !!v); } },
   crossOrigin: { get() { return this.getAttribute('crossorigin'); }, set(v) { v === null ? this.removeAttribute('crossorigin') : this.setAttribute('crossorigin', v); } },
   referrerPolicy: text('referrerpolicy'), fetchPriority: choice('fetchpriority', ['high', 'low', 'auto'], 'auto'),
   text: { get() { return [...this.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join(''); }, set(v) { this.textContent = v; } },
 });
 HTMLScriptElement.supports = (type) => ['classic', 'module', 'importmap'].includes(type);
-html('HTMLIFrameElement', { frameBorder: text('frameborder'), scrolling: text('scrolling'), marginWidth: text('marginwidth'), marginHeight: text('marginheight'), align: text('align'), longDesc: link('longdesc'), src: link('src'), srcdoc: text('srcdoc'), name: text('name'), width: text('width'), height: text('height'), allow: text('allow'), allowFullscreen: flag('allowfullscreen'), loading: choice('loading', ['lazy', 'eager'], 'eager'), sandbox: { get() { return faro.tokens(this, 'sandbox'); }, set(v) { this.setAttribute('sandbox', v); } }, referrerPolicy: text('referrerpolicy') });
+html('HTMLIFrameElement', { frameBorder: text('frameborder'), scrolling: text('scrolling'), marginWidth: text('marginwidth'), marginHeight: text('marginheight'), align: text('align'), longDesc: link('longdesc'), src: link('src'), srcdoc: text('srcdoc'), name: text('name'), width: text('width'), height: text('height'), allow: text('allow'), allowFullscreen: flag('allowfullscreen'), loading: choice('loading', ['lazy', 'eager'], 'eager'), sandbox: { get() { return faro.tokens(this, 'sandbox', 'allow-downloads allow-forms allow-modals allow-popups allow-same-origin allow-scripts allow-top-navigation allow-top-navigation-by-user-activation'); }, set(v) { this.setAttribute('sandbox', v); } }, referrerPolicy: text('referrerpolicy') });
 html('HTMLEmbedElement', { src: link('src'), type: text('type'), width: text('width'), height: text('height') });
 html('HTMLObjectElement', { data: link('data'), type: text('type'), name: text('name'), width: text('width'), height: text('height') });
 
@@ -361,6 +418,11 @@ html('HTMLDetailsElement', { open: flag('open'), name: text('name') });
 const top = [], returned = new WeakMap();
 const showTop = () => faro.setTopLayer(top);
 const shut = (e) => { const at = top.indexOf(e); if (at >= 0) { top.splice(at, 1); showTop(); } };
+/** Pone un elemento por encima de todo lo demás, y lo quita. */
+faro.raise = (e) => { const at = top.indexOf(e); if (at >= 0) top.splice(at, 1); top.push(e); showTop(); };
+faro.lower = shut;
+/** Lo que se quita de la página deja de estar por encima, sin avisar. */
+faro.hook('topRemoved', (e) => { faro.screenLost(e); shut(e); faro.setState(e, 'modal', false); faro.setState(e, 'popover-open', false); faro.setOpener(e, null); });
 html('HTMLDialogElement', { open: flag('open'), closedBy: text('closedby') }, HTMLElement, {
   get returnValue() { return returned.get(this) ?? ''; }, set returnValue(v) { returned.set(this, String(v)); },
   show() { if (!this.open) { this.open = true; focusFirst(this); } },
@@ -368,14 +430,14 @@ html('HTMLDialogElement', { open: flag('open'), closedBy: text('closedby') }, HT
     if (this.open && top.includes(this)) return;
     if (this.open) faro.fail('InvalidStateError', "Failed to execute 'showModal' on 'HTMLDialogElement': The element already has an 'open' attribute, and therefore cannot be opened modally.");
     if (!this.isConnected) faro.fail('InvalidStateError', "Failed to execute 'showModal' on 'HTMLDialogElement': The element is not in a Document.");
-    previous.set(this, faro.focused());
+    const old = faro.focused(); if (old) previous.set(this, new WeakRef(old));
     this.open = true; top.push(this); showTop(); faro.setState(this, 'modal', true); focusFirst(this);
   },
   close(value) {
     if (!this.open) return;
     this.open = false; shut(this); faro.setState(this, 'modal', false);
     if (value !== undefined) this.returnValue = value;
-    const old = previous.get(this); previous.delete(this);
+    const old = previous.get(this)?.deref(); previous.delete(this);
     if (old?.isConnected) old.focus({ preventScroll: true });
     faro.queueTask(() => faro.fire(this, 'close'));
   },
@@ -384,14 +446,16 @@ html('HTMLDialogElement', { open: flag('open'), closedBy: text('closedby') }, HT
 const previous = new WeakMap();
 const focusFirst = (e) => { const to = e.querySelector('[autofocus]') ?? [...e.querySelectorAll('*')].find(faro.isFocusable); if (to) to.focus(); else faro.focus(null); };
 faro.modal = () => top.findLast((e) => e.tagName === 'DIALOG') ?? null;
-faro.togglePopover = (e, open) => {
+/** `source` es lo que lo ha abierto, si se sabe: a eso se ancla. */
+faro.togglePopover = (e, open, source = null) => {
   if (e.popover === null) faro.fail('NotSupportedError', "Not supported on elements that do not have a valid value for the 'popover' attribute.");
   if (e.matches(':popover-open') === open) return;
-  const states = { oldState: open ? 'closed' : 'open', newState: open ? 'open' : 'closed' };
-  if (!faro.fire(e, 'beforetoggle', G.ToggleEvent, { ...states, cancelable: open })) return;
+  const states = { oldState: open ? 'closed' : 'open', newState: open ? 'open' : 'closed', source };
+  if (!faro.fire(e, 'beforetoggle', faro.Events.ToggleEvent, { ...states, cancelable: open })) return;
   if (open) { if (e.popover === 'auto') for (const other of [...top]) if (other.popover === 'auto' && !other.contains(e)) faro.togglePopover(other, false); top.push(e); showTop(); } else shut(e);
+  faro.setOpener(e, open ? source : null);
   faro.setState(e, 'popover-open', open);
-  faro.queueTask(() => faro.fire(e, 'toggle', G.ToggleEvent, states));
+  faro.queueTask(() => faro.fire(e, 'toggle', faro.Events.ToggleEvent, states));
 };
 faro.popovers = () => top.filter((e) => e.popover === 'auto');
 
@@ -403,7 +467,7 @@ svg('SVGGeometryElement', SVGGraphicsElement);
 svg('SVGTextContentElement', SVGGraphicsElement);
 svg('SVGTextPositioningElement', SVGTextContentElement);
 svg('SVGTextPathElement', SVGTextContentElement);
-for (const name of ['SVG', 'G', 'Use', 'Defs', 'Symbol', 'Image', 'A']) svg(`SVG${name}Element`, name === 'Symbol' ? SVGElement : SVGGraphicsElement);
+for (const name of ['SVG', 'G', 'Use', 'Defs', 'Symbol', 'Image', 'A']) svg(`SVG${name}Element`, SVGGraphicsElement);
 for (const name of ['Text', 'TSpan']) svg(`SVG${name}Element`, SVGTextPositioningElement);
 for (const name of ['Path', 'Rect', 'Circle', 'Ellipse', 'Line', 'Polyline', 'Polygon']) svg(`SVG${name}Element`, SVGGeometryElement);
 for (const name of ['Style', 'Script', 'Title']) svg(`SVG${name}Element`, SVGElement);

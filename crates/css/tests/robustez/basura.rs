@@ -170,6 +170,7 @@ fn declaraciones() {
         // con el nuevo; ni un centro que no se dijo, que se escribe como si se hubiera dicho a medias; ni una transición de una propiedad
         // que se llame como una curva.
         let known = property.starts_with("-webkit-mask")
+            || property == "-webkit-background-origin"
             || css.contains("-webkit-radial-gradient(center,")
             || css.contains("-webkit-repeating-radial-gradient(center,")
             || property.ends_with("transition")

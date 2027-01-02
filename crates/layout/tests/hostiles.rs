@@ -58,6 +58,9 @@ fn cajas_metidas_unas_en_otras() {
         "columns: 1000000000",
         "display: flex",
         "display: grid",
+        "display: grid; grid-template: subgrid / subgrid",
+        "display: grid; grid-template-columns: subgrid; padding: 1px",
+        "display: grid; grid-template-rows: subgrid; align-items: baseline",
         "display: table",
         "display: inline-block",
         "position: relative; z-index: 1",
@@ -94,6 +97,22 @@ fn rejillas_enormes() {
     timed(
         "muchas pistas",
         "<div style='display: grid; grid-template: repeat(99999999, 1px) / repeat(99999999, 1px)'><i></i></div>",
+    );
+    let lent = "display: grid; grid-area: 1 / 1 / -1 / -1; grid-template: subgrid / subgrid";
+    timed(
+        "pistas prestadas a muchas",
+        &format!(
+            "<div style='display: grid; grid-template: repeat(300, auto) / repeat(300, auto)'>{}</div>",
+            format!("<div style='{lent}'><i style='grid-column: span 2'>a</i></div>").repeat(300)
+        ),
+    );
+    timed(
+        "muchas líneas con nombre prestadas",
+        &format!(
+            "<div style='display: grid; grid-template-columns: repeat(9999, [a] 1px [b])'>{}</div>",
+            "<div style='display: grid; grid-column: 1 / -1; grid-template-columns: subgrid repeat(99999999, [c] [d])'></div>"
+                .repeat(50)
+        ),
     );
 }
 

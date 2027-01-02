@@ -2,13 +2,16 @@
 
 use std::rc::Rc;
 
+use super::iterate;
 use super::registers::take;
-use crate::code::{Code, Literal, MethodKind, TaggedTemplate, Template};
+use crate::code::{Code, Literal, MethodKind, Reg, TaggedTemplate, Template};
 use crate::describe::function_name;
 use crate::env::Env;
-use crate::function::new_closure;
+use crate::function::{Forward, NativeCode, NativeFunction, new_closure};
 use crate::key::PropertyKey;
-use crate::object::{Flags, Kind, NewObject, Object, Property, Slot, new_sloppy_arguments, new_strict_arguments};
+use crate::object::{
+    Dense, Flags, Kind, Object, Property, Slot, new_prototype, new_sloppy_arguments, new_strict_arguments,
+};
 use crate::shape::{Attrs, Integrity};
 use crate::string::StringBuilder;
 use crate::symbol::SymbolKind;
@@ -108,7 +111,11 @@ pub(super) fn template_object(ctx: &mut Context, template: &Rc<TaggedTemplate>) 
 
 /// Símbolo con el que se guardan los valores de un nombre privado.
 pub(super) fn private_name(name: &Value) -> Value {
-    Value::Symbol(Symbol::with_kind(name.as_string().cloned(), SymbolKind::Private))
+    match name {
+        // Lo ha hecho el compilador: es el mismo para todos los que ejecuten esta clase.
+        Value::Symbol(_) => name.clone(),
+        _ => Value::Symbol(Symbol::with_kind(name.as_string().cloned(), SymbolKind::Private)),
+    }
 }
 
 /// Pone nombre a una función cuya clave se ha calculado.
@@ -132,22 +139,21 @@ pub(super) fn set_function_name(ctx: &mut Context, func: &Value, key: &Value, ki
     Ok(())
 }
 
-/// Modifica los datos propios de las funciones de JavaScript.
-pub(super) fn with_extra(func: &Value, edit: impl FnOnce(&mut crate::function::ClosureExtra)) {
-    if let Value::Object(func) = func
-        && let Kind::Closure(closure) = &*func.kind()
-    {
-        edit(&mut closure.extra.borrow_mut());
+/// Dice en qué objeto está definido un método que se acaba de crear.
+pub(super) fn set_home(func: &Object, home: &Object) {
+    if let Kind::Closure(closure) = &*func.kind() {
+        let is_first = closure.home.set(home.clone()).is_ok();
+        debug_assert!(is_first);
     }
 }
 
 /// La función que crea los campos de las instancias de una clase, o `undefined`.
 pub(super) fn field_initializer(class: &Value) -> Value {
     match class {
-        Value::Object(class) => match &*class.kind() {
-            Kind::Closure(closure) => closure.extra.borrow().fields.clone().map_or(Value::Undefined, Value::Object),
-            _ => Value::Undefined,
-        },
+        Value::Object(class) => {
+            let fields = class.existing_rare().and_then(|rare| rare.borrow().fields.clone());
+            fields.map_or(Value::Undefined, Value::Object)
+        }
         _ => Value::Undefined,
     }
 }
@@ -183,7 +189,7 @@ pub(super) fn new_class(
             return Err(ctx.type_error(format!("Class extends value {what} is not a constructor or null")));
         }
     };
-    let prototype = NewObject::with_proto(ctx.heap(), prototype_parent.as_ref()).alloc(ctx.heap());
+    let prototype = new_prototype(ctx.heap(), prototype_parent);
     let class = new_closure(ctx, template, env);
     // Crea ya sus propiedades: el prototipo no es el que tendría una función corriente.
     class.unset_flag(Flags::LAZY);
@@ -200,7 +206,7 @@ pub(super) fn new_class(
         class.set_raw_proto(Some(parent));
     }
     prototype.put_own(&ctx.names().constructor, Property::data(&class, Attrs::HIDDEN));
-    with_extra(&Value::Object(class.clone()), |extra| extra.home = Some(prototype.clone()));
+    set_home(&class, &prototype);
     Ok((class, prototype))
 }
 
@@ -247,7 +253,7 @@ pub(super) fn append(array: &Value, items: Vec<Value>) {
 /// El objeto en el que está definido un método, del que parte `super`.
 pub(super) fn home_object(function: Option<&Object>) -> Value {
     match function.map(|function| function.kind()).as_deref() {
-        Some(Kind::Closure(closure)) => Value::from(closure.extra.borrow().home.as_ref()),
+        Some(Kind::Closure(closure)) => Value::from(closure.home.get()),
         _ => Value::Undefined,
     }
 }
@@ -267,6 +273,91 @@ pub(super) fn new_arguments(
         }
         None => new_strict_arguments(ctx, args),
     }
+}
+
+/// Junta los argumentos de la función en marcha: en el objeto `arguments`, o en el array de `...resto`.
+pub(super) fn gather_arguments(ctx: &mut Context, code: &Code, env: Option<&Env>, is_rest: bool) -> Object {
+    let args = loose_arguments(ctx, code, is_rest).to_vec();
+    if is_rest {
+        return ctx.new_array(args);
+    }
+    let callee = Value::from(ctx.frames.last().and_then(|frame| frame.function.as_ref()));
+    new_arguments(ctx, code, args, callee, env)
+}
+
+/// Los argumentos de la función en marcha: todos, o los que le tocan a `...resto`.
+pub(super) fn loose_arguments<'a>(ctx: &'a Context, code: &Code, is_rest: bool) -> &'a [Value] {
+    let args = ctx.frames.last().and_then(|frame| frame.args.as_deref()).unwrap_or_default();
+    args.get(if is_rest { usize::from(code.params) } else { 0 }..).unwrap_or_default()
+}
+
+/// Los argumentos de un [`Op::CallSpread`](crate::code::Op::CallSpread), y dónde está la función. De `f.call(x, ...list)` da los de `f`, que empieza un
+/// registro más allá.
+pub(super) fn spread_call(
+    ctx: &mut Context,
+    code: &Code,
+    regs: &mut [Value],
+    func: Reg,
+    argc: u16,
+) -> JsResult<(Reg, Vec<Value>)> {
+    let at = usize::from(func);
+    let is_call = argc > 0 && forwards_as(ctx, &regs[at], Forward::Call) && regs[at + 1].as_callable().is_some();
+    let skipped = u16::from(is_call);
+    let registers = &mut regs[at + 2 + usize::from(skipped)..=at + 2 + usize::from(argc)];
+    let Some((list, fixed)) = registers.split_last_mut() else { return Ok((func, Vec::new())) };
+    let mut list = std::mem::take(list);
+    if let Value::Bool(is_rest) = list
+        && !code.source.is_shared.get()
+        && !ctx.arrays_iterate_plainly()
+    {
+        // Alguien ha cambiado cómo se recorren los arrays, y hay que recorrer uno de verdad.
+        let gathered = Value::Object(gather_arguments(ctx, code, None, is_rest));
+        list = iterate::spread_last(ctx, code, &gathered)?;
+    }
+    let mut join = |items: &[Value]| {
+        let mut args = Vec::with_capacity(fixed.len() + items.len());
+        args.extend(fixed.iter_mut().map(take));
+        args.extend_from_slice(items);
+        args
+    };
+    let args = match &list {
+        Value::Bool(is_rest) => join(loose_arguments(ctx, code, *is_rest)),
+        Value::Object(array) => join(array.kind().dense().map_or(&[], Dense::as_slice)),
+        _ => join(&[]),
+    };
+    Ok((func + skipped, args))
+}
+
+/// Prepara un [`Op::CallForward`](crate::code::Op::CallForward). Da los argumentos si se pueden pasar sin juntarlos: entonces la función es la que sigue a
+/// `func`. Si no, deja los registros como los quiere una llamada corriente con dos argumentos.
+pub(super) fn forwarded_arguments(
+    ctx: &mut Context,
+    code: &Code,
+    regs: &mut [Value],
+    env: Option<&Env>,
+    func: Reg,
+    list: Reg,
+) -> Option<Vec<Value>> {
+    let (func, at) = (usize::from(func), usize::from(list));
+    if regs[at].is_empty_marker() {
+        let is_rest = list == code.rest;
+        if forwards_as(ctx, &regs[func], Forward::Apply) && regs[func + 1].as_callable().is_some() {
+            return Some(loose_arguments(ctx, code, is_rest).to_vec());
+        }
+        regs[at] = Value::Object(gather_arguments(ctx, code, env, is_rest));
+    }
+    regs[func + 3] = regs[at].clone();
+    None
+}
+
+/// Verdadero si es la función de este mundo que llama así a otra.
+pub(super) fn forwards_as(ctx: &Context, value: &Value, wanted: Forward) -> bool {
+    value.as_object().is_some_and(|function| match &*function.kind() {
+        Kind::Native(NativeFunction { code: NativeCode::Forward { how, .. }, realm }) => {
+            *how == wanted && realm.ptr_eq(ctx.current_realm())
+        }
+        _ => false,
+    })
 }
 
 /// Clave de una propiedad como valor: `ToPropertyKey` sin perder que un índice es un índice.

@@ -128,7 +128,7 @@ impl Builder<'_> {
 
     /// Apunta en un `<script>` lo que necesita quien vaya a ejecutarlo.
     pub(super) fn mark_script(&mut self, id: NodeId) {
-        self.doc.set_parser_inserted(id, true);
+        self.doc.set_force_async(id, !self.s.options.scripting && self.s.context.is_none());
         // Los que llegan con `innerHTML` no se ejecutan nunca.
         self.doc.set_already_started(id, self.s.context.is_some());
     }

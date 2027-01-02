@@ -6,7 +6,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use faro_js::{Args, Context, NativeData, Object, Trace, Tracer, Value};
+use faro_js::{Args, Context, Group, NativeData, Object, Sweep, Trace, Tracer, Value, WeakObject};
 
 /// Ejecuta un programa y da su valor como texto.
 #[track_caller]
@@ -79,6 +79,65 @@ fn los_ciclos_que_pasan_por_funciones_desaparecen() {
         "try { throw { get x() { return this; } }; } catch (e) { e.e = e; const f = () => e; e.f = f; }",
     ] {
         leaves_nothing(source);
+    }
+}
+
+/// Un objeto de cada clase de las que guardan de otra manera sus propiedades con índice.
+const MAKERS: [&str; 15] = [
+    "{}",
+    "[]",
+    "function () {}",
+    "class { x = 1; static y = 2; }",
+    "(() => 1).bind(null)",
+    "new Map()",
+    "new Date()",
+    "new Error('e')",
+    "new String('')",
+    "new ArrayBuffer(2)",
+    "function* () {}()",
+    "Promise.resolve()",
+    "(function () { return arguments; })()",
+    "(function (p, q) { return arguments; })(1, 2)",
+    "new (class extends Map { constructor() { super(); this[9] = this; } })()",
+];
+/// Y las maneras de ponérselas.
+const FILLS: [&str; 6] = [
+    "o[0] = v; o[1] = v;",
+    "o[0] = v; o[4000000] = v;",
+    "Object.defineProperty(o, 0, { value: v });",
+    "Object.defineProperty(o, 3, { get() { return v; } }); o[0] = v;",
+    "o[0] = v; Object.freeze(o);",
+    "o[0] = 1; o[3e6] = 2; delete o[0]; delete o[3e6]; o[0] = v;",
+];
+
+#[test]
+fn los_ciclos_que_pasan_por_indices_desaparecen() {
+    for make in MAKERS {
+        for fill in FILLS {
+            leaves_nothing(&format!("const o = ({make}), v = {{ o }}; {fill} const w = [o]; o.w = w;"));
+        }
+    }
+}
+
+#[test]
+fn lo_que_cuelga_de_un_indice_sigue_vivo() {
+    for make in MAKERS {
+        for fill in FILLS {
+            let mut ctx = Context::new();
+            let source = format!(
+                "var all = []; for (let i = 0; i < 9; i++) {{ const o = ({make}), v = {{ i, o }}; {fill} all.push(o); }}"
+            );
+            ctx.eval(&source).unwrap();
+            for scope in [Sweep::Recent, Sweep::All] {
+                ctx.collect_new_garbage();
+                ctx.collect_deeply(scope);
+                assert_eq!(
+                    text(&mut ctx, "all.map((o) => o[0].o === o && o[0].i).join()"),
+                    "0,1,2,3,4,5,6,7,8",
+                    "{make} {fill}"
+                );
+            }
+        }
     }
 }
 
@@ -212,15 +271,23 @@ fn lo_nuevo_se_recolecta_sin_mirar_lo_viejo() {
         ring('basura'); undefined",
     )
     .unwrap();
-    assert_eq!(ctx.collect_recent_garbage(), 1, "solo sobra uno");
+    assert_eq!(ctx.collect_new_garbage(), 1, "solo sobra uno");
     let names = "[old.prop, old.list[0], old.map.get(1), old.cell(), ...old.keys.slice(0, 1).map(k => old.weak.get(k)), old.keys[2],
         old.weak.get(old.keys[2]), old.young.get(old.keys[1])].map(o => o.me === o && o.name).join()";
     let expected = "propiedad,elemento,de un mapa,capturado,clave vieja,clave,clave nueva,mapa nuevo";
     assert_eq!(text(&mut ctx, names), expected);
-    // Ya son viejos: que dejen de usarse no lo ve más que una recolección completa.
+    // Ya no son nuevos: que dejen de usarse no se ve hasta que se mira lo reciente, y de los que estaban desde antes se ocupa la completa.
     ctx.eval("old = null").unwrap();
-    assert_eq!(ctx.collect_recent_garbage(), 0);
-    assert_eq!(ctx.collect_garbage(), 8);
+    assert_eq!(ctx.collect_new_garbage(), 0);
+    assert_eq!(ctx.collect_deeply(Sweep::Recent), 8);
+    ctx.eval("globalThis.old = [ring('uno'), ring('dos')]").unwrap();
+    ctx.collect_new_garbage();
+    ctx.accept_survivors();
+    ctx.eval("old = ring('tres')").unwrap();
+    ctx.collect_new_garbage();
+    ctx.eval("old = null").unwrap();
+    assert_eq!(ctx.collect_deeply(Sweep::Recent), 1, "los otros dos se habían dado por buenos");
+    assert_eq!(ctx.collect_garbage(), 2);
 }
 
 /// Datos del anfitrión que cuentan cuántos quedan.
@@ -386,4 +453,350 @@ fn cerrar_el_contexto_con_valores_en_uso_es_seguro() {
     other.collect_garbage();
     drop((object, other));
     assert!(weak.upgrade().is_none());
+}
+
+/// Lo que recuerda un anfitrión: objetos en grupos, como los nodos de un árbol, y qué grupo lleva a cuál.
+#[derive(Default)]
+struct Forest {
+    objects: RefCell<Vec<(Group, Object)>>,
+    links: RefCell<Vec<(Group, Group)>>,
+    /// Los que llevan el número de un grupo sin tener ninguno de sus objetos.
+    lists: RefCell<Vec<(Group, WeakObject)>>,
+}
+
+impl Trace for Forest {
+    fn trace(&self, tracer: &mut Tracer<'_>) {
+        for (group, list) in &*self.lists.borrow() {
+            // Al que no se examina no se le pregunta nada.
+            if let Some(list) = list.upgrade()
+                && !tracer.examines(&list)
+            {
+                tracer.reaches(*group);
+            }
+        }
+        for (group, object) in &*self.objects.borrow() {
+            if tracer.is_deep() {
+                tracer.owns(object);
+                tracer.member(*group, object);
+            } else {
+                object.trace(tracer);
+            }
+        }
+        for (from, to) in &*self.links.borrow() {
+            tracer.link(*from, *to);
+        }
+    }
+
+    fn purge(&self) {
+        self.objects.borrow_mut().retain(|(_, object)| object.is::<Leaf>());
+    }
+}
+
+/// Uno de esos objetos: quien lo alcanza, alcanza su grupo.
+struct Leaf(Group);
+
+impl Trace for Leaf {
+    fn trace(&self, tracer: &mut Tracer<'_>) {
+        tracer.reaches(self.0);
+    }
+}
+
+impl NativeData for Leaf {
+    fn class_name(&self) -> &'static str {
+        "Leaf"
+    }
+}
+
+/// Un contexto con unos grupos de tres objetos, que el programa ve como `leaf[grupo][puesto]`, y con esos enlaces. Cada objeto lleva una propiedad que
+/// vuelve a él.
+fn forest(groups: u32, links: &[(u32, u32)], source: &str) -> Context {
+    let mut ctx = Context::new();
+    let realm = ctx.realm();
+    let group = |number| Group::new(realm.id(), number);
+    let forest = Forest::default();
+    forest.links.borrow_mut().extend(links.iter().map(|(from, to)| (group(*from), group(*to))));
+    let rows = (0..groups).map(|number| {
+        let leaves = [(); 3].map(|()| ctx.new_instance(Leaf(group(number))));
+        forest.objects.borrow_mut().extend(leaves.iter().map(|leaf| (group(number), leaf.clone())));
+        Value::from(ctx.new_array(leaves.map(Value::from).to_vec()))
+    });
+    let rows: Vec<Value> = rows.collect();
+    let rows = ctx.new_array(rows);
+    realm.set_state(forest);
+    ctx.global().set(&mut ctx, "leaf", rows).unwrap();
+    let setup = "leaf.forEach((row, g) => row.forEach((o, i) => { o.name = `${g}.${i}`; o.me = { o, f: () => o }; }));";
+    ctx.eval(&format!("{setup} (() => {{ {source} }})(); delete globalThis.leaf;")).unwrap();
+    ctx.run_jobs();
+    ctx
+}
+
+/// Los que quedan, por su nombre. Todos tienen que estar enteros.
+fn standing(ctx: &mut Context) -> String {
+    let forest = ctx.realm().state::<Forest>().unwrap();
+    let objects: Vec<Object> = forest.objects.borrow().iter().map(|(_, object)| object.clone()).collect();
+    let names = objects.iter().map(|object| {
+        let me = object.get(ctx, "me").unwrap();
+        let same = me.as_object().expect("ha perdido sus propiedades").invoke(ctx, "f", &[]).unwrap();
+        assert_eq!(same.as_object(), Some(object));
+        object.get(ctx, "name").unwrap().to_std_string(ctx).unwrap()
+    });
+    names.collect::<Vec<_>>().join(" ")
+}
+
+#[track_caller]
+fn leaves_standing(groups: u32, links: &[(u32, u32)], source: &str, expected: &str) {
+    let mut ctx = forest(groups, links, source);
+    let all = standing(&mut ctx);
+    for _ in 0..2 {
+        ctx.collect_garbage();
+        ctx.collect_new_garbage();
+        assert_eq!(standing(&mut ctx), all, "con algo en marcha no se suelta nada: {source}");
+    }
+    for _ in 0..3 {
+        ctx.collect_deeply(Sweep::All);
+        assert_eq!(standing(&mut ctx), expected, "{source}");
+    }
+}
+
+#[test]
+fn un_grupo_vive_o_muere_entero() {
+    leaves_standing(2, &[], "", "");
+    leaves_standing(2, &[], "globalThis.keep = leaf[1][2];", "1.0 1.1 1.2");
+    // Lo que alguien llegue a tener por el camino largo también cuenta.
+    leaves_standing(2, &[], "globalThis.keep = [new Map([[1, () => leaf[0][0]]])]; globalThis.leaf = null;", "");
+    leaves_standing(2, &[], "const o = leaf[0][0]; globalThis.keep = [new Map([[1, () => o]])];", "0.0 0.1 0.2");
+}
+
+#[test]
+fn los_grupos_se_llevan_unos_a_otros() {
+    // Cada uno lleva al siguiente con una propiedad de cualquiera de los suyos.
+    let chain = "for (let i = 0; i < 3; i++) leaf[i][i].next = { o: leaf[i + 1][2 - i] };";
+    leaves_standing(4, &[], chain, "");
+    leaves_standing(4, &[], &format!("{chain} globalThis.keep = leaf[3][0];"), "3.0 3.1 3.2");
+    leaves_standing(4, &[], &format!("{chain} globalThis.keep = leaf[2][0];"), "2.0 2.1 2.2 3.0 3.1 3.2");
+    // En círculo.
+    leaves_standing(4, &[], &format!("{chain} leaf[3][0].next = leaf[0][0];"), "");
+}
+
+#[test]
+fn un_enlace_entre_grupos_solo_va_en_un_sentido() {
+    leaves_standing(3, &[(0, 1), (1, 2)], "globalThis.keep = leaf[2][0];", "2.0 2.1 2.2");
+    leaves_standing(3, &[(0, 1), (1, 2)], "globalThis.keep = leaf[1][0];", "1.0 1.1 1.2 2.0 2.1 2.2");
+    leaves_standing(3, &[(0, 1), (1, 0)], "globalThis.keep = leaf[1][0];", "0.0 0.1 0.2 1.0 1.1 1.2");
+    leaves_standing(3, &[(0, 1), (1, 0)], "", "");
+}
+
+#[test]
+fn los_grupos_y_las_referencias_debiles() {
+    // El valor vive si viven el mapa y la clave, y la clave es de un grupo vivo.
+    let value = "globalThis.map = new WeakMap([[leaf[0][0], leaf[1][1]]]);";
+    leaves_standing(2, &[], value, "");
+    leaves_standing(2, &[], &format!("{value} globalThis.keep = leaf[0][2];"), "0.0 0.1 0.2 1.0 1.1 1.2");
+    // El mapa solo lo tiene un grupo que no usa nadie.
+    leaves_standing(2, &[], "const map = new WeakMap(); map.set(leaf[0][0], leaf[1][1]); leaf[0][1].map = map;", "");
+    leaves_standing(
+        2,
+        &[],
+        "const map = new WeakMap(); map.set(leaf[0][0], leaf[1][1]); leaf[1][0].map = map; globalThis.keep = leaf[0][1];",
+        "0.0 0.1 0.2",
+    );
+    let mut ctx =
+        forest(2, &[], "globalThis.weak = leaf.flat().map(o => new WeakRef(o)); globalThis.keep = leaf[1][0];");
+    ctx.collect_deeply(Sweep::All);
+    assert_eq!(text(&mut ctx, "weak.map(w => w.deref()?.name).join()"), ",,,1.0,1.1,1.2");
+}
+
+#[test]
+fn un_mundo_sin_usar_se_lleva_sus_grupos() {
+    let alive = Rc::new(Cell::new(0));
+    let mut ctx = Context::new();
+    let make = |ctx: &mut Context| {
+        let realm = ctx.new_realm();
+        ctx.in_realm(&realm, |ctx| {
+            let group = Group::new(realm.id(), 0);
+            let leaf = ctx.new_instance(Leaf(group));
+            let counted = ctx.new_instance(Counted::new(&alive, true));
+            leaf.set(ctx, "counted", counted).unwrap();
+            let own = ctx.global();
+            leaf.set(ctx, "world", own).unwrap();
+            realm.set_state(Forest { objects: RefCell::new(vec![(group, leaf)]), ..Forest::default() });
+        });
+    };
+    make(&mut ctx);
+    ctx.collect_deeply(Sweep::All);
+    assert_eq!(alive.get(), 0);
+}
+
+#[test]
+fn lo_reciente_se_limpia_igual_si_todo_es_reciente() {
+    let chain =
+        "for (let i = 0; i < 3; i++) leaf[i][i].next = { o: leaf[i + 1][2 - i] }; globalThis.keep = leaf[2][0];";
+    for passes in 0..3 {
+        let mut ctx = forest(5, &[(3, 4)], chain);
+        for _ in 0..passes {
+            ctx.collect_new_garbage();
+        }
+        ctx.collect_deeply(Sweep::Recent);
+        assert_eq!(standing(&mut ctx), "2.0 2.1 2.2 3.0 3.1 3.2 4.0 4.1 4.2");
+        ctx.eval("keep = null").unwrap();
+        ctx.collect_deeply(Sweep::Recent);
+        assert_eq!(standing(&mut ctx), "");
+    }
+}
+
+#[test]
+fn un_grupo_con_algo_viejo_espera_a_la_completa() {
+    let mut ctx = forest(2, &[], "");
+    ctx.collect_new_garbage();
+    ctx.accept_survivors();
+    // Al primer grupo llega uno reciente, que se sujeta en él. Lo que no es de ningún grupo viejo se va.
+    let world = ctx.realm().state::<Forest>().unwrap();
+    let group = |ctx: &mut Context, number| Group::new(ctx.realm().id(), number);
+    for number in [0, 7] {
+        let group = group(&mut ctx, number);
+        let leaf = ctx.new_instance(Leaf(group));
+        leaf.set(&mut ctx, "me", &leaf).unwrap();
+        world.objects.borrow_mut().push((group, leaf));
+    }
+    ctx.collect_deeply(Sweep::Recent);
+    assert_eq!(world.objects.borrow().len(), 7);
+    ctx.collect_deeply(Sweep::All);
+    assert_eq!(world.objects.borrow().len(), 0);
+}
+
+/// Un grafo cualquiera que crece y se rompe, comparado con seguir las referencias a mano. Cada objeto es una hoja de un grupo, una lista que lleva el número de
+/// uno, o uno corriente. Algunas limpiezas se dejan a medias en cualquier punto, y las demás tienen que dar lo mismo que si no se hubieran empezado.
+#[test]
+fn nada_a_lo_que_se_pueda_llegar_se_pierde() {
+    const GROUPS: u32 = 12;
+    struct Item {
+        weak: WeakObject,
+        group: Option<u32>,
+        lists: Option<u32>,
+        next: Vec<usize>,
+    }
+    let (mut left, mut finished) = (0, 0);
+    for seed in 0..60_u32 {
+        let mut state = seed * 7919 + 1;
+        let mut dice = |sides: usize| {
+            state = state.wrapping_mul(1_103_515_245).wrapping_add(12345);
+            (state >> 16) as usize % sides
+        };
+        let mut ctx = Context::new();
+        let realm = ctx.realm();
+        let group = |number: u32| Group::new(realm.id(), number);
+        let links: Vec<(u32, u32)> = (0..3).map(|_| (dice(12) as u32, dice(12) as u32)).collect();
+        realm.set_state(Forest {
+            links: RefCell::new(links.iter().map(|(from, to)| (group(*from), group(*to))).collect()),
+            ..Forest::default()
+        });
+        let world = realm.state::<Forest>().unwrap();
+        let (mut items, mut gone, mut held) = (Vec::<Item>::new(), Vec::<bool>::new(), Vec::<(usize, Object)>::new());
+        for step in 0..400 {
+            match dice(10) {
+                0..4 => {
+                    let (kind, number) = (dice(3), dice(GROUPS as usize) as u32);
+                    let object = match kind {
+                        0 => ctx.new_object(),
+                        _ => ctx.new_instance(Leaf(group(number))),
+                    };
+                    match kind {
+                        1 => world.objects.borrow_mut().push((group(number), object.clone())),
+                        2 => world.lists.borrow_mut().push((group(number), object.downgrade())),
+                        _ => {}
+                    }
+                    let (own, lists) = ((kind == 1).then_some(number), (kind == 2).then_some(number));
+                    items.push(Item { weak: object.downgrade(), group: own, lists, next: Vec::new() });
+                    gone.push(false);
+                    held.push((items.len() - 1, object));
+                }
+                4..8 if !held.is_empty() => {
+                    // Uno de los que se tienen apunta a otro que se pueda encontrar. Desde una hoja, se pierda o no, se vuelve.
+                    let ((from, object), to) = (held[dice(held.len())].clone(), dice(items.len()));
+                    if let Some(other) = items[to].weak.upgrade() {
+                        object.set(&mut ctx, format!("p{}", items[from].next.len()).as_str(), other).unwrap();
+                        items[from].next.push(to);
+                    }
+                }
+                _ if !held.is_empty() => drop(held.swap_remove(dice(held.len()))),
+                _ => {}
+            }
+            if step % 5 != 0 {
+                continue;
+            }
+            // Lo que se alcanza de verdad.
+            let mut pending: Vec<usize> = held.iter().map(|(at, _)| *at).collect();
+            let (mut reached, mut groups) = (vec![false; items.len()], [false; GROUPS as usize]);
+            while let Some(at) = pending.pop() {
+                // Lo que ya se fue, porque entonces no lo alcanzaba nadie, no vuelve aunque nazca otro de su grupo.
+                if gone[at] || std::mem::replace(&mut reached[at], true) {
+                    continue;
+                }
+                pending.extend(&items[at].next);
+                let mut alive: Vec<u32> = items[at].group.into_iter().chain(items[at].lists).collect();
+                while let Some(number) = alive.pop() {
+                    if !std::mem::replace(&mut groups[number as usize], true) {
+                        alive.extend(links.iter().filter(|(from, _)| *from == number).map(|(_, to)| *to));
+                        pending.extend((0..items.len()).filter(|other| items[*other].group == Some(number)));
+                    }
+                }
+            }
+            let sweep = if step == 395 { 7 } else { dice(12) };
+            match sweep {
+                0..3 => ctx.collect_new_garbage(),
+                3..6 => ctx.collect_deeply(Sweep::Recent),
+                6 => {
+                    ctx.accept_survivors();
+                    0
+                }
+                7 => ctx.collect_deeply(Sweep::All),
+                _ => {
+                    let (questions, before) = (Cell::new(dice(40)), ctx.live_objects());
+                    let is_unwanted = || questions.replace(questions.get().saturating_sub(1)) == 0;
+                    let kind = if sweep < 10 { Sweep::Recent } else { Sweep::All };
+                    let result = ctx.try_collect_deeply(kind, is_unwanted);
+                    *(if result.is_none() { &mut left } else { &mut finished }) += 1;
+                    assert!(result.is_some() || ctx.live_objects() == before, "al dejarla ha soltado algo");
+                    0
+                }
+            };
+            for (at, item) in items.iter().enumerate() {
+                let is_alive = item.weak.upgrade().is_some();
+                gone[at] = !is_alive;
+                assert!(is_alive || !reached[at], "se ha perdido el {at} con {sweep} (semilla {seed}, paso {step})");
+                assert!(!is_alive || reached[at] || sweep != 7, "sobra el {at} (semilla {seed}, paso {step})");
+                let is_whole =
+                    |object: Object| item.next.is_empty() || !object.get(&mut ctx, "p0").unwrap().is_undefined();
+                assert!(!reached[at] || item.weak.upgrade().is_some_and(is_whole), "se ha vaciado el {at}");
+            }
+        }
+    }
+    assert!(left > 500 && finished > 200, "{left} a medias y {finished} enteras");
+}
+
+#[test]
+fn una_limpieza_que_se_deja_no_cambia_nada() {
+    for sweep in [Sweep::Recent, Sweep::All] {
+        let mut ctx = Context::new();
+        ctx.eval("function rings(n) { for (let i = 0; i < n; i++) { const o = { i }; o.me = o; } } rings(3000)")
+            .unwrap();
+        ctx.collect_deeply(Sweep::All);
+        let clean = ctx.live_objects();
+        ctx.eval("rings(5000)").unwrap();
+        let (before, mut stop, asked) = (ctx.live_objects(), 0, Cell::new(0));
+        // Cada vez un poco más lejos, hasta que acaba.
+        let found = loop {
+            asked.set(0);
+            let is_unwanted = || asked.replace(asked.get() + 1) == stop;
+            match ctx.try_collect_deeply(sweep, is_unwanted) {
+                Some(found) => break found,
+                None => assert_eq!((ctx.live_objects(), asked.get()), (before, stop + 1), "no ha parado al decírselo"),
+            }
+            // Lo que se cree entretanto no estorba.
+            ctx.eval("({}).a").unwrap();
+            stop += 7;
+        };
+        assert!(found >= 5000 && stop > 150, "{sweep:?}: {found} tras {stop} preguntas");
+        assert!(ctx.live_objects() <= clean + 20, "{clean} → {}", ctx.live_objects());
+    }
 }

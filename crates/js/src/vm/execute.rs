@@ -7,7 +7,11 @@
 use std::cmp::Ordering;
 
 use super::arith::{self, Arith, divide, multiply};
-use super::call::{enter_call, enter_construct, leave, start_generator, store_result, suspend_generator};
+use super::call::{
+    call_accessor, enter_accessor, enter_call, enter_construct, forward_call, leave, place_accessor, start_generator,
+    store_result, suspend_generator,
+};
+use super::property::Held;
 use super::registers::{clear, copy, is_true, set, set_int, set_number, store, take_registers};
 use super::{constant_text, coroutine, create, for_in, iterate, native, property, rare, scope};
 use crate::binary::Element;
@@ -266,6 +270,50 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                 }
             };
         }
+        // Pasa a una función de acceso escrita en JavaScript.
+        macro_rules! access {
+            ($function:expr, $this:expr, $value:expr, $dst:expr) => {{
+                let (this, value) = ($this, $value);
+                attempt!(place_accessor(ctx, stack, end, this, value));
+                attempt!(enter_accessor(ctx, stack, &$function, end, $dst));
+                ctx.frames[top].env = env;
+                continue 'frame;
+            }};
+        }
+        // Lleva a un registro lo que hay en una propiedad. Si lo da una función, la llama con el objeto.
+        macro_rules! held {
+            ($dst:expr, $object:expr, $found:expr) => {
+                match $found {
+                    Held::Value(value) => put!($dst, value),
+                    Held::Getter(None) => put!($dst, Value::Undefined),
+                    Held::Getter(Some(getter)) => match attempt!(call_accessor(ctx, &getter, &reg!($object), None)) {
+                        Some(value) => put!($dst, value),
+                        None => access!(getter, reg!($object).clone(), None, Some($dst)),
+                    },
+                }
+            };
+        }
+        // Una llamada escrita tal cual. La que solo llama a otra puede necesitar más pila.
+        macro_rules! called {
+            ($dst:expr, $func:expr, $argc:expr) => {{
+                let (func, argc) = (usize::from($func), usize::from($argc));
+                match attempt!(enter_call(ctx, regs, base, func, argc, $dst)) {
+                    None => {
+                        ctx.frames[top].env = env;
+                        continue 'frame;
+                    }
+                    Some(Value::Empty) => {
+                        let Some(value) = attempt!(forward_call(ctx, stack, base, func, argc, $dst)) else {
+                            ctx.frames[top].env = env;
+                            continue 'frame;
+                        };
+                        regs = &mut stack[base..end];
+                        put!($dst, value);
+                    }
+                    Some(value) => put!($dst, value),
+                }
+            }};
+        }
         // Coloca en la pila unos argumentos que estaban en una lista y ejecuta la llamada.
         macro_rules! with_spread {
             ($dst:expr, $func:expr, $args:expr, |$regs:ident, $func_at:ident, $argc:ident| $enter:expr) => {{
@@ -282,6 +330,13 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                 let $regs = &mut stack[base..];
                 match $enter {
                     Ok(None) => {
+                        ctx.frames[top].env = env;
+                        continue 'frame;
+                    }
+                    Ok(Some(Value::Empty)) => {
+                        if let Some(value) = attempt!(forward_call(ctx, stack, base, $func_at, $argc, $dst)) {
+                            set(&mut stack[base + usize::from($dst)], value);
+                        }
                         ctx.frames[top].env = env;
                         continue 'frame;
                     }
@@ -683,8 +738,7 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                     let cache = &code.caches[usize::from(cache)];
                     load!(dst, property::cached_own(&reg!(object), cache), else {
                         save!();
-                        let value = attempt!(property::get(ctx, &reg!(object), cache));
-                        put!(dst, value);
+                        held!(dst, object, attempt!(property::find(ctx, &reg!(object), cache)));
                     });
                 }
                 Op::GetLength { dst, object, cache } => match &reg!(object) {
@@ -696,8 +750,7 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                             put!(dst, Value::from(length));
                         } else {
                             save!();
-                            let value = attempt!(property::get(ctx, other, cache));
-                            put!(dst, value);
+                            held!(dst, object, attempt!(property::find(ctx, other, cache)));
                         }
                     }
                 },
@@ -710,7 +763,12 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                     };
                     if let Err(value) = pending {
                         save!();
-                        attempt!(property::set(ctx, &reg!(object), cache, value, code.is_strict_at(pc)));
+                        let setter = property::set(ctx, &reg!(object), cache, value, code.is_strict_at(pc));
+                        if let Some(setter) = attempt!(setter)
+                            && attempt!(call_accessor(ctx, &setter, &reg!(object), Some(&reg!(src)))).is_none()
+                        {
+                            access!(setter, reg!(object).clone(), Some(reg!(src).clone()), None);
+                        }
                     }
                 }
                 Op::GetElem { dst, object, key } => {
@@ -793,18 +851,32 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                 }
                 Op::Call { dst, func, argc } => {
                     save!();
-                    entered!(dst, enter_call(ctx, regs, base, usize::from(func), usize::from(argc), dst));
+                    called!(dst, func, argc);
                 }
                 Op::CallPlain { dst, func, argc } => {
                     save!();
                     put!(func + 1, Value::Undefined);
-                    entered!(dst, enter_call(ctx, regs, base, usize::from(func), usize::from(argc), dst));
+                    called!(dst, func, argc);
                 }
                 Op::CallArray { dst, func } => {
                     save!();
                     with_spread!(dst, func, create::spread_arguments(&mut reg!(func + 2)), |regs, func, argc| {
                         enter_call(ctx, regs, base, func, argc, dst)
                     });
+                }
+                Op::CallSpread { dst, func, argc } => {
+                    save!();
+                    let (func, args) = attempt!(create::spread_call(ctx, &code, regs, func, argc));
+                    with_spread!(dst, func, args, |regs, func, argc| enter_call(ctx, regs, base, func, argc, dst));
+                }
+                Op::CallForward { dst, func, list } => {
+                    save!();
+                    if let Some(args) = create::forwarded_arguments(ctx, &code, regs, env.as_ref(), func, list) {
+                        with_spread!(dst, func + 1, args, |regs, func, argc| {
+                            enter_call(ctx, regs, base, func, argc, dst)
+                        });
+                    }
+                    called!(dst, func, 2_u16);
                 }
                 Op::New { dst, func, argc } => {
                     save!();
@@ -856,7 +928,7 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                         let source = if argc == 0 { Value::Undefined } else { reg!(func + 2).clone() };
                         put!(dst, attempt!(ctx.direct_eval(&source, env.as_ref(), code.is_strict_at(pc))));
                     } else {
-                        entered!(dst, enter_call(ctx, regs, base, usize::from(func), usize::from(argc), dst));
+                        called!(dst, func, argc);
                     }
                 }
                 Op::CallEvalArray { dst, func } => {
@@ -908,7 +980,7 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                 }
                 Op::UnpackArray { first, count, to } => {
                     let first = usize::from(first);
-                    if iterate::unpack(ctx, &mut regs[first..first + usize::from(count)]) {
+                    if iterate::unpack(ctx, &code, &mut regs[first..first + usize::from(count)]) {
                         jump_near!(to);
                     }
                 }
@@ -1030,6 +1102,7 @@ pub(super) fn execute(ctx: &mut Context, stack: &mut Vec<Value>) -> JsResult {
                 | Op::BindThis { .. }
                 | Op::MakeArguments { .. }
                 | Op::MakeRest { .. }
+                | Op::SpreadLast { .. }
                 | Op::Throw { .. }
                 | Op::ThrowError { .. }
                 | Op::GetIterator { .. }

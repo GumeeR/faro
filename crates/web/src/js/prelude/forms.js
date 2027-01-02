@@ -4,7 +4,7 @@ const G = globalThis, { text, flag, int, link, choice } = faro.reflect, { html }
 // ---------------------------------------------------------------------- validación
 
 const FLAGS = ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooLong', 'tooShort', 'rangeUnderflow', 'rangeOverflow', 'stepMismatch', 'badInput', 'customError'];
-const custom = new WeakMap();
+const custom = new WeakMap(), validities = new WeakMap();
 /** Los tipos que hacen caso de `pattern`. */
 const PATTERNED = ['text', 'search', 'url', 'tel', 'email', 'password'];
 const fitsPattern = (e) => {
@@ -44,8 +44,15 @@ const validates = {
     return false;
   },
   get form() { return faro.form(this); },
-  get labels() { return [...this.getRootNode().querySelectorAll('label')].filter((l) => l.control === this); },
+  get labels() { return labelsOf(this); },
 };
+
+// Un `<object>` no se valida, pero contesta a todo lo de validar.
+faro.mixin(HTMLObjectElement.prototype, {
+  get validity() { return validities.get(this) ?? validities.set(this, new ValidityState(this)).get(this); },
+  get willValidate() { return false; }, get validationMessage() { return ''; }, get form() { return faro.form(this); },
+  setCustomValidity(m) { custom.set(this, String(m)); }, checkValidity() { return true; }, reportValidity() { return true; },
+});
 
 // ---------------------------------------------------------------------- campos
 
@@ -70,8 +77,7 @@ const submits = {
   formMethod: choice('formmethod', ['get', 'post', 'dialog']), formEnctype: text('formenctype'), formTarget: text('formtarget'), formNoValidate: flag('formnovalidate'),
 };
 const files = new WeakMap();
-class FileList extends Array { item(i) { return this[i] ?? null; } }
-faro.expose(FileList);
+faro.fileList = faro.listing('FileList');
 html('HTMLInputElement', {
   ...field, ...submits, type: choice('type', TYPES, 'text'), defaultValue: text('value'), defaultChecked: flag('checked'), placeholder: text('placeholder'), min: text('min'), max: text('max'), step: text('step'),
   pattern: text('pattern'), readOnly: flag('readonly'), multiple: flag('multiple'), accept: text('accept'), alt: text('alt'), src: link('src'), size: int('size', 20, 1), minLength: int('minlength', -1, 0), maxLength: int('maxlength', -1, 0), dirName: text('dirname'),
@@ -88,24 +94,30 @@ html('HTMLInputElement', {
   get valueAsNumber() { return faro.valueAs.number(this); }, set valueAsNumber(v) { faro.valueAs.setNumber(this, v); },
   get valueAsDate() { return faro.valueAs.date(this); }, set valueAsDate(d) { faro.valueAs.setDate(this, d); },
   get list() { const id = this.getAttribute('list'), e = id ? this.getRootNode().getElementById?.(id) : null; return e?.tagName === 'DATALIST' ? e : null; },
-  get files() { if (this.type !== 'file') return null; if (!files.has(this)) files.set(this, new FileList()); return files.get(this); }, set files(v) { files.set(this, v); },
+  get files() { if (this.type !== 'file') return null; if (!files.has(this)) files.set(this, faro.fileList([])); return files.get(this); },
+  set files(v) { if (v !== null && v !== undefined && !faro.isListing(v, 'FileList')) throw new TypeError("Failed to set the 'files' property on 'HTMLInputElement': Failed to convert value to 'FileList'."); if (v && this.type === 'file') files.set(this, v); },
   stepUp(n = 1) { faro.valueAs.step(this, 'stepUp', n); }, stepDown(n = 1) { faro.valueAs.step(this, 'stepDown', n); }, showPicker() { faro.showPicker(this); },
 });
-html('HTMLTextAreaElement', { ...field, placeholder: text('placeholder'), readOnly: flag('readonly'), rows: int('rows', 2, 1), cols: int('cols', 20, 1), minLength: int('minlength', -1, 0), maxLength: int('maxlength', -1, 0), wrap: text('wrap') }, HTMLElement, validates, selecting, {
+html('HTMLTextAreaElement', { ...field, placeholder: text('placeholder'), readOnly: flag('readonly'), rows: int('rows', 2, 1), cols: int('cols', 20, 1), minLength: int('minlength', -1, 0), maxLength: int('maxlength', -1, 0), wrap: text('wrap'), dirName: text('dirname') }, HTMLElement, validates, selecting, {
    get type() { return 'textarea'; }, get textLength() { return this.value.length; },
   get value() { return faro.value(this); }, set value(v) { faro.setValue(this, v === null ? '' : String(v)); },
   get defaultValue() { return this.textContent; }, set defaultValue(v) { this.textContent = v; },
 });
 /** Los que se eligen con JavaScript, que pueden no tener nombre. */
-const popovers = new WeakMap();
+const popovers = new WeakMap(), commanded = new WeakMap();
+const COMMANDS = ['toggle-popover', 'show-popover', 'hide-popover', 'show-modal', 'close', 'request-close'];
+/** El elemento que nombra un atributo de un botón, o el que se le ha puesto con JavaScript. */
+const pointed = (button, set, name) => { const own = set.get(button)?.deref(), id = button.getAttribute(name); return id ? button.getRootNode().getElementById(id) : id === '' && own?.isConnected ? own : null; };
+const point = (button, set, name, property, e) => {
+  if (e != null && !faro.isElement(e)) throw new TypeError(`Failed to set the '${property}' property on 'HTMLButtonElement': Failed to convert value to 'Element'.`);
+  if (e == null) { set.delete(button); button.removeAttribute(name); } else { button.setAttribute(name, ''); set.set(button, new WeakRef(e)); }
+};
 html('HTMLButtonElement', {
   ...common, ...submits, type: choice('type', ['submit', 'reset', 'button'], 'submit'), value: text('value'), popoverTargetAction: choice('popovertargetaction', ['toggle', 'show', 'hide'], 'toggle'),
 }, HTMLElement, validates, {
-  get popoverTargetElement() { const set = popovers.get(this)?.deref(), id = this.getAttribute('popovertarget'); return set?.isConnected ? set : id ? this.getRootNode().getElementById(id) : null; },
-  set popoverTargetElement(e) {
-    if (e != null && !faro.isElement(e)) throw new TypeError("Failed to set the 'popoverTargetElement' property on 'HTMLButtonElement': Failed to convert value to 'Element'.");
-    if (e == null) { popovers.delete(this); this.removeAttribute('popovertarget'); } else { this.setAttribute('popovertarget', ''); popovers.set(this, new WeakRef(e)); }
-  },
+  get popoverTargetElement() { return pointed(this, popovers, 'popovertarget'); }, set popoverTargetElement(e) { point(this, popovers, 'popovertarget', 'popoverTargetElement', e); },
+  get commandForElement() { return pointed(this, commanded, 'commandfor'); }, set commandForElement(e) { point(this, commanded, 'commandfor', 'commandForElement', e); },
+  get command() { const v = this.getAttribute('command') ?? '', known = v.toLowerCase(); return v.startsWith('--') ? v : COMMANDS.includes(known) ? known : ''; }, set command(v) { this.setAttribute('command', v); },
 });
 html('HTMLOptionElement', { disabled: flag('disabled'), defaultSelected: flag('selected'), label: { get() { return this.getAttribute('label') ?? this.text; }, set(v) { this.setAttribute('label', v); } } }, HTMLElement, {
   get value() { return faro.value(this); }, set value(v) { this.setAttribute('value', v); },
@@ -120,12 +132,65 @@ G.Option = function Option(text = '', value, defaultSelected = false, selected =
 };
 G.Option.prototype = HTMLOptionElement.prototype;
 html('HTMLOptGroupElement', { disabled: flag('disabled'), label: text('label') });
+const illegal = () => { throw new TypeError('Illegal invocation'); };
+// La lista de opciones de cada `<select>` es siempre la misma, y en ella se puede escribir.
+const optionLists = new WeakMap(), listOwners = new WeakMap();
+const optionsOf = (select) => {
+  let list = optionLists.get(select);
+  if (!list) {
+    optionLists.set(select, list = Object.setPrototypeOf(faro.optionList(select), HTMLOptionsCollection.prototype));
+    listOwners.set(list, select);
+  }
+  return list;
+};
+const ownerOf = (list) => listOwners.get(list) ?? illegal();
+const { get: countOf } = Object.getOwnPropertyDescriptor(HTMLCollection.prototype, 'length');
+const addOption = (select, option, before) => {
+  if (!faro.isElement(option) || (option.localName !== 'option' && option.localName !== 'optgroup')) throw new TypeError("Failed to execute 'add' on 'HTMLSelectElement': The provided value is not of type '(HTMLOptGroupElement or HTMLOptionElement)'.");
+  // Por número entra junto a la de ese puesto, esté en un grupo o no; con un elemento, como Chromium, tiene que ser hijo de la lista.
+  let at = null, parent = select;
+  if (faro.isElement(before)) {
+    if (before.parentNode !== select) faro.fail('NotFoundError', "Failed to execute 'add' on 'HTMLSelectElement': The node before which the new node is to be inserted is not a child of this node.");
+    at = before;
+  } else if (before !== null && before !== undefined) {
+    at = optionsOf(select)[before | 0] ?? null;
+    parent = at?.parentNode ?? select;
+  }
+  // La que estaba elegida lo sigue estando, aunque la nueva entre delante. Al final no le quita el sitio a ninguna.
+  const chosen = !at || select.multiple || option.selected ? null : faro.selected(select);
+  parent.insertBefore(option, at);
+  if (chosen) faro.select(select, chosen);
+};
+/** Alargar la lista pone opciones vacías. Chromium no pasa de cien mil. */
+const resize = (select, length) => {
+  const list = optionsOf(select);
+  length >>>= 0;
+  if (length > 100000) return;
+  for (let n = list.length; n > length; n--) list[n - 1].remove();
+  if (length > list.length) {
+    const more = document.createDocumentFragment();
+    for (let n = list.length; n < length; n++) more.append(document.createElement('option'));
+    select.append(more);
+  }
+};
+const HTMLOptionsCollection = faro.closed('HTMLOptionsCollection', HTMLCollection, {
+  get length() { return countOf.call(this); }, set length(n) { resize(ownerOf(this), n); },
+  get selectedIndex() { return ownerOf(this).selectedIndex; }, set selectedIndex(i) { ownerOf(this).selectedIndex = i; },
+  add(option, before = null) { addOption(ownerOf(this), option, before); },
+  remove(i) { ownerOf(this); this[i | 0]?.remove(); },
+});
+faro.hook('setOption', (list, i, option) => {
+  const select = ownerOf(list);
+  if (option === null || option === undefined) { list[i]?.remove(); return; }
+  if (!faro.isElement(option) || option.localName !== 'option') throw new TypeError("Failed to set an indexed property on 'HTMLOptionsCollection': parameter 2 is not of type 'HTMLOptionElement'.");
+  if (i >= list.length) { resize(select, i); select.append(option); } else if (list[i] !== option) list[i].replaceWith(option);
+});
 html('HTMLSelectElement', { ...field, multiple: flag('multiple'), size: int('size', 0, 0) }, HTMLElement, validates, {
-   get type() { return this.multiple ? 'select-multiple' : 'select-one'; }, get options() { return faro.collection(this, 'options'); }, get length() { return this.options.length; }, set length(n) { while (this.length > n) this.options[this.length - 1].remove(); },
+   get type() { return this.multiple ? 'select-multiple' : 'select-one'; }, get options() { return optionsOf(this); }, get length() { return this.options.length; }, set length(n) { resize(this, n); },
   get selectedIndex() { const o = faro.selected(this); return o ? [...this.options].indexOf(o) : -1; }, set selectedIndex(i) { const o = this.options[i] ?? null; faro.select(this, o); if (o) faro.picked(this, o); },
   get selectedOptions() { return [...this.options].filter((o) => o.selected); },
   get value() { return faro.value(this); }, set value(v) { const o = [...this.options].find((o) => o.value === String(v)) ?? null; faro.select(this, o); if (o) faro.picked(this, o); },
-  add(o, before = null) { const at = typeof before === 'number' ? this.options[before] ?? null : before; (at?.parentNode ?? this).insertBefore(o, at); },
+  add(o, before = null) { addOption(this, o, before); },
   remove(i) { i === undefined ? Element.prototype.remove.call(this) : this.options[i]?.remove(); }, item(i) { return this.options[i] ?? null; }, namedItem(n) { return this.options.namedItem(n); },
   [Symbol.iterator]() { return this.options[Symbol.iterator](); }, showPicker() { faro.showPicker(this); },
 });
@@ -140,30 +205,30 @@ html('HTMLLabelElement', { htmlFor: text('for') }, HTMLElement, {
   get form() { return this.control?.form ?? null; },
 });
 const real = (name, other) => faro.reflect.float(name, other);
-html('HTMLProgressElement', { value: { get() { return Math.min(Math.max(parseFloat(this.getAttribute('value')) || 0, 0), this.max); }, set(v) { this.setAttribute('value', v); } }, max: { get() { const n = parseFloat(this.getAttribute('max')); return n > 0 ? n : 1; }, set(v) { this.setAttribute('max', v); } } }, HTMLElement, { get position() { return this.hasAttribute('value') ? this.value / this.max : -1; } });
-html('HTMLMeterElement', { value: real('value', 0), min: real('min', 0), max: real('max', 1), low: real('low', 0), high: real('high', 1), optimum: real('optimum', 0.5) });
+/** Las `<label>` de un control. */
+function labelsOf(control) { return faro.fixedList([...control.getRootNode().querySelectorAll('label')].filter((l) => l.control === control)); }
+html('HTMLProgressElement', { value: { get() { return Math.min(Math.max(parseFloat(this.getAttribute('value')) || 0, 0), this.max); }, set(v) { this.setAttribute('value', v); } }, max: { get() { const n = parseFloat(this.getAttribute('max')); return n > 0 ? n : 1; }, set(v) { this.setAttribute('max', v); } } }, HTMLElement, { get position() { return this.hasAttribute('value') ? this.value / this.max : -1; }, get labels() { return labelsOf(this); } });
+html('HTMLMeterElement', { value: real('value', 0), min: real('min', 0), max: real('max', 1), low: real('low', 0), high: real('high', 1), optimum: real('optimum', 0.5) }, HTMLElement, { get labels() { return labelsOf(this); } });
 
 // ---------------------------------------------------------------------- FormData
 
 class FormData {
   #list = [];
+  static { faro.isForm = (v) => v !== null && typeof v === 'object' && #list in v; faro.pairs(this, (o) => (faro.isForm(o) ? o.#list : undefined)); }
   constructor(form, submitter) {
     if (form === undefined) return;
-    if (!(form instanceof HTMLFormElement)) throw new TypeError("Failed to construct 'FormData': parameter 1 is not of type 'HTMLFormElement'.");
+    if (!faro.isElement(form) || form.localName !== 'form') throw new TypeError("Failed to construct 'FormData': parameter 1 is not of type 'HTMLFormElement'.");
     this.#list = entries(form, submitter);
-    faro.fire(form, 'formdata', G.FormDataEvent, { formData: this, bubbles: true });
+    faro.fire(form, 'formdata', faro.Events.FormDataEvent, { formData: this, bubbles: true });
   }
-  static #value = (v, name) => (v instanceof Blob ? (v instanceof File && name === undefined ? v : new File([v], name ?? 'blob', { type: v.type })) : String(v));
+  static #value = (v, name) => { const d = faro.blobData(v); return d ? faro.peek(v, 'File') && name === undefined ? v : new File([v], name ?? d.name ?? 'blob', { type: d.type, lastModified: d.at }) : String(v); };
   append(n, v, name) { this.#list.push([String(n), FormData.#value(v, name)]); }
   delete(n) { this.#list = this.#list.filter(([k]) => k !== String(n)); }
   get(n) { return this.#list.find(([k]) => k === String(n))?.[1] ?? null; }
   getAll(n) { return this.#list.filter(([k]) => k === String(n)).map(([, v]) => v); }
   has(n) { return this.#list.some(([k]) => k === String(n)); }
   set(n, v, name) { n = String(n); const at = this.#list.findIndex(([k]) => k === n), pair = [n, FormData.#value(v, name)]; if (at < 0) this.#list.push(pair); else { this.#list[at] = pair; this.#list = this.#list.filter(([k], i) => k !== n || i === at); } }
-  forEach(f, self) { for (const [k, v] of this) f.call(self, v, k, this); }
-  *entries() { yield* this.#list.map((p) => [...p]); } *keys() { for (const [k] of this.#list) yield k; } *values() { for (const [, v] of this.#list) yield v; }
 }
-FormData.prototype[Symbol.iterator] = FormData.prototype.entries;
 faro.expose(FormData);
 /** Lo que manda un formulario (HTML §4.10.21.4). */
 const entries = (form, submitter) => {
@@ -182,27 +247,44 @@ faro.multipart = (list) => {
   const line = '----WebKitFormBoundary' + faro.btoa(faro.random(12)).split('+').join('A').split('/').join('B');
   const quote = (s) => s.split('"').join('%22').split('\r').join('%0D').split('\n').join('%0A');
   let body = '';
-  for (const [n, v] of list)
-    body += faro.encodeUtf8(`--${line}\r\nContent-Disposition: form-data; name="${quote(n)}"${v instanceof Blob ? `; filename="${quote(v.name)}"\r\nContent-Type: ${v.type || 'application/octet-stream'}` : ''}\r\n\r\n`) + (v instanceof Blob ? faro.bytesOf(v) : faro.encodeUtf8(v)) + '\r\n';
+  for (const [n, v] of list) {
+    const d = faro.blobData(v);
+    body += faro.encodeUtf8(`--${line}\r\nContent-Disposition: form-data; name="${quote(n)}"${d ? `; filename="${quote(d.name)}"\r\nContent-Type: ${d.type || 'application/octet-stream'}` : ''}\r\n\r\n`) + (d ? d.bytes : faro.encodeUtf8(v)) + '\r\n';
+  }
   return [body + `--${line}--\r\n`, 'multipart/form-data; boundary=' + line];
 };
 
 // ---------------------------------------------------------------------- form
 
 const controls = new WeakMap();
-class HTMLFormControlsCollection extends HTMLCollection {}
-class RadioNodeList extends NodeList {}
-faro.expose(HTMLFormControlsCollection, RadioNodeList);
+/** Los campos que se llaman igual. Solo los botones de opción tienen un valor entre todos. */
+const radios = (list) => { const out = []; for (let i = 0; i < list.length; i++) if (list[i].localName === 'input' && list[i].type === 'radio') out.push(list[i]); return out; };
+const RadioNodeList = faro.closed('RadioNodeList', NodeList, {
+  get value() { return radios(this).find((e) => e.checked)?.value ?? ''; },
+  set value(v) { v = String(v); const e = radios(this).find((e) => e.value === v); if (e) e.checked = true; },
+});
+faro.hook('radioList', (list) => Object.setPrototypeOf(list, RadioNodeList.prototype));
+/** El campo con ese `id` o `name`; si hay varios, todos. */
+const find = faro.formField;
+const formOf = new WeakMap(), fieldsOf = (list) => faro.formControls(formOf.get(list) ?? illegal());
+const HTMLFormControlsCollection = faro.closed('HTMLFormControlsCollection', HTMLCollection, {
+  get length() { return fieldsOf(this).length; },
+  item(i) { return fieldsOf(this)[i >>> 0] ?? null; },
+  namedItem(name) { return find(formOf.get(this) ?? illegal(), String(name)); },
+  [Symbol.iterator]() { return fieldsOf(this)[Symbol.iterator](); },
+});
+const isIndex = (k) => k !== '' && String(k >>> 0) === k;
 const elements = (form) => {
   if (!controls.has(form)) {
-    const find = (k) => { const all = faro.formControls(form).filter((e) => e.id === k || e.getAttribute('name') === k); return all.length > 1 ? Object.assign(all, { get value() { return all.find((e) => e.checked)?.value ?? ''; }, set value(v) { for (const e of all) e.checked = e.value === v; } }) : all[0]; };
-    const methods = { item: (i) => faro.formControls(form)[i] ?? null, namedItem: (n) => find(n) ?? null, [Symbol.iterator]: () => faro.formControls(form)[Symbol.iterator]() };
-    controls.set(form, new Proxy(Object.create(HTMLFormControlsCollection.prototype), {
-      get(t, k) { if (k === 'length') return faro.formControls(form).length; if (Object.hasOwn(methods, k)) return methods[k]; if (typeof k !== 'string') return t[k]; return k !== '' && String(k >>> 0) === k ? faro.formControls(form)[k] : find(k) ?? t[k]; },
-      has: (t, k) => typeof k === 'string' && (k in Object(faro.formControls(form)) || !!find(k)),
+    // Lo del prototipo va antes que un campo que se llame igual.
+    const list = new Proxy(Object.create(HTMLFormControlsCollection.prototype), {
+      get(t, k, r) { if (typeof k !== 'string' || k in t) return Reflect.get(t, k, r); return isIndex(k) ? faro.formControls(form)[k] : find(form, k) ?? undefined; },
+      has: (t, k) => Reflect.has(t, k) || (typeof k === 'string' && (isIndex(k) ? k < faro.formControls(form).length : !!find(form, k))),
       ownKeys: () => faro.formControls(form).map((_, i) => String(i)),
       getOwnPropertyDescriptor(t, k) { const value = typeof k === 'string' ? faro.formControls(form)[k] : undefined; return value && { value, enumerable: true, configurable: true }; },
-    }));
+    });
+    formOf.set(list, form);
+    controls.set(form, list);
   }
   return controls.get(form);
 };
@@ -210,22 +292,17 @@ const HTMLFormElement = html('HTMLFormElement', {
   name: text('name'), target: text('target'), method: choice('method', ['get', 'post', 'dialog'], 'get'), enctype: choice('enctype', ['application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain'], 'application/x-www-form-urlencoded'), noValidate: flag('novalidate'), autocomplete: text('autocomplete'), acceptCharset: text('accept-charset'),
   action: { get() { return this.getAttribute('action') ? faro.url(this.getAttribute('action'), faro.baseUrl())?.[0] ?? '' : location.href; }, set(v) { this.setAttribute('action', v); } },
 }, HTMLElement, {
-  get elements() { return elements(this); }, get length() { return faro.formControls(this).length; }, [Symbol.iterator]() { return faro.formControls(this)[Symbol.iterator](); },
+  get elements() { return elements(this); }, get length() { return faro.formLength(this); },
   checkValidity() { return faro.formControls(this).filter((e) => !e.checkValidity?.()).length === 0; },
   reportValidity() { const bad = faro.formControls(this).filter((e) => !e.checkValidity()); bad[0]?.focus(); return !bad.length; },
   submit() { send(this, null); }, requestSubmit(by = null) { request(this, by); },
   reset() { if (faro.fire(this, 'reset', Event, { bubbles: true, cancelable: true })) for (const e of faro.formControls(this)) e.tagName === 'OUTPUT' ? defaults.has(e) && (e.textContent = defaults.get(e)) : faro.resetField(e); },
 });
-// `formulario.campo` es lo mismo que `formulario.elements.campo`. El prototipo solo se mira cuando nadie más tiene la propiedad.
-// El propio prototipo también hereda de `Element`, y preguntarle por su etiqueta es un error.
-const isForm = (o) => { try { return o instanceof HTMLFormElement && o.tagName === 'FORM'; } catch { return false; } };
-Object.setPrototypeOf(HTMLFormElement.prototype, new Proxy(HTMLElement.prototype, {
-  get(t, k, r) { if (typeof k === 'string' && !(k in t) && isForm(r)) { const e = String(k >>> 0) === k ? faro.formControls(r)[k] : elements(r).namedItem(k); if (e) return e; } return Reflect.get(t, k, r); },
-}));
+Object.defineProperty(HTMLFormElement.prototype, Symbol.iterator, { value: Array.prototype.values, configurable: true, writable: true });
 const request = (form, by) => {
   if (!form.isConnected) return;
   if (!form.noValidate && !by?.formNoValidate && !form.reportValidity()) return;
-  if (faro.fire(form, 'submit', G.SubmitEvent, { submitter: by, bubbles: true, cancelable: true })) send(form, by);
+  if (faro.fire(form, 'submit', faro.Events.SubmitEvent, { submitter: by, bubbles: true, cancelable: true })) send(form, by);
 };
 faro.requestSubmit = request;
 const send = (form, by) => {
@@ -241,8 +318,11 @@ const send = (form, by) => {
 
 // ---------------------------------------------------------------------- lo que hacen al pulsarlos
 
-const changed = (e) => { if (e.isConnected) { faro.fire(e, 'input', Event, { bubbles: true, composed: true }); faro.fire(e, 'change', Event, { bubbles: true }); } };
+const tell = (e) => { faro.fire(e, 'input', Event, { bubbles: true, composed: true }); faro.fire(e, 'change', Event, { bubbles: true }); };
+const changed = (e) => { if (e.isConnected) tell(e); };
 faro.changed = changed;
+/** El de archivos avisa aunque no esté en la página, que es como más se usa. */
+faro.chosen = tell;
 faro.hook('beforeClick', (event, e) => {
   // Las casillas cambian antes de avisar, y si alguien cancela el suceso se vuelve atrás.
   if (e.tagName !== 'INPUT' || e.matches(':disabled')) return undefined;
@@ -271,11 +351,23 @@ faro.hook('afterClick', (event, e, old, isCanceled) => {
   if (e.matches(':disabled')) return;
   if (e.tagName === 'INPUT' && e.type === 'file') { if (faro.isActivated()) faro.openFiles(e); return; }
   if (e.tagName === 'INPUT' && e.type === 'color') { if (faro.isActivated()) faro.openPicker(e); return; }
+  // Dentro de un formulario, mandar algo a otro elemento no lo envía, y hay que decir que el botón no es de enviar.
+  const commands = e.tagName === 'BUTTON' && e.commandForElement;
+  if (commands && !(faro.form(e) && e.getAttribute('type')?.toLowerCase() !== 'button')) { command(commands, e); return; }
   const target = e.tagName === 'BUTTON' && e.popoverTargetElement;
-  if (target) { const open = target.matches(':popover-open'), how = e.popoverTargetAction; if (how === 'toggle' || (how === 'show') !== open) faro.togglePopover(target, !open); return; }
+  if (target) { const open = target.matches(':popover-open'), how = e.popoverTargetAction; if (how === 'toggle' || (how === 'show') !== open) faro.togglePopover(target, !open, e); return; }
   const form = faro.form(e);
   if (form && (e.type === 'submit' || e.type === 'image')) request(form, e); else if (form && e.type === 'reset') form.reset();
 });
+/** Lo que manda un botón a otro elemento. */
+const command = (to, source) => {
+  const what = source.command, isOpen = () => to.matches(':popover-open');
+  if (!what || !faro.fire(to, 'command', faro.Events.CommandEvent, { command: what, source, cancelable: true, composed: true })) return;
+  if (what.endsWith('-popover')) { if (to.popover !== null && (what[0] === 't' || (what[0] === 's') !== isOpen())) faro.togglePopover(to, !isOpen(), source); return; }
+  if (to.tagName !== 'DIALOG') return;
+  const value = source.getAttribute('value') ?? undefined;
+  if (what === 'show-modal') { if (!to.open) to.showModal(); } else if (what === 'close') to.close(value); else if (what === 'request-close' && to.open) to.requestClose(value);
+};
 const toggle = (d) => {
   const open = !d.open;
   if (open && d.name) for (const other of d.getRootNode().querySelectorAll('details[open]')) if (other !== d && other.name === d.name) other.open = false;
@@ -288,5 +380,5 @@ faro.hook('toggled', (d, isOpen) => {
   if (known) { known.newState = newState; return; }
   const about = { oldState: isOpen ? 'closed' : 'open', newState };
   toggles.set(d, about);
-  faro.queueTask(() => { toggles.delete(d); faro.fire(d, 'toggle', G.ToggleEvent, about); });
+  faro.queueTask(() => { toggles.delete(d); faro.fire(d, 'toggle', faro.Events.ToggleEvent, about); });
 });

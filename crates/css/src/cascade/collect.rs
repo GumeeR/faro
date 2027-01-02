@@ -1,9 +1,13 @@
 //! Qué reglas casan con un elemento y en qué orden mandan.
 
-use super::rules::{Contents, Drawer, Entry, Reach, RuleData, RuleSet, ScopeChain};
+use std::cell::OnceCell;
+use std::sync::Arc;
+
+use super::rules::{Contents, Drawer, Reach, RuleData, RuleSet};
 use crate::declarations::DeclarationBlock;
-use crate::selectors::SelectorList;
-use crate::selectors::{AncestorFilter, Element, Matcher, PseudoElement, Specificity, Subject, hosts_up_to};
+use crate::selectors::{
+    AncestorFilter, Element, Matcher, PseudoElement, Roots, ScopeChain, Selector, Specificity, Subject, hosts_up_to,
+};
 
 /// De dónde viene una declaración, de la que menos manda a la que más. En lo importante, al revés.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -106,8 +110,6 @@ pub(super) struct Search<'a, E> {
     pub pseudo: Option<&'a PseudoElement>,
     pub matcher: &'a Matcher,
     pub filter: &'a AncestorFilter,
-    /// Estilo de partida de un elemento que acaba de aparecer.
-    pub starting: bool,
     /// Dice si se cumplen los `@container` de una regla.
     pub containers: &'a dyn Fn(&RuleData) -> bool,
 }
@@ -128,16 +130,31 @@ impl<E: Element> Search<'_, E> {
     pub fn collect<'a>(&self, source: &Source<'a>, drawers: &[Drawer], mut out: impl FnMut(u32, Matched<'a>)) {
         // Cuesta menos mirar si hay algo que construir la clave con el nombre del pseudoelemento.
         let Some(buckets) = source.rules.buckets.get(&(source.reach, self.pseudo.cloned())) else { return };
-        let mut scopes = Scopes::new(self.element, source);
-        buckets.each(self.element, drawers, |entry| {
+        let inside = OnceCell::new();
+        // Las reglas de un mismo ámbito suelen ir seguidas.
+        let mut last: Option<(*const ScopeChain, Option<Roots>)> = None;
+        buckets.each(self.element, drawers, |entry, class| {
             if !entry.ancestors.may_match(self.filter) {
                 return;
             }
             let rule = &source.rules.rules[entry.rule as usize];
-            if rule.starting && !self.starting {
-                return;
-            }
-            let Some(distance) = self.matches(entry, rule, &mut scopes) else { return };
+            let distance = match &rule.scope {
+                None => {
+                    let subject = Subject::new(None, source.host);
+                    self.matcher.selector_by(entry.selector(), class, self.element, &subject).then_some(None)
+                }
+                Some(chain) => {
+                    let address = Arc::as_ptr(chain);
+                    let roots =
+                        last.filter(|(known, _)| *known == address).map(|(_, roots)| roots).unwrap_or_else(|| {
+                            let inside = inside.get_or_init(|| self.inside(source)).as_ref();
+                            inside.map(|inside| self.matcher.scope_roots(chain, inside, source.host))
+                        });
+                    last = Some((address, roots));
+                    roots.and_then(|roots| self.distance(entry.selector(), class, roots, source.host)).map(Some)
+                }
+            };
+            let Some(distance) = distance else { return };
             if rule.containers.is_some() && !(self.containers)(rule) {
                 return;
             }
@@ -147,125 +164,35 @@ impl<E: Element> Search<'_, E> {
         });
     }
 
-    /// Si el selector casa, a qué distancia está la raíz de su ámbito, que solo la hay en un `@scope`.
-    fn matches(&self, entry: &Entry, rule: &RuleData, scopes: &mut Scopes<E>) -> Option<Option<u16>> {
-        let selector = entry.selector();
-        let host = scopes.host;
-        let Some(chain) = &rule.scope else {
-            let subject = Subject::new(None, host);
-            return self.matcher.selector(selector, self.element, &subject).then_some(None);
-        };
-        // Si el selector no dice nada de la raíz da igual cuál sea: vale la más cercana.
-        let roots = scopes.roots(chain, self.matcher);
-        let roots = if selector.has_scope() { roots } else { &roots[..roots.len().min(1)] };
-        if selector.is_below_scope() && roots.len() > 1 {
+    /// Quien tiene que estar en los `@scope`, que es del árbol de las reglas: el elemento, o el anfitrión que ofrece la pieza de `::part()`.
+    /// Lo que se enseña en un hueco es de otro árbol y no está en ninguno.
+    fn inside(&self, source: &Source<'_>) -> Option<E> {
+        match source.reach {
+            Reach::Inside | Reach::Host => Some(self.element.clone()),
+            Reach::Part => hosts_up_to(self.element, source.host).and_then(|mut hosts| hosts.pop()),
+            Reach::Slotted => None,
+        }
+    }
+
+    /// Los pasos que hay hasta la raíz más cercana con la que casa un selector, si casa con alguna.
+    fn distance(&self, selector: &Selector, class: Option<&str>, roots: Roots, host: Option<usize>) -> Option<u16> {
+        let fits = |root| self.matcher.selector_by(selector, class, self.element, &Subject::new(Some(root), host));
+        if selector.is_below_scope() {
+            if let [_, _] = selector.compounds() {
+                // De la raíz solo pide que esté por encima del elemento, y eso ya se sabe.
+                let (root, distance) = self.matcher.each_root(roots).find(|(_, distance)| *distance > 0)?;
+                let subject = Subject::new(Some(root), host);
+                return self.matcher.subject(selector, class, self.element, &subject).then_some(distance);
+            }
             // Si no casa ni con la más lejana, con ninguna.
-            let (farthest, _) = roots[roots.len() - 1];
-            if !self.matcher.selector(selector, self.element, &Subject::new(Some(farthest), host)) {
+            if !fits(self.matcher.farthest_root(roots)?) {
                 return None;
             }
         }
-        roots.iter().find_map(|(root, distance)| {
-            let subject = Subject::new(Some(*root), host);
-            self.matcher.selector(selector, self.element, &subject).then_some(Some(*distance))
-        })
+        // Si el selector no dice nada de la raíz da igual cuál sea: vale la más cercana.
+        let count = if selector.has_scope() { usize::MAX } else { 1 };
+        self.matcher.each_root(roots).take(count).find(|(root, _)| fits(*root)).map(|(_, distance)| distance)
     }
-}
-
-/// Raíces de los `@scope` en los que está el elemento, de la más cercana a la más lejana y con los pasos que hay hasta ellas. Todas las
-/// reglas de un mismo ámbito preguntan lo mismo.
-struct Scopes<E> {
-    /// Quien tiene que estar en el ámbito, que es del árbol de las reglas: el elemento, o el anfitrión que ofrece la pieza de `::part()`.
-    /// Lo que se enseña en un hueco es de otro árbol y no está en ninguno.
-    inside: Option<E>,
-    /// Anfitrión de ese árbol.
-    host: Option<usize>,
-    known: Vec<(*const ScopeChain, Vec<(usize, u16)>)>,
-}
-
-impl<E: Element> Scopes<E> {
-    fn new(element: &E, source: &Source<'_>) -> Scopes<E> {
-        let inside = match source.reach {
-            Reach::Inside | Reach::Host => Some(element.clone()),
-            Reach::Part => hosts_up_to(element, source.host).and_then(|mut hosts| hosts.pop()),
-            Reach::Slotted => None,
-        };
-        Scopes { inside, host: source.host, known: Vec::new() }
-    }
-
-    fn roots(&mut self, chain: &ScopeChain, matcher: &Matcher) -> &[(usize, u16)] {
-        let address: *const ScopeChain = chain;
-        if let Some(i) = self.known.iter().position(|(known, _)| *known == address) {
-            return &self.known[i].1;
-        }
-        let outer: Vec<Option<usize>> = match &chain.outer {
-            Some(outer) => self.roots(outer, matcher).iter().map(|(root, _)| Some(*root)).collect(),
-            None => vec![None],
-        };
-        let host = self.host;
-        // El elemento y los que lo contienen. Un ámbito dentro de otro no puede salirse de él.
-        let mut around: Vec<E> = Vec::new();
-        let mut at = self.inside.clone().filter(|_| !outer.is_empty());
-        while let Some(element) = at {
-            at = parent_in_tree(&element, host).filter(|_| outer.last() != Some(&Some(element.key())));
-            around.push(element);
-        }
-        let start_depends = chain.rule.start.as_ref().is_some_and(|start| !start.needs_only_farthest_scope());
-        let outer = if start_depends { outer } else { outer.last().copied().into_iter().collect() };
-
-        // Verdadero si entre el elemento y esa raíz hay un límite: `to (.b)`.
-        let is_beyond = |root: usize| {
-            let subject = Subject::new(Some(around[root].key()), host);
-            let is_end =
-                |e: &E| chain.rule.end.as_ref().is_some_and(|end| matcher.specificity(end, e, &subject).is_some());
-            around[..=root].iter().any(is_end)
-        };
-        // Casi siempre, si lo hay para una raíz también para las que están más lejos. Entonces se busca a medias la primera: con ámbitos dentro de
-        // ámbitos, mirarlas todas costaría el cubo de la hondura.
-        let has_end = chain.rule.end.is_some();
-        let is_simple = chain.rule.end.as_ref().is_none_or(SelectorList::needs_only_farthest_scope);
-        let mut near = around.len();
-        if has_end && is_simple && around.len().checked_sub(1).is_some_and(is_beyond) {
-            let mut from = 0;
-            while from < near {
-                let middle = (from + near) / 2;
-                if is_beyond(middle) { near = middle } else { from = middle + 1 }
-            }
-        }
-
-        let mut found: Vec<(usize, u16)> = Vec::new();
-        for scope in outer {
-            let subject = Subject::new(scope, host);
-            for (i, candidate) in around[..near].iter().enumerate() {
-                let is_root = match &chain.rule.start {
-                    Some(start) => matcher.specificity(start, candidate, &subject).is_some(),
-                    // Una hoja que cuelga directamente del árbol de sombra es del anfitrión.
-                    None => match chain.owner.or(host) {
-                        Some(owner) => owner == candidate.key(),
-                        None => candidate.is_root(),
-                    },
-                };
-                if is_root && (is_simple || !is_beyond(i)) {
-                    found.push((candidate.key(), u16::try_from(i).unwrap_or(u16::MAX)));
-                }
-                if Some(candidate.key()) == scope {
-                    break;
-                }
-            }
-        }
-        found.sort_by_key(|(_, distance)| *distance);
-        found.dedup();
-        self.known.push((address, found));
-        &self.known[self.known.len() - 1].1
-    }
-}
-
-/// El padre o, en lo más alto de un árbol de sombra, el anfitrión, que es donde acaba.
-fn parent_in_tree<E: Element>(element: &E, host: Option<usize>) -> Option<E> {
-    if host == Some(element.key()) {
-        return None;
-    }
-    element.parent().or_else(|| if host.is_some() { element.containing_host() } else { None })
 }
 
 #[cfg(test)]

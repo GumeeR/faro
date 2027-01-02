@@ -174,7 +174,7 @@ impl<'a> Emitter<'a> {
         }
         let ctx = self.input.ctx;
         let realm = ctx.current_realm();
-        if state.kind == CacheKind::Lexical && state.epoch == realm.id() {
+        if state.kind == CacheKind::Lexical && state.epoch == u64::from(realm.id()) {
             let lexicals = realm.lexicals();
             let all = lexicals.borrow();
             let offset = state.slot as usize * LEXICAL_SIZE + self.input.layout.lexical_value as usize;
@@ -216,13 +216,24 @@ impl<'a> Emitter<'a> {
         self.asm.b_if(Cond::Ne, fail);
     }
 
-    /// Comprueba que ningún prototipo haya cambiado de estructura desde ahora.
-    pub(super) fn check_epoch(&mut self, fail: Label) {
-        self.asm.ldr_x(X(9), BRIDGE, offset_of!(Bridge, epoch) as u32);
-        self.asm.ldr_w(X(9), X(9), 0);
-        self.asm.mov_imm_w(X(10), self.input.ctx.heap().proto_epoch.get() as i32);
-        self.asm.cmp_w(X(9), X(10));
-        self.asm.b_if(Cond::Ne, fail);
+    /// Deja en `x15` el objeto de un registro, después de comprobar que tenga la forma de `object` y que sus prototipos sigan como ahora.
+    pub(super) fn check_lineage(&mut self, reg: Reg, object: &Object) -> Label {
+        let site = self.asm.label();
+        self.asm.bind(site);
+        let proto = object.raw_proto();
+        let stale = proto.is_some().then(|| self.stale(site));
+        let fail = self.fail();
+        self.pointer(reg, X(15));
+        self.check_shape(object.cacheable_shape_id(), fail);
+        if let (Some(proto), Some(stale)) = (proto, stale) {
+            // Quien tiene esta forma tiene este prototipo, y lo mantiene vivo.
+            self.asm.mov_imm(X(9), proto.watched_place().addr() as u64);
+            self.asm.ldr_x(X(9), X(9), 0);
+            self.asm.mov_imm(X(10), proto.changed_at());
+            self.asm.cmp_x(X(9), X(10));
+            self.asm.b_if(Cond::Ne, stale);
+        }
+        fail
     }
 
     /// Deja en `x14` la lista de propiedades del objeto de `x15`, después de comprobar que tiene la número `index`.
@@ -239,7 +250,12 @@ impl<'a> Emitter<'a> {
     pub(super) fn load_slot(&mut self, dst: Reg, object: &Object, index: usize, shape: Option<u64>) -> Flow {
         let ty = match object.props().borrow().slots.get(index) {
             Some(Slot::Data(value)) => self.guess(value),
-            _ => return self.perform(self.input.code.ops[self.pc]),
+            _ => {
+                return match self.input.code.ops[self.pc] {
+                    op @ Op::GetGlobal { .. } => self.perform(op),
+                    _ => self.access(),
+                };
+            }
         };
         let fail = self.fail();
         if let Some(shape) = shape {
@@ -261,12 +277,12 @@ impl<'a> Emitter<'a> {
         let mut hops = 0;
         loop {
             let is_length = holder.is_array() && *key == self.input.ctx.names_ref().length;
-            if holder.has_any_flag(Flags::UNCACHEABLE) || is_length {
+            if holder.has_any_flag(Flags::UNCACHEABLE) || is_length || holder.hides(key) {
                 return None;
             }
             if let Some((at, attrs)) = holder.find_own(key) {
                 if attrs.is_accessor() {
-                    return None;
+                    return Some((Found::Accessor(at), (hops > 0).then_some(holder)));
                 }
                 if hops == 0 {
                     return Some((Found::Own(at), None));
@@ -295,44 +311,61 @@ impl<'a> Emitter<'a> {
         Ok(Some(object))
     }
 
-    pub(super) fn get_prop(&mut self, op: Op, dst: Reg, reg: Reg, cache: &PropCache) -> Step {
-        let Some(object) = self.object(reg)? else { return Ok(self.perform(op)) };
-        let Some((found, holder)) = self.find(object, cache) else { return Ok(self.perform(op)) };
-        let shape = object.cacheable_shape_id();
-        self.pointer(reg, X(15));
+    pub(super) fn get_prop(&mut self, dst: Reg, reg: Reg, cache: &PropCache) -> Step {
+        let Some(object) = self.object(reg)? else { return Ok(self.access()) };
+        let Some((found, holder)) = self.find(object, cache) else { return Ok(self.access()) };
         match (found, holder) {
-            (Found::Own(at), _) if at * 16 <= FAR * 4 => Ok(self.load_slot(dst, object, at, Some(shape))),
+            (Found::Own(at), _) if at * 16 <= FAR * 4 => {
+                self.pointer(reg, X(15));
+                Ok(self.load_slot(dst, object, at, Some(object.cacheable_shape_id())))
+            }
             (Found::Inherited(place, at), Some(holder)) if at * 16 <= FAR * 4 => {
-                let fail = self.fail();
-                self.check_shape(shape, fail);
-                self.check_epoch(fail);
-                // Mientras no cambie ningún prototipo, quien tenga esta forma llega a este objeto y lo mantiene vivo.
+                self.check_lineage(reg, object);
+                // Mientras no cambien sus prototipos, quien tenga esta forma llega a este objeto y lo mantiene vivo.
                 self.asm.mov_imm(X(15), place as u64);
                 Ok(self.load_slot(dst, &holder, at, None))
             }
+            (Found::Accessor(at), holder) if at * 16 <= FAR * 4 => {
+                self.call_accessor(Access { object: reg, src: None, dst }, object, holder, at)
+            }
             (Found::Absent, _) => {
-                let fail = self.fail();
-                self.check_shape(shape, fail);
-                self.check_epoch(fail);
+                self.check_lineage(reg, object);
                 self.set_empty(dst, Ty::Undefined);
                 Ok(Flow::Next(self.pc + 1))
             }
-            _ => Ok(self.perform(op)),
+            _ => Ok(self.access()),
         }
     }
 
+    fn write_in_rust(&mut self, op: Op) -> Flow {
+        if matches!(op, Op::InitProp { .. }) { self.perform(op) } else { self.access() }
+    }
+
     pub(super) fn set_prop(&mut self, op: Op, reg: Reg, src: Reg, cache: &PropCache) -> Step {
-        let Some(object) = self.object(reg)? else { return Ok(self.perform(op)) };
+        let Some(object) = self.object(reg)? else { return Ok(self.write_in_rust(op)) };
         let special = Flags::UNCACHEABLE.with(Flags::LAZY);
         let is_length = object.is_array() && cache.key == self.input.ctx.names_ref().length;
-        if object.has_any_flag(special) || is_length || cache.key.is_numeric() {
-            return Ok(self.perform(op));
+        if object.has_any_flag(special) || is_length || cache.key.is_numeric() || object.hides(&cache.key) {
+            return Ok(self.write_in_rust(op));
+        }
+        if object.is_callable() && cache.key == self.input.ctx.names_ref().prototype {
+            return Ok(self.write_in_rust(op));
+        }
+        if matches!(op, Op::SetProp { .. })
+            && let Some((Found::Accessor(at), holder)) = self.find(object, cache)
+            && at * 16 <= FAR * 4
+        {
+            // Lo que devuelva se pierde, pero tiene su sitio: el que era de su `this`.
+            let access = Access { object: reg, src: Some(src), dst: self.state.0.len() as Reg };
+            return self.call_accessor(access, object, holder, at);
         }
         let index = match object.find_own(&cache.key) {
             // Crear una propiedad que ya existe con otros atributos, como `static x` después de un método `x`, también se los cambia.
-            Some((_, attrs)) if matches!(op, Op::InitProp { .. }) && attrs != Attrs::ALL => return Ok(self.perform(op)),
+            Some((_, attrs)) if matches!(op, Op::InitProp { .. }) && attrs != Attrs::ALL => {
+                return Ok(self.write_in_rust(op));
+            }
             Some((at, attrs)) if attrs.is_writable() && !attrs.is_accessor() && at * 16 <= FAR * 4 => at,
-            _ => return Ok(self.perform(op)),
+            _ => return Ok(self.write_in_rust(op)),
         };
         let shape = object.cacheable_shape_id();
         self.pointer(reg, X(15));
@@ -344,9 +377,9 @@ impl<'a> Emitter<'a> {
         Ok(Flow::Next(self.pc + 1))
     }
 
-    pub(super) fn get_length(&mut self, op: Op, dst: Reg, reg: Reg, cache: &PropCache) -> Step {
+    pub(super) fn get_length(&mut self, dst: Reg, reg: Reg, cache: &PropCache) -> Step {
         if self.gives_up() {
-            return Ok(self.perform(op));
+            return Ok(self.access());
         }
         let layout = self.input.layout;
         match self.peek(reg).ok_or(Look)? {
@@ -369,20 +402,16 @@ impl<'a> Emitter<'a> {
             }
             Value::Object(object) if self.is_builtin_length(object, cache) => {
                 let _ = self.object(reg)?;
-                let Some(element) = object.view().filter(|view| view.length != TRACKING).map(|view| view.element)
-                else {
-                    return Ok(self.perform(op));
+                let Some(element) = object.view().filter(|view| !view.is_tracking()).map(|view| view.element) else {
+                    return Ok(self.access());
                 };
-                let fail = self.fail();
-                self.pointer(reg, X(15));
-                self.check_shape(object.shape_id(), fail);
-                self.check_epoch(fail);
+                let fail = self.check_lineage(reg, object);
                 self.check_view(element, fail);
                 self.asm.mov_w(X(14), X(10));
                 self.asm.tbnz(X(14), 31, fail);
                 self.set_x(dst, X(14), Ty::Int);
             }
-            _ => return Ok(self.perform(op)),
+            _ => return Ok(self.access()),
         }
         Ok(Flow::Next(self.pc + 1))
     }
@@ -392,7 +421,7 @@ impl<'a> Emitter<'a> {
         let state = cache.state.get();
         state.kind == CacheKind::TypedLength
             && state.shape == object.shape_id()
-            && state.epoch == self.input.ctx.heap().proto_epoch.get()
+            && is_current(self.input.ctx, object, &cache.state)
     }
 
     /// Comprueba que el objeto de `x15` sea un array con tipo de esos elementos y que siga entero. Deja su longitud en `x10`, el principio de la vista en `x11` y los
@@ -406,13 +435,10 @@ impl<'a> Emitter<'a> {
         self.asm.cmp_imm_w(X(9), element as u32);
         self.asm.b_if(Cond::Ne, fail);
         self.asm.ldr_x(X(14), X(15), layout.view_data);
-        self.asm.ldr_x(X(10), X(15), layout.view_length);
-        self.asm.ldr_x(X(11), X(15), layout.view_offset);
+        self.asm.ldr_w(X(10), X(15), layout.view_length);
+        self.asm.ldr_w(X(11), X(15), layout.view_offset);
         self.asm.ldr_x(X(12), X(14), layout.bytes_len);
-        // Una vista que sigue a su búfer tiene aquí un número enorme.
-        self.asm.mov_imm(X(9), 1 << 40);
-        self.asm.cmp_x(X(10), X(9));
-        self.asm.b_if(Cond::Hs, fail);
+        // La longitud de una vista que sigue a su búfer es mayor que cualquiera: aquí parece que se sale.
         self.asm.mov_imm_w(X(9), element.size() as i32);
         self.asm.umaddl(X(9), X(10), X(9), X(11));
         self.asm.cmp_x(X(9), X(12));
@@ -440,10 +466,10 @@ impl<'a> Emitter<'a> {
     /// Deja en `x15` la dirección del elemento `index` de la lista del objeto de `x15`.
     pub(super) fn dense_place(&mut self, index: X, fail: Label) {
         let layout = self.input.layout;
-        self.asm.ldr_b(X(9), X(15), layout.elements_tag);
+        self.asm.ldr_b(X(9), X(15), layout.kind_tag);
         self.asm.cmp_imm_w(X(9), DENSE);
         self.asm.b_if(Cond::Ne, fail);
-        self.asm.ldr_x(X(9), X(15), layout.dense_start);
+        self.asm.ldr_w(X(9), X(15), layout.dense_start);
         self.asm.ldr_x(X(10), X(15), layout.dense_len);
         self.asm.ldr_x(X(14), X(15), layout.dense);
         // Un índice negativo es aquí uno enorme.
@@ -458,7 +484,7 @@ impl<'a> Emitter<'a> {
         if object.has_flag(Flags::INTEGER_INDEXED) {
             return self.get_typed(op, dst, reg, key, object);
         }
-        if object.has_flag(Flags::EXOTIC_INDICES) || !matches!(object.props().borrow().elements, Elements::Dense(_)) {
+        if object.kind().dense().is_none() {
             return Ok(self.perform(op));
         }
         // Antes de mirar el índice: puede que no se sepa cuál es.
@@ -467,8 +493,8 @@ impl<'a> Emitter<'a> {
             None => None,
         };
         let sample = {
-            let props = object.props().borrow();
-            let dense = props.elements.dense();
+            let kind = object.kind();
+            let dense = kind.dense();
             // Puede ser enorme, o infinito.
             let at = position.filter(|n| *n >= 0.0).map(|n| n as u32 as usize);
             let found = dense.and_then(|dense| dense.stored(at.unwrap_or(0)));
@@ -483,15 +509,13 @@ impl<'a> Emitter<'a> {
         let Some(index) = self.index(key)? else { return Ok(self.perform(op)) };
         let fail = self.fail();
         self.pointer(reg, X(15));
-        self.asm.ldr_h(X(9), X(15), self.input.layout.flags);
-        self.asm.tbnz(X(9), Flags::EXOTIC_INDICES.bit(), fail);
         self.dense_place(index, fail);
         self.load(dst, X(15), 0, sample);
         Ok(Flow::Next(self.pc + 1))
     }
 
     pub(super) fn get_typed(&mut self, op: Op, dst: Reg, reg: Reg, key: Reg, object: &Object) -> Step {
-        let Some(element) = object.view().filter(|view| view.length != TRACKING).map(|view| view.element) else {
+        let Some(element) = object.view().filter(|view| !view.is_tracking()).map(|view| view.element) else {
             return Ok(self.perform(op));
         };
         if matches!(element, ElementType::BigInt64 | ElementType::BigUint64 | ElementType::Float16) {
@@ -549,16 +573,13 @@ impl<'a> Emitter<'a> {
         if object.has_flag(Flags::INTEGER_INDEXED) {
             return self.set_typed(op, reg, key, src, object);
         }
-        let special = Flags::EXOTIC_INDICES.with(Flags::FROZEN);
-        let is_dense = matches!(object.props().borrow().elements, Elements::Dense(_));
-        if self.guesses > 1 || object.has_any_flag(special) || !is_dense {
+        if self.guesses > 1 || object.has_flag(Flags::FROZEN) || object.kind().dense().is_none() {
             return Ok(self.perform(op));
         }
         let Some(index) = self.index(key)? else { return Ok(self.perform(op)) };
         let fail = self.fail();
         self.pointer(reg, X(15));
         self.asm.ldr_h(X(9), X(15), self.input.layout.flags);
-        self.asm.tbnz(X(9), Flags::EXOTIC_INDICES.bit(), fail);
         self.asm.tbnz(X(9), Flags::FROZEN.bit(), fail);
         self.dense_place(index, fail);
         self.asm.ldr_b(X(9), X(15), 0);
@@ -570,7 +591,7 @@ impl<'a> Emitter<'a> {
 
     pub(super) fn set_typed(&mut self, op: Op, reg: Reg, key: Reg, src: Reg, object: &Object) -> Step {
         use ElementType::*;
-        let Some(element) = object.view().filter(|view| view.length != TRACKING).map(|view| view.element) else {
+        let Some(element) = object.view().filter(|view| !view.is_tracking()).map(|view| view.element) else {
             return Ok(self.perform(op));
         };
         if matches!(element, BigInt64 | BigUint64 | Float16) || self.numbers(src, Operand::Int(0))?.is_none() {

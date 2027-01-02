@@ -221,6 +221,8 @@ define_shorthands! {
     PlaceSelf "place-self" [AlignSelf JustifySelf] common::parse_pair, common::write_pair;
     Flex "flex" [FlexGrow FlexShrink FlexBasis] common::parse_flex, common::write_flex;
     FlexFlow "flex-flow" [FlexDirection FlexWrap] common::parse_flex_flow, common::write_flex_flow;
+    PositionTry "position-try" [PositionTryOrder PositionTryFallbacks]
+        common::parse_position_try, common::write_position_try;
     Columns "columns" [ColumnWidth ColumnCount] common::parse_columns, common::write_columns;
     ColumnRule "column-rule" [ColumnRuleWidth ColumnRuleStyle ColumnRuleColor]
         border::parse_line, border::write_column_rule;

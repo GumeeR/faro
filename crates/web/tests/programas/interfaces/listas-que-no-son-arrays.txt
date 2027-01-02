@@ -1,0 +1,59 @@
+— hojas
+StyleSheetList false false [object StyleSheetList] true 2 TypeError
+constructor:writable,configurable item:writable,enumerable,configurable length:get,enumerable,configurable writable,configurable true undefined undefined
+["0", "1"] ["0", "1"] true false undefined null true TypeError 2 enumerable,configurable
+TypeError TypeError TypeError TypeError TypeError 2
+TypeError TypeError TypeError get length 1
+3 0,1,mia
+true 2 true
+3
+2
+— reglas
+CSSRuleList false false [object CSSRuleList] true 3 TypeError
+constructor:writable,configurable item:writable,enumerable,configurable length:get,enumerable,configurable writable,configurable true undefined undefined
+["0", "1", "2"] ["0", "1", "2"] true false undefined null true TypeError 3 enumerable,configurable
+TypeError TypeError TypeError TypeError TypeError 3
+TypeError TypeError TypeError get length 1
+3 0,1,2,mia
+true true
+4 true
+3 true
+— medios
+MediaList false false print, screen true 2 TypeError
+appendMedium:writable,enumerable,configurable constructor:writable,configurable deleteMedium:writable,enumerable,configurable item:writable,enumerable,configurable length:get,enumerable,configurable mediaText:get,set,enumerable,configurable toString:writable,enumerable,configurable writable,configurable true undefined undefined
+["0", "1"] ["0", "1"] true false undefined null true TypeError 2 enumerable,configurable
+TypeError TypeError TypeError TypeError TypeError 2
+TypeError TypeError TypeError get length 1
+3 0,1,mia
+["print", "screen"] print, screen
+— rectángulos
+DOMRectList false false [object DOMRectList] true 1 TypeError
+constructor:writable,configurable item:writable,enumerable,configurable length:get,enumerable,configurable writable,configurable true undefined undefined
+["0"] ["0"] true false undefined null true TypeError 1 enumerable,configurable
+TypeError TypeError TypeError TypeError TypeError 1
+TypeError TypeError TypeError get length 1
+3 0,mia
+false DOMRect
+— archivos
+FileList false false [object FileList] true 0 TypeError
+constructor:writable,configurable item:writable,enumerable,configurable length:get,enumerable,configurable writable,configurable true undefined undefined
+[] [] false false undefined null false TypeError 0 undefined
+TypeError TypeError TypeError true TypeError 0
+TypeError TypeError TypeError get length 1
+3 mia
+true
+— textos
+DOMStringList false false [object DOMStringList] true 0 TypeError
+constructor:writable,configurable contains:writable,enumerable,configurable item:writable,enumerable,configurable length:get,enumerable,configurable writable,configurable true undefined undefined
+[] [] false false undefined null false TypeError 0 undefined
+TypeError TypeError TypeError true TypeError 0
+TypeError TypeError TypeError get length 1
+3 mia
+— pistas
+TextTrackCueList false false [object TextTrackCueList] true 2 TypeError
+constructor:writable,configurable getCueById:writable,enumerable,configurable length:get,enumerable,configurable writable,configurable true undefined undefined
+["0", "1"] ["0", "1"] true false undefined TypeError TypeError TypeError 2 enumerable,configurable
+TypeError TypeError TypeError TypeError TypeError 2
+TypeError TypeError TypeError get length undefined
+3 0,1,mia
+true null a

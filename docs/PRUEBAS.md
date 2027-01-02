@@ -9,7 +9,7 @@ las dos partes.
 | `crates/layout/tests/paginas/` | `tema/caso.html` | `caso.json`: cajas, líneas y qué hay en cada punto | Chromium |
 | `crates/layout/tests/azar/` | una página al azar dentro de `tema.json` | la geometría, en el mismo archivo | Chromium |
 | `crates/paint/tests/paginas/` | `tema/caso.html` | `caso.png` | Chromium |
-| `crates/web/tests/capturas/` | `caso.html`, con controles que necesitan la página entera | `caso.png` | Chromium |
+| `crates/web/tests/capturas/` | `caso.html`, con lo que necesita la página entera: controles, imágenes `blob:` | `caso.png` | Chromium |
 | `crates/svg/tests/casos/` | `tema/caso.svg` | `caso.png` | Chromium |
 | `crates/web/tests/programas/` | `tema/caso.html` con guiones | `caso.txt`: lo que apunta con `log` | Chromium |
 | `crates/web/tests/video/` | `caso.html`, que reproduce vídeos de verdad | `caso.txt`: lo que apunta con `log` | Chromium |
@@ -97,6 +97,26 @@ Lo que se sabe de ellas:
 - **Rarezas de Chromium que no se imitan**, casi todas en cajas vacías: `<wbr>` junto a un espacio que se conserva, `justify-self: baseline`
   en rejillas, bordes juntados de tablas con filas de distinto largo, cajas vacías con márgenes negativos dentro de una caja en línea, y
   contenedores más estrechos que sus flotantes.
+- **Rejillas que usan las pistas de otra** (tema `subgrid`). Sale igual todo lo que no lleve porcentajes que dependan del contenido. Tampoco aquí se imita a
+  Chromium en lo que parece un error suyo:
+  - un `subgrid` que no está en una rejilla: las pistas que se añaden solas no crecen ni hacen caso de `grid-auto-rows`;
+  - `last baseline`, y los altos en porcentaje de un alto que aún no se sabe, sobre todo en cajas vacías: las manda a 33.554.432 píxeles;
+  - una que solo usa las columnas y comparte línea base con lo de al lado: se coloca bien, pero no se cuenta lo que baja y se sale por debajo de la de fuera;
+  - una que solo usa las filas, se ajusta a su contenido y tiene columnas o huecos en porcentaje: se cuentan dos veces;
+  - un `row-gap` en porcentaje cuando todas sus filas son fijas: a veces no se cuenta;
+  - los nombres heredados si además hay `repeat(auto-fill)`, o si va en sentido contrario: los busca en otra línea;
+  - una con más relleno que sitio: la hace más estrecha que su propio relleno.
+
+  Hay páginas con las que se queda colgado: `layout-azar.mjs` las busca y las deja fuera.
+- **Cajas ancladas a otra** (tema `anclas`). Sale igual todo, salvo que no se imita a Chromium cuando `flip-start` le da la vuelta a `position-area: self-start center`, que le
+  sale algo que no es válido.
+
+Lo que de las anclas depende del tiempo (qué se recuerda de un fotograma a otro, cuándo se sigue a lo que se desplaza) y de los guiones está en `crates/web/tests/programas/anclas`.
+
+## Lo que se salta
+
+Casi todo lo que hace rápido a Faro consiste en no volver a calcular algo. En las compilaciones de prueba se calcula también por el camino largo y se comparan: los estilos compartidos, lo que se recoloca por
+partes, lo que se recuerda del dibujo, en qué ámbitos está cada elemento y lo que vigilan los observadores. `crates/web/tests/observadores.rs` desplaza páginas al azar para que esa comparación tenga trabajo.
 
 ## Desplazar sin la página
 
@@ -107,6 +127,8 @@ píxel a píxel, con páginas al azar y con las que se comparan con Chromium. So
 PAGINAS=500 cargo test -p faro-paint --test rollo          # más páginas al azar
 SEMILLA=21 GUARDAR=/tmp/malas cargo test -p faro-paint --test rollo   # una sola, y deja ahí lo que no coincida
 ```
+
+`crates/web/tests/anclas.rs` hace lo mismo con lo que está anclado a otra cosa, y comprueba además que la página, al enterarse, lo deja donde ya lo había puesto la ventana.
 
 `crates/web/tests/rueda.rs` da los mismos empujones de rueda por los dos caminos, el de la ventana y el de la página, y los compara entre sí y con lo que hace Chromium. También
 mira a quién se le cuenta cada paso de un gesto, por dónde va una muesca en cada fotograma y cuándo se avisa de que se ha acabado (`scrollend`).
@@ -144,6 +166,21 @@ Cada página carga antes que nada `<script src="../registro.js"></script>`, que 
 
 El resultado se compara bloque a bloque, así que muchos bloques pequeños dicen más que uno grande.
 
+## Soltar lo que no se usa
+
+Hay dos maneras de equivocarse, y cada una tiene sus pruebas:
+
+- **Que se quede algo que ya nadie puede usar.** `crates/web/tests/soltar.rs` hace lo mismo muchas veces —quitar un trozo de página con oyentes, observadores, animaciones, marcos…— y
+  cuenta los nodos y los objetos que quedan. `crates/js/tests/recolector.rs` lo mira en el motor, y `crates/js/tests/arboles.rs`, que los árboles de un programa no dejen huecos.
+- **Que se pierda algo a lo que aún se puede llegar.** Los programas de `crates/web/tests/programas/sueltos` buscan todos los caminos: una lista, un atributo, un rango, una referencia
+  débil… Además, los de `tests/programas` se pasan otras dos veces limpiando la memoria a cada paso, y tienen que apuntar lo mismo.
+
+Los mundos de los marcos se copian de uno ya preparado. `crates/js/tests/copias.rs` y `crates/web/tests/copias.rs` recorren a la vez una copia y un mundo preparado como siempre, desde
+su objeto global, y comprueban que tienen lo mismo, en el mismo orden y con los mismos enlaces; y las pruebas de `marcos.rs` se pasan dos veces, una con cada clase.
+
+De las imágenes que no se ven se guarda el archivo y no los píxeles. `crates/web/tests/imagenes.rs` comprueba que no se nota, y `crates/image/tests/anticipar.rs`, que lo que se dice de
+una imagen sin leerla se cumple después, también con archivos cortados y dañados.
+
 ## Dibujar a trozos
 
 `crates/web/tests/a_trozos.rs` coge las páginas del pintado, les cambia cosas al azar (siempre las mismas) y comprueba que redibujar solo lo que ha
@@ -154,6 +191,11 @@ cambiado deja los mismos píxeles que dibujarlo todo. Hace lo mismo copiando lo 
 SEMILLA=500 PAGINAS=40 cargo test -p faro-web --test a_trozos -- al_azar --nocapture
 ```
 
+## Anuncios y rastreadores
+
+`crates/web/tests/bloqueo.rs` comprueba qué ve una página cuando no se la deja pedir algo (lo que contesta Brave en los mismos casos), qué huecos se quitan y cuáles no. Las reglas
+de la lista están en `crates/filter/src/tests.rs`; los suplentes, en `crates/filter/tests/suplentes.rs`; y las redirecciones, en `crates/http/tests/red/puerta.rs`.
+
 ## Hacer menos y que salga lo mismo
 
 Cada atajo tiene una prueba que lo compara con el camino largo, sobre páginas al azar que van cambiando:
@@ -161,6 +203,7 @@ Cada atajo tiene una prueba que lo compara con el camino largo, sobre páginas a
 - `crates/style/tests/parecidos.rs`: compartir estilos entre elementos que se parecen.
 - `crates/layout/tests/memoria.rs`: recolocar una parte de la página y dejar lo demás como estaba. `SEMILLA=n` cambia lo que se hace en cada página y
   `CADA=1` las prueba todas, que tarda bastante más.
+- `crates/layout/tests/anclas.rs`: recolocar y desplazar cuando hay cajas ancladas a otras.
 - `crates/paint/tests/paginas.rs`: no escribir lo que no se ve. Las páginas de `tests/asoman` tienen cosas que se dibujan lejos de su sitio.
 
 Además, con las comprobaciones de `debug_assert` puestas, cualquier prueba de `web` compara cada estilo compartido y cada recolocación parcial con

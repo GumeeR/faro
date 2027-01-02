@@ -91,6 +91,10 @@ impl StackingTree {
                 let is_context = creates_stacking_context(tree, id);
                 let layer = out.add(id, is_context);
                 drafts.push(Draft { context: if is_context { layer } else { context }, inside: Vec::new() });
+                if tree.is_withheld(id) {
+                    // Nadie llega hasta ella, ni a lo que lleva dentro.
+                    continue;
+                }
                 drafts[context.index()].inside.push((z, layer));
                 Some(layer)
             } else {

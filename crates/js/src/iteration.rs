@@ -4,7 +4,7 @@ use crate::builtins::{iterator, map, regexp, set};
 use crate::key::PropertyKey;
 use crate::memory::List;
 use crate::object::{Flags, Object, Slot};
-use crate::realm::{ArrayIteration, Realm};
+use crate::realm::Realm;
 use crate::vm::coroutine;
 use crate::{Context, JsResult, Value};
 
@@ -216,11 +216,23 @@ impl Context {
                 return false;
             }
         }
+        self.arrays_iterate_plainly()
+    }
+
+    /// Lo mismo, de un array recién hecho.
+    pub(crate) fn arrays_iterate_plainly(&mut self) -> bool {
+        let realm = self.current_realm();
         let epoch = self.heap().proto_epoch.get();
         let mut state = realm.inner().array_iteration.get();
         if state.slots.is_none() || state.epoch != epoch {
             let realm = self.realm();
-            state = ArrayIteration { epoch, slots: self.find_array_iteration(&realm) };
+            let protos = [&realm.intrinsics().array_prototype, &realm.intrinsics().array_iterator_prototype];
+            let is_same = state.slots.is_some() && protos.iter().all(|proto| proto.changed_at() <= state.epoch);
+            if !is_same {
+                protos.iter().for_each(|proto| proto.watch());
+                state.slots = self.find_array_iteration(&realm);
+            }
+            state.epoch = epoch;
             realm.inner().array_iteration.set(state);
         }
         let Some((iterator, next)) = state.slots else { return false };
@@ -231,6 +243,21 @@ impl Context {
         };
         holds(&intrinsics.array_prototype, iterator, &intrinsics.array_values)
             && holds(&intrinsics.array_iterator_prototype, next, &intrinsics.array_iterator_next)
+    }
+
+    /// Un array del motor sin un iterador propio, lo haya cambiado o no la página: el de siempre, o uno que lleve copiados sus métodos.
+    pub(crate) fn is_own_array(&self, object: &Object) -> bool {
+        let intrinsics = self.current_realm().intrinsics();
+        let iterator = &self.names_ref().symbol_iterator;
+        object.is_array()
+            && !object.has_own(iterator)
+            && object.raw_proto().is_some_and(|proto| {
+                proto == intrinsics.array_prototype
+                    || proto.find_own(iterator).is_some_and(|(at, _)| {
+                        matches!(proto.props().borrow().slots.get(at),
+                            Some(Slot::Data(Value::Object(values))) if *values == intrinsics.array_values)
+                    })
+            })
     }
 
     /// Busca las propiedades de las que depende. Si alguien ha añadido un `return` a los iteradores de array, no son

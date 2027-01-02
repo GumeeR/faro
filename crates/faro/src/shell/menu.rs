@@ -26,6 +26,7 @@ pub(super) enum Order {
     NormalSize,
     Source,
     Tools,
+    FullScreen,
     Back,
     Forward,
     Home,
@@ -39,6 +40,8 @@ pub(super) const SHIFT: faro_window::Modifiers =
     faro_window::Modifiers { shift: true, control: false, option: false, command: false };
 pub(super) const OPTION: faro_window::Modifiers =
     faro_window::Modifiers { shift: false, control: false, option: true, command: false };
+pub(super) const CONTROL: faro_window::Modifiers =
+    faro_window::Modifiers { shift: false, control: true, option: false, command: false };
 pub(super) const PLAIN: faro_window::Modifiers =
     faro_window::Modifiers { shift: false, control: false, option: false, command: false };
 
@@ -80,6 +83,7 @@ pub(super) const MENUS: &[(&str, &[Entry])] = &[
             Some(("Ampliar", Order::Bigger, '+', PLAIN)),
             Some(("Reducir", Order::Smaller, '-', PLAIN)),
             Some(("Tamaño real", Order::NormalSize, '0', PLAIN)),
+            Some(("Pantalla completa", Order::FullScreen, 'f', CONTROL)),
             None,
             Some(("Código fuente", Order::Source, 'u', OPTION)),
             Some(("Inspector", Order::Tools, 'i', OPTION)),

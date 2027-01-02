@@ -8,12 +8,6 @@ animation-range-start	*	animaciones ligadas al desplazamiento, sin implementar
 timeline-scope	*	animaciones ligadas al desplazamiento, sin implementar
 scroll-timeline	*	animaciones ligadas al desplazamiento, sin implementar
 view-timeline	*	animaciones ligadas al desplazamiento, sin implementar
-anchor-name	*	posición respecto a un ancla, sin implementar
-position-anchor	*	posición respecto a un ancla, sin implementar
-position-area	*	posición respecto a un ancla, sin implementar
-position-try-fallbacks	*	posición respecto a un ancla, sin implementar
-position-try-order	*	posición respecto a un ancla, sin implementar
-position-visibility	*	posición respecto a un ancla, sin implementar
 offset	*	movimiento por un trazado, sin implementar
 offset-anchor	*	movimiento por un trazado, sin implementar
 offset-distance	*	movimiento por un trazado, sin implementar
@@ -42,10 +36,6 @@ size	*	es un descriptor de `@page` y no una propiedad
 -webkit-box-reflect	*	reflejos de WebKit, sin implementar
 
 # Valores que Faro no tiene.
-top	anchor(top)	posición respecto a un ancla, sin implementar
-top	anchor(--foo bottom, 10px)	posición respecto a un ancla, sin implementar
-inset-inline-start	anchor(top)	posición respecto a un ancla, sin implementar
-inset-inline-start	anchor(--foo bottom, 10px)	posición respecto a un ancla, sin implementar
 flex-wrap	balance	CSS Flexbox 2, sin implementar
 columns	100px 3 / 50px	filas de columnas (CSS Multicol 2), sin implementar
 font-size	math	tamaño que depende de `math-depth`, sin implementar

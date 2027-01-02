@@ -36,8 +36,10 @@ pub struct Effect {
     pub siblings: bool,
     /// Lo que cuelga de esos hermanos.
     pub sibling_descendants: bool,
-    /// Cualquiera: hay de por medio un `:nth-child(… of …)` o un `@scope`.
-    pub anyone: bool,
+    /// Todos sus hermanos, también los que tiene delante: se cuentan solo algunos, con `:nth-child(… of …)`, y quizá ahora él cuente o deje de contar.
+    pub family: bool,
+    /// Lo que cuelga de todos ellos, y de él.
+    pub family_descendants: bool,
     /// Puede cambiar la respuesta de un `:has()` de los que tiene alrededor. Cuál, lo dice [`Matcher::flipped`](super::Matcher::flipped).
     pub has: bool,
 }
@@ -55,7 +57,8 @@ impl BitOrAssign for Effect {
         self.descendants |= other.descendants;
         self.siblings |= other.siblings;
         self.sibling_descendants |= other.sibling_descendants;
-        self.anyone |= other.anyone;
+        self.family |= other.family;
+        self.family_descendants |= other.family_descendants;
         self.has |= other.has;
     }
 }
@@ -67,7 +70,10 @@ struct Path {
     first: Option<Combinator>,
     /// En algún paso se baja por el árbol.
     down: bool,
-    anyone: bool,
+    /// Lo que describe la parte decide el estilo de quien describe el selector y el de todo lo que cuelga de él.
+    reaches_below: bool,
+    /// De quien describe la parte depende el puesto de sus hermanos. Lo de dentro es si lo que cambia con el puesto cuelga de ellos.
+    counted: Option<bool>,
     /// Dentro de un `:has()`.
     has: bool,
 }
@@ -77,13 +83,16 @@ impl Path {
         if self.has {
             return Effect { has: true, ..Effect::default() };
         }
-        let mut out = Effect { anyone: self.anyone, ..Effect::default() };
+        let mut out = Effect::default();
+        let is_beside = self.first.is_none_or(Combinator::is_sibling) && !self.down;
+        if let Some(below) = self.counted.filter(|_| is_beside) {
+            return Effect { own: true, descendants: below, family: true, family_descendants: below, ..out };
+        }
         match self.first {
-            _ if self.anyone => {}
-            None => out.own = true,
+            None => (out.own, out.descendants) = (true, self.reaches_below),
             Some(step) if !step.is_sibling() => out.descendants = true,
             Some(_) if self.down => out.sibling_descendants = true,
-            Some(_) => out.siblings = true,
+            Some(_) => (out.siblings, out.sibling_descendants) = (true, self.reaches_below),
         }
         out
     }
@@ -190,9 +199,9 @@ impl Triggers {
         self.seen = HashSet::default();
     }
 
-    /// Añade un selector que decide el estilo de otros, como los de `@scope`: si cambia a quién describe, puede cambiar cualquiera.
-    pub fn add_remote(&mut self, selector: &Selector) {
-        self.visit(selector, Path { anyone: true, ..Path::default() }, &Key::Any);
+    /// Añade un selector que dice dónde empieza o dónde acaba un `@scope`: si cambia a quién describe, puede cambiar él y todo lo que contiene.
+    pub fn add_edge(&mut self, selector: &Selector) {
+        self.visit(selector, Path { reaches_below: true, ..Path::default() }, &Key::Any);
     }
 
     pub fn effect(&self, change: Change<'_>) -> Effect {
@@ -270,7 +279,7 @@ impl Triggers {
     /// Apunta que quien se llame así mira algo de los que tiene alrededor.
     fn look(&mut self, place: Place, path: Path, key: &Key) {
         let effect = path.effect();
-        if path.anyone || path.has {
+        if path.has {
             self.children |= effect;
             return;
         }
@@ -305,7 +314,9 @@ impl Triggers {
             Simple::Nth(nth) => {
                 self.look(if nth.kind.counts_from_end() { Place::Before } else { Place::After }, path, own);
                 if let Some(of) = &nth.of {
-                    of.selectors().iter().for_each(|s| self.visit(s, Path { anyone: true, ..path }, own));
+                    let below = path.down || path.reaches_below || path.counted == Some(true);
+                    let inside = Path { first: None, down: false, counted: Some(below), ..path };
+                    of.selectors().iter().for_each(|s| self.visit(s, inside, own));
                 }
             }
             Simple::Nesting(Some(list)) => {
@@ -378,7 +389,7 @@ mod tests {
         let descendants = Effect { descendants: true, ..Effect::default() };
         let siblings = Effect { siblings: true, ..Effect::default() };
         let sibling_descendants = Effect { sibling_descendants: true, ..Effect::default() };
-        let anyone = Effect { anyone: true, ..Effect::default() };
+        let family = Effect { own: true, family: true, ..Effect::default() };
         let has = Effect { has: true, ..Effect::default() };
         assert_eq!(effect(".a", Change::Class("a")), own);
         assert_eq!(effect(".a", Change::Class("b")), Effect::default());
@@ -389,7 +400,15 @@ mod tests {
         assert_eq!(effect(":not(.a) p", Change::Class("a")), descendants);
         assert_eq!(effect(":is(.a + .b) p", Change::Class("a")), sibling_descendants);
         assert_eq!(effect("p:has(.a)", Change::Class("a")), has);
-        assert_eq!(effect("p:nth-child(1 of .a)", Change::Class("a")), anyone);
+        assert_eq!(effect("p:nth-child(1 of .a)", Change::Class("a")), family);
+        assert_eq!(effect("p:nth-child(1 of .a + .b)", Change::Class("a")), family);
+        assert_eq!(effect("p:nth-child(1 of .a .b)", Change::Class("a")), descendants);
+        assert_eq!(effect("p:nth-child(1 of .a) + b", Change::Class("a")), family);
+        assert_eq!(
+            effect("p:nth-child(1 of .a) b", Change::Class("a")),
+            Effect { descendants: true, family_descendants: true, ..family }
+        );
+        assert_eq!(effect("p:has(:nth-child(1 of .a))", Change::Class("a")), has);
         assert_eq!(
             effect("a:hover b, a:hover", Change::State(ElementState::HOVER)),
             Effect { own: true, ..descendants }
@@ -399,6 +418,23 @@ mod tests {
         assert_eq!(effect("p:first-child", Change::Children), Effect::default());
         assert_eq!(effect("p:nth-child(1 of .a)", Change::Children), Effect::default());
         assert_eq!(effect("p:has(b)", Change::Children), has);
+    }
+
+    #[test]
+    fn a_quien_afecta_el_borde_de_un_ambito() {
+        let effect = |selectors: &str, name: &str| {
+            let mut triggers = Triggers::default();
+            SelectorList::parse(selectors).unwrap().selectors().iter().for_each(|s| triggers.add_edge(s));
+            triggers.effect(Change::Class(name))
+        };
+        let inside = Effect { own: true, descendants: true, ..Effect::default() };
+        let beside = Effect { siblings: true, sibling_descendants: true, ..Effect::default() };
+        assert_eq!(effect(".a", "a"), inside);
+        assert_eq!(effect(".a .b", "a"), Effect { descendants: true, ..Effect::default() });
+        assert_eq!(effect(".a + .b", "a"), beside);
+        assert_eq!(effect(".a + .b", "b"), inside);
+        let family = Effect { family: true, family_descendants: true, ..inside };
+        assert_eq!(effect(":nth-child(1 of .a)", "a"), family);
     }
 
     #[test]

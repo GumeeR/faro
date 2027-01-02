@@ -10,6 +10,7 @@ dependencies = [
  "faro-codec",
  "faro-css",
  "faro-dom",
+ "faro-filter",
  "faro-font",
  "faro-gfx",
  "faro-html",
@@ -61,6 +62,15 @@ name = "faro-dom"
 version = "0.1.0"
 dependencies = [
  "faro-base",
+]
+
+[[package]]
+name = "faro-filter"
+version = "0.1.0"
+dependencies = [
+ "faro-http",
+ "faro-js",
+ "faro-url",
 ]
 
 [[package]]

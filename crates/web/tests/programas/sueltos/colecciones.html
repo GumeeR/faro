@@ -1,0 +1,90 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const armar = (html, tag = 'div') => {
+  const d = document.createElement(tag);
+  d.innerHTML = html;
+  d.marca = 'raíz';
+  for (const e of d.querySelectorAll('*')) e.propia = 'p-' + e.localName;
+  return d;
+};
+
+prueba('childNodes y children', async () => {
+  const [nodos, hijos] = (() => {
+    const d = armar('<a></a>texto<b></b>');
+    return [d.childNodes, d.children];
+  })();
+  await pausa();
+  log(nodos.length, hijos.length, nodos, hijos[1].propia, nodos[0].parentNode.marca);
+  hijos[0].parentNode.append(document.createElement('i'));
+  log(nodos.length, hijos.length, hijos);
+});
+
+prueba('getElementsByTagName y getElementsByClassName', async () => {
+  const [porTag, porClase] = (() => {
+    const d = armar('<ul><li class=k>1</li><li>2</li></ul>');
+    return [d.getElementsByTagName('li'), d.getElementsByClassName('k')];
+  })();
+  await pausa();
+  log(porTag.length, porClase.length, porTag[0].propia, porTag[0].parentNode.parentNode.marca);
+  porTag[1].className = 'k';
+  log(porClase.length, porClase, porTag[0] === porClase[0]);
+});
+
+prueba('una colección vacía que luego se llena', async () => {
+  const [hijo, col] = (() => {
+    const d = armar('<span></span>');
+    return [d.firstChild, d.getElementsByTagName('em')];
+  })();
+  await pausa();
+  log(col.length);
+  hijo.parentNode.append(document.createElement('em'));
+  log(col.length, col);
+});
+
+prueba('form.elements', async () => {
+  const c = (() => armar('<input name=u value=ana><input type=radio name=r value=1><input type=radio name=r value=2 checked><button>ok</button>', 'form').elements)();
+  await pausa();
+  log(c.length, c.u.value, c.namedItem('r').value, c[3].propia, c[0].form.marca);
+  c[1].checked = true;
+  log(c.namedItem('r').value, c[2].checked);
+});
+
+prueba('select.options', async () => {
+  const [o, elegida] = (() => {
+    const sel = armar('<option>a</option><option selected>b</option><option>c</option>', 'select');
+    return [sel.options, sel.options[1]];
+  })();
+  await pausa();
+  log(o.length, o[1] === elegida, elegida.selected, o[1].propia, o[0].parentNode.marca, o[0].parentNode.value);
+  o[2].selected = true;
+  log(elegida.selected, o[0].parentNode.value);
+});
+
+// Chromium solo cuenta las etiquetas de lo que está en la página: estas se quedan puestas mientras se miran.
+prueba('labels', async () => {
+  const [dentro, fuera] = (() => {
+    const d = armar('<label>uno <input></label><label for=z>dos</label><input id=z>');
+    document.body.append(d);
+    const [a, b] = d.querySelectorAll('input');
+    return [a.labels, b.labels];
+  })();
+  await pausa();
+  log(dentro.length, dentro[0].propia, dentro[0].control.propia, dentro[0].parentNode.marca);
+  log(fuera.length, fuera[0].textContent, fuera[0].control.propia);
+  document.body.lastElementChild.remove();
+});
+
+prueba('rows, cells y tBodies', async () => {
+  const [filas, celdas, cuerpos] = (() => {
+    const t = armar('<thead><tr><th>h</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody>', 'table');
+    return [t.rows, t.rows[1].cells, t.tBodies];
+  })();
+  await pausa();
+  log(filas.length, celdas.length, cuerpos.length, filas[0].propia, filas[0].parentNode.parentNode.marca);
+  celdas[0].parentNode.insertCell().textContent = '3';
+  log(celdas.length, filas[1].textContent, cuerpos[0].parentNode.marca);
+});
+</script>

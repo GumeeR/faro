@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Cajas con aspect-ratio en una columna flexible: lo que ocupa su contenido es su mínimo</title>
+<style>
+  body { margin: 0; font: 16px/20px Arial; display: grid; grid-template-columns: repeat(6, 110px); gap: 8px; align-items: start; }
+  .c { width: 100px; background: #eee; display: flex; flex-direction: column; }
+  .f { aspect-ratio: 2 / 1; background: #ccc; }
+  .alto { height: 65px; background: #9cf; }
+  .bajo { height: 15px; background: #9cf; }
+  .todo { height: 100%; }
+</style>
+<!-- Lo de dentro pide un tanto por ciento de un alto que todavía no se sabe -->
+<div class="c"><div class="f"><div class="todo"><div class="alto"></div></div></div></div>
+<div class="c"><div class="f"><div class="todo"><div class="bajo"></div></div></div></div>
+<div class="c"><div class="f"><div class="todo" style="container-type: inline-size"><div class="alto todo"></div><div class="alto"></div></div></div></div>
+<div class="c"><div class="f"><div style="height: 50%"><div class="alto"></div></div></div></div>
+<div class="c"><div class="f"><div style="min-height: 100%"><div class="bajo"></div></div></div></div>
+<div class="c"><div class="f"><div class="alto" style="max-height: 100%"></div></div></div>
+<!-- Con límites, y con quien no deja crecer -->
+<div class="c"><div class="f" style="min-height: 0"><div class="todo"><div class="alto"></div></div></div></div>
+<div class="c"><div class="f" style="overflow: hidden"><div class="todo"><div class="alto"></div></div></div></div>
+<div class="c"><div class="f" style="max-height: 55px"><div class="todo"><div class="alto"></div></div></div></div>
+<div class="c" style="height: 30px"><div class="f"><div class="todo"><div class="alto"></div></div></div></div>
+<div class="c" style="height: 30px"><div class="f"><div class="todo"><div class="bajo"></div></div></div></div>
+<div class="c" style="height: 90px"><div class="f" style="flex: 1"><div class="todo"><div class="bajo"></div></div></div></div>
+<!-- Sin estirarse, el ancho sale del alto -->
+<div class="c" style="align-items: flex-start"><div class="f"><div class="todo"><div class="alto"></div></div></div></div>
+<div class="c" style="align-items: flex-start"><div class="f"><div class="todo"><div class="bajo"></div></div></div></div>
+<div class="c" style="align-items: flex-start"><div class="f" style="width: 90px"><div class="todo"><div class="alto"></div></div></div></div>
+<div class="c" style="align-items: flex-start"><div class="f" style="min-height: 0"><div class="todo" style="width: 80px"></div></div></div>
+<!-- Las cuentas salen justas -->
+<div style="width: 94px; aspect-ratio: 564 / 390"></div>
+<div style="width: 100px; aspect-ratio: 1.7778"></div>
+<div style="width: 100px; aspect-ratio: 0.1 / 0.3"></div>
+<div style="height: 39px; aspect-ratio: 564 / 390"></div>
+<div style="width: 100px; box-sizing: border-box; padding: 3px 7px; aspect-ratio: 368 / 259"></div>
+<svg viewBox="0 0 800 600" width="100"></svg>
+<svg viewBox="0 0 90 70" height="35"></svg>

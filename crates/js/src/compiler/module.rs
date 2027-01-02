@@ -57,7 +57,7 @@ pub(crate) enum ExportSource {
 
 /// Compila un módulo.
 pub(crate) fn compile_module(env: &Env<'_>, source: &Rc<Source>, program: &Program) -> Result<ModuleInfo> {
-    let analysis = Rc::new(Analysis::of(program, ProgramKind::Script, env)?);
+    let analysis = Analysis::of(program, ProgramKind::Script, env)?;
     let info = Compiler::new(env, source.clone(), analysis, None).module(program)?;
     source.forget_tree();
     Ok(info)
@@ -121,7 +121,8 @@ impl Compiler<'_> {
         let bindings = self.bindings(NodeKey::new(program, Part::Program));
         let mark = self.mark();
         let (locals, vars) = self.place_variables(&bindings, |_| None)?;
-        let scope = Scope::new(None, ScopeKind::Module, vars, links.names.clone());
+        let imports = links.names.iter().map(|name| self.env.heap.lasting_name(name)).collect();
+        let scope = Scope::new(None, ScopeKind::Module, vars, imports);
         self.open_frame(locals, Some(scope.clone()), None, mark, ScopeKind::Module);
         let functions = self.module_functions(program)?;
         let (exports, stars) = self.exports(program, &mut links);

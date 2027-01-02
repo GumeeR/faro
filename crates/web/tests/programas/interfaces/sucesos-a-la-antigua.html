@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<div id=a><div id=b></div></div>
+<script>
+const clase = (e) => Object.prototype.toString.call(e).slice(8, -1);
+prueba('createEvent', () => {
+  for (const n of ['BeforeUnloadEvent', 'CompositionEvent', 'CustomEvent', 'DeviceMotionEvent', 'DeviceOrientationEvent', 'DragEvent', 'Event', 'Events', 'FocusEvent', 'HashChangeEvent', 'HTMLEvents', 'KeyboardEvent', 'MessageEvent', 'MouseEvent', 'MouseEvents', 'StorageEvent', 'SVGEvents', 'UIEvent', 'UIEvents', 'TouchEvent', 'PopStateEvent', 'KeyboardEvents', 'WheelEvent', 'Nada']) {
+    let r; try { const e = document.createEvent(n.toUpperCase()); r = clase(e) + ' ' + JSON.stringify(e.type); } catch (x) { r = x.name; }
+    log(n, r);
+  }
+  log(lanza(() => a.dispatchEvent(document.createEvent('Event'))));
+});
+prueba('initUIEvent', () => {
+  const e = document.createEvent('UIEvents'); e.initUIEvent('x', true, true, window, 3);
+  log(e.type, e.bubbles, e.cancelable, e.view, e.detail);
+  e.initUIEvent('y'); log(e.type, e.bubbles, e.cancelable, e.view, e.detail);
+  log(lanza(() => e.initUIEvent()));
+});
+prueba('initMouseEvent', () => {
+  const e = document.createEvent('MouseEvents');
+  e.initMouseEvent('click', true, true, window, 1, 2, 3, 5, 6, true, false, true, false, 2, b);
+  log(e.type, e.bubbles, e.cancelable, e.view, e.detail, e.screenX, e.screenY, e.clientX, e.clientY, e.ctrlKey, e.altKey, e.shiftKey, e.metaKey, e.button, e.buttons, e.relatedTarget);
+  e.initMouseEvent('q'); log(e.type, e.clientX, e.ctrlKey, e.button, e.relatedTarget, e.view, e.detail);
+  let dentro; a.addEventListener('z', () => { e.initMouseEvent('otro', false, false, window, 9, 9, 9, 9, 9); dentro = e.type + ' ' + e.clientX; }, { once: true });
+  e.initMouseEvent('z', true, true, window, 0, 0, 0, 1, 1, false, false, false, false, 0, null); a.dispatchEvent(e); log(dentro);
+});
+prueba('initKeyboardEvent', () => {
+  const e = document.createEvent('KeyboardEvent');
+  e.initKeyboardEvent('keydown', true, true, window, 'a', 2, true, false, true, false);
+  log(e.type, e.bubbles, e.cancelable, e.view, e.key, e.location, e.ctrlKey, e.altKey, e.shiftKey, e.metaKey, e.code, e.keyCode, e.detail);
+});
+prueba('otros init', () => {
+  const c = document.createEvent('CompositionEvent'); c.initCompositionEvent('compositionend', true, true, window, 'ñ'); log(c.type, c.data, c.view);
+  const m = document.createEvent('MessageEvent'); m.initMessageEvent('message', false, false, { n: 1 }, 'https://a.b', '7', window, []); log(m.type, m.data, m.origin, m.lastEventId, m.source, m.ports.length);
+  m.initMessageEvent('m2'); log(m.data, m.origin, m.source);
+  const s = document.createEvent('StorageEvent'); s.initStorageEvent('storage', false, false, 'k', null, 'v', 'https://a.b/c', localStorage); log(s.type, s.key, s.oldValue, s.newValue, s.url, s.storageArea === localStorage);
+  s.initStorageEvent('s2'); log(s.key, s.newValue, s.url, s.storageArea);
+});
+prueba('fromElement y toElement', () => {
+  for (const type of ['mouseover', 'mouseout', 'mouseenter', 'mouseleave', 'click', 'mousemove']) {
+    let r; b.addEventListener(type, (e) => { r = [e.fromElement, e.toElement]; }, { once: true });
+    b.dispatchEvent(new MouseEvent(type, { relatedTarget: a })); log(type, r);
+  }
+  const e = new MouseEvent('mouseover'); log(e.fromElement, e.toElement, 'fromElement' in PointerEvent.prototype);
+});
+prueba('getTargetRanges', () => { log(new InputEvent('beforeinput').getTargetRanges()); });
+</script>

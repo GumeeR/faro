@@ -166,8 +166,10 @@ fn la_que_se_abre_detras_y_la_que_se_despierta_se_dibujan_al_mirarlas() {
     let report: Reporter = Arc::new(move |report| {
         let _ = sender.lock().unwrap_or_else(PoisonError::into_inner).send(report);
     });
-    let (view, url) =
-        (View { size: Size::new(400.0, 300.0), scale: 1.0, taste: CALM, is_covered: false }, "https://a.es/");
+    let (view, url) = (
+        View { size: Size::new(400.0, 300.0), scale: 1.0, taste: CALM, is_whole: false, is_covered: false },
+        "https://a.es/",
+    );
     let start = Start::At(Url::parse(url).expect("es una dirección"));
     viewer.bench.tab = spawn(start, view, false, viewer.bench.shared.clone(), report);
     (viewer.bench.reports, viewer.bench.state, viewer.frame) = (reports, State::default(), None);
@@ -496,7 +498,7 @@ fn si_la_pagina_contesta_a_una_muesca_yendo_a_otro_sitio_va_alli() {
         "<div style='height:9000px;background:linear-gradient(red, blue)'></div><script>
         addEventListener('wheel', () => scrollTo({ top: 900, behavior: 'smooth' }));</script>",
     );
-    let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: LIVELY, is_covered: false };
+    let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: LIVELY, is_whole: false, is_covered: false };
     viewer.bench.tell(Command::View(view));
     viewer.watch(SOON);
     viewer.notch(3.0);

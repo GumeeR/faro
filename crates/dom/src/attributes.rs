@@ -9,7 +9,7 @@ use crate::log::Mutation;
 use crate::name::Name;
 use crate::names;
 use crate::namespace::{Namespace, QualName};
-use crate::node::{Attr, DocumentKind, NodeId};
+use crate::node::{Attr, DocumentKind, Element, NodeId};
 use crate::validate;
 
 /// Atributos. Hay dos juegos: `attr` y `set_attr` son para el código de Rust y buscan por nombre local; `get_attribute` y los demás
@@ -139,19 +139,27 @@ impl Document {
         self.element(id)?;
         self.version += 1;
         let is_plain = name.namespace == Namespace::None;
-        let key = Key::of(&name.local).filter(|_| is_plain && self.is_indexed(id));
-        if let Some(key) = key
-            && let Some(old) = self.element(id).and_then(|element| key.read(element)).map(str::to_owned)
-        {
-            self.drop_from_index(id, key, &old);
-        }
+        // El nombre de una imagen decide también si cuenta su `id`: se miran todos.
+        let changes_index = is_plain && Key::depends_on(&name.local) && self.is_indexed(id);
+        let read = |element: &Element| Key::ALL.map(|key| key.read(element).map(str::to_owned));
+        let before = self.element(id).filter(|_| changes_index).map(read);
         let element = self.element_mut(id)?;
         let old = change(&mut element.attrs);
         if is_plain && name.local == names::CLASS {
             element.split_classes();
+        } else if is_plain && name.local == names::ASYNC && (old.is_some() || element.attr(&names::ASYNC).is_some()) {
+            element.force_async = false;
         }
-        if let Some(key) = key {
-            self.add_to_index(id, key);
+        if let (Some(before), Some(after)) = (before, self.element(id).map(read)) {
+            let pairs = Key::ALL.into_iter().zip(before.into_iter().zip(after));
+            for (key, (before, after)) in pairs.filter(|(_, (before, after))| before != after) {
+                if let Some(before) = before {
+                    self.drop_from_index(id, key, &before);
+                }
+                if after.is_some() {
+                    self.add_to_index(id, key);
+                }
+            }
         }
         self.record(|| Mutation::Attribute {
             element: id,

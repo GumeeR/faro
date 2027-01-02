@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Escribir con una clave calculada en lo que tiene nombres de la página</title><script src="../registro.js"></script>
+<body><form id=f><input name=a><input name=b><button name=submit></button></form><form id=g></form><img name=foto id=fotoid><div id=mio></div><embed name=pieza>
+<script>
+const que = (v) => v === undefined ? 'nada' : v?.tagName ? v.tagName + '/' + (v.getAttribute('name') ?? '') + '/' + v.id : typeof v === 'function' ? 'función' : String(v);
+const pone = (o, k, v) => { o[k] = v; }, estricto = (o, k, v) => new Function('o', 'k', 'v', "'use strict'; try { o[k] = v; return 'bien'; } catch (e) { return e.name; }")(o, k, v);
+prueba('en un formulario', () => {
+  for (const k of ['a', 'b', 'submit', 'method', 'nueva', 'otra', 'length', 'reset']) { for (let i = 0; i < 4; i++) pone(f, k, k + i); log(k, que(f[k]), Object.hasOwn(f, k)); }
+});
+prueba('un campo que llega después', () => {
+  const n = document.createElement('input'); n.name = 'luego';
+  for (let i = 0; i < 4; i++) { pone(g, 'luego', i); log(que(g.luego)); g.append(n); pone(g, 'luego', 'x' + i); log(que(g.luego), Object.hasOwn(g, 'luego')); n.remove(); log(que(g.luego)); delete g.luego; log(que(g.luego)); }
+});
+prueba('lo que hereda de un formulario', () => {
+  const o = Object.create(f); for (let i = 0; i < 4; i++) { pone(o, 'a', i); pone(o, 'z' + i, i); } log(que(o.a), Object.hasOwn(o, 'a'), Object.keys(o).join(), que(f.a));
+});
+prueba('en la ventana', () => {
+  for (const k of ['mio', 'fotoid', 'pieza', 'nuevaGlobal', 'document', 'undefined', 'onclick']) { const antes = que(window[k]?.nodeType === 9 ? 'documento' : window[k]); for (let i = 0; i < 4; i++) pone(window, k, k + i); log(k, antes, que(window[k]?.nodeType === 9 ? 'documento' : window[k]), Object.hasOwn(window, k), estricto(window, k, 'e')); }
+  log(typeof nuevaGlobal, delete window.nuevaGlobal, typeof nuevaGlobal);
+});
+prueba('en el documento', () => {
+  for (const k of ['foto', 'pieza', 'suya', 'title', 'body', 'nodeType']) { for (let i = 0; i < 4; i++) try { pone(document, k, k + i); } catch (e) { log(e.name); break; } log(k, que(document[k]), Object.hasOwn(document, k), estricto(document, k, 'e')); }
+});
+prueba('en los datos de un elemento', () => {
+  const e = document.querySelector('#mio') ?? document.querySelector('div'); for (const k of ['uno', 'dosTres', 'uno']) for (let i = 0; i < 4; i++) { pone(e.dataset, k, i); pone(e.style, 'color', i % 2 ? 'red' : 'blue'); pone(e.style, '--x', i); pone(e, 'suyo' + k, i); } log(e.id, {...e.dataset}, e.style.color, e.suyouno, e.style['--x']);
+});
+</script>

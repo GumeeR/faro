@@ -8,6 +8,9 @@
 //!   región de direcciones, y así basta mirar una dirección para saber si es de aquí y dónde empieza su hoja.
 //! - Un montón ([`Heap`]) son las hojas de una pestaña. Solo lo toca su hilo, sin cerrojos. Si otro hilo suelta un trozo, lo deja en una lista, `returned`,
 //!   que el dueño recoge cuando le hace falta sitio.
+//! - Dentro de un montón, lo que va a durar poco va a hojas aparte ([`mark_short_lived`]): cuando muere quedan vacías y se devuelven. Mezclado con lo demás
+//!   dejaría huecos en todas.
+//! - Cuando se llena la hoja de la que se reserva, se sigue por la más llena que tenga sitio. Así las que están casi vacías acaban de vaciarse.
 //! - Lo que mide más de [`MAX_SIZE`], y todo lo de los hilos que no son de una pestaña, sigue saliendo del sistema.
 //!
 //! Los montones no se destruyen: puede quedar en ellos algo que la pestaña haya dejado a otros, como lo que va a la caché. Los hereda la siguiente.
@@ -68,6 +71,17 @@ const ALIGN: usize = 16;
 /// De 16 en 16 hasta 128, y después cuatro tamaños cada vez que se dobla.
 const CLASSES: usize = 80;
 
+/// Las clases que tienen hojas aparte para lo que va a durar poco: las que van en las hojas más pequeñas. En las grandes se apartaría más de lo que se gana.
+const SHORT: usize = TIERS[1].first_class;
+
+/// Las hojas con sitio se reparten en tantas listas como esto, según lo llenas que están. Solo se miran al cambiar de hoja, así que tener más no cuesta.
+const BANDS: usize = 16;
+/// Una hoja llena no vuelve a las listas hasta que tiene libre una de estas partes. Si volviera por un solo trozo, habría que cambiar de hoja a cada paso.
+const REST: usize = 16;
+/// Lo que pone en [`Sheet::place`] si no está en ninguna lista: se está reservando de ella, o está llena.
+const IN_USE: u8 = BANDS as u8;
+const FULL: u8 = IN_USE + 1;
+
 /// En qué clase cae un tamaño, entre 1 y [`MAX_SIZE`].
 const fn class_of(size: usize) -> usize {
     if size <= 128 {
@@ -93,6 +107,22 @@ const fn tier_of(class: usize) -> usize {
     (class >= TIERS[1].first_class) as usize + (class >= LARGE) as usize + (class >= TIERS[3].first_class) as usize
 }
 
+/// Cuántos trozos caben en una hoja de esa clase.
+const fn capacity_of(class: usize) -> usize {
+    (TIERS[tier_of(class)].size - HEAD) / size_of_class(class)
+}
+
+/// Con menos trozos en uso que estos, una hoja que está en `place` tiene que ir a otro sitio.
+const fn floor_of(class: usize, place: u8) -> usize {
+    let capacity = capacity_of(class);
+    match place {
+        IN_USE => 0,
+        FULL => capacity + 1 - if capacity < REST { 1 } else { capacity / REST },
+        0 => 1,
+        band => (band as usize * capacity).div_ceil(BANDS),
+    }
+}
+
 /// Un trozo libre: guarda cuál es el siguiente.
 struct Block {
     next: *mut Block,
@@ -107,9 +137,13 @@ struct Sheet {
     fresh: u32,
     /// Cuántos trozos hay en uso.
     used: u32,
-    class: u32,
-    /// Está en la lista de las que tienen sitio.
-    is_listed: bool,
+    /// Con menos que estos hay que hacer algo con ella ([`Heap::sort`]). Es lo único que se mira al soltar.
+    floor: u32,
+    class: u8,
+    /// En qué lista está, [`IN_USE`] o [`FULL`].
+    place: u8,
+    /// Es para lo que va a durar poco.
+    is_short: bool,
     previous: *mut Sheet,
     next: *mut Sheet,
 }
@@ -118,8 +152,15 @@ const _: () = assert!(size_of::<Sheet>() <= HEAD && size_of_class(CLASSES - 1) =
 
 /// Las hojas de una pestaña.
 struct Heap {
-    /// Por clases, las que tienen sitio. Se usa la primera.
-    open: [Cell<*mut Sheet>; CLASSES],
+    /// Por clases, la hoja de la que se reserva. Nula si no hay.
+    using: [Cell<*mut Sheet>; CLASSES],
+    /// Las que no tocan ahora: mientras lo que se reserva va a durar poco, las de siempre; si no, las de lo que dura poco.
+    resting: [Cell<*mut Sheet>; SHORT],
+    /// Por clases y por lo llenas que están, las demás que tienen sitio. Detrás, las de lo que dura poco.
+    open: [[Cell<*mut Sheet>; BANDS]; CLASSES + SHORT],
+    is_short: Cell<bool>,
+    /// Cuántas hojas hay de esas.
+    short_count: Cell<usize>,
     /// Por medidas, las vacías que se guarda, enlazadas por `next`, y cuántas son.
     kept: [Cell<*mut Sheet>; TIERS.len()],
     kept_count: [Cell<usize>; TIERS.len()],
@@ -270,10 +311,10 @@ impl Heap {
     /// Un trozo de esa clase. Nulo si no queda memoria.
     #[inline]
     unsafe fn take(&self, class: usize) -> *mut u8 {
-        let sheet = self.open[class].get();
+        let sheet = self.using[class].get();
         if !sheet.is_null() {
-            // SAFETY: las hojas de la lista son de este montón, y solo las toca este hilo.
-            let block = unsafe { take_from(sheet) };
+            // SAFETY: la hoja es de este montón y de esa clase, y solo la toca este hilo.
+            let block = unsafe { take_from(sheet, class) };
             if !block.is_null() {
                 return block;
             }
@@ -284,27 +325,45 @@ impl Heap {
 
     #[cold]
     unsafe fn take_slowly(&self, class: usize) -> *mut u8 {
-        // SAFETY: las hojas de la lista son de este montón; una recién pedida no la conoce nadie más.
+        // SAFETY: las hojas son de este montón y de esa clase.
         unsafe {
             self.collect();
-            loop {
-                let sheet = self.open[class].get();
-                if sheet.is_null() {
-                    break;
-                }
-                let block = take_from(sheet);
+            let using = &self.using[class];
+            if !using.get().is_null() {
+                let block = take_from(using.get(), class);
                 if !block.is_null() {
                     return block;
                 }
-                // Está llena. Vuelve a la lista en cuanto se suelte algo de ella.
-                self.unlist(sheet);
+                settle(using.replace(null_mut()), FULL);
             }
-            let tier = tier_of(class);
-            let mut sheet = self.kept[tier].get();
+            let is_short = self.is_short.get() && class < SHORT;
+            let fullest = self.open[row(class, is_short)].iter().rev().map(Cell::get).find(|sheet| !sheet.is_null());
+            let sheet = match fullest {
+                Some(sheet) => {
+                    self.unlist(sheet);
+                    sheet
+                }
+                None => self.new_sheet(class, is_short),
+            };
+            if sheet.is_null() {
+                return null_mut();
+            }
+            settle(sheet, IN_USE);
+            using.set(sheet);
+            take_from(sheet, class)
+        }
+    }
+
+    /// Una hoja vacía para esa clase. Nula si no queda memoria.
+    unsafe fn new_sheet(&self, class: usize, is_short: bool) -> *mut Sheet {
+        let tier = tier_of(class);
+        let mut sheet = self.kept[tier].get();
+        // SAFETY: las que se guardan son de este montón; una recién pedida no la conoce nadie más.
+        unsafe {
             if sheet.is_null() {
                 sheet = take_sheet(tier);
                 if sheet.is_null() {
-                    return null_mut();
+                    return sheet;
                 }
             } else {
                 self.kept[tier].set((*sheet).next);
@@ -315,14 +374,16 @@ impl Heap {
                 free: null_mut(),
                 fresh: HEAD as u32,
                 used: 0,
-                class: class as u32,
-                is_listed: false,
+                floor: 0,
+                class: class as u8,
+                place: IN_USE,
+                is_short,
                 previous: null_mut(),
                 next: null_mut(),
             });
-            self.list(sheet);
-            take_from(sheet)
         }
+        self.short_count.set(self.short_count.get() + usize::from(is_short));
+        sheet
     }
 
     /// Suelta un trozo de una hoja de este montón.
@@ -330,20 +391,35 @@ impl Heap {
     unsafe fn put(&self, sheet: *mut Sheet, block: *mut Block) {
         // SAFETY: el trozo estaba en uso y ya no, así que en él se puede guardar el enlace.
         unsafe {
-            let class = (*sheet).class as usize;
             (*block).next = (*sheet).free;
             (*sheet).free = block;
+            (*sheet).used -= 1;
+            if (*sheet).used < (*sheet).floor {
+                self.sort(sheet, block);
+            }
+        }
+    }
+
+    /// Pone en su sitio una hoja de la que se acaba de soltar `block`.
+    #[cold]
+    unsafe fn sort(&self, sheet: *mut Sheet, block: *mut Block) {
+        // SAFETY: la hoja es de este montón, y el trozo está libre.
+        unsafe {
+            let (class, place, used) = ((*sheet).class as usize, (*sheet).place, (*sheet).used as usize);
             if class >= LARGE {
                 advise(block.cast(), class, REUSABLE);
             }
-            (*sheet).used -= 1;
-            if !(*sheet).is_listed {
-                self.list(sheet);
-            }
             // La que se está usando se queda, aunque esté vacía.
-            if (*sheet).used == 0 && self.open[class].get() != sheet {
+            if used >= floor_of(class, place) {
+                return;
+            }
+            if place != FULL {
                 self.unlist(sheet);
+            }
+            if used == 0 {
                 self.retire(sheet);
+            } else {
+                self.list(sheet, used * BANDS / capacity_of(class));
             }
         }
     }
@@ -367,6 +443,7 @@ impl Heap {
     unsafe fn retire(&self, sheet: *mut Sheet) {
         // SAFETY: la hoja es de este montón y no está en ninguna lista.
         unsafe {
+            self.short_count.set(self.short_count.get() - usize::from((*sheet).is_short));
             let tier = tier_of((*sheet).class as usize);
             let count = &self.kept_count[tier];
             if count.get() >= TIERS[tier].kept {
@@ -379,18 +456,15 @@ impl Heap {
 
     /// Devuelve todas las hojas en las que no quede nada.
     unsafe fn trim(&self) {
-        // SAFETY: las hojas de las listas son de este montón. La siguiente se mira antes de soltar cada una.
+        // SAFETY: todas esas hojas son de este montón.
         unsafe {
             self.collect();
-            for (class, open) in self.open.iter().enumerate() {
-                let mut sheet = open.get();
-                while !sheet.is_null() {
-                    let next = (*sheet).next;
-                    if (*sheet).used == 0 {
-                        self.unlist(sheet);
-                        give_back(sheet, tier_of(class));
-                    }
-                    sheet = next;
+            // En las listas no hay ninguna vacía: solo puede estarlo la que se está usando.
+            for using in self.using.iter().chain(&self.resting) {
+                let sheet = using.get();
+                if !sheet.is_null() && (*sheet).used == 0 {
+                    using.set(null_mut());
+                    self.retire(sheet);
                 }
             }
             for (tier, kept) in self.kept.iter().enumerate() {
@@ -404,33 +478,34 @@ impl Heap {
         }
     }
 
-    /// La pone detrás de la que se está usando, para que esa se llene antes.
-    unsafe fn list(&self, sheet: *mut Sheet) {
-        // SAFETY: las hojas de la lista son de este montón, y `sheet` no está en ella.
+    /// Cambia las hojas de las que se reserva. Así, quien reserva no tiene que mirar nada.
+    fn mark(&self, is_short: bool) -> bool {
+        if self.is_short.get() != is_short {
+            self.using.iter().zip(&self.resting).for_each(|(using, resting)| using.swap(resting));
+        }
+        self.is_short.replace(is_short)
+    }
+
+    /// La pone en esa lista, la primera.
+    unsafe fn list(&self, sheet: *mut Sheet, band: usize) {
+        // SAFETY: las hojas de la lista son de este montón, y `sheet` no está en ninguna.
         unsafe {
-            let open = &self.open[(*sheet).class as usize];
-            let first = open.get();
-            (*sheet).is_listed = true;
-            if first.is_null() {
-                ((*sheet).previous, (*sheet).next) = (null_mut(), null_mut());
-                open.set(sheet);
-                return;
+            settle(sheet, band as u8);
+            let next = self.open[row((*sheet).class as usize, (*sheet).is_short)][band].replace(sheet);
+            ((*sheet).previous, (*sheet).next) = (null_mut(), next);
+            if !next.is_null() {
+                (*next).previous = sheet;
             }
-            ((*sheet).previous, (*sheet).next) = (first, (*first).next);
-            if !(*first).next.is_null() {
-                (*(*first).next).previous = sheet;
-            }
-            (*first).next = sheet;
         }
     }
 
+    /// La quita de su lista.
     unsafe fn unlist(&self, sheet: *mut Sheet) {
-        // SAFETY: `sheet` está en la lista, y sus vecinas también son de este montón.
+        // SAFETY: `sheet` está en una lista, y sus vecinas también son de este montón.
         unsafe {
             let (previous, next) = ((*sheet).previous, (*sheet).next);
-            (*sheet).is_listed = false;
             if previous.is_null() {
-                self.open[(*sheet).class as usize].set(next);
+                self.open[row((*sheet).class as usize, (*sheet).is_short)][(*sheet).place as usize].set(next);
             } else {
                 (*previous).next = next;
             }
@@ -441,16 +516,36 @@ impl Heap {
     }
 }
 
-/// Un trozo de esa hoja. Nulo si está llena.
+/// En qué fila de [`Heap::open`] van las hojas de una clase.
+const fn row(class: usize, is_short: bool) -> usize {
+    if is_short { CLASSES + class } else { class }
+}
+
+/// Apunta dónde está una hoja, y hasta cuándo.
 ///
 /// # Safety
 ///
 /// La hoja es de un montón de este hilo.
+unsafe fn settle(sheet: *mut Sheet, place: u8) {
+    // SAFETY: la ficha está iniciada.
+    unsafe {
+        let class = (*sheet).class as usize;
+        (*sheet).place = place;
+        // En las de trozos grandes hay algo que hacer cada vez que se suelta uno.
+        (*sheet).floor = if class >= LARGE { u32::MAX } else { floor_of(class, place) as u32 };
+    }
+}
+
+/// Un trozo de esa hoja. Nulo si está llena.
+///
+/// # Safety
+///
+/// La hoja es de un montón de este hilo, y de esa clase.
 #[inline]
-unsafe fn take_from(sheet: *mut Sheet) -> *mut u8 {
+unsafe fn take_from(sheet: *mut Sheet, class: usize) -> *mut u8 {
     // SAFETY: la ficha está iniciada, los trozos libres no los usa nadie, y lo que se estrena cabe en la hoja.
     unsafe {
-        let (block, class) = ((*sheet).free, (*sheet).class as usize);
+        let block = (*sheet).free;
         if !block.is_null() {
             (*sheet).free = (*block).next;
             (*sheet).used += 1;
@@ -562,7 +657,10 @@ pub fn with_own_memory<T>(work: impl FnOnce() -> T) -> T {
         fn drop(&mut self) {
             HEAP.set(self.1);
             // SAFETY: el montón ha dejado de ser de este hilo, y aún no se ha dejado a nadie.
-            unsafe { (*self.0).trim() };
+            unsafe {
+                (*self.0).mark(false);
+                (*self.0).trim();
+            }
             leave(self.0);
         }
     }
@@ -579,6 +677,18 @@ pub fn with_own_memory<T>(work: impl FnOnce() -> T) -> T {
     }
     let _loan = Loan(heap, HEAP.replace(heap));
     work()
+}
+
+/// Desde ahora, lo que reserve este hilo va a durar poco, o ya no. Dice cómo estaba.
+pub fn mark_short_lived(is_short: bool) -> bool {
+    // SAFETY: el montón es el de este hilo, y no se destruye nunca.
+    unsafe { HEAP.get().as_ref() }.is_some_and(|heap| heap.mark(is_short))
+}
+
+/// Hojas de este hilo para lo que dura poco que aún tienen algo, o de las que se está reservando. Es para pruebas y medidas.
+pub fn short_lived_sheets() -> usize {
+    // SAFETY: el montón es el de este hilo, y no se destruye nunca.
+    unsafe { HEAP.get().as_ref() }.map_or(0, |heap| heap.short_count.get())
 }
 
 /// Deja un montón para la próxima pestaña.
@@ -701,6 +811,7 @@ mod tests {
                             }
                             if turn % 64 == 0 {
                                 mail.try_iter().for_each(drop);
+                                mark_short_lived(dice.roll(3) == 0);
                             }
                             if held.len() > 3000 {
                                 held.truncate(500);
@@ -744,5 +855,172 @@ mod tests {
         };
         let freed = with_common(freed);
         assert!(freed > 0 || sheets() < before, "no se ha devuelto nada");
+    }
+
+    #[test]
+    fn los_limites_de_cada_lista_encajan() {
+        for class in 0..CLASSES {
+            let capacity = capacity_of(class);
+            assert!(capacity >= 1 && HEAD + capacity * size_of_class(class) <= TIERS[tier_of(class)].size);
+            assert!(HEAD + (capacity + 1) * size_of_class(class) > TIERS[tier_of(class)].size);
+            // Una llena vuelve a las listas con algo libre, y nunca se queda fuera estando vacía.
+            assert!((1..=capacity).contains(&floor_of(class, FULL)), "{class}");
+            for used in 1..capacity {
+                let band = used * BANDS / capacity;
+                assert!(band < BANDS && used >= floor_of(class, band as u8), "{class}: {used} de {capacity}");
+                // Con uno menos que su límite, está en otra.
+                let floor = floor_of(class, band as u8);
+                assert!(floor == 1 || (floor - 1) * BANDS / capacity < band, "{class}: {used} de {capacity}");
+            }
+        }
+    }
+
+    /// Comprueba las cuentas de las hojas de este hilo, sabiendo lo que hay en uso. Lo que mide más de [`MAX_SIZE`] o está alineado de más no es de aquí.
+    fn check_heap(held: &[(Piece, bool)]) {
+        let mut living = std::collections::BTreeMap::<*mut Sheet, usize>::new();
+        // SAFETY: el montón y sus hojas son de este hilo, y los trozos libres guardan el enlace al siguiente.
+        unsafe {
+            let heap = HEAP.get().as_ref().expect("este hilo tiene el suyo");
+            heap.collect();
+            for (piece, is_short) in held {
+                let Some((sheet, _)) = find(piece.0) else { continue };
+                assert!(std::ptr::eq((*sheet).owner, heap));
+                let class = (*sheet).class as usize;
+                assert_eq!((*sheet).is_short, *is_short && class < SHORT, "está con los que no son como él");
+                *living.entry(sheet).or_default() += 1;
+            }
+            let check = |sheet: *mut Sheet| {
+                let (class, used) = ((*sheet).class as usize, (*sheet).used as usize);
+                let (mut free, mut block) = (0, (*sheet).free);
+                while !block.is_null() {
+                    assert_eq!(find(block.cast()).expect("es de aquí").0, sheet);
+                    (free, block) = (free + 1, (*block).next);
+                }
+                let fresh = (TIERS[tier_of(class)].size - (*sheet).fresh as usize) / size_of_class(class);
+                assert_eq!(used + free + fresh, capacity_of(class), "no salen las cuentas");
+                assert_eq!(used, living.get(&sheet).copied().unwrap_or(0), "no son los que hay en uso");
+                assert!(used >= floor_of(class, (*sheet).place), "tendría que estar en otro sitio");
+            };
+            let mut seen = std::collections::BTreeSet::new();
+            for (at, bands) in heap.open.iter().enumerate() {
+                for (band, first) in bands.iter().enumerate() {
+                    let (mut previous, mut sheet) = (null_mut(), first.get());
+                    while !sheet.is_null() {
+                        assert!(seen.insert(sheet), "está en dos sitios");
+                        assert_eq!(row((*sheet).class as usize, (*sheet).is_short), at);
+                        assert_eq!(((*sheet).place as usize, (*sheet).previous), (band, previous));
+                        assert!((*sheet).used > 0 && !(*sheet).free.is_null(), "vacía o llena, en una lista");
+                        check(sheet);
+                        (previous, sheet) = (sheet, (*sheet).next);
+                    }
+                }
+            }
+            let rests = heap.resting.iter().enumerate().map(|(class, using)| (class, using, !heap.is_short.get()));
+            let now = heap.using.iter().enumerate().map(|(class, using)| (class, using, heap.is_short.get()));
+            for (class, using, is_short) in now.chain(rests) {
+                let sheet = using.get();
+                if !sheet.is_null() {
+                    assert!(seen.insert(sheet), "está en dos sitios");
+                    assert_eq!(((*sheet).class as usize, (*sheet).place), (class, IN_USE));
+                    assert_eq!((*sheet).is_short, is_short && class < SHORT);
+                    check(sheet);
+                }
+            }
+            // Las que no están en ningún sitio son las llenas.
+            for sheet in living.keys().filter(|sheet| !seen.contains(*sheet)) {
+                assert_eq!((**sheet).place, FULL);
+                check(*sheet);
+            }
+            let short = seen.iter().chain(living.keys().filter(|sheet| !seen.contains(*sheet)));
+            assert_eq!(short.filter(|sheet| (***sheet).is_short).count(), heap.short_count.get());
+            assert!(heap.kept.iter().zip(&heap.kept_count).enumerate().all(|(tier, (first, count))| {
+                let kept = std::iter::successors(first.get().as_ref(), |sheet| sheet.next.as_ref());
+                kept.count() == count.get() && count.get() <= TIERS[tier].kept
+            }));
+        }
+    }
+
+    #[test]
+    fn las_cuentas_de_cada_hoja_y_de_cada_lista_salen_siempre() {
+        for seed in 1..=6 {
+            with_own_memory(|| {
+                let (mut dice, mut held) = (Dice(seed), Vec::<(Piece, bool)>::new());
+                let mut is_short = false;
+                for turn in 0..40_000 {
+                    // A rachas se reserva más de lo que se suelta, y al revés.
+                    let grows = turn / 4000 % 2 == 0;
+                    if dice.roll(50) == 0 {
+                        assert_eq!(mark_short_lived(!is_short), is_short);
+                        is_short = !is_short;
+                    }
+                    if dice.roll(10) < if grows { 7 } else { 3 } || held.is_empty() {
+                        let size = 1 + match dice.roll(200) {
+                            0 => dice.roll(9_000_000),
+                            1..6 => dice.roll(200_000),
+                            6..40 => dice.roll(9_000),
+                            _ => dice.roll(300),
+                        };
+                        held.push((Piece::new(size, 8, turn as u8), is_short));
+                    } else {
+                        drop(held.swap_remove(dice.roll(held.len())));
+                    }
+                    if turn % 499 == 0 {
+                        check_heap(&held);
+                    }
+                }
+                // La marca puede quedarse puesta: el montón se deja como si no.
+                held.clear();
+                check_heap(&held);
+            });
+        }
+        trim_spare();
+    }
+
+    #[test]
+    fn lo_que_dura_poco_no_deja_huecos() {
+        with_own_memory(|| {
+            let (mut stays, mut dies) = (Vec::new(), Vec::new());
+            let is_mine = |short: bool, piece: &Piece| {
+                // SAFETY: la hoja es de este hilo.
+                find(piece.0).is_some_and(|(sheet, _)| unsafe { (*sheet).is_short == short })
+            };
+            for turn in 0..100_000 {
+                assert!(!mark_short_lived(true));
+                dies.push(Piece::new(1 + turn % 700, 8, turn as u8));
+                assert!(mark_short_lived(false));
+                stays.push(Piece::new(1 + turn % 700, 8, turn as u8));
+            }
+            assert!(dies.iter().all(|piece| is_mine(true, piece)) && stays.iter().all(|piece| is_mine(false, piece)));
+            assert!(short_lived_sheets() > 400, "{}", short_lived_sheets());
+            drop(dies);
+            // De cada tamaño queda la que se estaba usando.
+            assert!(short_lived_sheets() <= class_of(700) + 1, "quedan {}", short_lived_sheets());
+            drop(stays);
+        });
+        assert_eq!(short_lived_sheets(), 0, "este hilo ya no tiene montón");
+        assert!(!mark_short_lived(true) && !mark_short_lived(false));
+    }
+
+    #[test]
+    fn se_llenan_primero_las_hojas_mas_llenas() {
+        with_own_memory(|| {
+            let sheet_of = |piece: &Piece| find(piece.0).expect("es de aquí").0;
+            let capacity = capacity_of(class_of(224));
+            let mut sheets: Vec<Vec<Piece>> =
+                (0..40).map(|_| (0..capacity).map(|i| Piece::new(224, 8, i as u8)).collect()).collect();
+            assert!(sheets.iter().all(|all| all.iter().all(|piece| sheet_of(piece) == sheet_of(&all[0]))));
+            // La última es la que se está usando. De las otras, unas quedan casi vacías y otras casi llenas, y las casi vacías se sueltan las últimas.
+            let last = sheets.pop();
+            let (full, empty) = sheets.split_at_mut(20);
+            full.iter_mut().for_each(|all| all.truncate(capacity - capacity / 10));
+            empty.iter_mut().for_each(|all| all.truncate(3));
+            let wanted: std::collections::BTreeSet<_> = full.iter().map(|all| sheet_of(&all[0])).collect();
+            let new: Vec<Piece> = (0..20 * (capacity / 10)).map(|i| Piece::new(224, 8, i as u8)).collect();
+            assert!(new.iter().all(|piece| wanted.contains(&sheet_of(piece))), "ha ido a una casi vacía");
+            // Un solo trozo libre no basta para que una llena vuelva a usarse.
+            let extra = Piece::new(224, 8, 1);
+            assert!(!wanted.contains(&sheet_of(&extra)));
+            drop((sheets, new, last, extra));
+        });
     }
 }

@@ -440,3 +440,166 @@ fn criptografia_en_otro_hilo() {
         page.run_until(std::time::Duration::from_secs(1));
     });
 }
+
+#[test]
+fn modulos_hechos_por_la_pagina() {
+    spacious(|| {
+        let web = Rc::new(Web::default());
+        let mut page = page(&web);
+        js(
+            &mut page,
+            "window.hace = (texto) => URL.createObjectURL(new Blob([texto], { type: 'text/javascript' })); 0",
+        );
+        let cases = [
+            // Uno suyo, que libera en cuanto lo ha pedido.
+            (
+                "crea(`const u = URL.createObjectURL(new Blob(['export const a = 11'], { type: 'text/javascript' })); import(u).then((m) => postMessage(m.a), (e) => postMessage(e.message)); URL.revokeObjectURL(u)`)",
+                "11",
+            ),
+            ("crea(`import { a } from '${hace('export const a = 12')}'; postMessage(a)`, { type: 'module' })", "12"),
+            // La página libera la de su propio guion al crearlo.
+            (
+                "{ const u = hace('postMessage(13)'), w = new Worker(u, { type: 'module' }); URL.revokeObjectURL(u); vivos.push(w); w.onmessage = (e) => log.push(e.data); }",
+                "13",
+            ),
+            (
+                "crea(`onmessage = (e) => import(e.data).then((m) => postMessage(m.a), (e) => postMessage(e.name))`).postMessage(hace('export const a = 14'))",
+                "14",
+            ),
+        ];
+        for (source, expected) in cases {
+            js(&mut page, &format!("log.length = 0; {source}; 0"));
+            until(&mut page, "log.join()", expected);
+        }
+        quiet(&page);
+    });
+}
+
+#[test]
+fn lo_que_hace_un_worker_lo_usa_la_pagina() {
+    spacious(|| {
+        let web = Rc::new(Web::default());
+        let mut page = page(&web);
+        js(
+            &mut page,
+            "window.pide = (w, ...x) => new Promise((r) => { w.onmessage = (e) => r(e.data); w.postMessage(x); });
+            window.obrero = () => crea(`onmessage = async ({ data: [que, x, type] }) => {
+                if (que === 'hace') postMessage(URL.createObjectURL(new Blob([x], { type })));
+                if (que === 'libera') { URL.revokeObjectURL(x); postMessage(0); }
+                if (que === 'lee') postMessage(await fetch(x).then((r) => r.text(), (e) => e.name));
+            }`);
+            window.lee = (u) => fetch(u).then(async (r) => r.headers.get('content-type') + ' ' + await r.text(), (e) => e.name);
+            window.a = obrero(); window.b = obrero(); 0",
+        );
+        let cases = [
+            ("await lee(await pide(a, 'hace', 'hola', 'text/plain') + '#x')", "text/plain hola"),
+            ("await pide(b, 'lee', await pide(a, 'hace', 'hola'))", "hola"),
+            ("(await import(await pide(a, 'hace', 'export default 7', 'text/javascript'))).default", "7"),
+            (
+                "await new Promise(async (r) => { const i = new Image(); i.onload = () => r(i.width); i.onerror = () => r('mal'); i.src = await pide(a, 'hace', '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"9\" height=\"9\"/>', 'image/svg+xml'); })",
+                "9",
+            ),
+            (
+                "await new Promise(async (r) => { const w = new Worker(await pide(a, 'hace', 'postMessage(8)', 'text/javascript')); vivos.push(w); w.onmessage = (e) => r(e.data); })",
+                "8",
+            ),
+            // La libera cualquiera de los dos, y se va con quien la ha hecho.
+            (
+                "await (async (u) => { await pide(a, 'libera', u); return lee(u); })(await pide(a, 'hace', 'x'))",
+                "TypeError",
+            ),
+            (
+                "await (async (u) => { URL.revokeObjectURL(u); return pide(a, 'lee', u); })(await pide(a, 'hace', 'x'))",
+                "TypeError",
+            ),
+            (
+                "await (async (u) => { b.terminate(); await new Promise((r) => setTimeout(r, 100)); return lee(u); })(await pide(b, 'hace', 'x'))",
+                "TypeError",
+            ),
+        ];
+        for (source, expected) in cases {
+            js(&mut page, &format!("log.length = 0; (async () => log.push({source}))(); 0"));
+            until(&mut page, "log.join()", expected);
+        }
+    });
+}
+
+#[test]
+fn lo_que_se_lleva_a_un_worker() {
+    spacious(|| {
+        let web = Rc::new(Web::default());
+        let mut page = page(&web);
+        js(
+            &mut page,
+            "window.punto = (x) => [...x.getImageData(0, 0, 1, 1).data].join('/'); window.lienzo = (c) => { const a = new OffscreenCanvas(4, 4), b = a.getContext('2d'); b.fillStyle = c; b.fillRect(0, 0, 4, 4); return a; }; 0",
+        );
+        let cases = [
+            // El lienzo de una página, dibujado desde dentro: se ve lo último que haya pintado cada vez.
+            (
+                "const c = document.createElement('canvas'); c.width = c.height = 4; document.body.append(c); const o = c.transferControlToOffscreen(); const ve = () => { const d = new OffscreenCanvas(4, 4).getContext('2d'); d.drawImage(c, 0, 0); return punto(d); }; const w = crea(`let x; onmessage = (e) => { if (e.data.getContext) { x = e.data.getContext('2d'); postMessage(e.data.constructor.name); return; } x.fillStyle = e.data; x.fillRect(0, 0, 4, 4); setTimeout(() => postMessage('hecho'), 20); }`); w.onmessage = (e) => { log.push(e.data, ve()); if (log.length === 2) w.postMessage('lime'); if (log.length === 4) w.postMessage('blue'); }; w.postMessage(o, [o])",
+                "OffscreenCanvas,0/0/0/0,hecho,0/255/0/255,hecho,0/0/255/255",
+            ),
+            // Un lienzo sin dibujar va, y vuelve hecho una imagen.
+            (
+                "const o = new OffscreenCanvas(5, 6); const w = crea(`onmessage = (e) => { const x = e.data.getContext('2d'); x.fillStyle = 'red'; x.fillRect(0, 0, 5, 6); const b = e.data.transferToImageBitmap(); postMessage(b, [b]); }`); w.onmessage = ({ data: b }) => { const d = new OffscreenCanvas(4, 4).getContext('2d'); d.drawImage(b, 0, 0); log.push(b.width, b.height, punto(d)); }; w.postMessage(o, [o]); log.push(o.width)",
+                "0,5,6,255/0/0/255",
+            ),
+            (
+                "createImageBitmap(lienzo('lime')).then((b) => { crea(`onmessage = (e) => { const x = new OffscreenCanvas(4, 4).getContext('2d'); x.drawImage(e.data, 0, 0); postMessage([e.data.width, ...x.getImageData(0, 0, 1, 1).data].join('/')); }`).postMessage(b, [b]); log.push(b.width); })",
+                "0,4/0/255/0/255",
+            ),
+            // Flujos, en los dos sentidos.
+            (
+                "const s = new ReadableStream({ start(c) { c.enqueue('a'); c.enqueue('b'); c.close(); } }); crea(`onmessage = async (e) => { let t = ''; for await (const x of e.data) t += x; postMessage(t); }`).postMessage(s, [s]); log.push(s.locked)",
+                "true,ab",
+            ),
+            (
+                "const w = crea(`const s = new ReadableStream({ start(c) { c.enqueue(new Uint8Array([1, 2])); c.close(); } }); postMessage(s, [s])`); w.onmessage = async (e) => { const r = e.data.getReader(), a = await r.read(), b = await r.read(); log.push(a.value.join('/'), b.done); }",
+                "1/2,true",
+            ),
+            (
+                "const t = new TransformStream({ transform(x, c) { c.enqueue(x + '!'); } }); crea(`onmessage = async (e) => { const w = e.data.writable.getWriter(); w.write('hola'); postMessage((await e.data.readable.getReader().read()).value); }`).postMessage(t, [t])",
+                "hola!",
+            ),
+        ];
+        for (source, expected) in cases {
+            js(&mut page, &format!("log.length = 0; {{ {source}; }} 0"));
+            until(&mut page, "log.join()", expected);
+        }
+        quiet(&page);
+    });
+}
+
+#[test]
+fn cerrojos_de_la_pagina_y_sus_workers() {
+    spacious(|| {
+        let web = Rc::new(Web::default());
+        let mut page = page(&web);
+        // El de dentro lo tiene hasta que se lo diga la página.
+        let holds = "crea(`let suelta; onmessage = () => { postMessage('suelto'); suelta(); }; navigator.locks.request('k', () => { postMessage('mío'); return new Promise((r) => suelta = r); }).catch((e) => postMessage(e.name));`)";
+        let cases = [
+            (
+                "const w = HOLDS; w.onmessage = (e) => { log.push(e.data); if (log.length === 1) { navigator.locks.request('k', { ifAvailable: true }, (l) => log.push(String(l))); navigator.locks.request('k', () => { log.push('página'); }); setTimeout(() => w.postMessage(0), 20); } }",
+                "mío,null,suelto,página",
+            ),
+            // Al parar el Worker se sueltan los suyos.
+            (
+                "const w = HOLDS; w.onmessage = () => { navigator.locks.request('k', (l) => { log.push(l.name); }); w.terminate(); }",
+                "k",
+            ),
+            (
+                "const w = HOLDS; w.onmessage = (e) => { log.push(e.data); if (log.length === 1) navigator.locks.request('k', { steal: true }, () => { log.push('robado'); }); }",
+                "mío,robado,AbortError",
+            ),
+            (
+                "crea(`postMessage([typeof Lock, typeof LockManager, navigator.locks.constructor.name, typeof navigator.mediaCapabilities, typeof navigator.getBattery].join('/'))`)",
+                "function/function/LockManager/object/undefined",
+            ),
+        ];
+        for (source, expected) in cases {
+            js(&mut page, &format!("log.length = 0; {{ {}; }} 0", source.replace("HOLDS", holds)));
+            until(&mut page, "log.join()", expected);
+        }
+        quiet(&page);
+    });
+}

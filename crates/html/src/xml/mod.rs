@@ -12,7 +12,7 @@ mod dtd;
 use std::fmt;
 use std::rc::Rc;
 
-use faro_dom::{Attr, Doctype, Document, DocumentKind, Name, Namespace, NodeId, QualName};
+use faro_dom::{Attr, Doctype, Document, DocumentKind, Name, Namespace, NodeId, QualName, names};
 
 use cursor::{Cursor, is_xml_char};
 use dtd::{Declarations, Entity};
@@ -312,7 +312,11 @@ impl Parser {
         self.declare_prefixes(&attrs)?;
         let qualified = self.resolve(name, true)?;
         let attrs = self.resolve_attributes(attrs)?;
+        let is_script = qualified.local == names::SCRIPT;
         let element = self.doc.create_element_with(qualified, attrs);
+        if is_script {
+            self.doc.set_force_async(element, false);
+        }
         self.append(element);
         if is_empty {
             self.bindings.truncate(outer_bindings);

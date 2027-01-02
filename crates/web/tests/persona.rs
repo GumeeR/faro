@@ -27,10 +27,19 @@ impl Embedder for Host {
         if area == StorageArea::Local { vec![("antes".into(), "sí".into())] } else { self.0.borrow().clone() }
     }
 
+    fn copy(&self, text: &str) {
+        COPIED.with_borrow_mut(|copied| copied.push(text.to_owned()));
+    }
+
     fn save_storage(&self, origin: &str, _: StorageArea, items: Vec<(String, String)>) {
         assert_eq!(origin, "https://faro.test");
         *self.0.borrow_mut() = items;
     }
+}
+
+thread_local! {
+    /// Lo que las páginas han dejado en el portapapeles desde sus guiones.
+    static COPIED: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
 }
 
 /// Abre un documento en un hilo con pila de sobra y hace algo con él.
@@ -154,6 +163,28 @@ fn copiar_cortar_y_pegar() {
             page.edit(Edit::SelectAll, None);
             let all = page.edit(Edit::Copy, None).unwrap_or_default();
             assert_eq!(all.trim(), "Un párrafo corto\ny otro");
+        },
+    );
+}
+
+#[test]
+fn copiar_desde_un_guion_solo_tras_un_gesto() {
+    open(
+        "<button id=a>Copiar</button><button id=b>Otro</button><p id=p>Elegido</p><script>
+         a.onclick = () => { getSelection().selectAllChildren(p); log = [document.queryCommandEnabled('copy'), document.execCommand('copy')]; };
+         b.onclick = () => navigator.clipboard.writeText('escrito');
+         p.oncopy = (e) => { e.clipboardData.setData('text/plain', 'otra cosa'); e.preventDefault(); };
+         </script>",
+        |page| {
+            js(page, "navigator.clipboard.writeText('sin gesto').catch((e) => { why = e.name; }); 0");
+            assert_eq!(js(page, "String([document.execCommand('copy'), why])"), "false,NotAllowedError");
+            assert!(COPIED.with_borrow(Vec::is_empty));
+            click(page, "#a");
+            assert_eq!(js(page, "String(log)"), "true,true");
+            js(page, "p.oncopy = null; 0");
+            click(page, "#a");
+            click(page, "#b");
+            assert_eq!(COPIED.take(), ["otra cosa", "Elegido", "escrito"]);
         },
     );
 }

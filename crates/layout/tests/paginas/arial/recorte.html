@@ -1,0 +1,117 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;font:20px/40px Arial;width:600px}.c{display:flow-root;margin-bottom:53px;padding:0}p,h1,ul,ol,li{margin:0;font-size:20px;font-weight:400}ul,ol{padding:0 0 0 30px}.b{text-box:trim-both cap alphabetic}.s{text-box:trim-start cap alphabetic}.e{text-box:trim-end cap alphabetic}.x{text-box:trim-both ex text}.a{text-box-trim:trim-both}.t{text-box:trim-both text}.m{margin:7px 0}</style>
+<div class=c id=b><p class=b>Hola</p></div>
+<div class=c id=s><p class=s>Hola</p></div>
+<div class=c id=e><p class=e>Hola</p></div>
+<div class=c id=x><p class=x>Hola</p></div>
+<div class=c id=a><p class=a>Hola</p></div>
+<div class=c id=t><p class=t>Hola</p></div>
+<div class=c id=auto_edge_inh><div style="text-box-edge:cap alphabetic"><p class=a>Hola</p></div></div>
+<div class=c id=lh10><p class=b style="line-height:10px">Hola</p></div>
+<div class=c id=lh10t><p class=t style="line-height:10px">Hola</p></div>
+<div class=c id=lhn><p class=b style="line-height:normal">Hola</p></div>
+<div class=c id=dos><p class=b>Hola<br>dos<br>tres</p></div>
+<div class=c id=wrap><p class=b style="width:60px">Hola qué tal estás</p></div>
+<div class=c id=nest><div class=b><p>uno</p><p>dos</p><p>tres</p></div></div>
+<div class=c id=nest1><div class=b><p>uno</p></div></div>
+<div class=c id=nestm><div class=b><p class=m>uno</p><p class=m>dos</p></div><p>z</p></div>
+<div class=c id=nestp><div class=b><p style="padding:5px;border:1px solid">uno</p><p style="padding:5px">dos</p></div></div>
+<div class=c id=nestdeep><div class=b><div><div><p>uno</p></div></div><div><p>dos</p><p>tres</p></div></div></div>
+<div class=c id=nestroot><div class=b><div style="display:flow-root">uno</div><div style="overflow:hidden">dos</div></div></div>
+<div class=c id=nestflex><div class=b><div style="display:flex"><p>uno</p></div><div style="display:grid"><p>dos</p></div></div></div>
+<div class=c id=nesttable><div class=b><table><tr><td>uno</table><p>dos</p></div></div>
+<div class=c id=nestempty><div class=b><p></p><p>uno</p><p></p></div></div>
+<div class=c id=nestinner><div class=b><p class=b>uno</p><p>dos</p></div></div>
+<div class=c id=nestnone><div class=s><p class=e>uno</p><p>dos</p></div></div>
+<div class=c id=nestes><div class=b><p style="text-box-edge:ex text">uno</p><p style="font-size:30px">dos</p></div></div>
+<div class=c id=nestfont><div class=b><p style="font-size:30px;line-height:50px">uno</p></div></div>
+<div class=c id=anon><div class=b>uno<p>dos</p>tres</div></div>
+<div class=c id=bfc><div class=b style="display:flow-root">uno</div></div>
+<div class=c id=ib><div class=b style="display:inline-block">uno</div><u>x</u></div>
+<div class=c id=ibs><div class=b style="display:inline-block"><p>uno</p><p>dos</p></div><u>x</u></div>
+<div class=c id=flex><div style="display:flex"><p class=b>uno</p><p>dos</p></div></div>
+<div class=c id=flexal><div style="display:flex;align-items:center;height:60px"><p class=b>uno</p><p>dos</p></div></div>
+<div class=c id=flexbase><div style="display:flex;align-items:baseline"><p class=b>uno</p><p>dos</p></div></div>
+<div class=c id=flexcol><div style="display:flex;flex-direction:column"><p class=b>uno</p><p class=b>dos</p></div></div>
+<div class=c id=flexself><div style="display:flex" class=b><p>uno</p></div></div>
+<div class=c id=grid><div style="display:grid"><p class=b>uno</p><p class=e>dos</p></div></div>
+<div class=c id=gridself><div style="display:grid" class=b><p>uno</p></div></div>
+<div class=c id=h50><p class=b style="height:50px">uno</p></div>
+<div class=c id=minh><p class=b style="min-height:30px">uno</p></div>
+<div class=c id=minh2><p class=b style="min-height:10px">uno</p></div>
+<div class=c id=pad><p class=b style="padding:10px;border:1px solid">uno</p></div>
+<div class=c id=bb><p class=b style="padding:10px;box-sizing:border-box;height:50px">uno</p></div>
+<div class=c id=cols3><div style="columns:2;column-gap:0;width:120px"><p class=b>aaaaa bbbbb ccccc ddddd</p></div></div>
+<div class=c id=fl><div class=b><i style="float:left;width:50px;height:30px"></i>uno</div><p>z</p></div>
+<div class=c id=fl2><div class=b><i style="float:left;width:50px;height:30px"></i><p>uno</p></div></div>
+<div class=c id=fl3><div class=b>uno <i style="float:left;width:50px;height:30px"></i></div></div>
+<div class=c id=fl4><div class=b style="display:flow-root"><i style="float:left;width:50px;height:60px"></i>uno</div></div>
+<div class=c id=fl5><i style="float:left;width:50px;height:20px"></i><div class=b>uno dos</div><p><span>z</span></p></div>
+<div class=c id=inl><p>a<span class=b>uno</span>b</p></div>
+<div class=c id=inlp><p>a<span class=b style="padding:5px;border:1px solid">uno</span>b</p></div>
+<div class=c id=inlt><p>a<span class=t style="font-size:30px">uno</span>b</p></div>
+<div class=c id=li><ul><li class=b>uno<li>dos</ul></div>
+<div class=c id=liin><ul class=b><li>uno<li>dos</ul></div>
+<div class=c id=liins><ul style="list-style-position:inside"><li class=b>uno</ul></div>
+<div class=c id=lip><ul><li class=b><p>uno</p></ul></div>
+<div class=c id=td><table cellspacing=0><tr><td class=b style="padding:0">uno<td style="padding:0">dos</table></div>
+<div class=c id=cap><table cellspacing=0><caption class=b>uno</caption><tr><td>dos</table></div>
+<div class=c id=fall><p class=b>漢字</p></div>
+<div class=c id=mix><p class=b><span style="font-size:40px">uno</span> dos</p></div>
+<div class=c id=mixs><p class=b><span style="font-size:10px">uno</span></p></div>
+<div class=c id=mixup><p class=b>uno <sup>dos</sup></p></div>
+<div class=c id=mixbig><p class=b>uno <span style="line-height:70px">dos</span></p></div>
+<div class=c id=img><p class=b><i style="display:inline-block;width:9px;height:60px"></i>uno</p></div>
+<div class=c id=abs><div class=b style="position:relative"><i style="position:absolute">k</i>uno<i style="position:absolute;bottom:0">k</i></div></div>
+<div class=c id=absb><div class=b style="position:relative"><i style="position:absolute">k</i><p>uno</p><b style="position:absolute">k</b></div></div>
+<div class=c id=marg><p class=m>a</p><p class="b m">uno</p><p class=m>b</p></div>
+<div class=c id=margc><div><p class="b m">uno</p></div><p>b</p></div>
+<div class=c id=ovs><div class=b style="overflow:auto;height:60px"><p>uno</p><p>dos</p></div></div>
+<div class=c id=pre><div class=b><p style="height:10px">uno</p><p style="height:60px">dos</p></div></div>
+<div class=c id=flnext><p class=b>uno</p><i style="float:left">f</i><p>dos</p></div>
+<div class=c id=blockin><p class=b><span>uno<b style="display:block">dos</b>tres</span></p></div>
+<div class=c id=hyp><p class="e">uno</p><p class=s>dos</p></div>
+<div class=c id=alignc><p class=b style="height:60px;align-content:center">uno</p></div>
+<div class=c id=pb><div class=b><p style="padding-bottom:5px">uno</p></div></div>
+<div class=c id=pt><div class=b><p style="padding-top:5px">uno</p></div></div>
+<div class=c id=pb0><div class=s><p style="padding-bottom:5px">uno</p></div></div>
+<div class=c id=pt0><div class=e><p style="padding-top:5px">uno</p></div></div>
+<div class=c id=bt><div class=b><p style="border-top:2px solid">uno</p></div></div>
+<div class=c id=ownp><div class=b style="padding:5px"><p>uno</p></div></div>
+<div class=c id=mtop><div class=b style="padding:1px"><p style="margin:9px 0">uno</p></div></div>
+<div class=c id=mneg><div class=b><p style="margin:-5px 0">uno</p></div><p>z</p></div>
+<div class=c id=c3><div class=b style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden"><p>uno</p><p>dos</p><p>tres</p></div></div>
+<div class=c id=f4><div class=b style="display:flow-root"><i style="float:left;width:50px;height:60px"></i>uno</div></div>
+<div class=c id=f5><div class=b style="display:flow-root">uno <i style="float:left;width:50px;height:60px"></i></div></div>
+<div class=c id=f6><div class=b style="display:flow-root"><p>uno</p><i style="float:left;width:50px;height:60px"></i></div></div>
+<div class=c id=f7><div class=b><i style="float:left;width:50px;height:60px"></i><p>uno</p><p>dos</p></div></div>
+<div class=c id=f8><div class=e>uno <i style="float:left;width:50px;height:30px"></i></div><p><i style="float:left">k</i>z</p></div>
+<div class=c id=f9><p class=b><i style="float:left;width:580px;height:30px"></i>uno dos tres</p></div>
+<div class=c id=e1><div class=b><p>&nbsp;</p><p>uno</p></div></div>
+<div class=c id=e2><div class=b><p><i></i></p><p>uno</p></div></div>
+<div class=c id=e3><div class=b><p style="height:9px"></p><p>uno</p></div></div>
+<div class=c id=e4><div class=b><img width=9 height=9 style="display:block"><p>uno</p></div></div>
+<div class=c id=e5><div class=b><hr style="margin:0;border:0;height:3px"><p>uno</p></div></div>
+<div class=c id=e6><div class=b><div><p></p><p>uno</p></div><p>dos</p></div></div>
+<div class=c id=n1><div class=b><p style="text-box-trim:none">uno</p></div></div>
+<div class=c id=n2><div class=s><div class=e><p>uno</p></div><p>dos</p></div></div>
+<div class=c id=n3><div class=b><div style="display:inline-block">uno</div></div></div>
+<div class=c id=n4><div class=b><details open><summary>uno</summary>dos</details></div></div>
+<div class=c id=n5><div class=b><span>a<span class=b>b</span></span></div></div>
+<div class=c id=tr1><table cellspacing=0><tr><td class=b style="padding:0">uno</table></div>
+<div class=c id=tr3><table cellspacing=0><tr><td class=b style="padding:0;vertical-align:baseline">uno<td style="padding:0;vertical-align:baseline">dos</table></div>
+<div class=c id=we><p class=b style="font-family:Times">Hola</p></div>
+<div class=c id=we2><p class=x style="font-family:Times">Hola</p></div>
+<div class=c id=we3><p class=b style="font:17px/23px Helvetica Neue">Hola</p></div>
+<div class=c id=we4><p class=x style="font:17px/23px Verdana">Hola</p></div>
+<div class=c id=we5><p class=b style="font:13.3px/1.5 Georgia">Hola</p></div>
+<div class=c id=ab><div class=b style="position:relative;height:60px"><p class=b style="position:absolute;bottom:0">uno</p></div></div>
+<div class=c id=abi><div class=b style="position:relative;height:60px"><p class=b style="position:absolute;top:0;bottom:0;margin:auto;height:fit-content">uno</p></div></div>
+<div class=c id=z3><div class=b style="display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2;"><p>uno</p><p>dos</p></div></div>
+<div class=c id=z4><div class=b style="display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:1;"><p>uno</p></div></div>
+<div class=c id=z6><div class=e style="display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:1;">uno</div></div>
+<div class=c id=z7><div class=b style="display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2;"><p>uno</p><p>dos</p><i style="position:absolute">k</i></div></div>
+<div class=c id=z8><div class=n style="display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2;"><p class=b>uno<br>dos</p></div></div>
+<div class=c id=z9><div class=n style="display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:1;"><p class=b>uno</p><p>dos</p></div></div>
+<div class=c id=y2><p class=b style="padding:0 0 10px"><span class=b style="padding:3px">a <b>b</b></span> <span class=e>c</span></p></div>
+<div class=c id=y3><p><a class=b>a <b>b</b></a></p></div>
+<div class=c id=y4><p style="width:30px"><a class=b>aaa bbb</a></p></div>

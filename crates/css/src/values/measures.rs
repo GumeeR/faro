@@ -2,10 +2,12 @@
 
 use std::sync::Arc;
 
+use super::anchor::AnchorFunction;
 use super::calc::Node;
 use super::numeric::{Calc, Range};
 use super::units::Unit;
 use super::{Animate, Blend, CssWriter, Magnify, ToCss};
+use crate::cascade::{Turn, answer_node};
 
 /// Longitud calculada, en píxeles CSS.
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
@@ -127,6 +129,31 @@ impl LengthOrPercentage {
         matches!(self, LengthOrPercentage::Length(0.0) | LengthOrPercentage::Percentage(0.0))
     }
 
+    /// Verdadero si pregunta por la medida de un ancla.
+    pub(crate) fn asks_anchors(&self) -> bool {
+        matches!(self, LengthOrPercentage::Math(math) if math.0.node.any(&|n| matches!(n, Node::Anchor(_))))
+    }
+
+    /// Con las respuestas puestas. `None` si alguna falta y no tiene reserva.
+    pub(crate) fn answered(
+        &self,
+        answer: &mut dyn FnMut(&AnchorFunction) -> Option<f32>,
+    ) -> Option<LengthOrPercentage> {
+        let LengthOrPercentage::Math(math) = self else { return Some(self.clone()) };
+        Some(LengthOrPercentage::from_computed_node(answer_node(&math.0.node, answer)?, math.0.range))
+    }
+
+    /// Lo que queda después de una vuelta. `horizontal` es el eje de la propiedad en la que está.
+    pub(crate) fn turned(&self, turn: &Turn, horizontal: bool) -> LengthOrPercentage {
+        match self {
+            LengthOrPercentage::Math(math) if self.asks_anchors() => {
+                let node = turn.node(&math.0.node, horizontal);
+                LengthOrPercentage::Math(Arc::new(LengthMath(Calc { node, range: math.0.range })))
+            }
+            _ => self.clone(),
+        }
+    }
+
     /// Longitud y porcentaje si es una suma de ambos y nada más.
     fn parts(&self) -> Option<(f32, f32)> {
         match *self {
@@ -195,7 +222,7 @@ impl LengthOrPercentage {
                 _ => LengthOrPercentage::Math(Arc::new(LengthMath(Calc { node, range }))),
             },
             // Una expresión hecha solo de porcentajes es un porcentaje.
-            _ if !node.any(&|n| matches!(n, Node::Literal(_, Unit::Px))) && is_percentage(&node) => {
+            _ if !node.any(&|n| matches!(n, Node::Literal(_, Unit::Px) | Node::Anchor(_))) && is_percentage(&node) => {
                 LengthOrPercentage::Percentage(to_f32(range.clamp(node.evaluate(100.0))))
             }
             _ => LengthOrPercentage::Math(Arc::new(LengthMath(Calc { node, range }))),
@@ -231,7 +258,7 @@ fn is_percentage(node: &Node) -> bool {
         Node::Literal(_, unit) => *unit == Unit::Percent,
         Node::Sum(terms) => terms.iter().any(|(_, t)| is_percentage(t)),
         Node::Product(items) => items.iter().any(is_percentage),
-        Node::Typed(..) | Node::Keyword(_) => false,
+        Node::Typed(..) | Node::Keyword(_) | Node::Anchor(_) => false,
         Node::Call(function, args) => !function.returns_number() && args.iter().any(is_percentage),
     }
 }
@@ -249,9 +276,9 @@ pub(crate) fn to_f32(value: f64) -> f32 {
     if value.is_nan() { 0.0 } else { value.clamp(-f64::from(f32::MAX), f64::from(f32::MAX)) as f32 }
 }
 
-/// Quita lo que no llega a un cuarto. Con esa precisión guarda Chromium lo que decide qué fuente se usa.
+/// Quita lo que no llega a un cuarto, y lo que no cabe en dieciséis bits. Así guarda Chromium lo que decide qué fuente se usa.
 pub(super) fn to_quarter(value: f32) -> f32 {
-    (value * 4.0).trunc() / 4.0
+    (value.clamp(-8192.0, 8191.75) * 4.0).trunc() / 4.0
 }
 
 /// Redondea al entero más cercano; los medios suben.

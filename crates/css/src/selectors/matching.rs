@@ -2,8 +2,10 @@
 
 use faro_base::hash::HashMap;
 use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 
 use super::nth::{NthCache, NthKind};
+use super::scope::Scopes;
 use super::{
     AttributeCase, AttributeOperator, AttributeSelector, Combinator, Compound, Element, ElementState, Nth, PseudoClass,
     PseudoElementSelector, Selector, SelectorList, Simple, TypeSelector,
@@ -11,7 +13,8 @@ use super::{
 use crate::selectors::element::HTML_NAMESPACE;
 use crate::values::Direction;
 
-/// Compara selectores con elementos y recuerda lo que más cuesta: los puestos de `:nth-child()` y las búsquedas de `:has()`.
+/// Compara selectores con elementos y recuerda lo que más cuesta: los puestos de `:nth-child()`, las búsquedas de `:has()`, en qué ámbitos está cada
+/// uno y qué idioma habla.
 ///
 /// Lo recordado deja de valer en cuanto cambia el documento o se quita una hoja: se hace uno nuevo en cada recorrido, o se llama a
 /// [`Matcher::clear`].
@@ -30,6 +33,10 @@ pub struct Matcher {
     nested: RefCell<HashMap<Question, bool>>,
     /// Cómo acaba la búsqueda de un hermano o de un antecesor a partir de un elemento, si es larga.
     trails: RefCell<HashMap<Trail, Outcome>>,
+    /// En qué ámbitos está cada elemento.
+    pub(super) scopes: RefCell<Scopes>,
+    /// El idioma de cada uno.
+    languages: RefCell<HashMap<usize, Option<Rc<str>>>>,
 }
 
 /// Lista de selectores o parte de uno, elemento, ámbito y anfitrión del árbol: la misma hoja puede estar en varios.
@@ -47,6 +54,13 @@ const REMEMBERED_REACH: u32 = 3;
 
 /// Respuestas que se guardan de cada clase antes de empezar de nuevo: caben las de cien listas para mil elementos.
 const MAX_REMEMBERED: usize = 1 << 17;
+
+/// Se puede escribir en un elemento por su `contenteditable` o por el del más cercano de los que lo contienen y dicen algo. Hay que subir hasta ahí: a los que
+/// se parecen ([`Sharing`](crate::cascade::Sharing)) no se les pregunta.
+fn is_in_editor<E: Element>(element: &E) -> bool {
+    let mut around = std::iter::successors(Some(element.clone()), Element::parent);
+    element.namespace() == HTML_NAMESPACE && around.find_map(|element| element.own_editing()).unwrap_or(false)
+}
 
 /// Apunta una respuesta. Lo que se recuerda no puede crecer sin fin.
 pub(super) fn remember<K: std::hash::Hash + Eq, V: Copy>(known: &RefCell<HashMap<K, V>>, key: K, found: V) -> V {
@@ -103,6 +117,8 @@ impl Matcher {
         self.ahead.get_mut().clear();
         self.nested.get_mut().clear();
         self.trails.get_mut().clear();
+        self.scopes.get_mut().clear();
+        self.languages.get_mut().clear();
     }
 
     /// Verdadero si alguno de los selectores de la lista casa con el elemento, como `element.matches()`. `scope` es a lo que
@@ -124,7 +140,57 @@ impl Matcher {
 
     /// Verdadero si un selector casa con el elemento. Si acaba en un pseudoelemento, el elemento es el que lo tiene.
     pub(crate) fn selector<E: Element>(&self, selector: &Selector, element: &E, cx: &Subject) -> bool {
-        self.from(selector, 0, element, cx) == Outcome::Matched
+        self.selector_by(selector, None, element, cx)
+    }
+
+    /// Lo mismo, si se ha llegado al selector por una clase que se sabe que tiene el elemento: esa no se vuelve a buscar entre las suyas.
+    pub(crate) fn selector_by<E: Element>(
+        &self,
+        selector: &Selector,
+        class: Option<&str>,
+        element: &E,
+        cx: &Subject,
+    ) -> bool {
+        self.from(selector, 0, class, element, cx) == Outcome::Matched
+    }
+
+    /// Lo mismo sin mirar más que la parte que describe al elemento.
+    pub(crate) fn subject<E: Element>(
+        &self,
+        selector: &Selector,
+        class: Option<&str>,
+        element: &E,
+        cx: &Subject,
+    ) -> bool {
+        let compound = selector.subject();
+        match self.jump(compound, element, cx) {
+            Ok(None) => self.compound_by(compound, class, element, cx),
+            Ok(Some(other)) => self.compound(compound, &other, cx),
+            Err(()) => false,
+        }
+    }
+
+    /// El idioma de un elemento: el que diga él o el más cercano de los que lo contienen, también fuera de su árbol de sombra.
+    pub(crate) fn language<E: Element>(&self, element: &E) -> Option<Rc<str>> {
+        if let Some(known) = self.languages.borrow().get(&element.key()) {
+            return known.clone();
+        }
+        let mut passed = vec![element.key()];
+        let mut at = element.clone();
+        let found = loop {
+            if let Some(own) = at.own_language() {
+                break Some(own.into());
+            }
+            let Some(above) = at.parent().or_else(|| at.containing_host()) else { break None };
+            if let Some(known) = self.languages.borrow().get(&above.key()) {
+                break known.clone();
+            }
+            passed.push(above.key());
+            at = above;
+        };
+        let mut languages = self.languages.borrow_mut();
+        languages.extend(passed.into_iter().map(|key| (key, found.clone())));
+        found
     }
 
     fn any<E: Element>(&self, list: &SelectorList, element: &E, cx: &Subject) -> bool {
@@ -143,20 +209,27 @@ impl Matcher {
     }
 
     /// Compara las partes de un selector a partir de una, empezando por este elemento y subiendo.
-    fn from<E: Element>(&self, selector: &Selector, index: usize, element: &E, cx: &Subject) -> Outcome {
+    fn from<E: Element>(
+        &self,
+        selector: &Selector,
+        index: usize,
+        class: Option<&str>,
+        element: &E,
+        cx: &Subject,
+    ) -> Outcome {
         let compound = &selector.compounds[index];
         let jumped = match self.jump(compound, element, cx) {
             Ok(jumped) => jumped,
             Err(()) => return Outcome::Failed,
         };
-        let element = jumped.as_ref().unwrap_or(element);
-        if !self.compound(compound, element, cx) {
+        let (element, class) = jumped.as_ref().map_or((element, class), |other| (other, None));
+        if !self.compound_by(compound, class, element, cx) {
             return Outcome::TryAnotherSibling;
         }
         let Some(combinator) = compound.combinator else { return Outcome::Matched };
         if matches!(combinator, Combinator::Child | Combinator::NextSibling) {
             let Some(only) = step(element, combinator, cx) else { return exhausted(combinator) };
-            return match (self.from(selector, index + 1, &only, cx), combinator) {
+            return match (self.from(selector, index + 1, None, &only, cx), combinator) {
                 // Con un solo padre no hay más que probar aquí, pero sí más arriba.
                 (Outcome::TryAnotherSibling, Combinator::Child) => Outcome::TryAnotherAncestor,
                 (outcome, _) => outcome,
@@ -181,7 +254,7 @@ impl Matcher {
         let mut steps = 0;
         let outcome = loop {
             let Some(candidate) = at else { break exhausted(combinator) };
-            match (self.from(selector, index + 1, &candidate, cx), combinator) {
+            match (self.from(selector, index + 1, None, &candidate, cx), combinator) {
                 (outcome @ (Outcome::Matched | Outcome::Failed), _) => break outcome,
                 (Outcome::TryAnotherAncestor, Combinator::LaterSibling) => break Outcome::TryAnotherAncestor,
                 (Outcome::TryAnotherSibling | Outcome::TryAnotherAncestor, _) => {}
@@ -226,6 +299,11 @@ impl Matcher {
     }
 
     pub(super) fn compound<E: Element>(&self, compound: &Compound, element: &E, cx: &Subject) -> bool {
+        self.compound_by(compound, None, element, cx)
+    }
+
+    /// `class` es una clase que se sabe que tiene el elemento.
+    fn compound_by<E: Element>(&self, compound: &Compound, class: Option<&str>, element: &E, cx: &Subject) -> bool {
         if cx.host == Some(element.key()) {
             return self.featureless_host(compound, element, cx);
         }
@@ -237,7 +315,9 @@ impl Matcher {
                 return false;
             }
         }
-        compound.simples.iter().all(|simple| self.simple(simple, element, cx))
+        let is_known =
+            |simple: &Simple| matches!((simple, class), (Simple::Class(asked), Some(known)) if **asked == *known);
+        compound.simples.iter().all(|simple| is_known(simple) || self.simple(simple, element, cx))
     }
 
     /// Al anfitrión, visto desde dentro de su árbol, solo se le puede llamar `:host`. No tiene nombre, ni clases, ni estados:
@@ -277,10 +357,7 @@ impl Matcher {
             Simple::Is(_, list) | Simple::Where(list) | Simple::Nesting(Some(list)) => self.any(list, element, cx),
             Simple::Not(list) => !self.any(list, element, cx),
             Simple::Has(list) => self.has(list, element, cx),
-            Simple::Lang(ranges) => {
-                let language = element.language().unwrap_or_default();
-                ranges.iter().any(|range| matches_language(range, &language))
-            }
+            Simple::Lang(ranges) => matches_ranges(ranges, self.language(element).as_deref()),
             Simple::Dir(direction) => match element.direction() {
                 Direction::Ltr => direction.eq_ignore_ascii_case("ltr"),
                 Direction::Rtl => direction.eq_ignore_ascii_case("rtl"),
@@ -334,9 +411,13 @@ impl Matcher {
     fn pseudo_class<E: Element>(&self, class: PseudoClass, element: &E, cx: &Subject) -> bool {
         let is_first = |kind| self.index(kind, None, element, cx) == 1;
         match class {
+            PseudoClass::State(state) if state.intersects(ElementState::READ_WRITE) => {
+                element.has_state(state) || is_in_editor(element)
+            }
             PseudoClass::State(state) => element.has_state(state),
             PseudoClass::ReadOnly => {
-                element.namespace() == HTML_NAMESPACE && !element.has_state(ElementState::READ_WRITE)
+                let can_write = element.has_state(ElementState::READ_WRITE) || is_in_editor(element);
+                element.namespace() == HTML_NAMESPACE && !can_write
             }
             PseudoClass::Root => element.is_root(),
             PseudoClass::Scope => cx.scope.map_or_else(|| element.is_root(), |scope| scope == element.key()),
@@ -528,6 +609,11 @@ pub(crate) fn matches_attribute<E: Element>(selector: &AttributeSelector, elemen
         AttributeOperator::Suffix => shorter && same(&value[value.len() - wanted.len()..], wanted),
         AttributeOperator::Substring => shorter && value.windows(wanted.len()).any(|part| same(part, wanted)),
     }
+}
+
+/// Verdadero si un idioma es alguno de los de un `:lang()`.
+pub(crate) fn matches_ranges(ranges: &[Box<str>], language: Option<&str>) -> bool {
+    ranges.iter().any(|range| matches_language(range, language.unwrap_or_default()))
 }
 
 /// Filtro extendido de idiomas (RFC 4647 §3.3.2): `de-DE` encuentra `de-Latn-DE` y `*-CH`, cualquier idioma de Suiza.

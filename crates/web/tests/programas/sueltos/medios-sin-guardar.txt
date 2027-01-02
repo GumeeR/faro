@@ -1,0 +1,5 @@
+— matchMedia en un marco, sin guardar la lista
+cambia true (min-width: 300px) testigo
+onchange false (max-width: 250px)
+cambia false (min-width: 300px) testigo
+onchange true (max-width: 250px)

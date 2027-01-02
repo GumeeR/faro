@@ -1,26 +1,45 @@
 //! `CSSStyleDeclaration`: `element.style`, `getComputedStyle` y las declaraciones de las reglas.
 
 use faro_css::properties::{PropertyName, property_names};
-use faro_css::{DeclarationBlock, PseudoElement, RuleId};
-use faro_dom::{NodeId, names};
-use faro_js::{Args, Context, IndexedAccess, JsResult, JsString, NamedAccess, NativeData, Object, Value};
+use faro_css::{DeclarationBlock, FontFaceRule, PositionTryRule, PseudoElement, Rule, RuleId, Stylesheet};
+use faro_dom::names;
+use faro_js::{
+    Args, Context, IndexedAccess, JsResult, JsString, NamedAccess, NativeData, Object, Trace, Tracer, Value,
+};
 
 use super::exception;
+use super::held::Held;
 use super::mutation::settle;
 use super::world::world;
 
 /// De quién son unas declaraciones.
 pub(super) enum Style {
     /// El atributo `style`.
-    Inline(NodeId),
+    Inline(Held),
     /// Lo calculado, de un elemento o de uno de sus pseudoelementos.
-    Computed(NodeId, Option<PseudoElement>),
+    Computed(Held, Option<PseudoElement>),
     /// Lo calculado de un pseudoelemento que no existe: no tiene nada.
     Nothing,
     /// Una regla de la hoja de ese elemento.
-    Rule(NodeId, Vec<RuleId>),
+    Rule(Held, Vec<RuleId>),
+    /// La de un `@position-try`, en la que solo cabe dónde va la caja y cuánto mide.
+    Placement(Held, Vec<RuleId>),
+    /// Los descriptores de un `@font-face`, que no son propiedades.
+    FontFace(Held, Vec<RuleId>),
 }
-faro_js::no_trace!(Style);
+
+impl Trace for Style {
+    fn trace(&self, tracer: &mut Tracer<'_>) {
+        match self {
+            Style::Inline(element)
+            | Style::Computed(element, _)
+            | Style::Rule(element, _)
+            | Style::Placement(element, _)
+            | Style::FontFace(element, _) => element.trace(tracer),
+            Style::Nothing => {}
+        }
+    }
+}
 
 impl NativeData for Style {
     fn class_name(&self) -> &'static str {
@@ -40,21 +59,22 @@ impl NativeData for Style {
         static ACCESS: NamedAccess = NamedAccess {
             names: |_, _| Ok(property_names().map(|name| JsString::new(&camel(name))).collect()),
             get: |ctx, object, name| {
-                let (Some(style), Some(name)) = (object.data::<Style>(), css_name(&name.to_std_string())) else {
+                let (Some(style), Some(name)) = (object.data::<Style>(), attribute_name(&name.to_std_string())) else {
                     return Ok(None);
                 };
                 Ok(Some(style.value(ctx, &name).into()))
             },
             set: Some(|ctx, object, name, value| {
-                let (Some(style), Some(name)) = (object.data::<Style>(), css_name(&name.to_std_string())) else {
+                let (Some(style), Some(name)) = (object.data::<Style>(), attribute_name(&name.to_std_string())) else {
                     return Ok(());
                 };
                 let text = if matches!(value, Value::Null) { String::new() } else { value.to_std_string(ctx)? };
                 style.set(ctx, &name, &text, false)
             }),
             delete: None,
-            handles: |name| css_name(&name.to_std_string()).is_some(),
+            handles: |name| attribute_name(&name.to_std_string()).is_some(),
             overrides: false,
+            knows: None,
             enumerable: true,
         };
         Some(&ACCESS)
@@ -74,6 +94,23 @@ fn camel(name: &str) -> String {
         }
     }
     out
+}
+
+/// Los descriptores de `@font-face` que no son además propiedades. Chromium los tiene en todas las declaraciones, donde fuera de su regla no hacen nada.
+const FONT_DESCRIPTORS: [(&str, &str); 7] = [
+    ("ascentOverride", "ascent-override"),
+    ("descentOverride", "descent-override"),
+    ("fontDisplay", "font-display"),
+    ("lineGapOverride", "line-gap-override"),
+    ("sizeAdjust", "size-adjust"),
+    ("src", "src"),
+    ("unicodeRange", "unicode-range"),
+];
+
+/// El nombre de lo que se lee o se escribe con una propiedad del objeto: una propiedad de CSS o un descriptor.
+fn attribute_name(name: &str) -> Option<String> {
+    let descriptor = || FONT_DESCRIPTORS.iter().find(|(own, css)| name == *own || name == *css);
+    css_name(name).or_else(|| descriptor().map(|(_, css)| (*css).to_owned()))
 }
 
 /// El nombre de CSS de una propiedad del objeto, si es la de alguna.
@@ -98,39 +135,111 @@ pub(super) fn css_name(name: &str) -> Option<String> {
 }
 
 impl Style {
-    /// Lee el bloque de declaraciones, si es de los que se escriben.
-    fn with_block<T>(&self, ctx: &Context, read: impl FnOnce(&DeclarationBlock) -> T) -> Option<T> {
-        let world = world(ctx);
-        let core = world.core.borrow();
-        match self {
-            Style::Inline(node) => {
-                let text = core.document.attr(*node, &names::STYLE).unwrap_or("");
-                Some(read(&DeclarationBlock::parse(text, &core.style_context())))
+    /// Hace algo con la regla de un `@font-face`.
+    fn with_face<T: Default>(&self, ctx: &mut Context, read: impl FnOnce(&FontFaceRule) -> T) -> T {
+        let Style::FontFace(owner, path) = self else { return T::default() };
+        owner.with(ctx, |ctx, node| {
+            let world = world(ctx);
+            let core = world.core.borrow();
+            let Some((rule, sheet)) = path.split_last() else { return T::default() };
+            match core.sheets.sheet(node, sheet).map(|sheet| sheet.rule(*rule)) {
+                Some(Rule::FontFace(face)) => read(face),
+                _ => T::default(),
             }
-            Style::Rule(owner, path) => core.rule_declarations(*owner, path).map(read),
-            Style::Computed(..) | Style::Nothing => None,
+        })
+    }
+
+    fn change_face(&self, ctx: &mut Context, change: impl FnOnce(&mut FontFaceRule, &faro_css::ParseContext)) {
+        let Style::FontFace(owner, path) = self else { return };
+        owner.with(ctx, |ctx, node| {
+            let world = world(ctx);
+            let mut core = world.core.borrow_mut();
+            let Some((rule, sheet)) = path.split_last() else { return };
+            let Some(sheet) = core.sheets.sheet_mut(node, sheet) else { return };
+            let cx = sheet.context().clone();
+            if let Some(face) = sheet.font_face_mut(*rule) {
+                change(face, &cx);
+            }
+        });
+    }
+
+    /// `cssText` de las declaraciones de una regla o de un atributo.
+    fn text(&self, ctx: &mut Context) -> String {
+        if matches!(self, Style::FontFace(..)) {
+            return self.with_face(ctx, |face| {
+                let all: Vec<String> = face.names().map(|n| format!("{n}: {};", face.descriptor(n))).collect();
+                all.join(" ")
+            });
+        }
+        self.with_block(ctx, DeclarationBlock::css_text).unwrap_or_default()
+    }
+
+    /// Cambia todo lo que dice.
+    fn set_text(&self, ctx: &mut Context, text: &str) -> JsResult<()> {
+        if matches!(self, Style::FontFace(..)) {
+            self.change_face(ctx, |face, cx| {
+                let parsed = Stylesheet::parse(&format!("@font-face {{{text}}}"), cx);
+                if let Some(Rule::FontFace(new)) = parsed.rules().first().map(|id| parsed.rule(*id)) {
+                    *face = new.clone();
+                }
+            });
+            return Ok(());
+        }
+        let is_placement = matches!(self, Style::Placement(..));
+        self.change(ctx, |block, cx| {
+            *block = if is_placement {
+                let parsed = Stylesheet::parse(&format!("@position-try --x {{{text}}}"), cx);
+                parsed.rules().first().and_then(|id| parsed.declarations(*id)).cloned().unwrap_or_default()
+            } else {
+                DeclarationBlock::parse(text, cx)
+            };
+            true
+        })
+    }
+
+    /// Lee el bloque de declaraciones, si es de los que se escriben.
+    fn with_block<T>(&self, ctx: &mut Context, read: impl FnOnce(&DeclarationBlock) -> T) -> Option<T> {
+        match self {
+            Style::Inline(element) => element.with(ctx, |ctx, node| {
+                let world = world(ctx);
+                let core = world.core.borrow();
+                let text = core.document.attr(node, &names::STYLE).unwrap_or("");
+                Some(read(&DeclarationBlock::parse(text, &core.style_context())))
+            }),
+            Style::Rule(owner, path) | Style::Placement(owner, path) => {
+                owner.with(ctx, |ctx, node| world(ctx).core.borrow().rule_declarations(node, path).map(read))
+            }
+            Style::Computed(..) | Style::Nothing | Style::FontFace(..) => None,
         }
     }
 
-    fn len(&self, ctx: &Context) -> usize {
+    fn len(&self, ctx: &mut Context) -> usize {
         match self {
             Style::Nothing => 0,
+            Style::FontFace(..) => self.with_face(ctx, |face| face.names().count()),
             _ => self.with_block(ctx, DeclarationBlock::len).unwrap_or_else(|| property_names().count()),
         }
     }
 
-    fn item(&self, ctx: &Context, index: usize) -> Option<String> {
+    fn item(&self, ctx: &mut Context, index: usize) -> Option<String> {
         match self {
             Style::Computed(..) => property_names().nth(index).map(str::to_owned),
+            Style::FontFace(..) => self.with_face(ctx, |face| face.names().nth(index).map(str::to_owned)),
             _ => self.with_block(ctx, |b| b.item(index).map(str::to_owned)).flatten(),
         }
     }
 
-    fn value(&self, ctx: &Context, name: &str) -> String {
+    fn value(&self, ctx: &mut Context, name: &str) -> String {
         match self {
-            // Un documento que ya no está en ninguna parte no tiene estilos.
-            Style::Computed(..) if !world(ctx).place.frame.is_alive.get() => String::new(),
-            Style::Computed(node, pseudo) => world(ctx).core.borrow_mut().resolved(*node, pseudo.as_ref(), name),
+            Style::Computed(element, pseudo) => element.with(ctx, |ctx, node| {
+                let world = world(ctx);
+                // Un documento que ya no está en ninguna parte no tiene estilos.
+                if !world.place.frame.is_alive.get() {
+                    return String::new();
+                }
+                world.core.borrow_mut().resolved(node, pseudo.as_ref(), name)
+            }),
+            Style::FontFace(..) => self.with_face(ctx, |face| face.descriptor(name).to_owned()),
             _ => self.with_block(ctx, |b| b.property_value(name)).unwrap_or_default(),
         }
     }
@@ -140,31 +249,48 @@ impl Style {
         ctx: &mut Context,
         change: impl FnOnce(&mut DeclarationBlock, &faro_css::ParseContext) -> bool,
     ) -> JsResult<()> {
-        let world = world(ctx);
         match self {
             Style::Computed(..) | Style::Nothing => {
                 let message = "Failed to modify the style: These styles are computed, and therefore the properties are read-only.";
                 return Err(exception(ctx, "NoModificationAllowedError", message));
             }
-            Style::Rule(owner, path) => world.core.borrow_mut().change_rule(*owner, path, change),
-            Style::Inline(node) => {
+            Style::Rule(owner, path) | Style::Placement(owner, path) => {
+                owner.with(ctx, |ctx, node| world(ctx).core.borrow_mut().change_rule(node, path, change));
+            }
+            // Los suyos se cambian de uno en uno o con todo el texto.
+            Style::FontFace(..) => {}
+            Style::Inline(element) => element.with(ctx, |ctx, node| {
+                let world = world(ctx);
                 let text = {
                     let core = world.core.borrow();
                     let cx = core.style_context();
-                    let before = core.document.attr(*node, &names::STYLE).unwrap_or("");
+                    let before = core.document.attr(node, &names::STYLE).unwrap_or("");
                     let mut block = DeclarationBlock::parse(before, &cx);
                     change(&mut block, &cx).then(|| block.css_text())
                 };
                 if let Some(text) = text {
-                    world.write(|d| d.set_attr(*node, names::STYLE, text));
+                    world.write(|d| d.set_attr(node, names::STYLE, text));
                     settle(ctx);
                 }
-            }
+            }),
         }
         Ok(())
     }
 
     fn set(&self, ctx: &mut Context, name: &str, value: &str, important: bool) -> JsResult<()> {
+        if matches!(self, Style::FontFace(..)) {
+            // Un descriptor no puede ser `!important`.
+            if !important {
+                self.change_face(ctx, |face, cx| {
+                    face.set_descriptor(name, value, cx);
+                });
+            }
+            return Ok(());
+        }
+        let is_placing = || PropertyName::from_name(name).is_some_and(PositionTryRule::admits);
+        if matches!(self, Style::Placement(..)) && !is_placing() {
+            return Ok(());
+        }
         self.change(ctx, |block, cx| {
             if value.trim().is_empty() {
                 let is_known = !block.property_value(name).is_empty();
@@ -195,15 +321,12 @@ pub(super) fn define(ctx: &mut Context) {
             "cssText",
             |ctx, this, _| {
                 let style = ctx.receiver::<Style>(this)?;
-                Ok(style.with_block(ctx, DeclarationBlock::css_text).unwrap_or_default().into())
+                Ok(style.text(ctx).into())
             },
             |ctx, this, args| {
                 let style = ctx.receiver::<Style>(this)?;
                 let text = args.arg(0).to_std_string(ctx)?;
-                style.change(ctx, |block, cx| {
-                    *block = DeclarationBlock::parse(&text, cx);
-                    true
-                })?;
+                style.set_text(ctx, &text)?;
                 Ok(Value::Undefined)
             },
         )
@@ -236,6 +359,9 @@ pub(super) fn define(ctx: &mut Context) {
             let style = ctx.receiver::<Style>(this)?;
             let name = name_arg(ctx, args.arg(0))?;
             let old = style.value(ctx, &name);
+            if matches!(*style, Style::FontFace(..)) {
+                style.change_face(ctx, |face, cx| face.remove_descriptor(&name, cx));
+            }
             style.change(ctx, |block, _| {
                 block.remove_property(&name);
                 !old.is_empty()

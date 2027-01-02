@@ -1,0 +1,22 @@
+— en orden, también dentro de las sombras
+definir: +uno dentro:uno +sombra1 dentro:sombra1 +honda dentro:honda +luz2 dentro:luz2 +sombra2 dentro:sombra2 +luz dentro:luz
+false false false true
+a mano: +suelto
+— los que amplían a uno del navegador
+false true false false
+definir: +b1 dentro:b1 +b4 dentro:b4
+true true false true
+— el que se define cambia a los demás mientras
+definir: fuera:b4 +c1 +nuevo dentro:nuevo dentro:c1 +c2 +c3 dentro:c3
+— meter un árbol con sombras
+preparar: +s1
+meter: dentro:s1 dentro:l1 dentro:l2
+sacar: fuera:s1 fuera:l1 fuera:l2
+— a mano, con sombras y desde un trozo
+definir: 
+a mano: +d1 +ds +d2
+otra vez: 
+un texto: 
+— muchas definiciones
+definir: fuera:c1 fuera:c3 fuera:nuevo +m29 dentro:m29 +m22 dentro:m22 +m15 dentro:m15 +m8 dentro:m8 +m1 dentro:m1
+5 25

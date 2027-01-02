@@ -6,7 +6,10 @@ use faro_base::hash::HashMap;
 use std::sync::Arc;
 
 use faro_base::Lu;
-use faro_css::values::{GridLine, GridTemplate, RepeatCount, TemplateAreas, TrackBreadth, TrackListItem, TrackSize};
+use faro_css::values::{
+    CustomIdent, GridLine, GridTemplate, RepeatCount, SubgridNames, TemplateAreas, TrackBreadth, TrackListItem,
+    TrackSize,
+};
 
 use crate::sizing;
 
@@ -14,7 +17,7 @@ use crate::sizing;
 pub(super) const MAX_TRACKS: i32 = 10_000;
 
 /// Lo que se declara para uno de los dos ejes.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub(super) struct Explicit {
     pub tracks: Vec<TrackSize>,
     /// Líneas que tienen cada nombre, en orden.
@@ -25,16 +28,35 @@ pub(super) struct Explicit {
     pub auto_fit: std::ops::Range<usize>,
     /// Pistas que hay como poco por culpa de `grid-template-areas`.
     minimum: i32,
+    /// Las áreas con nombre y entre qué líneas está cada una.
+    areas: Vec<(Arc<str>, i32, i32)>,
+    /// Las pistas son de la rejilla que contiene a esta: no puede haber más.
+    pub is_lent: bool,
+}
+
+/// Una rejilla de dentro que usa las pistas de otra: entre qué líneas de la de fuera está, y si va en sentido contrario.
+#[derive(Clone, Copy)]
+pub(super) struct Stretch {
+    pub from: i32,
+    pub to: i32,
+    pub is_reversed: bool,
 }
 
 /// Sitio para las repeticiones automáticas.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Debug)]
 pub(super) struct Room {
     /// Tamaño del contenedor, o su máximo, si se sabe.
     pub size: Option<Lu>,
     /// Su mínimo, que hay que llenar si no se sabe otra cosa.
     pub min: Lu,
     pub gap: Lu,
+}
+
+impl Default for Room {
+    /// No se sabe nada.
+    fn default() -> Room {
+        Room { size: None, min: Lu::ZERO, gap: Lu::ZERO }
+    }
 }
 
 impl Explicit {
@@ -76,22 +98,83 @@ impl Explicit {
             }
         }
         if let Some(areas) = areas {
-            for area in areas.areas() {
-                let (start, end) =
-                    if is_column { (area.column_start, area.column_end) } else { (area.row_start, area.row_end) };
-                // Un área da nombre a sus cuatro líneas.
-                out.name(format!("{}-start", area.name.0).into(), start as i32);
-                out.name(format!("{}-end", area.name.0).into(), end as i32);
-            }
+            out.name_areas(areas, is_column, MAX_TRACKS);
             let count = if is_column { areas.column_count() } else { areas.row_count() };
             // Las que faltan toman su tamaño de `grid-auto-columns` o `grid-auto-rows`: eso lo hace quien coloca, que ve que sobran líneas.
             out.minimum = (count as i32).min(MAX_TRACKS);
         }
-        for lines in out.names.values_mut() {
+        out.sort_names();
+        out
+    }
+
+    /// Las líneas de una rejilla que usa las pistas de otra (§9.3): valen los nombres que tienen en la de fuera, y se suman los suyos.
+    pub fn within(
+        outer: &Explicit,
+        stretch: Stretch,
+        names: &[SubgridNames<i32>],
+        areas: Option<&TemplateAreas>,
+        is_column: bool,
+    ) -> Explicit {
+        let Stretch { from, to, is_reversed } = stretch;
+        let count = to - from;
+        let mut out = Explicit { minimum: count, is_lent: true, ..Explicit::default() };
+        let inside = |line: i32| if is_reversed { to - line } else { line - from };
+        for (name, lines) in &outer.names {
+            let is_seen = |line: i32| (from..=to).contains(&line) && !outer.is_edge_outside(name, line, (from, to));
+            for line in lines.iter().filter(|line| is_seen(**line)) {
+                out.name(name.clone(), inside(*line));
+            }
+        }
+        // De un área que se sale solo se ve un trozo, y sus líneas son las del borde.
+        for (name, start, end) in outer.areas.iter().filter(|(_, start, end)| *start < to && *end > from) {
+            out.name_area(name.clone(), inside(*start.max(&from)), inside(*end.min(&to)));
+        }
+        for (line, (names, is_shown)) in (0..=count).zip(line_names(names, count as usize + 1)) {
+            for name in names {
+                if is_shown {
+                    out.labels.push((line, name.0.clone()));
+                }
+                out.name(name.0.clone(), line);
+            }
+        }
+        if let Some(areas) = areas {
+            out.name_areas(areas, is_column, count);
+        }
+        out.sort_names();
+        out
+    }
+
+    /// Ese nombre solo lo tiene la línea por ser el borde de un área que queda entera fuera de ese tramo, pegada a él.
+    fn is_edge_outside(&self, name: &str, line: i32, (from, to): (i32, i32)) -> bool {
+        let is_named = |(area, start, end): &(Arc<str>, i32, i32)| {
+            (*end <= from || *start >= to)
+                && (*start == line || *end == line)
+                && name.strip_prefix(&**area).is_some_and(|side| matches!(side, "-start" | "-end"))
+        };
+        self.areas.iter().any(is_named) && !self.labels.iter().any(|(l, label)| *l == line && **label == *name)
+    }
+
+    fn sort_names(&mut self) {
+        for lines in self.names.values_mut() {
             lines.sort_unstable();
             lines.dedup();
         }
-        out
+    }
+
+    /// Las áreas de `grid-template-areas`. Las que no caben en `count` pistas se recortan.
+    fn name_areas(&mut self, areas: &TemplateAreas, is_column: bool, count: i32) {
+        for area in areas.areas() {
+            let (start, end) =
+                if is_column { (area.column_start, area.column_end) } else { (area.row_start, area.row_end) };
+            self.name_area(area.name.0.clone(), (start as i32).min(count), (end as i32).min(count));
+        }
+    }
+
+    /// Un área da nombre a sus cuatro líneas.
+    fn name_area(&mut self, name: Arc<str>, start: i32, end: i32) {
+        self.name(format!("{name}-start").into(), start);
+        self.name(format!("{name}-end").into(), end);
+        self.areas.push((name, start.min(end), start.max(end)));
     }
 
     fn push(&mut self, size: TrackSize) {
@@ -100,7 +183,7 @@ impl Explicit {
         }
     }
 
-    fn name_line(&mut self, names: &[faro_css::values::CustomIdent]) {
+    fn name_line(&mut self, names: &[CustomIdent]) {
         let line = self.tracks.len() as i32;
         for name in names {
             self.labels.push((line, name.0.clone()));
@@ -189,6 +272,30 @@ impl Explicit {
         let found = previous.len() as i32;
         if n <= found { previous[(found - n) as usize] } else { from.min(0) - (n - found) }
     }
+}
+
+/// Los nombres que da `subgrid` a cada una de `count` líneas, y si se enseñan. `repeat(auto-fill)` se repite las veces que quepa entero; si no cabe
+/// ninguna, en Chromium sus nombres valen pero no se ven.
+fn line_names(list: &[SubgridNames<i32>], count: usize) -> impl Iterator<Item = (&[CustomIdent], bool)> {
+    let fixed: usize = list
+        .iter()
+        .map(|item| match item {
+            SubgridNames::Line(_) => 1,
+            SubgridNames::Repeat(RepeatCount::Number(n), lines) => (*n).max(0) as usize * lines.len(),
+            SubgridNames::Repeat(..) => 0,
+        })
+        .sum();
+    list.iter().flat_map(move |item| {
+        let (lines, times, is_shown) = match item {
+            SubgridNames::Line(names) => (std::slice::from_ref(names), 1, true),
+            SubgridNames::Repeat(RepeatCount::Number(n), lines) => (&lines[..], (*n).max(0) as usize, true),
+            SubgridNames::Repeat(_, lines) => {
+                let times = count.saturating_sub(fixed) / lines.len().max(1);
+                (&lines[..], times.max(usize::from(count > fixed)), times > 0 && lines.len() < count)
+            }
+        };
+        (0..times).flat_map(move |_| lines).map(move |names| (&names[..], is_shown))
+    })
 }
 
 enum Edge {
@@ -300,6 +407,25 @@ mod tests {
         assert_eq!(g.placement(&GridLine::Auto, &line(1)), Placement::At(-1, 0));
         assert_eq!(g.placement(&GridLine::Span(2, None), &line(3)), Placement::At(0, 2));
         assert_eq!(g.placement(&GridLine::Span(2, None), &GridLine::Span(5, None)), Placement::Auto(2));
+    }
+
+    #[test]
+    fn dentro_valen_los_nombres_de_fuera_y_los_propios() {
+        let tracks = vec![TrackListItem::Track(px(10.0)); 4];
+        let outer = grid(tracks, &[&["a"], &["b"], &["a"], &["c"], &["fin"]], ROOM);
+        let own = [
+            SubgridNames::Line(vec![ident("x")]),
+            SubgridNames::Repeat(RepeatCount::AutoFill, vec![vec![ident("y")], vec![ident("x")]]),
+        ];
+        let named = |name: &str| GridLine::Name(ident(name));
+        let nth = |n: i32, name: &str| GridLine::Line(n, Some(ident(name)));
+        let g = Explicit::within(&outer, Stretch { from: 1, to: 4, is_reversed: false }, &own, None, true);
+        assert_eq!(g.count(), 3);
+        assert_eq!(g.placement(&named("a"), &named("fin")), Placement::At(1, 3), "la primera `a` queda fuera");
+        assert_eq!(g.placement(&nth(2, "x"), &GridLine::Auto), Placement::At(2, 3), "se repite una vez");
+        assert_eq!(g.placement(&nth(-1, "y"), &GridLine::Auto), Placement::At(1, 2));
+        let g = Explicit::within(&outer, Stretch { from: 1, to: 4, is_reversed: true }, &[], None, true);
+        assert_eq!(g.placement(&named("fin"), &named("b")), Placement::At(0, 3), "al revés");
     }
 
     #[test]

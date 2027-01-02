@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Un ancla que se transforma a la vez que otra cosa cambia de tamaño</title>
+<script src="../registro.js"></script>
+<body style="margin: 0">
+<div id="ancla" style="anchor-name: --a; position: absolute; left: 50px; top: 50px; width: 40px; height: 20px"></div>
+<div id="va" style="position: absolute; position-anchor: --a; left: anchor(right); top: anchor(bottom); width: 10px; height: 10px"></div>
+<div id="otra" style="width: 100px; height: 10px"></div>
+<script>
+  const mira = (que) => { const r = va.getBoundingClientRect(); log(que, r.x, r.y); };
+  const fotograma = () => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)));
+  prueba('se entera en el momento', async () => {
+    const pasos = {
+      'ella sola': () => { ancla.style.transform = 'translate(30px, 5px)'; },
+      'con otra': () => { ancla.style.transform = 'translate(60px, 5px)'; otra.style.width = '120px'; },
+      'gira con otra': () => { otra.style.width = '90px'; ancla.style.transform = 'rotate(90deg)'; },
+      'deja de girar con otra': () => { ancla.style.transform = ''; otra.textContent = 'hola'; },
+      'con una nueva': () => { ancla.style.transform = 'scale(2)'; otra.append(document.createElement('p')); },
+    };
+    mira('al abrir');
+    for (const [que, cambia] of Object.entries(pasos)) { cambia(); mira(que); await fotograma(); mira('después'); }
+  });
+</script>

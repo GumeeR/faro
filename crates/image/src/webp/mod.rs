@@ -95,6 +95,32 @@ impl Source {
         Ok(source)
     }
 
+    /// Si se va a poder leer al menos una fila del primer fotograma. Solo lee esa.
+    pub fn is_sure(&self, data: &[u8]) -> bool {
+        let mut r = Reader::at(data, self.pos);
+        if !self.animated {
+            return has_first_row(&mut r, self.width, self.height);
+        }
+        let first = std::iter::from_fn(|| next_chunk(&mut r)).find(|chunk| &chunk.kind == b"ANMF");
+        first.is_some_and(|chunk| {
+            let mut r = Reader::new(chunk.data);
+            let area = self.frame_area(&mut r);
+            // Detrás van la duración y cómo se dibuja.
+            area.is_ok_and(|area| r.take(4).is_ok() && has_first_row(&mut r, area.width, area.height))
+        })
+    }
+
+    /// Dónde va un fotograma, que tiene que caber en la imagen.
+    fn frame_area(&self, r: &mut Reader) -> Result<Area> {
+        let mut number = || r.u24_le();
+        let (x, y) = (number()? * 2, number()? * 2);
+        let area = Area { x, y, width: number()? + 1, height: number()? + 1 };
+        if x + area.width > self.width || y + area.height > self.height {
+            return Err(Error::Invalid("fotograma fuera de la imagen"));
+        }
+        Ok(area)
+    }
+
     pub fn size(&self) -> (u32, u32) {
         (self.width, self.height)
     }
@@ -133,14 +159,8 @@ impl Source {
                 continue;
             }
             let mut r = Reader::new(chunk.data);
-            let mut number = || r.u24_le();
-            let (x, y) = (number()? * 2, number()? * 2);
-            let area = Area { x, y, width: number()? + 1, height: number()? + 1 };
-            let milliseconds = number()?;
-            let flags = r.u8()?;
-            if x + area.width > self.width || y + area.height > self.height {
-                return Err(Error::Invalid("fotograma fuera de la imagen"));
-            }
+            let area = self.frame_area(&mut r)?;
+            let (milliseconds, flags) = (r.u24_le()?, r.u8()?);
             let (mut image, complete) = read_image(&mut r, area.width, area.height)?;
             self.convert(&mut image);
             return Ok(Some(RawFrame {
@@ -160,6 +180,14 @@ impl Source {
             converter.apply(image);
         }
     }
+}
+
+/// Si [`read_image`] va a poder leer alguna fila. De una sin pérdidas no se sabe nunca: un tropiezo en cualquier sitio la estropea entera.
+fn has_first_row(r: &mut Reader, width: u32, height: u32) -> bool {
+    let image = std::iter::from_fn(|| next_chunk(r)).find_map(|chunk| Some((bitstream_size(&chunk)?, chunk)));
+    image.is_some_and(|(size, chunk)| {
+        &chunk.kind == b"VP8 " && size.is_ok_and(|size| size == (width, height)) && vp8::has_first_row(chunk.data)
+    })
 }
 
 /// Lee una imagen, con su opacidad si va aparte. Devuelve también si está entera.

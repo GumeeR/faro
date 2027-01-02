@@ -1,0 +1,12 @@
+— WeakMap, WeakSet y WeakRef
+a {de: "b"} i
+true true false true hondo
+— símbolos como propiedad
+{de: "padre"} 2 texto
+[Symbol(clave), Symbol(faro.prueba)]
+— propiedades definidas y prototipo cambiado
+5 div5 hola ["calculada"]
+— objeto congelado o sellado
+1 false
+— un nodo como clave que guarda otro nodo
+valor

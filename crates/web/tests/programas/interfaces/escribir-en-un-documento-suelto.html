@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>open, write y close en un documento sin ventana</title><script src="../registro.js"></script>
+<body><p id=mio>la página</p>
+<script>
+const intenta = (f) => { try { return String(f()); } catch (e) { return e.name; } };
+const suelto = () => document.implementation.createHTMLDocument(''), html = (d) => d.documentElement?.outerHTML ?? 'nada';
+// Las librerías de consentimiento analizan así lo que se va a poner con `innerHTML`, para mirarlo antes de que cuente.
+const d = suelto(); d.body.append('antes');
+log(d.open() === d, html(d), d.childNodes.length, d.readyState);
+d.write('<div id=a>u', 'no</div><scr' + 'ipt>window.corre = 1</scr' + 'ipt>'); log(html(d), d.readyState);
+d.writeln('<p>dos'); d.write('<b>tres'); log(html(d));
+log(d.close(), html(d), d.readyState, d.compatMode, window.corre, d.getElementById('a').textContent);
+// Con el documento cerrado, escribir empieza otro.
+d.write('<!DOCTYPE html><title>otro</title><i>nuevo'); d.close(); log(html(d), d.title, d.compatMode, d.doctype?.name);
+// Sin `open`, lo mismo.
+const e = suelto(); e.write('<p>x'); log(html(e)); e.write('y'); log(html(e)); e.close(); e.close(); log(html(e));
+// Un trozo de etiqueta espera a lo que falta.
+const f = suelto(); f.open(); f.write('<p cla'); log(html(f)); f.write('ss=c>z'); log(html(f)); f.close();
+// Lo que había deja de ser suyo.
+const g = suelto(), cuerpo = g.body; g.open(); log(cuerpo.isConnected, cuerpo.ownerDocument === g, g.body); g.write(''); g.close(); log(html(g));
+// Los de los demás caminos, y los de XML.
+const h = new DOMParser().parseFromString('<p>1', 'text/html'); h.open(); h.write('<p>2'); h.close(); log(html(h));
+const x = document.implementation.createDocument(null, 'x'); log(intenta(() => x.open()), intenta(() => x.write('a')), intenta(() => x.close()), x.documentElement.localName);
+log(intenta(() => suelto().open('a', 'b', 'c')), intenta(() => suelto().open('a', 'b')));
+// Y la página sigue como estaba.
+log(mio.textContent, document.body.children.length);
+</script>

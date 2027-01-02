@@ -9,9 +9,9 @@ use faro_html::Options as HtmlOptions;
 use faro_js::{Args, ClassBuilder, Context, JsResult, NativeFn, Object, Value};
 
 use super::adoption::{bring, import};
-use super::list::{Source, collection, node_list};
-use super::mutation::{settle, upgrade_new};
-use super::target::{Kind, Target};
+use super::list::{Source, collection, fixed_list, node_list};
+use super::mutation::{follow, settle, upgrade_new};
+use super::target::Target;
 use super::world::{World, world};
 use super::{as_node, exception, newcomer_arg, node_arg, require, text_or_null, this_node, throw};
 use documents::*;
@@ -46,7 +46,8 @@ fn parent_class(ctx: &mut Context, name: &str) -> Object {
 
 /// El objeto de un nodo recién creado por un constructor, con el prototipo de la subclase si la hay.
 pub(super) fn construct_node(ctx: &mut Context, node: NodeId) -> JsResult {
-    let object = ctx.construct_instance(Target::new(Kind::Node(node)))?;
+    let target = world(ctx).target(ctx, node);
+    let object = ctx.construct_instance(target)?;
     world(ctx).adopt_object(node, object.clone());
     Ok(object.into())
 }
@@ -98,6 +99,58 @@ fn insert_before(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     Ok(args.arg(0).clone())
 }
 
+/// `moveBefore`: cambia de sitio sin desmontar. Los marcos no vuelven a cargar, las animaciones siguen y no se pierde el foco.
+fn move_before(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
+    let what = "'moveBefore' on 'Element'";
+    let parent = this_node(ctx, this)?;
+    require(ctx, args, 2, what)?;
+    let before = match args.arg(1) {
+        reference if reference.is_nullish() => None,
+        _ => Some(child_arg(ctx, args, 1, what, "The node before which the new node is to be moved")?),
+    };
+    let is_node = args.arg(0).as_object().and_then(|o| o.data::<Target>()).is_some_and(|t| t.node().is_some());
+    let node = match as_node(ctx, args.arg(0)) {
+        Some(node) => Some(node),
+        // Uno de otro documento es un nodo, pero no está en el mismo árbol.
+        None if is_node => None,
+        None => Some(node_arg(ctx, args, 0, what)?),
+    };
+    let world = world(ctx);
+    let can_move = node.filter(|node| {
+        world.read(|d| {
+            let top = |mut n: NodeId| {
+                while let Some(up) = d.parent(n).or_else(|| d.host(n)) {
+                    n = up;
+                }
+                n
+            };
+            // Solo los elementos y lo que lleva texto.
+            let is_movable = d.element(*node).is_some() || d.data(*node).is_some();
+            is_movable && top(*node) == top(parent)
+        })
+    });
+    let Some(node) = can_move else {
+        let message =
+            format!("Failed to execute {what}: State-preserving atomic move cannot be performed on the given nodes.");
+        return Err(exception(ctx, "HierarchyRequestError", &message));
+    };
+    // Con los estilos al día, para saber cómo iba todo antes de moverlo.
+    let mut inside: Vec<NodeId> = world.read(|d| d.inclusive_descendants(node).collect());
+    let mut at = 0;
+    while let Some(next) = inside.get(at).copied() {
+        if let Some(root) = world.read(|d| d.shadow_root(next)) {
+            let below: Vec<NodeId> = world.read(|d| d.inclusive_descendants(root).collect());
+            inside.extend(below);
+        }
+        at += 1;
+    }
+    world.core.borrow_mut().current_animations().move_along(inside.into_iter());
+    world.moving.set(true);
+    let moved = change(ctx, what, |d| d.insert_before(parent, node, before));
+    world.moving.set(false);
+    moved.map(|()| Value::Undefined)
+}
+
 fn replace_child(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let what = "'replaceChild' on 'Node'";
     let parent = this_node(ctx, this)?;
@@ -123,7 +176,12 @@ fn get_text(ctx: &mut Context, this: &Value, _: &[Value]) -> JsResult {
 fn set_text(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let node = this_node(ctx, this)?;
     let text = if args.arg(0).is_nullish() { String::new() } else { args.arg(0).to_std_string(ctx)? };
-    world(ctx).write(|d| d.set_text_content(node, &text));
+    let world = world(ctx);
+    let is_data = world.read(|d| d.data(node).is_some());
+    world.write(|d| d.set_text_content(node, &text));
+    if is_data {
+        texts::data_replaced(ctx, node, 0, u32::MAX, &text);
+    }
     settle(ctx);
     Ok(Value::Undefined)
 }
@@ -138,7 +196,8 @@ fn set_node_value(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let text = if matches!(args.arg(0), Value::Null) { String::new() } else { args.arg(0).to_std_string(ctx)? };
     let world = world(ctx);
     if world.read(|d| d.data(node).is_some()) {
-        world.write(|d| d.set_data(node, text));
+        world.write(|d| d.set_data(node, text.as_str()));
+        texts::data_replaced(ctx, node, 0, u32::MAX, &text);
         settle(ctx);
     }
     Ok(Value::Undefined)
@@ -200,7 +259,7 @@ fn define_node(ctx: &mut Context) {
                 .getter("nextSibling", |ctx, this, _| relative(ctx, this, Document::next_sibling))
                 .getter("childNodes", |ctx, this, _| {
                     let node = this_node(ctx, this)?;
-                    Ok(node_list(ctx, Source::Children(node)))
+                    Ok(node_list(ctx, node, Source::Children))
                 })
                 .accessor("nodeValue", node_value, set_node_value)
                 .accessor("textContent", get_text, set_text)
@@ -219,6 +278,7 @@ fn define_node(ctx: &mut Context) {
                 })
                 .method("normalize", 0, |ctx, this, _| {
                     let node = this_node(ctx, this)?;
+                    follow(ctx, "normalizing", node, &[]);
                     world(ctx).write(|d| d.normalize(node));
                     settle(ctx);
                     Ok(Value::Undefined)
@@ -319,7 +379,7 @@ fn parent_node(class: ClassBuilder<'_>) -> ClassBuilder<'_> {
     class
         .getter("children", |ctx, this, _| {
             let node = this_node(ctx, this)?;
-            Ok(collection(ctx, Source::Elements(node)))
+            Ok(collection(ctx, node, Source::Elements))
         })
         .getter("firstElementChild", |ctx, this, _| relative(ctx, this, Document::first_element_child))
         .getter("lastElementChild", |ctx, this, _| relative(ctx, this, Document::last_element_child))
@@ -327,6 +387,7 @@ fn parent_node(class: ClassBuilder<'_>) -> ClassBuilder<'_> {
             let node = this_node(ctx, this)?;
             Ok(Value::from(world(ctx).read(|d| d.element_children(node).count()) as f64))
         })
+        .method("moveBefore", 2, move_before)
         .method("append", 0, |ctx, this, args| {
             let parent = this_node(ctx, this)?;
             if let Some(child) = gather(ctx, args)? {
@@ -361,7 +422,7 @@ fn parent_node(class: ClassBuilder<'_>) -> ClassBuilder<'_> {
             let node = this_node(ctx, this)?;
             let list = selectors(ctx, args, "'querySelectorAll'")?;
             let found = world(ctx).core.borrow().select(node, &list, false);
-            Ok(node_list(ctx, Source::Fixed(found)))
+            Ok(fixed_list(ctx, found))
         })
 }
 
@@ -575,8 +636,10 @@ fn define_element(ctx: &mut Context) {
                 .getter("attributes", super::attr::attributes)
                 .method("getAttributeNode", 1, super::attr::get_node)
                 .method("setAttributeNode", 1, super::attr::set_node)
+                .method("getAttributeNodeNS", 2, super::attr::get_node_ns)
+                .method("setAttributeNodeNS", 1, super::attr::set_node)
                 .method("removeAttributeNode", 1, super::attr::remove_node)
-                .getter("classList", |ctx, this, _| super::tokens::tokens(ctx, this, names::CLASS))
+                .getter("classList", |ctx, this, _| super::tokens::tokens(ctx, this, names::CLASS, None))
                 .method("getAttributeNames", 0, |ctx, this, _| {
                     let node = this_node(ctx, this)?;
                     let list: Vec<String> = world(ctx).read(|d| {
@@ -741,7 +804,7 @@ pub(super) fn set_inner_html(ctx: &mut Context, this: &Value, args: &[Value]) ->
 fn by_tag(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let node = this_node(ctx, this)?;
     let name = args.arg(0).to_std_string(ctx)?;
-    Ok(collection(ctx, Source::Tag(node, name)))
+    Ok(collection(ctx, node, Source::Tag(name)))
 }
 
 fn by_tag_ns(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
@@ -749,13 +812,13 @@ fn by_tag_ns(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let space = namespace_arg(ctx, args.arg(0))?;
     let name = args.arg(1).to_std_string(ctx)?;
     let any_space = args.arg(0).as_string().is_some_and(|s| s.to_std_string() == "*");
-    Ok(collection(ctx, Source::TagIn(node, (!any_space).then_some(space), name)))
+    Ok(collection(ctx, node, Source::TagIn((!any_space).then_some(space), name)))
 }
 
 fn by_class(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let node = this_node(ctx, this)?;
     let names = args.arg(0).to_std_string(ctx)?;
-    Ok(collection(ctx, Source::Class(node, names.split_ascii_whitespace().map(str::to_owned).collect())))
+    Ok(collection(ctx, node, Source::Class(names.split_ascii_whitespace().map(str::to_owned).collect())))
 }
 
 fn by_id(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {

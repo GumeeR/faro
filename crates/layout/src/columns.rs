@@ -18,7 +18,8 @@ use crate::block::{self, Margin};
 use crate::engine::{Baselines, Engine, Filled, Frame, MinMax, Space};
 use crate::floats::Band;
 use crate::sizing;
-use crate::tree::{BoxId, BoxKind, ColumnSlice, Columns, LayoutBox, LayoutTree};
+use crate::tree::{BoxId, BoxKind, ColumnSlice, Columns, LayoutBox, LayoutTree, Line};
+use crate::trim::Trim;
 
 /// Su contenido va en columnas.
 pub(crate) fn is_multicol(b: &LayoutBox) -> bool {
@@ -112,7 +113,19 @@ pub(crate) fn layout(engine: &mut Engine<'_>, frame: &Frame) -> Filled {
         from += len;
     }
     row.y += pending.total();
-    let filled = Filled { height: (row.y - origin.y).non_negative(), baselines: row.baselines };
+    let mut filled = Filled { height: (row.y - origin.y).non_negative(), baselines: row.baselines };
+    let shift = block::content_shift(&engine.tree[frame.id], frame, filled.height);
+    if shift != Lu::ZERO {
+        // Se mueven las columnas, y no lo que llevan dentro.
+        row.columns.slices.iter_mut().for_each(|slice| slice.shift.y += shift);
+        row.columns.rules.iter_mut().for_each(|rule| rule.y += shift);
+        for id in children {
+            if spans(engine, id) {
+                engine.tree[id].rect.y += shift;
+            }
+        }
+        filled.baselines = filled.baselines.shifted(shift);
+    }
     engine.tree[frame.id].columns = Some(Box::new(row.columns));
     filled
 }
@@ -269,7 +282,7 @@ impl Breaks {
     fn collect(tree: &LayoutTree, container: BoxId, run: Range<usize>, top: Lu) -> Breaks {
         let mut out = Breaks { bottom: top, ..Breaks::default() };
         if tree.has_inline_content(container) {
-            out.add_lines(&tree[container], Lu::ZERO);
+            out.add_lines(&tree[container], Lu::ZERO, (Lu::MIN, Lu::MAX));
         }
         out.add_children(tree, &tree[container].children()[run], Lu::ZERO, top, true);
         out.finish()
@@ -357,17 +370,23 @@ impl Breaks {
         if insets.bottom > Lu::ZERO {
             self.soft.push((bottom - step, own.bottom()));
         }
-        self.add_lines(b, own.y);
+        // Lo que se ha recortado encima de la primera línea y debajo de la última no ocupa sitio.
+        let trim = Trim::of_style(&b.style);
+        let low = if trim.start || b.trimmed.start { top } else { Lu::MIN };
+        let high = if trim.end || b.trimmed.end { bottom } else { Lu::MAX };
+        self.add_lines(b, own.y, (low, high));
         self.add_children(tree, b.children(), own.y, top, false);
     }
 
-    fn add_lines(&mut self, b: &LayoutBox, dy: Lu) {
+    /// Las líneas de una caja, que se miden desde `dy`. Lo que se sale de `low` y `high` no cuenta.
+    fn add_lines(&mut self, b: &LayoutBox, dy: Lu, (low, high): (Lu, Lu)) {
         let Some(last) = b.lines.last() else { return };
-        let bottom = last.rect.bottom() + dy;
-        self.hard.extend(b.lines.iter().map(|line| (line.rect.y + dy, line.rect.bottom() + dy)));
+        let bottom = (last.rect.bottom() + dy).min(high);
+        let whole = |line: &Line| ((line.rect.y + dy).max(low), (line.rect.bottom() + dy).min(high));
+        self.hard.extend(b.lines.iter().map(whole));
         let least = |n: i32| usize::try_from(n).unwrap_or(1);
         self.paragraphs.push(Paragraph {
-            tops: b.lines.iter().map(|line| line.rect.y + dy).collect(),
+            tops: b.lines.iter().map(|line| whole(line).0).collect(),
             bottom,
             orphans: least(*b.style.orphans()),
             widows: least(*b.style.widows()),

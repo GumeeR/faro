@@ -7,7 +7,7 @@
 use std::rc::Rc;
 
 use super::proxy::refusal;
-use super::{Flags, Namespace, NewObject, Object, Property, PropertyDescriptor};
+use super::{Flags, Namespace, Object, Property, PropertyDescriptor, new_prototype};
 use crate::gc::Heap;
 use crate::key::{PropertyKey, ToKey};
 use crate::shape::{Attrs, Integrity};
@@ -89,9 +89,9 @@ static IMMUTABLE_PROTOTYPE: InternalMethods = InternalMethods {
 
 /// Crea el que será `Object.prototype`.
 pub(crate) fn new_immutable_prototype(heap: &Rc<Heap>) -> Object {
-    let mut new = NewObject::with_proto(heap, None);
-    new.methods = &IMMUTABLE_PROTOTYPE;
-    new.alloc(heap)
+    let object = new_prototype(heap, None);
+    object.0.methods.set(&IMMUTABLE_PROTOTYPE);
+    object
 }
 
 /// `[[GetOwnProperty]]`, sin dar el rodeo por la tabla en los objetos corrientes.
@@ -107,7 +107,7 @@ fn own_property(ctx: &mut Context, object: &Object, key: &PropertyKey) -> JsResu
 /// Verdadero si lo que pase con esa clave lo dice este prototipo, sin que haya que seguir por los suyos.
 #[inline]
 fn decides(proto: &Object, key: &PropertyKey) -> bool {
-    proto.has_flag(Flags::OPAQUE) || (proto.has_flag(Flags::INTEGER_INDEXED) && key.is_numeric())
+    proto.has_flag(Flags::OPAQUE) || (proto.has_flag(Flags::INTEGER_INDEXED) && key.is_numeric()) || proto.hides(key)
 }
 
 fn ordinary_set_prototype_of(_: &mut Context, object: &Object, proto: Option<Object>) -> JsResult<bool> {
@@ -190,18 +190,22 @@ pub(super) fn ordinary_set(
         }
         current = proto;
     };
-    let is_own = match &found {
-        Some(Property::Accessor { set: Some(set), .. }) => {
-            return set.call(ctx, receiver, &[value]).map(|_| true);
+    match &found {
+        Some(Property::Accessor { set: Some(set), .. }) => set.call(ctx, receiver, &[value]).map(|_| true),
+        Some(Property::Accessor { set: None, .. }) => Ok(false),
+        Some(Property::Data { attrs, .. }) if !attrs.is_writable() => Ok(false),
+        // La que se ha encontrado es la suya.
+        Some(Property::Data { .. }) if matches!(receiver, Value::Object(r) if r.ptr_eq(&current)) => {
+            (current.methods().define_own_property)(ctx, &current, key, PropertyDescriptor::value(value))
         }
-        Some(Property::Accessor { set: None, .. }) => return Ok(false),
-        Some(Property::Data { attrs, .. }) if !attrs.is_writable() => return Ok(false),
-        Some(Property::Data { .. }) => matches!(receiver, Value::Object(r) if r.ptr_eq(&current)),
-        None => false,
-    };
+        _ => receive(ctx, receiver, key, value),
+    }
+}
+
+/// Lo que hace quien recibe el valor cuando lo que hereda no tiene nada que decir: cambia su propiedad o la crea.
+pub(super) fn receive(ctx: &mut Context, receiver: &Value, key: &PropertyKey, value: Value) -> JsResult<bool> {
     let Value::Object(receiver) = receiver else { return Ok(false) };
-    let existing = if is_own { found } else { own_property_of_receiver(ctx, receiver, key)? };
-    match existing {
+    match own_property_of_receiver(ctx, receiver, key)? {
         Some(Property::Data { attrs, .. }) if attrs.is_writable() => {
             (receiver.methods().define_own_property)(ctx, receiver, key, PropertyDescriptor::value(value))
         }
@@ -281,6 +285,19 @@ impl Object {
         }
         let value = Value::Object(self.clone());
         let (kind, what) = (value.type_of(), ctx.describe(&value));
+        if self.hides(key) {
+            return match self.raw_proto().and_then(|proto| ordinary_lookup(ctx, &proto, key)) {
+                Some((_, Property::Accessor { .. })) => {
+                    ctx.type_error(format!("Cannot set property {key} of {what} which has only a getter"))
+                }
+                Some((_, Property::Data { .. })) => ctx.type_error(format!("Cannot redefine property: {key}")),
+                None => {
+                    let class = what.trim_start_matches("#<").trim_end_matches('>');
+                    let why = "Named property setter is not supported.";
+                    ctx.type_error(format!("Failed to set a named property '{key}' on '{class}': {why}"))
+                }
+            };
+        }
         let readonly = format!("Cannot assign to read only property '{key}' of {kind} '{what}'");
         if let Some(error) = self.no_setter_error(ctx, key) {
             return error;

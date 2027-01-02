@@ -1,0 +1,75 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 50));
+const arbol = () => {
+  const a = document.createElement('div'), b = a.appendChild(document.createElement('p')), c = b.appendChild(document.createElement('span'));
+  a.id = 'a'; b.id = 'b'; c.id = 'c'; c.append('texto');
+  return [a, b, c];
+};
+const quien = (n) => (n.nodeType === 3 ? '#text' : n.id);
+const contar = (rs) => { for (const r of rs) log(r.type, quien(r.target), r.attributeName, r.oldValue, Array.from(r.removedNodes, quien)); };
+
+prueba('lo que se quita de lo ya quitado', async () => {
+  const [a, b, c] = arbol();
+  const o = new MutationObserver(contar);
+  o.observe(a, { subtree: true, childList: true, attributes: true, characterData: true, characterDataOldValue: true });
+  b.remove();
+  c.remove();
+  c.title = 'x';
+  c.firstChild.data = 'otro';
+  await pausa();
+  c.title = 'y';
+  await pausa();
+  o.disconnect();
+});
+prueba('sin subtree no hay transitorios', async () => {
+  const [a, b] = arbol();
+  const o = new MutationObserver(contar);
+  o.observe(a, { childList: true, attributes: true });
+  b.remove();
+  b.title = 'x';
+  await pausa();
+  o.disconnect();
+});
+prueba('solo se mira lo que se quería', async () => {
+  const [a, b, c] = arbol();
+  const o = new MutationObserver(contar);
+  o.observe(a, { subtree: true, attributeFilter: ['title'] });
+  b.remove();
+  c.lang = 'es';
+  c.title = 'x';
+  await pausa();
+  o.disconnect();
+});
+prueba('disconnect los olvida', async () => {
+  const [a, b] = arbol();
+  const o = new MutationObserver(contar);
+  o.observe(a, { subtree: true, attributes: true });
+  b.remove();
+  o.disconnect();
+  b.title = 'x';
+  log(o.takeRecords().length);
+});
+prueba('takeRecords no los quita', async () => {
+  const [a, b] = arbol();
+  const o = new MutationObserver(contar);
+  o.observe(a, { subtree: true, attributes: true });
+  b.remove();
+  b.title = 'x';
+  log(o.takeRecords().length);
+  b.title = 'y';
+  log(o.takeRecords().length);
+  o.disconnect();
+});
+prueba('volver a observar los olvida', async () => {
+  const [a, b] = arbol();
+  const o = new MutationObserver(contar);
+  o.observe(a, { subtree: true, attributes: true });
+  b.remove();
+  o.observe(a, { attributes: true });
+  b.title = 'x';
+  log(o.takeRecords().length);
+  o.disconnect();
+});
+</script>

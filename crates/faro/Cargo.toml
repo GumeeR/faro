@@ -11,6 +11,7 @@ publish.workspace = true
 faro-base.workspace = true
 faro-url.workspace = true
 faro-http.workspace = true
+faro-filter.workspace = true
 faro-image.workspace = true
 faro-font.workspace = true
 faro-gfx.workspace = true

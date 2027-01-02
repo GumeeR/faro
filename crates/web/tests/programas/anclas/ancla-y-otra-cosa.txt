@@ -1,0 +1,12 @@
+— se entera en el momento
+al abrir 90 70
+ella sola 120 75
+después 120 75
+con otra 150 75
+después 150 75
+gira con otra 80 80
+después 80 80
+deja de girar con otra 90 70
+después 90 70
+con una nueva 110 80
+después 110 80

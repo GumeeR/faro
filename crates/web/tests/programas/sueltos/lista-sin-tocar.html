@@ -1,0 +1,40 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+// Nadie ha pedido estos elementos antes de la lista: salen del marcado y no tienen propiedades.
+const lista = () => {
+  const d = document.createElement('div');
+  document.body.append(d);
+  d.innerHTML = '<p class=a data-n=1 onclick="log(\'clic\', this.dataset.n)">uno <b>negrita</b></p>'
+    + '<p class=a data-n=2 onclick="log(\'clic\', this.dataset.n)">dos</p><p class=a data-n=3><i><u>fondo</u></i></p>';
+  const l = d.querySelectorAll('.a');
+  d.innerHTML = '';
+  d.remove();
+  return l;
+};
+
+prueba('querySelectorAll tras innerHTML vacío', async () => {
+  const l = lista();
+  await pausa();
+  log(l.length);
+  for (const p of l) { log(p, p.outerHTML, p.parentNode, p.isConnected); p.click(); }
+  log(l[0] === l[0], l[0].firstChild.nextSibling.parentNode === l[0], l[2].firstChild.firstChild.textContent);
+});
+
+prueba('la lista de toda la página', async () => {
+  const l = (() => {
+    const d = document.createElement('div');
+    document.body.append(d);
+    d.innerHTML = '<em title=x>x</em><em title=y><s>y</s></em>';
+    const r = document.querySelectorAll('em, s');
+    d.innerHTML = '';
+    d.remove();
+    return r;
+  })();
+  await pausa();
+  log(l.length, l);
+  log(l[0].title, l[1].title, l[2].parentNode === l[1], l[2].textContent);
+});
+</script>

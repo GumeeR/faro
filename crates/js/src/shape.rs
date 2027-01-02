@@ -5,7 +5,7 @@
 //! eso, el código que lee `p.x` puede apuntarse «con la forma 17, `x` está en el hueco 0» y no volver a buscar.
 //!
 //! Los objetos que se usan como diccionarios (muchas claves, borrados) tienen una forma para ellos solos que se modifica
-//! en el sitio.
+//! en el sitio. Y también los prototipos: solo hay uno de cada, y nadie volvería a pasar por las formas que dejaran atrás.
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -130,7 +130,8 @@ enum Transition {
     Close(Integrity),
 }
 
-/// Las formas que salen de una. Casi siempre hay una sola: los objetos que se crean en un sitio se llenan todos en el mismo orden, y entonces basta con comparar.
+/// Las formas que salen de una. Casi siempre hay una sola: los objetos que se crean en un sitio se llenan todos en el mismo orden, y entonces basta con
+/// comparar.
 #[derive(Default)]
 enum Transitions {
     #[default]
@@ -283,6 +284,30 @@ impl Shape {
         }
     }
 
+    /// Otra igual, para los objetos de otro mundo. Comparten la lista de propiedades: la primera que la cambie se hace la suya.
+    pub(crate) fn fork(&self, heap: &Heap) -> Rc<Shape> {
+        let id = if self.is_dictionary { 0 } else { heap.unique_id() };
+        let shape = Shape { is_dictionary: self.is_dictionary, ..Shape::build(id, self.layout.clone(), self.count()) };
+        shape.expected.set(self.expected.get());
+        Rc::new(shape)
+    }
+
+    /// Ella misma, o una copia si su lista la usa también otra. Hay que pasar por aquí antes de cambiar una exclusiva en el sitio.
+    #[inline]
+    fn alone(self: &Rc<Shape>) -> Rc<Shape> {
+        debug_assert!(self.is_dictionary);
+        if Rc::strong_count(&self.layout) == 1 { self.clone() } else { self.detach() }
+    }
+
+    #[cold]
+    fn detach(&self) -> Rc<Shape> {
+        let layout = self.layout.prefix(self.count(), |attrs| attrs);
+        layout.deleted.set(self.layout.deleted.get());
+        // Las claves están en los mismos puestos, así que la tabla también vale.
+        layout.index.replace(self.layout.index.borrow().duplicate());
+        Rc::new(Shape::exclusive(layout, self.count()))
+    }
+
     /// Número de puestos, contando los de propiedades borradas.
     #[inline]
     pub(crate) fn count(&self) -> usize {
@@ -313,6 +338,12 @@ impl Shape {
             self.layout.index.borrow_mut().find(&entries, key).filter(|&at| at < count)?
         };
         Some((at, entries[at].attrs))
+    }
+
+    /// Los atributos de la propiedad de un puesto.
+    #[inline]
+    pub(crate) fn attrs(&self, at: usize) -> Attrs {
+        self.layout.entries.borrow()[at].attrs
     }
 
     /// Recorre las propiedades en orden de creación.
@@ -357,9 +388,10 @@ impl Shape {
     pub(crate) fn add(self: &Rc<Shape>, heap: &Heap, key: &PropertyKey, attrs: Attrs) -> Rc<Shape> {
         let count = self.count();
         if self.is_dictionary {
-            self.layout.push(key, attrs);
-            self.count.set(count as u32 + 1);
-            return self.clone();
+            let own = self.alone();
+            own.layout.push(key, attrs);
+            own.count.set(count as u32 + 1);
+            return own;
         }
         if let Some(next) = self.transitions.borrow().get_add(key, attrs) {
             return next.clone();
@@ -385,8 +417,9 @@ impl Shape {
     /// La forma que resulta de cambiar los atributos de la propiedad del puesto `at`.
     pub(crate) fn change(self: &Rc<Shape>, heap: &Heap, at: usize, attrs: Attrs) -> Rc<Shape> {
         if self.is_dictionary {
-            self.layout.entries.borrow_mut()[at].attrs = attrs;
-            return self.clone();
+            let own = self.alone();
+            own.layout.entries.borrow_mut()[at].attrs = attrs;
+            return own;
         }
         if self.transitions.borrow().len() >= MAX_TRANSITIONS {
             return self.to_dictionary().change(heap, at, attrs);
@@ -401,13 +434,14 @@ impl Shape {
     /// La forma que resulta de cerrar el objeto.
     pub(crate) fn close(self: &Rc<Shape>, heap: &Heap, level: Integrity) -> Rc<Shape> {
         if self.is_dictionary {
-            for entry in self.layout.entries.borrow_mut().iter_mut() {
+            let own = self.alone();
+            for entry in own.layout.entries.borrow_mut().iter_mut() {
                 // Los nombres privados no son propiedades: congelar un objeto no los afecta.
                 if !entry.key.is_private() && !entry.attrs.has(Attrs::DELETED) {
                     entry.attrs = level.restrict(entry.attrs);
                 }
             }
-            return self.clone();
+            return own;
         }
         self.transition(Transition::Close(level), || {
             let layout = self.layout.prefix(self.count(), |attrs| level.restrict(attrs));
@@ -415,10 +449,25 @@ impl Shape {
         })
     }
 
-    /// Copia para un solo objeto, que se puede modificar en el sitio.
+    /// La forma que resulta de cambiar de una vez los atributos de muchas propiedades. No se recuerda el camino: es cosa de un solo objeto.
+    pub(crate) fn change_all(self: &Rc<Shape>, heap: &Heap, attrs: impl Fn(&PropertyKey, Attrs) -> Attrs) -> Rc<Shape> {
+        let own = if self.is_dictionary {
+            self.alone()
+        } else {
+            Rc::new(Shape::shared(heap, Rc::new(self.layout.prefix(self.count(), |a| a)), self.count()))
+        };
+        for entry in own.layout.entries.borrow_mut().iter_mut() {
+            if !entry.key.is_private() && !entry.attrs.has(Attrs::DELETED) {
+                entry.attrs = attrs(&entry.key, entry.attrs);
+            }
+        }
+        own
+    }
+
+    /// Para un solo objeto y con su propia lista: se puede modificar en el sitio.
     pub(crate) fn to_dictionary(self: &Rc<Shape>) -> Rc<Shape> {
         if self.is_dictionary {
-            return self.clone();
+            return self.alone();
         }
         Rc::new(Shape::exclusive(self.layout.prefix(self.count(), |a| a), self.count()))
     }
@@ -439,10 +488,10 @@ impl Shape {
         }
     }
 
-    /// Borra la propiedad de un puesto en una forma exclusiva. Devuelve verdadero si ya hay tantos huecos que conviene
-    /// llamar a [`compact`](Shape::compact).
+    /// Borra la propiedad de un puesto en una forma que viene de [`to_dictionary`](Shape::to_dictionary). Devuelve verdadero si ya hay tantos huecos que
+    /// conviene llamar a [`compact`](Shape::compact).
     pub(crate) fn remove(&self, at: usize) -> bool {
-        debug_assert!(self.is_dictionary);
+        debug_assert!(self.is_dictionary && Rc::strong_count(&self.layout) == 1);
         self.layout.entries.borrow_mut()[at].attrs = Attrs::DELETED;
         self.layout.deleted.set(self.layout.deleted.get() + 1);
         let deleted = self.layout.deleted.get() as usize;
@@ -496,6 +545,10 @@ struct KeyIndex {
 }
 
 impl KeyIndex {
+    fn duplicate(&self) -> KeyIndex {
+        KeyIndex { slots: self.slots.to_vec().into(), indexed: self.indexed }
+    }
+
     fn find(&mut self, entries: &[Entry], key: &PropertyKey) -> Option<usize> {
         if self.slots.is_empty() {
             self.rebuild(entries);

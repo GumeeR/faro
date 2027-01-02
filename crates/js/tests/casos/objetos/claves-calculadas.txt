@@ -1,0 +1,38 @@
+a=undefinedwec b=298wec c=3wec
+7=7wec z=zwec x=xwec w=wwec y=otrawec -1=-1wec
+299 TypeError: Cannot assign to read only property 'a' of object '#<Object>' a=299ec
+1 undefined TypeError: Cannot assign to read only property 'a' of object '#<Object>' | TypeError: Cannot add property b, object is not extensible
+5 undefined TypeError: Cannot add property b, object is not extensible
+5 undefined a=5we
+. a=299wec
+de arriba 1 .
+fija TypeError: Cannot assign to read only property 'a' of object '#<Object>' .
+1 suelta a=1wec
+2 a=2wec
+solo leer TypeError: Cannot set property a of #<Object> which has only a getter
+get 8
+a=1,b=2 .
+dos undefined true
+1
+3
+conNombre 2 TypeError: Cannot assign to read only property 'name' of function 'function conNombre(x, y) {}' 1 length=2c name=conNombrec prototype Object]w extra=1wec
+length=0c name=gc prototype=4wec b=1wec
+1 1 1 x 5 no es un índice 5 RangeError: Invalid array length
+undefined undefined undefined undefined 1 1 44 0=0wec 1=44wec 1e3=1wec nombre=1wec
+undefined 1 otra=1wec
+2 a z 1 TypeError: Cannot assign to read only property 'length' of object '[object String]' 0=ae 1=be 2=zwec length=2 x=1wec
+9 nadie 1 0=1wec 1=2wec length=9wc callee=nadiewc a=1wec Symbol(Symbol.iterator)=function values() { [native code] }wc
+Symbol(s)=299wec Symbol(Symbol.iterator)=2wec
+1000 2000 1556 k1,k2,k4 k1989,k1998 otra vez undefined 4 false
+null 5 null 6 2001
+1 .
+valor,clave,set 1
+TypeError: Cannot set properties of null (setting 'a') | TypeError: Cannot set properties of undefined (setting 'a') 4
+undefined TypeError: Cannot create property 'a' on number '5' | TypeError: Cannot assign to read only property 'length' of string 'ab' | TypeError: Cannot create property 'a' on symbol 'Symbol(Symbol.iterator)'
+3 2 TypeError: Cannot set property b of class C { static a = 1; static get b() { return 2; } } which has only a getter TypeError: Cannot assign to read only property 'prototype' of function 'class C { static a = 1; static get b() { return 2; } }'
+1
+2 undefined NaN TypeError: Cannot assign to read only property 'Infinity' of object '#<Object>'
+3 true undefined
+2 true 1
+undefined 2 1
+x=5wec y=1wec x2=getec | x=0wec __proto__=5wec y=1wec __proto__2=getec | x=0wec y=1wec y2=getec | 3=7wec 32=getec x=0wec y=1wec

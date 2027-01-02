@@ -7,7 +7,7 @@ use crate::code::{Code, NO_REG, Op, Reg};
 
 /// Algo que una instrucción escribe.
 #[derive(Clone, Copy)]
-pub(super) struct Write {
+pub(crate) struct Write {
     pub first: Reg,
     pub count: u16,
     /// Lo escribe siempre. Si no, puede que lo de antes siga ahí.
@@ -15,7 +15,7 @@ pub(super) struct Write {
 }
 
 /// Llama a `read` con cada tramo de registros que puede leer la instrucción.
-pub(super) fn reads(code: &Code, op: Op, mut read: impl FnMut(Reg, u16)) {
+pub(crate) fn reads(code: &Code, op: Op, mut read: impl FnMut(Reg, u16)) {
     match op {
         Op::Move { src, .. }
         | Op::CheckInit { src, .. }
@@ -222,6 +222,12 @@ pub(super) fn reads(code: &Code, op: Op, mut read: impl FnMut(Reg, u16)) {
         Op::Call { func, argc, .. } | Op::SuperCall { func, argc, .. } | Op::CallEval { func, argc, .. } => {
             read(func, argc + 2);
         }
+        Op::CallSpread { func, argc, .. } => read(func, argc + 3),
+        Op::CallForward { func, list, .. } => {
+            read(func, 3);
+            read(list, 1);
+        }
+        Op::SpreadLast { src, .. } => read(src, 1),
         Op::CallArray { func, .. }
         | Op::NewArrayArgs { func, .. }
         | Op::SuperCallArray { func, .. }
@@ -247,7 +253,7 @@ pub(super) fn reads(code: &Code, op: Op, mut read: impl FnMut(Reg, u16)) {
 }
 
 /// Llama a `write` con cada tramo de registros que puede escribir la instrucción `pc`.
-pub(super) fn writes(code: &Code, pc: usize, mut write: impl FnMut(Write)) {
+pub(crate) fn writes(code: &Code, pc: usize, mut write: impl FnMut(Write)) {
     let mut one = |first: Reg, count: u16, always: bool| write(Write { first, count, always });
     // La función llamada usa como suyos los registros que hay desde su `this`.
     let above = |func: Reg| code.registers.saturating_sub(func + 1);
@@ -328,6 +334,7 @@ pub(super) fn writes(code: &Code, pc: usize, mut write: impl FnMut(Write)) {
         | Op::GetSuperConstructor { dst, .. }
         | Op::MakeArguments { dst }
         | Op::MakeRest { dst }
+        | Op::SpreadLast { dst, .. }
         | Op::IterReturn { dst, .. }
         | Op::ForIn { dst, .. }
         | Op::ImportMeta { dst }
@@ -351,6 +358,7 @@ pub(super) fn writes(code: &Code, pc: usize, mut write: impl FnMut(Write)) {
         Op::Append { first, count, .. } => one(first, count, true),
         Op::Call { dst, func, .. }
         | Op::CallPlain { dst, func, .. }
+        | Op::CallSpread { dst, func, .. }
         | Op::CallArray { dst, func }
         | Op::New { dst, func, .. }
         | Op::NewArrayArgs { dst, func }
@@ -360,6 +368,12 @@ pub(super) fn writes(code: &Code, pc: usize, mut write: impl FnMut(Write)) {
         | Op::CallEval { dst, func, .. }
         | Op::CallEvalArray { dst, func } => {
             one(func + 1, above(func), true);
+            one(dst, 1, true);
+        }
+        Op::CallForward { dst, func, list } => {
+            one(func + 1, above(func), true);
+            // Si al final hace falta el objeto, se crea y se queda en su variable.
+            one(list, 1, false);
             one(dst, 1, true);
         }
         Op::BindThis { this, depth, .. } => {

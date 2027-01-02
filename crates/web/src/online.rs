@@ -6,7 +6,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use faro_http::{
     CacheMode, Canceller, Client, Credentials, Destination, Event, Initiator, Message, Mode, Request, Response,
-    ResponseHead, SocketRequest, Visibility, WebSocket,
+    ResponseHead, SocketRequest, Source, Visibility, WebSocket,
 };
 use faro_url::{Origin, Url};
 
@@ -51,7 +51,7 @@ impl Online {
             request.headers.set("content-type", &kind);
             request.body = Some(Arc::from(body));
         }
-        let Response { head, body, .. } = client.load_unless(canceller, request).map_err(|error| error.to_string())?;
+        let Response { head, body, .. } = client.load_unless(canceller, request)?;
         Ok(Answer { body, ..answer(&head, false) })
     }
 }
@@ -93,7 +93,7 @@ impl Network for Online {
                 }
                 Event::Failed(error) => {
                     if let Some(reply) = reply.take() {
-                        reply.finish(Err(error.to_string()));
+                        reply.finish(Err(error.into()));
                     }
                 }
             }
@@ -115,6 +115,10 @@ impl Network for Online {
 
     fn share(&self) -> Option<Box<dyn Network + Send>> {
         Some(Box::new(Online::new(self.client.clone())))
+    }
+
+    fn wants_privacy(&self, top: &Url) -> bool {
+        self.client.wants_privacy(&Request::fetch(top.clone(), &Initiator::page(top)))
     }
 
     fn cookies(&self, page: &Url) -> String {
@@ -223,5 +227,6 @@ fn answer(head: &ResponseHead, is_script: bool) -> Answer {
         headers: seen.headers.iter().map(|(name, value)| (name.to_ascii_lowercase(), value.to_owned())).collect(),
         length: head.content_length().filter(|_| !is_packed),
         body: Vec::new(),
+        is_substitute: head.source == Source::Substitute,
     }
 }

@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+// En qué ámbito está cada elemento, qué regla gana y qué pasa cuando luego cambia algo de él o de los que lo contienen.
+const raiz = document.body.appendChild(document.createElement('main'));
+const pagina = (css, html) => { raiz.innerHTML = `<style>${css}</style>${html}`; };
+const de = (...ids) => ids.map((id) => `${id}=${getComputedStyle(raiz.querySelector('#' + id)).zIndex}`).join(' ');
+const $ = (id) => raiz.querySelector('#' + id);
+
+prueba('el límite corta a partir de él, y otro ámbito empieza dentro', () => {
+  pagina(`@scope ([modo=alto]) to ([modo]) { b { z-index: 1 } :scope { z-index: 2 } }`,
+    `<div id=a modo=alto><b id=b></b><div id=c modo=bajo><b id=d></b><div id=e modo=alto><b id=f></b></div></div></div><b id=g></b>`);
+  const todos = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+  log(de(...todos));
+  $('c').setAttribute('modo', 'alto'); log('c alto:', de(...todos));
+  $('c').removeAttribute('modo'); log('c sin modo:', de(...todos));
+  $('a').setAttribute('modo', 'bajo'); log('a bajo:', de(...todos));
+  $('g').before($('e')); log('e fuera:', de(...todos));
+  $('e').append($('g')); log('g dentro de e:', de(...todos));
+});
+
+prueba('uno dentro de otro', () => {
+  pagina(`@scope (.nds) { @scope (:scope[modo=alto], [modo=alto]) to ([modo]) { b { z-index: 1 } } @scope (:scope > .x) { b { z-index: 2 } } }`,
+    `<div id=a modo=alto class=nds><b id=b></b><div id=c class=x><b id=d></b><div id=e modo=bajo><b id=f></b><div id=g class=x><b id=h></b></div></div></div></div>`);
+  const todos = ['b', 'd', 'f', 'h'];
+  log(de(...todos));
+  $('e').className = 'nds'; log('e es otro .nds:', de(...todos));
+  $('a').className = ''; log('a deja de serlo:', de(...todos));
+  $('a').className = 'nds'; $('e').className = ''; log('como al principio:', de(...todos));
+  $('e').removeAttribute('modo'); log('sin límite:', de(...todos));
+});
+
+prueba('el de fuera se acaba y se lleva al de dentro', () => {
+  pagina(`@scope (.a) to (.fin) { @scope (.b) { i { z-index: 1 } } } @scope (.a) to (:scope > .fin) { @scope (.b) { u { z-index: 2 } } }`,
+    `<div class=a><div class=b id=b><i id=i></i><u id=u></u><div id=fin><i id=j></i><u id=v></u><div class=a id=a2><i id=k></i><div class=b><i id=l></i></div></div></div></div></div>`);
+  const todos = ['i', 'u', 'j', 'v', 'k', 'l'];
+  log(de(...todos));
+  $('fin').className = 'fin'; log('acaba:', de(...todos));
+  $('a2').classList.add('fin'); log('otro más:', de(...todos));
+  $('b').className = 'fin'; log('antes:', de(...todos));
+});
+
+prueba(':scope en la raíz y en el límite', () => {
+  pagina(`@scope (.a) to (:scope > .a) { :scope { z-index: 1 } :scope > p { z-index: 2 } > .a { z-index: 9 } p p { z-index: 3 } }
+    @scope (.r) to (:scope.s) { q { z-index: 4 } } @scope (.a) to (:scope) { p { order: 1 } }`,
+    `<div class=a id=a><p id=p><span><p id=q></p></span><div class=a id=b><p id=r></p></div></div><div class=r id=s><q id=t></q></div>`);
+  const todos = ['a', 'p', 'q', 'b', 'r', 't'];
+  log(de(...todos));
+  $('s').className = 'r s'; log('se corta él solo:', de(...todos));
+  $('a').append($('b')); log('b, hijo de a:', de(...todos));
+  log(getComputedStyle($('p')).order);
+});
+
+prueba('gana el más cercano', () => {
+  pagina(`@scope (.claro) { p { z-index: 1 } } @scope (.oscuro) { p { z-index: 2 } }`,
+    `<div id=a class=claro><div id=b class=oscuro><div id=c class=claro><p id=p></p></div><p id=q></p></div><p id=r></p></div>`);
+  log(de('p', 'q', 'r'));
+  $('c').className = ''; log(de('p', 'q', 'r'));
+  $('b').className = 'claro'; $('a').className = 'oscuro'; log(de('p', 'q', 'r'));
+});
+
+prueba('en un árbol de sombra', () => {
+  raiz.innerHTML = `<div id=h class=tema><em id=em></em></div>`;
+  const sombra = $('h').attachShadow({ mode: 'open' });
+  sombra.innerHTML = `<style>@scope (:host) to (.fin) { b { z-index: 1 } } @scope (.caja) { :scope b { z-index: 2 } } @scope { u { z-index: 3 } } @scope (:host(.tema)) { u { order: 4 } }
+    b, u { position: relative }</style><b id=a></b><div id=c class=caja><b id=b></b><u id=u></u><slot></slot></div>`;
+  const ver = () => log([...sombra.querySelectorAll('b, u')].map((e) => `${e.id}=${getComputedStyle(e).zIndex}/${getComputedStyle(e).order}`).join(' '));
+  ver();
+  const c = sombra.getElementById('c');
+  c.className = 'fin'; ver();
+  c.className = 'caja fin'; ver();
+  $('h').className = ''; ver();
+  sombra.prepend(c.firstElementChild); ver();
+});
+
+prueba(':lang() cambia con quien lo dice', () => {
+  pagina(`p { z-index: 1 } :lang(ko) p { z-index: 2 } p:lang(ko) { order: 2 } :not(:lang(ko)) > p { order: 3 } :lang(es) :lang(ko) p { z-index: 4 } @scope (:lang(fr)) { p { z-index: 5 } }`,
+    `<div id=a lang=ko><div id=b><p id=p></p></div><p id=q lang=es></p></div><div id=c><p id=r></p></div>`);
+  const ver = () => log(de('p', 'q', 'r'), ['p', 'q', 'r'].map((id) => getComputedStyle($(id)).order).join(' '));
+  ver();
+  $('b').lang = 'es'; ver();
+  $('a').lang = 'es-CO'; $('b').lang = 'ko-KR'; ver();
+  $('c').append($('b')); ver();
+  $('c').lang = 'fr'; ver();
+  $('b').lang = ''; ver();
+  $('b').removeAttribute('lang'); document.documentElement.lang = 'ko'; $('c').removeAttribute('lang'); ver();
+  document.documentElement.lang = 'en'; ver();
+});
+
+prueba('los hermanos que se cuentan', () => {
+  pagina(`li:nth-child(1 of :not([style*="none"])) { z-index: 1 } li:nth-last-child(1 of .x) b { z-index: 2 } li:nth-child(2 of .x) + li { order: 3 }`,
+    `<ul><li id=a><b id=m></b></li><li id=b class=x><b id=n></b></li><li id=c class=x><b id=o></b></li><li id=d><b id=p></b></li></ul>`);
+  const ver = () => log(de('a', 'b', 'c', 'd', 'm', 'n', 'o', 'p'), ['a', 'b', 'c', 'd'].map((id) => getComputedStyle($(id)).order).join(' '));
+  ver();
+  $('a').style.display = 'none'; ver();
+  $('d').className = 'x'; ver();
+  $('a').className = 'x'; ver();
+  $('a').removeAttribute('style'); $('c').className = ''; ver();
+  $('a').before($('d')); ver();
+});
+
+// Muchos ámbitos y árboles al azar, siempre los mismos.
+let semilla = 7;
+const dado = (n) => { semilla = (semilla * 1103515245 + 12345) % 2147483648; return Math.floor(semilla / 65536) % n; };
+const uno = (xs) => xs[dado(xs.length)];
+const BORDES = ['.a', '.b', '.c', '.a, .c', '[t]', ':scope > .b', ':scope.a', ':scope .a > .c', ':not(:scope)', '.a .b', '.a + .b', ':is(.a, :scope > .c)', ':scope', 'i', ':lang(es)', '.a:has(> .c)', ':nth-child(1 of .a)'];
+const SUJETOS = ['.a', '.b', '.c', 'i', 'b', '*', ':scope', ':scope > *', '> .b', ':scope .c', '.a .b', '.b > *', '.a + *', ':scope + *', ':not(.a)', ':scope:not(.b) i', ':lang(es)'];
+// En estas Chromium deja que un ámbito de dentro empiece por encima de donde empieza el de fuera, si hay varios sitios donde empieza. En Faro uno de
+// dentro nunca se sale del de fuera.
+const APARTE = [10, 39, 56, 69, 71];
+const visto = (todos) => todos.map((e) => getComputedStyle(e).zIndex.replace('auto', '-')).join(' ');
+for (let pag = 0; pag < 120; pag++) {
+  prueba('al azar ' + pag, () => {
+    const apunta = APARTE.includes(pag) ? () => {} : log;
+    let css = '';
+    for (let i = 0; i < 14; i++) {
+      let regla = `${uno(SUJETOS)} { z-index: ${i} }`;
+      for (let k = dado(3); k >= 0; k--) regla = `@scope (${uno(BORDES)})${dado(3) ? ` to (${uno(BORDES)})` : ''} { ${regla} }`;
+      css += regla + '\n';
+    }
+    raiz.innerHTML = '<style></style><div></div>';
+    raiz.firstChild.textContent = css;
+    const todos = [raiz.lastChild];
+    const viste = (e) => {
+      const que = dado(6);
+      if (que < 3) e.className = uno(['a', 'b', 'c', 'a b', 'b c', '']);
+      else if (que === 3) e.toggleAttribute('t');
+      else if (que === 4) e.lang = uno(['es', 'en']);
+    };
+    for (let i = 0; i < 14; i++) {
+      const e = document.createElement(uno(['i', 'b', 'div']));
+      viste(e); viste(e);
+      uno(todos.slice(-4)).append(e);
+      todos.push(e);
+    }
+    apunta(visto(todos));
+    for (let paso = 0; paso < 5; paso++) {
+      const e = uno(todos), otro = uno(todos);
+      if (dado(4) === 0 && e !== todos[0] && !e.contains(otro)) otro.append(e); else viste(e);
+      apunta(visto(todos));
+    }
+  });
+}
+</script>

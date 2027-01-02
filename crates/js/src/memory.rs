@@ -8,7 +8,7 @@
 //! - los programas cuentan lo que ocupa su árbol, que es mucho más que su texto;
 //! - el anfitrión apunta lo suyo con [`Context::reserve_memory`].
 //!
-//! La cuenta es de cada hilo y no de cada contexto, porque una cadena no sabe a cuál pertenece.
+//! La cuenta es de cada hilo y no de cada contexto, porque una cadena no sabe a cuál pertenece. Cuándo recolecta cada uno está en `tally.rs`.
 //!
 //! Casi nada de lo que crece está en un sitio que pueda fallar. Por eso, al pasar de cierto nivel solo se adelanta el próximo
 //! control: en el siguiente salto o llamada, el motor recolecta y, si no basta, para el programa. Lo que se pide de una vez y puede ser
@@ -18,15 +18,10 @@ use std::cell::Cell;
 use std::ops::{Deref, DerefMut};
 use std::rc::Rc;
 
-use crate::gc::Scope;
 use crate::{Context, Trace, Tracer};
 
 /// Cada cuántos saltos hacia atrás o llamadas se mira si hay que parar o recolectar, si no se dice otra cosa.
 const CHECKPOINT_INTERVAL: u32 = 4096;
-/// Memoria nueva que hace falta para que compense buscar basura en ella.
-const NEW_ALARM: usize = 8 << 20;
-/// Memoria en uso que hace falta para que compense buscarla en toda.
-const MIN_FULL_ALARM: usize = 32 << 20;
 /// Memoria que puede ocupar un hilo si no se dice otra cosa.
 const DEFAULT_LIMIT: usize = 1 << 30;
 /// Una lista más pequeña ya va incluida en la estimación del objeto que la tiene.
@@ -35,11 +30,13 @@ const MIN_COUNTED: usize = 1024;
 /// La cuenta de un hilo.
 pub(crate) struct Meter {
     used: Cell<usize>,
-    /// Al pasar de aquí toca recolectar. Nunca es más que `full_alarm`.
+    /// Lo que de eso son árboles de código.
+    trees: Cell<usize>,
+    /// Al pasar de aquí hay que mirar si toca recolectar.
     alarm: Cell<usize>,
-    /// Y al pasar de aquí hay que mirarlo todo, no solo lo nuevo.
-    full_alarm: Cell<usize>,
     limit: Cell<usize>,
+    /// Quién preguntó lo que había cambiado por última vez, y lo que había entonces sin los árboles.
+    weighed: Cell<(usize, usize)>,
     /// Saltos y llamadas que faltan para el próximo control.
     pub(crate) fuel: Cell<u32>,
     /// Los que hay entre un control y el siguiente.
@@ -51,9 +48,10 @@ pub(crate) struct Meter {
 thread_local! {
     static METER: Rc<Meter> = Rc::new(Meter {
         used: Cell::new(0),
-        alarm: Cell::new(NEW_ALARM),
-        full_alarm: Cell::new(MIN_FULL_ALARM),
+        trees: Cell::new(0),
+        alarm: Cell::new(0),
         limit: Cell::new(DEFAULT_LIMIT),
+        weighed: Cell::default(),
         fuel: Cell::new(CHECKPOINT_INTERVAL),
         interval: Cell::new(CHECKPOINT_INTERVAL),
         is_broken: Cell::new(false),
@@ -78,6 +76,11 @@ impl Meter {
         self.fuel.set(self.interval.get());
     }
 
+    /// Adelanta el próximo control, si faltaba más que eso.
+    pub(crate) fn hurry(&self, jumps: u32) {
+        self.fuel.set(self.fuel.get().min(jumps));
+    }
+
     #[inline]
     pub(crate) fn add(&self, bytes: usize) {
         let used = self.used.get() + bytes;
@@ -98,24 +101,32 @@ impl Meter {
         self.used.get().saturating_add(bytes) <= self.limit.get()
     }
 
-    /// Qué toca recolectar.
-    pub(crate) fn due(&self) -> Option<Scope> {
-        match self.used.get() {
-            used if used > self.full_alarm.get() => Some(Scope::All),
-            used if used > self.alarm.get() => Some(Scope::New),
-            _ => None,
-        }
+    /// Lo que ha cambiado la memoria, sin contar los árboles, desde que lo preguntó él mismo. Nada si entretanto lo ha preguntado otro.
+    pub(crate) fn change_since(&self, asker: usize) -> isize {
+        let now = self.used.get() - self.trees.get();
+        let (last, before) = self.weighed.replace((asker, now));
+        if last == asker { now as isize - before as isize } else { 0 }
+    }
+
+    /// El próximo control se adelanta si la memoria crece esto.
+    pub(crate) fn set_alarm(&self, room: usize) {
+        self.alarm.set((self.used.get() + room).min(self.ceiling()));
     }
 
     /// Memoria a partir de la cual hay que parar el programa. No se espera a que se llene del todo: con lo último que queda se pasaría el
     /// tiempo recolectando.
-    fn exhaustion(&self) -> usize {
+    pub(crate) fn ceiling(&self) -> usize {
         self.limit.get() - self.limit.get() / 16
     }
 
-    /// Verdadero si hay que parar el programa. Antes de decirlo ya se habrá recolectado todo: `full_alarm` no pasa de ese nivel.
+    /// Se ha pasado de ese nivel: hay que soltar lo que se pueda ahora mismo.
+    pub(crate) fn is_short(&self) -> bool {
+        self.used.get() > self.ceiling()
+    }
+
+    /// Verdadero si hay que parar el programa. Antes de decirlo ya se habrá recolectado todo.
     pub(crate) fn is_exhausted(&self) -> bool {
-        self.is_broken.take() || self.used.get() > self.exhaustion()
+        self.is_broken.take() || self.is_short()
     }
 
     /// Verdadero si un programa ha recibido algo falso y aún no se ha parado.
@@ -123,19 +134,9 @@ impl Meter {
         self.is_broken.get()
     }
 
-    /// Decide cuándo volver a recolectar, después de haberlo hecho. Todo, cuando haya el doble de lo que ha quedado: así cada nodo se
-    /// examina de media un número fijo de veces, por muchos que haya.
-    pub(crate) fn rearm(&self, scope: Scope) {
-        if scope == Scope::All {
-            self.full_alarm.set((self.used.get() * 2).max(MIN_FULL_ALARM).min(self.exhaustion()));
-        }
-        self.alarm.set((self.used.get() + NEW_ALARM).min(self.full_alarm.get()));
-    }
-
     fn set_limit(&self, bytes: usize) {
         self.limit.set(bytes);
-        self.full_alarm.set(self.full_alarm.get().min(self.exhaustion()));
-        self.alarm.set(self.alarm.get().min(self.full_alarm.get()));
+        self.alarm.set(self.alarm.get().min(self.ceiling()));
     }
 }
 
@@ -181,10 +182,35 @@ impl Reservation {
         add(bytes);
         Reservation(bytes)
     }
+
+    /// Aparta memoria desde un sitio que no tiene delante ningún contexto, como el que guarda los píxeles de un dibujo. `None` si con ella quedaría poco
+    /// sitio para los programas: pasarse con esto no puede pararlos.
+    pub fn try_new(bytes: usize) -> Option<Reservation> {
+        let has_room = |meter: &Rc<Meter>| meter.fits(bytes.saturating_add(meter.limit.get() / 4));
+        METER.try_with(has_room).unwrap_or(true).then(|| Reservation::new(bytes))
+    }
 }
 
 impl Drop for Reservation {
     fn drop(&mut self) {
+        remove(self.0);
+    }
+}
+
+/// La memoria del árbol de un programa. Cuenta para el límite como toda, pero no dice que haya que recolectar: se suelta sola.
+pub(crate) struct TreeReservation(usize);
+
+impl TreeReservation {
+    pub(crate) fn new(bytes: usize) -> TreeReservation {
+        let _ = METER.try_with(|meter| meter.trees.set(meter.trees.get() + bytes));
+        add(bytes);
+        TreeReservation(bytes)
+    }
+}
+
+impl Drop for TreeReservation {
+    fn drop(&mut self) {
+        let _ = METER.try_with(|meter| meter.trees.set(meter.trees.get() - self.0));
         remove(self.0);
     }
 }
@@ -224,6 +250,18 @@ impl<T> List<T> {
         } else {
             self.edit(|items| items.push(value));
         }
+    }
+
+    /// Repite `filler` hasta que haya `len` elementos, y deja sitio para otro.
+    #[inline]
+    pub(crate) fn pad(&mut self, len: usize, filler: T)
+    where
+        T: Clone,
+    {
+        if len >= self.0.capacity() {
+            self.edit(|items| items.reserve(len + 1 - items.len()));
+        }
+        self.0.resize(len, filler);
     }
 
     /// Añade varios elementos.
@@ -400,7 +438,7 @@ impl Context {
     /// ```
     pub fn reserve_memory(&mut self, bytes: usize) -> Option<Reservation> {
         if !self.meter.fits(bytes) {
-            self.collect_garbage();
+            self.collect_everything();
         }
         self.meter.fits(bytes).then(|| Reservation::new(bytes))
     }
@@ -434,19 +472,11 @@ mod tests {
     }
 
     #[test]
-    fn al_pasarse_se_adelanta_el_control() {
-        let meter = Meter::current();
-        meter.refuel();
-        assert!(!meter.burn());
-        let held = Reservation::new(NEW_ALARM + 1);
-        assert!(meter.due() == Some(Scope::New) && meter.burn());
-        meter.rearm(Scope::New);
-        meter.refuel();
-        assert!(meter.due().is_none() && !meter.burn());
-        let more = Reservation::new(MIN_FULL_ALARM);
-        assert!(meter.due() == Some(Scope::All) && meter.burn());
-        meter.rearm(Scope::All);
-        assert!(meter.due().is_none());
-        drop((held, more));
+    fn lo_del_anfitrion_deja_sitio_a_los_programas() {
+        let limit = Meter::current().limit.get();
+        let half = Reservation::try_new(limit / 2).expect("cabe");
+        assert!(Reservation::try_new(limit / 4 + 1).is_none());
+        drop(half);
+        assert!(Reservation::try_new(limit / 4 + 1).is_some());
     }
 }

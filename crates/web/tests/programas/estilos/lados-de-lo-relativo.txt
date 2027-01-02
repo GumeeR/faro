@@ -1,0 +1,225 @@
+— static
+div nada -> auto auto auto auto auto auto auto
+div left: 10px -> auto auto auto 10px 10px auto auto auto auto 10px
+div right: 10px -> auto 10px auto auto auto auto auto 10px auto auto
+div left: 10px; right: 30px -> auto 30px auto 10px 10px auto auto 30px auto 10px
+div left: 10%; right: 20% -> auto 20% auto 10% 10% auto auto 20% auto 10%
+div top: 5px -> 5px auto auto auto auto auto 5px auto auto
+div bottom: 5px; top: 1px -> 1px auto 5px auto auto 5px 1px auto 5px
+div bottom: 5%; top: 1% -> 1% auto 5% auto auto 5% 1% auto 5%
+div left: 10% -> auto auto auto 10% 10% auto auto auto auto 10%
+div right: 10% -> auto 10% auto auto auto auto auto 10% auto auto
+div top: 10% -> 10% auto auto auto auto auto 10% auto auto
+div bottom: 10% -> auto auto 10% auto auto 10% auto auto 10%
+div left: calc(10% + 3px) -> auto auto auto calc(10% + 3px) calc(10% + 3px) auto auto auto auto calc(10% + 3px)
+div right: calc(10% + 3px) -> auto calc(10% + 3px) auto auto auto auto auto calc(10% + 3px) auto auto
+div left: 1em; font-size: 20px -> auto auto auto 20px 20px auto auto auto auto 20px
+div inset: auto 2px auto auto -> auto 2px auto auto auto auto auto 2px auto auto
+div left: auto; direction: rtl; right: 4px -> auto 4px auto auto 4px auto auto 4px auto auto
+div left: 1.3px -> auto auto auto 1.3px 1.3px auto auto auto auto 1.3px
+div right: -7px -> auto -7px auto auto auto auto auto -7px auto auto
+div zoom: 2; left: 10%; top: 3px -> 3px auto auto 10% 10% auto 3px auto auto 10%
+span nada -> auto auto auto auto auto auto auto
+span left: 10px -> auto auto auto 10px 10px auto auto auto auto 10px
+span right: 10px -> auto 10px auto auto auto auto auto 10px auto auto
+span left: 10px; right: 30px -> auto 30px auto 10px 10px auto auto 30px auto 10px
+span left: 10%; right: 20% -> auto 20% auto 10% 10% auto auto 20% auto 10%
+span top: 5px -> 5px auto auto auto auto auto 5px auto auto
+span bottom: 5px; top: 1px -> 1px auto 5px auto auto 5px 1px auto 5px
+span bottom: 5%; top: 1% -> 1% auto 5% auto auto 5% 1% auto 5%
+span left: 10% -> auto auto auto 10% 10% auto auto auto auto 10%
+span right: 10% -> auto 10% auto auto auto auto auto 10% auto auto
+span top: 10% -> 10% auto auto auto auto auto 10% auto auto
+span bottom: 10% -> auto auto 10% auto auto 10% auto auto 10%
+span left: calc(10% + 3px) -> auto auto auto calc(10% + 3px) calc(10% + 3px) auto auto auto auto calc(10% + 3px)
+span right: calc(10% + 3px) -> auto calc(10% + 3px) auto auto auto auto auto calc(10% + 3px) auto auto
+span left: 1em; font-size: 20px -> auto auto auto 20px 20px auto auto auto auto 20px
+span inset: auto 2px auto auto -> auto 2px auto auto auto auto auto 2px auto auto
+span left: auto; direction: rtl; right: 4px -> auto 4px auto auto 4px auto auto 4px auto auto
+span left: 1.3px -> auto auto auto 1.3px 1.3px auto auto auto auto 1.3px
+span right: -7px -> auto -7px auto auto auto auto auto -7px auto auto
+span zoom: 2; left: 10%; top: 3px -> 3px auto auto 10% 10% auto 3px auto auto 10%
+— relative
+div nada -> 0px 0px 0px 0px 0px 0px 0px
+div left: 10px -> 0px -10px 0px 10px 10px 0px 0px -10px 0px 10px
+div right: 10px -> 0px 10px 0px -10px -10px 0px 0px 10px 0px -10px
+div left: 10px; right: 30px -> 0px 30px 0px 10px 10px 0px 0px 30px 0px 10px
+div left: 10%; right: 20% -> 0px 80px 0px 40px 40px 0px 0px 80px 0px 40px
+div top: 5px -> 5px 0px -5px 0px 0px -5px 5px 0px -5px
+div bottom: 5px; top: 1px -> 1px 0px 5px 0px 0px 5px 1px 0px 5px
+div bottom: 5%; top: 1% -> 2px 0px 10px 0px 0px 10px 2px 0px 10px
+div left: 10% -> 0px -40px 0px 40px 40px 0px 0px -40px 0px 40px
+div right: 10% -> 0px 40px 0px -40px -40px 0px 0px 40px 0px -40px
+div top: 10% -> 20px 0px -20px 0px 0px -20px 20px 0px -20px
+div bottom: 10% -> -20px 0px 20px 0px 0px 20px -20px 0px 20px
+div left: calc(10% + 3px) -> 0px -43px 0px 43px 43px 0px 0px -43px 0px 43px
+div right: calc(10% + 3px) -> 0px 43px 0px -43px -43px 0px 0px 43px 0px -43px
+div left: 1em; font-size: 20px -> 0px -20px 0px 20px 20px 0px 0px -20px 0px 20px
+div inset: auto 2px auto auto -> 0px 2px 0px -2px -2px 0px 0px 2px 0px -2px
+div left: auto; direction: rtl; right: 4px -> 0px 4px 0px -4px 4px 0px 0px 4px 0px -4px
+div left: 1.3px -> 0px -1.29688px 0px 1.3px 1.3px 0px 0px -1.29688px 0px 1.3px
+div right: -7px -> 0px -7px 0px 7px 7px 0px 0px -7px 0px 7px
+div zoom: 2; left: 10%; top: 3px -> 3px -20px -3px 20px 20px -3px 3px -20px -3px 20px
+span nada -> 0px 0px 0px 0px 0px 0px 0px
+span left: 10px -> 0px -10px 0px 10px 10px 0px 0px -10px 0px 10px
+span right: 10px -> 0px 10px 0px -10px -10px 0px 0px 10px 0px -10px
+span left: 10px; right: 30px -> 0px 30px 0px 10px 10px 0px 0px 30px 0px 10px
+span left: 10%; right: 20% -> 0px 80px 0px 40px 40px 0px 0px 80px 0px 40px
+span top: 5px -> 5px 0px -5px 0px 0px -5px 5px 0px -5px
+span bottom: 5px; top: 1px -> 1px 0px 5px 0px 0px 5px 1px 0px 5px
+span bottom: 5%; top: 1% -> 2px 0px 10px 0px 0px 10px 2px 0px 10px
+span left: 10% -> 0px -40px 0px 40px 40px 0px 0px -40px 0px 40px
+span right: 10% -> 0px 40px 0px -40px -40px 0px 0px 40px 0px -40px
+span top: 10% -> 20px 0px -20px 0px 0px -20px 20px 0px -20px
+span bottom: 10% -> -20px 0px 20px 0px 0px 20px -20px 0px 20px
+span left: calc(10% + 3px) -> 0px -43px 0px 43px 43px 0px 0px -43px 0px 43px
+span right: calc(10% + 3px) -> 0px 43px 0px -43px -43px 0px 0px 43px 0px -43px
+span left: 1em; font-size: 20px -> 0px -20px 0px 20px 20px 0px 0px -20px 0px 20px
+span inset: auto 2px auto auto -> 0px 2px 0px -2px -2px 0px 0px 2px 0px -2px
+span left: auto; direction: rtl; right: 4px -> 0px 4px 0px -4px 4px 0px 0px 4px 0px -4px
+span left: 1.3px -> 0px -1.29688px 0px 1.3px 1.3px 0px 0px -1.29688px 0px 1.3px
+span right: -7px -> 0px -7px 0px 7px 7px 0px 0px -7px 0px 7px
+span zoom: 2; left: 10%; top: 3px -> 3px -20px -3px 20px 20px -3px 3px -20px -3px 20px
+— sticky
+div nada -> auto auto auto auto auto auto auto
+div left: 10px -> auto auto auto 10px 10px auto auto auto auto 10px
+div right: 10px -> auto 10px auto auto auto auto auto 10px auto auto
+div left: 10px; right: 30px -> auto 30px auto 10px 10px auto auto 30px auto 10px
+div left: 10%; right: 20% -> auto 160px auto 80px 80px auto auto 160px auto 80px
+div top: 5px -> 5px auto auto auto auto auto 5px auto auto
+div bottom: 5px; top: 1px -> 1px auto 5px auto auto 5px 1px auto 5px
+div bottom: 5%; top: 1% -> 6px auto 30px auto auto 30px 6px auto 30px
+div left: 10% -> auto auto auto 80px 80px auto auto auto auto 80px
+div right: 10% -> auto 80px auto auto auto auto auto 80px auto auto
+div top: 10% -> 60px auto auto auto auto auto 60px auto auto
+div bottom: 10% -> auto auto 60px auto auto 60px auto auto 60px
+div left: calc(10% + 3px) -> auto auto auto 83px 83px auto auto auto auto 83px
+div right: calc(10% + 3px) -> auto 83px auto auto auto auto auto 83px auto auto
+div left: 1em; font-size: 20px -> auto auto auto 20px 20px auto auto auto auto 20px
+div inset: auto 2px auto auto -> auto 2px auto auto auto auto auto 2px auto auto
+div left: auto; direction: rtl; right: 4px -> auto 4px auto auto 4px auto auto 4px auto auto
+div left: 1.3px -> auto auto auto 1.3px 1.3px auto auto auto auto 1.3px
+div right: -7px -> auto -7px auto auto auto auto auto -7px auto auto
+div zoom: 2; left: 10%; top: 3px -> 3px auto auto 40px 40px auto 3px auto auto 40px
+span nada -> auto auto auto auto auto auto auto
+span left: 10px -> auto auto auto 10px 10px auto auto auto auto 10px
+span right: 10px -> auto 10px auto auto auto auto auto 10px auto auto
+span left: 10px; right: 30px -> auto 30px auto 10px 10px auto auto 30px auto 10px
+span left: 10%; right: 20% -> auto 160px auto 80px 80px auto auto 160px auto 80px
+span top: 5px -> 5px auto auto auto auto auto 5px auto auto
+span bottom: 5px; top: 1px -> 1px auto 5px auto auto 5px 1px auto 5px
+span bottom: 5%; top: 1% -> 6px auto 30px auto auto 30px 6px auto 30px
+span left: 10% -> auto auto auto 80px 80px auto auto auto auto 80px
+span right: 10% -> auto 80px auto auto auto auto auto 80px auto auto
+span top: 10% -> 60px auto auto auto auto auto 60px auto auto
+span bottom: 10% -> auto auto 60px auto auto 60px auto auto 60px
+span left: calc(10% + 3px) -> auto auto auto 83px 83px auto auto auto auto 83px
+span right: calc(10% + 3px) -> auto 83px auto auto auto auto auto 83px auto auto
+span left: 1em; font-size: 20px -> auto auto auto 20px 20px auto auto auto auto 20px
+span inset: auto 2px auto auto -> auto 2px auto auto auto auto auto 2px auto auto
+span left: auto; direction: rtl; right: 4px -> auto 4px auto auto 4px auto auto 4px auto auto
+span left: 1.3px -> auto auto auto 1.3px 1.3px auto auto auto auto 1.3px
+span right: -7px -> auto -7px auto auto auto auto auto -7px auto auto
+span zoom: 2; left: 10%; top: 3px -> 3px auto auto 40px 40px auto 3px auto auto 40px
+— absolute
+div nada -> 21px 729px 559px 21px 21px 559px 21px 729px 559px 21px
+div left: 10px -> 21px 740px 559px 10px 10px 559px 21px 740px 559px 10px
+div right: 10px -> 21px 10px 559px 740px 740px 559px 21px 10px 559px 740px
+div left: 10px; right: 30px -> 21px 30px 559px 10px 10px 559px 21px 30px 559px 10px
+div left: 10%; right: 20% -> 21px 160px 559px 80px 80px 559px 21px 160px 559px 80px
+div top: 5px -> 5px 729px 575px 21px 21px 575px 5px 729px 575px 21px
+div bottom: 5px; top: 1px -> 1px 729px 5px 21px 21px 5px 1px 729px 5px 21px
+div bottom: 5%; top: 1% -> 6px 729px 30px 21px 21px 30px 6px 729px 30px 21px
+div left: 10% -> 21px 670px 559px 80px 80px 559px 21px 670px 559px 80px
+div right: 10% -> 21px 80px 559px 670px 670px 559px 21px 80px 559px 670px
+div top: 10% -> 60px 729px 520px 21px 21px 520px 60px 729px 520px 21px
+div bottom: 10% -> 520px 729px 60px 21px 21px 60px 520px 729px 60px 21px
+div left: calc(10% + 3px) -> 21px 667px 559px 83px 83px 559px 21px 667px 559px 83px
+div right: calc(10% + 3px) -> 21px 83px 559px 667px 667px 559px 21px 83px 559px 667px
+div left: 1em; font-size: 20px -> 21px 730px 559px 20px 20px 559px 21px 730px 559px 20px
+div inset: auto 2px auto auto -> 21px 2px 559px 748px 748px 559px 21px 2px 559px 748px
+div left: auto; direction: rtl; right: 4px -> 21px 4px 559px 746px 4px 559px 21px 4px 559px 746px
+div left: 1.3px -> 21px 748.703px 559px 1.3px 1.3px 559px 21px 748.703px 559px 1.3px
+div right: -7px -> 21px -7px 559px 757px 757px 559px 21px -7px 559px 757px
+div zoom: 2; left: 10%; top: 3px -> 3px 310px 277px 40px 40px 277px 3px 310px 277px 40px
+span nada -> 21px 729px 559px 21px 21px 559px 21px 729px 559px 21px
+span left: 10px -> 21px 740px 559px 10px 10px 559px 21px 740px 559px 10px
+span right: 10px -> 21px 10px 559px 740px 740px 559px 21px 10px 559px 740px
+span left: 10px; right: 30px -> 21px 30px 559px 10px 10px 559px 21px 30px 559px 10px
+span left: 10%; right: 20% -> 21px 160px 559px 80px 80px 559px 21px 160px 559px 80px
+span top: 5px -> 5px 729px 575px 21px 21px 575px 5px 729px 575px 21px
+span bottom: 5px; top: 1px -> 1px 729px 5px 21px 21px 5px 1px 729px 5px 21px
+span bottom: 5%; top: 1% -> 6px 729px 30px 21px 21px 30px 6px 729px 30px 21px
+span left: 10% -> 21px 670px 559px 80px 80px 559px 21px 670px 559px 80px
+span right: 10% -> 21px 80px 559px 670px 670px 559px 21px 80px 559px 670px
+span top: 10% -> 60px 729px 520px 21px 21px 520px 60px 729px 520px 21px
+span bottom: 10% -> 520px 729px 60px 21px 21px 60px 520px 729px 60px 21px
+span left: calc(10% + 3px) -> 21px 667px 559px 83px 83px 559px 21px 667px 559px 83px
+span right: calc(10% + 3px) -> 21px 83px 559px 667px 667px 559px 21px 83px 559px 667px
+span left: 1em; font-size: 20px -> 21px 730px 559px 20px 20px 559px 21px 730px 559px 20px
+span inset: auto 2px auto auto -> 21px 2px 559px 748px 748px 559px 21px 2px 559px 748px
+span left: auto; direction: rtl; right: 4px -> 21px 4px 559px 746px 4px 559px 21px 4px 559px 746px
+span left: 1.3px -> 21px 748.703px 559px 1.3px 1.3px 559px 21px 748.703px 559px 1.3px
+span right: -7px -> 21px -7px 559px 757px 757px 559px 21px -7px 559px 757px
+span zoom: 2; left: 10%; top: 3px -> 3px 310px 277px 40px 40px 277px 3px 310px 277px 40px
+— fixed
+div nada -> 21px 729px 559px 21px 21px 559px 21px 729px 559px 21px
+div left: 10px -> 21px 740px 559px 10px 10px 559px 21px 740px 559px 10px
+div right: 10px -> 21px 10px 559px 740px 740px 559px 21px 10px 559px 740px
+div left: 10px; right: 30px -> 21px 30px 559px 10px 10px 559px 21px 30px 559px 10px
+div left: 10%; right: 20% -> 21px 160px 559px 80px 80px 559px 21px 160px 559px 80px
+div top: 5px -> 5px 729px 575px 21px 21px 575px 5px 729px 575px 21px
+div bottom: 5px; top: 1px -> 1px 729px 5px 21px 21px 5px 1px 729px 5px 21px
+div bottom: 5%; top: 1% -> 6px 729px 30px 21px 21px 30px 6px 729px 30px 21px
+div left: 10% -> 21px 670px 559px 80px 80px 559px 21px 670px 559px 80px
+div right: 10% -> 21px 80px 559px 670px 670px 559px 21px 80px 559px 670px
+div top: 10% -> 60px 729px 520px 21px 21px 520px 60px 729px 520px 21px
+div bottom: 10% -> 520px 729px 60px 21px 21px 60px 520px 729px 60px 21px
+div left: calc(10% + 3px) -> 21px 667px 559px 83px 83px 559px 21px 667px 559px 83px
+div right: calc(10% + 3px) -> 21px 83px 559px 667px 667px 559px 21px 83px 559px 667px
+div left: 1em; font-size: 20px -> 21px 730px 559px 20px 20px 559px 21px 730px 559px 20px
+div inset: auto 2px auto auto -> 21px 2px 559px 748px 748px 559px 21px 2px 559px 748px
+div left: auto; direction: rtl; right: 4px -> 21px 4px 559px 746px 4px 559px 21px 4px 559px 746px
+div left: 1.3px -> 21px 748.703px 559px 1.3px 1.3px 559px 21px 748.703px 559px 1.3px
+div right: -7px -> 21px -7px 559px 757px 757px 559px 21px -7px 559px 757px
+div zoom: 2; left: 10%; top: 3px -> 3px 310px 277px 40px 40px 277px 3px 310px 277px 40px
+span nada -> 21px 729px 559px 21px 21px 559px 21px 729px 559px 21px
+span left: 10px -> 21px 740px 559px 10px 10px 559px 21px 740px 559px 10px
+span right: 10px -> 21px 10px 559px 740px 740px 559px 21px 10px 559px 740px
+span left: 10px; right: 30px -> 21px 30px 559px 10px 10px 559px 21px 30px 559px 10px
+span left: 10%; right: 20% -> 21px 160px 559px 80px 80px 559px 21px 160px 559px 80px
+span top: 5px -> 5px 729px 575px 21px 21px 575px 5px 729px 575px 21px
+span bottom: 5px; top: 1px -> 1px 729px 5px 21px 21px 5px 1px 729px 5px 21px
+span bottom: 5%; top: 1% -> 6px 729px 30px 21px 21px 30px 6px 729px 30px 21px
+span left: 10% -> 21px 670px 559px 80px 80px 559px 21px 670px 559px 80px
+span right: 10% -> 21px 80px 559px 670px 670px 559px 21px 80px 559px 670px
+span top: 10% -> 60px 729px 520px 21px 21px 520px 60px 729px 520px 21px
+span bottom: 10% -> 520px 729px 60px 21px 21px 60px 520px 729px 60px 21px
+span left: calc(10% + 3px) -> 21px 667px 559px 83px 83px 559px 21px 667px 559px 83px
+span right: calc(10% + 3px) -> 21px 83px 559px 667px 667px 559px 21px 83px 559px 667px
+span left: 1em; font-size: 20px -> 21px 730px 559px 20px 20px 559px 21px 730px 559px 20px
+span inset: auto 2px auto auto -> 21px 2px 559px 748px 748px 559px 21px 2px 559px 748px
+span left: auto; direction: rtl; right: 4px -> 21px 4px 559px 746px 4px 559px 21px 4px 559px 746px
+span left: 1.3px -> 21px 748.703px 559px 1.3px 1.3px 559px 21px 748.703px 559px 1.3px
+span right: -7px -> 21px -7px 559px 757px 757px 559px 21px -7px 559px 757px
+span zoom: 2; left: 10%; top: 3px -> 3px 310px 277px 40px 40px 277px 3px 310px 277px 40px
+— en un contenedor de derecha a izquierda
+left: 10%; right: 20% -> 0px 80px 0px 40px 80px 0px 0px 80px 0px 40px
+left: 10% -> 0px -40px 0px 40px -40px 0px 0px -40px 0px 40px
+right: 10% -> 0px 40px 0px -40px 40px 0px 0px 40px 0px -40px
+— sin caja
+none nada -> auto auto auto auto auto auto auto
+none left: 10% -> auto auto auto 10% 10% auto auto auto auto 10%
+none right: 10px -> auto 10px auto auto auto auto auto 10px auto auto
+contents nada -> auto auto auto auto auto auto auto
+contents left: 10% -> auto auto auto 10% 10% auto auto auto auto 10%
+contents right: 10px -> auto 10px auto auto auto auto auto 10px auto auto
+— en un contenedor sin alto
+div top: 10% -> 0px 0px 0px 0px 0px 0px 0px
+div bottom: 10% -> 0px 0px 0px 0px 0px 0px 0px
+div bottom: calc(10% + 2px) -> 0px 0px 0px 0px 0px 0px 0px
+div left: 50% -> 0px -200px 0px 200px 200px 0px 0px -200px 0px 200px
+span top: 10% -> 0px 0px 0px 0px 0px 0px 0px
+span bottom: 10% -> 0px 0px 0px 0px 0px 0px 0px
+span bottom: calc(10% + 2px) -> 0px 0px 0px 0px 0px 0px 0px
+span left: 50% -> 0px -200px 0px 200px 200px 0px 0px -200px 0px 200px

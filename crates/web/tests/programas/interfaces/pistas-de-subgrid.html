@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Las pistas de una rejilla que usa las de otra</title><script src="../registro.js"></script>
+<style>body{width:500px;margin:0;font:16px/20px Arial} .g{display:grid;width:300px;grid-template:[x] 20px [y] 30px / [a] 50px [b] 60px [c] 70px [d]} .s{display:grid;grid-area:1/1/-1/-1;grid-template-columns:subgrid}</style>
+<div class=g><div class=s></div></div>
+<div class=g><div class=s style="grid-template-rows:subgrid"><i>a</i></div></div>
+<div class=g><div class=s style="grid-template-columns:10px 1fr;grid-template-rows:subgrid [p] [] [q r]"><i>a</i></div></div>
+<div class=g><div class=s style="grid-template-columns:subgrid [p] [q r]"><i>a</i><i>b</i></div></div>
+<div class=g><div class=s style="grid-template-columns:subgrid [p] [q] [r] [s] [t] [u]"></div></div>
+<div class=g><div class=s style="grid-template-columns:subgrid repeat(auto-fill,[p])"></div></div>
+<div class=g><div class=s style="grid-template-columns:subgrid [p] repeat(auto-fill,[q] [r]) [s]"></div></div>
+<div class=g><div class=s style="grid-template-columns:subgrid repeat(2,[q r])"></div></div>
+<div class=g><div class=s style="grid-column:2;grid-template-areas:'uno dos'"><i>a</i></div></div>
+<div class=g><div class=s style="grid-area:auto;grid-template-rows:subgrid"></div></div>
+<div class=g><div class=s style="direction:rtl;grid-template-columns:subgrid [p] [q]"></div></div>
+<div class=g><div class=s style="writing-mode:vertical-rl"><i></i></div></div>
+<div class=g><div class=s style="contain:layout"><i>a</i></div></div>
+<div class=g><div class=s style="position:absolute"><i>a</i></div></div>
+<div class=g><div class=s style="display:none"></div></div>
+<div class=g><div class=s style="display:block"></div></div>
+<div class=s><i>a</i></div>
+<script>
+const see = (e, ...what) => { const c = getComputedStyle(e); log(...what, c.gridTemplateColumns, '/', c.gridTemplateRows); };
+document.querySelectorAll('.s').forEach((e, i) => see(e, i));
+// Lo de fuera y lo de dentro dependen uno de otro: al cambiar cualquiera de los dos se vuelve a repartir todo.
+const outer = document.querySelector('.g'), inner = outer.firstChild;
+outer.style.gridTemplateColumns = 'auto auto'; outer.style.justifyContent = 'start';
+inner.innerHTML = '<canvas width=40 height=10></canvas><canvas width=20 height=10></canvas>';
+see(outer, 'fuera'); see(inner, 'dentro');
+inner.firstChild.width = 90; see(outer, 'más ancho');
+inner.style.padding = '0 7px'; see(outer, 'con relleno');
+outer.style.gridTemplateColumns = '30px 40px 50px'; see(inner, 'tres');
+log(inner.children[1].getBoundingClientRect().x);
+outer.style.display = 'block'; see(inner, 'sin rejilla fuera');
+outer.style.display = ''; inner.style.contain = 'layout'; see(inner, 'aparte');
+inner.style.contain = ''; see(inner, 'otra vez'); log(inner.style.gridTemplateColumns, CSS.supports('grid-template-rows', 'subgrid'));
+</script>

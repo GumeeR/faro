@@ -1,0 +1,80 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const marco = async () => {
+  const f = document.createElement('iframe');
+  f.srcdoc = '<div id=d><p>uno</p><p onclick="this.pulsado = true">dos</p></div>';
+  await new Promise((ok) => { f.onload = ok; document.body.append(f); });
+  const d = f.contentDocument;
+  d.marca = 'documento del marco';
+  d.body.marca = 'cuerpo';
+  const p = d.querySelector('p');
+  p.parentNode.marca = 'div';
+  p.marca = 'p';
+  p.addEventListener('ping', function () { log('ping', this.marca); });
+  return p;
+};
+const quitarMarco = () => document.querySelector('iframe').remove();
+const ver3 = (p) => log(p.marca, p.parentNode?.marca, p.ownerDocument.marca, p.ownerDocument === document, p.isConnected);
+
+prueba('un nodo del marco, quitado de su página', async () => {
+  const p = await (async () => {
+    const p = await marco();
+    p.parentNode.remove();
+    return p;
+  })();
+  await pausa();
+  ver3(p);
+  log(p.ownerDocument.body.marca, p.parentNode.parentNode);
+  p.nextSibling.click();
+  log(p.nextSibling.pulsado);
+  p.dispatchEvent(new Event('ping'));
+  quitarMarco();
+});
+
+prueba('un nodo adoptado desde el marco', async () => {
+  const p = await (async () => {
+    const p = await marco();
+    return document.adoptNode(p.parentNode).firstChild;
+  })();
+  quitarMarco();
+  await pausa();
+  ver3(p);
+  p.nextSibling.click();
+  log(p.nextSibling.pulsado);
+  p.dispatchEvent(new Event('ping'));
+});
+
+prueba('se quita el marco y queda un nodo', async () => {
+  const p = await marco();
+  quitarMarco();
+  await pausa();
+  ver3(p);
+  log(p.ownerDocument.defaultView, p.ownerDocument.body.marca, p.nextSibling.textContent);
+});
+
+prueba('se quita el marco y queda su documento', async () => {
+  const d = await (async () => (await marco()).ownerDocument)();
+  quitarMarco();
+  await pausa();
+  log(d.marca, d.defaultView, d.body.marca, d.querySelector('p').marca);
+});
+
+prueba('un nodo de la página metido en el marco', async () => {
+  const b = await (async () => {
+    const p = await marco();
+    const e = document.createElement('section');
+    e.marca = 'viajero';
+    const h = e.appendChild(document.createElement('b'));
+    p.ownerDocument.body.append(e);
+    return h;
+  })();
+  await pausa();
+  log(b.parentNode.marca, b.ownerDocument.marca);
+  quitarMarco();
+  await pausa();
+  log(b.parentNode.marca, b.ownerDocument.marca);
+});
+</script>

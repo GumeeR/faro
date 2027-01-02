@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- avisa -->
+<meta charset="utf-8"><title>document.write y document.open según quién los llame</title><script src="../registro.js"></script>
+<body>
+<script>
+const dicho = {}, hechos = Object.fromEntries(Object.entries({
+  'w.js': `(() => { const s = document.currentScript, n = s?.dataset.n ?? 'modulo'; const antes = document.documentElement?.outerHTML.length; let e = ''; try { document.write('<b id="w' + n + '">x</b>'); } catch (x) { e = x.name + ':' + x.message; }
+ top.di(window.caso, window.caso + ' ' + n + ': ' + (document.getElementById('w' + n) ? 'escrito' : 'nada') + ' ' + e + ' ' + document.readyState + ' ' + !!document.getElementById('fin0')); })();`,
+  'w.mjs': `(() => { const s = document.currentScript, n = s?.dataset.n ?? 'modulo'; const antes = document.documentElement?.outerHTML.length; let e = ''; try { document.write('<b id="w' + n + '">x</b>'); } catch (x) { e = x.name + ':' + x.message; }
+ top.di(window.caso, window.caso + ' ' + n + ': ' + (document.getElementById('w' + n) ? 'escrito' : 'nada') + ' ' + e + ' ' + document.readyState + ' ' + !!document.getElementById('fin0')); })();`,
+  'nada.js': ``,
+  'open.js': `(() => { const n = document.currentScript.dataset.n; let e = ''; try { document.open(); } catch (x) { e = x.name; } top.di(window.caso, window.caso + ' ' + n + ': ' + !!document.getElementById('fin0') + ' ' + e + ' ' + document.readyState); })();`,
+  'close.js': `document.close(); top.di(window.caso, "closedefer")`
+}).map(([n, t]) => [n, URL.createObjectURL(new Blob([t], { type: 'text/javascript' }))]));
+window.di = (caso, texto) => { (dicho[caso] ??= []).push(texto); };
+const casos = {
+ bloquea: `<p id=fin0>a</p><script data-n=src src="${hechos['w.js']}"><\/script><p>z`,
+ dentro: `<p id=fin0>a</p><script data-n=dentro>document.write("<b id=wd>x</b>"); top.di(window.caso, "dentro: " + !!document.getElementById("wd"))<\/script><p>z`,
+ defer: `<p id=fin0>a</p><script defer data-n=defer src="${hechos['w.js']}"><\/script><p>z`,
+ async: `<p id=fin0>a</p><script async data-n=async src="${hechos['w.js']}"><\/script><p>z`,
+ modulo: `<p id=fin0>a</p><script type=module src="${hechos['w.mjs']}"><\/script><p>z`,
+ modulodentro: `<p id=fin0>a</p><script type=module>document.write("<b id=wm>x</b>"); top.di(window.caso, "modulodentro: " + !!document.getElementById("wm") + !!document.getElementById("fin0"))<\/script><p>z`,
+ creado: `<p id=fin0>a</p><script>{const s = document.createElement("script"); s.dataset.n = "creado"; s.src = "${hechos['w.js']}"; s.onload = () => top.di(window.caso, "creado load: " + !!document.getElementById("fin0")); document.body.append(s);}<\/script><p>z`,
+ creadotarde: `<p id=fin0>a</p><script>onload = () => setTimeout(() => {const s = document.createElement("script"); s.textContent = "document.write('<b id=wc>x</b>'); top.di(window.caso, 'creadotarde: ' + !!document.getElementById('wc') + !!document.getElementById('fin0'))"; document.body.append(s);}, 5)<\/script><p id=fin1>z`,
+ domcontent: `<p id=fin0>a</p><script>document.addEventListener("DOMContentLoaded", () => { document.write("<b id=wt>x</b>"); top.di(window.caso, "domcontent: " + !!document.getElementById("wt") + !!document.getElementById("fin0")); })<\/script><p>z`,
+ load: `<p id=fin0>a</p><script>addEventListener("load", () => { document.write("<b id=wt>x</b>"); top.di(window.caso, "load: " + !!document.getElementById("wt") + !!document.getElementById("fin0")); })<\/script><p>z`,
+ onloadguion: `<p id=fin0>a</p><script>function f() { document.write("<b id=wt>x</b>"); top.di(window.caso, "onloadguion: " + !!document.getElementById("wt") + !!document.getElementById("fin0")); }<\/script><script src="${hechos['nada.js']}" onload="f()"><\/script><p>z`,
+ onloadasync: `<p id=fin0>a</p><script>function f() { document.write("<b id=wt>x</b>"); top.di(window.caso, "onloadasync: " + !!document.getElementById("wt") + !!document.getElementById("fin0")); }<\/script><script async src="${hechos['nada.js']}" onload="f()"><\/script><p>z`,
+ promesa: `<p id=fin0>a</p><script>Promise.resolve().then(() => { document.write("<b id=wt>x</b>"); top.di(window.caso, "promesa: " + !!document.getElementById("wt") + !!document.getElementById("fin0")); })<\/script><p>z`,
+ opensrc: `<p id=fin0>a</p><script data-n=opensrc src="${hechos['open.js']}"><\/script><p>z`,
+ opendefer: `<p id=fin0>a</p><script defer data-n=opendefer src="${hechos['open.js']}"><\/script><p>z`,
+ openasync: `<p id=fin0>a</p><script async data-n=openasync src="${hechos['open.js']}"><\/script><p>z`,
+ abierto: `<p id=fin0>a</p><script>onload = () => setTimeout(() => { document.open(); document.write("<p id=b1>"); const s = document.createElement("script"); s.dataset.n = "abierto"; s.src = "${hechos['w.js']}"; document.body.append(s); s.onload = () => { document.write("<b id=b2>y</b>"); top.di(window.caso, "abierto load: " + !!document.getElementById("b1") + !!document.getElementById("b2")); document.close(); }; }, 5)<\/script>`,
+};
+const marcos = {};
+prueba('todos a la vez', async () => {
+  if (document.readyState !== 'complete') await new Promise((ok) => addEventListener('load', () => setTimeout(ok)));
+  for (const n in casos) {
+    const f = marcos[n] = document.createElement('iframe');
+    f.srcdoc = `<script>window.caso = '${n}'; window.onerror = (m) => top.di('${n}', 'error ' + m)<\/script>` + casos[n];
+    document.body.append(f);
+  }
+  await new Promise((ok) => setTimeout(ok, 1500));
+});
+for (const n in casos) prueba(n, () => {
+  const d = marcos[n].contentDocument, html = d.documentElement?.outerHTML.replace(/<script.*?<\/script>/g, 'S').replace(/\n/g, '');
+  log(dicho[n].join(' | '), html, d.readyState);
+});
+</script>

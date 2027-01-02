@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Lo que dice un IntersectionObserver de cosas que tapan otras</title><script src="../registro.js"></script>
+<style>body{margin:0}iframe{border:0;display:block}.c{position:absolute;width:100px;height:100px}.g{width:100px;height:100px}</style><body><div id=sitio></div><script>
+const r4 = (r) => r ? [r.x, r.y, r.width, r.height].map((n) => +n.toFixed(2)).join(',') : 'nada';
+const mira = (w, cuales, o) => new Promise((ok) => { const io = new w.IntersectionObserver((l) => { io.disconnect(); ok(l.map((e) => `${e.target.id} ${e.isIntersecting} ${e.intersectionRatio.toFixed(2)} ${r4(e.intersectionRect)} de ${r4(e.boundingClientRect)}, raíz ${r4(e.rootBounds)}`).join('\n  ')); }, o); for (const x of cuales) io.observe(x); });
+const pon = (html) => { sitio.innerHTML = html; return [...sitio.querySelectorAll('[id]')]; }, espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const marco = async (dentro, estilo = '', mas = '') => { const m = sitio.querySelector('iframe') ?? sitio.appendChild(document.createElement('iframe')); m.style = estilo; await new Promise((ok) => { m.onload = ok; m.srcdoc = `<!DOCTYPE html><style>body{margin:0}</style>${dentro}`; }); return m; };
+prueba('lo que recorta', async () => {
+  const caso = async (nombre, html) => { const todo = pon(html); log(nombre + ':', await mira(window, todo.filter((e) => e.id !== 'no'))); };
+  await caso('lo de fuera de su sitio', '<div style="position:relative;height:300px"><div style="overflow:hidden;width:100px;height:100px"><div id=absoluta class=c style="left:10px;top:200px;width:50px;height:50px"></div><div id=fija style="position:fixed;left:150px;top:10px;width:50px;height:50px"></div><div id=larga style="width:400px;height:20px"></div><div id=baja style="margin-top:200px;height:10px"></div></div></div>');
+  await caso('su propia forma', '<div id=forma class=c style="clip-path:inset(0 0 60px 0)"></div><div id=antigua class=c style="left:110px;clip:rect(0,40px,100px,0)"></div>');
+  await caso('la forma de otra', '<div style="clip-path:inset(0 0 10px 0);width:60px;height:20px"><div style="height:20px" id=x></div></div>');
+  await caso('un solo eje', '<div class=c style="overflow-x:clip;width:40px;height:40px"><div class=g id=x></div></div>');
+  await caso('con borde', '<div class=c style="border:10px solid;overflow:hidden;width:40px;height:40px"><div class=g id=x></div></div>');
+  await caso('con margen', '<div class=c style="overflow:clip;overflow-clip-margin:15px;width:40px;height:40px"><div class=g id=x></div></div>');
+  await caso('redonda', '<div class=c style="overflow:hidden;border-radius:50%;width:40px;height:40px"><div style="width:10px;height:10px" id=x></div></div>');
+  await caso('contain', '<div class=c style="contain:paint;width:40px;height:40px"><div class=g id=x></div></div>');
+  await caso('agrandada', '<div class=c style="top:10px;transform:scale(2);transform-origin:0 0;overflow:hidden;width:20px;height:20px"><div style="width:30px;height:30px" id=x></div></div>');
+  await caso('en una línea', '<div style="overflow:hidden;width:60px;height:30px;font:20px monospace"><span>a<span id=x style="display:inline-block;width:200px;height:10px"></span></span></div>');
+  await caso('un dibujo', '<svg style="display:block;overflow:hidden" width=50 height=50><rect id=x x=25 y=0 width=50 height=50 /></svg>');
+  await caso('lo que no se ve', '<div id=transparente class=c style="opacity:0"></div><div id=oculta class=c style="visibility:hidden"></div><div id=vacía class=c style="left:350px;width:0;height:0"></div><div id=pegada class=c style="top:-100px"></div><div id=ninguna style="display:none"></div><div style="height:0;width:50px;overflow:hidden"><div id=plegada style="height:20px"></div></div>');
+  await caso('en un desplegable', '<details id=no><summary id=no>a</summary><div id=x style="height:20px">b</div></details>');
+});
+prueba('en una sombra', async () => {
+  const [no] = pon('<div style="overflow:hidden;width:60px;height:60px" id=no></div>'), s = no.attachShadow({ mode: 'open' });
+  s.innerHTML = '<div id=x style="width:120px;height:30px"></div><div id=y style="margin-top:100px;height:10px"></div>';
+  log(await mira(window, [s.getElementById('x'), s.getElementById('y')]));
+});
+prueba('raíces', async () => {
+  let [caja, x] = pon('<div class=c style="overflow:auto;border:5px solid" id=caja><div style="height:80px"></div><div id=x style="width:50px;height:50px"></div><div style="height:400px"></div></div>');
+  log('con barra:', await mira(window, [x], { root: caja })); log('con margen:', await mira(window, [x], { root: caja, rootMargin: '10px' })); log('con margen relativo:', await mira(window, [x], { root: caja, rootMargin: '-10% 20%' }));
+  caja.scrollTop = 30; log('desplazada:', await mira(window, [x], { root: caja })); log('ella misma:', await mira(window, [caja], { root: caja }));
+  const [fuera, escapada, quieta] = pon('<div id=no style="overflow:hidden;height:20px"><div class=c style="top:420px;width:20px;height:20px" id=escapada></div><div id=quieta style="height:10px"></div></div>');
+  log('lo que se escapa:', await mira(window, [escapada, quieta], { root: fuera })); log('desde el documento:', await mira(window, [escapada], { root: document }));
+  log('desde <html>:', await mira(window, [escapada, quieta], { root: document.documentElement })); log('desde <body>:', await mira(window, [escapada, quieta], { root: document.body }));
+  const [lisa, dentro] = pon('<div id=lisa style="border:5px solid;width:50px;height:50px"><div id=dentro style="width:80px;height:80px"></div></div>'); log('sin recortar:', await mira(window, [dentro], { root: lisa }));
+});
+prueba('en un marco', async () => {
+  const X = "<div style='height:20px'></div><div id=x style='height:30px;width:200px'></div><div style='height:100px'></div><div id=y style='height:30px;width:20px'></div>";
+  pon('<div id=no style="overflow:auto;width:200px;height:100px;border:3px solid"><div style="height:60px"></div><iframe></iframe><div style="height:600px"></div></div>');
+  const caja = sitio.firstChild, m = await marco(X, 'border:5px solid;padding:2px;width:100px;height:80px'), w = m.contentWindow, x = w.document.getElementById('x'), y = w.document.getElementById('y');
+  log('a medias:', await mira(w, [x, y])); log('desde su documento:', await mira(w, [x, y], { root: w.document })); log('con margen:', await mira(w, [x], { rootMargin: '30px' })); log('mirado desde fuera:', await mira(window, [x])); log('con una raíz de fuera:', await mira(window, [x], { root: caja }));
+  const visto = [], io = new w.IntersectionObserver((l) => l.forEach((e) => visto.push(e.isIntersecting))); io.observe(x);
+  await espera(150); caja.scrollTop = 200; await espera(150); caja.scrollTop = 40; await espera(150); caja.scrollTop = 300; await espera(150); io.disconnect(); log('avisos al mover lo de fuera:', visto.join());
+  sitio.textContent = ''; let n = await marco("<div id=x style='height:30px;width:200px'></div>", 'width:100px;height:50px;transform:scale(2);transform-origin:0 0'); log('agrandado:', await mira(n.contentWindow, [n.contentDocument.getElementById('x')]));
+  n = await marco("<div id=x style='height:30px;width:200px'></div>", 'width:100px;height:50px;margin-top:2000px'); log('debajo de la ventana:', await mira(n.contentWindow, [n.contentDocument.getElementById('x')]));
+});
+prueba('en uno de otro origen', async () => {
+  sitio.innerHTML = '<iframe sandbox="allow-scripts"></iframe>'; const dicho = {}; onmessage = ({ data: [n, t] }) => { dicho[n] = t; };
+  await marco(`<div id=x style='height:30px;width:200px'></div><script>const r4 = ${r4}; for (const [n, o] of [['suelto', {}], ['documento', { root: document }], ['margen', { rootMargin: '50px' }]]) new IntersectionObserver(([e]) => parent.postMessage([n, \`\${e.isIntersecting} \${e.intersectionRatio.toFixed(2)} \${r4(e.intersectionRect)} de \${r4(e.boundingClientRect)}, raíz \${r4(e.rootBounds)}\`], '*'), o).observe(x);<\/script>`, 'width:100px;height:50px');
+  await espera(300); for (const n of ['suelto', 'documento', 'margen']) log(n + ':', dicho[n]);
+});
+</script>

@@ -104,7 +104,7 @@ pub(crate) fn load(text: &str, fonts: &FontContext, depth: u32) -> Option<Vector
     let find = |href: &str| {
         let url = Url::parse(href).ok().filter(|u| u.scheme() == "data")?;
         let answer = read_local(&url).ok()?;
-        Loaded::decode(&answer, fonts, depth + 1)?.still()
+        Loaded::open(answer, fonts, depth + 1)?.still()
     };
     let mut source = VectorSource { document: &document, styles: &mut styles, host: &host, fonts, find: &find };
     let drawing = faro_svg::compile(&document, svg, size, &mut source)?.stretching();
@@ -120,8 +120,8 @@ fn natural(document: &Document, svg: NodeId, style: &ComputedStyle) -> NaturalSi
     let (width, height) = (px(style.width()), px(style.height()));
     let view = document.attr(svg, &names::VIEW_BOX).and_then(view_size);
     let ratio = match (width, height) {
-        (Some(w), Some(h)) if h > 0.0 => Some(w / h),
-        _ => view.map(|v| v.width / v.height),
+        (Some(w), Some(h)) if h > 0.0 => Some(Size::new(w, h)),
+        _ => view,
     };
     NaturalSize { width, height, ratio }
 }

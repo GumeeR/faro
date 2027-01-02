@@ -158,6 +158,10 @@ impl Node for EnvInner {
 
     // Basta con los valores: una cadena de ámbitos solo se puede cerrar en círculo pasando por alguno. Dos módulos que se
     // importan entre sí son la excepción.
+    fn touch(&self) -> bool {
+        self.slots.try_borrow().is_ok_and(|slots| matches!(slots.first(), Some(Value::Object(_))))
+    }
+
     fn clear(&self) {
         let slots = self.slots.take();
         let imports = match self.extra.as_deref() {

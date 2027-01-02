@@ -1,0 +1,11 @@
+— querySelectorAll tras innerHTML vacío
+3
+<p.a> <p class="a" data-n="1" onclick="log('clic', this.dataset.n)">uno <b>negrita</b></p> null false
+clic 1
+<p.a> <p class="a" data-n="2" onclick="log('clic', this.dataset.n)">dos</p> null false
+clic 2
+<p.a> <p class="a" data-n="3"><i><u>fondo</u></i></p> null false
+true true fondo
+— la lista de toda la página
+3 NodeList [<em>, <em>, <s>]
+x y true y

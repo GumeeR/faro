@@ -41,7 +41,7 @@ const begin = (own, isWrite, work) => new Promise((ok, no) => {
 });
 const use = async (isWrite, work) => begin(await connect(), isWrite, work);
 
-const prefix = (id) => faro.numberKey(id), keyOf = (id, url) => prefix(id) + faro.textKey(url.split('#')[0]);
+const prefix = (id) => faro.numberKey(id), keyOf = (id, url) => prefix(id) + faro.textKey(faro.bareUrl(url));
 const rows = (t, store, low, high, flags = 4, after = null, most = 256) => checked(faro.databaseRows(t.id, t.stores[store], 0, low, high, false, false, flags, after?.[0], after?.[0], 0, most));
 /** Todos los registros de un trozo, como `[clave, clave, lista]`. */
 const all = (t, store, low, high) => {
@@ -60,15 +60,15 @@ const idOf = (t, name) => { const [, , list] = rows(t, 0, faro.textKey(name), fa
 
 // ---------------------------------------------------------------------- qué respuesta es para quién
 
-const toRequest = (input) => (input instanceof Request ? input : new Request(input));
+const toRequest = (input) => (faro.peek(input, 'Request') ? input : new Request(input));
 const options = (o) => { o = isObject(o) ? o : {}; return { ignoreSearch: !!o.ignoreSearch, ignoreMethod: !!o.ignoreMethod, ignoreVary: !!o.ignoreVary }; };
-const bare = (url) => url.split('#')[0].split('?')[0];
+const bare = (url) => faro.bareUrl(url).split('?')[0];
 const pairs = (list) => { const out = []; for (let i = 0; i < list.length; i += 2) out.push([list[i], list[i + 1]]); return out; };
 // Cada respuesta es una lista: orden, dirección, tipo, estado, texto, dirección final, si hubo redirección, si tiene cuerpo, cuántas cabeceras tiene la
 // petición, y las dos listas de cabeceras.
 const read = (key, [order, url, type, status, statusText, finalUrl, redirected, hasBody, count, ...rest]) => ({ key, order, url, type, status, statusText, finalUrl, redirected, hasBody, asked: pairs(rest.slice(0, count)), headers: pairs(rest.slice(count)) });
 const varies = (e, request) => {
-  const vary = e.headers.find(([name]) => name === 'vary')?.[1] ?? '', asked = new Headers(e.asked);
+  const vary = e.headers.find(([name]) => name === 'vary')?.[1] ?? '', asked = faro.headersOf(e.asked);
   return vary.split(',').map((name) => name.trim()).some((name) => name && asked.get(name) !== request.headers.get(name));
 };
 /** Las que valen para una petición, en el orden en que se guardaron. */
@@ -79,10 +79,10 @@ const find = (t, id, request, o) => {
   else if (o.ignoreSearch) { const low = prefix(id) + faro.textKey(bare(request.url)).slice(0, -1); found = all(t, 1, low, low + '\xff'); } else found = all(t, 1, keyOf(id, request.url), keyOf(id, request.url));
   return found.map(([key, , list]) => read(key, list)).filter((e) => !request || ((!o.ignoreSearch || bare(e.url) === bare(request.url)) && (o.ignoreVary || !varies(e, request)))).sort((a, b) => a.order - b.order);
 };
-const respond = (t, e) => faro.newResponse({ status: e.status, statusText: e.statusText, headers: new Headers(e.headers), url: e.finalUrl, type: e.type, redirected: e.redirected }, e.hasBody ? rows(t, 2, e.key, e.key)[2][0] : null);
+const respond = (t, e) => faro.newResponse({ status: e.status, statusText: e.statusText, headers: faro.headersOf(e.headers), url: e.finalUrl, type: e.type, redirected: e.redirected }, e.hasBody ? rows(t, 2, e.key, e.key)[2][0] : null);
 /** Lo que hay que guardar de una respuesta. Sus octetos se gastan. */
 const prepare = async (request, response) => {
-  const [parts] = faro.partsOf(response), bytes = await faro.takeBody(response), asked = [...request.headers].flat();
+  const parts = faro.peek(response, 'Response'), bytes = await faro.takeBody(response), asked = [...request.headers].flat();
   return [request.url, (order) => [order, request.url, parts.type, parts.status, parts.statusText, parts.url, parts.redirected, bytes !== null, asked.length, ...asked, ...[...parts.headers].flat()], bytes];
 };
 const store = (t, id, entries) => {
@@ -125,13 +125,13 @@ class Cache {
         return prepare(request, response);
       }));
     } catch (e) { stop.abort(); throw e; }
-    if (new Set(entries.map(([url]) => url.split('#')[0])).size < entries.length) fail('InvalidStateError', `${what}duplicate requests`);
+    if (new Set(entries.map(([url]) => faro.bareUrl(url))).size < entries.length) fail('InvalidStateError', `${what}duplicate requests`);
     await use(true, (t) => store(t, id, entries));
   }
   async put(request, response) {
     const what = need(arguments, 2, 'put', 'Cache'), id = this.#id;
     request = toRequest(request);
-    if (!(response instanceof Response)) throw new TypeError(`${what}parameter 2 is not of type 'Response'.`);
+    if (!faro.peek(response, 'Response')) throw new TypeError(`${what}parameter 2 is not of type 'Response'.`);
     checkRequest(request, what);
     checkResponse(response, what);
     const entry = await prepare(request, response);

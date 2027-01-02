@@ -1,0 +1,17 @@
+— un nodo del marco, quitado de su página
+p div documento del marco false false
+cuerpo null
+true
+ping p
+— un nodo adoptado desde el marco
+p div undefined true false
+true
+ping p
+— se quita el marco y queda un nodo
+p div documento del marco false true
+null cuerpo dos
+— se quita el marco y queda su documento
+documento del marco null cuerpo p
+— un nodo de la página metido en el marco
+viajero documento del marco
+viajero documento del marco

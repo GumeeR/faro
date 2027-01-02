@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use faro_base::{Affine, Lu, Point, Rect, Sides, Size};
 use faro_gfx::{Filter, Projection};
-use faro_layout::BoxId;
+use faro_layout::{BoxId, on_pixel};
 
 use crate::depth::{Cut, Piece};
 use crate::list::{
@@ -16,7 +16,8 @@ use crate::list::{
 use crate::moves::Moving;
 use crate::roll::{Roll, Scroller};
 use crate::sheet::{
-    Area, Pegged, Poses, Sheet, Space, Step, Stick, Tilt, Track, from_pixel, looked_at, pixel, seen_through, shared,
+    Area, Follow, Pegged, Poses, Sheet, Space, Step, Stick, Tilt, Track, from_pixel, looked_at, pixel, seen_through,
+    shared,
 };
 
 /// Cada cuánto se cambia lo que se resta a las coordenadas de lo que hay en una caja con barra, más o menos, en píxeles de CSS. Con números de este tamaño
@@ -129,6 +130,7 @@ impl Builder {
             tracks: Vec::new(),
             pegs: Vec::new(),
             sticks: Vec::new(),
+            follows: Vec::new(),
             tilts: Vec::new(),
             moves: Vec::new(),
             refused: Vec::new(),
@@ -214,7 +216,7 @@ impl Builder {
             mover: if matches!(step, Step::Move(_)) { id } else { self.sheet.mover(parent) },
         };
         let stick = match step {
-            Step::Still(_) | Step::Lens(_) => around.stick,
+            Step::Still(_) | Step::Lens(_) | Step::Follow(_) => around.stick,
             // Lo que se pega dentro de algo que se mueve solo cuenta desde ahí.
             Step::Scroll(_) => None,
             Step::Move(_) => around.stick,
@@ -332,6 +334,47 @@ impl Builder {
         self.poses.add_stick(&stick);
         self.sheet.sticks.push(stick);
         self.add_space(parent, Step::Stick(self.sheet.sticks.len() as u32 - 1), around.play + own, around.area)
+    }
+
+    /// Lo que lleva una caja anclada, que está en `parent` y se mueve con su ancla: sus coordenadas, y lo que hay que sumar a su sitio para pasarlo a ellas.
+    /// A su ancla la mueven esas cajas con barra y esas `sticky`, y a la caja no.
+    pub(crate) fn follow(
+        &mut self,
+        parent: SpaceId,
+        axes: [bool; 2],
+        scrollers: Vec<u32>,
+        pegs: Vec<u32>,
+    ) -> (SpaceId, Point<Lu>) {
+        let scale = self.sheet.scale;
+        let rest = self.poses.rest(&pegs);
+        let mut moved = self.poses.way(&pegs).0.sum(scale) - rest;
+        let around = self.now[parent.index()];
+        // Al desplazar, asoma lo mismo que de lo que rodea a su ancla. Con las `sticky`, al revés.
+        let mut own = Sides::default();
+        for (index, is_back) in
+            scrollers.iter().map(|i| (*i as usize, false)).chain(pegs.iter().map(|peg| (self.scroller_of(*peg), true)))
+        {
+            let content = self.sheet.tracks[index].content;
+            let outer = self.sheet.spaces[content.index()].parent;
+            let (all, outer) = (self.now[content.index()].play, self.now[outer.index()].play);
+            let [top, right, bottom, left] =
+                [all.top - outer.top, all.right - outer.right, all.bottom - outer.bottom, all.left - outer.left]
+                    .map(|side| side.max(0.0));
+            let side = Sides::new(top, right, bottom, left);
+            own = own + if is_back { Sides::new(bottom, left, top, right) } else { side };
+            if !is_back {
+                let offset = on_pixel(self.sheet.scrollers[index].offset, scale);
+                moved = moved + self.anchor(index) - offset;
+            }
+        }
+        let keep = |is_moved: bool, by: Lu| if is_moved { -by } else { Lu::ZERO };
+        let by = Point::new(keep(axes[0], moved.x), keep(axes[1], moved.y));
+        let follow = Follow { axes, scrollers, pegs, rest };
+        self.poses.add_follow(&follow, &self.sheet.tracks);
+        self.sheet.follows.push(follow);
+        let area = around.area.map(|area| area.outset(own));
+        let space = self.add_space(parent, Step::Follow(self.sheet.follows.len() as u32 - 1), around.play + own, area);
+        (space, by)
     }
 
     // ------------------------------------------------------------------------------------------ lo que se ve

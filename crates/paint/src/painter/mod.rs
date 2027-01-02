@@ -257,6 +257,7 @@ impl<'a> Painter<'a> {
     fn put(&mut self, id: BoxId, container: BoxId, outer: &Place, mut place: Place, shift: Point<Lu>) -> Option<Place> {
         place.at = place.at + shift;
         self.stick(id, container, &mut place);
+        self.moor(id, container, &mut place);
         let mut place = self.enter(id, container, outer, place)?;
         if let Some(clip) = self.tree.clip_rect(id) {
             self.clip_to(&mut place, clip);
@@ -312,7 +313,13 @@ impl<'a> Painter<'a> {
         let snapped = self.snap(self.stretched(area, place));
         if is_rounded && !grows {
             let radii = inner_radii(tree.corner_radii(id), b.border.map(Lu::to_f32));
-            return self.out.clip(place.clip, place.space, Shape::rounded(snapped, radii));
+            let clip = self.out.clip(place.clip, place.space, Shape::rounded(snapped, radii));
+            let view = b.view_box();
+            if view == b.padding_box() {
+                return clip;
+            }
+            // En un campo, las letras no llegan al relleno.
+            return self.out.clip(clip, place.space, Shape::Rect(self.snap(view.translate(place.at))));
         }
         let (x, width) = if clips_x { (snapped.x, snapped.width) } else { (-FAR, 2.0 * FAR) };
         let (y, height) = if clips_y { (snapped.y, snapped.height) } else { (-FAR, 2.0 * FAR) };
@@ -431,7 +438,7 @@ impl<'a> Painter<'a> {
             // Lo que se mueve en píxeles enteros se saca de la transformación. La fracción que queda solo se conserva si no se va a deformar.
             let ([x, y], rest) = self.corner(place.at);
             step = Matrix4::translate(x, y, 0.0).then_inner(own);
-            inner.at = if is_shift(own) { rest } else { Point::default() };
+            inner.at = if own.is_translation() { rest } else { Point::default() };
         }
         if let Some(perspective) = tree.perspective(container).filter(|_| has_depth) {
             let base = translation(outer.at).then_inner(&perspective).then_inner(&translation(-outer.at));
@@ -804,12 +811,6 @@ fn round(v: Lu) -> Lu {
 
 fn translation(by: Point<Lu>) -> Matrix4 {
     Matrix4::translate(by.x.to_f32().into(), by.y.to_f32().into(), 0.0)
-}
-
-/// Verdadero si una transformación solo desplaza.
-fn is_shift(m: &Matrix4) -> bool {
-    let flat = m.to_affine();
-    m.is_2d() && (flat.a, flat.b, flat.c, flat.d) == (1.0, 0.0, 0.0, 1.0)
 }
 
 /// Cómo se ve algo transformado en el plano de quien lo contiene.

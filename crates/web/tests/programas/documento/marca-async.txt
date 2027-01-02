@@ -1,0 +1,35 @@
+este: false,false,
+escrito: true,false,
+— la marca
+creado: true,false,
+analizado: false,false,
+analizado async: true,true,
+inner: false,false,
+inner async: true,true,false,false,
+clon creado: true,false,
+clon creado false: true,false,
+clon analizado: true,false,
+clon analizado async: true,true,
+importado: true,false,
+false: false,false,
+true: true,true,
+true false: false,false,
+atributo: true,true,|false,false,
+atributo falso: true,true,false
+quitar sin tener: true,false,
+toggle: false,false,
+ns: false,false,
+parser: true,false,
+parser xml: false,false,
+otro doc: true,false,
+fragmento: true,false,
+plantilla: false,false,|true,false,
+insertAdjacent: false,false,
+es: true,false,
+— el orden
+a,b,c,d
+[null, null]
+— los de un fragmento se ejecutan
+[]
+["fragmento"]
+["fragmento"]

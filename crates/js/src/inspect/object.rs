@@ -9,7 +9,7 @@ use crate::builtins::set::{self, SetData};
 use crate::describe::{constructor_name, function_name, function_source};
 use crate::function::Closure;
 use crate::key::PropertyKey;
-use crate::object::{self, ArgumentsMap, Flags, Namespace, Object, Property};
+use crate::object::{self, Flags, Namespace, Object, Property};
 use crate::vm::arith::{instance_of, ordinary_has_instance};
 use crate::{JsResult, PromiseState, Value};
 
@@ -348,7 +348,7 @@ impl Inspector<'_> {
                 }
             }
         } else if constructor == Some("Object") {
-            if object.is::<ArgumentsMap>() || object.class_name() == "Arguments" {
+            if object.class_name() == "Arguments" {
                 open = "[Arguments] {".to_owned();
             } else if !tag.is_empty() {
                 open = named("Object");

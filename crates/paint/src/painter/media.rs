@@ -27,6 +27,8 @@ pub enum MediaPart {
     Mute,
     /// Cuánto suena.
     Volume,
+    /// Entrar en la pantalla completa y salir.
+    Screen,
 }
 
 /// Dónde está cada parte, contando desde la esquina del contenido. Lo que no cabe no está.
@@ -37,10 +39,12 @@ struct Parts {
     timeline: Option<Rect>,
     mute: Option<Rect>,
     volume: Option<Rect>,
+    screen: Option<Rect>,
 }
 
 impl Parts {
-    fn new(size: Size) -> Parts {
+    /// Con `has_screen` lleva el botón de la pantalla completa.
+    fn new(size: Size, has_screen: bool) -> Parts {
         let height = HEIGHT.min(size.height);
         let bar = Rect::new(0.0, size.height - height, size.width, height);
         let part = |x: f32, width: f32| Rect::new(x, bar.y, width, height);
@@ -52,39 +56,43 @@ impl Parts {
                 part(right, width)
             })
         };
+        let screen = if has_screen { take(160.0, 34.0) } else { None };
         // Al disco de la raya le hace falta sitio a los lados.
         let volume = take(360.0, 72.0).map(|rect| Rect::new(rect.x + 8.0, rect.y, 56.0, rect.height));
         let mute = take(120.0, 34.0);
         let clock = (size.width >= 220.0).then(|| part(left, 96.0));
         left += clock.map_or(4.0, |clock| clock.width);
         let timeline = (right - left >= 40.0).then(|| part(left + 6.0, right - left - 12.0));
-        Parts { bar, play, clock, timeline, mute, volume }
+        Parts { bar, play, clock, timeline, mute, volume, screen }
     }
 }
 
-/// Qué parte de los controles hay en un punto, y a qué altura de ella, de 0 a 1. `size` es lo que mide el contenido.
-pub fn media_part_at(size: Size, at: Point) -> Option<(MediaPart, f32)> {
-    let parts = Parts::new(size);
+/// Qué parte de los controles hay en un punto, y a qué altura de ella, de 0 a 1. `size` es lo que mide el contenido, y `has_screen`, si llevan el botón de la
+/// pantalla completa.
+pub fn media_part_at(size: Size, has_screen: bool, at: Point) -> Option<(MediaPart, f32)> {
+    let parts = Parts::new(size, has_screen);
     let all = [
         (MediaPart::Play, Some(parts.play)),
         (MediaPart::Timeline, parts.timeline),
         (MediaPart::Mute, parts.mute),
         (MediaPart::Volume, parts.volume),
+        (MediaPart::Screen, parts.screen),
     ];
     all.into_iter().find_map(|(part, rect)| {
         rect.filter(|rect| rect.contains(at))?;
-        Some((part, media_along(size, part, at.x).unwrap_or(0.0)))
+        Some((part, media_along(size, has_screen, part, at.x).unwrap_or(0.0)))
     })
 }
 
 /// Por dónde de una parte cae una posición horizontal, de 0 a 1, aunque se salga: es para arrastrar.
-pub fn media_along(size: Size, part: MediaPart, x: f32) -> Option<f32> {
-    let parts = Parts::new(size);
+pub fn media_along(size: Size, has_screen: bool, part: MediaPart, x: f32) -> Option<f32> {
+    let parts = Parts::new(size, has_screen);
     let rect = match part {
         MediaPart::Play => Some(parts.play),
         MediaPart::Timeline => parts.timeline,
         MediaPart::Mute => parts.mute,
         MediaPart::Volume => parts.volume,
+        MediaPart::Screen => parts.screen,
     }?;
     Some(((x - rect.x) / rect.width).clamp(0.0, 1.0))
 }
@@ -108,7 +116,7 @@ fn polygon(points: &[(f32, f32)]) -> Path {
 impl Painter<'_> {
     /// Dibuja los controles encima de lo que se ve.
     pub(super) fn media_bar(&mut self, bar: &MediaBar, area: Rect, style: &ComputedStyle, place: &Place) {
-        let parts = Parts::new(area.size());
+        let parts = Parts::new(area.size(), bar.screen.is_some());
         let ink = if bar.is_sound { Color::from_hex(0x202124) } else { Color::WHITE };
         let back = parts.bar.translate(area.origin());
         if bar.is_sound {
@@ -132,6 +140,9 @@ impl Painter<'_> {
         }
         if let Some(rect) = parts.volume {
             self.media_track(at(rect), if bar.is_muted { 0.0 } else { bar.volume }, 0.0, ink, place);
+        }
+        if let Some((rect, is_full)) = parts.screen.zip(bar.screen) {
+            self.screen_mark(at(rect).center(), is_full, ink, place);
         }
     }
 
@@ -182,6 +193,21 @@ impl Painter<'_> {
         } else {
             line([(3.0, -4.0), (7.0, 0.0), (3.0, 4.0)]);
             line([(6.0, -8.0), (13.0, 0.0), (6.0, 8.0)]);
+        }
+    }
+
+    /// Cuatro esquinas: hacia fuera para entrar y hacia dentro para salir.
+    fn screen_mark(&mut self, c: Point, is_full: bool, ink: Color, place: &Place) {
+        /// Lo que mide cada lado de una esquina, y lo que hay del centro a donde se doblan.
+        const SIDE: f32 = 4.5;
+        let (bend, side) = if is_full { (2.5, SIDE) } else { (7.0, -SIDE) };
+        let clip = self.cut_clip(place);
+        for (x, y) in [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)] {
+            let mut path = Path::new();
+            path.move_to(Point::new(c.x + x * (bend + side), c.y + y * bend));
+            path.line_to(Point::new(c.x + x * bend, c.y + y * bend));
+            path.line_to(Point::new(c.x + x * bend, c.y + y * (bend + side)));
+            self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), line_of(2.0), Paint::Color(ink)));
         }
     }
 
@@ -241,9 +267,11 @@ mod tests {
 
     #[test]
     fn las_partes_no_se_pisan() {
-        for width in [40.0, 130.0, 230.0, 300.0, 640.0] {
-            let parts = Parts::new(Size::new(width, 200.0));
-            let all = [Some(parts.play), parts.clock, parts.timeline, parts.mute, parts.volume];
+        for (width, has_screen) in
+            [40.0, 130.0, 170.0, 230.0, 300.0, 640.0].into_iter().flat_map(|w| [(w, false), (w, true)])
+        {
+            let parts = Parts::new(Size::new(width, 200.0), has_screen);
+            let all = [Some(parts.play), parts.clock, parts.timeline, parts.mute, parts.volume, parts.screen];
             let mut end = 0.0;
             for rect in all.into_iter().flatten() {
                 assert!(rect.x >= end && rect.right() <= width, "{width}: {rect:?}");
@@ -251,8 +279,12 @@ mod tests {
             }
         }
         let size = Size::new(640.0, 200.0);
-        assert_eq!(media_part_at(size, Point::new(20.0, 180.0)).map(|p| p.0), Some(MediaPart::Play));
-        assert_eq!(media_part_at(size, Point::new(20.0, 100.0)), None);
-        assert_eq!(media_along(size, MediaPart::Timeline, 9999.0), Some(1.0));
+        let part_at = |has_screen, x, y| media_part_at(size, has_screen, Point::new(x, y)).map(|found| found.0);
+        assert_eq!((part_at(true, 20.0, 180.0), part_at(true, 20.0, 100.0)), (Some(MediaPart::Play), None));
+        assert_eq!(
+            (part_at(true, 615.0, 180.0), part_at(false, 615.0, 180.0)),
+            (Some(MediaPart::Screen), Some(MediaPart::Volume))
+        );
+        assert_eq!(media_along(size, true, MediaPart::Timeline, 9999.0), Some(1.0));
     }
 }

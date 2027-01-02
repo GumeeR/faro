@@ -1,0 +1,7 @@
+— animate sin guardar: finished
+finished animada finished
+— animate sin guardar: onfinish
+onfinish animada finish
+— oyente de finish y fill
+finish animada
+9px 1

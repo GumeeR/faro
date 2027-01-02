@@ -27,6 +27,16 @@ pub(crate) struct Magnified {
     natural: ComputedStyle,
 }
 
+impl Magnified {
+    pub(super) fn factor(&self) -> f32 {
+        self.factor
+    }
+
+    pub(super) fn natural_mut(&mut self) -> &mut ComputedStyle {
+        &mut self.natural
+    }
+}
+
 /// Cuánto agranda a un elemento lo que tiene por encima, que es el estilo `parent`. `None` si no se agranda, ni aunque él lo pida: dentro de
 /// un `<svg>` crece el dibujo entero, y no cada figura por su cuenta.
 pub(super) fn outer_zoom<E: Element>(element: &E, parent: &ComputedStyle) -> Option<f32> {

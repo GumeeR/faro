@@ -14,6 +14,8 @@ use crate::tree::{BoxKind, LayoutBox};
 /// los quita quien la parte.
 pub(super) struct Collapser {
     trims: bool,
+    /// Se ve todo tal cual, diga lo que diga su `white-space`.
+    keeps: bool,
     /// Un espacio aquí no se vería: hay otro delante, o es el principio de una línea.
     after_space: bool,
     /// El que hay delante es de una caja que no se parte.
@@ -25,7 +27,12 @@ pub(super) struct Collapser {
 impl Collapser {
     /// `trims`: los espacios del principio y del final del bloque desaparecen.
     pub fn new(trims: bool) -> Collapser {
-        Collapser { trims, after_space: trims, after_nowrap: false, last: None }
+        Collapser { trims, keeps: false, after_space: trims, after_nowrap: false, last: None }
+    }
+
+    /// El de un campo de una línea, que enseña todos los espacios.
+    pub fn keeping() -> Collapser {
+        Collapser { keeps: true, ..Collapser::new(false) }
     }
 
     pub fn run(mut self, children: &mut [Proto]) {
@@ -50,7 +57,7 @@ impl Collapser {
     fn text(&mut self, b: &mut LayoutBox) {
         let style = b.style.clone();
         let BoxKind::Text(data) = &mut b.kind else { return };
-        let mode = *style.white_space_collapse();
+        let mode = if self.keeps { WhiteSpaceCollapse::Preserve } else { *style.white_space_collapse() };
         let wraps = *style.text_wrap_mode() == TextWrapMode::Wrap;
         let language = match style.locale() {
             AutoOr::Value(locale) => locale.0.split(['-', '_']).next().unwrap_or("").to_ascii_lowercase(),

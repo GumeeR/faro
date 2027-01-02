@@ -1,40 +1,59 @@
 //! `DOMTokenList`: `classList` y los que se le parecen.
 
-use faro_dom::{Name, NodeId};
-use faro_js::{Args, Attrs, Context, IndexedAccess, JsResult, NativeData, Object, Property, Value, WellKnownSymbol};
+use faro_dom::Name;
+use faro_js::{
+    Args, Attrs, Context, IndexedAccess, JsResult, NativeData, Object, Property, Trace, Tracer, Value, WellKnownSymbol,
+};
 
+use super::held::Held;
 use super::mutation::settle;
 use super::world::world;
 use super::{exception, this_node};
 
 /// Las palabras de un atributo.
 struct Tokens {
-    node: NodeId,
+    element: Held,
     attribute: Name,
+    /// Las palabras que Faro atiende, separadas por espacios. Sin lista, las palabras son de la página y `supports` no tiene sentido.
+    supported: Option<String>,
 }
-faro_js::no_trace!(Tokens);
+
+impl Trace for Tokens {
+    fn trace(&self, tracer: &mut Tracer<'_>) {
+        self.element.trace(tracer);
+    }
+}
 
 impl Tokens {
-    fn read(&self, ctx: &Context) -> Vec<String> {
-        world(ctx).read(|d| {
-            let mut out: Vec<String> = Vec::new();
-            for word in d.attr(self.node, &self.attribute).unwrap_or("").split_ascii_whitespace() {
-                if !out.iter().any(|known| known == word) {
-                    out.push(word.to_owned());
+    /// El atributo tal como está escrito.
+    fn text(&self, ctx: &mut Context) -> String {
+        self.element.with(ctx, |ctx, node| world(ctx).read(|d| d.attr(node, &self.attribute).unwrap_or("").to_owned()))
+    }
+
+    fn read(&self, ctx: &mut Context) -> Vec<String> {
+        self.element.with(ctx, |ctx, node| {
+            world(ctx).read(|d| {
+                let mut out: Vec<String> = Vec::new();
+                for word in d.attr(node, &self.attribute).unwrap_or("").split_ascii_whitespace() {
+                    if !out.iter().any(|known| known == word) {
+                        out.push(word.to_owned());
+                    }
                 }
-            }
-            out
+                out
+            })
         })
     }
 
     fn write(&self, ctx: &mut Context, words: &[String]) {
-        let world = world(ctx);
-        // Quitar algo de un atributo que no existe no lo crea.
-        if words.is_empty() && world.read(|d| d.attr(self.node, &self.attribute).is_none()) {
-            return;
-        }
-        world.write(|d| d.set_attr(self.node, self.attribute.clone(), words.join(" ")));
-        settle(ctx);
+        self.element.with(ctx, |ctx, node| {
+            let world = world(ctx);
+            // Quitar algo de un atributo que no existe no lo crea.
+            if words.is_empty() && world.read(|d| d.attr(node, &self.attribute).is_none()) {
+                return;
+            }
+            world.write(|d| d.set_attr(node, self.attribute.clone(), words.join(" ")));
+            settle(ctx);
+        });
     }
 }
 
@@ -53,14 +72,15 @@ impl NativeData for Tokens {
     }
 }
 
-fn words(ctx: &Context, list: &Object) -> Vec<String> {
+fn words(ctx: &mut Context, list: &Object) -> Vec<String> {
     list.data::<Tokens>().map_or(Vec::new(), |t| t.read(ctx))
 }
 
 /// La lista de palabras de un atributo de `this`.
-pub(super) fn tokens(ctx: &mut Context, this: &Value, attribute: Name) -> JsResult {
+pub(super) fn tokens(ctx: &mut Context, this: &Value, attribute: Name, supported: Option<String>) -> JsResult {
     let node = this_node(ctx, this)?;
-    Ok(ctx.new_instance(Tokens { node, attribute }).into())
+    let element = Held::new(ctx, node);
+    Ok(ctx.new_instance(Tokens { element, attribute, supported }).into())
 }
 
 /// Un argumento que tiene que ser una sola palabra.
@@ -87,15 +107,14 @@ pub(super) fn define(ctx: &mut Context) {
         .getter("length", |ctx, this, _| Ok(ctx.receiver::<Tokens>(this)?.read(ctx).len().into()))
         .accessor(
             "value",
-            |ctx, this, _| {
-                let list = ctx.receiver::<Tokens>(this)?;
-                Ok(Value::from(world(ctx).read(|d| d.attr(list.node, &list.attribute).unwrap_or("").to_owned())))
-            },
+            |ctx, this, _| Ok(ctx.receiver::<Tokens>(this)?.text(ctx).into()),
             |ctx, this, args| {
                 let list = ctx.receiver::<Tokens>(this)?;
                 let text = args.arg(0).to_std_string(ctx)?;
-                world(ctx).write(|d| d.set_attr(list.node, list.attribute.clone(), text));
-                settle(ctx);
+                list.element.with(ctx, |ctx, node| {
+                    world(ctx).write(|d| d.set_attr(node, list.attribute.clone(), text));
+                    settle(ctx);
+                });
                 Ok(Value::Undefined)
             },
         )
@@ -161,11 +180,16 @@ pub(super) fn define(ctx: &mut Context) {
             list.write(ctx, &words);
             Ok(true.into())
         })
-        .method("supports", 1, |_, _, _| Ok(true.into()))
-        .method("toString", 0, |ctx, this, _| {
+        .method("supports", 1, |ctx, this, args| {
+            let word = args.arg(0).to_std_string(ctx)?.to_ascii_lowercase();
             let list = ctx.receiver::<Tokens>(this)?;
-            Ok(Value::from(world(ctx).read(|d| d.attr(list.node, &list.attribute).unwrap_or("").to_owned())))
+            let Some(known) = &list.supported else {
+                let message = "Failed to execute 'supports' on 'DOMTokenList': DOMTokenList has no supported tokens.";
+                return Err(ctx.type_error(message));
+            };
+            Ok(known.split(' ').any(|k| k == word).into())
         })
+        .method("toString", 0, |ctx, this, _| Ok(ctx.receiver::<Tokens>(this)?.text(ctx).into()))
         .property("forEach", Property::data(for_each, Attrs::ALL))
         .property("keys", Property::data(keys, Attrs::ALL))
         .property("entries", Property::data(entries, Attrs::ALL))

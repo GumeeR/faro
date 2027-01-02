@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclas.js"></script>
+<body>
+<script>
+// Lo que ve JavaScript de una caja anclada: el estilo que se ha usado, ya en píxeles.
+const LADOS = ['top', 'right', 'bottom', 'left'];
+const lee = (...nombres) => { const s = getComputedStyle($('t')); return nombres.map((n) => s[n]).join(' | '); };
+const mira = (nombre, mas, sitio = '') => { pon(`<div class=a></div><div class=t id=t style="${mas}"></div>`, sitio); log(nombre + ':', lee(...LADOS)); };
+prueba('lados', () => {
+  mira('anchor()', 'left: anchor(right); top: anchor(bottom)');
+  mira('con cuenta', 'left: calc(anchor(right) + 2px); bottom: max(5px, anchor(top))');
+  mira('con reserva', 'left: anchor(--no right, 12%); top: anchor(--no top)');
+  mira('casilla', 'position-area: bottom right');
+  mira('casilla con un lado', 'position-area: bottom right; left: 5px');
+  mira('casilla con porcentaje', 'position-area: bottom right; left: 10%; top: 10%');
+  mira('centrada', 'place-self: anchor-center');
+  mira('centrada en un eje', 'justify-self: anchor-center; top: anchor(bottom)');
+  mira('sin ancla', 'position-anchor: --no; position-area: bottom right');
+  mira('lógicos', 'inset-inline-start: anchor(end); inset-block-end: anchor(start)');
+  mira('en rtl', 'inset-inline-start: anchor(end); inset-block-end: anchor(start)', 'direction: rtl');
+});
+prueba('medidas y márgenes', () => {
+  for (const mas of ['width: anchor-size(width); min-height: anchor-size(height)', 'width: calc(anchor-size(height) * 2); max-width: anchor-size(width)', 'width: 5px; min-width: anchor-size(inline)', 'margin-left: anchor-size(width); position-area: top', 'position-area: bottom; margin: auto', 'position-area: bottom; margin: 10%', 'left: anchor-size(width)', 'width: anchor-size(--no width, 33px)', 'width: anchor-size(--no width)']) {
+    pon(`<div class=a></div><div class=t id=t style="${mas}"></div>`);
+    log(mas + ':', lee('width', 'height', 'minWidth', 'maxWidth', 'minHeight', 'marginLeft', 'marginTop', 'left'));
+  }
+});
+prueba('después de una alternativa', async () => {
+  const PROPIEDADES = ['positionArea', 'alignSelf', 'justifySelf', 'marginTop', 'marginBottom', ...LADOS, 'positionAnchor', 'positionTryFallbacks'];
+  for (const mas of ['position-area: top; height: 100px; margin-bottom: 4px; position-try-fallbacks: flip-block', 'position-area: top; height: 100px; position-try-fallbacks: right', 'bottom: anchor(top); height: 100px; margin-bottom: 4px; align-self: end; position-try-fallbacks: flip-block', 'bottom: anchor(top); height: 100px; position-try-fallbacks: --x', 'position-area: top; height: 500px; position-try-fallbacks: flip-block', 'position-area: top !important; height: 100px; position-try-fallbacks: flip-block, --x', 'position-area: top; height: 100px; width: 9px !important; position-try-fallbacks: --x', 'left: 290px; align-self: start; position-try-fallbacks: flip-inline flip-start']) {
+    pon(`<style>@position-try --x { inset: auto; left: anchor(right); margin: 7px; place-self: center; width: 11px; }</style><div class=a></div><div class=t id=t style="${mas}"></div>`);
+    log(mas + ':', lee(...PROPIEDADES, 'width'), caja());
+  }
+});
+prueba('cómo se escriben', () => {
+  const e = document.createElement('div').style;
+  for (const [n, ...vs] of [
+    ['positionArea', 'top', 'right top', 'span-all', 'center center', 'span-all top', 'block-start inline-end', 'self-start end', 'x-start y-end', 'top top', 'start start'],
+    ['positionAnchor', 'auto', 'normal', '--A', 'a', 'none'], ['anchorName', '--a, --b', 'none', '--a --b'], ['anchorScope', 'all', '--a,--b', 'none'],
+    ['positionTryFallbacks', 'flip-block', 'flip-start flip-block', '--x flip-inline', 'top left, --x', 'flip-block --x', 'none', 'flip-block flip-block'],
+    ['positionTryOrder', 'most-width', 'normal', 'most-block-size'], ['positionVisibility', 'always', 'anchors-visible', 'no-overflow', 'anchors-visible no-overflow', 'nada'],
+    ['positionTry', 'most-width flip-block', 'flip-block', 'normal none', 'none'], ['left', 'anchor(--a left)', 'anchor(left --a)', 'anchor(50%, 3px)', 'calc(anchor(start) + 1px)', 'anchor(--a)', 'anchor(top)'],
+    ['width', 'anchor-size()', 'anchor-size(width)', 'anchor-size(--a height, 4px)', 'anchor(left)'], ['placeSelf', 'anchor-center', 'anchor-center start'], ['alignSelf', 'safe anchor-center'],
+  ]) for (const v of vs) { e.cssText = ''; e[n] = v; log(n, v, '→', e.cssText); }
+});
+prueba('CSS.supports', () => {
+  for (const c of ['anchor-name: --a', 'position-area: top', 'left: anchor(left)', 'color: anchor(left)', 'width: anchor-size(width)', 'position-try: flip-block', 'position-try-options: flip-block', 'position-visibility: anchors-visible', 'inset-area: top', 'align-self: anchor-center', 'align-items: anchor-center']) log(c, CSS.supports(c), CSS.supports(`(${c})`));
+  log('at-rule', CSS.supports('at-rule(@position-try)'));
+});
+prueba('CSSPositionTryRule', async () => {
+  const hoja = document.createElement('style');
+  hoja.textContent = '@position-try --x { left: anchor(right); margin-top: 3px; color: red; top: 1px !important }';
+  document.head.append(hoja);
+  const r = hoja.sheet.cssRules[0];
+  log(r.constructor.name, r.type, r.name, r.cssText, r instanceof CSSRule);
+  log(r.style.constructor.name, r.style instanceof CSSPositionTryDescriptors, r.style instanceof CSSStyleDeclaration, r.style.length, r.style.cssText);
+  log(r.style.left, r.style.marginTop, r.style['margin-top'], r.style.getPropertyValue('color'));
+  r.name = '--y'; log(r.name);
+  r.style.top = '5px'; r.style.color = 'red'; r.style.setProperty('opacity', '0'); r.style.setProperty('width', '9px', 'important'); r.style.setProperty('height', '8px');
+  log(r.cssText);
+  r.style.cssText = 'position-area: top; z-index: 3; inset: 1px'; log(r.cssText);
+  r.style.removeProperty('top'); log(r.cssText);
+  log(Object.getOwnPropertyNames(CSSPositionTryDescriptors.prototype).sort().join(' '));
+  log(lanza(() => new CSSPositionTryRule()), lanza(() => new CSSPositionTryDescriptors()), Object.getPrototypeOf(CSSPositionTryDescriptors) === CSSStyleDeclaration);
+  hoja.remove();
+});
+prueba('todas las propiedades', () => {
+  const s = getComputedStyle(document.body);
+  log(Array.from(s).filter((n) => n.startsWith('anchor') || n.startsWith('position')).sort().join(' '));
+});
+</script>

@@ -1,0 +1,41 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<style id=h>@keyframes k{from{top:0}50%{top:1px}to{top:2px}}@media screen{p{color:red}}@layer base.x{p{margin:0}}@layer{p{padding:0}}@font-face{font-family:Mia;src:url(a.woff2) format("woff2");font-weight:bold}@supports(top:0){p{top:0}}p{left:0}</style><p id=p>a</p>
+<script>
+const R = () => h.sheet.cssRules;
+prueba('constantes', () => {
+  const nombres = ['STYLE_RULE', 'CHARSET_RULE', 'IMPORT_RULE', 'MEDIA_RULE', 'FONT_FACE_RULE', 'PAGE_RULE', 'MARGIN_RULE', 'NAMESPACE_RULE', 'KEYFRAMES_RULE', 'KEYFRAME_RULE', 'COUNTER_STYLE_RULE', 'FONT_FEATURE_VALUES_RULE', 'SUPPORTS_RULE'];
+  log(nombres.map((n) => CSSRule[n]), nombres.map((n) => R()[1][n]));
+  log([...R()].map((r) => r.type));
+});
+prueba('fotogramas', () => {
+  const k = R()[0];
+  const claves = () => [...k].map((f) => f.keyText).join(' ');
+  log(k.length, claves(), k[0].keyText, k[9], k.cssRules.length);
+  log(k.findRule('from').keyText, k.findRule('0%').keyText, k.findRule('TO').keyText, k.findRule('50%').style.top, k.findRule('7%'), k.findRule('x'), k.findRule('50'));
+  k.appendRule('25% { left: 3px }'); k.appendRule('malo'); log(k.length, claves(), k[3]?.style.left);
+  k.appendRule('50% { top: 9px }'); log(k.findRule('50%').style.top);
+  k.deleteRule('50%'); log(claves(), k.findRule('50%')?.style.top);
+  k.deleteRule('from'); k.deleteRule('no'); log(claves(), k.length);
+});
+prueba('capas', () => { log(R()[2].name, JSON.stringify(R()[3].name)); });
+prueba('font-face', () => {
+  const s = R()[4].style;
+  log(Object.prototype.toString.call(s), s.length, [0, 1, 2].map((i) => s.item(i)), s[0]);
+  log(s.getPropertyValue('font-family'), s.fontFamily, s.getPropertyValue('src'), s.src, s.fontWeight, s.getPropertyValue('font-style') === '', s.getPropertyPriority('src'));
+  s.fontFamily = 'Otra'; s.setProperty('font-style', 'italic'); log(s.fontFamily, s.fontStyle, s.removeProperty('font-weight'), s.fontWeight === '');
+  s.cssText = 'font-family: Z; src: url("b;c.woff")'; log(s.length, s.fontFamily, s.fontStyle === '');
+  log(s.cssText);
+  log(p.style.src, p.style.unicodeRange);
+});
+prueba('medios', () => {
+  const m = R()[1].media;
+  const ver = () => [m.length, m.mediaText, R()[1].conditionText, getComputedStyle(p).color];
+  log(ver());
+  m.appendMedium('print'); log(ver(), m === R()[1].media);
+  m.appendMedium('screen'); log(ver());
+  m.deleteMedium('screen'); log(ver());
+  log(lanza(() => m.deleteMedium('tv')));
+  m.appendMedium('screen'); m.mediaText = 'print'; log(ver(), R()[1].cssText.replace(/\s+/g, ' '));
+  const hoja = new CSSStyleSheet({ media: 'screen' }); hoja.replaceSync('p{top:1px}'); hoja.media.appendMedium('print'); log(hoja.media.mediaText);
+});
+</script>

@@ -7,7 +7,7 @@ use super::*;
 impl Browser {
     /// La primera fila de píxeles de la página.
     pub(super) fn top_row(&self) -> usize {
-        (TOP * self.scale).round() as usize
+        (self.top() * self.scale).round() as usize
     }
 
     /// Enseña lo que haya cambiado: la página, con la interfaz encima.
@@ -15,6 +15,7 @@ impl Browser {
         if !std::mem::take(&mut self.is_dirty) {
             return;
         }
+        self.look_through();
         let films = self.films();
         window.show(&self.scene(&films, window.scale()));
         let (depth, rows) = (self.tab().map_or(0.0, |tab| tab.depth), std::mem::take(&mut self.changed));
@@ -35,8 +36,9 @@ impl Browser {
         let part = page.zip(tab.and_then(|tab| tab.part));
         let is_blinking = self.is_focused && self.is_caret_on;
         let caret = self.side(self.focus).filter(|_| is_blinking).and_then(|side| side.caret);
-        let caret = caret.map(|caret| line(&caret, if self.focus == Part::Page { TOP } else { 0.0 }, scale));
-        let cover = self.interface.as_ref().and_then(|side| side.frame.as_ref());
+        let caret = caret.map(|caret| line(&caret, if self.focus == Part::Page { self.top() } else { 0.0 }, scale));
+        // Encima de un vídeo que ocupa toda la pantalla, una capa en la que no hay nada también cuesta.
+        let cover = self.interface.as_ref().and_then(|side| side.frame.as_ref()).filter(|_| !self.is_clear());
         Scene {
             empty: if self.taste.is_dark { [0x1c, 0x1c, 0x1f] } else { [255; 3] },
             films,

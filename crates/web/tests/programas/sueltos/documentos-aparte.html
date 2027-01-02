@@ -1,0 +1,120 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const vestir = (n, nombre) => {
+  n.nombre = nombre;
+  n.addEventListener('ping', function () { log('ping', this.nombre); });
+  return n;
+};
+const ping = (n) => n.dispatchEvent(new Event('ping', { bubbles: true }));
+const plantilla = () => {
+  const t = document.createElement('template');
+  t.innerHTML = '<ul><li>uno</li></ul><p>dos</p>';
+  vestir(t, 'plantilla');
+  vestir(t.content, 'contenido');
+  vestir(t.content.lastChild, 'p');
+  vestir(t.content.querySelector('li'), 'li');
+  return t;
+};
+
+prueba('template: solo la plantilla', async () => {
+  const t = plantilla();
+  await pausa();
+  log(t.content.nombre, t.content.childNodes.length, t.content.lastChild.nombre);
+  ping(t.content.querySelector('li'));
+});
+
+prueba('template: solo un nodo de dentro', async () => {
+  const li = (() => plantilla().content.querySelector('li'))();
+  await pausa();
+  log(li.nombre, li.parentNode.parentNode.nombre, li.parentNode.nextSibling.nombre, li.isConnected, li.ownerDocument === document);
+  ping(li);
+});
+
+prueba('DocumentFragment: solo un hijo', async () => {
+  const p = (() => {
+    const f = vestir(document.createDocumentFragment(), 'trozo');
+    f.append(vestir(document.createElement('p'), 'p'), vestir(document.createElement('q'), 'q'));
+    return f.firstChild;
+  })();
+  await pausa();
+  log(p.parentNode.nombre, p.nextSibling.nombre);
+  ping(p);
+  ping(p.nextSibling);
+  document.body.append(p.parentNode);
+  log(p.parentNode.localName, p.nextSibling.nombre);
+  p.nextSibling.remove();
+  p.remove();
+});
+
+const otro = (doc) => {
+  vestir(doc, 'documento');
+  vestir(doc.documentElement, 'html');
+  vestir(doc.body, 'body');
+  doc.body.innerHTML = '<div><em>e</em></div>';
+  vestir(doc.body.firstChild, 'div');
+  return doc.body.firstChild.firstChild;
+};
+const subir = (em) => {
+  const d = em.ownerDocument;
+  log(d.nombre, d.documentElement.nombre, d.body.nombre, em.parentNode.nombre, d === document, d.defaultView, d.title);
+  ping(em);
+};
+
+prueba('DOMParser', async () => {
+  const em = (() => otro(new DOMParser().parseFromString('<title>leído</title><body>', 'text/html')))();
+  await pausa();
+  subir(em);
+});
+
+prueba('createHTMLDocument', async () => {
+  const em = (() => otro(document.implementation.createHTMLDocument('creado')))();
+  await pausa();
+  subir(em);
+});
+
+prueba('un nodo quitado de otro documento', async () => {
+  const em = (() => {
+    const em = otro(document.implementation.createHTMLDocument('vacío'));
+    em.remove();
+    return em;
+  })();
+  await pausa();
+  log(em.parentNode, em.ownerDocument.nombre, em.ownerDocument.body.firstChild.nombre);
+});
+
+prueba('un nodo adoptado desde otro documento', async () => {
+  const em = (() => {
+    const em = vestir(otro(document.implementation.createHTMLDocument('origen')), 'em');
+    return document.adoptNode(em.parentNode).firstChild;
+  })();
+  await pausa();
+  log(em.ownerDocument === document, em.parentNode.nombre, em.parentNode.parentNode);
+  ping(em);
+});
+
+prueba('XML', async () => {
+  const hoja = (() => {
+    const d = new DOMParser().parseFromString('<a x="1"><b><c/></b></a>', 'application/xml');
+    vestir(d, 'xml');
+    d.documentElement.marca = 'a';
+    return d.getElementsByTagName('c')[0];
+  })();
+  await pausa();
+  log(hoja.ownerDocument.nombre, hoja.parentNode.parentNode.marca, new XMLSerializer().serializeToString(hoja.ownerDocument));
+});
+
+prueba('un doctype suelto y el documento de un elemento', async () => {
+  const [tipo, raiz] = (() => {
+    const t = document.implementation.createDocumentType('html', '', '');
+    t.marca = 'tipo';
+    const d = document.implementation.createDocument(null, null);
+    d.marca = 'nuevo';
+    return [t, d.appendChild(d.createElement('r'))];
+  })();
+  await pausa();
+  log(tipo.marca, tipo.name, raiz.ownerDocument.marca, raiz.parentNode === raiz.ownerDocument);
+});
+</script>

@@ -6,20 +6,22 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use faro_base::{Lu, Point, Rect, Sides, Size};
 use faro_css::values::{
-    BorderStyle, Color, Contain, HorizontalSide, Image, Matrix4, NoneOr, Overflow, PositionScheme, TransformBox,
-    combined_matrix,
+    BorderStyle, Color, Contain, Display, HorizontalSide, Image, Matrix4, NoneOr, Overflow, PositionScheme,
+    TransformBox, combined_matrix,
 };
 use faro_css::{ComputedStyle, PseudoElement};
 use faro_dom::{Document, NodeId, NodeMap};
 use faro_font::{Font, Glyph};
 
+use crate::anchored::{self, Anchored};
 use crate::block::Letter;
 use crate::engine::{Edge, Memo, StaticPosition};
-use crate::grid::TrackList;
+use crate::grid::{Lent, TrackList};
 use crate::input::{NaturalSize, StyleSource};
 use crate::offsets::TextOffsets;
 use crate::places::Places;
 use crate::scroll::ScrollOffsets;
+use crate::trim::Trim;
 use crate::{overflow, stacking};
 
 /// Identifica una caja dentro de su [`LayoutTree`]. Solo significa algo en el árbol del que salió.
@@ -64,6 +66,8 @@ pub struct LayoutTree {
     pub(crate) has_loose_counts: bool,
     /// Hay o ha habido algún elemento con `display: contents`: las cajas de lo que lleva dentro están donde estaría la suya.
     pub(crate) has_contents: bool,
+    /// A alguna caja se le ha pedido que recorte sus líneas.
+    pub(crate) has_trims: bool,
     /// Las cajas fuera del flujo, en orden, cada una con su bloque contenedor.
     pub(crate) adrift: Vec<(BoxId, BoxId)>,
     /// Las cajas `sticky`, en orden.
@@ -74,6 +78,10 @@ pub struct LayoutTree {
     pub(crate) stale: Vec<BoxId>,
     /// Lo que el contenedor de cada caja sabe de ella desde la última vez que la colocó entre otros bloques. Ver [`Letter`].
     pub(crate) letters: Vec<Option<Letter>>,
+    /// Las cajas ancladas a otra, en orden, si hay alguna.
+    pub(crate) anchored: Vec<Anchored>,
+    /// Las que faltan por colocar mientras se colocan. Lo que ocupaban antes no cuenta.
+    pub(crate) waiting: Vec<BoxId>,
 }
 
 /// Las cajas a las que se les ha cambiado el estilo sin moverlas. Ver [`LayoutTree::refresh_styles`].
@@ -83,6 +91,10 @@ pub struct Restyled {
     pub boxes: Vec<BoxId>,
     /// Alguna puede haber cambiado de capa: hay que volver a hacer el [`StackingTree`](crate::StackingTree).
     pub is_reordered: bool,
+    /// Alguna se transforma de otra manera.
+    pub is_turned: bool,
+    /// Alguna se ve en otro sitio, o deja ver otra parte de lo que lleva.
+    pub is_moved: bool,
 }
 
 /// Lo que se sabe de una caja y de lo que lleva dentro con solo mirar los estilos.
@@ -175,6 +187,17 @@ pub enum Source {
     Generated(NodeId),
     /// Una caja que pide la norma y que no corresponde a nada: pertenece al contenedor en el que está.
     Anonymous,
+}
+
+impl Source {
+    /// A quién ponen estilo las reglas que valen para la caja: un elemento, o uno de sus pseudoelementos.
+    pub fn styled(self) -> Option<(NodeId, Option<PseudoElement>)> {
+        match self {
+            Source::Element(node) => Some((node, None)),
+            Source::Pseudo(node, which) => Some((node, Some(PseudoElement::from(which)))),
+            _ => None,
+        }
+    }
 }
 
 /// Qué clase de caja es.
@@ -407,8 +430,12 @@ pub struct LayoutBox {
     pub(crate) auto_size: Size<Option<Lu>>,
     /// Dónde va el contenido si sobra altura: centrado en los botones, y lo que diga `align-content` en los demás bloques.
     pub(crate) content_edge: Edge,
-    /// Es un campo de una línea: aunque su estilo diga `overflow: clip`, lo de dentro se mueve para que se vea el cursor.
-    pub(crate) scrolls_text: bool,
+    /// Va ahí aunque no quepa y se salga por arriba: el texto de un campo, y lo que diga `unsafe`. Lo demás se queda arriba, donde se puede llegar.
+    pub(crate) content_spills: bool,
+    /// Qué se ve en él, si es un campo de una línea. Aunque su estilo diga `overflow: clip`, lo de dentro se mueve para que se vea el cursor.
+    pub(crate) field: Option<FieldText>,
+    /// Por dónde le ha pedido quien la contiene que recorte sus líneas.
+    pub(crate) trimmed: Trim,
     /// Lo que el texto de una lista desplegable se separa del borde. No es relleno: `getComputedStyle` no lo ve.
     pub(crate) content_indent: Lu,
     /// Caja de borde. Ver las [coordenadas](LayoutTree#coordenadas).
@@ -425,6 +452,8 @@ pub struct LayoutBox {
     pub(crate) grid_area: Option<Rect<Lu>>,
     /// Las columnas y las filas de una rejilla.
     pub grid_tracks: Option<Box<(TrackList, TrackList)>>,
+    /// Las pistas que usa de la rejilla que la contiene. Se las da ella.
+    pub(crate) lent: Option<Arc<Lent>>,
     /// Líneas de texto, si contiene líneas. En coordenadas de su caja de borde.
     pub lines: Vec<Line>,
     /// En qué parte de las líneas está cada caja.
@@ -446,6 +475,17 @@ pub struct LayoutBox {
     pub(crate) resting: Option<Box<StaticPosition>>,
     /// Lo que se ve de ella y de lo que lleva dentro, para saber hasta dónde se puede desplazar quien la contiene.
     pub(crate) seen: Rect<Lu>,
+}
+
+/// Lo que se ve en un campo de una línea.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum FieldText {
+    /// Lo escrito, o nada.
+    Value,
+    /// Lo escrito, y se está escribiendo en él: no se recorta con puntos suspensivos.
+    Typing,
+    /// El texto de ejemplo.
+    Hint,
 }
 
 /// Una línea de texto.
@@ -599,10 +639,13 @@ impl LayoutBox {
             flow_end: None,
             grid_area: None,
             grid_tracks: None,
+            lent: None,
             collapsed_border: None,
             auto_size: Size::new(None, None),
             content_edge: Edge::Start,
-            scrolls_text: false,
+            content_spills: false,
+            field: None,
+            trimmed: Trim::default(),
             content_indent: Lu::ZERO,
             rect: Rect::default(),
             margin: Sides::default(),
@@ -678,7 +721,7 @@ impl LayoutBox {
 
     /// Lo de dentro se puede mover, aunque para la maquetación no cuente como caja con barra.
     pub fn can_scroll(&self) -> bool {
-        self.scrolls_text || self.is_scroll_container()
+        self.field.is_some() || self.is_scroll_container()
     }
 
     /// Recorta lo que se sale de ella, por lo menos en un eje.
@@ -723,6 +766,21 @@ impl LayoutBox {
         self.border_box().inset(self.border)
     }
 
+    /// Por dónde se ve lo que se desplaza en ella, en sus propias coordenadas: la caja de relleno. En un campo de una línea es menos: a lo ancho,
+    /// su contenido, y a lo alto, la línea.
+    pub fn view_box(&self) -> Rect<Lu> {
+        let all = self.padding_box();
+        let Some(field) = self.field else { return all };
+        let content = self.content_box();
+        let tall = self.lines.first().map_or(all, |line| match (field, line.items.first()) {
+            // El texto de ejemplo no mide lo que la línea: se apoya en ella y tiene su propia altura.
+            (FieldText::Hint, Some(LineItem::Text(text))) => text.rect,
+            _ => line.rect,
+        });
+        let (top, bottom) = (all.y.max(tall.y), all.bottom().min(tall.bottom()));
+        Rect::new(content.x, top, content.width, (bottom - top).non_negative())
+    }
+
     /// La caja de contenido en sus propias coordenadas.
     pub fn content_box(&self) -> Rect<Lu> {
         self.padding_box().inset(self.padding)
@@ -736,15 +794,11 @@ impl LayoutBox {
     /// Valores que puede tomar su desplazamiento: el menor y el mayor de cada eje. Con texto de derecha a izquierda los hay negativos.
     pub fn scroll_range(&self) -> (Point<Lu>, Point<Lu>) {
         let (view, all) = (self.padding_box().size(), self.scrollable);
-        let axis = |start: Lu, end: Lu, size: Lu, o: Overflow| {
-            if o.is_scrollable() || self.scrolls_text {
-                (start.min(Lu::ZERO), (end - size).max(Lu::ZERO))
-            } else {
-                (Lu::ZERO, Lu::ZERO)
-            }
+        let axis = |start: Lu, end: Lu, size: Lu, scrolls: bool| {
+            if scrolls { (start.min(Lu::ZERO), (end - size).max(Lu::ZERO)) } else { (Lu::ZERO, Lu::ZERO) }
         };
-        let (x0, x1) = axis(all.x, all.right(), view.width, self.overflow[0]);
-        let (y0, y1) = axis(all.y, all.bottom(), view.height, self.overflow[1]);
+        let (x0, x1) = axis(all.x, all.right(), view.width, self.overflow[0].is_scrollable() || self.field.is_some());
+        let (y0, y1) = axis(all.y, all.bottom(), view.height, self.overflow[1].is_scrollable());
         (Point::new(x0, y0), Point::new(x1, y1))
     }
 }
@@ -775,11 +829,14 @@ impl LayoutTree {
             is_numbered: false,
             has_loose_counts: false,
             has_contents: false,
+            has_trims: false,
             adrift: Vec::new(),
             pegged: Vec::new(),
             has_query_boxes: false,
             stale: Vec::new(),
             letters: Vec::new(),
+            anchored: Vec::new(),
+            waiting: Vec::new(),
         }
     }
 
@@ -793,11 +850,14 @@ impl LayoutTree {
             is_numbered: false,
             has_loose_counts: false,
             has_contents: false,
+            has_trims: false,
             adrift: Vec::new(),
             pegged: Vec::new(),
             has_query_boxes: false,
             stale: Vec::new(),
             letters: Vec::new(),
+            anchored: Vec::new(),
+            waiting: Vec::new(),
         }
     }
 
@@ -841,13 +901,15 @@ impl LayoutTree {
         // Las cajas de sus pseudoelementos y las de su texto están dentro de la suya, menos en estos casos.
         let is_backdrop = |id: &BoxId| matches!(self[*id].source, Source::Pseudo(_, Pseudo::Backdrop));
         let has_backdrops = self[self.root()].children.iter().any(is_backdrop);
+        // Lo de dentro de un dibujo tampoco tiene caja, pero no se la ha dejado a nadie.
+        let is_contents = |style: &Arc<ComputedStyle>| *style.display() == Display::Contents;
         let is_apart = |node: NodeId| {
             has_backdrops && styles.pseudo(node, Pseudo::Backdrop).is_some()
-                || self.has_contents && self.boxes_of(node).is_empty()
+                || self.has_contents && styles.style(node).is_some_and(is_contents)
         };
         if changed.len() > self.boxes.len() / 8 || changed.iter().any(|node| is_apart(*node)) {
             for id in self.ids() {
-                let own = self.own_style(id, document, styles).filter(|own| !Arc::ptr_eq(own, &self[id].style));
+                let own = self.own_style(id, document, styles).filter(|own| !Arc::ptr_eq(own, self.base_style(id)));
                 if let Some(own) = own {
                     self.restyle(id, own, document, styles, &mut done);
                 }
@@ -895,10 +957,18 @@ impl LayoutTree {
         done: &mut Restyled,
     ) {
         let (place, matrix) = (stacking::rank(self, id), self.transform(id));
-        let before = std::mem::replace(&mut self[id].style, new);
+        let port = self.port(id);
+        let before = self.base_style(id).clone();
+        // Lo generado dentro de una caja anclada comparte su estilo de antes de colocarla.
+        let base = new.clone();
+        let new = anchored::restyled(self, id, new);
+        self[id].style = new;
         done.boxes.push(id);
+        let is_turned = self.transform(id) != matrix;
+        done.is_moved |= is_turned || self.port(id) != port;
         done.is_reordered |= stacking::rank(self, id) != place;
-        if self.transform(id) != matrix {
+        if is_turned {
+            done.is_turned = true;
             // No mueve a las demás, pero puede cambiar hasta dónde se desplaza lo que la contiene.
             self.stale.extend(overflow::target(self, id));
         }
@@ -915,7 +985,7 @@ impl LayoutTree {
             let new = self.own_style(child, document, styles).unwrap_or_else(|| {
                 // Lo generado sin reglas propias comparte el de la caja que lo contiene; lo anónimo lo hereda.
                 let is_shared = Arc::ptr_eq(&self[child].style, &before);
-                if is_shared { self[id].style.clone() } else { Arc::new(ComputedStyle::inheriting(&self[id].style)) }
+                if is_shared { base.clone() } else { Arc::new(ComputedStyle::inheriting(&base)) }
             });
             self.restyle(child, new, document, styles, done);
         }

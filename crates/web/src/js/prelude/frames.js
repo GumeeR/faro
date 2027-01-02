@@ -5,17 +5,18 @@ const G = globalThis, { fire } = faro;
 
 faro.hook('message', (list, origin, from) => {
   const [data, ports] = faro.unpack(faro.unflat(list));
-  fire(G, 'message', G.MessageEvent, { data, origin, source: faro.frameWindow(from), ports: Object.freeze(ports) });
+  fire(G, 'message', faro.Events.MessageEvent, { data, origin, source: faro.frameWindow(from), ports: Object.freeze(ports) });
 });
 /** Manda un mensaje a la ventana de un marco. */
 const post = (id, message, target, transfer) => {
   const what = "'postMessage' on 'Window'";
-  if (typeof target === 'object' && target !== null) { transfer = faro.transferOf(target); target = target.targetOrigin ?? '/'; } else transfer = faro.transferOf(transfer);
+  if (typeof target === 'object' && target !== null) { transfer = faro.transferOf(target, what); target = target.targetOrigin ?? '/'; } else transfer = faro.transferOf(transfer, what);
   target = target === undefined ? '/' : String(target);
   if (target !== '*' && target !== '/' && !faro.url(target)) faro.fail('SyntaxError', `Failed to execute ${what}: Invalid target origin '${target}' in a call to 'postMessage'.`);
   faro.post(id, faro.flat(faro.pack(message, what, transfer)), target);
 };
-const [own, parent] = faro.ownFrame();
+let own;
+faro.start(() => { [own] = faro.ownFrame(); });
 G.postMessage = function postMessage(message, target, transfer) {
   if (!arguments.length) throw new TypeError("Failed to execute 'postMessage' on 'Window': 1 argument required, but only 0 present.");
   post(own, message, target, transfer);
@@ -64,7 +65,7 @@ faro.mixin(HTMLIFrameElement.prototype, {
   get contentDocument() { const id = faro.frameOf(this); return id === null ? null : faro.frameDocument(id); },
   getSVGDocument() { return null; },
 });
-faro.hook('unload', () => { fire(G, 'pagehide', G.PageTransitionEvent, { persisted: false }); fire(document, 'visibilitychange'); fire(G, 'unload'); });
+faro.hook('unload', () => { fire(G, 'pagehide', faro.Events.PageTransitionEvent, { persisted: false }); fire(document, 'visibilitychange'); fire(G, 'unload'); });
 
 // ---------------------------------------------------------------------- teclado
 
@@ -72,7 +73,7 @@ faro.hook('unload', () => { fire(G, 'pagehide', G.PageTransitionEvent, { persist
 faro.hook('frameBlur', () => {
   const e = faro.focused();
   // Sigue siendo el que lo tiene en este documento, para cuando se vuelva.
-  if (e && e.tagName !== 'IFRAME') { fire(e, 'blur', G.FocusEvent, { composed: true }); fire(e, 'focusout', G.FocusEvent, { bubbles: true, composed: true }); }
+  if (e && e.tagName !== 'IFRAME') { fire(e, 'blur', faro.Events.FocusEvent, { composed: true }); fire(e, 'focusout', faro.Events.FocusEvent, { bubbles: true, composed: true }); }
   fire(G, 'blur');
 });
 /** Se ha ido a uno de los de dentro: aquí, quien lo tiene es su `<iframe>`. */
@@ -82,5 +83,5 @@ faro.hook('frameEntered', (_, isNew) => {
   fire(G, 'focus');
   const e = faro.focused();
   // Si se ha enfocado mientras tanto, ya se le ha dicho.
-  if (!isNew && e) { fire(e, 'focus', G.FocusEvent, { composed: true }); fire(e, 'focusin', G.FocusEvent, { bubbles: true, composed: true }); }
+  if (!isNew && e) { fire(e, 'focus', faro.Events.FocusEvent, { composed: true }); fire(e, 'focusin', faro.Events.FocusEvent, { bubbles: true, composed: true }); }
 });

@@ -2,7 +2,7 @@
 
 use faro_css::ComputedStyle;
 use faro_css::values::{Appearance, Content, ContentItem};
-use faro_dom::{Namespace, NodeId, names};
+use faro_dom::{Element, Namespace, NodeId, names};
 
 use super::Builder;
 use crate::input::NaturalSize;
@@ -35,11 +35,13 @@ impl Builder<'_> {
         let control = |width: f32, height: f32| NaturalSize { ratio: None, ..fixed(width, height) };
         let (kind, natural) = match *name {
             names::IMG if self.content.is_broken(node) => {
-                // Sin texto alternativo queda el icono de imagen rota; con él, se escribe.
-                match element.attr(&names::ALT) {
-                    None => (ReplacedKind::Image, fixed(16.0, 16.0)),
-                    Some("") => (ReplacedKind::Image, fixed(0.0, 0.0)),
-                    Some(_) => return None,
+                let has_address = element.attr(&names::SRC).is_some_and(|src| !src.is_empty());
+                match alternative(element) {
+                    // Lo que dice se escribe. Sin eso queda el icono de imagen rota, que no crece con la caja.
+                    Some(text) if !text.is_empty() => return None,
+                    None if has_address => (ReplacedKind::Image, control(16.0, 16.0)),
+                    // Sin dirección ni texto no es nada: muchas páginas dejan así las que aún no hacen falta.
+                    _ => (ReplacedKind::Image, NaturalSize::default()),
                 }
             }
             names::IMG => (ReplacedKind::Image, own),
@@ -53,8 +55,12 @@ impl Builder<'_> {
             names::PROGRESS => (ReplacedKind::Progress, NaturalSize::default()),
             names::METER => (ReplacedKind::Meter, NaturalSize::default()),
             names::INPUT => match element.attr(&names::TYPE).unwrap_or("").to_ascii_lowercase().as_str() {
-                "checkbox" => (ReplacedKind::Checkbox, control(13.0, 13.0)),
-                "radio" => (ReplacedKind::Radio, control(13.0, 13.0)),
+                kind @ ("checkbox" | "radio") => {
+                    // Si los dibuja la página, miden lo que diga ella y nada más.
+                    let side = if *style.appearance() == Appearance::None { 0.0 } else { 13.0 };
+                    let kind = if kind == "radio" { ReplacedKind::Radio } else { ReplacedKind::Checkbox };
+                    (kind, control(side, side))
+                }
                 "range" => (ReplacedKind::Range, self.slider_size(node, style)),
                 "color" => (ReplacedKind::ColorWell, control(44.0, 23.0)),
                 "image" => (ReplacedKind::Image, own),
@@ -86,10 +92,15 @@ impl Builder<'_> {
             let mut parts = text.split(|c: char| c == ',' || c.is_ascii_whitespace()).filter(|p| !p.is_empty());
             let mut next = || parts.next()?.parse::<f32>().ok().filter(|n| n.is_finite());
             let [_, _, width, height] = [next()?, next()?, next()?, next()?];
-            (width > 0.0 && height > 0.0).then_some(width / height)
+            (width > 0.0 && height > 0.0).then_some(Size::new(width, height))
         });
         NaturalSize { width: None, height: None, ratio }
     }
+}
+
+/// Lo que se escribe en el lugar de una imagen que no se puede ver: su texto alternativo o, si no tiene, su título.
+pub(super) fn alternative(element: &Element) -> Option<&str> {
+    element.attr(&names::ALT).or_else(|| element.attr(&names::TITLE))
 }
 
 /// Medida de un atributo como `width="300"`: un entero sin signo, con lo que haya detrás ignorado.

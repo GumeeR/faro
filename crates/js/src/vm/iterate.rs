@@ -5,11 +5,11 @@
 
 use super::registers::store;
 use crate::builtins::iterator;
-use crate::code::Op;
+use crate::code::{Code, Op};
 use crate::iteration::{IteratorRecord, closing_method, step_builtin};
 pub(super) use crate::iteration::{check_result, is_done, iter_result};
 use crate::key::PropertyKey;
-use crate::object::{Flags, Object};
+use crate::object::Object;
 use crate::{Context, JsResult, Value};
 
 /// Lo que da avanzar un iterador.
@@ -20,8 +20,14 @@ pub(super) enum Step {
     Call,
 }
 
+/// Un array que basta con ir leyendo. Lo que ejecutan varios mundos no usa el `Symbol.iterator` que haya puesto la página.
+fn is_plain(ctx: &mut Context, code: &Code, array: &Object) -> bool {
+    ctx.iterates_plainly(array) || code.source.is_shared.get() && ctx.is_own_array(array)
+}
+
 pub(super) fn get_iterator(
     ctx: &mut Context,
+    code: &Code,
     regs: &mut [Value],
     dst: usize,
     src: usize,
@@ -29,7 +35,7 @@ pub(super) fn get_iterator(
 ) -> JsResult<()> {
     if is_loop
         && let Value::Object(array) = &regs[src]
-        && ctx.iterates_plainly(array)
+        && is_plain(ctx, code, array)
     {
         let array = regs[src].clone();
         regs[dst] = array;
@@ -57,12 +63,10 @@ pub(super) fn next(ctx: &mut Context, regs: &mut [Value], iter: usize, call: Op)
     if regs[iter + 1].is_empty_marker() {
         let Value::Int(position) = regs[iter + 2] else { return Ok(Step::Done) };
         let index = position as u32;
-        if index >= iterator.array_length() {
-            return Ok(Step::Done);
-        }
-        let value = match iterator.dense_element(index) {
-            Some(value) => value,
-            None => iterator.get(ctx, index)?,
+        let value = match iterator.array_step(index) {
+            Some(Some(value)) => value,
+            Some(None) => iterator.get(ctx, index)?,
+            None => return Ok(Step::Done),
         };
         regs[iter + 2] = Value::Int(position.wrapping_add(1));
         return Ok(Step::Value(value));
@@ -98,8 +102,14 @@ pub(super) fn value_of(ctx: &mut Context, result: &Value) -> JsResult {
 }
 
 /// Los elementos de `...value`.
-pub(super) fn spread(ctx: &mut Context, value: &Value, is_last_argument: bool) -> JsResult<Vec<Value>> {
+pub(super) fn spread(ctx: &mut Context, code: &Code, value: &Value, is_last_argument: bool) -> JsResult<Vec<Value>> {
     ctx.tick()?;
+    if let Value::Object(array) = value
+        && is_plain(ctx, code, array)
+        && let Some(items) = array.packed_elements()
+    {
+        return Ok(items);
+    }
     if is_last_argument {
         if value.is_nullish() {
             let (what, kind) = (ctx.describe_operand(value), ctx.describe(value));
@@ -114,20 +124,33 @@ pub(super) fn spread(ctx: &mut Context, value: &Value, is_last_argument: bool) -
     ctx.list_from_iterable(value)
 }
 
+/// Lo que hay que copiar para `f(...value)`: el mismo array, si es corriente y no tiene huecos, o uno nuevo.
+pub(super) fn spread_last(ctx: &mut Context, code: &Code, value: &Value) -> JsResult {
+    if let Value::Object(array) = value
+        && is_plain(ctx, code, array)
+        && array.packed_length().is_some()
+    {
+        ctx.tick()?;
+        return Ok(value.clone());
+    }
+    let items = spread(ctx, code, value, true)?;
+    Ok(Value::Object(ctx.new_array(items)))
+}
+
 /// Si en el primer registro hay un array corriente, reparte sus elementos por todos ellos.
-pub(super) fn unpack(ctx: &mut Context, regs: &mut [Value]) -> bool {
+pub(super) fn unpack(ctx: &mut Context, code: &Code, regs: &mut [Value]) -> bool {
     let Value::Object(array) = &regs[0] else { return false };
-    if !ctx.iterates_plainly(array) {
+    if !is_plain(ctx, code, array) {
         return false;
     }
     // El primer registro es el del propio array.
     let array = array.clone();
-    let props = array.props().borrow();
-    let Some(dense) = props.elements.dense().filter(|_| !array.has_flag(Flags::EXOTIC_INDICES)) else { return false };
+    let kind = array.kind();
+    let Some(dense) = kind.dense() else { return false };
     let items = dense.as_slice();
     let present = &items[..regs.len().min(items.len())];
     // Un hueco puede estar tapando una propiedad del prototipo.
-    let is_whole = props.length as usize == items.len() || present.len() == regs.len();
+    let is_whole = dense.length as usize == items.len() || present.len() == regs.len();
     if !is_whole || present.iter().any(Value::is_empty_marker) {
         return false;
     }

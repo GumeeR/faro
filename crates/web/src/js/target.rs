@@ -5,9 +5,14 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use faro_dom::NodeId;
-use faro_js::{Args, Context, HandlerSource, JsResult, NativeData, Object, Trace, Tracer, Value};
+use faro_js::{
+    Args, Context, Forker, Group, HandlerSource, IndexedAccess, JsResult, NamedAccess, NativeData, Object, Trace,
+    Tracer, Value,
+};
 
+use super::named::{FORM_FIELDS, FORM_NAMES, FormNames};
 use super::proxy::behind;
+use super::secret::Secret;
 use super::world::{World, report, world};
 use super::{event, require, wheel};
 
@@ -48,10 +53,26 @@ pub(super) struct Target {
     pub kind: Cell<Kind>,
     pub listeners: RefCell<Vec<Rc<Listener>>>,
     pub handlers: RefCell<HashMap<Rc<str>, Handler>>,
-    /// Por dónde sigue un suceso que sube, en lo que no es un nodo: de una petición de una base de datos a su transacción.
-    pub parent: RefCell<Option<Object>>,
+    /// Lo que casi ningún nodo tiene.
+    other: RefCell<Option<Box<Extra>>>,
+    /// Es un formulario: se llega a sus campos como si fueran propiedades suyas.
+    is_form: bool,
     /// Ya está entre los que a lo mejor paran la rueda.
     pub is_on_wheel: Cell<bool>,
+    /// El árbol suelto en el que está, si es un nodo. Lo pone el mundo antes de cada recolección a fondo.
+    pub group: Cell<Option<Group>>,
+    /// La ventana del documento al que se ha llevado un nodo de otro. Su clase es la de antes, así que por ella no se llega a donde está, y de un nodo
+    /// depende su documento aunque el marco se haya cerrado.
+    pub abode: RefCell<Option<Object>>,
+}
+
+/// Lo que solo llevan unos pocos.
+#[derive(Default)]
+struct Extra {
+    /// Por dónde sigue un suceso que sube: de una petición de una base de datos a su transacción.
+    parent: Option<Object>,
+    secret: Option<Secret>,
+    form: Option<FormNames>,
 }
 
 impl Target {
@@ -60,13 +81,56 @@ impl Target {
             kind: Cell::new(kind),
             listeners: RefCell::default(),
             handlers: RefCell::default(),
-            parent: RefCell::default(),
+            other: RefCell::default(),
+            is_form: false,
             is_on_wheel: Cell::new(false),
+            group: Cell::new(None),
+            abode: RefCell::default(),
         }
+    }
+
+    /// El de un `<form>`.
+    pub fn form(node: NodeId, names: FormNames) -> Target {
+        let target = Target { is_form: true, ..Target::new(Kind::Node(node)) };
+        target.set_form(names);
+        target
+    }
+
+    pub fn is_form(&self) -> bool {
+        self.is_form
+    }
+
+    pub fn set_form(&self, names: FormNames) {
+        self.other.borrow_mut().get_or_insert_default().form = Some(names);
+    }
+
+    /// Hace algo con los nombres de un formulario.
+    pub fn with_form<T>(&self, action: impl FnOnce(&FormNames) -> Option<T>) -> Option<T> {
+        self.other.borrow().as_ref()?.form.as_ref().and_then(action)
     }
 
     pub fn node(&self) -> Option<NodeId> {
         if let Kind::Node(node) = self.kind.get() { Some(node) } else { None }
+    }
+
+    /// Por dónde sigue un suceso que sube.
+    pub fn parent(&self) -> Option<Object> {
+        self.other.borrow().as_ref()?.parent.clone()
+    }
+
+    pub fn set_parent(&self, parent: Option<Object>) {
+        let old = std::mem::replace(&mut self.other.borrow_mut().get_or_insert_default().parent, parent);
+        drop(old);
+    }
+
+    /// Mira lo que guarda de la parte de JavaScript.
+    pub fn with_secret<T>(&self, action: impl FnOnce(&mut Secret) -> T) -> Option<T> {
+        self.other.borrow_mut().as_mut()?.secret.as_mut().map(action)
+    }
+
+    pub fn set_secret(&self, secret: Secret) {
+        let old = self.other.borrow_mut().get_or_insert_default().secret.replace(secret);
+        drop(old);
     }
 
     /// Una función apuntada sigue ahí: el hueco de una propiedad `on…` puede haberse quedado vacío.
@@ -102,7 +166,15 @@ impl Target {
 
 impl Trace for Target {
     fn trace(&self, tracer: &mut Tracer<'_>) {
-        self.parent.borrow().iter().for_each(|parent| parent.trace(tracer));
+        // Desde un nodo se llega a todos los de su árbol.
+        if let Some(group) = self.group.get() {
+            tracer.reaches(group);
+        }
+        self.abode.borrow().iter().for_each(|object| object.trace(tracer));
+        if let Some(other) = &*self.other.borrow() {
+            other.parent.iter().for_each(|object| object.trace(tracer));
+            other.secret.iter().for_each(|secret| secret.trace(tracer));
+        }
         for listener in self.listeners.borrow().iter() {
             listener.callback.iter().for_each(|f| f.trace(tracer));
         }
@@ -121,6 +193,47 @@ impl NativeData for Target {
             Kind::Window => "Window",
             Kind::Other => "EventTarget",
         }
+    }
+
+    fn indexed(&self) -> Option<&'static IndexedAccess> {
+        self.is_form.then_some(&FORM_FIELDS)
+    }
+
+    fn named(&self) -> Option<&'static NamedAccess> {
+        self.is_form.then_some(&FORM_NAMES)
+    }
+
+    /// Lo que tenga un objeto de un mundo que aún no ha estrenado nadie.
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        if self.is_form || self.is_on_wheel.get() || self.group.get().is_some() {
+            return None;
+        }
+        let listeners = self.listeners.borrow();
+        let listeners = listeners.iter().filter(|listener| !listener.is_removed.get()).map(|listener| {
+            Rc::new(Listener {
+                kind: listener.kind.clone(),
+                callback: listener.callback.as_ref().map(|callback| forker.object(callback)),
+                is_removed: Cell::new(false),
+                ..**listener
+            })
+        });
+        let listeners = RefCell::new(listeners.collect());
+        let handlers = self.handlers.borrow();
+        let handlers = handlers.iter().map(|(kind, handler)| {
+            let handler = match handler {
+                Handler::Function(function) => Handler::Function(forker.object(function)),
+                other => other.clone(),
+            };
+            (kind.clone(), handler)
+        });
+        let handlers = RefCell::new(handlers.collect());
+        let abode = RefCell::new(self.abode.borrow().as_ref().map(|object| forker.object(object)));
+        let other = self.other.borrow().as_ref().map(|other| {
+            let parent = other.parent.as_ref().map(|object| forker.object(object));
+            Box::new(Extra { parent, secret: other.secret.as_ref().map(|secret| secret.fork(forker)), form: None })
+        });
+        let other = RefCell::new(other);
+        Some(Rc::new(Target { listeners, handlers, other, abode, ..Target::new(self.kind.get()) }))
     }
 }
 
@@ -237,7 +350,18 @@ fn add(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     target.listeners.borrow_mut().push(Rc::new(listener));
     let object = this.as_object().cloned().unwrap_or_else(|| ctx.global());
     wheel::note(ctx, &object, &kind);
+    note_heard(ctx, &object, &target, &kind);
     Ok(Value::Undefined)
+}
+
+/// Lo que devuelve `matchMedia` avisa aunque la página no lo guarde, mientras alguien lo oiga. Lo lleva la parte de JavaScript.
+pub(super) fn note_heard(ctx: &mut Context, object: &Object, target: &Target, kind: &str) {
+    if kind != "change" || target.kind.get() != Kind::Other {
+        return;
+    }
+    let args = [object.clone().into(), target.hears(kind).into()];
+    // Solo apunta, y no llama a nada de la página.
+    let _ = ctx.at_home(object, |ctx| world(ctx).hook(ctx, "heard", &args));
 }
 
 /// Los gestos que mueven la página no la frenan salvo que se pida, si se escuchan en un sitio por el que pasan todos (DOM §2.7).
@@ -265,6 +389,9 @@ fn remove(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     if let Some(position) = position {
         let removed = target.listeners.borrow_mut().remove(position);
         removed.is_removed.set(true);
+        if let Some(object) = this.as_object() {
+            note_heard(ctx, object, &target, &kind);
+        }
     }
     Ok(Value::Undefined)
 }

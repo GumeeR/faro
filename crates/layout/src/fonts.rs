@@ -4,8 +4,8 @@ use std::sync::Arc;
 
 use faro_base::Lu;
 use faro_css::values::{
-    AutoNone, AutoOr, FontFamily, FontKerning, FontStyle, FontVariantCaps, FontVariantEastAsian, FontVariantLigatures,
-    FontVariantNumeric, FontVariantPosition, GenericFamily as CssGeneric, LineHeight, NormalOr,
+    AutoNone, AutoOr, BoxSize, FontFamily, FontKerning, FontStyle, FontVariantCaps, FontVariantEastAsian,
+    FontVariantLigatures, FontVariantNumeric, FontVariantPosition, GenericFamily as CssGeneric, LineHeight, NormalOr,
 };
 use faro_css::{ComputedStyle, FontMetrics};
 use faro_font::{Caps, Family, Feature, Font, FontContext, FontRequest, GenericFamily, Slope, Synthesis, Tag};
@@ -191,6 +191,20 @@ impl TextStyle {
             font,
             request,
         }
+    }
+
+    /// El de un campo de una línea. Como en Chromium, su `line-height` no cuenta si no caben las letras o si el campo ya tiene un alto mayor: la línea va
+    /// centrada en él de todas formas.
+    pub fn of_field(fonts: &FontContext, style: &ComputedStyle) -> TextStyle {
+        let mut own = TextStyle::new(fonts, style);
+        let fixed = match style.height() {
+            BoxSize::Length(height) if !height.has_percentage() => Lu::from_f32(height.resolve(0.0)),
+            _ => Lu::ZERO,
+        };
+        if !own.is_normal_height && (Lu::from_f32(own.request.size) >= own.line_height || fixed > own.line_height) {
+            (own.line_height, own.is_normal_height) = (normal_line_height(&own.font), true);
+        }
+        own
     }
 }
 

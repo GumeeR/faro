@@ -4,7 +4,7 @@ use crate::builtins::Wrapper;
 use crate::key::PropertyKey;
 use crate::memory::List;
 use crate::number::{self, string_to_number};
-use crate::object::new_string_object;
+use crate::object::{new_string_object, untouched_arguments};
 use crate::{BigInt, Context, JsResult, JsString, Object, Value};
 
 /// Mayor entero que un número representa sin saltos: 2⁵³−1.
@@ -355,6 +355,9 @@ impl Context {
             return Err(self.type_error("CreateListFromArrayLike called on non-object"));
         };
         if let Some(items) = object.packed_elements() {
+            return Ok(items);
+        }
+        if let Some(items) = untouched_arguments(self, object) {
             return Ok(items);
         }
         let length = self.length_of(object)?;

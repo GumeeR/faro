@@ -1,0 +1,55 @@
+— lo que recorta
+lo de fuera de su sitio: absoluta true 1.00 10,200,50,50 de 10,200,50,50, raíz 0,0,800,600
+  fija true 1.00 150,10,50,50 de 150,10,50,50, raíz 0,0,800,600
+  larga true 0.25 0,0,100,20 de 0,0,400,20, raíz 0,0,800,600
+  baja false 0.00 0,0,0,0 de 0,220,100,10, raíz 0,0,800,600
+su propia forma: forma true 0.40 0,0,100,40 de 0,0,100,100, raíz 0,0,800,600
+  antigua true 0.40 110,0,40,100 de 110,0,100,100, raíz 0,0,800,600
+la forma de otra: x true 0.50 0,0,60,10 de 0,0,60,20, raíz 0,0,800,600
+un solo eje: x true 0.40 0,0,40,100 de 0,0,100,100, raíz 0,0,800,600
+con borde: x true 0.16 10,10,40,40 de 10,10,100,100, raíz 0,0,800,600
+con margen: x true 0.30 0,0,55,55 de 0,0,100,100, raíz 0,0,800,600
+redonda: x true 1.00 0,0,10,10 de 0,0,10,10, raíz 0,0,800,600
+contain: x true 0.16 0,0,40,40 de 0,0,100,100, raíz 0,0,800,600
+agrandada: x true 0.44 0,10,40,40 de 0,10,60,60, raíz 0,0,800,600
+en una línea: x false 0.00 0,0,0,0 de 0,33,200,10, raíz 0,0,800,600
+un dibujo: x true 0.50 25,0,25,50 de 25,0,50,50, raíz 0,0,800,600
+lo que no se ve: transparente true 1.00 0,0,100,100 de 0,0,100,100, raíz 0,0,800,600
+  oculta true 1.00 0,0,100,100 de 0,0,100,100, raíz 0,0,800,600
+  vacía true 1.00 350,0,0,0 de 350,0,0,0, raíz 0,0,800,600
+  pegada true 0.00 0,0,100,0 de 0,-100,100,100, raíz 0,0,800,600
+  ninguna false 0.00 0,0,0,0 de 0,0,0,0, raíz 0,0,0,0
+  plegada true 0.00 0,0,50,0 de 0,0,50,20, raíz 0,0,800,600
+en un desplegable: x false 0.00 0,0,0,0 de 0,0,0,0, raíz 0,0,0,0
+— en una sombra
+x true 0.50 0,0,60,30 de 0,0,120,30, raíz 0,0,800,600
+  y false 0.00 0,0,0,0 de 0,130,60,10, raíz 0,0,800,600
+— raíces
+con barra: x true 0.40 5,85,50,20 de 5,85,50,50, raíz 5,5,100,100
+con margen: x true 0.60 5,85,50,30 de 5,85,50,50, raíz -5,-5,120,120
+con margen relativo: x true 0.20 5,85,50,10 de 5,85,50,50, raíz -15,15,140,80
+desplazada: x true 1.00 5,55,50,50 de 5,55,50,50, raíz 5,5,100,100
+ella misma: caja false 0.00 0,0,0,0 de 0,0,0,0, raíz 0,0,0,0
+lo que se escapa: escapada false 0.00 0,0,0,0 de 0,0,0,0, raíz 0,0,0,0
+  quieta true 1.00 0,0,800,10 de 0,0,800,10, raíz 0,0,800,20
+desde el documento: escapada true 1.00 0,420,20,20 de 0,420,20,20, raíz 0,0,800,600
+desde <html>: escapada false 0.00 0,0,0,0 de 0,0,0,0, raíz 0,0,0,0
+  quieta true 1.00 0,0,800,10 de 0,0,800,10, raíz 0,0,800,20
+desde <body>: escapada false 0.00 0,0,0,0 de 0,0,0,0, raíz 0,0,0,0
+  quieta true 1.00 0,0,800,10 de 0,0,800,10, raíz 0,0,800,20
+sin recortar: dentro true 0.47 5,5,55,55 de 5,5,80,80, raíz 0,0,60,60
+— en un marco
+a medias: x true 0.22 0,20,100,13 de 0,20,200,30, raíz 0,0,800,600
+  y false 0.00 0,0,0,0 de 0,150,20,30, raíz 0,0,800,600
+desde su documento: x true 0.50 0,20,100,30 de 0,20,200,30, raíz 0,0,100,80
+  y false 0.00 0,0,0,0 de 0,150,20,30, raíz 0,0,100,80
+con margen: x true 0.22 0,20,100,13 de 0,20,200,30, raíz -30,-30,860,660
+mirado desde fuera: x true 0.22 0,20,100,13 de 0,20,200,30, raíz 0,0,800,600
+con una raíz de fuera: x false 0.00 0,0,0,0 de 0,0,0,0, raíz 0,0,0,0
+avisos al mover lo de fuera: true,false,true,false
+agrandado: x true 0.50 0,0,100,30 de 0,0,200,30, raíz 0,0,800,600
+debajo de la ventana: x false 0.00 0,0,0,0 de 0,0,200,30, raíz 0,0,800,600
+— en uno de otro origen
+suelto: true 0.50 0,0,100,30 de 0,0,200,30, raíz nada
+documento: true 0.50 0,0,100,30 de 0,0,200,30, raíz 0,0,100,50
+margen: true 0.50 0,0,100,30 de 0,0,200,30, raíz nada

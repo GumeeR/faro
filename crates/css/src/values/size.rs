@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use super::anchor::{AnchorFunction, AnchorUse};
 use super::calc::{CalcSyntax, CalcType, Keyword, Node, PercentBasis, parse_sum_inside};
 use super::generic::{Legacy, LegacyKeywords, NonNegative, NoneOr};
 use super::macros::{keywords, staged};
@@ -9,6 +10,7 @@ use super::measures::{Bounded, clamp_length, to_f32};
 use super::numeric::{Length, LengthPercentage, Number, Range, Ranged};
 use super::units::{Quantity, Unit};
 use super::{Animate, Blend, CssWriter, LengthOrPercentage, Magnify, Parse, Px, Specified, Stage, ToComputed, ToCss};
+use crate::cascade::{Turn, answer_node};
 use crate::context::{ComputeContext, ParseContext};
 use crate::syntax::{Parser, Token};
 
@@ -106,6 +108,48 @@ impl BoxSize {
         if let BoxSize::Length(length) = self { Some(length) } else { None }
     }
 
+    /// Verdadero si pregunta por la medida de un ancla.
+    pub(crate) fn asks_anchors(&self) -> bool {
+        match self {
+            BoxSize::Keyword(_) => false,
+            BoxSize::Length(length) => length.asks_anchors(),
+            BoxSize::CalcSize(calc) => {
+                calc.expression.any(&|n| matches!(n, Node::Anchor(_)))
+                    || calc.basis().is_some_and(BoxSize::asks_anchors)
+            }
+        }
+    }
+
+    /// Con las respuestas puestas. `None` si alguna falta y no tiene reserva.
+    pub(crate) fn answered(&self, answer: &mut dyn FnMut(&AnchorFunction) -> Option<f32>) -> Option<BoxSize> {
+        Some(match self {
+            BoxSize::Keyword(_) => self.clone(),
+            BoxSize::Length(length) => BoxSize::Length(length.answered(answer)?),
+            BoxSize::CalcSize(calc) => BoxSize::CalcSize(Arc::new(CalcSize {
+                basis: match &calc.basis {
+                    CalcSizeBasis::Any => CalcSizeBasis::Any,
+                    CalcSizeBasis::Size(size) => CalcSizeBasis::Size(size.answered(answer)?),
+                },
+                expression: answer_node(&calc.expression, answer)?,
+            })),
+        })
+    }
+
+    /// Lo que queda después de una vuelta. `horizontal` es el eje de la propiedad en la que está.
+    pub(crate) fn turned(&self, turn: &Turn, horizontal: bool) -> BoxSize {
+        match self {
+            BoxSize::Keyword(_) => self.clone(),
+            BoxSize::Length(length) => BoxSize::Length(length.turned(turn, horizontal)),
+            BoxSize::CalcSize(calc) => BoxSize::CalcSize(Arc::new(CalcSize {
+                basis: match &calc.basis {
+                    CalcSizeBasis::Any => CalcSizeBasis::Any,
+                    CalcSizeBasis::Size(size) => CalcSizeBasis::Size(size.turned(turn, horizontal)),
+                },
+                expression: turn.node(&calc.expression, horizontal),
+            })),
+        }
+    }
+
     /// Verdadero si hay un porcentaje por medio.
     pub fn has_percentage(&self) -> bool {
         match self {
@@ -130,6 +174,13 @@ enum Allowed {
     None,
 }
 
+impl Allowed {
+    /// Lo que mide un ancla no sirve para `flex-basis`: lo anclado no está en ninguna caja flex.
+    fn anchors(self) -> AnchorUse {
+        if self == Allowed::AutoContent { AnchorUse::Nothing } else { AnchorUse::Size }
+    }
+}
+
 impl SpecifiedBoxSize {
     fn parse_with(p: &mut Parser<'_>, cx: &ParseContext, allowed: Allowed) -> Option<Self> {
         if let Some(keyword) = p.attempt(|p| {
@@ -147,7 +198,7 @@ impl SpecifiedBoxSize {
             args.finish()?;
             return Some(SpecifiedBoxSize::CalcSize(Arc::new(calc)));
         }
-        NonNegative::<LengthPercentage>::parse(p, cx).map(|v| SpecifiedBoxSize::Length(v.0))
+        LengthPercentage::parse_anchored(p, cx, Range::NON_NEGATIVE, allowed.anchors()).map(SpecifiedBoxSize::Length)
     }
 }
 
@@ -166,8 +217,8 @@ impl SpecifiedCalcSize {
         p.comma().then_some(())?;
         let size = [("size", Keyword::Size, length)];
         let keywords = if matches!(basis, CalcSizeBasis::Any) { &[][..] } else { &size[..] };
-        let (expression, ty) =
-            parse_sum_inside(p, &CalcSyntax { percent: PercentBasis::Resolved(Quantity::Length), keywords })?;
+        let (percent, anchors) = (PercentBasis::Resolved(Quantity::Length), allowed.anchors());
+        let (expression, ty) = parse_sum_inside(p, &CalcSyntax { percent, keywords, anchors })?;
         (ty == length).then_some(SpecifiedCalcSize { basis, expression })
     }
 }

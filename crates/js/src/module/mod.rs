@@ -8,6 +8,7 @@ mod evaluate;
 mod link;
 
 use faro_base::hash::{HashMap, HashSet};
+use faro_base::lifespan::short_lived;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -92,6 +93,12 @@ pub(crate) struct ModuleMap {
     all: Vec<Module>,
     /// Cuántos han llegado a esperar por un `await`.
     async_count: u32,
+}
+
+impl ModuleMap {
+    pub(crate) fn is_empty(&self) -> bool {
+        self.entries.is_empty() && self.all.is_empty()
+    }
 }
 
 impl Trace for ModuleMap {
@@ -264,7 +271,8 @@ impl Context {
         let source = Source::at_line(url, text, first_line);
         source.is_module.set(true);
         self.check_source(source.text.len())?;
-        let program = parse_module(&source.text).map_err(|error| self.syntax_failure(&source, &error))?;
+        let program =
+            short_lived(|| parse_module(&source.text)).map_err(|error| self.syntax_failure(&source, &error))?;
         let heap = self.heap().clone();
         let env = compiler::Env { heap: &heap, stack_limit: self.stack_limit() };
         let info =

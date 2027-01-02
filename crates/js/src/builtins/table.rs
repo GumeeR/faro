@@ -8,7 +8,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 
 use crate::key::spread;
 use crate::memory::List;
-use crate::{Trace, Tracer, Value};
+use crate::{Forker, Trace, Tracer, Value};
 
 const VACANT: u32 = u32::MAX;
 
@@ -107,6 +107,15 @@ impl Table {
         self.next_number += 1;
         self.live += 1;
         None
+    }
+
+    /// Otra con las copias de lo mismo y en el mismo orden. Las claves que son objetos cambian de sitio en la tabla.
+    pub(crate) fn fork(&self, forker: &mut Forker) -> Table {
+        let mut copy = Table::default();
+        for entry in self.entries.iter().filter(|entry| !entry.key.is_empty_marker()) {
+            copy.set(forker.value(&entry.key), forker.value(&entry.value));
+        }
+        copy
     }
 
     fn place(&mut self, hash: usize, position: u32) {

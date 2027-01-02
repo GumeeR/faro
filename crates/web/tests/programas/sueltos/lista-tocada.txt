@@ -1,0 +1,11 @@
+— querySelectorAll tras innerHTML vacío, con propiedades
+3
+<p.a> 1 uno negrita null
+oyente 1
+<p.a> 2 dos null
+oyente 2
+<p.a> 3 tres null
+oyente 3
+{fuerte: true}
+— la lista como única referencia, dos veces
+true sí 2

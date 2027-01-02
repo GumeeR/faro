@@ -1,0 +1,47 @@
+— en un formulario
+a INPUT/a/ true
+b INPUT/b/ true
+submit BUTTON/submit/ true
+method get false
+nueva nueva3 true
+otra otra3 true
+length 3 false
+reset reset3 true
+— un campo que llega después
+0
+INPUT/luego/ true
+0
+nada
+1
+INPUT/luego/ true
+1
+nada
+2
+INPUT/luego/ true
+2
+nada
+3
+INPUT/luego/ true
+3
+nada
+— lo que hereda de un formulario
+3 true a,z0,z1,z2,z3 INPUT/a/
+— en la ventana
+mio DIV//mio mio3 true bien
+fotoid IMG/foto/fotoid fotoid3 true bien
+pieza EMBED/pieza/ pieza3 true bien
+nuevaGlobal nada nuevaGlobal3 true bien
+document documento documento true TypeError
+undefined nada nada true TypeError
+onclick null null true bien
+string true undefined
+— en el documento
+foto IMG/foto/fotoid true bien
+pieza EMBED/pieza/ true bien
+suya suya3 true bien
+title title3 false bien
+TypeError
+body BODY// false TypeError
+nodeType 9 false TypeError
+— en los datos de un elemento
+mio {uno: "3", dosTres: "3"} red 3 3

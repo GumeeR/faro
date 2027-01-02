@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script><body>
+<form id=f><object id=o name=n></object></form>
+<script>
+// etiqueta y propiedades, con el atributo si se llama distinto que en minúsculas.
+const TABLA = {
+  a: 'coords charset rev shape', area: 'noHref', body: 'link vLink aLink bgColor text background', br: 'clear', col: 'align ch:char chOff:charoff vAlign', colgroup: 'align ch:char chOff:charoff vAlign',
+  dl: 'compact', menu: 'compact', ol: 'compact', ul: 'compact type', embed: 'align name', frame: 'name scrolling src frameBorder longDesc noResize marginHeight marginWidth', frameset: 'cols rows',
+  hr: 'color noShade size width', html: 'version', img: 'lowsrc align hspace vspace longDesc border', legend: 'align', marquee: 'behavior bgColor direction height hspace loop scrollAmount scrollDelay trueSpeed vspace width',
+  meta: 'scheme', object: 'useMap align archive code declare hspace standby vspace codeBase codeType border', param: 'type valueType', pre: 'width', script: 'event htmlFor:for',
+  tbody: 'ch:char chOff:charoff vAlign', tfoot: 'ch:char chOff:charoff vAlign', thead: 'ch:char chOff:charoff vAlign', td: 'axis height ch:char chOff:charoff noWrap bgColor', th: 'axis height ch:char chOff:charoff noWrap bgColor', tr: 'ch:char chOff:charoff',
+};
+const VALORES = [null, 5, -3, ' Ab ', '', true, false, '2147483648'];
+const que = (v) => (typeof v === 'string' ? JSON.stringify(v.replace(/^file:.*\//, '…/')) : String(v));
+prueba('tabla', () => {
+  for (const [tag, props] of Object.entries(TABLA)) for (const entry of props.split(' ')) {
+    const [prop, name = prop.toLowerCase()] = entry.split(':');
+    const e = document.createElement(tag), out = [prop in e, prop in Object.getPrototypeOf(e), que(e[prop])];
+    for (const v of VALORES) { try { e[prop] = v; } catch (x) { out.push(x.name); continue; } out.push(que(e.getAttribute(name)) + '→' + que(e[prop])); }
+    e.setAttribute(name, '7px'); out.push(que(e[prop]));
+    log(tag, prop, out.join(' '));
+  }
+});
+prueba('formularios', () => {
+  log(f.encoding, f.rel, Object.prototype.toString.call(f.relList), f.relList === f.relList);
+  f.encoding = 'text/plain'; log(f.getAttribute('enctype'), f.encoding, f.enctype); f.encoding = 'nada'; log(f.getAttribute('enctype'), f.encoding);
+  f.rel = 'noopener next'; log(f.relList.length, f.relList.value, f.relList.supports('noopener'), f.relList.supports('noreferrer'), f.relList.supports('opener'), f.relList.supports('next'));
+});
+prueba('object en un formulario', () => {
+  log(o.form === f, o.willValidate, Object.prototype.toString.call(o.validity), o.validity === o.validity, o.validity.valid, JSON.stringify(o.validationMessage), o.checkValidity(), o.reportValidity());
+  o.setCustomValidity('mal'); log(o.validity.customError, o.validity.valid, JSON.stringify(o.validationMessage), o.checkValidity(), document.createElement('object').form);
+});
+prueba('documento', () => {
+  const d = document, x = new DOMParser().parseFromString('<a/>', 'text/xml');
+  log(d.xmlEncoding, d.xmlVersion, d.xmlStandalone, x.xmlEncoding, x.xmlVersion, x.xmlStandalone);
+  for (const [prop, attr] of [['fgColor', 'text'], ['linkColor', 'link'], ['vlinkColor', 'vlink'], ['alinkColor', 'alink'], ['bgColor', 'bgcolor']]) {
+    const antes = que(d[prop]); d[prop] = 'red'; const puesto = que(d.body.getAttribute(attr)) + que(d[prop]); d[prop] = null; log(prop, antes, puesto, que(d.body.getAttribute(attr)), prop in Document.prototype);
+    d.body.removeAttribute(attr);
+  }
+});
+prueba('sucesos de frameset', () => {
+  const s = document.createElement('frameset'), f2 = () => {};
+  for (const n of ['onafterprint', 'onbeforeprint', 'onbeforeunload', 'onhashchange', 'onlanguagechange', 'onmessage', 'onmessageerror', 'onoffline', 'ononline', 'onpagehide', 'onpageshow', 'onpopstate', 'onrejectionhandled', 'onstorage', 'onunhandledrejection', 'onunload']) {
+    s[n] = f2; log(n, n in HTMLFrameSetElement.prototype, window[n] === f2); s[n] = null;
+  }
+});
+</script>

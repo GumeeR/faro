@@ -1,0 +1,21 @@
+— childNodes y children
+3 2 NodeList [<a>, #text "texto", <b>] p-b raíz
+4 3 HTMLCollection [<a>, <b>, <i>]
+— getElementsByTagName y getElementsByClassName
+2 1 p-li raíz
+2 HTMLCollection [<li.k>, <li.k>] true
+— una colección vacía que luego se llena
+0
+1 HTMLCollection [<em>]
+— form.elements
+4 ana 2 p-button raíz
+1 false
+— select.options
+3 true true p-option raíz b
+false c
+— labels
+1 p-label p-input raíz
+1 dos p-input
+— rows, cells y tBodies
+2 2 1 p-tr raíz
+3 123 raíz

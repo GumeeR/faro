@@ -110,13 +110,16 @@ impl LayoutTree {
         let Some(id) = self.box_of(node).filter(|id| !self[*id].is_fragmented()) else { return Size::default() };
         let id = if is_page(document, node) { self.root() } else { id };
         let b = &self[id];
+        if document.is_html(node, &names::SELECT) && !b.is_scroll_container() {
+            // Lo elegido va en una caja que no deja salir nada.
+            let own = b.padding_box();
+            return Size::new(own.width.round(), own.height.round());
+        }
         let mut size = b.scrollable.size();
         size.height += self.stretch(id);
         if document.is_html(node, &names::INPUT) && b.auto_size.width.is_some() {
-            // Lo que mide el texto, que en un campo nunca se sale por los lados.
-            let text =
-                b.children().iter().map(|c| self[*c].scrollable.width).chain(b.lines.iter().map(|l| l.rect.width));
-            size.width = text.fold(b.content_box().width, Lu::max);
+            // Tampoco aquí cuenta el relleno, y a lo alto un campo no se desplaza.
+            size = Size::new(size.width - b.padding.horizontal(), b.padding_box().height);
         }
         Size::new(size.width.round(), size.height.round())
     }

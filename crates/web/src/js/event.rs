@@ -7,7 +7,8 @@ use faro_dom::{Document, NodeId, NodeKind};
 use faro_js::{Args, Context, JsResult, NativeData, Object, Trace, Tracer, Value};
 
 use super::proxy::behind;
-use super::target::{Handler, Kind, Listener, Target, handler};
+use super::secret::Secret;
+use super::target::{Handler, Kind, Listener, Target, handler, note_heard};
 use super::world::{World, world};
 use super::{exception, require, wheel};
 
@@ -63,6 +64,8 @@ pub(super) struct Event {
     path: RefCell<Vec<Step>>,
     position: Cell<usize>,
     time: f64,
+    /// Lo de las clases que heredan de esta.
+    pub secret: RefCell<Option<Secret>>,
 }
 
 impl Event {
@@ -85,6 +88,7 @@ impl Event {
             path: RefCell::default(),
             position: Cell::new(0),
             time,
+            secret: RefCell::default(),
         }
     }
 
@@ -101,6 +105,7 @@ impl Trace for Event {
             slot.borrow().iter().for_each(|o| o.trace(tracer));
         }
         self.path.borrow().iter().filter_map(|s| s.object.as_ref()).for_each(|o| o.trace(tracer));
+        self.secret.borrow().iter().for_each(|secret| secret.trace(tracer));
     }
 }
 
@@ -165,7 +170,7 @@ fn dispatch_here(ctx: &mut Context, target: &Object, event: &Object) -> bool {
         Kind::Node(node) => world.read(|d| node_path(d, node, related, data.composed.get(), &kind)),
         Kind::Window => vec![Step { kind: Kind::Window, object: None, target: None, related: None }],
         Kind::Other => {
-            let up = |object: &Object| object.data::<Target>().and_then(|own| own.parent.borrow().clone());
+            let up = |object: &Object| object.data::<Target>().and_then(|own| own.parent());
             let line = std::iter::successors(Some(target.clone()), up);
             line.map(|own| Step { kind: Kind::Other, object: Some(own), target: None, related: None }).collect()
         }
@@ -380,6 +385,7 @@ fn call_listeners(
         if listener.once {
             target.listeners.borrow_mut().retain(|l| !Rc::ptr_eq(l, &listener));
             listener.is_removed.set(true);
+            note_heard(ctx, object, target, &listener.kind);
         }
         data.is_passive.set(listener.passive);
         match &listener.callback {

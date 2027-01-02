@@ -246,6 +246,12 @@ pub(crate) enum Op {
     CallPlain { dst: Reg, func: Reg, argc: u16 },
     // Igual, con los argumentos en un array en `func + 2`.
     CallArray { dst: Reg, func: Reg },
+    // Igual, con `argc` argumentos y detrás de ellos lo que ha dejado `SpreadLast`, o un booleano si hay que pasar los de esta función, que no se han llegado a
+    // juntar: todos, o con `true` los de `...resto`.
+    CallSpread { dst: Reg, func: Reg, argc: u16 },
+    // `f.apply(x, list)`, con `apply` en `func`, `f` en `func + 1` y `x` en `func + 2`. En `list` está la variable de `arguments` o de `...resto`. Si no se ha
+    // llegado a crear, `f` recibe los argumentos de esta función tal como llegaron.
+    CallForward { dst: Reg, func: Reg, list: Reg },
     New { dst: Reg, func: Reg, argc: u16 },
     NewArrayArgs { dst: Reg, func: Reg },
     // El constructor del que hereda la clase `class`.
@@ -268,6 +274,8 @@ pub(crate) enum Op {
     ReturnUndefined,
     MakeArguments { dst: Reg },
     MakeRest { dst: Reg },
+    // Prepara el último argumento de una llamada, que es `...src`: deja un array del que basta con copiar los elementos.
+    SpreadLast { dst: Reg, src: Reg },
 
     // ------------------------------------------------------------------ errores
     Throw { src: Reg },

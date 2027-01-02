@@ -55,25 +55,28 @@ impl Damage {
     }
 }
 
-/// Lo que está pendiente de recalcular.
+/// Lo que está pendiente de recalcular. Mientras algo se mueve se hace uno en cada fotograma, y suele llevar cuatro cosas: por eso no son [`NodeMap`], que
+/// mide lo que el documento entero.
 #[derive(Default)]
 struct Dirty {
     everything: bool,
-    nodes: NodeMap<Level>,
+    nodes: HashMap<NodeId, Level>,
     /// Elementos con alguno pendiente entre sus descendientes.
-    above: NodeMap<()>,
+    above: HashSet<NodeId>,
     /// Los de `nodes` y los de `above`, para no tener que buscarlos entre todos los demás. Puede haber repetidos.
     list: Vec<NodeId>,
     /// Lo que hay que rehacer aunque no cambie ningún estilo: ha entrado o ha salido un nodo.
     floor: Change,
     /// Elementos que ya se han mirado, con todos los que los siguen, porque ha cambiado algo delante de ellos.
-    after: NodeMap<()>,
+    after: HashSet<NodeId>,
     /// Lo mismo con todos los que los preceden, porque ha cambiado algo detrás.
-    before: NodeMap<()>,
+    before: HashSet<NodeId>,
     /// Elementos que se han apuntado con todos los hermanos que los siguen.
-    trains: NodeMap<Level>,
+    trains: HashMap<NodeId, Level>,
+    /// Los que tienen ya apuntados a todos sus hijos.
+    families: HashMap<NodeId, Level>,
     /// Lo que ha cambiado, y todo lo que lo contiene: ahí puede haber un `:has()` que ahora diga otra cosa.
-    near: NodeMap<()>,
+    near: HashSet<NodeId>,
 }
 
 /// Cuánto hay que recalcular a partir de un elemento.
@@ -201,8 +204,8 @@ impl StyleTree {
     pub fn is_dirty(&self) -> bool {
         self.dirty.everything
             || self.dirty.floor > Change::None
-            || self.dirty.nodes.iter().next().is_some()
-            || self.dirty.near.iter().next().is_some()
+            || !self.dirty.nodes.is_empty()
+            || !self.dirty.near.is_empty()
     }
 
     /// Obliga a recalcularlo todo. Hace falta si cambia algo que el documento no sabe, como una fuente que termina de llegar.
@@ -237,6 +240,18 @@ impl StyleTree {
         self.styles.get(node)?.pseudo(which).map(|look| &look.own)
     }
 
+    /// Los estilos de todo lo que se dibuja, también los de los pseudoelementos. Lo que se anima da dos: el que se ve y el que tendría parado.
+    pub fn all(&self) -> impl Iterator<Item = &ComputedStyle> {
+        let looks = self
+            .styles
+            .iter()
+            .flat_map(|(_, entry)| std::iter::once(&entry.look).chain(entry.pseudos.iter().map(|(_, look)| look)));
+        looks.flat_map(|look| {
+            let still = (!Arc::ptr_eq(&look.own, &look.base)).then_some(&*look.base);
+            std::iter::once(&*look.own).chain(still)
+        })
+    }
+
     /// El estilo de un elemento, o de uno de sus pseudoelementos, sin lo que le imponen las animaciones: sobre él se calculan los fotogramas.
     pub fn base(&self, node: NodeId, pseudo: Option<&PseudoElement>) -> Option<&Arc<ComputedStyle>> {
         let entry = self.styles.get(node)?;
@@ -257,15 +272,17 @@ impl StyleTree {
                 Mutation::Children { parent, added, removed, previous, next } => {
                     self.dirty.floor = Change::Rebuild;
                     for node in added.iter().chain(removed) {
-                        self.dirty.trains.remove(*node);
-                        self.dirty.after.remove(*node);
-                        self.dirty.before.remove(*node);
+                        self.dirty.trains.remove(node);
+                        self.dirty.after.remove(node);
+                        self.dirty.before.remove(node);
                     }
-                    for node in removed {
-                        // Si alguien lo vuelve a poner en otro sitio, todo lo suyo puede ser distinto.
-                        for id in document.inclusive_descendants(*node) {
+                    // Si alguien lo vuelve a poner en otro sitio, todo lo suyo puede ser distinto. También lo que hay en sus árboles de sombra.
+                    let mut gone = removed.clone();
+                    while let Some(top) = gone.pop() {
+                        for id in document.inclusive_descendants(top) {
                             self.styles.remove(id);
                             self.apart.forget(id);
+                            gone.extend(document.shadow_root(id));
                         }
                     }
                     for node in added {
@@ -317,7 +334,7 @@ impl StyleTree {
         while let Some(node) = next {
             let known = if is_after { &mut self.dirty.after } else { &mut self.dirty.before };
             // Los que hay más allá de uno ya mirado también lo están. Los que han entrado después se apuntaron al entrar.
-            if known.insert(node, ()).is_some() {
+            if !known.insert(node) {
                 break;
             }
             if let Some(names) = names_of(document, node) {
@@ -396,7 +413,7 @@ impl StyleTree {
     fn approach(&mut self, document: &Document, node: NodeId) {
         let mut up = (!self.dirty.everything).then_some(node);
         while let Some(at) = up {
-            if self.dirty.near.insert(at, ()).is_some() {
+            if !self.dirty.near.insert(at) {
                 break;
             }
             up = document.parent(at).or_else(|| document.host(at));
@@ -409,11 +426,11 @@ impl StyleTree {
             return self.matcher.forget_watched();
         }
         let near = std::mem::take(&mut self.dirty.near);
-        if near.iter().next().is_none() {
+        if near.is_empty() {
             return;
         }
         let element = |key| ElementRef::new(document, host, document.node_at(key)?);
-        let Some(flipped) = self.matcher.flipped(|e: &ElementRef<'_>| near.get(e.id()).is_some(), element) else {
+        let Some(flipped) = self.matcher.flipped(|e: &ElementRef<'_>| near.contains(&e.id()), element) else {
             self.start_over();
             return self.matcher.forget_watched();
         };
@@ -433,20 +450,29 @@ impl StyleTree {
         if effect.has {
             self.approach(document, node);
         }
-        if effect.anyone {
-            self.start_over();
-            return;
-        }
         if effect.descendants {
             self.mark(document, node, Level::Subtree);
         } else if effect.own {
             self.mark(document, node, Level::Own);
         }
+        if effect.family
+            && let Some(parent) = document.parent(node)
+        {
+            let level = if effect.family_descendants { Level::Subtree } else { Level::Own };
+            // Los que hayan entrado después ya se apuntan al entrar.
+            if self.dirty.families.get(&parent).is_none_or(|known| *known < level) {
+                self.dirty.families.insert(parent, level);
+                let first = document.first_element_child(parent);
+                for child in std::iter::successors(first, |child| document.next_element_sibling(*child)) {
+                    self.mark(document, child, level);
+                }
+            }
+        }
         if effect.siblings || effect.sibling_descendants {
             let level = if effect.sibling_descendants { Level::Subtree } else { Level::Own };
             let mut next = document.next_element_sibling(node);
             // Los que siguen a uno que ya se apuntó así también lo están: los que han entrado después se apuntan al entrar.
-            while let Some(sibling) = next.filter(|n| self.dirty.trains.get(*n).is_none_or(|known| *known < level)) {
+            while let Some(sibling) = next.filter(|n| self.dirty.trains.get(n).is_none_or(|known| *known < level)) {
                 self.mark(document, sibling, level);
                 self.dirty.trains.insert(sibling, level);
                 next = document.next_element_sibling(sibling);
@@ -459,12 +485,14 @@ impl StyleTree {
             return;
         }
         self.apart.forget(node);
-        let old = self.dirty.nodes.get(node).copied();
-        self.dirty.nodes.insert(node, old.map_or(level, |old| level.max(old)));
-        self.dirty.list.extend(old.is_none().then_some(node));
+        let known = self.dirty.nodes.entry(node).or_insert_with(|| {
+            self.dirty.list.push(node);
+            level
+        });
+        *known = level.max(*known);
         let mut up = document.flat_parent(node);
         while let Some(parent) = up {
-            if self.dirty.above.insert(parent, ()).is_some() {
+            if !self.dirty.above.insert(parent) {
                 break;
             }
             self.dirty.list.push(parent);
@@ -508,7 +536,7 @@ impl StyleTree {
         let mut stack = vec![Visit { node: root, up: top, force: false, cause, is_deep: false, parent_changed: false }];
         while let Some(visit) = stack.pop() {
             let node = visit.node;
-            let level = dirty.nodes.get(node).copied();
+            let level = dirty.nodes.get(&node).copied();
             let old = self.styles.get(node);
             let depends = |on| old.is_some_and(|e| e.look.own.dependencies().intersects(on));
             let stale = dirty.everything
@@ -516,7 +544,7 @@ impl StyleTree {
                 || old.is_none()
                 || level.is_some()
                 || (visit.parent_changed && depends(Dependencies::PARENT));
-            if !stale && dirty.above.get(node).is_none() {
+            if !stale && !dirty.above.contains(&node) {
                 continue;
             }
             let old = old.cloned();
@@ -574,11 +602,8 @@ impl StyleTree {
             };
             #[cfg(debug_assertions)]
             for child in flat_elements(document, node) {
-                let is_known = self.styles.get(child).is_some() && dirty.nodes.get(child).is_none();
-                assert!(
-                    children.contains(&child) || is_known && dirty.above.get(child).is_none(),
-                    "se olvida {child:?}"
-                );
+                let is_known = self.styles.get(child).is_some() && !dirty.nodes.contains_key(&child);
+                assert!(children.contains(&child) || is_known && !dirty.above.contains(&child), "se olvida {child:?}");
             }
             if children.is_empty() {
                 continue;

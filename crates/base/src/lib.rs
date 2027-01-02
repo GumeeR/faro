@@ -1,4 +1,4 @@
-//! Lo que comparten todas las crates de Faro: geometría, colores, trazados, imágenes, JSON y azar reproducible.
+//! Lo que comparten todas las crates de Faro: geometría, colores, trazados, imágenes, JSON, azar reproducible y cuánto va a durar la memoria.
 //!
 //! No sabe nada de la web. Si algo solo le interesa a una crate, su sitio no es este.
 //!
@@ -20,6 +20,7 @@ mod geom;
 pub mod hash;
 mod image;
 pub mod json;
+pub mod lifespan;
 mod path;
 pub mod rng;
 mod unit;

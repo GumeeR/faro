@@ -167,3 +167,14 @@ or	no
 not (f[oo not.bar)	no
 not (foo})	no
 not foo(a]b)	no
+(top: anchor(top))	sí
+(top: anchor(--a bottom, 10px))	sí
+(width: anchor-size(width))	sí
+(padding-top: anchor-size(width))	no
+(position-area: top left)	sí
+(position-area: top top)	no
+(position-try: flip-block)	sí
+(position-anchor: auto)	sí
+(position-visibility: anchors-visible)	sí
+(align-self: anchor-center)	sí
+(anchor-scope: all)	sí

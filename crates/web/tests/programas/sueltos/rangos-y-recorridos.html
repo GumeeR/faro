@@ -1,0 +1,119 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const arbol = () => {
+  const d = document.createElement('div');
+  d.innerHTML = '<p>uno</p><p>dos <b>tres</b></p><p>cuatro</p>';
+  d.nombre = 'raíz';
+  let n = 0;
+  for (const p of d.children) p.numero = ++n;
+  return d;
+};
+
+prueba('Range sobre un árbol suelto', async () => {
+  const r = (() => {
+    const d = arbol(), r = document.createRange();
+    r.setStart(d.firstChild.firstChild, 1);
+    r.setEnd(d.children[1].firstChild, 2);
+    return r;
+  })();
+  await pausa();
+  log(r.toString(), r.commonAncestorContainer, r.commonAncestorContainer.nombre);
+  log(r.startContainer.parentNode.numero, r.endContainer.parentNode.numero);
+  log(r.cloneContents().childNodes);
+  r.deleteContents();
+  log(r.startContainer, r.startContainer.nombre, r.startContainer.innerHTML);
+});
+
+prueba('Range cuando su contenido se quita de la página', async () => {
+  const r = (() => {
+    const d = arbol(), r = document.createRange();
+    document.body.append(d);
+    d.remove();
+    r.selectNodeContents(d.children[1].lastChild);
+    return r;
+  })();
+  await pausa();
+  log(r.toString(), r.startContainer.parentNode.numero, r.startContainer.parentNode.parentNode.nombre);
+});
+
+prueba('StaticRange', async () => {
+  const r = (() => {
+    const d = arbol();
+    return new StaticRange({ startContainer: d.firstChild, startOffset: 0, endContainer: d.lastChild, endOffset: 1 });
+  })();
+  await pausa();
+  log(r.startContainer.numero, r.endContainer.numero, r.startContainer.parentNode.nombre);
+});
+
+prueba('TreeWalker', async () => {
+  const w = (() => {
+    const w = document.createTreeWalker(arbol(), NodeFilter.SHOW_ELEMENT, { acceptNode(n) { return n.localName === 'b' ? 2 : 1; } });
+    w.propia = 'w';
+    return w;
+  })();
+  await pausa();
+  log(w.root.nombre, w.currentNode === w.root, w.propia);
+  for (let n; (n = w.nextNode());) log(n, n.numero);
+  log(w.parentNode()?.nombre);
+});
+
+prueba('TreeWalker con el nodo actual ya quitado', async () => {
+  const w = (() => {
+    const d = arbol(), w = document.createTreeWalker(d);
+    w.currentNode = d.children[1].lastChild;
+    w.currentNode.marca = 'b';
+    d.children[1].remove();
+    return w;
+  })();
+  await pausa();
+  log(w.currentNode.marca, w.currentNode.parentNode.numero, w.currentNode.parentNode.parentNode, w.root.nombre, w.root.children.length);
+  log(w.parentNode()?.numero);
+});
+
+prueba('NodeIterator', async () => {
+  const it = (() => {
+    const it = document.createNodeIterator(arbol(), NodeFilter.SHOW_ELEMENT);
+    it.nextNode(); it.nextNode(); it.nextNode();
+    return it;
+  })();
+  await pausa();
+  log(it.root.nombre, it.referenceNode, it.referenceNode.numero);
+  it.referenceNode.remove();
+  await pausa();
+  log(it.referenceNode instanceof Node, typeof it.referenceNode.nodeName, it.root.nombre);
+});
+
+prueba('selección cuando lo seleccionado se quita', async () => {
+  (() => {
+    const caja = document.createElement('div'), d = arbol();
+    caja.nombre = 'caja';
+    document.body.append(caja);
+    caja.append(d);
+    getSelection().selectAllChildren(d.children[1]);
+    d.remove();
+  })();
+  await pausa();
+  const s = getSelection();
+  log(s.rangeCount, s.anchorNode instanceof Node, typeof s.anchorNode.textContent);
+  s.removeAllRanges();
+  document.body.lastElementChild.remove();
+});
+
+prueba('selección en la página y su rango guardado', async () => {
+  const r = (() => {
+    const d = arbol();
+    document.body.append(d);
+    getSelection().selectAllChildren(d.children[1]);
+    return getSelection().getRangeAt(0);
+  })();
+  await pausa();
+  log(getSelection().toString(), getSelection().anchorNode.numero);
+  r.startContainer.remove();
+  await pausa();
+  log(r.startContainer instanceof Node, typeof r.startContainer.textContent, typeof r.toString());
+  getSelection().removeAllRanges();
+});
+</script>

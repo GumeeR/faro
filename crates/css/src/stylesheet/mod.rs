@@ -12,8 +12,8 @@ use std::sync::Arc;
 pub use counter_style::{CounterStyleRule, CounterSystem};
 pub use font_face::{FontDisplay, FontFace, FontFaceRule, FontFaceStyle, FontSource};
 pub use rule::{
-    ContainerRule, ImportRule, KeyframeRule, KeyframesRule, LayerName, NamespaceRule, PageRule, PropertyRule, Rule,
-    ScopeRule, StyleRule, SupportsRule,
+    ContainerRule, ImportRule, KeyframeRule, KeyframesRule, LayerName, NamespaceRule, PageRule, PositionTryRule,
+    PropertyRule, Rule, ScopeRule, StyleRule, SupportsRule,
 };
 
 use parse::{Builder, Place};
@@ -161,6 +161,7 @@ impl Stylesheet {
             Rule::NestedDeclarations(declarations) => Some(declarations),
             Rule::Keyframe(rule) => Some(&rule.declarations),
             Rule::Page(rule) => Some(&rule.declarations),
+            Rule::PositionTry(rule) => Some(&rule.declarations),
             _ => None,
         }
     }
@@ -172,6 +173,7 @@ impl Stylesheet {
             Rule::NestedDeclarations(declarations) => Some(Arc::make_mut(declarations)),
             Rule::Keyframe(rule) => Some(Arc::make_mut(&mut rule.declarations)),
             Rule::Page(rule) => Some(&mut rule.declarations),
+            Rule::PositionTry(rule) => Some(Arc::make_mut(&mut rule.declarations)),
             _ => None,
         }
     }

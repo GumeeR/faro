@@ -85,6 +85,12 @@ impl Matrix4 {
         [m[2], m[3], m[6], m[7], m[8], m[9], m[11], m[14]].iter().all(|v| *v == 0.0) && m[10] == 1.0 && m[15] == 1.0
     }
 
+    /// Verdadero si lo mueve todo lo mismo en el plano, sin girarlo ni estirarlo.
+    pub fn is_translation(&self) -> bool {
+        let m = &self.0;
+        self.is_2d() && m[0] == 1.0 && m[1] == 0.0 && m[4] == 0.0 && m[5] == 1.0
+    }
+
     /// La transformación plana que resulta de mirar el plano `z = 0` sin perspectiva.
     pub fn to_affine(&self) -> Affine {
         let m = self.0.map(to_f32);

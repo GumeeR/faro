@@ -1,0 +1,41 @@
+— solo algo de dentro, open
+raíz de sombra open anfitrión open claro
+clic en anfitrión open
+pasa por la raíz
+llega al anfitrión anfitrión open 3
+— solo el contenido claro, open
+anfitrión open raíz de sombra s
+5
+— solo la ranura, open
+[<span>] claro vacía anfitrión open
+— solo la raíz de sombra, open
+raíz de sombra open anfitrión open claro
+clic en anfitrión open
+pasa por la raíz
+llega al anfitrión anfitrión open 3
+— solo algo de dentro, closed
+raíz de sombra closed anfitrión closed claro
+clic en anfitrión closed
+pasa por la raíz
+llega al anfitrión anfitrión closed 1
+— solo el contenido claro, closed
+anfitrión closed null -
+2
+— solo la ranura, closed
+[<span>] claro vacía anfitrión closed
+— solo la raíz de sombra, closed
+raíz de sombra closed anfitrión closed claro
+clic en anfitrión closed
+pasa por la raíz
+llega al anfitrión anfitrión closed 1
+— solo el anfitrión, abierto
+raíz de sombra open anfitrión open claro
+clic en anfitrión open
+pasa por la raíz
+llega al anfitrión anfitrión open 3
+— anfitrión en la página, sombra sin tocar
+anfitrión closed null true
+— elemento propio con sombra cerrada
+["b", "dentro", true]
+— sombra dentro de sombra
+b a

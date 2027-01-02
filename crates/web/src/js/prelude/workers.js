@@ -16,7 +16,8 @@ class Worker extends EventTarget {
   }
   postMessage(message, options) {
     if (!arguments.length) throw new TypeError("Failed to execute 'postMessage' on 'Worker': 1 argument required, but only 0 present.");
-    faro.postToWorker(this.#id, faro.flat(faro.pack(message, "'postMessage' on 'Worker'", faro.transferOf(options))));
+    const what = "'postMessage' on 'Worker'";
+    faro.postToWorker(this.#id, faro.flat(faro.pack(message, what, faro.transferOf(options, what))));
   }
   terminate() { running.delete(this.#id); faro.stopWorker(this.#id); }
 }
@@ -26,8 +27,8 @@ faro.hook('workerNews', (id, kind, a, filename, lineno, colno) => {
   const worker = running.get(id);
   if (!worker) return true;
   switch (kind) {
-    case 'message': { const [data, ports] = faro.unpack(faro.unflat(a)); fire(worker, 'message', G.MessageEvent, { data, ports: Object.freeze(ports) }); return true; }
-    case 'error': return !fire(worker, 'error', G.ErrorEvent, { message: a, filename, lineno, colno, error: null, cancelable: true });
+    case 'message': { const [data, ports] = faro.unpack(faro.unflat(a)); fire(worker, 'message', faro.Events.MessageEvent, { data, ports: Object.freeze(ports) }); return true; }
+    case 'error': return !fire(worker, 'error', faro.Events.ErrorEvent, { message: a, filename, lineno, colno, error: null, cancelable: true });
     case 'failed': running.delete(id); fire(worker, 'error', Event, { cancelable: true }); return true;
     default: running.delete(id); return true;
   }

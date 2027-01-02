@@ -67,13 +67,16 @@ pub(crate) struct Frame {
     base: u32,
     /// Argumentos que ha recibido.
     argc: u32,
-    /// Registro de quien llama en el que hay que dejar el resultado.
-    dst: Reg,
+    // Las cuatro marcas van seguidas: el código máquina las mira y las escribe de una vez.
     /// Al terminar se vuelve a Rust, no a otra función de JavaScript.
     is_entry: bool,
     pub(crate) is_construct: bool,
+    /// La ha llamado una asignación, que no quiere su resultado.
+    is_setter: bool,
     /// La función asíncrona ya se ha detenido alguna vez: quien la llamó ya tiene su promesa.
     is_detached: bool,
+    /// Registro de quien llama en el que hay que dejar el resultado.
+    dst: Reg,
 }
 
 impl Frame {
@@ -98,6 +101,7 @@ impl Frame {
             dst: 0,
             is_entry: false,
             is_construct: false,
+            is_setter: false,
             is_detached: false,
             env: None,
             function: None,
@@ -299,13 +303,13 @@ impl Context {
     }
 
     /// Apila el marco de una función de Rust, para la traza de la pila.
-    #[inline]
+    #[inline(always)]
     pub(crate) fn enter_native(&mut self, function: &Object, this: &Value, is_construct: bool) {
         native::push_native_frame(&mut self.frames, function, this, is_construct);
     }
 
-    #[inline]
+    #[inline(always)]
     pub(crate) fn leave_frame(&mut self) {
-        self.frames.pop();
+        native::pop_native_frame(&mut self.frames);
     }
 }

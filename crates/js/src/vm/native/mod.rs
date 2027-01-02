@@ -13,7 +13,7 @@
 //! - El código máquina solo se ejecuta dentro de [`enter`], que tiene prestados el contexto y la pila enteros y no los toca mientras tanto.
 //! - Un valor que tenga dueños está siempre en la memoria y contado, nunca solo en el procesador: el recolector no nota la diferencia.
 //! - Una dirección fija dentro del código es de algo que no puede morir mientras se llegue a usarla: lo del mundo de la función, y los prototipos de objetos que ya se
-//!   ha comprobado que los tienen.
+//!   ha comprobado que los tienen, con la época en la que cambiaron.
 
 #![allow(unsafe_code)]
 
@@ -32,13 +32,14 @@ use emit::{Emitter, Input, Part, Stub, Why, load_places};
 use facts::Facts;
 use faro_native::{Assembler, D, SP, Space, X};
 use layout::Layout;
-pub(crate) use runtime::push_native_frame;
+pub(crate) use registers::{reads, writes};
 use runtime::{Bridge, Exits};
+pub(crate) use runtime::{pop_native_frame, push_native_frame};
 use state::{Packed, State};
 
 use crate::code::{Code, Template};
-use crate::function::Closure;
-use crate::object::{Flags, Kind};
+use crate::function::{Closure, NativeCode};
+use crate::object::{Flags, Kind, WeakObject};
 use crate::vm::registers::store;
 use crate::{Context, JsResult, Object, Value};
 
@@ -49,6 +50,8 @@ const MAX_REGISTERS: usize = 250;
 /// Vueltas y llamadas que hacen que compense traducir. Con menos, en una página se traducen miles de funciones que ya no se vuelven a usar: medido con cuatro webs,
 /// gastaba más memoria sin ganar nada.
 const WARM: u32 = 4000;
+/// Partes a partir de las cuales ya no se traduce otra vez lo que ha dejado de valer porque ha cambiado un prototipo.
+const MANY_PARTS: usize = MAX_PARTS / 2;
 /// Partes que puede tener una función. Una que pase de aquí es que no se deja.
 const MAX_PARTS: usize = 1500;
 
@@ -148,6 +151,8 @@ struct Native {
     /// Las funciones a las que llama directamente. No las mantiene vivas, pero impide que otra cosa ocupe su sitio en la memoria: el código las reconoce por su
     /// dirección.
     callees: Vec<Weak<Template>>,
+    /// Lo mismo, de las funciones de Rust.
+    natives: Vec<WeakObject>,
     parts: usize,
 }
 
@@ -182,6 +187,8 @@ struct Callee {
     code: usize,
     params: u16,
     registers: u16,
+    /// Su marco tiene que guardar los argumentos tal como llegan.
+    keeps_arguments: bool,
     start: usize,
 }
 
@@ -203,7 +210,7 @@ fn reach(ctx: &Context, function: &Object) -> Reach {
         return Reach::Never;
     }
     let Some(code) = closure.template.code.get() else { return Reach::NotYet };
-    if code.needs_arguments || code.is_async || code.is_generator {
+    if code.is_async || code.is_generator {
         return Reach::Never;
     }
     let start = match code.native.start(ctx) {
@@ -218,8 +225,30 @@ fn reach(ctx: &Context, function: &Object) -> Reach {
         code: Rc::as_ptr(code).addr(),
         params: code.params,
         registers: code.registers,
+        keeps_arguments: code.needs_arguments,
         start,
     })
+}
+
+/// Una función de Rust a la que se puede llamar sin averiguar cada vez qué es.
+#[derive(Clone, Copy)]
+struct NativeCall {
+    /// La [`NativeFn`], o 0 si tiene datos.
+    code: usize,
+    /// Es del anfitrión: se atiende donde diga su receptor.
+    is_host: bool,
+}
+
+/// Lo que hace falta para llamar así a `function`, si es de las que se dejan.
+fn native_call(ctx: &Context, function: &Object) -> Option<NativeCall> {
+    let kind = function.kind();
+    let Kind::Native(native) = &*kind else { return None };
+    let code = match &native.code {
+        NativeCode::Plain { call, .. } => *call as usize,
+        NativeCode::Stateful(_) => 0,
+        _ => return None,
+    };
+    native.realm.ptr_eq(ctx.current_realm()).then(|| NativeCall { code, is_host: function.has_flag(Flags::UNTRACED) })
 }
 
 /// Por dónde se sigue después de una salida.
@@ -349,6 +378,7 @@ impl Native {
             ways: Vec::new(),
             wide: Vec::new(),
             callees: Vec::new(),
+            natives: Vec::new(),
             parts: 0,
         }))
     }
@@ -390,16 +420,18 @@ impl Native {
             exits,
             stub_exit,
             first_stub: self.ways.len(),
+            can_renew: self.parts < MANY_PARTS,
             regs,
             ctx,
         };
-        let Part { asm, versions, stubs, callees } = Emitter::run(input, pc, state, why);
+        let Part { asm, versions, stubs, callees, natives } = Emitter::run(input, pc, state, why);
         self.callees.extend(callees);
+        self.natives.extend(natives);
         let base = self.space.reserve(asm.offset() as usize)?;
         let place = |label| base + asm.offset_of(label).expect("está puesta") as usize;
         self.versions.extend(versions.into_iter().map(|(pc, state, label)| Version { pc, state, at: place(label) }));
-        let ways = stubs.into_iter().map(|Stub { why, pc, state, label }| {
-            Some(Way { site: place(label), pc: pc as u32, why, known: state.pack() })
+        let ways = stubs.into_iter().map(|Stub { why, pc, state, label, site }| {
+            Some(Way { site: place(site.unwrap_or(label)), pc: pc as u32, why, known: state.pack() })
         });
         self.ways.extend(ways);
         self.space.add(&asm.finish(base))
@@ -472,7 +504,7 @@ pub(super) fn visit(
     }
     ctx.meter.fuel.set(ctx.meter.fuel.get() - 1);
     let argc = args.len() as u32;
-    runtime::push_frame(&mut ctx.frames, code, closure, function, this.clone(), (0, argc, 0), true);
+    runtime::push_frame(&mut ctx.frames, code, closure, function, this.clone(), (0, argc, 0), (true, false));
     let mut stack = ctx.ready_stacks.pop().unwrap_or_default();
     if stack.len() < registers.max(ROOM) {
         stack.resize(registers.max(ROOM), Value::Undefined);
@@ -511,7 +543,6 @@ fn drive(ctx: &mut Context, stack: &mut Vec<Value>, start_at: Option<usize>) -> 
         regs: std::ptr::null_mut(),
         env: 0,
         fuel: &raw const ctx.meter.fuel,
-        epoch: &raw const ctx.heap().proto_epoch,
         frames: &raw mut ctx.frames,
         limit: 0,
         ctx: std::ptr::from_mut(ctx),
@@ -555,5 +586,57 @@ fn drive(ctx: &mut Context, stack: &mut Vec<Value>, start_at: Option<usize>) -> 
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Partes que tiene traducidas una función global.
+    fn parts(ctx: &mut Context, name: &str) -> usize {
+        let value = ctx.global().get(ctx, name).unwrap();
+        let object = value.as_object().unwrap();
+        let kind = object.kind();
+        let Kind::Closure(closure) = &*kind else { unreachable!("es una función") };
+        let native = closure.template.code.get().unwrap().native.native.borrow();
+        native.as_ref().map_or(0, |native| native.parts)
+    }
+
+    #[test]
+    fn solo_se_traduce_otra_vez_lo_que_depende_de_lo_que_ha_cambiado() {
+        set_native_threshold(0);
+        let mut ctx = Context::new();
+        ctx.eval(
+            "class A { f() { return 1; } } class B extends A {}
+             globalThis.B = B; globalThis.o = new B();
+             globalThis.read = (o) => o.f; globalThis.lacks = (o) => o.nothing; globalThis.size = (a) => a.length;
+             globalThis.use = () => { for (let i = 0; i < 50; i++) { read(o); lacks(o); size(new Uint8Array(3)); } };
+             use()",
+        )
+        .unwrap();
+        let names = ["read", "lacks", "size"];
+        let before = names.map(|name| parts(&mut ctx, name));
+        if before[0] == 0 {
+            // Aquí no se puede ejecutar código recién escrito.
+            return;
+        }
+        ctx.eval(
+            "for (let i = 0; i < 100; i++) {
+                 const C = class extends B { g() {} }; read(new C()); C.prototype['m' + i] = i; new C().g; use();
+             }",
+        )
+        .unwrap();
+        // Las cien clases han pasado por `read`, que se ha rendido; por los demás, no.
+        let after = names.map(|name| parts(&mut ctx, name));
+        assert_eq!(after[1..], before[1..]);
+        // Lo suyo sí cuenta, y se acaba dejando.
+        for turn in 0..100 {
+            ctx.eval(&format!("B.prototype.x{turn} = 1; use()")).unwrap();
+        }
+        let last = names.map(|name| parts(&mut ctx, name));
+        // La última vez se traduce dejándoselo a Rust.
+        assert_eq!(last[1], after[1] + usize::from(emit::MAX_RENEWALS) + 1);
+        assert_eq!(last[2], after[2]);
     }
 }

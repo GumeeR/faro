@@ -6,7 +6,20 @@ impl Emitter<'_> {
     pub(super) fn stub(&mut self, why: Why, pc: usize) -> Label {
         let label = self.asm.label();
         let state = self.state.clone();
-        self.stubs.push(Stub { why, pc, state, label });
+        self.stubs.push(Stub { why, pc, state, label, site: None });
+        label
+    }
+
+    /// Adónde ir si lo que se sabe de los prototipos ya no es cierto. Nunca volverá a serlo, así que lo que empieza en `site` se cambiará entero por otro: de ahí
+    /// a la comprobación no puede haber nada que cambie lo que se sabe de los registros.
+    pub(super) fn stale(&mut self, site: Label) -> Label {
+        let why = if self.renewals < MAX_RENEWALS && self.input.can_renew {
+            Why::Stale(self.guesses, self.renewals + 1)
+        } else {
+            Why::Guess(MAX_GUESSES + 1)
+        };
+        let (label, state) = (self.asm.label(), self.state.clone());
+        self.stubs.push(Stub { why, pc: self.pc, state, label, site: Some(site) });
         label
     }
 
@@ -14,11 +27,12 @@ impl Emitter<'_> {
     pub(super) fn fail(&mut self) -> Label {
         let why = Why::Guess(self.guesses + 1);
         // Una instrucción hace varias comprobaciones, y desde todas se sale igual si entre una y otra no se ha movido nada.
-        if let Some(last) = self.stubs.last()
-            && (last.why, last.pc) == (why, self.pc)
-            && last.state.still_describes(&self.state)
-        {
-            return last.label;
+        let is_same = |stub: &&Stub| {
+            (stub.why, stub.pc) == (why, self.pc) && stub.site.is_none() && stub.state.still_describes(&self.state)
+        };
+        // La última puede ser la de los prototipos.
+        if let Some(known) = self.stubs.iter().rev().take(2).find(is_same) {
+            return known.label;
         }
         self.stub(why, self.pc)
     }
@@ -81,10 +95,10 @@ impl Emitter<'_> {
                     load_places(&mut self.asm, &state);
                     self.asm.b(back);
                 }
-                Slow::Call { from, resume, back, pc } => {
+                Slow::Call { from, resume, back, pc, in_rust } => {
                     self.asm.bind(from);
                     self.asm.adr(X(2), resume);
-                    self.call_with_pc(call as *const () as usize, pc);
+                    self.call_with_pc(in_rust, pc);
                     self.asm.cbz_x(X(0), back);
                     self.reload();
                     self.asm.br(X(0));

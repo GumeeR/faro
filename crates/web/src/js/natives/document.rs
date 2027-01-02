@@ -1,8 +1,20 @@
 //! El documento: crear, recorrer, analizar y escribir.
 
 use super::*;
+use crate::js::canvas::{link, matrix, measure, open, pixels, sheet_of, show, written};
+
+/// El `<canvas>` del primer argumento.
+fn canvas(ctx: &mut Context, args: &[Value]) -> JsResult<NodeId> {
+    let node = as_node(ctx, args.arg(0)).filter(|node| world(ctx).read(|d| d.is_html(*node, &names::CANVAS)));
+    node.ok_or_else(|| ctx.type_error("Illegal invocation"))
+}
 
 pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
+    ("followTree", |ctx, _, args| {
+        // Hay o deja de haber rangos o recorridos a los que contar lo que cambia.
+        world(ctx).core.borrow_mut().is_followed = args.arg(0).to_boolean();
+        Ok(Value::Undefined)
+    }),
     ("documentNode", |ctx, _, _| {
         let world = world(ctx);
         Ok(world.object(ctx, world.root()).into())
@@ -19,19 +31,28 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
         let current = world.loader.borrow().current_script();
         Ok(world.object_or_null(ctx, current))
     }),
-    ("orderScript", |ctx, _, args| {
-        // `script.async = false` en uno que ha creado un guion.
-        let node = node(ctx, args, 0);
-        let world = world(ctx);
-        let mut ordered = world.ordered_scripts.borrow_mut();
-        if args.arg(1).to_boolean() {
-            ordered.insert(node)
-        } else {
-            ordered.remove(&node)
-        };
+    ("isAsync", |ctx, _, args| {
+        let script = node(ctx, args, 0);
+        Ok(world(ctx)
+            .read(|d| d.element(script).is_some_and(|e| e.force_async() || e.attr(&names::ASYNC).is_some()))
+            .into())
+    }),
+    ("unforceAsync", |ctx, _, args| {
+        // Se ha tocado `script.async`: desde ahora manda el atributo.
+        let script = node(ctx, args, 0);
+        world(ctx).write(|d| d.set_force_async(script, false));
         Ok(Value::Undefined)
     }),
-    ("isOrdered", |ctx, _, args| Ok(world(ctx).is_ordered_script(node(ctx, args, 0)).into())),
+    ("renewScripts", |ctx, _, args| {
+        // Los de `createContextualFragment` se ejecutan al ponerlos, no como los de `innerHTML`.
+        let root = node(ctx, args, 0);
+        let world = world(ctx);
+        let scripts = world.read(|d| d.descendants(root).filter(|n| script::is_script(d, *n)).collect::<Vec<_>>());
+        for node in scripts {
+            world.write(|d| d.set_already_started(node, false));
+        }
+        Ok(Value::Undefined)
+    }),
     ("write", |ctx, _, args| {
         let html = text(ctx, args, 0)?;
         script::write(ctx, &html)?;
@@ -44,6 +65,24 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
     ("closeDocument", |ctx, _, _| {
         script::close(ctx);
         Ok(Value::Undefined)
+    }),
+    // Lo mismo en uno sin ventana.
+    ("openApart", |ctx, _, args| {
+        script::open_apart(ctx, node(ctx, args, 0));
+        Ok(Value::Undefined)
+    }),
+    ("writeApart", |ctx, _, args| {
+        let html = text(ctx, args, 1)?;
+        script::write_apart(ctx, node(ctx, args, 0), &html);
+        Ok(Value::Undefined)
+    }),
+    ("closeApart", |ctx, _, args| {
+        script::close_apart(ctx, node(ctx, args, 0));
+        Ok(Value::Undefined)
+    }),
+    ("isOpenApart", |ctx, _, args| {
+        let document = node(ctx, args, 0);
+        Ok(script::is_open_apart(&world(ctx), document).into())
     }),
     ("createDocument", |ctx, _, args| {
         let kind = if args.arg(0).to_boolean() { DocumentKind::Html } else { DocumentKind::Xml };
@@ -137,7 +176,7 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
     }),
     ("assignSlot", |ctx, _, args| {
         let slot = node(ctx, args, 0);
-        let list: Vec<NodeId> = ctx.list_from_iterable(args.arg(1))?.iter().filter_map(|v| as_node(ctx, v)).collect();
+        let list: Vec<NodeId> = items(ctx, args.arg(1))?.iter().filter_map(|v| as_node(ctx, v)).collect();
         world(ctx).write(|d| d.assign_slot(slot, &list));
         settle(ctx);
         Ok(Value::Undefined)
@@ -149,20 +188,23 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
         let root = world.read(|d| d.shadow_root(node));
         Ok(world.object_or_null(ctx, root))
     }),
-    ("named", |ctx, _, args| {
-        // El elemento al que se llega como `window.nombre`. Si hay varios, una lista.
-        let name = text(ctx, args, 0)?;
-        let world = world(ctx);
-        Ok(match world.read(|d| d.elements_named(&name))[..] {
-            [] => Value::Null,
-            [one] => world.object(ctx, one).into(),
-            ref all => nodes(ctx, all),
-        })
+    ("windowNames", |ctx, _, args| {
+        // `windowNames(prototipo)`: el objeto en el que se ven los nombres desde la ventana.
+        let proto = args.arg(0).to_object(ctx)?;
+        Ok(window_names(ctx, &proto)?.into())
     }),
-    ("canvas2d", |ctx, _, args| Ok(crate::js::canvas::open(ctx, node(ctx, args, 0)))),
+    ("documentOf", |ctx, _, args| document_of(ctx, args.arg(0))),
+    ("needCanvas", |ctx, _, args| canvas(ctx, args).map(|_| Value::Undefined)),
+    ("canvas2d", |ctx, _, args| {
+        // (lienzo, de quién es el contexto)
+        let node = canvas(ctx, args)?;
+        let owner = args.arg(1).to_object(ctx)?;
+        Ok(open(ctx, node, owner))
+    }),
     ("canvasPng", |ctx, _, args| {
         // Lo dibujado en un lienzo, como un archivo PNG.
-        let sheet = world(ctx).core.borrow_mut().canvas(node(ctx, args, 0));
+        let node = canvas(ctx, args)?;
+        let sheet = world(ctx).core.borrow_mut().canvas(node);
         let sheet = sheet.borrow();
         if sheet.width == 0 || sheet.height == 0 || sheet.surface().width() == 0 {
             return Ok(Value::Null);
@@ -170,20 +212,22 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
         Ok(JsString::from_latin1(&faro_image::png::encode(&sheet.surface().to_image())).into())
     }),
     ("canvasRead", |ctx, _, args| {
-        // (lienzo, x, y, ancho, alto): los píxeles como los da `getImageData`
+        // (contexto, x, y, ancho, alto): un `ImageData`
         let mut n = [0; 4];
         for (i, n) in n.iter_mut().enumerate() {
             *n = args.arg(i + 1).to_int32(ctx)?;
         }
-        let sheet = world(ctx).core.borrow_mut().canvas(node(ctx, args, 0));
-        let image = sheet.borrow().surface().read(Rect::new(n[0], n[1], n[2], n[3]));
+        let image = sheet_of(ctx, args.arg(0))?.borrow().surface().read(Rect::new(n[0], n[1], n[2], n[3]));
         match image {
-            Some(image) => Ok(ctx.new_uint8_clamped_array(image.data().to_vec()).into()),
+            Some(image) => {
+                let pixels = ctx.new_uint8_clamped_array(image.data().to_vec()).into();
+                world(ctx).hook(ctx, "imageData", &[pixels, n[2].into(), n[3].into()])
+            }
             None => Err(ctx.range_error("Out of memory at ImageData creation")),
         }
     }),
     ("canvasWrite", |ctx, _, args| {
-        // (lienzo, píxeles, ancho y alto de la imagen, dónde va, y qué parte: x, y, ancho y alto)
+        // (contexto, píxeles, ancho y alto de la imagen, dónde va, y qué parte: x, y, ancho y alto)
         let mut n = [0; 8];
         for (i, n) in n.iter_mut().enumerate() {
             *n = args.arg(i + 2).to_int32(ctx)?;
@@ -197,16 +241,37 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
             return Err(exception(ctx, "InvalidStateError", "The source data has been detached."));
         }
         image.data_mut().copy_from_slice(&view.bytes());
-        let world = world(ctx);
-        let mut core = world.core.borrow_mut();
-        let sheet = core.canvas(node(ctx, args, 0));
+        let sheet = sheet_of(ctx, args.arg(0))?;
         sheet.borrow_mut().surface_mut().write(&image, Point::new(x, y), Some(Rect::new(left, top, wide, high)));
-        core.canvas_changed(node(ctx, args, 0));
+        written(ctx, args.arg(0)).map(|()| Value::Undefined)
+    }),
+    ("measureText", |ctx, _, args| measure(ctx, args)),
+    ("contextMatrix", |ctx, _, args| matrix(ctx, args.arg(0))),
+    ("linkContext", |ctx, _, args| link(ctx, args.arg(0)).map(|()| Value::Undefined)),
+    ("contextPixels", |ctx, _, args| pixels(ctx, args.arg(0))),
+    ("showPixels", |ctx, _, args| {
+        // (contexto, ancho, alto, píxeles)
+        let (width, height) = (args.arg(1).to_uint32(ctx)?, args.arg(2).to_uint32(ctx)?);
+        let data = bytes_arg(ctx, args, 3)?;
+        let mut image = Image::new(width, height);
+        if data.len() == image.data().len() {
+            image.data_mut().copy_from_slice(&data);
+            show(ctx, args.arg(0), &image)?;
+        }
         Ok(Value::Undefined)
     }),
     ("tokens", |ctx, _, args| {
         let name = text(ctx, args, 1)?;
-        crate::js::tokens::tokens(ctx, args.arg(0), Name::from(name.as_str()))
+        let supported = if args.arg(2).is_undefined() { None } else { Some(text(ctx, args, 2)?) };
+        crate::js::tokens::tokens(ctx, args.arg(0), Name::from(name.as_str()), supported)
+    }),
+    ("fixedList", |ctx, _, args| {
+        // Una `NodeList` que no cambia, con los nodos que se dan.
+        let mut nodes = Vec::new();
+        for item in crate::js::items(ctx, args.arg(0))? {
+            nodes.extend(crate::js::as_node(ctx, &item));
+        }
+        Ok(crate::js::list::fixed_list(ctx, nodes))
     }),
     ("collection", |ctx, _, args| {
         // Colecciones que solo se diferencian en la condición.
@@ -237,22 +302,48 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
             },
             _ => |_, _, _| false,
         };
-        Ok(collection(ctx, Source::Matching(top, condition)))
+        Ok(collection(ctx, top, Source::Matching(condition)))
+    }),
+    ("optionList", |ctx, _, args| {
+        let top = node(ctx, args, 0);
+        Ok(crate::js::list::options(ctx, top, Source::Matching(|d, _, n| d.is_html(n, &names::OPTION))))
     }),
     ("formControls", |ctx, _, args| {
         let form = node(ctx, args, 0);
         let list = world(ctx).read(|d| form_controls(d, form));
         Ok(nodes(ctx, &list))
     }),
+    ("formLength", |ctx, _, args| {
+        let count = args.arg(0).as_object().and_then(control_count);
+        count.map(Value::from).ok_or_else(|| ctx.type_error("Illegal invocation"))
+    }),
+    ("formField", |ctx, _, args| {
+        // `formField(formulario, nombre)`: el campo que se llama así, una lista si hay varios, o `null`.
+        let (form, name) = (args.arg(0).to_object(ctx)?, text(ctx, args, 1)?);
+        control_called(ctx, &form, &name)
+    }),
     ("watchFrames", |ctx, _, args| {
         let world = world(ctx);
         world.watches_frames.set(args.arg(0).to_boolean());
         world.seen_moves.set(None);
+        world.seen_layouts.set(None);
+        Ok(Value::Undefined)
+    }),
+    ("watchOthers", |ctx, _, _| {
+        world(ctx).watches_others.set(true);
         Ok(Value::Undefined)
     }),
     ("hasCustoms", |ctx, _, _| {
         world(ctx).has_customs.set(true);
         Ok(Value::Undefined)
+    }),
+    ("customs", |ctx, _, args| {
+        // (desde dónde, cómo se llama, lo que dice su atributo `is`). Sin nombre, todos los que puede definir la página.
+        let top = node(ctx, args, 0);
+        let mut name = |at| if args.arg(at).is_nullish() { Ok(None) } else { text(ctx, args, at).map(Some) };
+        let (tag, is) = (name(1)?, name(2)?);
+        let found = world(ctx).read(|d| customs(d, top, tag.as_deref(), is.as_deref()));
+        Ok(nodes(ctx, &found))
     }),
     ("setState", |ctx, _, args| {
         let node = node(ctx, args, 0);
@@ -263,8 +354,14 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
         Ok(Value::Undefined)
     }),
     ("setTopLayer", |ctx, _, args| {
-        let list: Vec<NodeId> = ctx.list_from_iterable(args.arg(0))?.iter().filter_map(|v| as_node(ctx, v)).collect();
+        let list: Vec<NodeId> = items(ctx, args.arg(0))?.iter().filter_map(|v| as_node(ctx, v)).collect();
         world(ctx).core.borrow_mut().set_top_layer(list);
+        Ok(Value::Undefined)
+    }),
+    ("setOpener", |ctx, _, args| {
+        // (un `popover`, lo que lo ha abierto o null)
+        let (popover, opener) = (node(ctx, args, 0), as_node(ctx, args.arg(1)));
+        world(ctx).core.borrow_mut().set_opener(popover, opener);
         Ok(Value::Undefined)
     }),
     ("focused", |ctx, _, _| {

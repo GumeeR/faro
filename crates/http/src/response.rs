@@ -36,6 +36,8 @@ pub enum Source {
     Revalidated,
     /// De esta máquina: `file:`, `data:`, `blob:` o `about:`.
     Local,
+    /// No ha salido: lo que ha llegado es un suplente ([`Verdict::Answer`](crate::Verdict::Answer)).
+    Substitute,
 }
 
 /// Todo menos el cuerpo.

@@ -1,0 +1,59 @@
+— al principio
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:2
+div#caja:2 → div#caja:3
+div#caja:3 → div#caja:4
+b:0 → b:0
+b:1 → b:1
+de a a c → "a":1.."c":0
+— en medio
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+div#caja:2 → div#caja:3
+div#caja:3 → div#caja:4
+b:0 → b:0
+b:1 → b:1
+de a a c → "a":1.."c":0
+— al final
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+div#caja:2 → div#caja:2
+div#caja:3 → div#caja:3
+b:0 → b:0
+b:1 → b:1
+de a a c → "a":1.."c":0
+— varios de un fragmento
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+div#caja:2 → div#caja:2
+div#caja:3 → div#caja:5
+b:0 → b:0
+b:1 → b:1
+de a a c → "a":1.."c":0
+— before con texto
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+div#caja:2 → div#caja:4
+div#caja:3 → div#caja:5
+b:0 → b:0
+b:1 → b:1
+de a a c → "a":1.."c":0
+— insertAdjacentHTML
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:3
+div#caja:2 → div#caja:4
+div#caja:3 → div#caja:5
+b:0 → b:0
+b:1 → b:1
+de a a c → "a":1.."c":0
+— lo que está en el fragmento se queda en él
+#document-fragment:0 → #document-fragment:0
+#document-fragment:1 → #document-fragment:0
+#document-fragment:2 → #document-fragment:0
+"dentro":0 → #document-fragment:0
+"dentro":1 → #document-fragment:0
+"dentro":2 → #document-fragment:0
+"dentro":3 → #document-fragment:0
+"dentro":4 → #document-fragment:0
+"dentro":5 → #document-fragment:0
+"dentro":6 → #document-fragment:0

@@ -20,6 +20,7 @@ use faro_web::{Offline, Online, Options, Page, STACK_SIZE, read_local};
 static MEMORY: faro_window::Memory = faro_window::Memory;
 
 fn main() {
+    faro_base::lifespan::connect(faro_window::mark_short_lived);
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [page, out, rest @ ..] = &args[..] else {
         panic!("uso: foto pagina.html salida.png [ancho alto [escala [ms]]]")

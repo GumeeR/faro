@@ -9,6 +9,7 @@
 //! fuera; así no importa que una función o un `var` se usen antes de aparecer.
 
 use faro_base::hash::{HashMap, HashSet};
+use faro_base::lifespan::{long_lived, short_lived};
 use std::rc::Rc;
 
 use faro_js_syntax::ast::*;
@@ -21,7 +22,6 @@ use super::declared::{
 use super::scope::{BindingKind, hidden};
 use super::{CompileError, Env, ProgramKind, Result};
 use crate::JsString;
-use crate::code::{Body, Field};
 
 /// Resultado del análisis de un programa.
 #[derive(Default)]
@@ -95,66 +95,28 @@ impl Analysis {
 
     /// Analiza una sola función. Lo que se sabe de sus variables depende de lo que lleva dentro y de nada más, así que sale lo mismo que con el
     /// programa entero.
-    pub(crate) fn of_function(function: &Rc<Function>, names_itself: bool, env: &Env<'_>) -> Result<Analysis> {
-        let mut resolver = Resolver {
-            out: Analysis::default(),
-            scopes: Vec::new(),
-            seen_vars: HashSet::default(),
-            env,
-            problem: None,
-        };
-        resolver.function(function, names_itself);
-        resolver.problem.map_or(Ok(resolver.out), Err)
+    pub(crate) fn of_function(function: &Rc<Function>, names_itself: bool, env: &Env<'_>) -> Result<Rc<Analysis>> {
+        Analysis::with(env, |resolver| resolver.function(function, names_itself))
     }
 
-    /// Analiza las funciones que lleva dentro una que no está escrita en el programa.
-    pub(crate) fn of_steps(body: &Body, env: &Env<'_>) -> Result<Analysis> {
-        let mut out = Analysis::default();
-        let Body::Fields(steps) = body else { return Ok(out) };
-        for step in steps.iter() {
-            if let Field::Value(_, Some(function)) | Field::Block(function) = step {
-                let own = Analysis::of_function(function, false, env)?;
-                out.scopes.extend(own.scopes);
-                out.hoisted.extend(own.hoisted);
-            }
-        }
-        Ok(out)
+    /// Lo que averigüe `work`. Muere con el árbol, así que se reserva en el mismo sitio.
+    fn with(env: &Env<'_>, work: impl FnOnce(&mut Resolver<'_>)) -> Result<Rc<Analysis>> {
+        short_lived(|| {
+            let mut resolver = Resolver {
+                out: Analysis::default(),
+                scopes: Vec::new(),
+                seen_vars: HashSet::default(),
+                env,
+                problem: None,
+            };
+            work(&mut resolver);
+            resolver.problem.map_or_else(|| Ok(Rc::new(resolver.out)), Err)
+        })
     }
 
     /// Analiza un programa. Con `eval`, las variables `var` del nivel superior son de quien llama, salvo en modo estricto.
-    pub(crate) fn of(program: &Program, kind: ProgramKind, env: &Env<'_>) -> Result<Analysis> {
-        let is_eval = kind != ProgramKind::Script;
-        let mut resolver = Resolver {
-            out: Analysis::default(),
-            scopes: Vec::new(),
-            seen_vars: HashSet::default(),
-            env,
-            problem: None,
-        };
-        let owns_vars = program.is_module || (is_eval && program.strict);
-        resolver.open(NodeKey::new(program, Part::Program), OpenKind::Program { owns_vars });
-        if program.is_module || is_eval {
-            resolver.declare_lexicals(&program.body, true);
-        }
-        if !program.strict {
-            // En un guion los `let` globales no son variables suyas, pero impiden igual que una función salga de su bloque.
-            let mut blocked = HashSet::default();
-            lexical_names(&program.body, &mut |name, _| {
-                blocked.insert(name.clone());
-            });
-            resolver.top().blocked = blocked;
-        }
-        match program.body.first().map(|stmt| &stmt.kind) {
-            Some(StmtKind::Expr(Expr { kind: ExprKind::Function(function), .. })) if kind == ProgramKind::Function => {
-                resolver.function(function, false);
-            }
-            _ => resolver.statements(&program.body),
-        }
-        if program.is_module {
-            resolver.share_exports(&program.body);
-        }
-        resolver.close();
-        resolver.problem.map_or(Ok(resolver.out), Err)
+    pub(crate) fn of(program: &Program, kind: ProgramKind, env: &Env<'_>) -> Result<Rc<Analysis>> {
+        Analysis::with(env, |resolver| resolver.program(program, kind))
     }
 }
 
@@ -207,6 +169,33 @@ struct Resolver<'a> {
 }
 
 impl Resolver<'_> {
+    fn program(&mut self, program: &Program, kind: ProgramKind) {
+        let is_eval = kind != ProgramKind::Script;
+        let owns_vars = program.is_module || (is_eval && program.strict);
+        self.open(NodeKey::new(program, Part::Program), OpenKind::Program { owns_vars });
+        if program.is_module || is_eval {
+            self.declare_lexicals(&program.body, true);
+        }
+        if !program.strict {
+            // En un guion los `let` globales no son variables suyas, pero impiden igual que una función salga de su bloque.
+            let mut blocked = HashSet::default();
+            lexical_names(&program.body, &mut |name, _| {
+                blocked.insert(name.clone());
+            });
+            self.top().blocked = blocked;
+        }
+        match program.body.first().map(|stmt| &stmt.kind) {
+            Some(StmtKind::Expr(Expr { kind: ExprKind::Function(function), .. })) if kind == ProgramKind::Function => {
+                self.function(function, false);
+            }
+            _ => self.statements(&program.body),
+        }
+        if program.is_module {
+            self.share_exports(&program.body);
+        }
+        self.close();
+    }
+
     fn open(&mut self, key: NodeKey, kind: OpenKind) {
         self.scopes.push(Open {
             key,
@@ -770,9 +759,10 @@ impl Resolver<'_> {
             | ExprKind::String(_)
             | ExprKind::ImportMeta => {}
             ExprKind::Regex(pattern, flags) => {
-                // Una expresión incorrecta es un error del programa entero, aunque no se llegue a ella.
+                // Una expresión incorrecta es un error del programa entero, aunque no se llegue a ella. Queda guardada para cuando se use.
                 let flags = Flags::parse(flags).unwrap_or_default();
-                if let Err(message) = self.env.heap.compile_regex(&JsString::from_utf16(pattern), flags) {
+                let compiled = long_lived(|| self.env.heap.compile_regex(&JsString::from_utf16(pattern), flags));
+                if let Err(message) = compiled {
                     self.problem.get_or_insert(CompileError::BadRegex(message, at));
                 }
             }

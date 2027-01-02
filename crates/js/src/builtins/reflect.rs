@@ -1,6 +1,7 @@
 //! `Reflect`: los métodos internos de los objetos, como funciones.
 
 use super::object::prototype_argument;
+use crate::function::{Forward, make_forward};
 use crate::key::PropertyKey;
 use crate::object::{Flags, Object, Property, PropertyDescriptor};
 use crate::{Args, Context, JsResult, Value};
@@ -19,13 +20,7 @@ pub(super) fn install(ctx: &mut Context) {
             let key = args.arg(1).to_property_key(ctx)?;
             object.delete_property(ctx, &key).map(Value::Bool)
         })
-        .method("apply", 3, |ctx, _, args| {
-            let Some(function) = args.arg(0).as_callable().cloned() else {
-                return Err(ctx.not_applicable(args.arg(0), "Function.prototype.apply"));
-            };
-            let list = ctx.list_from_array_like(args.arg(2))?;
-            function.call(ctx, args.arg(1), &list)
-        })
+        .method("apply", 3, apply)
         .method("construct", 2, construct)
         .method("get", 2, |ctx, _, args| {
             let object = target(ctx, args, "get")?;
@@ -69,13 +64,21 @@ pub(super) fn install(ctx: &mut Context) {
             object.set_prototype(ctx, proto).map(Value::Bool)
         })
         .tag("Reflect");
-    for name in ["apply", "construct"] {
-        if let Some(Property::Data { value: Value::Object(function), .. }) = reflect.own(&ctx.heap().key_from_str(name))
-        {
-            function.set_flag(Flags::UNTRACED);
-        }
+    make_forward(ctx, &reflect, "apply", Forward::Reflect);
+    if let Some(Property::Data { value: Value::Object(construct), .. }) =
+        reflect.own(&ctx.heap().key_from_str("construct"))
+    {
+        construct.set_flag(Flags::UNTRACED);
     }
     ctx.publish("Reflect", reflect);
+}
+
+pub(crate) fn apply(ctx: &mut Context, _: &Value, args: &[Value]) -> JsResult {
+    let Some(function) = args.arg(0).as_callable().cloned() else {
+        return Err(ctx.not_applicable(args.arg(0), "Function.prototype.apply"));
+    };
+    let list = ctx.list_from_array_like(args.arg(2))?;
+    function.call(ctx, args.arg(1), &list)
 }
 
 fn target(ctx: &mut Context, args: &[Value], method: &str) -> JsResult<Object> {

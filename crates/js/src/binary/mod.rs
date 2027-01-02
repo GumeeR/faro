@@ -126,8 +126,11 @@ impl BufferData {
     }
 }
 
-/// Longitud de una vista que llega hasta el final de su búfer, esté donde esté.
-pub(crate) const TRACKING: usize = usize::MAX;
+/// Lo más que puede medir un búfer: así lo que dice una vista cabe en 32 bits, con sitio para [`TRACKING`].
+pub(crate) const MAX_BYTES: usize = u32::MAX as usize - 1;
+
+/// Longitud de una vista que llega hasta el final de su búfer, esté donde esté. Es más que [`MAX_BYTES`]: al código máquina le parece una vista que se sale.
+const TRACKING: u32 = u32::MAX;
 
 /// Lo que ven un array con tipo o un `DataView`.
 #[derive(Clone)]
@@ -135,9 +138,9 @@ pub(crate) struct View {
     buffer: Object,
     pub(crate) data: Rc<BufferData>,
     /// Octeto en el que empieza.
-    pub(crate) offset: usize,
+    pub(crate) offset: u32,
     /// Elementos que tiene, o [`TRACKING`].
-    pub(crate) length: usize,
+    pub(crate) length: u32,
     pub(crate) element: ElementType,
 }
 
@@ -151,7 +154,9 @@ impl View {
     /// Vista de un búfer. Sin longitud, llega siempre hasta su final. `None` si el objeto no es un búfer.
     pub(crate) fn new(buffer: &Object, element: ElementType, offset: usize, length: Option<usize>) -> Option<View> {
         let data = buffer.data::<BufferData>()?;
-        Some(View { buffer: buffer.clone(), data, offset, length: length.unwrap_or(TRACKING), element })
+        // Los dos son menores que el búfer.
+        let (offset, length) = (narrow(offset), length.map_or(TRACKING, narrow));
+        Some(View { buffer: buffer.clone(), data, offset, length, element })
     }
 
     pub(crate) fn element(&self) -> ElementType {
@@ -167,7 +172,7 @@ impl View {
     }
 
     pub(crate) fn offset(&self) -> usize {
-        self.offset
+        self.offset as usize
     }
 
     /// Verdadero si su longitud es la que tenga el búfer.
@@ -183,11 +188,11 @@ impl View {
     /// Elementos que tiene si el búfer mide `total` octetos. `None` si se sale de él.
     #[inline(always)]
     fn len_within(&self, total: usize) -> Option<usize> {
-        let size = self.element.size();
-        if self.length == TRACKING {
-            return total.checked_sub(self.offset).map(|bytes| bytes / size);
+        let (size, length) = (self.element.size(), self.length as usize);
+        if self.is_tracking() {
+            return total.checked_sub(self.offset()).map(|bytes| bytes / size);
         }
-        (self.offset + self.length * size <= total).then_some(self.length)
+        (self.offset() + length * size <= total).then_some(length)
     }
 
     /// Elementos que tiene ahora. `None` si el búfer está separado o ha encogido tanto que la vista se sale.
@@ -202,7 +207,7 @@ impl View {
         if index >= self.len_within(bytes.len())? {
             return None;
         }
-        self.element.load(&bytes, self.offset + index * self.element.size())
+        self.element.load(&bytes, self.offset() + index * self.element.size())
     }
 
     /// Un elemento como valor, o `undefined` si ya no existe.
@@ -217,7 +222,7 @@ impl View {
         if self.len_within(bytes.len()).is_none_or(|length| index >= length) {
             return false;
         }
-        self.element.store_bits(&mut bytes, self.offset + index * self.element.size(), bits)
+        self.element.store_bits(&mut bytes, self.offset() + index * self.element.size(), bits)
     }
 
     /// Los octetos de los elementos que hay entre dos, sin pasarse de los que quedan.
@@ -225,7 +230,7 @@ impl View {
         Ref::map(self.data.bytes(), |bytes| {
             let length = self.len_within(bytes.len()).unwrap_or(0);
             let (end, size) = (end.min(length), self.element.size());
-            bytes.get(self.offset + start.min(end) * size..self.offset + end * size).unwrap_or_default()
+            bytes.get(self.offset() + start.min(end) * size..self.offset() + end * size).unwrap_or_default()
         })
     }
 
@@ -234,9 +239,14 @@ impl View {
         RefMut::map(self.data.bytes_mut(), |bytes| {
             let length = self.len_within(bytes.len()).unwrap_or(0);
             let (end, size) = (end.min(length), self.element.size());
-            bytes.get_mut(self.offset + start.min(end) * size..self.offset + end * size).unwrap_or_default()
+            bytes.get_mut(self.offset() + start.min(end) * size..self.offset() + end * size).unwrap_or_default()
         })
     }
+}
+
+/// Una medida de un búfer, en 32 bits. Uno del anfitrión que pasara de [`MAX_BYTES`] se vería solo hasta ahí.
+fn narrow(size: usize) -> u32 {
+    size.min(MAX_BYTES) as u32
 }
 
 /// Un `DataView`: una vista de octetos sueltos.
@@ -397,7 +407,7 @@ impl Context {
     /// Un array con tipo sobre un búfer nuevo con estos octetos, que no se copian. Cada elemento empieza por el menos significativo. Si
     /// sobran octetos al final, están en el búfer pero no en el array.
     pub fn new_typed_array(&mut self, element: ElementType, bytes: Vec<u8>) -> Object {
-        let length = bytes.len() / element.size();
+        let length = narrow(bytes.len() / element.size());
         let buffer = self.new_array_buffer(bytes);
         let data = buffer.data::<BufferData>().expect("se acaba de crear con él");
         let proto = element.prototype()(self.realm().intrinsics()).clone();
@@ -411,9 +421,20 @@ impl Context {
     /// Un `RangeError` si no caben en la memoria que puede usar el programa.
     pub(crate) fn zeroed(&mut self, length: u64) -> JsResult<Vec<u8>> {
         // La lista que se los quede los volverá a apuntar.
-        let reserved = self.reserve_bytes(length)?;
+        let reserved = self.reserve_buffer(length, 0)?;
         drop(reserved);
         Ok(vec![0; length as usize])
+    }
+
+    /// Aparta memoria para un búfer de `length` octetos, de los que ya hay `existing`.
+    ///
+    /// # Errors
+    ///
+    /// Un `RangeError` si no cabe o si ninguno puede medir tanto.
+    pub(crate) fn reserve_buffer(&mut self, length: u64, existing: usize) -> JsResult<Reservation> {
+        // Con `u64::MAX` no cabe nunca.
+        let length = if length > MAX_BYTES as u64 { u64::MAX } else { length };
+        self.reserve_bytes(length.saturating_sub(existing as u64))
     }
 
     /// Aparta memoria para algo que ocupa lo que diga el programa.
@@ -424,5 +445,56 @@ impl Context {
     pub(crate) fn reserve_bytes(&mut self, length: u64) -> JsResult<Reservation> {
         let reserved = usize::try_from(length).ok().and_then(|length| self.reserve_memory(length));
         reserved.ok_or_else(|| self.range_error("Array buffer allocation failed"))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ningun_bufer_mide_mas_de_lo_que_puede_decir_una_vista() {
+        let mut ctx = Context::new();
+        // Sin esto no cabría nada tan grande. Ninguno de los que se crean llega a tener esos octetos.
+        ctx.set_memory_limit(1 << 40);
+        let mut run = |source: &str| match ctx.eval(source) {
+            Ok(value) => value.to_std_string(&mut ctx).unwrap(),
+            Err(error) => ctx.describe(&error),
+        };
+        for source in [
+            "new ArrayBuffer(2 ** 32 - 1)",
+            "new ArrayBuffer(2 ** 33)",
+            "new SharedArrayBuffer(2 ** 32)",
+            "new ArrayBuffer(8, { maxByteLength: 2 ** 32 - 1 })",
+            "new Uint8Array(2 ** 32 - 1)",
+            "new Float64Array(2 ** 29)",
+            "new ArrayBuffer(8).transfer(2 ** 32 - 1)",
+        ] {
+            assert_eq!(run(source), "RangeError: Array buffer allocation failed", "{source}");
+        }
+        let largest = "var b = new ArrayBuffer(10, { maxByteLength: 2 ** 32 - 2 }); var u = new Uint16Array(b, 4);";
+        assert_eq!(run(&format!("{largest} [b.maxByteLength, u.length, u.byteOffset]")), "4294967294,3,4");
+        assert_eq!(run("b.resize(70000); u[34997] = 9; [u.length, u[34997], u[34998]]"), "34998,9,");
+        assert_eq!(run("b.resize(3); [u.length, u.byteOffset, u[0]]"), "0,0,");
+        assert_eq!(run("b.resize(4); [u.length, u.byteOffset]"), "0,4");
+    }
+
+    #[test]
+    fn una_vista_de_mas_se_ve_como_una_que_se_sale() {
+        assert!(TRACKING as usize > MAX_BYTES && narrow(usize::MAX) as usize == MAX_BYTES);
+        let mut ctx = Context::new();
+        let buffer = ctx.new_array_buffer(vec![1; 64]);
+        for (offset, length, seen) in [
+            (0, None, Some(16)),
+            (64, None, Some(0)),
+            (60, Some(1), Some(1)),
+            (60, Some(2), None),
+            (4, Some(MAX_BYTES), None),
+        ] {
+            let view = View::new(&buffer, ElementType::Int32, offset, length).unwrap();
+            assert_eq!((view.len(), view.offset(), view.is_tracking()), (seen, offset, length.is_none()));
+            assert_eq!(view.load(0).is_some(), seen.is_some_and(|seen| seen > 0));
+            assert_eq!(view.part(0, usize::MAX).len(), seen.unwrap_or(0) * 4);
+        }
     }
 }

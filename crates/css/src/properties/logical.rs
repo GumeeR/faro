@@ -125,6 +125,11 @@ impl Axes {
         }
     }
 
+    /// El lado por el que empiezan los bloques y el lado por el que empiezan las líneas, contando desde el de arriba como el reloj.
+    pub(crate) fn starts(self) -> (usize, usize) {
+        (self.physical_index(LogicalPlace::BlockStart), self.physical_index(LogicalPlace::InlineStart))
+    }
+
     /// Posición de un lugar lógico en la lista de sus equivalentes físicos.
     pub(crate) fn physical_index(self, place: LogicalPlace) -> usize {
         const TOP: usize = 0;

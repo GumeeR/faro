@@ -1,0 +1,48 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<map id=m name=m><area href=a><span><area></span></map><label for=me>M</label><meter id=me></meter><label>P<progress id=pr></progress></label>
+<textarea id=t></textarea><video id=v></video><audio id=au controlslist="nofullscreen"></audio><link id=l rel=preload><script id=sc></script>
+<script>
+const proto = (o) => Object.prototype.toString.call(o).slice(8, -1);
+prueba('orientation', async () => {
+  const o = screen.orientation;
+  log(typeof o.lock, String(o.unlock()));
+  for (const f of [() => o.lock('portrait'), () => o.lock('nada'), () => o.lock()]) { const p = f(); log(proto(p)); try { await p; log('sí'); } catch (e) { log(e.name); } }
+});
+prueba('controlsList', () => {
+  const c = v.controlsList;
+  log(proto(c), c === v.controlsList, c.length, au.controlsList.value);
+  c.add('nodownload'); log(v.getAttribute('controlslist'), c.contains('nodownload'), c.supports('nodownload'), c.supports('nofullscreen'), c.supports('noremoteplayback'), c.supports('noplaybackrate'), c.supports('otra'));
+  v.controlsList = 'a b'; log(v.getAttribute('controlslist'), c.length, 'controlsList' in au);
+});
+prueba('fotogramas', () => { log(v.webkitDecodedFrameCount, v.webkitDroppedFrameCount, 'webkitDecodedFrameCount' in au); });
+prueba('areas, labels, dirName', () => {
+  log(proto(m.areas), m.areas, m.areas.length, m.areas === m.areas);
+  log(proto(me.labels), me.labels.length, pr.labels.length, me.labels[0].textContent);
+  log(JSON.stringify(t.dirName)); t.dirName = 'x'; log(t.getAttribute('dirname'), t.dirName);
+});
+prueba('blocking', () => {
+  for (const e of [l, sc, document.createElement('style')]) {
+    const b = e.blocking;
+    log(proto(b), b === e.blocking, b.length, b.supports('otra'));
+    e.blocking = 'render'; log(e.getAttribute('blocking'), b.contains('render'), b.value);
+  }
+});
+prueba('File', () => {
+  const f = new File(['a'], 'n', { lastModified: 86400000 });
+  log(proto(f.lastModifiedDate), f.lastModifiedDate.getTime(), 'lastModifiedDate' in File.prototype);
+});
+prueba('constantes', () => {
+  log(['DOMSTRING_SIZE_ERR', 'NO_DATA_ALLOWED_ERR', 'VALIDATION_ERR', 'INDEX_SIZE_ERR', 'DATA_CLONE_ERR', 'TYPE_MISMATCH_ERR'].map((n) => [DOMException[n], new DOMException()[n]]));
+  log(['TYPE_NAVIGATE', 'TYPE_RELOAD', 'TYPE_BACK_FORWARD', 'TYPE_RESERVED'].map((n) => performance.navigation[n]), performance.navigation.type);
+});
+prueba('domLoading', () => {
+  const t = performance.timing;
+  log(typeof t.domLoading, t.domLoading >= t.navigationStart, t.domLoading <= t.domInteractive || t.domInteractive === 0, 'domLoading' in t, 'domLoading' in t.toJSON());
+});
+prueba('localStorage', () => {
+  localStorage.clear(); sessionStorage.clear();
+  log('length' in localStorage, localStorage.length, Object.keys(localStorage), 'getItem' in localStorage, 'nada' in localStorage);
+  localStorage.setItem('a', '1'); log(localStorage.length, 'a' in localStorage, Object.keys(localStorage), sessionStorage.length, 'length' in sessionStorage);
+  localStorage.clear();
+});
+</script>

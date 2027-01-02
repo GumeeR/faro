@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script><script src="marcas.js"></script>
+<body>
+<script>
+const tres = () => caja('<i>a</i><b>b</b><s>c</s>');
+const marcas = (d) => marcar(d, d.childNodes[1]).concat([['de a a c', rango(d.firstChild.firstChild, 1, d.lastChild.firstChild, 0)]]);
+const caso = (titulo, hacer) => prueba(titulo, () => { const d = tres(), m = marcas(d); hacer(d); contar(m); d.remove(); });
+
+caso('al principio', (d) => d.prepend(elemento('u')));
+caso('en medio', (d) => d.insertBefore(elemento('u'), d.childNodes[1]));
+caso('al final', (d) => d.appendChild(elemento('u')));
+caso('varios de un fragmento', (d) => { const f = document.createDocumentFragment(); f.append(elemento('u'), elemento('em')); d.insertBefore(f, d.childNodes[2]); });
+caso('before con texto', (d) => d.childNodes[1].before('x', 'y'));
+caso('insertAdjacentHTML', (d) => d.insertAdjacentHTML('afterbegin', '<u></u><u></u>'));
+
+prueba('lo que está en el fragmento se queda en él', () => {
+  const d = tres(), f = document.createDocumentFragment();
+  f.append(elemento('u', 'dentro'), elemento('em'));
+  const m = marcar(f, f.firstChild.firstChild);
+  d.append(f);
+  contar(m);
+  d.remove();
+});
+</script>

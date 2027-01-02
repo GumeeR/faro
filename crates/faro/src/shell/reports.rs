@@ -11,7 +11,7 @@ const MAX_ROWS: usize = 5000;
 
 impl Browser {
     pub(super) fn hear(&mut self, window: &Window, id: u64, report: Report) {
-        let is_active = id == self.active;
+        let (is_active, page_top) = (id == self.active, self.top());
         // Una descarga termina aunque se haya cerrado la pestaña desde la que se pidió.
         if let Report::Download(name, body) = &report {
             return self.download(name, body);
@@ -31,9 +31,10 @@ impl Browser {
                 (side.caret, side.part, side.depth, side.films) = (caret, part, depth, films);
                 let rows = shown.rows_unlike(side.frame.as_ref());
                 side.frame = Some(shown);
+                side.is_clear = None;
                 (self.is_dirty, self.changed) = (true, self.changed + rows);
                 if let Some(Caret { rect, .. }) = caret {
-                    let top = if id == INTERFACE { 0.0 } else { TOP };
+                    let top = if id == INTERFACE { 0.0 } else { page_top };
                     window.set_caret(f64::from(rect.x), f64::from(rect.y) + top, f64::from(rect.height));
                 }
             }
@@ -60,7 +61,7 @@ impl Browser {
             // Una pestaña que no se ve abriría sus listas, o la ventana de elegir archivos, encima de otra página.
             Report::Popup(popup) => {
                 if is_active {
-                    self.popup(id, popup);
+                    self.popup(window, id, popup);
                 }
             }
             Report::NewTab(url, is_front) => self.open(window, url, is_front && is_active, true),
@@ -76,6 +77,7 @@ impl Browser {
                 let is_first = !self.dialogs.iter().any(|(owner, ..)| *owner == id);
                 self.dialogs.push((id, dialog, reply));
                 if is_active && is_first {
+                    self.unfill(window);
                     self.focus(Part::Interface);
                     self.ask_next();
                 }
@@ -101,6 +103,7 @@ impl Browser {
                 let rows = interface::orders(&text).take(MAX_ROWS).map(interface::list).collect::<Vec<_>>().join(",");
                 self.call("faroUI.showTree", &[Arg::Code(format!("[{rows}]"))]);
             }
+            Report::FullScreen(is_wanted) => self.hear_screen(window, id, is_wanted),
             Report::Copied(text) => set_clipboard_text(&text),
             Report::Found(which, count) => {
                 self.call("faroUI.found", &[Arg::Number(which as f64), Arg::Number(count as f64)]);
@@ -154,6 +157,7 @@ impl Browser {
         }
         self.dialogs.retain(|(owner, ..)| *owner != id);
         if id == self.active {
+            self.unfill(window);
             self.call("faroUI.clear", &[]);
         }
         let view = self.view(window, Part::Page);
@@ -199,7 +203,7 @@ impl Browser {
         items.push(item("source".to_owned(), "Ver el código fuente", false));
         items.push(item("tools".to_owned(), "Inspector", false));
         let list = format!("[{}]", items.join(","));
-        let (x, y) = (Arg::Number(f64::from(at.x)), Arg::Number(f64::from(at.y) + TOP));
+        let (x, y) = (Arg::Number(f64::from(at.x)), Arg::Number(f64::from(at.y) + self.top()));
         self.call("faroUI.context", &[Arg::Code(list), x, y]);
     }
 }

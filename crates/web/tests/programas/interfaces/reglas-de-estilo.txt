@@ -1,0 +1,27 @@
+— constantes
+[1, 2, 3, 4, 5, 6, 9, 10, 7, 8, 11, 14, 12] [1, 2, 3, 4, 5, 6, 9, 10, 7, 8, 11, 14, 12]
+[7, 4, 0, 0, 5, 12, 1]
+— fotogramas
+3 0% 50% 100% 0% undefined 3
+0% 0% 100% 1px null null null
+4 0% 50% 100% 25% 3px
+9px
+0% 50% 100% 25% 1px
+50% 100% 25% 3
+— capas
+base.x ""
+— font-face
+[object CSSStyleDeclaration] 3 ["font-family", "src", "font-weight"] font-family
+Mia Mia url("a.woff2") format("woff2") url("a.woff2") format("woff2") bold true 
+Otra italic bold true
+2 Z true
+font-family: Z; src: url("b;c.woff");
+ 
+— medios
+[1, "screen", "screen", "rgb(255, 0, 0)"]
+[2, "screen, print", "screen, print", "rgb(255, 0, 0)"] true
+[2, "screen, print", "screen, print", "rgb(255, 0, 0)"]
+[1, "print", "print", "rgb(0, 0, 0)"]
+NotFoundError
+[1, "print", "print", "rgb(0, 0, 0)"] @media print { p { color: red; } }
+screen, print

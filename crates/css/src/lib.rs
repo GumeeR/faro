@@ -69,8 +69,7 @@
 //! Se sigue la norma y, donde los navegadores hacen otra cosa, a Chromium, que es con quien se compara todo en `tests/`. Lo que falta no
 //! se finge: [`supports_declaration`] y [`supports_condition`] dicen que no, y la página usa lo que tuviera previsto.
 //!
-//! - **Colocación:** anclas (`anchor()`, `@position-try`), `offset-*`, filas de columnas (`column-wrap`, `column-height`),
-//!   `flex-wrap: balance`, `reading-flow`.
+//! - **Colocación:** `offset-*`, filas de columnas (`column-wrap`, `column-height`), `flex-wrap: balance`, `reading-flow`.
 //! - **Movimiento:** animaciones que avanzan con el desplazamiento y transiciones entre vistas.
 //! - **Dibujo:** esquinas que no son elipses (`corner-shape`), `object-view-box`, `-webkit-box-reflect`, `-webkit-mask-box-image`, los
 //!   degradados `-webkit-gradient()` de 2008 y las rayas entre las pistas de una rejilla o las líneas de flex (`row-rule`, y las listas en
@@ -109,11 +108,11 @@ pub use properties::ComputedStyle;
 pub use resolved::UsedValues;
 pub use selectors::{
     AncestorFilter, Change as DocumentChange, Effect, Element, ElementState, InvalidSelector, Matcher, Names,
-    Namespaces, Place, PseudoElement, SelectorList, Specificity,
+    Namespaces, Place, PseudoElement, SelectorList, Specificity, editing,
 };
 pub use stylesheet::{
     ContainerRule, CounterStyleRule, CounterSystem, FontDisplay, FontFace, FontFaceRule, FontFaceStyle, FontSource,
-    ImportRule, KeyframeRule, KeyframesRule, LayerName, NamespaceRule, PageRule, PropertyRule, Rule, RuleError, RuleId,
-    ScopeRule, StyleRule, Stylesheet, SupportsRule, charset_label,
+    ImportRule, KeyframeRule, KeyframesRule, LayerName, NamespaceRule, PageRule, PositionTryRule, PropertyRule, Rule,
+    RuleError, RuleId, ScopeRule, StyleRule, Stylesheet, SupportsRule, charset_label,
 };
 pub use values::{parse_absolute_color, parse_legacy_color, serialize_identifier, serialize_string};

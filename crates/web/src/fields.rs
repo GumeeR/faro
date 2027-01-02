@@ -12,6 +12,7 @@ use faro_layout::{DatePart, DatePiece};
 use faro_paint::Control;
 
 use crate::dates::{self, Desk, Done, Kind, Pattern, Patterns, Piece, Steps, Typing, Unit, Values, number};
+use crate::languages::Languages;
 use crate::pickers::suggestions;
 
 /// Lo que ha cambiado en un campo. Lo que falta sigue como en el documento.
@@ -133,6 +134,11 @@ fn sanitize(document: &Document, node: NodeId, value: String) -> String {
 }
 
 impl Fields {
+    /// Con las fechas escritas en ese idioma.
+    pub fn new(languages: Languages) -> Fields {
+        Fields { patterns: Patterns::new(languages), ..Fields::default() }
+    }
+
     fn get(&self, node: NodeId) -> Option<&Field> {
         self.known.get(&node)
     }

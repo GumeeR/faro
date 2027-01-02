@@ -1,0 +1,23 @@
+o,1,2/false dado/false fin/false fuera/true undefined/true o,3/false dado/false fin/false fuera/true undefined/true o,4/false dado/false fin/false fuera/true undefined/true o,1/false dado/false fin/false fuera/true undefined/true
+[ 1, 2, 3, 4, 5 ] [ 5, 3 ]
+[ 'o', 'o', 1 ]
+[ 'o', 'o', 1, 2 ]
+[ 'o', 'o', 'fijo', 3 ]
+[ 'o', 'o', 4, 5 ]
+[ 'o', 'o', 6, 7 ]
+[ 'o', 'o', 'fijo', 8 ]
+o
+luego
+[
+  'o',
+  [ 'o', 'o', 'fijo', 'c' ],
+  [ 'o', 'o', 'a' ],
+  [ 'o', 'o', 'b' ]
+]
+o
+1
+o
+2
+Error: tras esperar 1|    at Object.thrown (dentro-de-accesores.js:15:56)
+Error: tras esperar 2|    at Object.thrown (dentro-de-accesores.js:15:56)
+Error: tras esperar 0|    at Object.thrown (dentro-de-accesores.js:15:56)

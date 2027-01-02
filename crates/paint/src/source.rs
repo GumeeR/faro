@@ -103,6 +103,8 @@ pub struct MediaBar {
     pub is_muted: bool,
     /// Es un `<audio>`: la barra es todo lo que se ve.
     pub is_sound: bool,
+    /// Si está a pantalla completa. Sin nada, no lleva el botón.
+    pub screen: Option<bool>,
 }
 
 /// Cómo está un control de formulario.

@@ -1,0 +1,31 @@
+block auto 0px 0px 0px 0px none
+con medida 10% 3px
+block 2 / 1 0px 0px 0px 0px none
+con medida 10% 3px
+flex auto auto auto auto auto none
+con medida 10% 3px
+flex 2 / 1 auto auto auto auto none
+con medida 10% 3px
+inline-flex auto auto auto auto auto none
+con medida 10% 3px
+inline-flex 2 / 1 auto auto auto auto none
+con medida 10% 3px
+grid auto auto auto auto auto none
+con medida 10% 3px
+grid 2 / 1 auto auto auto auto none
+con medida 10% 3px
+inline-grid auto auto auto auto auto none
+con medida 10% 3px
+inline-grid 2 / 1 auto auto auto auto none
+con medida 10% 3px
+none auto 0px 0px 0px 0px none
+con medida 10% 3px
+none 2 / 1 0px 0px 0px 0px none
+con medida 10% 3px
+table auto 0px 0px 0px 0px none
+con medida 10% 3px
+table 2 / 1 0px 0px 0px 0px none
+con medida 10% 3px
+a través de contents auto
+fuera del flujo 0px
+antes 0px

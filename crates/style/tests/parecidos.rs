@@ -64,6 +64,11 @@ const COMPOUNDS: &[&str] = &[
     ":link",
     "a[href]",
     ".c:lang(es)",
+    ":lang(es)",
+    ":not(:lang(en))",
+    ":is(.a:lang(en), .b)",
+    ":nth-child(1 of .a)",
+    ":nth-last-child(2 of :not(.b))",
     "svg",
     "option",
     ":is(:first-child, .b)",
@@ -112,6 +117,39 @@ const DECLARATIONS: &[&str] = &[
     "list-style-position: inside",
 ];
 
+/// Donde empiezan y donde acaban los ámbitos.
+const EDGES: &[&str] = &[
+    ".a",
+    ".b",
+    "div",
+    "p, li",
+    "[t]",
+    ":scope",
+    ":scope > .b",
+    ":scope.a, .c",
+    ":not(:scope)",
+    ".a .b",
+    ".a + .b",
+    ":is(.a, :scope > p)",
+    ":has(> .c)",
+    ":lang(es)",
+    ":nth-child(1 of .a)",
+    "body",
+];
+
+/// Un ámbito, y quizá otros alrededor.
+fn scoped(dice: &mut Dice, rule: &str) -> String {
+    let mut css = rule.to_owned();
+    for _ in 0..1 + dice.roll(3) {
+        css = match dice.roll(6) {
+            0 => format!("@scope {{ {css} }}"),
+            1 | 2 => format!("@scope ({}) {{ {css} }}", dice.pick(EDGES)),
+            _ => format!("@scope ({}) to ({}) {{ {css} }}", dice.pick(EDGES), dice.pick(EDGES)),
+        };
+    }
+    css + "\n"
+}
+
 fn stylesheet(dice: &mut Dice) -> String {
     let mut css = String::from("@property --w { syntax: '*'; inherits: false }\n");
     for _ in 0..10 + dice.roll(25) {
@@ -119,12 +157,15 @@ fn stylesheet(dice: &mut Dice) -> String {
         for _ in 0..dice.roll(3) {
             selector = format!("{selector}{}{}", dice.pick(JOINTS), dice.pick(COMPOUNDS));
         }
+        if dice.roll(6) == 0 {
+            selector = format!("{}{selector}", dice.pick(&[":scope ", ":scope > ", "> ", ":host > ", ":host, "]));
+        }
         let (pseudo, first, second) = (dice.pick(PSEUDOS), dice.pick(DECLARATIONS), dice.pick(DECLARATIONS));
         let rule = format!("{selector}{pseudo} {{ {first}; {second} }}");
-        css += &match dice.roll(12) {
+        css += &match dice.roll(14) {
             0 => format!("@layer capa {{ {rule} }}\n"),
             1 => format!("@container (min-width: 1px) {{ {rule} }}\n"),
-            2 => format!("@scope (.a) to (.c) {{ {rule} }}\n"),
+            2..=4 => scoped(dice, &rule),
             _ => rule + "\n",
         };
     }
@@ -144,12 +185,13 @@ fn dress(document: &mut Document, node: NodeId, dice: &mut Dice) {
     match dice.roll(9) {
         0 | 1 => document.set_attr(node, "class", dice.pick(&["a", "b", "a b", "c", "b a", "A", "otra", ""])),
         2 => document.set_attr(node, "id", dice.pick(&["x", "y"])),
+        3 if dice.roll(3) == 0 => _ = document.remove_attribute(node, "class"),
         3 => document.set_attr(node, "t", dice.pick(&["1", "2", "1 2", ""])),
         4 => document.set_attr(node, "style", dice.pick(&["color: blue", "", "display: none", "--v: 9px"])),
         5 => document.set_attr(node, "href", "/"),
         6 => document.set_attr(node, "type", dice.pick(&["checkbox", "submit", "date"])),
         7 => document.set_attr(node, "width", "50"),
-        _ => document.set_attr(node, "lang", dice.pick(&["es", "en"])),
+        _ => document.set_attr(node, "lang", dice.pick(&["es", "en", "es-CO", ""])),
     }
 }
 
@@ -167,6 +209,9 @@ fn grow(document: &mut Document, parents: &mut Vec<NodeId>, dice: &mut Dice) {
             let inside = document.create_element(tag);
             document.set_attr(inside, "class", "a");
             document.append_child(shadow, inside).unwrap();
+            if tag == "p" {
+                parents.push(inside);
+            }
         }
     }
     parents.push(node);
@@ -175,6 +220,14 @@ fn grow(document: &mut Document, parents: &mut Vec<NodeId>, dice: &mut Dice) {
 fn sheets(styles: &mut StyleTree, document: &Document, css: &str) {
     let sheet = Stylesheet::parse(css, &ParseContext::default());
     styles.set_sheets(document.root(), &[SheetSource { sheet: &sheet, media: None, owner: None }]);
+}
+
+/// La misma hoja, dentro de los árboles de sombra de esos elementos.
+fn shadow_sheets(styles: &mut StyleTree, document: &Document, css: &str, nodes: &[NodeId]) {
+    let sheet = Stylesheet::parse(css, &ParseContext::default());
+    for shadow in nodes.iter().filter_map(|node| document.shadow_root(*node)) {
+        styles.set_sheets(shadow, &[SheetSource { sheet: &sheet, media: None, owner: None }]);
+    }
 }
 
 /// Lo que se nota de los estilos de todo el documento.
@@ -204,7 +257,7 @@ fn look(styles: &mut StyleTree, document: &Document, mouse: &Mouse, nodes: &[Nod
 
 #[test]
 fn lo_que_se_comparte_es_lo_que_habria_salido() {
-    for seed in 1..=400_u64 {
+    for seed in 1..=800_u64 {
         let mut dice = Dice(seed.wrapping_mul(0x9e37_79b9_7f4a_7c15));
         let mut css = stylesheet(&mut dice);
         let mut document = Document::new();
@@ -219,6 +272,8 @@ fn lo_que_se_comparte_es_lo_que_habria_salido() {
         let device = || Device::new(Size::new(800.0, 600.0));
         let mut styles = StyleTree::new(device(), false, None);
         sheets(&mut styles, &document, &css);
+        let inner = stylesheet(&mut dice);
+        shadow_sheets(&mut styles, &document, &inner, &nodes);
         let mut mouse = Mouse(None);
         for step in 0..6 {
             let mutations = document.take_mutations();
@@ -226,14 +281,28 @@ fn lo_que_se_comparte_es_lo_que_habria_salido() {
             styles.update(&document, &mouse);
             let mut fresh = StyleTree::new(device(), false, None);
             sheets(&mut fresh, &document, &css);
+            shadow_sheets(&mut fresh, &document, &inner, &nodes);
             fresh.update(&document, &mouse);
             let (ours, theirs) =
                 (look(&mut styles, &document, &mouse, &nodes), look(&mut fresh, &document, &mouse, &nodes));
             for (ours, theirs) in ours.iter().zip(&theirs) {
-                assert_eq!(ours, theirs, "semilla {seed}, paso {step}\n{css}");
+                assert_eq!(ours, theirs, "semilla {seed}, paso {step}\n{css}\n-- en la sombra\n{inner}");
+            }
+            // Casi siempre cambian varias cosas a la vez, también fuera del documento.
+            if dice.roll(2) == 0 {
+                let node = nodes[dice.roll(nodes.len())];
+                dress(&mut document, node, &mut dice);
             }
             let node = nodes[dice.roll(nodes.len())];
-            match dice.roll(6) {
+            let action = dice.roll(7);
+            if matches!(action, 0 | 4)
+                && let Some(over) = mouse.0.take_if(|over| document.inclusive_ancestors(*over).any(|id| id == node))
+            {
+                // El ratón no se queda encima de lo que se va.
+                let above: Vec<NodeId> = document.inclusive_ancestors(over).collect();
+                above.into_iter().for_each(|id| styles.note_state(&document, id, ElementState::HOVER));
+            }
+            match action {
                 0 if node != body => document.detach(node),
                 1 => {
                     let was = std::mem::replace(&mut mouse.0, Some(node).filter(|node| document.is_connected(*node)));
@@ -246,7 +315,12 @@ fn lo_que_se_comparte_es_lo_que_habria_salido() {
                     css = stylesheet(&mut dice);
                     sheets(&mut styles, &document, &css);
                 }
-                3 => (0..3).for_each(|_| grow(&mut document, &mut nodes, &mut dice)),
+                3 => {
+                    (0..3).for_each(|_| grow(&mut document, &mut nodes, &mut dice));
+                    shadow_sheets(&mut styles, &document, &inner, &nodes);
+                }
+                // A otro sitio. Si cae dentro de sí mismo se queda donde estaba.
+                4 if node != body => _ = document.append_child(nodes[dice.roll(nodes.len())], node),
                 _ => dress(&mut document, node, &mut dice),
             }
         }
@@ -330,4 +404,28 @@ fn lo_que_hay_en_un_arbol_de_sombra_no_contiene_a_lo_de_fuera() {
     let outside = branch(&mut document, host, "section b");
     let found = colors(&document, ".a b { color: red }", &[inside[4], outside[1]]);
     assert_eq!(found, ["rgb(255, 0, 0)", "rgb(0, 0, 0)"]);
+}
+
+#[test]
+fn se_nota_que_idioma_habla_cada_uno_de_los_que_lo_contienen() {
+    let (mut document, body) = page();
+    let (red, black) = ("rgb(255, 0, 0)", "rgb(0, 0, 0)");
+    document.set_attr(body, "lang", "ko");
+    let mut speaks = |language: Option<&str>| {
+        let nodes = branch(&mut document, body, "div p.a b");
+        if let Some(language) = language {
+            document.set_attr(nodes[0], "lang", language);
+        }
+        // El suyo es siempre el mismo, para que solo se distingan por quien los contiene.
+        document.set_attr(nodes[2], "lang", "fr");
+        nodes[2]
+    };
+    // De «en» no habla ninguna regla, pero con él se deja de hablar coreano.
+    let ends = [speaks(None), speaks(Some("ko-KR")), speaks(Some("en")), speaks(Some(""))];
+    assert_eq!(colors(&document, ".a:lang(ko) b { color: red }", &ends), [red, red, black, black]);
+    assert_eq!(colors(&document, ".a:not(:lang(ko)) b { color: red }", &ends), [black, black, red, red]);
+    assert_eq!(colors(&document, ":lang(en) b { color: red }", &ends), [black, black, red, black]);
+    // El idioma lo tiene también aquel del que no se dice nada, y entonces importa cuántos hay.
+    let ends = ["p.a i b", "p.a i i b"].map(|path| *branch(&mut document, body, path).last().unwrap());
+    assert_eq!(colors(&document, ".a > :lang(ko) > b { color: red }", &ends), [red, black]);
 }

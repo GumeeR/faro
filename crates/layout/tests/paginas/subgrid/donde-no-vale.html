@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset=utf-8>
+<!-- Si no está en una rejilla, o no depende de ella, `subgrid` vale `none`. -->
+<style>
+@font-face { font-family: Cuadros; src: url(../../../../../recursos/fuentes/faro-cuadros.ttf); font-weight: 1 1000 }
+body { margin: 0; font: 20px/1 Cuadros; font-synthesis: none }
+.g { display: grid; width: 400px; margin-bottom: 7px }
+.c { display: grid; grid-template-columns: subgrid }
+.f { display: grid; grid-template-rows: subgrid }
+.d { display: grid; grid-template: subgrid / subgrid }
+.g { grid-template-columns: 60px 80px 100px; position: relative }
+</style>
+<div class=g><div class=c style="grid-column: 1 / -1; contain: layout"><div>a</div><div>b</div></div><div class=c style="grid-column: 1 / -1; contain: paint"><div>a</div><div>b</div></div>
+<div class=c style="grid-column: 1 / -1; container-type: inline-size"><div>a</div><div>b</div></div>
+<div class=c style="grid-column: 1 / -1; position: absolute; left: 0; top: 0; width: 200px"><div>a</div></div>
+<div class=c style="grid-column: 1 / -1; overflow: hidden"><div>a</div><div>b</div></div><div class=c style="grid-column: 1 / -1; contain: style"><div>a</div><div>b</div></div>
+<div style="grid-column: 1 / -1"><div class=c><div>a</div></div></div></div>

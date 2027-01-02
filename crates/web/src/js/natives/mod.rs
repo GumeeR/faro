@@ -7,38 +7,47 @@ mod document;
 pub(crate) mod fonts;
 mod forms;
 mod input;
+mod members;
 mod network;
 mod pickers;
 mod styles;
 
 use std::io::Read;
+use std::rc::Rc;
 use std::sync::LazyLock;
 use std::time::Duration;
 
 use faro_base::{Image, Point, Rect, Size};
 use faro_css::{ElementState, MediaList, PseudoElement, Rule, RuleId, supports_condition, supports_declaration};
-use faro_dom::{Doctype, DocumentKind, Name, NodeId, NodeKind, QualName, names};
+use faro_dom::{Doctype, DocumentKind, Name, Namespace, NodeId, NodeKind, QualName, names};
 use faro_html::encoding::Encoding;
 use faro_http::{CacheMode, Credentials, Mode, RedirectMode};
-use faro_js::{Args, ConsoleLevel, Context, JsResult, JsString, NativeFn, Script, Value};
+use faro_js::{Args, Attrs, ConsoleLevel, Context, JsResult, JsString, NativeFn, Object, Property, Script, Value};
 use faro_url::Url;
 
 use super::animation::ANIMATION;
 use super::frames::FRAMES;
+use super::fullscreen::FULLSCREEN;
+use super::held::Held;
 use super::list::{Source, collection};
+use super::listing::LISTINGS;
 use super::live::LIVE;
 use super::media::MEDIA;
-use super::mutation::settle;
+use super::mutation::{customs, settle};
+use super::named::{control_called, control_count, document_of, form_controls, prepare_window, window_names};
 use super::node::construct_node;
 use super::ports::PORTS;
 use super::proxy::behind;
 use super::scrolls::Hand;
+use super::secret::{SECRETS, Secret, record};
+use super::sights::SIGHTS;
 use super::style::{Style, style_object};
-use super::target::{Handler, Kind, Target, handler, is_passive_by_default};
+use super::target::{Handler, Kind, Target, handler, is_passive_by_default, note_heard};
 use super::workers::WORKERS;
 use super::world::{Timer, Waiting, world};
-use super::{Holder, as_node, event, exception, script, text_or_null, wheel};
+use super::{Holder, as_node, event, exception, items, script, text_or_null, wheel};
 use crate::core::Push;
+use crate::core::reveal::{Journey, Spot};
 use crate::embedder::{Dialog, DialogReply, Embedder, StorageArea};
 use crate::fields;
 use crate::frames::Request;
@@ -53,14 +62,15 @@ pub(crate) use database::{OwnDesk, news as database_news};
 use document::*;
 use fonts::FONTS;
 use forms::*;
-pub(super) use input::site_name;
 use input::*;
+pub(super) use input::{site_name, storage};
+use members::MEMBERS;
 use network::*;
 use pickers::PICKERS;
 use styles::*;
 
 /// La parte escrita en JavaScript, en el orden en que hay que ejecutarla.
-const PRELUDE: [(&str, &str); 34] = [
+const PRELUDE: [(&str, &str); 36] = [
     ("faro:base", include_str!("../prelude/base.js")),
     ("faro:events", include_str!("../prelude/events.js")),
     ("faro:url", include_str!("../prelude/url.js")),
@@ -68,6 +78,7 @@ const PRELUDE: [(&str, &str); 34] = [
     ("faro:media", include_str!("../prelude/media.js")),
     ("faro:tracks", include_str!("../prelude/tracks.js")),
     ("faro:forms", include_str!("../prelude/forms.js")),
+    ("faro:reflected", include_str!("../prelude/reflected.js")),
     ("faro:css", include_str!("../prelude/css.js")),
     ("faro:animation", include_str!("../prelude/animation.js")),
     ("faro:streams", include_str!("../prelude/streams.js")),
@@ -86,6 +97,7 @@ const PRELUDE: [(&str, &str); 34] = [
     ("faro:live", include_str!("../prelude/live.js")),
     ("faro:workers", include_str!("../prelude/workers.js")),
     ("faro:frames", include_str!("../prelude/frames.js")),
+    ("faro:fullscreen", include_str!("../prelude/fullscreen.js")),
     ("faro:pickers", include_str!("../prelude/pickers.js")),
     ("faro:input", include_str!("../prelude/input.js")),
     ("faro:interfaces", include_str!("../prelude/interfaces.js")),
@@ -98,10 +110,79 @@ const PRELUDE: [(&str, &str); 34] = [
     ("faro:worker", include_str!("../prelude/worker.js")),
 ];
 
+/// Lo que esos archivos nombran y la página podría cambiar: lo reciben como estaba al preparar el mundo. Si está en [`LIBRARY_COPIES`], lo de ahí.
+const LIBRARY: [&str; 41] = [
+    "Object",
+    "Function",
+    "Array",
+    "List",
+    "Map",
+    "Set",
+    "WeakMap",
+    "WeakSet",
+    "WeakRef",
+    "FinalizationRegistry",
+    "Promise",
+    "Symbol",
+    "Proxy",
+    "Reflect",
+    "JSON",
+    "Math",
+    "Number",
+    "String",
+    "Boolean",
+    "BigInt",
+    "Date",
+    "RegExp",
+    "Intl",
+    "Error",
+    "TypeError",
+    "RangeError",
+    "SyntaxError",
+    "ArrayBuffer",
+    "DataView",
+    "Int8Array",
+    "Uint8Array",
+    "Uint8ClampedArray",
+    "Float32Array",
+    "parseInt",
+    "parseFloat",
+    "isNaN",
+    "encodeURIComponent",
+    "decodeURIComponent",
+    "Event",
+    "EventTarget",
+    "DOMException",
+];
+const LIBRARY_COPIES: &str = include_str!("../prelude/library.js");
+
+/// Mueve lo de dentro de un nodo. Devuelve si se ha movido.
+fn scroll(world: &super::world::World, node: NodeId, to: Point, is_smooth: bool) -> bool {
+    let has_moved = {
+        let mut core = world.core.borrow_mut();
+        if is_smooth {
+            core.glide_to(node, to)
+        } else {
+            core.stop_glide(node);
+            core.scroll_node(node, to)
+        }
+    };
+    if has_moved {
+        world.scrolled(node);
+    }
+    has_moved
+}
+
 /// Un argumento que la parte de JavaScript ya ha mirado que es un nodo. Solo falla si es el de otro documento, y no en el primer lugar: entonces vale la
 /// raíz, que siempre está.
 fn node(ctx: &Context, args: &[Value], index: usize) -> NodeId {
     as_node(ctx, args.arg(index)).unwrap_or_else(|| world(ctx).root())
+}
+
+/// Lo mismo, para guardarlo.
+fn held(ctx: &mut Context, args: &[Value], index: usize) -> Held {
+    let node = node(ctx, args, index);
+    Held::new(ctx, node)
 }
 
 fn text(ctx: &mut Context, args: &[Value], index: usize) -> JsResult<String> {
@@ -143,7 +224,7 @@ fn bytes_arg(ctx: &mut Context, args: &[Value], index: usize) -> JsResult<Vec<u8
 
 /// Un camino de reglas: una lista de números.
 fn path_arg(ctx: &mut Context, value: &Value) -> JsResult<Vec<RuleId>> {
-    let list = ctx.list_from_iterable(value)?;
+    let list = items(ctx, value)?;
     list.iter().map(|n| Ok(RuleId::from_number(n.to_uint32(ctx)?))).collect()
 }
 
@@ -175,7 +256,7 @@ pub(super) fn arrival_args(ctx: &mut Context, arrival: Arrival) -> JsResult<[Val
         Arrival::Whole(Ok(answer)) | Arrival::Begun(answer) => (answer_object(ctx, &answer)?, answer.body, None),
         Arrival::More(body) => (Value::Null, body, None),
         Arrival::Over(Ok(())) => (Value::Null, Vec::new(), None),
-        Arrival::Whole(Err(why)) | Arrival::Over(Err(why)) => (Value::Null, Vec::new(), Some(why)),
+        Arrival::Whole(Err(why)) | Arrival::Over(Err(why)) => (Value::Null, Vec::new(), Some(why.text)),
     };
     let why = why.map_or(Value::Undefined, Value::from);
     Ok([head, JsString::from_latin1(&body).into(), is_last.into(), why])
@@ -227,7 +308,7 @@ const TIME: &[(&str, NativeFn)] = &[
         world.last_timer.set(id);
         let timer = Timer {
             callback: args.arg(0).clone(),
-            args: ctx.list_from_iterable(args.arg(3))?,
+            args: items(ctx, args.arg(3))?,
             every: args.arg(2).to_boolean().then_some(delay),
             nesting,
         };
@@ -282,19 +363,64 @@ const TIME: &[(&str, NativeFn)] = &[
         let view = args.arg(0).as_object().and_then(faro_js::Object::byte_view);
         Ok(view.map_or(Value::Undefined, |view| JsString::from_latin1(&view.bytes()).into()))
     }),
+    ("isBuffer", |_, _, args| Ok(args.arg(0).as_object().is_some_and(|object| object.byte_view().is_some()).into())),
     ("random", |ctx, _, args| {
         // Octetos impredecibles, uno por unidad.
         let count = args.arg(0).to_uint32(ctx)?.min(65536) as usize;
         let mut out = vec![0; count];
-        let source = std::fs::File::open("/dev/urandom").and_then(|mut file| file.read_exact(&mut out));
-        match source {
+        // Abrirlo cuesta mucho más que leerlo: se queda abierto.
+        static SOURCE: std::sync::OnceLock<std::io::Result<std::fs::File>> = std::sync::OnceLock::new();
+        let source = SOURCE.get_or_init(|| std::fs::File::open("/dev/urandom")).as_ref();
+        let read = source
+            .map_err(ToString::to_string)
+            .and_then(|mut file| file.read_exact(&mut out).map_err(|error| error.to_string()));
+        match read {
             Ok(()) => Ok(JsString::from_latin1(&out).into()),
-            Err(error) => Err(exception(ctx, "OperationError", &error.to_string())),
+            Err(error) => Err(exception(ctx, "OperationError", &error)),
         }
     }),
 ];
 
 // ---------------------------------------------------------------------- sucesos
+
+/// `onclick`, `onload`… de un prototipo. Con `of_window`, el objeto es siempre la ventana, como en `<body>`.
+fn handler_property(ctx: &mut Context, kind: &str, of_window: bool) -> Property {
+    // Sin `this` también es de la ventana.
+    let owner = move |ctx: &mut Context, this: &Value| {
+        let object = match this.as_object().filter(|_| !of_window) {
+            Some(object) => behind(object),
+            None if of_window || this.is_nullish() => ctx.global(),
+            None => return Err(ctx.type_error("Illegal invocation")),
+        };
+        if object.is::<Target>() { Ok(object) } else { Err(ctx.type_error("Illegal invocation")) }
+    };
+    let (name, other): (Rc<str>, Rc<str>) = (kind.into(), kind.into());
+    let get = ctx.new_closure(&format!("get on{kind}"), 0, move |ctx, this, _| {
+        let object = owner(ctx, this)?;
+        Ok(ctx.at_home(&object, |ctx| handler_of(ctx, &object, &name)))
+    });
+    let set = ctx.new_closure(&format!("set on{kind}"), 1, move |ctx, this, args| {
+        let object = owner(ctx, this)?;
+        ctx.at_home(&object, |ctx| set_handler_of(ctx, &object, &other, args.arg(0)));
+        Ok(Value::Undefined)
+    });
+    Property::Accessor { get: Some(get), set: Some(set), attrs: Attrs::ENUMERABLE.with(Attrs::CONFIGURABLE) }
+}
+
+fn handler_of(ctx: &mut Context, object: &Object, kind: &str) -> Value {
+    event::load_handler(ctx, object, kind);
+    handler(ctx, &behind(object), kind).map_or(Value::Null, Value::from)
+}
+
+fn set_handler_of(ctx: &mut Context, object: &Object, kind: &str, value: &Value) {
+    let new = value.as_object().map_or(Handler::None, |f| Handler::Function(f.clone()));
+    let object = behind(object);
+    if let Some(target) = object.data::<Target>() {
+        target.set_handler(kind, new, is_passive_by_default(&world(ctx), target.kind.get(), kind));
+        wheel::note(ctx, &object, kind);
+        note_heard(ctx, &object, &target, kind);
+    }
+}
 
 const EVENTS: &[(&str, NativeFn)] = &[
     ("dispatch", |ctx, _, args| {
@@ -303,19 +429,24 @@ const EVENTS: &[(&str, NativeFn)] = &[
         };
         Ok(event::dispatch_trusted(ctx, target, event).into())
     }),
+    ("handlers", |ctx, _, args| {
+        // `handlers(prototipo, nombres, si son de la ventana)`: sus `onclick`, `onload`…
+        let Some(prototype) = args.arg(0).as_object().cloned() else { return Ok(Value::Undefined) };
+        for kind in items(ctx, args.arg(1))? {
+            let kind = kind.to_std_string(ctx)?;
+            let property = handler_property(ctx, &kind, args.arg(2).to_boolean());
+            prototype.define_property(ctx, &*format!("on{kind}"), property)?;
+        }
+        Ok(Value::Undefined)
+    }),
     ("handler", |ctx, _, args| {
         let kind = text(ctx, args, 1)?;
-        let Some(object) = args.arg(0).as_object() else { return Ok(Value::Null) };
-        event::load_handler(ctx, object, &kind);
-        Ok(handler(ctx, &behind(object), &kind).map_or(Value::Null, Value::from))
+        Ok(args.arg(0).as_object().map_or(Value::Null, |object| handler_of(ctx, object, &kind)))
     }),
     ("setHandler", |ctx, _, args| {
         let kind = text(ctx, args, 1)?;
-        let new = args.arg(2).as_object().map_or(Handler::None, |f| Handler::Function(f.clone()));
-        let Some(object) = args.arg(0).as_object().map(behind) else { return Ok(Value::Undefined) };
-        if let Some(target) = object.data::<Target>() {
-            target.set_handler(&kind, new, is_passive_by_default(&world(ctx), target.kind.get(), &kind));
-            wheel::note(ctx, &object, &kind);
+        if let Some(object) = args.arg(0).as_object() {
+            set_handler_of(ctx, object, &kind, args.arg(2));
         }
         Ok(Value::Undefined)
     }),
@@ -349,6 +480,40 @@ const LAYOUT: &[(&str, NativeFn)] = &[
         let node = node(ctx, args, 0);
         let found = world(ctx).core.borrow_mut().bounding_rect(node);
         Ok(rect(ctx, found))
+    }),
+    ("box", |ctx, _, args| {
+        // Lo mismo, ya como `DOMRect`.
+        let node = node(ctx, args, 0);
+        let world = world(ctx);
+        let r = world.core.borrow_mut().bounding_rect(node);
+        let sides = [r.x, r.y, r.width, r.height].map(|side| Value::from(f64::from(side)));
+        let prototype = world.prototype("DOMRect").unwrap_or_else(|| ctx.new_object());
+        Ok(record(ctx, &prototype, Secret::new("DOMRect DOMRectReadOnly", sides)).into())
+    }),
+    ("isDrawing", |ctx, _, args| {
+        // Es un `<svg>` o una de sus partes.
+        let node = node(ctx, args, 0);
+        let is_svg = world(ctx).read(|d| d.element(node).is_some_and(|e| *e.namespace() == Namespace::Svg));
+        Ok(is_svg.into())
+    }),
+    ("sizes", |ctx, _, args| {
+        // Lo que mide, aunque lo giren o lo estiren: la caja de contenido, la de borde y si sus líneas van de arriba abajo. Con `true`, sin recolocar nada.
+        let node = node(ctx, args, 0);
+        let s = world(ctx).core.borrow_mut().sizes(node, args.arg(1).to_boolean());
+        let all = [s.content.x, s.content.y, s.content.width, s.content.height, s.border.width, s.border.height];
+        let list = all.into_iter().map(|n| f64::from(n).into()).chain([s.is_vertical.into()]).collect();
+        Ok(ctx.new_array(list).into())
+    }),
+    ("sizeInPoints", |ctx, _, args| {
+        let node = node(ctx, args, 0);
+        let size = world(ctx).core.borrow_mut().size_in_points(node, args.arg(1).to_boolean());
+        Ok(numbers(ctx, [size.width, size.height].map(f64::from)))
+    }),
+    ("depth", |ctx, _, args| {
+        // Cuántos hay desde él hasta arriba del todo, contándolo.
+        let node = node(ctx, args, 0);
+        let depth = world(ctx).read(|d| std::iter::successors(Some(node), |n| d.flat_parent(*n)).count());
+        Ok((depth as f64).into())
     }),
     ("rects", |ctx, _, args| {
         let node = node(ctx, args, 0);
@@ -436,29 +601,54 @@ const LAYOUT: &[(&str, NativeFn)] = &[
     ("scrollTo", |ctx, _, args| {
         let node = node(ctx, args, 0);
         let to = Point::new(number(ctx, args, 1)? as f32, number(ctx, args, 2)? as f32);
-        let world = world(ctx);
         // Con el cuarto argumento, poco a poco.
-        let is_smooth = args.arg(3).to_boolean();
-        let has_moved = {
-            let mut core = world.core.borrow_mut();
-            if is_smooth {
-                core.glide_to(node, to)
-            } else {
-                core.stop_glide(node);
-                core.scroll_node(node, to)
+        Ok(scroll(&world(ctx), node, to, args.arg(3).to_boolean()).into())
+    }),
+    ("reveal", |ctx, _, args| {
+        // (elemento, dónde a lo ancho, dónde a lo alto, poco a poco o lo que diga cada caja, solo la caja más cercana)
+        let mut node = node(ctx, args, 0);
+        let spots = [text(ctx, args, 1)?, text(ctx, args, 2)?].map(|name| Spot::from_name(&name));
+        let [Some(inline), Some(block)] = spots else { return Ok(Value::Undefined) };
+        let how = if args.arg(3).is_undefined() { None } else { Some(args.arg(3).to_boolean()) };
+        let only_nearest = args.arg(4).to_boolean();
+        // Lo que se queda moviéndose en este documento, para saber cuándo llega.
+        let mut gliding = Vec::new();
+        let first = world(ctx);
+        let mut world = first.clone();
+        let (tree, origin) = (world.place.tree.clone(), world.place.origin.clone());
+        let mut inside = None;
+        loop {
+            tree.fit(&world.place.frame);
+            let found = world.core.borrow_mut().journey(node, inside, [inline, block], only_nearest);
+            let Some(Journey { moves, rect }) = found else { break };
+            for (node, to) in moves {
+                let is_smooth = how.unwrap_or_else(|| world.core.borrow_mut().scrolls_smoothly(node));
+                scroll(&world, node, to, is_smooth);
+                if std::rc::Rc::ptr_eq(&world, &first) && world.core.borrow().is_gliding(node) {
+                    gliding.push(node);
+                }
             }
-        };
-        if has_moved {
-            world.scrolled(node);
+            // Un marco tampoco sirve de nada si no se ve él. Lo de otro origen no se toca.
+            let outer = tree.parent(&world.place.frame).and_then(|outer| outer.living.borrow().clone());
+            let (Some(outer), Some(owner)) = (outer, world.place.frame.owner.get()) else { break };
+            if only_nearest || outer.world.place.origin != origin {
+                break;
+            }
+            (node, inside, world) = (owner, Some(rect), outer.world.clone());
         }
-        Ok(has_moved.into())
+        Ok(nodes(ctx, &gliding))
+    }),
+    ("isGliding", |ctx, _, args| {
+        let node = node(ctx, args, 0);
+        Ok(world(ctx).core.borrow().is_gliding(node).into())
     }),
     ("scrollsSmoothly", |ctx, _, args| {
         let node = node(ctx, args, 0);
         Ok(world(ctx).core.borrow_mut().scrolls_smoothly(node).into())
     }),
     ("isHidden", |ctx, _, _| Ok(world(ctx).is_hidden.get().into())),
-    ("viewport", |ctx, _, _| {
+    ("viewport", |ctx, _, args| {
+        // Ancho, alto, escala y si es oscuro. Con un número, solo ese.
         let world = world(ctx);
         world.place.tree.fit(&world.place.frame);
         let is_gone = !world.place.frame.is_alive.get();
@@ -467,10 +657,11 @@ const LAYOUT: &[(&str, NativeFn)] = &[
             let device = core.styles.device();
             (if is_gone { Size::default() } else { device.viewport }, device.device_pixel_ratio, device.dark)
         };
-        Ok(numbers(
-            ctx,
-            [f64::from(size.width), f64::from(size.height), f64::from(scale), f64::from(u8::from(is_dark))],
-        ))
+        let all = [f64::from(size.width), f64::from(size.height), f64::from(scale), f64::from(u8::from(is_dark))];
+        match args.arg(0).as_number() {
+            Some(index) => Ok(all.get(index as usize).copied().map_or(Value::Undefined, Value::from)),
+            None => Ok(numbers(ctx, all)),
+        }
     }),
     ("hit", |ctx, _, args| {
         let point = Point::new(number(ctx, args, 0)? as f32, number(ctx, args, 1)? as f32);
@@ -559,7 +750,7 @@ pub(super) fn install(ctx: &mut Context) -> JsResult<()> {
     let faro = ctx.new_object();
     let all = [
         TIME, EVENTS, LAYOUT, INPUT, STYLES, NETWORK, DOCUMENT, FORMS, PICKERS, ANIMATION, FRAMES, PORTS, LIVE, MEDIA,
-        WORKERS, CODEC, CRYPTO, DATABASE, FONTS,
+        WORKERS, CODEC, CRYPTO, DATABASE, FONTS, FULLSCREEN, SIGHTS,
     ];
     for (name, function) in all.into_iter().flatten() {
         let call = *function;
@@ -585,14 +776,37 @@ pub(super) fn install(ctx: &mut Context) -> JsResult<()> {
     });
     faro.set(ctx, "hook", hook)?;
     faro.set(ctx, "register", register)?;
-    // Cada archivo es una función que recibe `faro`: así no deja nada en el objeto global salvo lo que quiera.
+    for (name, function) in SECRETS.iter().chain(LISTINGS).chain(MEMBERS).chain(crate::js::canvas::CHECKS) {
+        let function = ctx.new_function(name, 0, *function);
+        faro.set(ctx, *name, function)?;
+    }
+    let copies = ctx.run_shared(&Script { source: LIBRARY_COPIES, name: "faro:library", first_line: 1 })?;
+    let copies = copies.to_object(ctx)?;
+    // Cada archivo es una función que recibe `faro`: así no deja nada en el objeto global salvo lo que quiera. Va dentro de otra para que pueda llamar
+    // a algo suyo como a una parte de la biblioteca.
     static WRAPPED: LazyLock<Vec<(&str, String)>> = LazyLock::new(|| {
-        PRELUDE.map(|(name, source)| (name, format!("(function (faro) {{'use strict';{source}\n}})"))).into()
+        let params = LIBRARY.join(", ");
+        let wrap = |source| format!("(function (faro, {params}) {{'use strict'; (() => {{{source}\n}})(); }})");
+        PRELUDE.map(|(name, source)| (name, wrap(source))).into()
     });
+    let mut args = vec![faro.clone().into()];
+    for name in LIBRARY {
+        let own = copies.get(ctx, name)?;
+        args.push(if own.is_undefined() { global.get(ctx, name)? } else { own });
+    }
     for (name, source) in WRAPPED.iter() {
+        // La última, `DOMException`, la hace el primero.
+        if let Some(last) = args.last_mut()
+            && last.is_undefined()
+        {
+            *last = global.get(ctx, LIBRARY[LIBRARY.len() - 1])?;
+        }
         let function = ctx.run_shared(&Script { source, name, first_line: 1 })?;
         let function = ctx.callable(&function)?;
-        function.call(ctx, &Value::Undefined, &[faro.clone().into()])?;
+        function.call(ctx, &Value::Undefined, &args)?;
+    }
+    if world(ctx).place.tree.inside.is_none() {
+        prepare_window(ctx);
     }
     Ok(())
 }

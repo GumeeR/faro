@@ -1,0 +1,35 @@
+— todos a la vez
+— bloquea
+bloquea src: escrito  loading true <html><head>S</head><body><p id="fin0">a</p>S<b id="wsrc">x</b><p>z</p></body></html> complete
+— dentro
+dentro: true <html><head>S</head><body><p id="fin0">a</p>S<b id="wd">x</b><p>z</p></body></html> complete
+— defer
+defer defer: nada  interactive true <html><head>S</head><body><p id="fin0">a</p>S<p>z</p></body></html> complete
+— async
+async async: nada  interactive true <html><head>S</head><body><p id="fin0">a</p>S<p>z</p></body></html> complete
+— modulo
+modulo modulo: nada  interactive true <html><head>S</head><body><p id="fin0">a</p>S<p>z</p></body></html> complete
+— modulodentro
+modulodentro: falsetrue <html><head>S</head><body><p id="fin0">a</p>S<p>z</p></body></html> complete
+— creado
+creado creado: nada  interactive true | creado load: true <html><head>S</head><body><p id="fin0">a</p>SS<p>z</p></body></html> complete
+— creadotarde
+creadotarde: truefalse <html><head></head><body><b id="wc">x</b></body></html> loading
+— domcontent
+domcontent: truefalse <html><head></head><body><b id="wt">x</b></body></html> complete
+— load
+load: truefalse <html><head></head><body><b id="wt">x</b></body></html> loading
+— onloadguion
+onloadguion: truetrue <html><head>S</head><body><p id="fin0">a</p>SS<b id="wt">x</b><p>z</p></body></html> complete
+— onloadasync
+onloadasync: truefalse <html><head></head><body><b id="wt">x</b></body></html> loading
+— promesa
+promesa: truetrue <html><head>S</head><body><p id="fin0">a</p>S<b id="wt">x</b><p>z</p></body></html> complete
+— opensrc
+opensrc opensrc: true  loading <html><head>S</head><body><p id="fin0">a</p>S<p>z</p></body></html> complete
+— opendefer
+opendefer opendefer: false  loading undefined loading
+— openasync
+openasync openasync: false  loading undefined loading
+— abierto
+abierto abierto: escrito  loading false | abierto load: truetrue <html><head></head><body><p id="b1"><b id="wabierto">x</b><b id="b2">y</b></p>S</body></html> complete

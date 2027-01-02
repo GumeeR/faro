@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Lo que mide un ResizeObserver</title><script src="../registro.js"></script>
+<style>body{margin:0;font:16px/20px Arial}</style><body><div id=sitio></div><script>
+const n2 = (n) => +n.toFixed(2), caja = (r) => [r.x, r.y, r.width, r.height].map(n2).join(','), par = (l) => l.length + ':' + [...l].map((s) => n2(s.inlineSize) + '×' + n2(s.blockSize)).join(' ');
+const dicho = [], di = (e) => `${e.target.id} ${caja(e.contentRect)} dentro ${par(e.contentBoxSize)} borde ${par(e.borderBoxSize)} puntos ${par(e.devicePixelContentBoxSize)}`;
+const paso = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok))));
+const caso = async (nombre, html, cambia, o) => {
+  sitio.innerHTML = html; const todo = [...sitio.querySelectorAll('[id]')], ro = new ResizeObserver((l) => l.forEach((e) => dicho.push(di(e)))); todo.forEach((e) => ro.observe(e, o)); await paso(); log(nombre + ':', dicho.splice(0).join(' | ') || 'nada');
+  for (const f of [cambia ?? []].flat()) { f(...todo); await paso(); log('  después:', dicho.splice(0).join(' | ') || 'nada'); } ro.disconnect();
+};
+prueba('medidas', async () => {
+  await caso('una caja', '<div id=a style="width:100.5px;height:40px;padding:3px 5px 7px 9px;border:2px solid;margin:10px"></div>', [(a) => { a.style.padding = '4px'; }, (a) => { a.style.width = '120px'; }, (a) => { a.style.color = 'red'; }, (a) => { a.style.display = 'none'; }, (a) => { a.style.display = ''; }]);
+  await caso('box-sizing', '<div id=a style="box-sizing:border-box;width:100px;height:40px;padding:10px;border:1px solid"></div>', [(a) => { a.style.padding = '12px'; }]);
+  await caso('el borde', '<div id=a style="width:100px;height:40px;padding:10px;border:1px solid"></div>', [(a) => { a.style.padding = '12px'; }, (a) => { a.style.boxSizing = 'border-box'; }], { box: 'border-box' });
+  await caso('con barra', '<div id=a style="width:100px;height:40px;overflow:scroll;padding:4px"><div style="height:90px"></div></div>');
+  await caso('transformada', '<div id=a style="width:100px;height:40px;transform:scale(2) rotate(10deg)"></div>', [(a) => { a.style.transform = 'scale(.5)'; }]);
+  await caso('dentro de otra', '<div style="transform:scale(.5)"><div id=a style="width:100px;height:40px;padding:5px"></div></div>');
+  await caso('en línea', '<span id=a style="padding:4px;border:1px solid">hola</span> <span id=b style="display:inline-block;padding:4px">hola</span> <img id=c width=30 height=20 style="padding:2px">');
+  await caso('un dibujo', '<svg id=a width=50 height=40 style="padding:3px"><rect id=b x=5 y=6 width=20 height=10 /><g id=c transform="scale(2)"><circle id=d r=4 cx=9 cy=9 /></g></svg>', [(a, b) => { b.setAttribute('width', 25.4); }, (a) => { a.setAttribute('width', 60); }]);
+  await caso('puntos', '<div style="padding-left:.3px"><div id=a style="width:100.3px;height:10.6px"></div><div id=b style="padding-left:.3px;width:100.3px;height:10px"></div><canvas id=c style="width:33.5px;height:21.2px;display:block"></canvas></div>', null, { box: 'device-pixel-content-box' });
+  await caso('en vertical', '<div id=a style="writing-mode:vertical-rl;width:60px;height:90px;padding:1px 2px 3px 4px"></div>', null);
+  await caso('tabla', '<table id=a style="border-spacing:0"><tr id=b><td id=c style="padding:5px;width:50px;height:20px"></td><td id=d style="padding:1px;width:30px"></td></tr></table>');
+  await caso('vacía', '<div id=a></div><div id=b style="width:0;height:0"></div><div id=c style="display:contents"></div><div id=d style="display:none"></div>');
+  await caso('al desplazar', '<div id=a style="height:3000px;width:50px"></div>', [() => scrollTo(0, 500), () => scrollTo(0, 0)]);
+});
+prueba('vueltas', async () => {
+  sitio.innerHTML = '<div id=a style="width:100px;height:10px"><div id=b style="width:50px;height:10px"><div id=c style="height:10px"></div></div></div>'; const [a, b, c] = ['a', 'b', 'c'].map((id) => document.getElementById(id)), orden = [];
+  const ro = new ResizeObserver((l) => { orden.push(l.map((e) => e.target.id + n2(e.contentRect.width)).join('+')); if (l.some((e) => e.target === a)) b.style.width = a.offsetWidth / 2 + 'px'; }); [c, b, a].forEach((e) => ro.observe(e)); await paso(); log('al empezar:', orden.splice(0).join(' '));
+  a.style.width = '200px'; await paso(); log('en cadena:', orden.splice(0).join(' ')); b.style.width = '10px'; await paso(); log('por debajo:', orden.splice(0).join(' '));
+  ro.unobserve(b); ro.observe(b); await paso(); log('otra vez:', orden.splice(0).join(' ') || 'nada'); ro.observe(b); await paso(); log('la misma:', orden.splice(0).join(' ') || 'nada'); ro.observe(b, { box: 'border-box' }); await paso(); log('otra caja:', orden.splice(0).join(' ') || 'nada');
+  for (const mala of ['otra', '', null]) try { ro.observe(b, { box: mala }); log('vale', mala); } catch (e) { log(e.name, e.message); } try { ro.observe(b, 3); } catch (e) { log(e.name, e.message); }
+});
+</script>

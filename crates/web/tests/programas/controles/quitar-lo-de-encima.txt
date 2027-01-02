@@ -1,0 +1,20 @@
+— un diálogo que se quita abierto
+abierto true true false false
+quitado true false false false
+devuelto true false false false
+cerrado false false false false
+suceso d close
+— unos avisos
+suceso p beforetoggle open
+suceso m beforetoggle open
+abiertos false false true true
+suceso p toggle open
+suceso m toggle open
+quitados false false false false
+devueltos false false false false
+suceso p beforetoggle open
+otra vez false false true false
+suceso p toggle open
+— un aviso que cambia de sitio
+antes false false true false
+movido false false false false

@@ -10,11 +10,11 @@ mod atomics;
 mod bigint;
 mod boolean;
 mod buffer;
-mod console;
+pub(crate) mod console;
 mod data_view;
 mod date;
 pub(crate) mod error;
-mod function;
+pub(crate) mod function;
 mod generator;
 mod global;
 mod intl;
@@ -27,7 +27,7 @@ mod number;
 mod object;
 pub(crate) mod promise;
 mod proxy;
-mod reflect;
+pub(crate) mod reflect;
 pub(crate) mod regexp;
 pub(crate) mod set;
 mod sort;
@@ -37,8 +37,10 @@ mod table;
 pub(crate) mod typed;
 pub(crate) mod weak;
 
+use std::rc::Rc;
+
 use crate::object::{NativeData, Object};
-use crate::{Context, JsResult, Trace, Tracer, Value};
+use crate::{Context, Forker, JsResult, Trace, Tracer, Value};
 
 /// Llena un mundo recién creado.
 pub(crate) fn install(ctx: &mut Context) {
@@ -93,6 +95,10 @@ impl NativeData for Wrapper {
             Value::BigInt(_) => "BigInt",
             _ => "Number",
         }
+    }
+
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        Some(Rc::new(Wrapper(forker.value(&self.0))))
     }
 }
 

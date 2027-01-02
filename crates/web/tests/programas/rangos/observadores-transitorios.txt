@@ -1,0 +1,16 @@
+— lo que se quita de lo ya quitado
+childList a null null ["b"]
+childList b null null ["c"]
+attributes c title null []
+characterData #text null texto []
+— sin subtree no hay transitorios
+childList a null null ["b"]
+— solo se mira lo que se quería
+attributes c title null []
+— disconnect los olvida
+0
+— takeRecords no los quita
+1
+1
+— volver a observar los olvida
+0

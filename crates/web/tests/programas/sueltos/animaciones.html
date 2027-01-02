@@ -1,0 +1,42 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const caja = () => {
+  const e = document.createElement('div');
+  e.nombre = 'animada';
+  document.body.append(e);
+  return e;
+};
+
+prueba('animate sin guardar: finished', async () => {
+  (() => {
+    const e = caja();
+    e.animate([{ opacity: 0 }, { opacity: 1 }], 100).finished.then((a) => log('finished', a.effect.target.nombre, a.playState));
+    e.remove();
+  })();
+  await pausa();
+});
+
+prueba('animate sin guardar: onfinish', async () => {
+  (() => {
+    const e = caja();
+    e.animate({ opacity: [0, 1] }, 100).onfinish = function (ev) { log('onfinish', this.effect.target.nombre, ev.type); };
+  })();
+  await pausa();
+  document.body.lastElementChild.remove();
+});
+
+prueba('oyente de finish y fill', async () => {
+  (() => {
+    const e = caja();
+    e.animate({ width: ['1px', '9px'] }, { duration: 100, fill: 'forwards' }).addEventListener('finish', () => log('finish', e.nombre));
+  })();
+  await pausa();
+  const e = document.body.lastElementChild;
+  log(getComputedStyle(e).width, e.getAnimations().length);
+  e.remove();
+});
+
+</script>

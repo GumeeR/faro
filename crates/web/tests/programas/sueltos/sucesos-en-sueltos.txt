@@ -1,0 +1,48 @@
+— suben por los padres
+baja a
+baja b
+baja c
+sube c 2 c
+sube b 3 c
+sube a 3 c
+— un oyente quita su árbol en mitad del camino
+baja a
+baja b
+baja c
+sube c 2 c
+quitado ["c", "b", "a"]
+sube b 3 c
+sube a 3 c
+null
+baja c
+sube c 2 c
+— el árbol de la página se va en mitad del suceso
+baja a
+baja b
+baja c
+sube c 2 c
+fuera
+sube b 3 c
+sube a 3 c
+— un oyente espera y luego mira el árbol
+baja a
+baja b
+baja c
+sube c 2 c
+sube b 3 c
+sube a 3 c
+después c b a null []
+— delegación con solo el hijo
+elegido x lista {n: 7}
+lista
+— opciones once, passive y signal
+una vez
+pasivo false
+con señal
+objeto y
+true
+pasivo false
+objeto y
+true
+— composedPath en un árbol suelto
+[<button>, <div>, <div>] ["c", "b", "a"]

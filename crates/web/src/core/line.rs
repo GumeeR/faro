@@ -2,6 +2,14 @@
 
 use super::*;
 
+/// Algo que ha hecho la propia página. Lo que hay detrás de su dirección solo lo saben sus guiones.
+pub(crate) struct Blob {
+    pub order: Order,
+    pub reply: Reply,
+    /// La lleva un elemento: se mira cuando acabe lo que se está ejecutando, y no antes, aunque la página vaya a liberar la dirección.
+    pub is_later: bool,
+}
+
 /// Lo que comunica una página con quien le trae las cosas.
 pub(crate) struct Line {
     pub(super) network: Rc<dyn Network>,
@@ -13,12 +21,16 @@ pub(crate) struct Line {
     pub is_opaque: bool,
     pub(super) sender: Sender<(u64, Arrival)>,
     pub(super) receiver: Receiver<(u64, Arrival)>,
-    wake: Arc<dyn Fn() + Send + Sync>,
+    pub(super) wake: Arc<dyn Fn() + Send + Sync>,
     pub(super) last_id: u64,
     /// Peticiones sin contestar.
     pub(super) waiting: usize,
     /// Las que ha pedido un guion, y con qué se cortan. Reciben cada trozo en cuanto llega, y no retrasan el suceso `load`.
     background: HashMap<u64, Canceller>,
+    /// Algo de lo pedido no ha salido, o se ha contestado con otra cosa, porque no quiere quien lo decide.
+    pub has_stopped: bool,
+    /// Las direcciones `blob:` que hay que preguntar a los guiones.
+    pub(super) blobs: Vec<Blob>,
 }
 
 impl Line {
@@ -35,6 +47,8 @@ impl Line {
             last_id: 0,
             waiting: 0,
             background: HashMap::default(),
+            has_stopped: false,
+            blobs: Vec::new(),
         }
     }
 
@@ -49,7 +63,23 @@ impl Line {
         Order { top, is_opaque, ..Order::get(url, purpose, self.page.clone()) }
     }
 
+    /// Pide algo que va a contestar la propia página.
+    pub(super) fn ask(&mut self, order: Order, is_later: bool) -> u64 {
+        self.last_id += 1;
+        self.waiting += 1;
+        let reply = Reply::new(self.last_id, self.sender.clone(), self.wake.clone());
+        self.blobs.push(Blob { order, reply, is_later });
+        if !is_later {
+            // Aquí no se puede preguntar a los guiones: hay que volver.
+            (self.wake)();
+        }
+        self.last_id
+    }
+
     pub(super) fn send(&mut self, order: Order, is_background: bool) -> u64 {
+        if order.url.scheme() == "blob" && !is_background {
+            return self.ask(order, false);
+        }
         self.last_id += 1;
         let mut reply = Reply::new(self.last_id, self.sender.clone(), self.wake.clone());
         if is_background {
@@ -84,6 +114,11 @@ impl Line {
         if arrival.is_last() && self.background.remove(&id).is_none() {
             self.waiting -= 1;
         }
+        self.has_stopped |= match &arrival {
+            Arrival::Whole(Ok(answer)) | Arrival::Begun(answer) => answer.is_substitute,
+            Arrival::Whole(Err(why)) | Arrival::Over(Err(why)) => why.is_stopped,
+            Arrival::More(_) | Arrival::Over(Ok(())) => false,
+        };
         Some((id, arrival))
     }
 }

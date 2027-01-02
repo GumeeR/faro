@@ -1,0 +1,18 @@
+true nada 0 loading
+<html><head></head><body><div id="a">uno</div><script>window.corre = 1</script></body></html> loading
+<html><head></head><body><div id="a">uno</div><script>window.corre = 1</script><p>dos
+<b>tres</b></p></body></html>
+undefined <html><head></head><body><div id="a">uno</div><script>window.corre = 1</script><p>dos
+<b>tres</b></p></body></html> complete BackCompat undefined uno
+<html><head><title>otro</title></head><body><i>nuevo</i></body></html> otro CSS1Compat html
+<html><head></head><body><p>x</p></body></html>
+<html><head></head><body><p>xy</p></body></html>
+<html><head></head><body><p>xy</p></body></html>
+nada
+<html><head></head><body><p class="c">z</p></body></html>
+false true null
+<html><head></head><body></body></html>
+<html><head></head><body><p>2</p></body></html>
+InvalidStateError InvalidStateError InvalidStateError x
+InvalidAccessError [object HTMLDocument]
+la página 2

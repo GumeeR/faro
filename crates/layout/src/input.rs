@@ -8,7 +8,9 @@ use faro_css::{ComputedStyle, PseudoElement};
 use faro_dom::NodeId;
 use faro_style::StyleTree;
 
-use crate::tree::{DatePiece, Pseudo};
+use crate::anchored::Recall;
+use crate::scroll::ScrollOffsets;
+use crate::tree::{DatePiece, Pseudo, Source};
 
 /// De dónde salen los estilos.
 pub trait StyleSource {
@@ -74,6 +76,12 @@ pub trait ContentSource {
         None
     }
 
+    /// Se está escribiendo en ese campo: tiene el teclado.
+    fn is_typing(&self, node: NodeId) -> bool {
+        let _ = node;
+        false
+    }
+
     /// Lo que se ve en un campo de fecha o de hora, trozo a trozo. Vacío en los demás, y si no hay quien sepa partirlo: entonces se ve su texto.
     fn date_parts(&self, node: NodeId) -> Vec<DatePart> {
         let _ = node;
@@ -89,6 +97,35 @@ pub trait ContentSource {
     /// Elementos que están en la capa superior (`<dialog>` modal, `popover`, pantalla completa), del más antiguo al más nuevo.
     fn top_layer(&self) -> &[NodeId] {
         &[]
+    }
+
+    /// Cuánto se ha desplazado cada cosa. Solo importa donde hay cajas ancladas: siguen a su ancla.
+    fn scroll(&self) -> Option<&ScrollOffsets> {
+        None
+    }
+
+    /// Lo que se recuerda de una caja anclada desde el último fotograma.
+    fn recall(&self, source: Source) -> Option<&Recall> {
+        let _ = source;
+        None
+    }
+
+    /// El ancla de un elemento que no dice cuál es la suya: la de un `popover` es el botón que lo ha abierto.
+    fn implied_anchor(&self, node: NodeId) -> Option<NodeId> {
+        let _ = node;
+        None
+    }
+
+    /// El estilo de una caja con lo que diga el `@position-try` de ese nombre, si lo hay.
+    fn placement(&self, source: Source, base: &ComputedStyle, name: &str) -> Option<ComputedStyle> {
+        let _ = (source, base, name);
+        None
+    }
+
+    /// Una alternativa de una caja, con lo que sus reglas digan con `!important`, que no cambia al buscarle sitio.
+    fn insisting(&self, source: Source, base: &ComputedStyle, option: ComputedStyle) -> ComputedStyle {
+        let _ = (source, base);
+        option
     }
 }
 
@@ -113,11 +150,16 @@ pub struct NaturalSize {
     pub width: Option<f32>,
     /// Alto.
     pub height: Option<f32>,
-    /// Ancho dividido entre alto. Suele salir de los otros dos, pero un SVG puede tener `viewBox` y no tener medidas.
-    pub ratio: Option<f32>,
+    /// Un ancho y un alto que guardan la proporción. Suelen ser los otros dos, pero un SVG puede tener `viewBox` y no tener medidas.
+    pub ratio: Option<Size>,
 }
 
 impl NaturalSize {
+    /// Ancho entre alto.
+    pub fn aspect(&self) -> Option<f32> {
+        self.ratio.map(|ratio| ratio.width / ratio.height)
+    }
+
     /// Las mismas medidas con `zoom`. La proporción no cambia.
     pub fn scaled(self, by: f32) -> NaturalSize {
         NaturalSize { width: self.width.map(|w| w * by), height: self.height.map(|h| h * by), ratio: self.ratio }
@@ -125,7 +167,7 @@ impl NaturalSize {
 
     /// Las de una imagen corriente, que lo tiene todo.
     pub fn new(size: Size) -> NaturalSize {
-        let ratio = (size.width > 0.0 && size.height > 0.0).then(|| size.width / size.height);
+        let ratio = (size.width > 0.0 && size.height > 0.0).then_some(size);
         NaturalSize { width: Some(size.width), height: Some(size.height), ratio }
     }
 }

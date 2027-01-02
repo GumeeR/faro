@@ -45,6 +45,9 @@ pub trait Embedder {
         false
     }
 
+    /// Una página quiere dejar un texto en el portapapeles, justo después de que la persona haga algo en ella.
+    fn copy(&self, _text: &str) {}
+
     /// Si se le concede a un origen que lo suyo no se borre para hacer sitio a otros, cuando lo pide con `navigator.storage.persist()`.
     fn may_persist(&self, _origin: &str) -> bool {
         false

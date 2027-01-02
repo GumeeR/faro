@@ -14,6 +14,30 @@
 - **Se dibuja en la misma memoria que enseña la pantalla**, sin copias de por medio, y una vez por cada refresco, sea a 60 o a 120 por segundo.
 - **Con todo junto, desplazar gasta mucha menos energía del procesador:** un 48 % menos en YouTube, un 64 % en Wikipedia y un 81 % en GitHub. Cada web ocupa entre 35 y 75 MB menos, y una
   página sencilla, 94 MB en vez de 184.
+- **Lo que una web quita de la página se suelta de la memoria.** Antes se quedaba hasta cerrar la pestaña: un chat que solo conserva sus sesenta últimos mensajes crecía 300 MB por minuto, y
+  ahora no crece. Con diez búsquedas seguidas en YouTube se acaba con unos 250 MB menos, y yendo y viniendo por Twitch, con más de 400.
+- **La memoria de JavaScript se limpia en los ratos tranquilos**, y si mientras tanto haces algo, lo deja y te atiende. Antes podía parar la página más de medio segundo en cualquier momento.
+- **Menos huecos en la memoria.** Lo que Faro usa solo un momento para entender los programas de una web va aparte y se devuelve entero. Twitch recién cargado ocupa 140 MB menos.
+- **Cada objeto de JavaScript ocupa 160 octetos en vez de 224.** Las webs grandes conservan más de un millón: YouTube tras diez búsquedas ocupa otros 115 MB menos.
+- **Definir clases ya no deja más lento lo demás.** Cada clase nueva hacía olvidar dónde estaba todo lo que se hereda, y a la cuarta las llamadas a métodos se quedaban en el camino lento para siempre:
+  costaban dos veces y media más. Ahora solo se olvida lo que depende de lo que ha cambiado. Abrir YouTube gasta un 3 % menos de instrucciones.
+- **Llamar a una función desde otra cuesta entre tres y siete veces menos** cuando no se hace escribiendo su nombre: las que dan o cambian una propiedad (`get` y `set`), `call`, `apply`, las atadas con
+  `bind` y las que pasan sus argumentos a otra (`arguments` y `...resto`). Las de Rust, como `Math.max` o `push`, cuestan un tercio menos. Abrir YouTube gasta un 5 % menos de instrucciones, y Twitch, un 4 %.
+- **Abrir un marco cuesta la sexta parte,** y ocupa un tercio menos. Cada anuncio, botón de red social o vídeo incrustado estrenaba un mundo de JavaScript desde cero; ahora, a partir del tercero
+  del mismo sitio, se copia uno ya preparado. Una portada de periódico con muchos anuncios se abre con un 44 % menos de instrucciones y 120 MB menos.
+- **Abrir una página cuesta menos.** A cada elemento se le calculaban estilos que solo puede enseñar un diálogo o un campo de archivo. Abrir Wikipedia gasta un 11 % menos de instrucciones, y
+  GitHub y YouTube, un 5 %.
+- **Las webs con muchas hojas de estilo se abren con mucho menos trabajo.** En qué `@scope` está cada elemento y qué idioma habla se preguntaba de nuevo por cada regla, y tocar uno de los que se cuentan
+  con `:nth-child(… of …)` obligaba a calcular la página entera. Abrir Notion gasta un 76 % menos de instrucciones.
+- **Bajar por una web ya no vuelve a medir todo lo que vigila.** Muchas piden que se les avise de lo que entra en pantalla: YouTube vigila 660 cosas, y se medían todas en cada imagen. Mientras solo se
+  desplaza, basta con saber cuánto se ha movido la caja que las lleva. Bajar por YouTube gasta un 48 % menos de instrucciones; por GitHub, un 34 %, y por Airbnb, un 63 %.
+- **Definir un elemento propio ya no recorre la página entera.** Las webs hechas con ellos definen cientos mientras se abren.
+- **Escribir en un objeto con una clave calculada** (`lista[nombre] = valor`) **cuesta menos de la mitad.** Con las dos cosas, abrir YouTube gasta un 15 % menos de instrucciones, Airbnb, un 16, y GitHub, un 14.
+- **Una web quieta con algo que se mueve gasta menos.** Girar un trozo de un dibujo obligaba a repasar todas las cajas de la página, y un borde con degradado se calculaba entero en cada imagen. La portada de Steam, sin
+  tocarla, pasa de ocupar casi un núcleo del procesador a la cuarta parte de uno.
+- **Cambiar un estilo ya no cuesta más cuanto más hondo está el elemento.** Para saber si se podía escribir en él se subía hasta el principio de la página, una vez por cada uno de los que lo contienen.
+- **Cambiar algo y preguntar cuánto mide cuesta la mitad.** Cada vez que cambiaba el estilo de una caja se repasaban todos sus textos anteriores.
+- **De las imágenes que no se ven se conserva el archivo, y no los píxeles.** Después de recorrer una página con doscientas fotos, de 1.463 a 437 MB. Se vuelven a leer en otro hilo antes de que hagan falta.
 - Con el equipo ocupado, los hilos que dibujan lo que se está viendo van por delante de los demás programas: al desplazar había parones de hasta 60 ms, y ya no los hay.
 - Una página quieta no se despierta sin motivo. En GitHub lo hacía sesenta veces por segundo.
 - **Con la ventana tapada, minimizada o la pantalla bloqueada, la web se da por escondida**, como en los demás navegadores: no se anima ni se dibuja, y `document.hidden` lo dice. Una
@@ -32,8 +56,22 @@
 - Una imagen que llega solo recoloca los elementos que la enseñan.
 - Lo que no se ve ya no se recorre. La ventana se junta fila a fila al entregarla, sin guardar otra copia: entre 13 y 17 MB menos.
 - Los errores de JavaScript ya no cuentan su columna desde el principio de la línea, que en un programa comprimido puede medir un mega.
+- **Una lista de JavaScript con grandes huecos ya no ocupa como si estuviera llena.** La portada de Steam, que usa números muy separados como nombres, pasa de 802 a 252 MB; antes se
+  quedaba sin memoria.
 
 ### Cambia
+- **Faro no pide los anuncios ni los programas que siguen a la gente de una web a otra.** La lista es propia y va dentro del programa. En doce periódicos, abrir la portada gasta un 59 % menos de
+  instrucciones y un 45 % menos de memoria; en BBC Mundo, un 85 % y un 73 %. También quita los huecos que dejan, sin lista: los reconoce porque hablan de anuncios y están vacíos. El escudo de la barra de
+  direcciones dice cuántas cosas ha parado, y desde él se deja de bloquear en una web o en todas.
+- **Faro se presenta igual a los servidores que a las páginas.** Decía un nombre en la red y otro en `navigator.userAgent`, y muchas webs mandaban su versión recortada o decían que el navegador no
+  valía: ahora abren Netflix, Canva y WhatsApp, y llegan enteras Instagram, Facebook, Spotify y Office. Lleva los nombres de siempre y el suyo. A unas pocas webs que comprueban que quien
+  nombra a Chrome lo sea se les dice solo el propio. `navigator.languages` también coincide con `Accept-Language`.
+- **Los `IntersectionObserver` dicen lo mismo que en Chromium.** Lo que se ve de algo lo deciden las cajas que de verdad lo recortan: un menú sujeto fuera de su caja se ve, y lo de dentro de un componente lo tapa la caja
+  de fuera. También cuentan `clip-path`, `clip` y `overflow-clip-margin`. Lo que hay en un marco que no está a la vista ya no dice que se ve, así que los vídeos y los anuncios de más abajo no trabajan para nadie.
+- **Las webs se piden en el idioma del equipo.** Antes, a todas se les decía que la persona hablaba español de España. Se dice el primero de los que hay en los ajustes y los que lo contienen (`es-CO`,
+  `es-419` y `es`), y lo mismo en `navigator.languages`, en `Intl`, en los campos de fecha y dentro de los `Worker`.
+- **Los rangos, la selección y `NodeIterator` siguen al documento cuando cambia,** como en los demás navegadores: al quitar lo que señalaban se mudan a lo que queda, y deja de
+  sujetarse en memoria. Un `MutationObserver` con `subtree` sigue viendo lo que se acaba de quitar hasta que se le avisa.
 - **Lo que se anima cuenta como si llevara `will-change`,** como en los demás navegadores: desde que espera su retraso hasta que acaba, lo que tiene `z-index` alrededor no cambia de orden cada vez que
   pasa por el reposo.
 - **Lo que estás leyendo ya no salta cuando cambia de alto lo que tiene por encima,** como una imagen o un anuncio que llegan tarde. Es lo que hace Chrome, y una web lo puede quitar con
@@ -48,9 +86,60 @@
 - El desplazamiento se dibuja en píxeles enteros de la pantalla, y las imágenes ya no salen borrosas a medio camino. Con la página parada a medio píxel, un
   borde o un texto puede quedar un píxel más arriba o más abajo que antes.
 
+### Navegador
+- **Pantalla completa.** La piden las webs (`requestFullscreen`), el botón nuevo de los vídeos con controles y ⌃⌘F para la ventana entera. Se dice qué web la ocupa, y con Esc se sale
+  siempre, lo quiera ella o no. Un marco de otro sitio solo puede si se lo permite la página que lo lleva.
+- **El puntero se esconde en los vídeos sin tener que mover el ratón.** Antes la web lo pedía y no se hacía caso hasta el movimiento siguiente.
+
 ### Correcciones
+- **Cada interfaz está donde la tienen los demás navegadores.** Las propiedades de `navigator`, `screen`, `history`, `XMLHttpRequest` y muchas más estaban puestas en el objeto y no en su clase. Hay webs que lo miran
+  antes de funcionar: así abren enteras Notion y Bing. `FileList`, `CSSRuleList`, `DOMRectList` y las demás listas que solo se pueden leer ya no son arrays corrientes.
+- **Se llega por su nombre a los campos de un formulario, a las imágenes y a los marcos** (`formulario.campo`, `document.nombre`), y tapan lo mismo que en los demás navegadores. `formulario.action = …` cambia el
+  formulario aunque tenga un campo que se llame así.
+- **Escribir en un documento que no se ve ya no escribe en la página.** `document.open`, `write` y `close` valen también en los que crea la web para analizar algo.
+- `cookieStore` avisa cuando la página cambia una cookie, y `navigator.clipboard.writeText` dice que no si no viene de algo que has hecho tú.
+- **Las rejillas que usan las columnas o las filas de la que las contiene (`subgrid`) ya se alinean con ella.** Muchas portadas ponen así sus noticias, y cada una salía por su cuenta: todo en una
+  columna, o con los títulos y las fotos a distinta altura.
+- **Los menús y los avisos que una web ancla a un botón salen junto a él** (`anchor-name`, `position-area`, `anchor()`), y se ponen al otro lado si no caben. Antes salían en una esquina. Siguen a
+  su botón al desplazar, también con la página ocupada.
+- **Un botón puede abrir o cerrar un menú o un diálogo sin guiones** (`commandfor` y `command`).
+- **Lo que lleva una proporción dentro de una columna flexible ya no se estira de más.** Con `aspect-ratio`, lo que ocupa su contenido es lo mínimo que puede medir: las portadas que guardan así el sitio de sus
+  fotos dejaban huecos enormes hasta que llegaban.
+- **`align-content` sirve también en las cajas corrientes, en las celdas y en las columnas,** y lo que no cabe se queda arriba en vez de salirse por los dos lados. Lo mismo en los botones y en los desplegables.
+- **`ResizeObserver` avisa como en Chromium.** Lo que cambia la web al enterarse de un tamaño se coloca y se vuelve a contar antes de dibujar: antes se veía el paso intermedio. Mide lo mismo aunque la caja esté
+  girada o ampliada, da los puntos de la pantalla (un `<canvas>` que los usa se veía borroso en una de alta densidad), las partes de un `<svg>` y las cajas que empiezan a cero.
+- **`:lang()`, `@scope` y `@starting-style`** siguen al documento en todos los casos, también al mover un elemento a otro sitio con lo que lleva en su sombra.
+- **`:read-write` y `:read-only` dicen lo mismo que en Chromium** en los campos y en los dibujos de dentro de un editor, y con un `contenteditable` mal escrito.
+- **`getComputedStyle` da lo que mide de verdad un lado de algo `relative` o `sticky`** (`top`, `left`…), donde decía `auto`, y `auto` en `min-width` solo cuando significa algo.
+- `document.body = …` con algo que no vale ya no borra la página.
+- Lo que cae en unas columnas dentro de una caja con barra está en su sitio cuando se desplaza. Un `border-image` con degradado se corta como en Chromium.
+- **Una imagen que aún no tiene dirección no ocupa nada,** como en los demás navegadores. Muchas webs las dejan así hasta que te acercas, y Faro les guardaba un cuadrado tan alto como ancho: la portada de
+  ESPN medía 1.500 píxeles de más y daba saltos al bajar. La que falla deja su icono, sin estirarlo, y si tiene título se lee.
+- **Muchas cosas pequeñas que una web daba por hechas y detenían su guion ya están:** sucesos creados a la antigua, la lista de opciones de un desplegable, mover un elemento sin recargar su
+  marco (`moveBefore`), esperar a que acabe un desplazamiento, los atributos antiguos de tablas e imágenes y los ajustes de texto de los lienzos, entre otras.
+- **Los botones de «copiar» de las webs copian de verdad.** Ni `execCommand('copy')` ni `navigator.clipboard.writeText` llegaban al portapapeles del equipo. Solo pueden justo después de que hagas algo.
+- **`console` tiene todo lo que tiene en los demás navegadores**: `assert`, `table`, `group`, `count`, `time`, `trace`, `dir`… Solo sabía escribir mensajes, y una web que llamara a lo demás se quedaba a
+  medias, como Steam.
+- **Una web que cambia las herramientas de JavaScript ya no rompe lo de Faro.** Hay añadidos muy comunes que sustituyen los métodos de las listas o de las promesas, y con ellos los observadores, los
+  avisos de la red y los mensajes dejaban de llegar. Así salen enteras Telegram y Airbnb.
+- **Las cabeceras que una web no puede poner se dejan de lado, como en los demás navegadores.** Hay webs que intentan poner `Accept-Encoding` o `User-Agent` en todas sus peticiones, y Faro no las dejaba
+  salir: weather.com no enseñaba el tiempo. Las cabeceras de una respuesta ya no se pueden cambiar, `Request` mira que sus opciones existan, y `Headers`, `FormData` y `URLSearchParams` se recorren igual que en Chromium.
+- **Los objetos de una ventana sirven en otra del mismo sitio:** se puede dibujar en un marco la imagen de otro, pasarle un archivo o cortar una petición con una señal suya.
+- **Lo que hace la propia web con una dirección `blob:`** sirve también para guiones, módulos, hojas de estilo y `Worker`, y lo que hace un `Worker` lo puede usar la página.
+- `<meta http-equiv="refresh">` y la cabecera `Refresh`, con los que una página se va sola a otra.
+- `document.write` y `document.open` desde cualquier sitio, y el orden de los guiones que añade otro guion (`script.async`).
+- **Ir a un campo o a un elemento lo deja donde lo dejan los demás navegadores:** en el centro si no se veía, y sin mover nada si ya se veía.
+- Los cerrojos de `navigator.locks` los comparten los marcos y los `Worker` de una pestaña. A un `Worker` se le pueden dar un `OffscreenCanvas`, un `ImageBitmap` o un flujo, y lo que dibuja en el
+  lienzo de una página se ve en ella.
 - **Las listas de opciones abiertas** (`<select size>` y `<select multiple>`) salían como un desplegable de una línea. Ahora son una lista con su barra, con el ratón, el teclado y
   la búsqueda al escribir de los demás navegadores.
+- **El texto de un buscador ya no se sale ni desaparece.** El de un campo de una línea no se parte nunca, se ve solo por dentro de su relleno y sigue al cursor. En algunas webs, como Twitch o
+  Mercado Libre, el texto de ejemplo no salía, y en otras se metía debajo del botón. Tampoco hacían caso las casillas que dibuja la propia web de la medida que les daba.
+- `text-box-trim` y `text-box-edge`, que quitan el hueco de encima y de debajo de las letras.
+- Una línea o un botón con un emoji medía un píxel más de alto con letra de 14 y de 17.
+- **Las imágenes que hace la propia web** (direcciones `blob:`) no se veían.
+- Una web que pedía que la avisaran de un cambio de tamaño con `matchMedia` y no guardaba la respuesta no se enteraba nunca.
+- Lo que una web apuntaba en la lista de atributos de un elemento se perdía.
 - **Las webs no se enteraban de que se había acabado de desplazar** (`scrollend`), salvo con lo que movían ellas poco a poco. Los carruseles que lo esperan para colocarse se
   quedaban a medias. Ahora se avisa también al levantar los dedos y pararse la inercia, al soltar la tecla, medio segundo después de la última muesca de una rueda y cuando un guion
   mueve algo de una vez.

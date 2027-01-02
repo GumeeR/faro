@@ -1,0 +1,50 @@
+— quién se ve
+a INPUT/a/ia true, ia INPUT/a/ia true, b INPUT/b/ true, solo INPUT//solo true, submit BUTTON/submit/ true, action INPUT/action/ true, r [object RadioNodeList]2 true, imagen nada false, foto IMG/foto/fotoid true, fotoid IMG/foto/fotoid true, grupo FIELDSET/grupo/ true, lista SELECT/lista/ true, objeto OBJECT/objeto/ true, p nada false, pp nada false, lejos INPUT/lejos/ true, nadie nada false,  nada false, 0 INPUT/a/ia true, 1 INPUT/b/ true, 12 nada false, 99 nada false
+2 true true 1 true true 11
+1 true
+1
+— como propiedad
+true true false 0,1,2,3,4,5,6,7,8,9,10 | 0,1,2,3,4,5,6,7,8,9,10
+INPUT/a/ia,false,false,true INPUT/a/ia,false,true,true BUTTON/submit/,false,false,true
+0,1,2,3,4,5,6,7,8,9,10,action,submit
+— escribir y borrar
+INPUT/a/ia
+TypeError TypeError TypeError
+true TypeError true
+TypeError
+1 true
+INPUT/mia/
+1
+nada
+— sigue a la página
+["nada", "INPUT/nueva/", "nada", "nada", "nada", "INPUT//nueva", "nada", "INPUT/nueva/", "nada", "nada", "nada", "INPUT//nueva", "nada", "INPUT/nueva/", "nada", "nada", "nada", "INPUT//nueva"]
+INPUT/nueva/
+INPUT/nueva/
+INPUT/nueva/
+nada
+nada
+INPUT/nueva/
+nada INPUT/nueva/
+nada
+nada
+SELECT/nueva/
+nada
+— los nombres que tuvo
+INPUT/antes/
+INPUT/despues/ INPUT/despues/ true 0
+true
+false
+nada
+nada INPUT/despues/
+— lo del prototipo
+function BUTTON/submit/ INPUT/action/ function function function get function [object HTMLFormElement]
+INPUT/addEventListener/
+function
+true true true TypeError
+2 INPUT/c/ true true
+— en otro documento
+INPUT/dentro/
+INPUT/dentro/
+INPUT/otro/
+— desde un atributo
+iaia

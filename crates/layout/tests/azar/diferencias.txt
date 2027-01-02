@@ -41,8 +41,6 @@ flotantes 85
 grid 0
 grid 129
 grid 24
-grid 49
-grid 63
 intrinseco 106
 intrinseco 108
 intrinseco 117
@@ -87,6 +85,10 @@ sentidos 85
 sentidos 86
 sentidos 88
 sentidos 9
+subgrid 55
+subgrid 68
+subgrid 75
+subgrid 77
 tablas 13
 tablas 27
 tablas 37

@@ -308,7 +308,7 @@ pub struct Element {
     pub(crate) contents: Option<NodeId>,
     pub(crate) shadow_root: Option<NodeId>,
     pub(crate) already_started: bool,
-    pub(crate) parser_inserted: bool,
+    pub(crate) force_async: bool,
 }
 
 impl Element {
@@ -320,7 +320,7 @@ impl Element {
             contents: None,
             shadow_root: None,
             already_started: false,
-            parser_inserted: false,
+            force_async: true,
         };
         element.split_classes();
         element
@@ -402,9 +402,10 @@ impl Element {
         self.already_started
     }
 
-    /// Si es un `<script>` que ha puesto el analizador (y no JavaScript). Decide si bloquea la carga del documento.
-    pub fn parser_inserted(&self) -> bool {
-        self.parser_inserted
+    /// La marca «force async» de un `<script>`: no espera a nadie aunque no lleve el atributo. La tienen los que no ha puesto el analizador, hasta que
+    /// alguien ponga o quite `async`.
+    pub fn force_async(&self) -> bool {
+        self.force_async
     }
 
     pub(crate) fn split_classes(&mut self) {

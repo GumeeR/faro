@@ -1,0 +1,57 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+// Al quitar lo señalado, el iterador, el rango y la selección se mudan a lo que queda.
+const arbol = () => {
+  const d = document.createElement('div');
+  d.innerHTML = '<p>uno</p><p>dos <b>tres</b></p><p>cuatro</p>';
+  d.nombre = 'raíz';
+  let n = 0;
+  for (const p of d.children) p.numero = ++n;
+  return d;
+};
+
+prueba('NodeIterator', async () => {
+  const it = (() => {
+    const it = document.createNodeIterator(arbol(), NodeFilter.SHOW_ELEMENT);
+    it.nextNode(); it.nextNode(); it.nextNode();
+    return it;
+  })();
+  it.referenceNode.remove();
+  await pausa();
+  log(it.referenceNode, it.referenceNode.numero, it.nextNode()?.numero, it.previousNode()?.numero);
+});
+
+prueba('selección', async () => {
+  (() => {
+    const caja = document.createElement('div'), d = arbol();
+    caja.nombre = 'caja';
+    document.body.append(caja);
+    caja.append(d);
+    getSelection().selectAllChildren(d.children[1]);
+    d.remove();
+  })();
+  await pausa();
+  const s = getSelection();
+  log(s.anchorNode, s.anchorNode.nombre, s.anchorOffset, s.isCollapsed);
+  s.removeAllRanges();
+  document.body.lastElementChild.remove();
+});
+
+prueba('Range', async () => {
+  const r = (() => {
+    const caja = document.createElement('div'), d = arbol(), r = document.createRange();
+    caja.nombre = 'caja';
+    document.body.append(caja);
+    caja.append(d);
+    r.selectNodeContents(d.children[1].lastChild);
+    d.remove();
+    return r;
+  })();
+  await pausa();
+  log(r.startContainer, r.startContainer.nombre, r.startOffset, r.collapsed);
+  document.body.lastElementChild.remove();
+});
+</script>

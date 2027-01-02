@@ -1,0 +1,59 @@
+— un nodo suelto en una variable
+<div> solo {n: "solo", lista: [1, 2]} false null
+oyente solo
+onclick solo {n: "solo", lista: [1, 2]}
+— desde un hijo al padre y al hermano
+<div> padre {n: "padre", lista: [1, 2]} 3
+oyente padre
+onclick padre {n: "padre", lista: [1, 2]}
+hermano {n: "hermano", lista: [1, 2]}
+oyente hermano
+oyente padre
+onclick padre {n: "padre", lista: [1, 2]}
+del texto hola del comentario nota
+true true true
+— el atributo onclick, sin haberlo leído antes
+del atributo t click
+function <b></b><i onclick="log('del atributo', this.title, event.type)" title="t"></i>
+— del fondo a la raíz
+nivel 5 nivel 5
+nivel 4 nivel 4
+nivel 3 nivel 3
+nivel 2 nivel 2
+nivel 1 nivel 1
+nivel 0 nivel 0
+oyente nivel 5
+onclick nivel 5 {n: "nivel 5", lista: [1, 2]}
+oyente nivel 4
+onclick nivel 4 {n: "nivel 4", lista: [1, 2]}
+oyente nivel 3
+onclick nivel 3 {n: "nivel 3", lista: [1, 2]}
+oyente nivel 2
+onclick nivel 2 {n: "nivel 2", lista: [1, 2]}
+oyente nivel 1
+onclick nivel 1 {n: "nivel 1", lista: [1, 2]}
+oyente nivel 0
+onclick nivel 0 {n: "nivel 0", lista: [1, 2]}
+— solo queda un nodo de texto
+uno con texto
+oyente con texto
+onclick con texto {n: "con texto", lista: [1, 2]}
+— cloneNode no copia propiedades
+<div.c> undefined undefined undefined null
+atributo de c undefined
+x
+— se quita de la página y se vuelve a poner
+null false
+seccion {n: "seccion", lista: [1, 2]} true true
+oyente boton
+onclick boton {n: "boton", lista: [1, 2]}
+oyente seccion
+onclick seccion {n: "seccion", lista: [1, 2]}
+oyente seccion
+onclick seccion {n: "seccion", lista: [1, 2]}
+— un trozo de la página del que solo queda un nieto
+lista caja <ul><li>a</li><li>b</li></ul>
+oyente lista
+onclick lista {n: "lista", lista: [1, 2]}
+oyente caja
+onclick caja {n: "caja", lista: [1, 2]}

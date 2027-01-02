@@ -12,17 +12,26 @@ mod attr;
 mod canvas;
 mod event;
 mod frames;
+mod fullscreen;
+mod held;
 mod list;
+mod listing;
 mod live;
+mod loose;
 mod media;
 mod mutation;
+mod named;
 mod natives;
 mod node;
 mod parcel;
 mod ports;
 mod proxy;
+pub(crate) mod refresh;
 mod script;
 mod scrolls;
+mod secret;
+mod sights;
+mod storage;
 mod style;
 mod target;
 mod tokens;
@@ -45,7 +54,7 @@ pub(crate) use wheel::{may_stop_at, may_stop_somewhere, stoppers};
 pub(crate) use workers::{deliver, get_ready as get_worker_ready, run_script as run_worker_script};
 pub use world::{ConsoleLine, Navigation};
 pub(crate) use world::{FRAME, Grid};
-pub(crate) use world::{WebHost, World, world};
+pub(crate) use world::{Setup, WebHost, World, world};
 
 use faro_dom::{DomError, NodeId};
 use faro_js::{Args, Context, JsResult, NativeData, Trace, Tracer, Value};
@@ -63,11 +72,17 @@ pub(crate) fn install(ctx: &mut Context) -> JsResult<()> {
     node::define(ctx);
     attr::define(ctx);
     list::define(ctx);
+    storage::define(ctx);
     tokens::define(ctx);
     style::define(ctx);
     mutation::define(ctx);
     canvas::define(ctx);
     natives::install(ctx)
+}
+
+/// Estrena un mundo copiado de otro: le dice a la parte de JavaScript en qué documento está. Uno recién preparado ya lo sabe.
+pub(crate) fn start_copy(ctx: &mut Context) -> JsResult<()> {
+    world(ctx).hook(ctx, "start", &[]).map(drop)
 }
 
 /// Un error del DOM como excepción de JavaScript. `what` es lo que se intentaba, como `'appendChild' on 'Node'`.
@@ -110,6 +125,16 @@ fn newcomer_arg(ctx: &mut Context, args: &[Value], index: usize, what: &str) -> 
         Some(node) => Ok(node),
         None => node_arg(ctx, args, index, what),
     }
+}
+
+/// Los elementos de una lista que viene de la parte de JavaScript, sin usar lo que la página haya cambiado en los arrays.
+fn items(ctx: &mut Context, list: &Value) -> JsResult<Vec<Value>> {
+    let Some(array) = list.as_object().filter(|object| object.is_array()) else { return ctx.list_from_iterable(list) };
+    if let Some(items) = array.packed_elements() {
+        return Ok(items);
+    }
+    let length = array.get(ctx, "length")?.to_uint32(ctx)?;
+    (0..length).map(|index| array.get(ctx, index)).collect()
 }
 
 /// Falla si faltan argumentos.

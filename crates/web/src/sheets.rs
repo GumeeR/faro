@@ -26,6 +26,10 @@ struct Entry {
     is_disabled: bool,
     /// Hecha con `new CSSStyleSheet()`. Su elemento no está en ningún sitio: solo sirve para nombrarla.
     is_constructed: bool,
+    /// De un documento que no está en ninguna ventana: no pinta nada y solo se lee si alguien pregunta por ella.
+    is_aside: bool,
+    /// Cambia cada vez que se lee de nuevo: la de antes ya no es la de su elemento.
+    serial: u32,
 }
 
 /// El documento o una raíz de sombra.
@@ -61,6 +65,7 @@ pub(crate) struct Sheets {
     given: HashSet<NodeId>,
     /// Elementos a los que hay que avisar de que lo suyo ha llegado, o de que no ha podido ser.
     news: Vec<(NodeId, bool)>,
+    last_serial: u32,
 }
 
 /// Completa las direcciones de una hoja con la suya.
@@ -83,16 +88,54 @@ impl Sheets {
         scope.into_iter().flat_map(|s| s.order.iter().copied()).filter(is_ready)
     }
 
-    /// Si un elemento da una hoja, y ha llegado.
-    pub fn is_ready(&self, owner: NodeId) -> bool {
-        self.entries.get(&owner).is_some_and(|e| e.sheet.is_some())
+    /// El número de la hoja de un elemento, o 0 si no da ninguna o no ha llegado.
+    pub fn serial(&self, owner: NodeId) -> u32 {
+        self.entries.get(&owner).filter(|e| e.sheet.is_some() && !e.is_aside).map_or(0, |e| e.serial)
+    }
+
+    /// Lo mismo, si su documento no está en ninguna ventana. La lee si no se había leído, o si ha cambiado.
+    pub fn serial_aside(&mut self, document: &Document, owner: NodeId, base: &Url, quirks: bool) -> u32 {
+        let origin = is_style(document, owner).then(|| origin_of(document, owner, base)).flatten();
+        let Some(origin) = origin else {
+            self.entries.remove(&owner);
+            return 0;
+        };
+        if let Some(entry) = self.entries.get(&owner).filter(|e| e.is_aside && e.origin == origin) {
+            return entry.serial;
+        }
+        self.last_serial += 1;
+        let entry = Entry {
+            sheet: Some(Stylesheet::parse(&origin, &context(base, quirks))),
+            origin,
+            media: None,
+            waiting: 0,
+            is_disabled: false,
+            is_constructed: false,
+            is_aside: true,
+            serial: self.last_serial,
+        };
+        self.entries.insert(owner, entry);
+        self.last_serial
+    }
+
+    fn next_serial(&mut self) -> u32 {
+        self.last_serial += 1;
+        self.last_serial
     }
 
     /// Hace una hoja que no está en el documento, o cambia todo lo que dice.
     pub fn construct(&mut self, owner: NodeId, css: &str, media: Option<MediaList>, cx: &ParseContext) {
         let sheet = Some(Stylesheet::parse(css, cx));
-        let new =
-            Entry { media, origin: String::new(), sheet: None, waiting: 0, is_disabled: false, is_constructed: true };
+        let new = Entry {
+            media,
+            origin: String::new(),
+            sheet: None,
+            waiting: 0,
+            is_disabled: false,
+            is_constructed: true,
+            is_aside: false,
+            serial: self.next_serial(),
+        };
         self.entries.entry(owner).or_insert(new).sheet = sheet;
         self.touch(owner);
     }
@@ -111,6 +154,11 @@ impl Sheets {
     /// A quién hay que avisar con `load`, o con `error`.
     pub fn take_news(&mut self) -> Vec<(NodeId, bool)> {
         std::mem::take(&mut self.news)
+    }
+
+    /// Esos mismos elementos.
+    pub fn noticed(&self) -> impl Iterator<Item = NodeId> + '_ {
+        self.news.iter().map(|(owner, _)| *owner)
     }
 
     /// Hay alguien a quien avisar.
@@ -174,6 +222,12 @@ impl Sheets {
             });
     }
 
+    /// Olvida las hojas construidas que ya no tiene nadie. Las de los elementos se van al quitarlos.
+    pub fn forget_freed(&mut self, is_alive: impl Fn(&NodeId) -> bool) {
+        self.entries.retain(|node, entry| !(entry.is_constructed || entry.is_aside) || is_alive(node));
+        self.adopted.retain(|root, _| is_alive(root));
+    }
+
     /// Obliga a mirar el documento entero.
     pub fn invalidate(&mut self) {
         self.is_stale = true;
@@ -205,13 +259,15 @@ impl Sheets {
             at += 1;
         }
         let present: HashSet<NodeId> = found.iter().map(|(_, node, _)| *node).collect();
-        self.entries.retain(|node, e| if e.is_constructed { document.is_alive(*node) } else { present.contains(node) });
+        self.entries.retain(|node, e| {
+            if e.is_constructed || e.is_aside { document.is_alive(*node) } else { present.contains(node) }
+        });
         self.adopted.retain(|root, _| document.is_alive(*root));
         for (root, node, origin) in &found {
             let attr = |name: Name| document.attr(*node, &name);
             let media = attr(names::MEDIA).filter(|m| !m.trim().is_empty()).map(MediaList::parse);
             let is_disabled = document.is_html(*node, &names::LINK) && attr(names::DISABLED).is_some();
-            if let Some(entry) = self.entries.get_mut(node).filter(|e| e.origin == *origin) {
+            if let Some(entry) = self.entries.get_mut(node).filter(|e| e.origin == *origin && !e.is_aside) {
                 if entry.media != media || entry.is_disabled != is_disabled {
                     self.changed.insert(*root);
                 }
@@ -219,8 +275,16 @@ impl Sheets {
                 continue;
             }
             self.changed.insert(*root);
-            let mut entry =
-                Entry { media, origin: origin.clone(), sheet: None, waiting: 0, is_disabled, is_constructed: false };
+            let mut entry = Entry {
+                media,
+                origin: origin.clone(),
+                sheet: None,
+                waiting: 0,
+                is_disabled,
+                is_constructed: false,
+                is_aside: false,
+                serial: self.next_serial(),
+            };
             let is_link = document.is_html(*node, &names::LINK);
             if is_link {
                 if let Ok(url) = Url::parse(origin) {
@@ -272,7 +336,9 @@ impl Sheets {
             return true;
         };
         entry.waiting -= 1;
-        let answer = answer.filter(|a| a.is_ok() && (quirks || a.mime.as_deref().is_none_or(|m| m == "text/css")));
+        // Una hoja que ha hecho la propia página lo es diga lo que diga.
+        let is_css = |a: &Answer| a.url.scheme() == "blob" || a.mime.as_deref().is_none_or(|m| m == "text/css");
+        let answer = answer.filter(|a| a.is_ok() && (quirks || is_css(a)));
         let Some(answer) = answer else {
             self.settle(pending.element);
             return true;

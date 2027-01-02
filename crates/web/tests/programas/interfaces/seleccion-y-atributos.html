@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<p id=p title=hola>uno <b id=b>dos</b> tres</p><div id=h></div><div id=h2></div>
+<script>
+const punto = (n, o) => (n ? (n.id || (n.nodeType === 3 ? JSON.stringify(n.data) : n.nodeName)) + ':' + o : n);
+const rango = (r) => punto(r.startContainer, r.startOffset) + ' ' + punto(r.endContainer, r.endOffset);
+prueba('los nombres de antes', () => {
+  const s = getSelection();
+  log(s.baseNode, s.baseOffset, s.extentNode, s.extentOffset, s.getComposedRanges().length);
+  s.setBaseAndExtent(b.firstChild, 2, p.firstChild, 1);
+  log(punto(s.baseNode, s.baseOffset), punto(s.extentNode, s.extentOffset));
+  log(s.getComposedRanges().map((r) => [rango(r), Object.prototype.toString.call(r), r.collapsed].join()));
+});
+prueba('sombras', () => {
+  const root = h.attachShadow({ mode: 'open' }); root.innerHTML = '<span id=s>dentro</span>';
+  const inner = h2.attachShadow({ mode: 'open' }); inner.innerHTML = '<div id=h3></div>';
+  const deep = inner.getElementById('h3').attachShadow({ mode: 'closed' }); deep.innerHTML = '<i>hondo</i>';
+  const s = getSelection(), t = root.getElementById('s').firstChild, u = deep.firstChild.firstChild;
+  s.setBaseAndExtent(t, 1, t, 4);
+  const ver = (...x) => s.getComposedRanges(...x).map(rango).join('|');
+  log(ver()); log(ver({ shadowRoots: [] })); log(ver({ shadowRoots: [root] }));
+  s.setBaseAndExtent(u, 1, u, 3);
+  log(ver()); log(ver({ shadowRoots: [inner] })); log(ver({ shadowRoots: [deep] }));
+});
+prueba('atributos con espacio', () => {
+  const NS = 'urn:x';
+  p.setAttributeNS(NS, 'x:cosa', '1');
+  const a = p.getAttributeNodeNS(NS, 'cosa');
+  log(a.name, a.localName, a.namespaceURI, a.value, p.getAttributeNodeNS(null, 'title').value, p.getAttributeNodeNS('', 'id').value, p.getAttributeNodeNS(NS, 'no'), p.getAttributeNodeNS(null, 'TITLE'));
+  const m = p.attributes;
+  log(m.getNamedItemNS(NS, 'cosa').value, m.getNamedItemNS(null, 'id').value, m.getNamedItemNS(NS, 'id'));
+  const n = document.createAttributeNS(NS, 'y:cosa'); n.value = '2';
+  log(p.setAttributeNodeNS(n)?.value, p.getAttributeNS(NS, 'cosa'), m.length);
+  const q = document.createAttribute('q'); log(m.setNamedItemNS(q), p.hasAttribute('q'), q.ownerElement);
+  log(m.removeNamedItemNS(NS, 'cosa').name, p.getAttributeNS(NS, 'cosa'), lanza(() => m.removeNamedItemNS(NS, 'cosa')), m.removeNamedItemNS(null, 'q').name);
+  log(lanza(() => b.setAttributeNodeNS(p.getAttributeNodeNS(null, 'id'))), lanza(() => p.setAttributeNodeNS(null)));
+});
+</script>

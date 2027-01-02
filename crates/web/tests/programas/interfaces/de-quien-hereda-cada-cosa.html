@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>De quién hereda la ventana, un formulario y otros</title><script src="../registro.js"></script>
+<body><form id=f><input name=a></form><p id=suelto></p><iframe name=marco></iframe><svg><symbol id=sim></symbol></svg><style>p { color: red } @page { margin: 1px } @keyframes k { from { top: 0 } } @media print { p { top: 0 } }</style>
+<script>
+const intenta = (f) => { try { return f(); } catch (e) { return e.name; } };
+const cadena = (o) => { const c = []; for (let p = Object.getPrototypeOf(o); p; p = Object.getPrototypeOf(p)) c.push(Object.hasOwn(p, 'constructor') ? p.constructor.name : '(' + Object.prototype.toString.call(p) + ')'); return c.join(' > '); };
+prueba('cadenas', () => {
+  const s = document.styleSheets[0], r = s.cssRules;
+  for (const o of [window, f, sim, r[0], r[0].style, r[1], r[2], r[2].cssRules[0], r[3], s, document.styleSheets, r, r[3].media, trustedTypes, document, navigator, screen, localStorage]) log(cadena(o));
+  log(window instanceof EventTarget, window instanceof Window, f instanceof HTMLElement, f instanceof EventTarget, EventTarget.prototype.isPrototypeOf(window), marco instanceof EventTarget, marco instanceof marco.EventTarget);
+});
+prueba('lo que hay entre la ventana y los sucesos', () => {
+  const w = Object.getPrototypeOf(Window.prototype), d = (o, k) => { const x = Object.getOwnPropertyDescriptor(o, k); return x && [x.value?.id ?? typeof x.value, x.writable, x.enumerable, x.configurable].join(); };
+  log(Object.prototype.toString.call(w), Object.getPrototypeOf(w) === EventTarget.prototype, Object.hasOwn(w, 'constructor'));
+  log(d(w, 'suelto'), d(w, 'marco'), d(w, 'nadie'), d(w, 'f'), d(w, 'toString'), d(w, 'innerWidth'), Object.hasOwn(window, 'suelto'), 'suelto' in window, 'nadie' in window, w.suelto?.id, Object.getOwnPropertyNames(w).filter((k) => k !== 'constructor').join());
+  log(intenta(() => { 'use strict'; w.suelto = 1; return 'vale ' + typeof w.suelto; }), intenta(() => { 'use strict'; w.nueva = 1; return 'vale ' + w.nueva; }), intenta(() => Object.defineProperty(w, 'x', { value: 1 }).x), intenta(() => { 'use strict'; return delete w.suelto; }), intenta(() => { 'use strict'; return delete w.nadie; }), intenta(() => Object.preventExtensions(w) === w), intenta(() => Object.setPrototypeOf(w, null) === w));
+  window.suelto = 4; log(suelto, Object.hasOwn(window, 'suelto')); delete window.suelto; log(suelto.id);
+  (0, eval)('var suelto;'); log(typeof suelto);
+  log(addEventListener === EventTarget.prototype.addEventListener, typeof hasOwnProperty, Object.hasOwn(Window.prototype, 'addEventListener'));
+});
+</script>

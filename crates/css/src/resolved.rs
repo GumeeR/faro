@@ -5,7 +5,7 @@ use faro_base::{Sides, Size};
 
 use crate::properties::{ComputedStyle, LonghandId, PropertyName, PropertyValue};
 use crate::values::measures::to_f32;
-use crate::values::{AutoOr, BorderStyle, CssWriter, LengthOrPercentage, LineHeight, Px, ToCss};
+use crate::values::{AlignKeyword, AutoOr, BorderStyle, CssWriter, LengthOrPercentage, LineHeight, Px, ToCss};
 
 /// Lo que se sabe de la caja de un elemento después de maquetar. Todo en píxeles CSS y con su `zoom` puesto, como sale de la maquetación.
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -19,8 +19,8 @@ pub struct UsedValues {
     pub margin: Sides,
     /// Rellenos.
     pub padding: Sides,
-    /// `top`, `right`, `bottom` y `left`, si el elemento está posicionado.
-    pub inset: Option<Sides>,
+    /// `top`, `right`, `bottom` y `left`, si el elemento está posicionado. Ninguno en el lado que se queda en `auto`.
+    pub inset: Option<Sides<Option<f32>>>,
     /// Columnas y filas de una rejilla, ya con sus medidas: `[a] 100px [b] 200px`.
     pub tracks: Option<(String, String)>,
     /// Está directamente en una caja flex o en una rejilla, donde `min-width: auto` significa algo.
@@ -43,7 +43,7 @@ impl UsedValues {
             border_box: size(self.border_box),
             margin: self.margin.map(shrink),
             padding: self.padding.map(shrink),
-            inset: self.inset.map(|inset| inset.map(shrink)),
+            inset: self.inset.map(|inset| inset.map(|side| side.map(shrink))),
             tracks: self.tracks.as_ref().map(|(columns, rows)| (tracks(columns), tracks(rows))),
             is_item: self.is_item,
         }
@@ -71,6 +71,10 @@ impl ComputedStyle {
     pub fn resolved_value(&self, name: &str, used: Option<&UsedValues>) -> String {
         if name.starts_with("--") {
             return self.variables.get(name).unwrap_or_default().to_owned();
+        }
+        if self.asks_anchors() {
+            // Quien tiene las medidas de la caja trae ya el estilo con el que se colocó. Sin caja, no hay a qué anclarla.
+            return self.answered(&mut |_| None).resolved_value(name, used);
         }
         let zoom = self.effective_zoom();
         if zoom != 1.0 {
@@ -141,10 +145,10 @@ impl ComputedStyle {
             Id::PaddingRight if self.padding_right().has_percentage() => Some(px(used?.padding.right)),
             Id::PaddingBottom if self.padding_bottom().has_percentage() => Some(px(used?.padding.bottom)),
             Id::PaddingLeft if self.padding_left().has_percentage() => Some(px(used?.padding.left)),
-            Id::Top => used?.inset.map(|inset| px(inset.top)),
-            Id::Right => used?.inset.map(|inset| px(inset.right)),
-            Id::Bottom => used?.inset.map(|inset| px(inset.bottom)),
-            Id::Left => used?.inset.map(|inset| px(inset.left)),
+            Id::Top if !matches!(self.top(), AutoOr::Value(Fixed(_))) => used?.inset?.top.map(px),
+            Id::Right if !matches!(self.right(), AutoOr::Value(Fixed(_))) => used?.inset?.right.map(px),
+            Id::Bottom if !matches!(self.bottom(), AutoOr::Value(Fixed(_))) => used?.inset?.bottom.map(px),
+            Id::Left if !matches!(self.left(), AutoOr::Value(Fixed(_))) => used?.inset?.left.map(px),
             Id::GridTemplateColumns => used?.tracks.as_ref().map(|(columns, _)| columns.clone()),
             Id::GridTemplateRows => used?.tracks.as_ref().map(|(_, rows)| rows.clone()),
             Id::TransformOrigin => {
@@ -155,6 +159,11 @@ impl ComputedStyle {
             Id::PerspectiveOrigin => {
                 let (origin, size) = (self.perspective_origin(), used?.border_box);
                 Some(format!("{} {}", px(origin.x.resolve(size.width)), px(origin.y.resolve(size.height))))
+            }
+            // Chromium no enseña si es segura.
+            Id::AlignSelf if self.align_self().keyword == AlignKeyword::AnchorCenter => Some("anchor-center".into()),
+            Id::JustifySelf if self.justify_self().keyword == AlignKeyword::AnchorCenter => {
+                Some("anchor-center".into())
             }
             _ if (Id::MaskPositionX..=Id::MaskMode).contains(&id) => self.mask_layers(id),
             _ => None,

@@ -8,6 +8,7 @@ use std::any::{Any, TypeId};
 use std::cell::{Cell, OnceCell, RefCell};
 use std::rc::{Rc, Weak};
 
+use crate::builtins::console::ConsoleState;
 use crate::builtins::regexp::RegexState;
 use crate::code::TaggedTemplate;
 use crate::gc::{Alloc, Header, Heap, Node, NodeKind};
@@ -15,7 +16,7 @@ use crate::key::PropertyKey;
 use crate::names::Names;
 use crate::object::{self, NewObject, Object};
 use crate::shape::{Attrs, Shape};
-use crate::{Trace, Tracer, Value};
+use crate::{Forker, Trace, Tracer, Value};
 
 /// Mundo. Clonarlo da otra referencia al mismo.
 #[derive(Clone)]
@@ -41,6 +42,8 @@ pub(crate) struct RealmInner {
     function_shapes: [OnceCell<Rc<Shape>>; 4],
     /// La de los objetos `{value, done}`.
     iter_result_shape: OnceCell<Rc<Shape>>,
+    /// Las de los objetos `arguments`: el de las funciones que no son estrictas y el de las que sí.
+    arguments_shapes: [OnceCell<Rc<Shape>>; 2],
     /// Variables `let`, `const` y `class` del nivel superior de los guiones.
     lexicals: RefCell<Lexicals>,
     pub(crate) templates: RefCell<TemplateMap>,
@@ -51,6 +54,7 @@ pub(crate) struct RealmInner {
     pub(crate) helpers: RefCell<HashMap<&'static str, Object>>,
     pub(crate) array_iteration: Cell<ArrayIteration>,
     pub(crate) regex: OnceCell<RegexState>,
+    pub(crate) console: RefCell<ConsoleState>,
 }
 
 /// Lo que puede guardar el anfitrión en un mundo.
@@ -76,8 +80,8 @@ impl WeakRealm {
 /// principio: si es así, no hace falta crear el iterador.
 #[derive(Clone, Copy, Default)]
 pub(crate) struct ArrayIteration {
-    /// `Heap::proto_epoch` cuando se miró. Si ha cambiado, hay que volver a mirar.
-    pub(crate) epoch: u32,
+    /// La última época (`Heap::proto_epoch`) en la que se sabe que era así.
+    pub(crate) epoch: u64,
     /// Puestos de `Array.prototype[Symbol.iterator]` y de `next` en el prototipo de los iteradores, si todo es corriente.
     pub(crate) slots: Option<(u32, u32)>,
 }
@@ -140,6 +144,10 @@ macro_rules! intrinsics {
             fn trace(&self, tracer: &mut Tracer<'_>) {
                 $(self.$field.trace(tracer);)+
             }
+
+            fn fork(&self, forker: &mut Forker) -> Intrinsics {
+                Intrinsics { $($field: forker.object(&self.$field),)+ }
+            }
         }
     };
 }
@@ -148,13 +156,17 @@ fn plain(heap: &Rc<Heap>) -> Object {
     NewObject::with_proto(heap, None).alloc(heap)
 }
 
+fn prototype(heap: &Rc<Heap>) -> Object {
+    object::new_prototype(heap, None)
+}
+
 intrinsics! {
     object: plain,
     object_prototype: object::new_immutable_prototype,
     /// `Object.prototype.toString`
     object_to_string: plain,
     function: plain,
-    function_prototype: plain,
+    function_prototype: prototype,
     /// `Function.prototype[Symbol.hasInstance]`
     has_instance: plain,
     array: plain,
@@ -162,131 +174,131 @@ intrinsics! {
     /// `Array.prototype.values`, que es también el iterador de los arrays.
     array_values: plain,
     string: plain,
-    string_prototype: plain,
+    string_prototype: prototype,
     number: plain,
-    number_prototype: plain,
+    number_prototype: prototype,
     boolean: plain,
-    boolean_prototype: plain,
+    boolean_prototype: prototype,
     symbol: plain,
-    symbol_prototype: plain,
+    symbol_prototype: prototype,
     bigint: plain,
-    bigint_prototype: plain,
+    bigint_prototype: prototype,
     error: plain,
-    error_prototype: plain,
+    error_prototype: prototype,
     /// `Error.prototype.toString`
     error_to_string: plain,
     /// Las dos funciones de la propiedad `stack` de los errores.
     stack_getter: plain,
     stack_setter: plain,
-    eval_error_prototype: plain,
-    range_error_prototype: plain,
-    reference_error_prototype: plain,
-    syntax_error_prototype: plain,
-    type_error_prototype: plain,
-    uri_error_prototype: plain,
-    aggregate_error_prototype: plain,
+    eval_error_prototype: prototype,
+    range_error_prototype: prototype,
+    reference_error_prototype: prototype,
+    syntax_error_prototype: prototype,
+    type_error_prototype: prototype,
+    uri_error_prototype: prototype,
+    aggregate_error_prototype: prototype,
     iterator: plain,
-    iterator_prototype: plain,
-    async_iterator_prototype: plain,
+    iterator_prototype: prototype,
+    async_iterator_prototype: prototype,
     /// `[Symbol.asyncIterator]` de los iteradores asíncronos.
     async_iterator: plain,
-    array_iterator_prototype: plain,
+    array_iterator_prototype: prototype,
     /// El `next` de los iteradores de array.
     array_iterator_next: plain,
-    string_iterator_prototype: plain,
-    map_iterator_prototype: plain,
+    string_iterator_prototype: prototype,
+    map_iterator_prototype: prototype,
     map_iterator_next: plain,
-    set_iterator_prototype: plain,
+    set_iterator_prototype: prototype,
     set_iterator_next: plain,
     /// Lo que devuelven los ayudantes de `Iterator.prototype`, como `map`.
-    iterator_helper_prototype: plain,
+    iterator_helper_prototype: prototype,
     /// Lo que devuelve `Iterator.from` con un iterador que no hereda de `Iterator.prototype`.
-    wrap_iterator_prototype: plain,
+    wrap_iterator_prototype: prototype,
     /// Adapta un iterador corriente para `for await`.
-    async_from_sync_iterator_prototype: plain,
+    async_from_sync_iterator_prototype: prototype,
     generator_function: plain,
-    generator_function_prototype: plain,
-    generator_prototype: plain,
+    generator_function_prototype: prototype,
+    generator_prototype: prototype,
     generator_next: plain,
     async_function: plain,
-    async_function_prototype: plain,
+    async_function_prototype: prototype,
     async_generator_function: plain,
-    async_generator_function_prototype: plain,
-    async_generator_prototype: plain,
+    async_generator_function_prototype: prototype,
+    async_generator_prototype: prototype,
     date: plain,
-    date_prototype: plain,
+    date_prototype: prototype,
     regexp: plain,
-    regexp_prototype: plain,
+    regexp_prototype: prototype,
     /// `RegExp.prototype.exec`
     regexp_exec: plain,
     /// Lo que devuelve `matchAll`.
-    regexp_string_iterator_prototype: plain,
+    regexp_string_iterator_prototype: prototype,
     regexp_string_iterator_next: plain,
     promise: plain,
-    promise_prototype: plain,
+    promise_prototype: prototype,
     /// `Promise.prototype.then`
     promise_then: plain,
     map: plain,
-    map_prototype: plain,
+    map_prototype: prototype,
     set: plain,
-    set_prototype: plain,
+    set_prototype: prototype,
     weak_map: plain,
-    weak_map_prototype: plain,
+    weak_map_prototype: prototype,
     weak_set: plain,
-    weak_set_prototype: plain,
+    weak_set_prototype: prototype,
     weak_ref: plain,
-    weak_ref_prototype: plain,
+    weak_ref_prototype: prototype,
     finalization_registry: plain,
-    finalization_registry_prototype: plain,
+    finalization_registry_prototype: prototype,
     proxy: plain,
     array_buffer: plain,
-    array_buffer_prototype: plain,
+    array_buffer_prototype: prototype,
     shared_array_buffer: plain,
-    shared_array_buffer_prototype: plain,
+    shared_array_buffer_prototype: prototype,
     /// `%TypedArray%`, del que heredan los doce siguientes.
     typed_array: plain,
-    typed_array_prototype: plain,
+    typed_array_prototype: prototype,
     /// La función que lee `length` en los arrays con tipo.
     typed_array_length: plain,
     uint8_array: plain,
-    uint8_array_prototype: plain,
+    uint8_array_prototype: prototype,
     int8_array: plain,
-    int8_array_prototype: plain,
+    int8_array_prototype: prototype,
     uint16_array: plain,
-    uint16_array_prototype: plain,
+    uint16_array_prototype: prototype,
     int16_array: plain,
-    int16_array_prototype: plain,
+    int16_array_prototype: prototype,
     uint32_array: plain,
-    uint32_array_prototype: plain,
+    uint32_array_prototype: prototype,
     int32_array: plain,
-    int32_array_prototype: plain,
+    int32_array_prototype: prototype,
     biguint64_array: plain,
-    biguint64_array_prototype: plain,
+    biguint64_array_prototype: prototype,
     bigint64_array: plain,
-    bigint64_array_prototype: plain,
+    bigint64_array_prototype: prototype,
     uint8_clamped_array: plain,
-    uint8_clamped_array_prototype: plain,
+    uint8_clamped_array_prototype: prototype,
     float32_array: plain,
-    float32_array_prototype: plain,
+    float32_array_prototype: prototype,
     float64_array: plain,
-    float64_array_prototype: plain,
+    float64_array_prototype: prototype,
     float16_array: plain,
-    float16_array_prototype: plain,
+    float16_array_prototype: prototype,
     data_view: plain,
-    data_view_prototype: plain,
-    intl_number_format_prototype: plain,
-    intl_date_time_format_prototype: plain,
-    intl_plural_rules_prototype: plain,
-    intl_relative_time_format_prototype: plain,
-    intl_list_format_prototype: plain,
-    intl_display_names_prototype: plain,
-    intl_collator_prototype: plain,
-    intl_segmenter_prototype: plain,
-    intl_locale_prototype: plain,
-    intl_duration_format_prototype: plain,
+    data_view_prototype: prototype,
+    intl_number_format_prototype: prototype,
+    intl_date_time_format_prototype: prototype,
+    intl_plural_rules_prototype: prototype,
+    intl_relative_time_format_prototype: prototype,
+    intl_list_format_prototype: prototype,
+    intl_display_names_prototype: prototype,
+    intl_collator_prototype: prototype,
+    intl_segmenter_prototype: prototype,
+    intl_locale_prototype: prototype,
+    intl_duration_format_prototype: prototype,
     /// Lo que devuelve `Intl.Segmenter.prototype.segment`, y su iterador.
-    intl_segments_prototype: plain,
-    intl_segment_iterator_prototype: plain,
+    intl_segments_prototype: prototype,
+    intl_segment_iterator_prototype: prototype,
     /// La función global `eval`: una llamada a ella con ese nombre ve las variables que la rodean.
     eval: plain,
     /// La función que lanza el `TypeError` de `arguments.callee` en modo estricto.
@@ -297,7 +309,7 @@ impl Realm {
     /// Mundo con sus objetos predefinidos vacíos: los llena `builtins::install`.
     pub(crate) fn new(heap: &Rc<Heap>, names: &Rc<Names>, id: u32) -> Realm {
         let intrinsics = Intrinsics::new(heap);
-        let global = NewObject::with_proto(heap, Some(&intrinsics.object_prototype)).alloc(heap);
+        let global = object::new_singleton(heap, Some(intrinsics.object_prototype.clone()));
         Realm(heap.alloc(|header| RealmInner {
             header,
             id,
@@ -308,6 +320,7 @@ impl Realm {
             intrinsics,
             function_shapes: Default::default(),
             iter_result_shape: OnceCell::new(),
+            arguments_shapes: Default::default(),
             lexicals: RefCell::default(),
             templates: RefCell::default(),
             classes: RefCell::default(),
@@ -315,6 +328,7 @@ impl Realm {
             helpers: RefCell::default(),
             array_iteration: Cell::default(),
             regex: OnceCell::new(),
+            console: RefCell::default(),
         }))
     }
 
@@ -422,6 +436,89 @@ impl Realm {
         };
         self.0.iter_result_shape.get_or_init(build).clone()
     }
+
+    /// Forma de los objetos `arguments`, con `length`, el iterador y `callee`.
+    pub(crate) fn arguments_shape(&self, is_strict: bool) -> Rc<Shape> {
+        let build = || {
+            let (heap, names) = (&self.0.header.heap, &self.0.names);
+            let root = self.0.intrinsics.object_prototype.root_shape();
+            let shape = root.add(heap, &names.length, Attrs::HIDDEN).add(heap, &names.symbol_iterator, Attrs::HIDDEN);
+            shape.add(heap, &names.callee, if is_strict { Attrs::ACCESSOR } else { Attrs::HIDDEN })
+        };
+        self.0.arguments_shapes[usize::from(is_strict)].get_or_init(build).clone()
+    }
+}
+
+impl Realm {
+    /// Una copia que solo tiene sus predefinidos, todavía vacíos.
+    pub(crate) fn blank_fork(&self, forker: &mut Forker, id: u32) -> Realm {
+        let own = &*self.0;
+        let intrinsics = own.intrinsics.fork(forker);
+        let (global, global_this) = (forker.object(&own.global), forker.object(&own.global_this.borrow()));
+        Realm(own.header.heap.alloc(|header| RealmInner {
+            header,
+            id,
+            state: RefCell::default(),
+            names: own.names.clone(),
+            global,
+            global_this: RefCell::new(global_this),
+            intrinsics,
+            function_shapes: Default::default(),
+            iter_result_shape: OnceCell::new(),
+            arguments_shapes: Default::default(),
+            lexicals: RefCell::default(),
+            templates: RefCell::default(),
+            classes: RefCell::default(),
+            modules: RefCell::default(),
+            helpers: RefCell::default(),
+            array_iteration: Cell::default(),
+            regex: OnceCell::new(),
+            console: RefCell::default(),
+        }))
+    }
+
+    /// Lo demás, salvo lo que guarda el anfitrión. `None` si hay algo que no se puede copiar.
+    pub(crate) fn fill_fork(&self, copy: &Realm, forker: &mut Forker) -> Option<()> {
+        let (own, new) = (&*self.0, &*copy.0);
+        if !own.modules.borrow().is_empty() {
+            return None;
+        }
+        for (own, new) in self.0.function_shapes.iter().zip(&new.function_shapes) {
+            if let Some(shape) = own.get() {
+                let _ = new.set(forker.shape(shape, Some(&self.0.intrinsics.function_prototype)));
+            }
+        }
+        if let Some(shape) = own.iter_result_shape.get() {
+            let _ = new.iter_result_shape.set(forker.shape(shape, Some(&own.intrinsics.object_prototype)));
+        }
+        for (own_shape, new_shape) in own.arguments_shapes.iter().zip(&new.arguments_shapes) {
+            if let Some(shape) = own_shape.get() {
+                let _ = new_shape.set(forker.shape(shape, Some(&own.intrinsics.object_prototype)));
+            }
+        }
+        let lexicals = own.lexicals.borrow();
+        let values = lexicals.values.iter().map(|(value, is_const)| (forker.value(value), *is_const)).collect();
+        *new.lexicals.borrow_mut() = Lexicals { index: lexicals.index.clone(), values };
+        let templates = own.templates.borrow();
+        let templates = templates.0.iter().map(|(site, (weak, object))| (*site, (weak.clone(), forker.object(object))));
+        *new.templates.borrow_mut() = TemplateMap(templates.collect());
+        let classes = own.classes.borrow();
+        let classes = classes.iter().map(|(class, (prototype, constructor))| {
+            let constructor = constructor.as_ref().map(|constructor| forker.object(constructor));
+            (*class, (forker.object(prototype), constructor))
+        });
+        *new.classes.borrow_mut() = classes.collect();
+        let helpers = own.helpers.borrow();
+        *new.helpers.borrow_mut() = helpers.iter().map(|(code, object)| (*code, forker.object(object))).collect();
+        Some(())
+    }
+
+    /// Lo que recuerda de las expresiones regulares. Sus prototipos tienen que estar ya llenos.
+    pub(crate) fn fork_regex(&self, copy: &Realm, forker: &mut Forker) {
+        if let Some(state) = self.0.regex.get() {
+            let _ = copy.0.regex.set(state.fork(&self.0.intrinsics, &copy.0.intrinsics, forker));
+        }
+    }
 }
 
 impl Lexicals {
@@ -483,6 +580,17 @@ impl Node for RealmInner {
         }
         if let Ok(modules) = self.modules.try_borrow() {
             modules.trace(tracer);
+        }
+    }
+
+    fn touch(&self) -> bool {
+        false
+    }
+
+    fn purge(&self) {
+        let state = self.state.borrow().clone();
+        if let Some(state) = state {
+            state.purge();
         }
     }
 

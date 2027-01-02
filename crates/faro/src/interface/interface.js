@@ -90,12 +90,36 @@ const showState = (state) => {
   $('back').disabled = !state.back; $('forward').disabled = !state.forward;
   $('reload').className = isLoading ? 'busy' : '';
   $('star').className = state.marked ? 'on' : '';
+  showShield(state.shield);
   $('lock').style.visibility = /^https?:/.test(url) && !state.isFailed ? '' : 'hidden';
   $('lock').classList.toggle('open', url.startsWith('http:'));
   if (isNew) { $('status').hidden = true; dismiss(); }
   if (document.activeElement !== address) address.value = url.startsWith('faro:inicio') ? '' : url;
   pretty();
   progress();
+};
+/** Lo que se ha parado en la página, y dónde se puede elegir. Las páginas de Faro no tienen. */
+let shield = null;
+const showShield = (next = null) => {
+  shield = next;
+  const button = $('shield'), count = shield?.count ?? 0, isIdle = !!shield && (shield.isTrusted || shield.isOff);
+  button.hidden = !shield;
+  button.className = isIdle ? 'off' : count ? 'on' : '';
+  $('stopped').textContent = isIdle || !count ? '' : count > 99 ? '99+' : count;
+  button.title = told(isIdle, count);
+  // La dirección acaba donde empieza el primer botón.
+  $('shown').style.right = field.clientWidth - (shield ? button : $('star')).offsetLeft + 6 + 'px';
+};
+const told = (isIdle, count) => {
+  if (isIdle) return 'Aquí no se bloquean los anuncios';
+  return count === 1 ? 'Se ha parado un anuncio o rastreador' : count ? `Se han parado ${count} anuncios y rastreadores` : 'No se ha parado ningún anuncio';
+};
+$('shield').onclick = () => {
+  const { site, count, isTrusted, isOff } = shield, r = $('shield').getBoundingClientRect(), group = told(isTrusted || isOff, count);
+  const list = [{ id: 'all', text: isOff ? 'Volver a bloquear en todas las webs' : 'No bloquear en ninguna web', group }];
+  // Si no se bloquea en ninguna, no hay nada que elegir para esta.
+  if (site && !isOff) list.unshift({ id: 'site', text: `${isTrusted ? 'Volver a bloquear' : 'No bloquear'} en ${site}`, group });
+  openMenu(list, r.right - 240, r.bottom + 4, (id) => ask('shield', id));
 };
 const progress = () => $('progress').classList.toggle('on', isLoading);
 $('back').onclick = () => ask('go', -1);
@@ -181,6 +205,17 @@ const showNotice = (text, to = '') => {
   if (to) { const open = make('button', '', 'Abrirla'); open.onclick = () => { hideNotice(); ask('opennew', to); }; $('notice').append(open); }
   $('notice').hidden = false; clearTimeout(waiting); waiting = setTimeout(hideNotice, to ? 8000 : 4000);
 };
+/** Una web ocupa toda la ventana. El aviso se ve hasta un rato después de que la ventana esté lista, y no lo puede quitar ella. */
+const enter = (host) => {
+  const [name, rest] = $('owner').children;
+  clearTimeout(leaving); closeMenu(); hideNotice();
+  name.textContent = host || 'Esta página'; rest.textContent = ' está en pantalla completa · Esc para salir';
+  document.body.classList.add('filled'); $('owner').hidden = false;
+};
+let leaving = 0;
+const count = () => { clearTimeout(leaving); leaving = setTimeout(() => { $('owner').hidden = true; }, 3000); };
+const unfill = () => { clearTimeout(leaving); $('owner').hidden = true; document.body.classList.remove('filled'); };
+const whole = (isWhole) => { document.body.classList.toggle('whole', isWhole); measure(); };
 const showStatus = (text) => { $('status').textContent = decode(text); $('status').hidden = !text; };
 
 // Lo que se hace al contestar, si no pregunta una página.
@@ -231,7 +266,7 @@ $('clear').onclick = clearLog; $('hide').onclick = () => ask('tools');
 // ---------------------------------------------------------------------- lo que llama el programa
 
 const faroUI = {
-  showTabs, showState, offer, clear, openMenu, openFind, showNotice, showStatus, openDialog, showTools, line, clearLog, showTree,
+  showTabs, showState, offer, clear, openMenu, openFind, showNotice, showStatus, fill: enter, settle: count, unfill, whole, openDialog, showTools, line, clearLog, showTree,
   focusAddress() { address.focus(); address.select(); },
   leave() { document.activeElement?.blur(); },
   found(i, n) { $('count').textContent = query.value ? (n ? `${i} de ${n}` : 'Nada') : ''; },

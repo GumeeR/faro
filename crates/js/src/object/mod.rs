@@ -7,7 +7,9 @@ mod arguments;
 pub(crate) mod array;
 mod elements;
 mod exotic;
+mod fork;
 mod internal;
+mod lineage;
 mod namespace;
 mod path;
 mod property;
@@ -18,21 +20,22 @@ mod typed;
 
 use faro_base::hash::HashMap;
 use std::any::Any;
-use std::cell::{Cell, OnceCell, Ref, RefCell};
+use std::cell::{Cell, OnceCell, Ref, RefCell, RefMut};
 use std::fmt;
 use std::hash::{Hash, Hasher};
 use std::rc::{Rc, Weak};
 
 use crate::memory::List;
 
-pub(crate) use arguments::{ArgumentsMap, new_sloppy_arguments, new_strict_arguments};
-pub(crate) use elements::{Dense, Elements};
-pub use exotic::{IndexedAccess, NamedAccess};
+pub(crate) use arguments::{Arguments, new_sloppy_arguments, new_strict_arguments, untouched_arguments};
+pub(crate) use elements::{Dense, ElementMap, Sparse};
+pub use exotic::{IndexedAccess, KnowsName, NamedAccess};
 pub use internal::InternalMethods;
 pub(crate) use internal::{ORDINARY, new_immutable_prototype};
+use lineage::Lineage;
 pub(crate) use namespace::{Export, Namespace, fill_namespace, new_namespace};
 pub(crate) use path::Path;
-pub(crate) use property::Slot;
+pub(crate) use property::{Accessor, Slot};
 pub use property::{Property, PropertyDescriptor};
 pub(crate) use proxy::{ProxyData, new_proxy, refusal};
 pub(crate) use shells::Shells;
@@ -44,7 +47,7 @@ use crate::function::{Closure, NativeFunction};
 use crate::gc::{Alloc, Header, Heap, Node, NodeKind};
 use crate::key::PropertyKey;
 use crate::shape::{Attrs, Integrity, Shape};
-use crate::{Context, Preview, Trace, Tracer, Value};
+use crate::{Context, Forker, Preview, Trace, Tracer, Value};
 
 /// Objeto de JavaScript. Clonarlo da otra referencia al mismo objeto; comparar compara la identidad.
 ///
@@ -102,6 +105,34 @@ pub trait NativeData: Any + Trace {
         let _ = (ctx, object);
         None
     }
+
+    /// Una copia para el objeto que corresponde a este al [copiar su mundo](Context::fork_realm), con los valores y los objetos que da `forker` en lugar de los
+    /// suyos. Si no se dice cómo, un mundo en el que haya alguno de estos no se puede copiar.
+    ///
+    /// ```
+    /// use faro_js::{Context, Forker, NativeData, Trace, Tracer, Value};
+    /// use std::rc::Rc;
+    ///
+    /// struct Holder(Value);
+    /// impl Trace for Holder {
+    ///     fn trace(&self, tracer: &mut Tracer<'_>) { self.0.trace(tracer); }
+    /// }
+    /// impl NativeData for Holder {
+    ///     fn class_name(&self) -> &'static str { "Holder" }
+    ///     fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> { Some(Rc::new(Holder(forker.value(&self.0)))) }
+    /// }
+    ///
+    /// let mut ctx = Context::new();
+    /// let model = ctx.new_realm();
+    /// let holder = ctx.in_realm(&model, |ctx| { let held = ctx.eval("globalThis.held = {}").unwrap(); ctx.new_instance(Holder(held)) });
+    /// let (frame, copies) = ctx.fork_realm(&model, &[holder]).unwrap();
+    /// let held = ctx.in_realm(&frame, |ctx| ctx.eval("held")).unwrap();
+    /// assert!(copies[0].data::<Holder>().unwrap().0.strict_equals(&held));
+    /// ```
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        let _ = forker;
+        None
+    }
 }
 
 /// Interior de un objeto.
@@ -116,7 +147,7 @@ pub(crate) struct ObjectInner {
     home: Cell<u32>,
     pub(crate) props: RefCell<Props>,
     pub(crate) kind: RefCell<Kind>,
-    rare: OnceCell<Box<RefCell<Rare>>>,
+    annex: OnceCell<Box<Annex>>,
 }
 
 /// Rasgos de un objeto que se consultan sin mirar su interior.
@@ -126,7 +157,7 @@ pub(crate) struct Flags(u16);
 impl Flags {
     pub(crate) const NONE: Flags = Flags(0);
     pub(crate) const NOT_EXTENSIBLE: Flags = Flags(1);
-    /// Es prototipo de otro: cambiar su estructura invalida cachés.
+    /// Es prototipo de otro, o lo va a ser. Cambiar su estructura invalida cachés, y en cuanto cambia deja de [compartir](Object::separate) su forma.
     pub(crate) const PROTOTYPE: Flags = Flags(2);
     pub(crate) const CALLABLE: Flags = Flags(4);
     pub(crate) const CONSTRUCTOR: Flags = Flags(8);
@@ -183,16 +214,16 @@ pub(crate) struct Props {
     pub(crate) shape: Rc<Shape>,
     /// Contenido de cada puesto de la forma.
     pub(crate) slots: List<Slot>,
-    pub(crate) elements: Elements,
     pub(crate) proto: Option<Object>,
-    /// `length` de los arrays. Puede ser mayor que los elementos guardados: los que faltan son huecos.
-    pub(crate) length: u32,
 }
 
 /// Datos internos, según la clase de objeto. La representación está fijada para que la conozca el código máquina.
+///
+/// Los de una función pueden estar prestados mientras se ejecuta: no se pueden tomar para cambiarlos.
 #[repr(C, u8)]
 pub(crate) enum Kind {
-    Ordinary,
+    /// Objeto corriente o array, que no tienen más datos que sus propiedades con índice. Ninguno es [`Flags::EXOTIC_INDICES`]: el código máquina no lo mira.
+    Dense(Dense),
     /// Función escrita en JavaScript.
     Closure(Closure),
     /// Función escrita en Rust.
@@ -201,6 +232,18 @@ pub(crate) enum Kind {
     Typed(View),
     /// Todo lo demás: predefinidos con estado y objetos del anfitrión.
     Data(Rc<dyn NativeData>),
+    /// Como [`Kind::Dense`], con las propiedades con índice en un árbol.
+    Sparse(Sparse),
+    /// El objeto `arguments`.
+    Arguments(Arguments),
+}
+
+/// Lo que no cabe en todos porque solo lo necesitan unos pocos, y los que son prototipo de otros.
+#[derive(Default)]
+struct Annex {
+    rare: RefCell<Rare>,
+    /// Solo si alguna caché ha dependido de él.
+    lineage: OnceCell<Box<Lineage>>,
 }
 
 /// Lo que casi ningún objeto necesita.
@@ -211,6 +254,10 @@ pub(crate) struct Rare {
     /// Valores que le asocian los `WeakMap`, por el número del mapa.
     pub(crate) weak_entries: HashMap<u64, Value>,
     pub(crate) finalizers: Finalizers,
+    /// Propiedades con índice de un objeto que no las puede guardar con sus datos.
+    elements: ElementMap,
+    /// En una clase, la función que crea los campos de cada instancia.
+    pub(crate) fields: Option<Object>,
 }
 
 /// Quién quiere saber que un objeto o un símbolo ha muerto: cada `FinalizationRegistry`, con el número de su anotación. Se les
@@ -239,8 +286,6 @@ pub(crate) struct NewObject {
     pub(crate) shape: Rc<Shape>,
     pub(crate) proto: Option<Object>,
     pub(crate) slots: Vec<Slot>,
-    pub(crate) elements: Elements,
-    pub(crate) length: u32,
     pub(crate) kind: Kind,
     pub(crate) flags: Flags,
     pub(crate) methods: &'static InternalMethods,
@@ -252,11 +297,9 @@ impl NewObject {
         NewObject {
             slots: Vec::new(),
             // Quien guarda una forma para muchos objetos puede haberse quedado con una de las que solo valen para uno.
-            shape: if shape.is_dictionary() { shape.for_object() } else { shape },
+            shape: if shape.is_dictionary() && Rc::strong_count(&shape) > 1 { shape.for_object() } else { shape },
             proto,
-            elements: Elements::default(),
-            length: 0,
-            kind: Kind::Ordinary,
+            kind: Kind::default(),
             flags: Flags::NONE,
             methods: &ORDINARY,
         }
@@ -272,8 +315,17 @@ impl NewObject {
         if exotic::needs_host_methods(&data) {
             self.methods = &exotic::HOST_METHODS;
             self.flags = Flags::EXOTIC_INDICES;
-            if data.named().is_some() {
-                self.flags = self.flags.with(Flags::EXOTIC_NAMES);
+            match data.named() {
+                // Su forma cambia de número cuando cambian sus nombres, así que no puede ser la de otros.
+                Some(named) if named.knows.is_some() => {
+                    debug_assert!(named.overrides && self.slots.is_empty());
+                    if let Some(proto) = &self.proto {
+                        proto.mark_prototype();
+                    }
+                    self.shape = Shape::empty_dictionary();
+                }
+                Some(_) => self.flags = self.flags.with(Flags::EXOTIC_NAMES),
+                None => {}
             }
         }
         if let Some(methods) = data.methods() {
@@ -298,20 +350,24 @@ impl NewObject {
         shell.shape_id.set(if is_cacheable { self.shape.id } else { 0 });
         shell.methods.set(self.methods);
         shell.flags.set(self.flags);
-        if !matches!(self.kind, Kind::Ordinary) {
-            *shell.kind.borrow_mut() = self.kind;
+        match self.kind {
+            // La cáscara de un array conserva su lista.
+            Kind::Dense(dense) if dense.data.capacity() == 0 => {
+                if dense.length > 0
+                    && let Some(kept) = shell.kind.borrow_mut().dense_mut()
+                {
+                    kept.length = dense.length;
+                }
+            }
+            kind => *shell.kind.borrow_mut() = kind,
         }
         let mut props = shell.props.borrow_mut();
         props.shape = self.shape;
         props.proto = self.proto;
-        props.length = self.length;
         if self.slots.is_empty() {
             props.slots.make_room(needed);
         } else {
             props.slots = self.slots.into();
-        }
-        if !self.elements.is_blank() {
-            props.elements = self.elements;
         }
         drop(props);
         Object(shell)
@@ -319,6 +375,7 @@ impl NewObject {
 
     /// Lo crea en memoria nueva.
     fn build(self, heap: &Rc<Heap>) -> Object {
+        debug_assert!(!self.flags.has(Flags::EXOTIC_INDICES) || self.kind.dense().is_none());
         let is_cacheable = self.flags.0 & Flags::UNCACHEABLE.0 == 0;
         let shape_id = Cell::new(if is_cacheable { self.shape.id } else { 0 });
         Object(heap.alloc(|header| ObjectInner {
@@ -327,17 +384,26 @@ impl NewObject {
             shape_id,
             flags: Cell::new(self.flags),
             home: Cell::new(0),
-            props: RefCell::new(Props {
-                shape: self.shape,
-                slots: self.slots.into(),
-                elements: self.elements,
-                proto: self.proto,
-                length: self.length,
-            }),
+            props: RefCell::new(Props { shape: self.shape, slots: self.slots.into(), proto: self.proto }),
             kind: RefCell::new(self.kind),
-            rare: OnceCell::new(),
+            annex: OnceCell::new(),
         }))
     }
+}
+
+/// Un objeto corriente y vacío que va a tener propiedades que no tendrá ningún otro: no comparte su forma con nadie.
+pub(crate) fn new_singleton(heap: &Rc<Heap>, proto: Option<Object>) -> Object {
+    if let Some(proto) = &proto {
+        proto.mark_prototype();
+    }
+    NewObject::ordinary(Shape::empty_dictionary(), proto).alloc(heap)
+}
+
+/// Lo mismo, si va a ser prototipo de otros.
+pub(crate) fn new_prototype(heap: &Rc<Heap>, proto: Option<Object>) -> Object {
+    let object = new_singleton(heap, proto);
+    object.mark_prototype();
+    object
 }
 
 impl Alloc for ObjectInner {
@@ -353,44 +419,60 @@ impl Node for ObjectInner {
         // Si está prestado para escribir, no recorrerlo es seguro: lo suyo contará como referencias de fuera.
         if let Ok(props) = self.props.try_borrow() {
             props.slots.trace(tracer);
-            props.elements.trace(tracer);
             props.proto.trace(tracer);
         }
         if let Ok(kind) = self.kind.try_borrow() {
             match &*kind {
-                Kind::Ordinary => {}
+                Kind::Dense(dense) => dense.data.trace(tracer),
                 Kind::Closure(closure) => closure.trace(tracer),
                 Kind::Native(native) => native.trace(tracer),
                 Kind::Typed(view) => view.trace(tracer),
                 Kind::Data(data) => data.trace(tracer),
+                Kind::Sparse(sparse) => sparse.trace(tracer),
+                Kind::Arguments(arguments) => arguments.trace(tracer),
             }
         }
-        if let Some(rare) = self.rare.get()
-            && let Ok(rare) = rare.try_borrow()
+        if let Some(annex) = self.annex.get()
+            && let Ok(rare) = annex.rare.try_borrow()
         {
             for (map, value) in &rare.weak_entries {
                 tracer.weak_entry(*map, value);
             }
+            elements::trace_elements(&rare.elements, tracer);
+            rare.fields.trace(tracer);
         }
     }
 
+    fn touch(&self) -> bool {
+        let has_object = |props: Ref<'_, Props>| matches!(props.slots.first(), Some(Slot::Data(Value::Object(_))));
+        self.props.try_borrow().is_ok_and(has_object)
+    }
+
     fn clear(&self) {
-        let (slots, elements, proto) = {
+        let (slots, proto) = {
             let mut props = self.props.borrow_mut();
             // La forma sigue diciendo qué propiedades había: sin huecos que las respalden, no puede quedarse.
             props.shape = Shape::empty_dictionary();
-            props.length = 0;
-            (std::mem::take(&mut props.slots), std::mem::take(&mut props.elements), props.proto.take())
+            (std::mem::take(&mut props.slots), props.proto.take())
         };
         self.shape_id.set(0);
         self.flags.set(self.flags.get().without(Flags::LAZY));
-        let kind = self.kind.replace(Kind::Ordinary);
-        let rare = self.rare.get().map(|rare| rare.take());
-        drop((slots, elements, proto, kind, rare));
+        let kind = self.kind.take();
+        let rare = self.annex.get().map(|annex| {
+            if let Some(lineage) = annex.lineage.get() {
+                lineage.clear();
+            }
+            annex.rare.take()
+        });
+        drop((slots, proto, kind, rare));
+    }
+
+    fn is_untidy(&self) -> bool {
+        self.annex.get().is_some_and(|annex| annex.rare.borrow().root_shape.is_some())
     }
 
     fn tidy(&self) {
-        if let Some(shape) = self.rare.get().and_then(|rare| rare.borrow().root_shape.clone()) {
+        if let Some(shape) = self.annex.get().and_then(|annex| annex.rare.borrow().root_shape.clone()) {
             shape.forget_unused();
         }
     }
@@ -402,16 +484,14 @@ impl Drop for ObjectInner {
         let props = self.props.get_mut();
         if heap.enter_drop() {
             props.slots.clear();
-            props.elements = Elements::default();
             props.proto = None;
-            *self.kind.get_mut() = Kind::Ordinary;
-            self.rare.take();
+            *self.kind.get_mut() = Kind::default();
+            self.annex.take();
             heap.leave_drop();
         } else {
             let slots = std::mem::take(&mut props.slots);
-            let elements = std::mem::take(&mut props.elements);
-            let kind = std::mem::replace(self.kind.get_mut(), Kind::Ordinary);
-            heap.discard(Box::new((slots, elements, props.proto.take(), kind, self.rare.take())));
+            let kind = std::mem::take(self.kind.get_mut());
+            heap.discard(Box::new((slots, props.proto.take(), kind, self.annex.take())));
         }
     }
 }
@@ -446,6 +526,12 @@ impl Object {
     /// Número que identifica al objeto mientras viva.
     pub fn address(&self) -> usize {
         Rc::as_ptr(&self.0) as usize
+    }
+
+    /// Verdadero si alguien tiene otra referencia al mismo, esté donde esté.
+    #[inline]
+    pub fn is_shared(&self) -> bool {
+        Rc::strong_count(&self.0) > 1
     }
 
     /// Referencia que no lo mantiene vivo.
@@ -515,18 +601,34 @@ impl Object {
         self.0.kind.borrow()
     }
 
-    pub(crate) fn replace_kind(&self, kind: Kind) -> Kind {
-        self.0.kind.replace(kind)
+    /// Para cambiarlos. Con una función no se puede: los suyos están prestados mientras se ejecuta.
+    #[inline]
+    pub(crate) fn kind_mut(&self) -> RefMut<'_, Kind> {
+        debug_assert!(!self.is_callable());
+        self.0.kind.borrow_mut()
+    }
+
+    fn annex(&self) -> &Annex {
+        self.0.annex.get_or_init(Box::default)
     }
 
     /// Lo que casi ningún objeto tiene. Lo crea si hace falta.
     pub(crate) fn rare(&self) -> &RefCell<Rare> {
-        self.0.rare.get_or_init(Box::default)
+        &self.annex().rare
     }
 
     /// Como [`rare`](Object::rare), sin crearlo.
     pub(crate) fn existing_rare(&self) -> Option<&RefCell<Rare>> {
-        self.0.rare.get().map(|rare| &**rare)
+        self.0.annex.get().map(|annex| &annex.rare)
+    }
+
+    fn lineage(&self) -> &Lineage {
+        self.annex().lineage.get_or_init(Box::default)
+    }
+
+    #[inline]
+    fn existing_lineage(&self) -> Option<&Lineage> {
+        self.0.annex.get()?.lineage.get().map(|lineage| &**lineage)
     }
 
     /// Los datos de Rust que lleva dentro, si son de tipo `T`.
@@ -570,11 +672,12 @@ impl Object {
     /// Nombre de la clase de sus datos internos: `Object`, `Function`, `Array`, `Map`…
     pub fn class_name(&self) -> &'static str {
         match &*self.kind() {
-            Kind::Ordinary if self.is_array() => "Array",
-            Kind::Ordinary => "Object",
+            Kind::Dense(_) | Kind::Sparse(_) if self.is_array() => "Array",
+            Kind::Dense(_) | Kind::Sparse(_) => "Object",
             Kind::Closure(_) | Kind::Native(_) => "Function",
             Kind::Typed(view) => view.element().array_name(),
             Kind::Data(data) => data.class_name(),
+            Kind::Arguments(_) => "Arguments",
         }
     }
 
@@ -591,8 +694,8 @@ impl Object {
     /// Lo mismo, prestada. `action` no puede cambiar nada de este objeto.
     #[inline]
     pub(crate) fn with_root_shape<T>(&self, action: impl FnOnce(&Rc<Shape>) -> T) -> T {
-        if let Some(rare) = self.0.rare.get()
-            && let Some(shape) = &rare.borrow().root_shape
+        if let Some(annex) = self.0.annex.get()
+            && let Some(shape) = &annex.rare.borrow().root_shape
         {
             return action(shape);
         }
@@ -601,7 +704,7 @@ impl Object {
 
     #[cold]
     fn make_root_shape(&self) -> Rc<Shape> {
-        self.set_flag(Flags::PROTOTYPE);
+        self.mark_prototype();
         let shape = Shape::root(self.heap());
         self.rare().borrow_mut().root_shape = Some(shape.clone());
         shape
@@ -621,23 +724,38 @@ impl Object {
     /// quién es el prototipo.
     pub(crate) fn set_raw_proto(&self, proto: Option<Object>) {
         self.structure_changed();
-        let root = proto.as_ref().map_or_else(|| Shape::root(self.heap()), Object::root_shape);
+        if let Some(proto) = &proto {
+            proto.mark_prototype();
+        }
         let mut props = self.0.props.borrow_mut();
         let old = std::mem::replace(&mut props.proto, proto);
-        let mut shape = if props.shape.is_dictionary() { props.shape.clone() } else { root };
+        self.separate(&mut props);
         if !props.shape.is_dictionary() {
+            let mut shape = props.proto.as_ref().map_or_else(|| Shape::root(self.heap()), Object::root_shape);
             props.shape.for_each(|_, key, attrs| shape = shape.add(self.heap(), key, attrs));
+            props.shape = shape;
         }
-        self.shape_changed(shape.id);
-        props.shape = shape;
+        self.shape_changed(props.shape.id);
         drop(props);
+        if let Some(old) = &old {
+            self.leave_lineage(old);
+        }
         drop(old);
     }
 
     /// Hay que llamarla antes de cambiar qué propiedades tiene o sus atributos.
+    #[inline]
     fn structure_changed(&self) {
         if self.has_flag(Flags::PROTOTYPE) {
-            self.heap().invalidate_prototypes();
+            self.lineage_changed();
+        }
+    }
+
+    /// Hay que llamarla antes de cambiar la forma. La de un prototipo pasa a ser solo suya: no hay otro igual, y las que fuera dejando por el camino no las
+    /// aprovecharía nadie.
+    fn separate(&self, props: &mut Props) {
+        if self.has_flag(Flags::PROTOTYPE) && !props.shape.is_dictionary() {
+            props.shape = props.shape.to_dictionary();
         }
     }
 
@@ -649,6 +767,12 @@ impl Object {
             self.0.shape_id.set(self.heap().unique_id());
         }
         self.0.shape_id.get()
+    }
+
+    /// Su forma pasa a ser otra para todas las cachés, aunque tenga las mismas propiedades. Solo vale si no la comparte.
+    fn forget_shape(&self) {
+        self.structure_changed();
+        self.0.shape_id.set(0);
     }
 
     /// Anota el número de la forma que acaba de cambiar.
@@ -703,14 +827,7 @@ impl Object {
     /// Propiedad propia guardada en el objeto. No incluye las que calcula un objeto exótico.
     pub(crate) fn own(&self, key: &PropertyKey) -> Option<Property> {
         if let PropertyKey::Index(index) = key {
-            let props = self.0.props.borrow();
-            return match &props.elements {
-                Elements::Dense(dense) => match dense.get(*index as usize) {
-                    None | Some(Value::Empty) => None,
-                    Some(value) => Some(Property::Data { value: value.clone(), attrs: self.dense_attrs() }),
-                },
-                Elements::Sparse(map) => map.get(index).map(|(slot, attrs)| Property::from_slot(slot, *attrs)),
-            };
+            return self.own_element(*index);
         }
         let (at, attrs) = self.find_own(key)?;
         self.0.props.borrow().slots.get(at).map(|slot| Property::from_slot(slot, attrs))
@@ -718,13 +835,9 @@ impl Object {
 
     /// Verdadero si tiene guardada esa propiedad.
     pub(crate) fn has_own(&self, key: &PropertyKey) -> bool {
-        let props = self.0.props.borrow();
-        match (key, &props.elements) {
-            (PropertyKey::Index(index), Elements::Dense(dense)) => {
-                dense.get(*index as usize).is_some_and(|v| !v.is_empty_marker())
-            }
-            (PropertyKey::Index(index), Elements::Sparse(map)) => map.contains_key(index),
-            _ => props.shape.lookup(key).is_some(),
+        match key {
+            PropertyKey::Index(index) => self.has_own_element(*index),
+            _ => self.0.props.borrow().shape.lookup(key).is_some(),
         }
     }
 
@@ -740,6 +853,7 @@ impl Object {
             Some((at, old_attrs)) => {
                 if old_attrs != attrs {
                     self.structure_changed();
+                    self.separate(&mut props);
                     props.shape = props.shape.change(self.heap(), at, attrs);
                     self.shape_changed(props.shape.id);
                 } else if !matches!(props.slots[at], Slot::Data(_)) {
@@ -750,6 +864,7 @@ impl Object {
             }
             None => {
                 self.structure_changed();
+                self.separate(&mut props);
                 props.shape = props.shape.add(self.heap(), key, attrs);
                 self.shape_changed(props.shape.id);
                 props.slots.push(slot);
@@ -761,32 +876,30 @@ impl Object {
         drop(old);
     }
 
-    fn put_element(&self, index: u32, property: Property) {
+    /// Añade una propiedad corriente que se sabe que no está: es [`put_own`](Object::put_own) sin buscarla.
+    pub(crate) fn append(&self, key: &PropertyKey, value: Value) {
+        debug_assert!(!self.has_own(key));
+        self.materialize();
+        self.structure_changed();
         let mut props = self.0.props.borrow_mut();
-        let length = props.length as usize;
-        let dense_attrs = self.dense_attrs();
-        let fits = match (&props.elements, &property) {
-            (Elements::Dense(dense), Property::Data { attrs, .. }) => {
-                *attrs == dense_attrs && dense.accepts(index as usize, length)
-            }
-            _ => false,
-        };
-        if !fits {
-            self.structure_changed();
+        self.separate(&mut props);
+        props.shape = props.shape.add(self.heap(), key, Attrs::ALL);
+        self.shape_changed(props.shape.id);
+        props.slots.push(Slot::Data(value));
+    }
+
+    /// Cambia el valor de la propiedad de un puesto, si se puede escribir en ella sin llamar a nadie. Si no, lo devuelve.
+    #[inline]
+    pub(crate) fn rewrite(&self, at: usize, value: Value) -> Result<(), Value> {
+        let mut props = self.0.props.borrow_mut();
+        if !props.shape.attrs(at).is_writable() {
+            return Err(value);
         }
-        let old = match (&mut props.elements, property) {
-            (Elements::Dense(dense), Property::Data { value, .. }) if fits => {
-                dense.set(index as usize, value).map(Slot::Data)
-            }
-            (elements, property) => {
-                elements.make_sparse(dense_attrs).insert(index, property.into_slot()).map(|(slot, _)| slot)
-            }
-        };
-        if self.has_flag(Flags::ARRAY) {
-            props.length = props.length.max(index + 1);
-        }
+        let Some(Slot::Data(place)) = props.slots.get_mut(at) else { return Err(value) };
+        let old = std::mem::replace(place, value);
         drop(props);
         drop(old);
+        Ok(())
     }
 
     /// Cambia el valor de una propiedad que ya existe y tiene valor.
@@ -795,22 +908,16 @@ impl Object {
         drop(old);
     }
 
+    /// Dice que va a ser prototipo de otros.
+    pub(crate) fn mark_prototype(&self) {
+        self.set_flag(Flags::PROTOTYPE);
+    }
+
     /// Quita una propiedad, sin comprobar si está permitido.
     pub(crate) fn remove_own(&self, key: &PropertyKey) {
         self.structure_changed();
         if let PropertyKey::Index(index) = key {
-            let mut props = self.0.props.borrow_mut();
-            let old = match &mut props.elements {
-                Elements::Dense(dense) => {
-                    let old = dense.get_mut(*index as usize).map(|v| Slot::Data(std::mem::replace(v, Value::Empty)));
-                    dense.trim();
-                    old
-                }
-                Elements::Sparse(map) => map.remove(index).map(|(slot, _)| slot),
-            };
-            drop(props);
-            drop(old);
-            return;
+            return self.remove_element(*index);
         }
         let Some((at, _)) = self.find_own(key) else { return };
         let mut props = self.0.props.borrow_mut();
@@ -837,15 +944,7 @@ impl Object {
     fn stored_enumerable_names(&self) -> Vec<PropertyKey> {
         let props = self.0.props.borrow();
         let mut names = Vec::with_capacity(props.shape.count());
-        match &props.elements {
-            // Cerrar un objeto no quita que sus propiedades sean enumerables: las densas lo son siempre.
-            Elements::Dense(dense) => names.extend(dense.indices()),
-            Elements::Sparse(map) => {
-                names.extend(
-                    map.iter().filter(|(_, (_, attrs))| attrs.is_enumerable()).map(|(&i, _)| PropertyKey::Index(i)),
-                );
-            }
-        }
+        self.add_index_keys(&mut names, true);
         props.shape.for_each(|_, key, attrs| {
             if attrs.is_enumerable() && !key.is_symbol() {
                 names.push(key.clone());
@@ -857,10 +956,8 @@ impl Object {
     /// Todas las claves guardadas, en el orden de la norma: índices, textos y símbolos. Los nombres privados no salen.
     pub(crate) fn stored_keys(&self) -> Vec<PropertyKey> {
         let props = self.0.props.borrow();
-        let mut keys: Vec<PropertyKey> = match &props.elements {
-            Elements::Dense(dense) => dense.indices().collect(),
-            Elements::Sparse(map) => map.keys().map(|&i| PropertyKey::Index(i)).collect(),
-        };
+        let mut keys = Vec::with_capacity(props.shape.count());
+        self.add_index_keys(&mut keys, false);
         let mut symbols = Vec::new();
         props.shape.for_each(|_, key, _| match key {
             PropertyKey::Symbol(symbol) if symbol.is_private() => {}
@@ -871,17 +968,33 @@ impl Object {
         keys
     }
 
+    /// Hace que salgan al recorrerlo todas sus propiedades con nombre, menos las que se digan. Es lo que distingue a las clases del navegador de las
+    /// que se escriben con `class`.
+    pub fn show_members(&self, except: &[&str]) {
+        self.structure_changed();
+        self.materialize();
+        let mut props = self.0.props.borrow_mut();
+        self.separate(&mut props);
+        props.shape = props.shape.change_all(self.heap(), |key, attrs| {
+            let is_hidden = match key {
+                PropertyKey::String(name) => except.iter().any(|known| *name.as_string() == **known),
+                _ => true,
+            };
+            if is_hidden || !attrs.is_configurable() { attrs } else { attrs.with(Attrs::ENUMERABLE) }
+        });
+        self.shape_changed(props.shape.id);
+    }
+
     /// Cierra el objeto y todo lo que tiene guardado.
     pub(crate) fn close(&self, level: Integrity) {
         self.structure_changed();
         self.materialize();
         let mut props = self.0.props.borrow_mut();
+        self.separate(&mut props);
         props.shape = props.shape.close(self.heap(), level);
         self.shape_changed(props.shape.id);
-        if let Elements::Sparse(map) = &mut props.elements {
-            map.values_mut().for_each(|(_, attrs)| *attrs = level.restrict(*attrs));
-        }
         drop(props);
+        self.close_elements(level);
         self.set_flag(Flags::NOT_EXTENSIBLE);
         if level != Integrity::Closed {
             self.set_flag(Flags::SEALED);
@@ -896,6 +1009,11 @@ impl WeakObject {
     /// El objeto, si sigue vivo.
     pub fn upgrade(&self) -> Option<Object> {
         self.0.upgrade().map(Object)
+    }
+
+    /// Verdadero si el objeto sigue vivo.
+    fn is_alive(&self) -> bool {
+        self.0.strong_count() > 0
     }
 
     /// Verdadero si es una referencia a `object`.
@@ -921,5 +1039,84 @@ impl Hash for Object {
 impl fmt::Debug for Object {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "[object {}]", self.class_name())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn un_objeto_cabe_justo_en_160_octetos() {
+        // Con las dos cuentas del `Rc`. Los trozos de memoria son de 128, 160 o 192: con un octeto más, cada objeto costaría 32.
+        assert_eq!(size_of::<ObjectInner>(), 144);
+        assert_eq!(NodeKind::Object.bytes() - NodeKind::Env.bytes(), 144 - size_of::<crate::env::EnvInner>());
+    }
+
+    #[test]
+    fn los_prototipos_que_cambian_no_comparten_su_forma() {
+        let mut ctx = Context::new();
+        let mut has_own_shape = |source: &str| {
+            let object = ctx.eval(source).unwrap().as_object().cloned().unwrap();
+            let props = object.0.props.borrow();
+            props.shape.is_dictionary()
+        };
+        for source in [
+            "(class { f() {} g() {} }).prototype",
+            "(class extends Array { get f() { return 1; } }).prototype",
+            "function F() {} F.prototype.f = 1; F.prototype",
+            "function G() {} G.prototype = { a: 1 }; G.prototype.b = 2; G.prototype",
+            "var p = { a: 1 }; Object.create(p); p.b = 2; p",
+            "var q = { a: 1 }; Object.setPrototypeOf({}, q); q.b = 2; q",
+            "Array.prototype",
+            "globalThis",
+        ] {
+            assert!(has_own_shape(source), "{source}");
+        }
+        // Mientras no cambie no gasta una forma, y lo que se crea con una clase la comparte siempre.
+        for source in [
+            "(function () {}).prototype",
+            "var r = { a: 1 }; Object.create(r); r",
+            "class P { constructor() { this.a = 1; this.b = 2; } f() {} } new P()",
+            "({ a: 1, b: 2 })",
+        ] {
+            assert!(!has_own_shape(source), "{source}");
+        }
+    }
+
+    struct Plain;
+    crate::no_trace!(Plain);
+
+    impl NativeData for Plain {
+        fn class_name(&self) -> &'static str {
+            "Plain"
+        }
+    }
+
+    #[test]
+    fn los_elementos_se_quedan_al_recibir_datos() {
+        let mut ctx = Context::new();
+        for (source, before, after) in [
+            ("({ 0: 'a', 2: 'c' })", "0:a:true 2:c:true", "0:z:true 2:c:true 9:n:true"),
+            ("Object.freeze({ 0: 'a', 2: 'c' })", "0:a:false 2:c:false", "0:a:false 2:c:false"),
+            ("Object.seal({ 0: 'a', 2: 'c' })", "0:a:true 2:c:true", "0:z:true 2:c:true"),
+            ("({ 0: 'a', 7000000: 'c' })", "0:a:true 7000000:c:true", "0:z:true 9:n:true 7000000:c:true"),
+            ("Object.defineProperty({}, 0, { value: 'a' })", "0:a:false", "0:a:false 9:n:true"),
+            ("({})", "", "0:z:true 9:n:true"),
+        ] {
+            let object = ctx.eval(source).unwrap().as_object().cloned().unwrap();
+            object.set_data(Plain);
+            ctx.collect_garbage();
+            assert!(object.is::<Plain>() && object.class_name() == "Plain");
+            ctx.global().set(&mut ctx, "o", object.clone()).unwrap();
+            let show = "Object.entries(Object.getOwnPropertyDescriptors(o)).map(([k, d]) => [k, d.value, d.writable].join(':')).join(' ')";
+            let text = |ctx: &mut Context| ctx.eval(show).unwrap().to_std_string(ctx).unwrap();
+            assert_eq!(text(&mut ctx), before, "{source}");
+            ctx.eval("o[0] = 'z'; o[9] = 'n'").unwrap();
+            // Otros datos no se llevan lo que había.
+            object.set_data(Plain);
+            assert_eq!(text(&mut ctx), after, "{source}");
+            assert!(object.has_no_elements() == after.is_empty());
+        }
     }
 }

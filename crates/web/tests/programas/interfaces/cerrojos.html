@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>navigator.locks: orden, opciones, errores y los de otro marco</title><script src="../registro.js"></script>
+<body><script>
+const L = navigator.locks, falla = (f) => f().then((v) => 'da ' + v, (e) => `${e?.name}: ${e?.message}`), pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+const hoy = async () => { const q = await L.query(), una = (l) => l.map((x) => x.name + ':' + x.mode).sort().join(); return `[${una(q.held)}] [${una(q.pending)}]`; };
+/** Echa un cerrojo que se suelta llamando a lo que devuelve. */
+const echa = (n, o = {}, l = L) => new Promise((ya) => { let suelta; const fin = l.request(n, o, () => { ya(Object.assign(() => (suelta(), fin), { fin })); return new Promise((r) => suelta = () => r('fin ' + n)); }); });
+prueba('lo que da', async () => {
+  log(await L.request('a', (l) => [l.name, l.mode, l instanceof Lock, Object.keys(l).length].join()), await L.request('a', { mode: 'shared' }, async (l) => l.mode), await hoy());
+  log(await falla(() => L.request('a', () => { throw new RangeError('mal'); })), await hoy());
+  log(await L.request(5, {}, (l) => typeof l.name + l.name), await L.request('a', undefined, () => 1), await L.request('a', null, () => 2));
+});
+prueba('errores', async () => {
+  const c = new AbortController(), s = c.signal;
+  for (const a of [[], ['a'], ['a', 1], ['a', {}], ['a', {}, 1], ['-a', () => 1], ['a', { mode: 'x' }, () => 1], ['a', { signal: 1 }, () => 1], ['a', { steal: true, ifAvailable: true }, () => 1], ['a', { steal: true, mode: 'shared' }, () => 1], ['a', { steal: true, signal: s }, () => 1], ['a', { ifAvailable: true, signal: s }, () => 1]]) log(await falla(() => L.request(...a)));
+  c.abort('ya'); try { await L.request('a', { signal: s }, () => 1); } catch (e) { log('rechaza', e); }
+  log(await falla(() => L.request.call({}, 'a', () => 1)), await falla(() => L.query.call({})));
+});
+prueba('turnos', async () => {
+  const orden = [], a = await echa('t'), pide = (n, mode) => L.request('t', { mode }, async () => { orden.push(n + '+'); await pausa(10); orden.push(n + '-'); });
+  const todos = [pide('1', 'shared'), pide('2', 'shared'), pide('3', 'exclusive'), pide('4', 'shared')];
+  log(await hoy()); log(await L.request('t', { ifAvailable: true }, (l) => l), await L.request('u', { ifAvailable: true }, (l) => l.name));
+  await a(); await Promise.all(todos); log(orden); log(await hoy());
+});
+prueba('detrás de quien espera', async () => {
+  const a = await echa('d', { mode: 'shared' }), b = L.request('d', () => 'b'), c = L.request('d', { mode: 'shared' }, () => 'c');
+  log(await hoy(), await L.request('d', { ifAvailable: true, mode: 'shared' }, (l) => l));
+  await a(); log(await b, await c);
+});
+prueba('dejar de esperar', async () => {
+  const a = await echa('s'), c = new AbortController(), p = falla(() => L.request('s', { signal: c.signal }, () => 1));
+  await pausa(5); log(await hoy()); c.abort(); log(await p, await hoy());
+  const d = new AbortController(); await a(); const q = L.request('s', { signal: d.signal }, () => pausa(20).then(() => 'acaba')); await pausa(5); d.abort(); log(await q);
+});
+prueba('quitarlo', async () => {
+  const a = await echa('q'), p = falla(() => a.fin), espera = L.request('q', () => 'luego');
+  log(await L.request('q', { steal: true }, () => 'mío'), await p, await espera, await hoy());
+});
+prueba('con otro marco', async () => {
+  const f = document.createElement('iframe'); document.body.append(f); const otro = f.contentWindow.navigator.locks;
+  const a = await echa('m', {}, otro), p = L.request('m', () => 'ya');
+  log(await hoy(), (await L.query()).held[0].clientId.length); await a(); log(await p);
+  echa('m', {}, otro); await pausa(10); const q = L.request('m', () => 'se ha ido'); await pausa(10); log(await hoy()); f.remove(); log(await q, await hoy());
+});
+</script>

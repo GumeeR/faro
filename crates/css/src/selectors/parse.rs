@@ -637,11 +637,20 @@ fn finish(mut compounds: Vec<Compound>) -> Option<Selector> {
     }
     cost.reach = cost.reach.saturating_add(u32::try_from(compounds.len()).unwrap_or(u32::MAX));
     compounds.reverse();
+    cost.needs_every_scope = cost.has_scope && !is_below_scope(&compounds);
     (cost.size <= MAX_SIZE && cost.reach <= MAX_REACH).then(|| Selector {
         compounds: compounds.into(),
         specificity,
         cost,
     })
+}
+
+/// La raíz del ámbito solo sale al final, por encima de todo lo demás.
+fn is_below_scope(compounds: &[Compound]) -> bool {
+    let [inside @ .., root] = compounds else { return false };
+    inside.last().is_some_and(|nearest| nearest.combinator == Some(Combinator::Descendant))
+        && matches!(*root.simples, [Simple::ImplicitScope])
+        && !inside.iter().any(|compound| compound.simples.iter().any(Simple::has_scope))
 }
 
 /// Lo mismo con una condición más delante de todo.

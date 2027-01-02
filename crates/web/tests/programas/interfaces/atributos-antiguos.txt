@@ -1,0 +1,133 @@
+— tabla
+a coords true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+a charset true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+a rev true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+a shape true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+area noHref true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+body link true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+body vLink true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+body aLink true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+body bgColor true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+body text true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+body background true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+br clear true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+col align true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+col ch true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+col chOff true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+col vAlign true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+colgroup align true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+colgroup ch true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+colgroup chOff true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+colgroup vAlign true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+dl compact true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+menu compact true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+ol compact true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+ul compact true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+ul type true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+embed align true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+embed name true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+frame name true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+frame scrolling true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+frame src true true "" "null"→"…/null" "5"→"…/5" "-3"→"…/-3" " Ab "→"…/Ab" ""→"…/atributos-antiguos.html" "true"→"…/true" "false"→"…/false" "2147483648"→"…/2147483648" "…/7px"
+frame frameBorder true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+frame longDesc true true "" "null"→"…/null" "5"→"…/5" "-3"→"…/-3" " Ab "→"…/Ab" ""→"…/atributos-antiguos.html" "true"→"…/true" "false"→"…/false" "2147483648"→"…/2147483648" "…/7px"
+frame noResize true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+frame marginHeight true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+frame marginWidth true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+frameset cols true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+frameset rows true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+hr color true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+hr noShade true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+hr size true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+hr width true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+html version true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+img lowsrc true true "" "null"→"…/null" "5"→"…/5" "-3"→"…/-3" " Ab "→"…/Ab" ""→"…/atributos-antiguos.html" "true"→"…/true" "false"→"…/false" "2147483648"→"…/2147483648" "…/7px"
+img align true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+img hspace true true 0 "0"→0 "5"→5 "0"→0 "0"→0 "0"→0 "1"→1 "0"→0 "0"→0 7
+img vspace true true 0 "0"→0 "5"→5 "0"→0 "0"→0 "0"→0 "1"→1 "0"→0 "0"→0 7
+img longDesc true true "" "null"→"…/null" "5"→"…/5" "-3"→"…/-3" " Ab "→"…/Ab" ""→"…/atributos-antiguos.html" "true"→"…/true" "false"→"…/false" "2147483648"→"…/2147483648" "…/7px"
+img border true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+legend align true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+marquee behavior true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+marquee bgColor true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+marquee direction true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+marquee height true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+marquee hspace true true 0 "0"→0 "5"→5 "0"→0 "0"→0 "0"→0 "1"→1 "0"→0 "0"→0 7
+marquee loop true true -1 IndexSizeError "5"→5 IndexSizeError IndexSizeError IndexSizeError "1"→1 IndexSizeError IndexSizeError 7
+marquee scrollAmount true true 6 "0"→0 "5"→5 "6"→6 "0"→0 "0"→0 "1"→1 "0"→0 "6"→6 7
+marquee scrollDelay true true 85 "0"→0 "5"→5 "85"→85 "0"→0 "0"→0 "1"→1 "0"→0 "85"→85 7
+marquee trueSpeed true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+marquee vspace true true 0 "0"→0 "5"→5 "0"→0 "0"→0 "0"→0 "1"→1 "0"→0 "0"→0 7
+marquee width true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+meta scheme true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+object useMap true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+object align true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+object archive true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+object code true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+object declare true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+object hspace true true 0 "0"→0 "5"→5 "0"→0 "0"→0 "0"→0 "1"→1 "0"→0 "0"→0 7
+object standby true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+object vspace true true 0 "0"→0 "5"→5 "0"→0 "0"→0 "0"→0 "1"→1 "0"→0 "0"→0 7
+object codeBase true true "" "null"→"…/null" "5"→"…/5" "-3"→"…/-3" " Ab "→"…/Ab" ""→"…/atributos-antiguos.html" "true"→"…/true" "false"→"…/false" "2147483648"→"…/2147483648" "…/7px"
+object codeType true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+object border true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+param type true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+param valueType true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+pre width true true 0 "0"→0 "5"→5 "-3"→-3 "0"→0 "0"→0 "1"→1 "0"→0 "-2147483648"→-2147483648 7
+script event true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+script htmlFor true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+tbody ch true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+tbody chOff true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+tbody vAlign true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+tfoot ch true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+tfoot chOff true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+tfoot vAlign true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+thead ch true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+thead chOff true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+thead vAlign true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+td axis true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+td height true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+td ch true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+td chOff true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+td noWrap true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+td bgColor true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+th axis true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+th height true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+th ch true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+th chOff true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+th noWrap true true false null→false ""→true ""→true ""→true null→false ""→true null→false ""→true true
+th bgColor true true "" ""→"" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+tr ch true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+tr chOff true true "" "null"→"null" "5"→"5" "-3"→"-3" " Ab "→" Ab " ""→"" "true"→"true" "false"→"false" "2147483648"→"2147483648" "7px"
+— formularios
+application/x-www-form-urlencoded  [object DOMTokenList] true
+text/plain text/plain text/plain
+nada application/x-www-form-urlencoded
+2 noopener next true true true false
+— object en un formulario
+true false [object ValidityState] true true "" true true
+true false "" true null
+— documento
+null null false null 1.0 false
+fgColor "" "red""red" "" true
+linkColor "" "red""red" "" true
+vlinkColor "" "red""red" "" true
+alinkColor "" "red""red" "" true
+bgColor "" "red""red" "" true
+— sucesos de frameset
+onafterprint true true
+onbeforeprint true true
+onbeforeunload true true
+onhashchange true true
+onlanguagechange true true
+onmessage true true
+onmessageerror true true
+onoffline true true
+ononline true true
+onpagehide true true
+onpageshow true true
+onpopstate true true
+onrejectionhandled true true
+onstorage true true
+onunhandledrejection true true
+onunload true true

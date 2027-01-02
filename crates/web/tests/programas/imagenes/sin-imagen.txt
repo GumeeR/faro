@@ -1,0 +1,54 @@
+— sin nada
+0 0 18 0px 0px
+— sin nada, a lo ancho
+300 0 0 300px 0px
+— con alto automático
+300 0 0 300px 0px
+— con texto
+300 18 18 300px 18px
+— con título
+300 18 18 300px 18px
+— con texto vacío
+300 0 0 300px 0px
+— con texto vacío y título
+300 0 0 300px 0px
+— con medidas
+100 50 54 100px 50px
+— con medidas, a lo ancho
+300 50 50 300px 50px
+— con medidas, a lo ancho y alto automático
+300 150 150 300px 150px
+— con la dirección vacía
+300 0 0 300px 0px
+— rota
+16 16 20 16px 16px
+— rota, a lo ancho
+300 16 16 300px 16px
+— rota con texto, a lo ancho
+300 18 18 300px 18px
+— rota con medidas y alto automático
+300 150 150 300px 150px
+— rota y solo con srcset
+300 0 0 300px 0px
+— con alto mínimo
+300 20 20 300px 20px
+— con proporción
+300 120 120 300px 120px
+— en un picture que espera
+300 0 0 300px 0px
+— del alto de su caja
+300 120 120 300px 120px
+— en una caja con proporción
+300 0 120 300px 0px
+— solo con ancho
+100 0 18 100px 0px
+— solo con alto
+0 40 40 0px 40px
+— en una fila
+0 0 0 0px 0px
+— en una fila, a lo ancho
+300 0 0 300px 0px
+— en una rejilla
+0 0 0 0px 0px
+— fuera del flujo
+300 0 100 300px 0px

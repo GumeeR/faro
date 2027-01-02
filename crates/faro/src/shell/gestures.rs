@@ -10,7 +10,7 @@ use faro_base::Point;
 use faro_web::{Modifiers, Wheel};
 use faro_window::Swipe;
 
-use super::{Browser, INTERFACE, Part, TOP};
+use super::{Browser, INTERFACE, Part};
 use crate::tab::{Command, Handle, Line, Mover, Pushed, Reaction};
 
 /// Una rueda de muescas no dice cuándo empieza ni cuándo acaba: otro gesto es el que llega tras esta pausa.
@@ -38,11 +38,11 @@ impl Browser {
     /// La rueda es de quien la tenía al empezar el gesto, aunque el ratón ya esté en otra parte.
     pub(super) fn turn_wheel(&mut self, step: &Step) {
         let over = if self.over == Part::Interface { INTERFACE } else { self.active };
-        let (active, is_modal) = (self.active, self.is_modal);
+        let (active, is_modal, top) = (self.active, self.is_modal, self.top() as f32);
         let find = |id: u64| {
             let mut sides = self.interface.iter().chain(&self.tabs);
             let side = sides.find(|side| side.id == id && (id == INTERFACE || id == active && !is_modal))?;
-            Some((&side.line, if id == INTERFACE { Point::default() } else { Point::new(0.0, TOP as f32) }))
+            Some((&side.line, if id == INTERFACE { Point::default() } else { Point::new(0.0, top) }))
         };
         self.gestures.step(over, step, find);
     }

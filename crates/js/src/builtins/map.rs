@@ -1,11 +1,12 @@
 //! `Map`.
 
 use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 
 use super::object::{for_each_entry, group_into};
 use super::table::{Cursor, Table};
 use crate::object::{NativeData, Object};
-use crate::{Args, Context, JsResult, Trace, Tracer, Value};
+use crate::{Args, Context, Forker, JsResult, Trace, Tracer, Value};
 
 /// Contenido de un `Map`.
 #[derive(Default)]
@@ -20,6 +21,10 @@ impl Trace for MapData {
 impl NativeData for MapData {
     fn class_name(&self) -> &'static str {
         "Map"
+    }
+
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        Some(Rc::new(MapData(RefCell::new(self.0.borrow().fork(forker)))))
     }
 }
 

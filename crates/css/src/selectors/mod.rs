@@ -11,6 +11,7 @@ mod nth;
 mod parse;
 mod pseudo;
 mod relative;
+mod scope;
 mod write;
 
 use std::fmt;
@@ -20,16 +21,17 @@ use std::sync::Arc;
 pub use bloom::AncestorFilter;
 pub(crate) use bloom::AncestorHashes;
 pub(crate) use element::HTML_NAMESPACE;
-pub use element::{Element, ElementState};
+pub use element::{Element, ElementState, editing};
 pub(crate) use invalidation::Triggers;
 pub use invalidation::{Change, Effect, Names, Place};
 pub use matching::Matcher;
-pub(crate) use matching::{Subject, hosts_up_to, matches_attribute};
+pub(crate) use matching::{Subject, hosts_up_to, matches_attribute, matches_ranges};
 use nth::{AnPlusB, NthKind};
 pub use parse::Namespaces;
 pub(crate) use parse::{Nesting, SelectorContext, supports_selector};
 pub use pseudo::PseudoElement;
 pub(crate) use pseudo::PseudoElementSelector;
+pub(crate) use scope::{Roots, ScopeChain};
 
 /// Peso de un selector en la cascada: primero cuentan los id, luego las clases y al final las etiquetas.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -88,6 +90,7 @@ impl FromIterator<Selector> for SelectorList {
             size: all.size.saturating_add(selector.cost.size),
             reach: all.reach.max(selector.cost.reach),
             has_scope: all.has_scope || selector.cost.has_scope,
+            needs_every_scope: all.needs_every_scope || selector.cost.needs_every_scope,
         });
         SelectorList(Arc::new(List { selectors, specificity, cost }))
     }
@@ -124,7 +127,7 @@ impl SelectorList {
 
     /// De todas las raíces posibles basta con mirar la más lejana.
     pub(crate) fn needs_only_farthest_scope(&self) -> bool {
-        self.selectors().iter().all(|selector| !selector.has_scope() || selector.is_below_scope())
+        !self.0.cost.needs_every_scope
     }
 
     /// Los que representan a un elemento, que son los que valen para `&`: `a::before` no representa a nadie.
@@ -166,6 +169,8 @@ struct Cost {
     reach: u32,
     /// En alguna parte dice `:scope`, aunque sea sin escribirlo: el resultado depende de cuál sea.
     has_scope: bool,
+    /// Y no basta con que esté por encima de todo lo demás: lo que vale con una raíz puede no valer con otra más lejana.
+    needs_every_scope: bool,
 }
 
 impl Selector {
@@ -186,10 +191,7 @@ impl Selector {
 
     /// De la raíz del ámbito solo dice que está por encima, así que si casa con una también casa con cualquiera más lejana.
     pub fn is_below_scope(&self) -> bool {
-        let [inside @ .., nearest, root] = &*self.compounds else { return false };
-        nearest.combinator == Some(Combinator::Descendant)
-            && matches!(*root.simples, [Simple::ImplicitScope])
-            && !inside.iter().chain([nearest]).any(|compound| compound.simples.iter().any(Simple::has_scope))
+        self.cost.has_scope && !self.cost.needs_every_scope
     }
 
     /// El pseudoelemento al que se aplica, si no es al propio elemento.

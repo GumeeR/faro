@@ -1,0 +1,43 @@
+— todo
+Headers propias: ["entries{\"writable\":true,\"enumerable\":true,\"configurable\":true}0entries","forEach{\"writable\":true,\"enumerable\":true,\"configurable\":true}1forEach","keys{\"writable\":true,\"enumerable\":true,\"configurable\":true}0keys","values{\"writable\":true,\"enumerable\":true,\"configurable\":true}0values"]
+Headers iterator: [true,false,"entries"]
+Headers del que recorre: [["next","Symbol(Symbol.toStringTag)"],true,0,"next","[object Headers Iterator]",true,true,false]
+Headers next de otro: TypeError: Illegal invocation
+Headers next de otra clase: TypeError: Illegal invocation
+Headers entries de otro: TypeError: Illegal invocation
+Headers forEach sin nada: TypeError: Failed to execute 'forEach' on 'Headers': 1 argument required, but only 0 present.
+Headers forEach de un texto: TypeError: Failed to execute 'forEach' on 'Headers': parameter 1 is not of type 'Function'.
+Headers forEach de un objeto: TypeError: Failed to execute 'forEach' on 'Headers': parameter 1 is not of type 'Function'.
+Headers forEach: ["a","1",true,1,3,"b","2",true,1,3,"c","3",true,1,3]
+Headers borrar mientras: ["a","c"]
+Headers borrar en forEach: ["a","c"]
+Headers después de acabar: ["a","b","c",{"done":false,"value":"z"}]
+Headers otra vez: [["a","1"],["b","2"],[["c","3"]],[]]
+URLSearchParams propias: ["entries{\"writable\":true,\"enumerable\":true,\"configurable\":true}0entries","forEach{\"writable\":true,\"enumerable\":true,\"configurable\":true}1forEach","keys{\"writable\":true,\"enumerable\":true,\"configurable\":true}0keys","values{\"writable\":true,\"enumerable\":true,\"configurable\":true}0values"]
+URLSearchParams iterator: [true,false,"entries"]
+URLSearchParams del que recorre: [["next","Symbol(Symbol.toStringTag)"],true,0,"next","[object URLSearchParams Iterator]",true,true,false]
+URLSearchParams next de otro: TypeError: Illegal invocation
+URLSearchParams next de otra clase: TypeError: Illegal invocation
+URLSearchParams entries de otro: TypeError: Illegal invocation
+URLSearchParams forEach sin nada: TypeError: Failed to execute 'forEach' on 'URLSearchParams': 1 argument required, but only 0 present.
+URLSearchParams forEach de un texto: TypeError: Failed to execute 'forEach' on 'URLSearchParams': parameter 1 is not of type 'Function'.
+URLSearchParams forEach de un objeto: TypeError: Failed to execute 'forEach' on 'URLSearchParams': parameter 1 is not of type 'Function'.
+URLSearchParams forEach: ["a","1",true,1,3,"b","2",true,1,3,"c","3",true,1,3]
+URLSearchParams borrar mientras: ["a","c"]
+URLSearchParams borrar en forEach: ["a","c"]
+URLSearchParams después de acabar: ["a","b","c",{"done":false,"value":"z"}]
+URLSearchParams otra vez: [["a","1"],["b","2"],[["c","3"]],[]]
+FormData propias: ["entries{\"writable\":true,\"enumerable\":true,\"configurable\":true}0entries","forEach{\"writable\":true,\"enumerable\":true,\"configurable\":true}1forEach","keys{\"writable\":true,\"enumerable\":true,\"configurable\":true}0keys","values{\"writable\":true,\"enumerable\":true,\"configurable\":true}0values"]
+FormData iterator: [true,false,"entries"]
+FormData del que recorre: [["next","Symbol(Symbol.toStringTag)"],true,0,"next","[object FormData Iterator]",true,true,false]
+FormData next de otro: TypeError: Illegal invocation
+FormData next de otra clase: TypeError: Illegal invocation
+FormData entries de otro: TypeError: Illegal invocation
+FormData forEach sin nada: TypeError: Failed to execute 'forEach' on 'FormData': 1 argument required, but only 0 present.
+FormData forEach de un texto: TypeError: Failed to execute 'forEach' on 'FormData': parameter 1 is not of type 'Function'.
+FormData forEach de un objeto: TypeError: Failed to execute 'forEach' on 'FormData': parameter 1 is not of type 'Function'.
+FormData forEach: ["a","1",true,1,3,"b","2",true,1,3,"c","3",true,1,3]
+FormData borrar mientras: ["a","c"]
+FormData borrar en forEach: ["a","c"]
+FormData después de acabar: ["a","b","c",{"done":false,"value":"z"}]
+FormData otra vez: [["a","1"],["b","2"],[["c","3"]],[]]

@@ -34,6 +34,7 @@ Opciones:
   --espera <ms>        cuánto se espera después de cargar (500)
   --entera             captura la página entera, y no solo lo que cabe en la ventana
   --oscuro             pide a la página sus colores oscuros
+  --con-anuncios       no bloquea anuncios ni rastreadores al capturar, ni en las demás órdenes sin ventana
   -h, --ayuda          enseña esto
   -V, --version        enseña la versión
 ";
@@ -51,6 +52,7 @@ pub(crate) struct Arguments {
     pub wait: Option<u64>,
     pub is_whole: bool,
     pub is_dark: bool,
+    pub has_ads: bool,
     /// Un guion que maneja la ventana. No sale en la ayuda: es para las pruebas.
     pub rehearsal: Option<PathBuf>,
 }
@@ -78,6 +80,7 @@ fn parse(args: impl Iterator<Item = String>) -> Result<Option<Arguments>, String
             "--privado" => out.is_private = true,
             "--entera" => out.is_whole = true,
             "--oscuro" => out.is_dark = true,
+            "--con-anuncios" => out.has_ads = true,
             "--ancho" => out.width = number(value()?)?,
             "--alto" => out.height = number(value()?)?,
             "--escala" => out.scale = number(value()?)?,
@@ -95,6 +98,7 @@ fn parse(args: impl Iterator<Item = String>) -> Result<Option<Arguments>, String
 }
 
 fn main() -> ExitCode {
+    faro_base::lifespan::connect(faro_window::mark_short_lived);
     let done = match parse(std::env::args().skip(1)) {
         Ok(None) => Ok(()),
         Ok(Some(args)) => match args.words.first().map(String::as_str) {
@@ -122,9 +126,12 @@ mod tests {
 
     #[test]
     fn se_entienden_las_opciones() {
-        let args = read("captura a.html b.png --ancho 640 --entera --espera 20").ok().flatten().expect("está bien");
+        let args = read("captura a.html b.png --ancho 640 --entera --espera 20 --con-anuncios")
+            .ok()
+            .flatten()
+            .expect("está bien");
         assert_eq!(args.words, ["captura", "a.html", "b.png"]);
-        assert_eq!((args.width, args.is_whole, args.wait), (Some(640.0), true, Some(20)));
+        assert_eq!((args.width, args.is_whole, args.wait, args.has_ads), (Some(640.0), true, Some(20), true));
     }
 
     #[test]

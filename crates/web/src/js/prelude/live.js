@@ -38,7 +38,7 @@ class WebSocket extends EventTarget {
       case 'text': case 'bytes': {
         if (this.#state !== 1) break;
         const data = kind === 'text' ? a : this.#kind === 'blob' ? faro.blobOf(a) : faro.toArray(a).buffer;
-        fire(this, 'message', G.MessageEvent, { data, origin: faro.url(this.#url)[1] });
+        fire(this, 'message', faro.Events.MessageEvent, { data, origin: faro.url(this.#url)[1] });
         break;
       }
       case 'close': this.#end(false, a, b, c); break;
@@ -51,7 +51,7 @@ class WebSocket extends EventTarget {
     this.#state = 3; live.delete(this.#id); faro.forgetLive(this.#id);
     // Cortarla antes de que se abriera también es no haber podido.
     if (isError) fire(this, 'error');
-    fire(this, 'close', G.CloseEvent, { code, reason, wasClean });
+    fire(this, 'close', faro.Events.CloseEvent, { code, reason, wasClean });
   }
   get url() { return this.#url; } get readyState() { return this.#state; } get protocol() { return this.#protocol; } get extensions() { return ''; }
   get bufferedAmount() { return this.#unsent + faro.bufferedAmount(this.#id); }
@@ -59,7 +59,7 @@ class WebSocket extends EventTarget {
   send(data) {
     if (!arguments.length) throw new TypeError("Failed to execute 'send' on 'WebSocket': 1 argument required, but only 0 present.");
     if (this.#state === 0) faro.fail('InvalidStateError', "Failed to execute 'send' on 'WebSocket': Still in CONNECTING state.");
-    const isBytes = data instanceof Blob || data instanceof ArrayBuffer || ArrayBuffer.isView(data), body = isBytes ? faro.bytesOf(data) : String(data).toWellFormed();
+    const isBytes = faro.blobData(data) || faro.isBuffer(data), body = isBytes ? faro.bytesOf(data) : String(data).toWellFormed();
     if (this.#state !== 1) { this.#unsent += isBytes ? body.length : faro.encodeUtf8(body).length; if (this.#state === 3) faro.log('error', 'WebSocket is already in CLOSING or CLOSED state.'); return; }
     if (isBytes ? faro.sendBytes(this.#id, body) : faro.sendText(this.#id, body)) return;
     // Hay demasiado por salir. La norma manda cortar.
@@ -101,7 +101,7 @@ class EventSource extends EventTarget {
   #hear(kind, a, b, c) {
     switch (kind) {
       case 'streaming': this.#origin = a; this.#state = 1; fire(this, 'open'); break;
-      case 'event': this.#last = c; fire(this, a, G.MessageEvent, { data: b, origin: this.#origin, lastEventId: c }); break;
+      case 'event': this.#last = c; fire(this, a, faro.Events.MessageEvent, { data: b, origin: this.#origin, lastEventId: c }); break;
       case 'lost':
         this.#leave();
         if (b !== null) this.#retry = b;

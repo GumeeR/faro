@@ -53,7 +53,7 @@ impl Tab {
 
     pub(super) fn arrive(&mut self, visit: Visit, outcome: Outcome) {
         self.is_traveling = false;
-        let mut answer = outcome.unwrap_or_else(|error| pages::failure(&visit.url, &error));
+        let mut answer = outcome.unwrap_or_else(|error| pages::failure(&visit.url, &error.text));
         if visit.url.scheme() == "view-source" && answer.status != 0 {
             (answer.mime, answer.url) = (Some("text/plain".to_owned()), visit.url.clone());
         }
@@ -110,11 +110,15 @@ impl Tab {
         let rest = if is_same && self.is_failed { None } else { self.nap.take().filter(|_| is_same) };
         let options = Options {
             scale: self.view.scale * self.zoom,
+            languages: self.shared.languages.clone(),
             dark: self.view.taste.is_dark,
             reduced_motion: self.view.taste.is_calm,
             smooth_scroll: self.view.taste.is_gradual,
+            is_window_full: self.view.is_whole,
+            full_screen: !self.is_interface,
             is_live: true,
             moves_alone: true,
+            reads_apart: true,
             has_sound: true,
             is_transparent: self.is_interface,
             embedder: Some(self.host.clone()),
@@ -125,8 +129,14 @@ impl Tab {
         };
         // Antes de abrirla: sus guiones ya miran la hora.
         self.opened = Instant::now();
-        self.page = Page::open(&answer, Rc::new(Online::new(self.shared.client.clone())), options);
+        self.tally = Tally::default();
+        let client = self.shared.client.counting(self.tally.clone());
+        self.page = Page::open(&answer, Rc::new(Online::new(client)), options);
         self.page.set_hidden(!self.is_seen());
+        // Lo que estuviera a pantalla completa era de la otra.
+        if std::mem::take(&mut self.is_filled) {
+            (self.report)(Report::FullScreen(false));
+        }
         // Hasta aquí se ha podido seguir moviendo la de antes.
         self.writing.turn(self.desk.turn_page());
         self.is_stale = true;

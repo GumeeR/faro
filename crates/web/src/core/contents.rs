@@ -3,7 +3,8 @@
 use faro_paint::{MediaBar, Motion};
 
 use super::*;
-use faro_layout::DatePart;
+use faro_dom::Namespace;
+use faro_layout::{DatePart, Recall, Source};
 
 /// Lo que la maquetación y el pintado preguntan a la página.
 pub(super) struct Contents<'a> {
@@ -45,6 +46,29 @@ impl Contents<'_> {
         self.choices.borrow_mut().insert(node, chosen.clone());
         chosen
     }
+
+    /// La dirección de la imagen que nombra un elemento, esté o no en la página.
+    pub(super) fn address(&self, node: NodeId) -> Option<String> {
+        let element = self.document.element(node)?;
+        if *element.namespace() == Namespace::Svg {
+            if !matches!(element.local_name().as_str(), "image" | "feImage") {
+                return None;
+            }
+            let attribute = |name| self.document.get_attribute(node, name);
+            return Some(self.base.join(attribute("href").or_else(|| attribute("xlink:href"))?).ok()?.href());
+        }
+        let is_shown = match self.document.html_name(node)? {
+            &names::IMG | &names::VIDEO => true,
+            &names::SCRIPT | &names::IFRAME => false,
+            // Cualquier otro que enseñe lo que dice su `src`, como `<input type=image>` o `<embed>`.
+            _ => self.document.attr(node, &names::SRC).is_some(),
+        };
+        is_shown.then(|| self.choice(node))?.map(|choice| choice.url)
+    }
+
+    fn picture_of(&self, node: NodeId, url: &str) -> Option<Picture> {
+        self.images.picture_of(node, url, || self.core.is_seen(node))
+    }
 }
 
 impl ContentSource for Contents<'_> {
@@ -66,6 +90,10 @@ impl ContentSource for Contents<'_> {
         self.fields.date_parts(self.document, node)
     }
 
+    fn is_typing(&self, node: NodeId) -> bool {
+        self.core.focused == Some(node)
+    }
+
     fn control_text(&self, node: NodeId) -> Option<Arc<str>> {
         self.fields.shown_text(self.document, node)
     }
@@ -76,6 +104,30 @@ impl ContentSource for Contents<'_> {
 
     fn top_layer(&self) -> &[NodeId] {
         self.top_layer
+    }
+
+    fn scroll(&self) -> Option<&ScrollOffsets> {
+        Some(&self.core.scroll)
+    }
+
+    fn recall(&self, source: Source) -> Option<&Recall> {
+        self.core.moorings.recall(source)
+    }
+
+    fn implied_anchor(&self, node: NodeId) -> Option<NodeId> {
+        self.core.moorings.opener(node)
+    }
+
+    fn placement(&self, source: Source, base: &ComputedStyle, name: &str) -> Option<ComputedStyle> {
+        let (node, pseudo) = source.styled()?;
+        let host = self.core.style_host();
+        self.core.styles.placement(self.document, &host, node, pseudo.as_ref(), base, name)
+    }
+
+    fn insisting(&self, source: Source, base: &ComputedStyle, option: ComputedStyle) -> ComputedStyle {
+        let Some((node, pseudo)) = source.styled() else { return option };
+        let host = self.core.style_host();
+        self.core.styles.insisting(self.document, &host, node, pseudo.as_ref(), base, option)
     }
 
     fn is_broken(&self, node: NodeId) -> bool {
@@ -102,7 +154,7 @@ impl PaintSource for Contents<'_> {
     }
 
     fn image(&self, url: &CssUrl) -> Option<Picture> {
-        self.images.picture(url.as_str())
+        self.images.picture(url.as_str(), || self.core.is_image_seen(url.as_str()))
     }
 
     fn content(&self, node: NodeId, _: Size) -> Option<Picture> {
@@ -122,10 +174,10 @@ impl PaintSource for Contents<'_> {
             // Mientras no se haya puesto en marcha se ve el póster, si lo tiene y ha llegado.
             let is_fresh = !media.player.shared().lock().has_played;
             let poster = self.choice(node).filter(|_| is_fresh);
-            let poster = poster.and_then(|poster| self.images.picture_of(node, &poster.url));
+            let poster = poster.and_then(|poster| self.picture_of(node, &poster.url));
             return Some(poster.unwrap_or_else(|| Picture::Film(shown)));
         }
-        self.images.picture_of(node, &self.choice(node)?.url)
+        self.picture_of(node, &self.choice(node)?.url)
     }
 
     fn caption(&self, node: NodeId) -> Option<&str> {

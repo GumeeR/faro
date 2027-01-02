@@ -1,7 +1,7 @@
 //! Funciones: las escritas en JavaScript y las escritas en Rust.
 
 use std::any::Any;
-use std::cell::RefCell;
+use std::cell::OnceCell;
 use std::rc::Rc;
 
 use crate::code::Template;
@@ -11,7 +11,7 @@ use crate::object::{Flags, Kind, NewObject, Object, Property, Slot};
 use crate::realm::{FunctionShape, Realm};
 use crate::shape::Attrs;
 use crate::vm;
-use crate::{Context, JsResult, JsString, Trace, Tracer, Value};
+use crate::{Context, Forker, JsResult, JsString, Trace, Tracer, Value};
 
 /// Función de Rust que se puede llamar desde JavaScript. Recibe el contexto, `this` y los argumentos.
 ///
@@ -44,16 +44,8 @@ pub(crate) struct Closure {
     pub(crate) template: Rc<Template>,
     pub(crate) env: Option<Env>,
     pub(crate) realm: Realm,
-    pub(crate) extra: RefCell<ClosureExtra>,
-}
-
-/// Lo que solo tienen los métodos y las clases.
-#[derive(Default)]
-pub(crate) struct ClosureExtra {
-    /// Objeto en el que está definido el método, para `super`.
-    pub(crate) home: Option<Object>,
-    /// En una clase, la función que crea los campos de cada instancia.
-    pub(crate) fields: Option<Object>,
+    /// Objeto en el que está definido el método, para `super`. Se pone una sola vez, recién creada.
+    pub(crate) home: OnceCell<Object>,
 }
 
 impl Closure {
@@ -62,49 +54,123 @@ impl Closure {
             tracer.env(env);
         }
         tracer.realm(&self.realm);
-        if let Ok(extra) = self.extra.try_borrow() {
-            extra.home.trace(tracer);
-            extra.fields.trace(tracer);
+        if let Some(home) = self.home.get() {
+            home.trace(tracer);
         }
+    }
+
+    pub(crate) fn fork(&self, forker: &mut Forker) -> Option<Closure> {
+        let realm = forker.realm(&self.realm)?;
+        let home = self.home.get().map_or_else(OnceCell::new, |home| forker.object(home).into());
+        Some(Closure {
+            template: self.template.clone(),
+            env: self.env.as_ref().map(|env| forker.env(env)),
+            realm,
+            home,
+        })
     }
 }
 
 /// Función escrita en Rust.
 pub(crate) struct NativeFunction {
     pub(crate) code: NativeCode,
-    pub(crate) name: JsString,
-    pub(crate) length: u32,
     pub(crate) realm: Realm,
 }
 
-/// Lo que ejecuta una función de Rust.
-#[derive(Clone)]
+/// Lo que ejecuta una función de Rust, y el nombre y la longitud con los que se crean sus propiedades. En las que tienen datos aparte, estos van con ellos: así
+/// cabe todo en lo que mide un objeto.
 pub(crate) enum NativeCode {
-    Plain(NativeFn),
+    Plain {
+        call: NativeFn,
+        name: JsString,
+        length: u32,
+    },
     /// Constructor de una clase del anfitrión: solo se puede usar con `new`.
-    Class(NativeFn),
+    Class {
+        call: NativeFn,
+        name: JsString,
+        length: u32,
+    },
     /// Constructor de una clase que JavaScript no puede crear.
-    Abstract,
+    Abstract {
+        name: JsString,
+    },
     /// Con datos propios.
     Stateful(Rc<dyn Callback>),
     /// La que crea `bind`.
     Bound(Rc<Bound>),
+    /// Una de las que solo sirven para llamar a otra.
+    Forward {
+        how: Forward,
+        name: JsString,
+    },
+}
+
+impl NativeCode {
+    /// Verdadero si al llamarla no hace más que llamar a otra, y la máquina virtual puede ir directamente a esa.
+    #[inline(always)]
+    pub(crate) fn is_forward(&self) -> bool {
+        matches!(self, NativeCode::Forward { .. } | NativeCode::Bound(_))
+    }
+}
+
+/// Cómo dice una función a cuál hay que llamar.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Forward {
+    /// `f.call(this, ...args)`
+    Call,
+    /// `f.apply(this, list)`
+    Apply,
+    /// `Reflect.apply(f, this, list)`
+    Reflect,
+}
+
+impl Forward {
+    fn code(self) -> NativeFn {
+        match self {
+            Forward::Call => crate::builtins::function::call,
+            Forward::Apply => crate::builtins::function::apply,
+            Forward::Reflect => crate::builtins::reflect::apply,
+        }
+    }
+
+    fn length(self) -> u32 {
+        match self {
+            Forward::Call => 1,
+            Forward::Apply => 2,
+            Forward::Reflect => 3,
+        }
+    }
+}
+
+/// El nombre y la longitud de una función con datos.
+pub(crate) struct Label {
+    pub(crate) name: JsString,
+    pub(crate) length: u32,
 }
 
 /// Función con datos: un cierre de Rust, o una función y unos valores que el recolector tiene que conocer.
 pub(crate) trait Callback {
+    fn label(&self) -> &Label;
     fn call(&self, ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult;
     fn trace(&self, tracer: &mut Tracer<'_>);
     /// Los datos, si no son lo que ha capturado un cierre.
     fn data(&self) -> Option<&dyn Any>;
+    /// La misma función para otro mundo que se está copiando de este.
+    fn fork(self: Rc<Self>, forker: &mut Forker) -> Option<Rc<dyn Callback>>;
 }
 
 struct WithData<T> {
+    label: Label,
     data: T,
     call: fn(&mut Context, &T, &Value, &[Value]) -> JsResult,
 }
 
 impl<T: Trace + 'static> Callback for WithData<T> {
+    fn label(&self) -> &Label {
+        &self.label
+    }
+
     fn call(&self, ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
         (self.call)(ctx, &self.data, this, args)
     }
@@ -116,13 +182,24 @@ impl<T: Trace + 'static> Callback for WithData<T> {
     fn data(&self) -> Option<&dyn Any> {
         Some(&self.data)
     }
+
+    /// Solo si el dato es un objeto, que son las de las promesas.
+    fn fork(self: Rc<Self>, forker: &mut Forker) -> Option<Rc<dyn Callback>> {
+        let data: Box<dyn Any> = Box::new(forker.object((&self.data as &dyn Any).downcast_ref()?));
+        let label = Label { name: self.label.name.clone(), length: self.label.length };
+        Some(Rc::new(WithData { label, data: *data.downcast::<T>().ok()?, call: self.call }))
+    }
 }
 
-struct Untraced<F>(F);
+struct Untraced<F>(Label, F);
 
-impl<F: Fn(&mut Context, &Value, &[Value]) -> JsResult> Callback for Untraced<F> {
+impl<F: Fn(&mut Context, &Value, &[Value]) -> JsResult + 'static> Callback for Untraced<F> {
+    fn label(&self) -> &Label {
+        &self.0
+    }
+
     fn call(&self, ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
-        (self.0)(ctx, this, args)
+        (self.1)(ctx, this, args)
     }
 
     fn trace(&self, _: &mut Tracer<'_>) {}
@@ -130,20 +207,41 @@ impl<F: Fn(&mut Context, &Value, &[Value]) -> JsResult> Callback for Untraced<F>
     fn data(&self) -> Option<&dyn Any> {
         None
     }
+
+    /// Sirve la misma: [no puede llevar](Context::new_closure) nada de un mundo.
+    fn fork(self: Rc<Self>, _: &mut Forker) -> Option<Rc<dyn Callback>> {
+        Some(self)
+    }
 }
 
 /// Función creada por `bind`.
 pub(crate) struct Bound {
+    pub(crate) label: Label,
     pub(crate) target: Object,
     pub(crate) this: Value,
     pub(crate) args: List<Value>,
 }
 
 impl NativeFunction {
+    /// El nombre y la longitud que tenía al crearla.
+    pub(crate) fn label(&self) -> (&JsString, u32) {
+        let label = match &self.code {
+            NativeCode::Plain { name, length, .. } | NativeCode::Class { name, length, .. } => return (name, *length),
+            NativeCode::Abstract { name } => return (name, 0),
+            NativeCode::Forward { how, name } => return (name, how.length()),
+            NativeCode::Stateful(callback) => callback.label(),
+            NativeCode::Bound(bound) => &bound.label,
+        };
+        (&label.name, label.length)
+    }
+
     pub(crate) fn trace(&self, tracer: &mut Tracer<'_>) {
         tracer.realm(&self.realm);
         match &self.code {
-            NativeCode::Plain(_) | NativeCode::Class(_) | NativeCode::Abstract => {}
+            NativeCode::Plain { .. }
+            | NativeCode::Class { .. }
+            | NativeCode::Abstract { .. }
+            | NativeCode::Forward { .. } => {}
             NativeCode::Stateful(callback) => callback.trace(tracer),
             NativeCode::Bound(bound) => {
                 bound.target.trace(tracer);
@@ -152,6 +250,41 @@ impl NativeFunction {
             }
         }
     }
+
+    pub(crate) fn fork(&self, forker: &mut Forker) -> Option<NativeFunction> {
+        let realm = forker.realm(&self.realm)?;
+        let code = match &self.code {
+            NativeCode::Plain { call, name, length } => {
+                NativeCode::Plain { call: *call, name: name.clone(), length: *length }
+            }
+            NativeCode::Class { call, name, length } => {
+                NativeCode::Class { call: *call, name: name.clone(), length: *length }
+            }
+            NativeCode::Abstract { name } => NativeCode::Abstract { name: name.clone() },
+            NativeCode::Forward { how, name } => NativeCode::Forward { how: *how, name: name.clone() },
+            NativeCode::Stateful(callback) => NativeCode::Stateful(callback.clone().fork(forker)?),
+            NativeCode::Bound(bound) => {
+                let args: Vec<_> = bound.args.iter().map(|arg| forker.value(arg)).collect();
+                NativeCode::Bound(Rc::new(Bound {
+                    label: Label { name: bound.label.name.clone(), length: bound.label.length },
+                    target: forker.object(&bound.target),
+                    this: forker.value(&bound.this),
+                    args: args.into(),
+                }))
+            }
+        };
+        Some(NativeFunction { code, realm })
+    }
+}
+
+/// Hace que un método recién puesto en `holder` sea de los que solo sirven para llamar a otra función. No sale en las trazas.
+pub(crate) fn make_forward(ctx: &Context, holder: &Object, name: &str, how: Forward) {
+    let Some(Property::Data { value: Value::Object(function), .. }) = holder.own(&ctx.heap().key_from_str(name)) else {
+        return;
+    };
+    let code = NativeCode::Forward { how, name: JsString::new(name) };
+    function.replace_kind(Kind::Native(NativeFunction { code, realm: ctx.current_realm().clone() }));
+    function.set_flag(Flags::UNTRACED);
 }
 
 /// El objeto con el que se creó una función en [`Context::new_function_with`], si es que sus datos eran un objeto.
@@ -169,7 +302,7 @@ pub(crate) fn attached_object(function: &Object) -> Option<Object> {
 pub(crate) fn call(ctx: &mut Context, function: &Object, this: &Value, args: &[Value]) -> JsResult {
     match &*function.kind() {
         Kind::Closure(closure) => vm::call_closure(ctx, function, closure, this, args),
-        Kind::Native(native) => call_native(ctx, function, &native.code, &native.realm, this, args, None),
+        Kind::Native(native) => call_rust(ctx, function, native, this, args),
         _ => Err(ctx.type_error("object is not a function")),
     }
 }
@@ -199,16 +332,17 @@ pub(crate) fn call_native(
     };
     let own_realm = home.and_then(|home| ctx.switch_realm(home));
     let result = match code {
-        NativeCode::Plain(call) => call(ctx, this, args),
-        NativeCode::Class(call) if ctx.new_target.is_some() => call(ctx, this, args),
-        NativeCode::Class(_) => {
+        NativeCode::Plain { call, .. } => call(ctx, this, args),
+        NativeCode::Forward { how, .. } => how.code()(ctx, this, args),
+        NativeCode::Class { call, .. } if ctx.new_target.is_some() => call(ctx, this, args),
+        NativeCode::Class { .. } => {
             let name = crate::describe::function_name(function);
             Err(ctx.type_error(format!(
                 "Failed to construct '{name}': Please use the 'new' operator, this DOM object constructor cannot be called as \
                  a function."
             )))
         }
-        NativeCode::Abstract => Err(ctx.type_error("Illegal constructor")),
+        NativeCode::Abstract { .. } => Err(ctx.type_error("Illegal constructor")),
         NativeCode::Stateful(callback) => callback.call(ctx, this, args),
         NativeCode::Bound(bound) => {
             let all: Vec<Value> = bound.args.iter().chain(args).cloned().collect();
@@ -222,42 +356,66 @@ pub(crate) fn call_native(
     result
 }
 
-/// Lo mismo, con una función sin datos del mundo en el que se está y sin `new`: no hay que cambiar nada.
+/// Lo mismo, sin `new`. Casi siempre es una función sencilla del mundo en el que se está, y entonces no hay que cambiar nada.
 #[inline]
-pub(crate) fn call_own_native(
+pub(crate) fn call_rust(
     ctx: &mut Context,
     function: &Object,
-    code: NativeFn,
+    native: &NativeFunction,
     this: &Value,
     args: &[Value],
+) -> JsResult {
+    let is_here = match this {
+        _ if !native.realm.ptr_eq(ctx.current_realm()) => false,
+        Value::Object(receiver) if function.has_flag(Flags::UNTRACED) => ctx.home_of(receiver).is_none(),
+        _ => true,
+    };
+    match &native.code {
+        NativeCode::Plain { call, .. } if is_here => call_here(ctx, function, this, |ctx| call(ctx, this, args)),
+        NativeCode::Stateful(callback) if is_here => {
+            call_here(ctx, function, this, |ctx| callback.call(ctx, this, args))
+        }
+        code => call_native(ctx, function, code, &native.realm, this, args, None),
+    }
+}
+
+/// Apila su marco y la ejecuta.
+#[inline(always)]
+pub(crate) fn call_here(
+    ctx: &mut Context,
+    function: &Object,
+    this: &Value,
+    body: impl FnOnce(&mut Context) -> JsResult,
 ) -> JsResult {
     ctx.check_native_stack()?;
     ctx.tick()?;
     ctx.enter_native(function, this, false);
     let old_target = ctx.new_target.take();
-    let result = code(ctx, this, args);
-    ctx.new_target = old_target;
+    let result = body(ctx);
+    if old_target.is_some() || ctx.new_target.is_some() {
+        ctx.new_target = old_target;
+    }
     ctx.leave_frame();
     result
 }
 
 /// `[[Construct]]` de las funciones, desde Rust.
 pub(crate) fn construct(ctx: &mut Context, function: &Object, args: &[Value], new_target: &Object) -> JsResult<Object> {
-    let native = match &*function.kind() {
-        Kind::Closure(_) => None,
-        Kind::Native(native) => Some((native.code.clone(), native.realm.clone())),
-        _ => return Err(ctx.type_error("object is not a constructor")),
-    };
-    let result = match native {
-        None => return vm::construct_closure(ctx, function, args, new_target),
-        Some((NativeCode::Bound(bound), _)) => {
+    let kind = function.kind();
+    let result = match &*kind {
+        Kind::Closure(_) => {
+            drop(kind);
+            return vm::construct_closure(ctx, function, args, new_target);
+        }
+        Kind::Native(NativeFunction { code: NativeCode::Bound(bound), .. }) => {
             let all: Vec<Value> = bound.args.iter().chain(args).cloned().collect();
             let new_target = if new_target == function { &bound.target } else { new_target };
             return bound.target.construct_with(ctx, &all, new_target);
         }
-        Some((code, realm)) => {
-            call_native(ctx, function, &code, &realm, &Value::Undefined, args, Some(new_target.clone()))?
+        Kind::Native(NativeFunction { code, realm }) => {
+            call_native(ctx, function, code, realm, &Value::Undefined, args, Some(new_target.clone()))?
         }
+        _ => return Err(ctx.type_error("object is not a constructor")),
     };
     match result {
         Value::Object(object) => Ok(object),
@@ -275,7 +433,10 @@ pub(crate) fn materialize(function: &Object) {
             let prototype = template.has_prototype().then(|| (closure.realm.clone(), template.clone()));
             (template.length, template.name.clone(), prototype)
         }
-        Kind::Native(native) => (native.length, native.name.clone(), None),
+        Kind::Native(native) => {
+            let (name, length) = native.label();
+            (length, name.clone(), None)
+        }
         _ => return,
     };
     let mut slots = vec![Slot::Data(Value::from(length)), Slot::Data(Value::String(name))];
@@ -291,6 +452,8 @@ pub(crate) fn materialize(function: &Object) {
         if !template.is_generator {
             object.put_own(&realm.names().constructor, Property::data(function, Attrs::HIDDEN));
         }
+        // Con solo eso son todos iguales, y la mayoría se queda así.
+        object.mark_prototype();
         slots.push(Slot::Data(Value::Object(object)));
     }
     let mut props = function.props().borrow_mut();
@@ -329,13 +492,12 @@ pub(crate) fn new_closure(ctx: &mut Context, template: &Rc<Template>, env: Optio
     let mut new = NewObject::ordinary(realm.function_shape(proto, shape), Some(proto.clone()));
     new.slots = Vec::new();
     new.flags = flags;
-    new.kind =
-        Kind::Closure(Closure { template: template.clone(), env, realm: realm.clone(), extra: RefCell::default() });
+    new.kind = Kind::Closure(Closure { template: template.clone(), env, realm: realm.clone(), home: OnceCell::new() });
     new.alloc(ctx.heap())
 }
 
 /// Crea una función de Rust en un mundo que puede estar aún a medio construir.
-pub(crate) fn new_native(realm: &Realm, name: JsString, length: u32, code: NativeCode, is_constructor: bool) -> Object {
+pub(crate) fn new_native(realm: &Realm, code: NativeCode, is_constructor: bool) -> Object {
     let proto = &realm.intrinsics().function_prototype;
     let mut new = NewObject::ordinary(realm.function_shape(proto, FunctionShape::Method), Some(proto.clone()));
     new.slots = Vec::new();
@@ -343,7 +505,7 @@ pub(crate) fn new_native(realm: &Realm, name: JsString, length: u32, code: Nativ
     if is_constructor {
         new.flags = new.flags.with(Flags::CONSTRUCTOR);
     }
-    new.kind = Kind::Native(NativeFunction { code, name, length, realm: realm.clone() });
+    new.kind = Kind::Native(NativeFunction { code, realm: realm.clone() });
     new.alloc(proto.heap())
 }
 
@@ -361,19 +523,13 @@ impl Context {
     /// assert_eq!(ctx.eval("double(21)").unwrap().as_number(), Some(42.0));
     /// ```
     pub fn new_function(&mut self, name: &str, length: u32, call: NativeFn) -> Object {
-        self.native_function(JsString::new(name), length, NativeCode::Plain(call), false)
+        self.native_function(NativeCode::Plain { call, name: JsString::new(name), length }, false)
     }
 
     /// Crea una función de Rust en el mundo actual. En las trazas solo salen las de la biblioteca del lenguaje: las del
     /// anfitrión no se ven, igual que en un navegador no se ve `querySelector`.
-    pub(crate) fn native_function(
-        &self,
-        name: JsString,
-        length: u32,
-        code: NativeCode,
-        is_constructor: bool,
-    ) -> Object {
-        let function = new_native(self.current_realm(), name, length, code, is_constructor);
+    pub(crate) fn native_function(&self, code: NativeCode, is_constructor: bool) -> Object {
+        let function = new_native(self.current_realm(), code, is_constructor);
         if !self.is_installing {
             function.set_flag(Flags::UNTRACED);
         }
@@ -382,15 +538,16 @@ impl Context {
 
     /// Crea una función a partir de un cierre de Rust.
     ///
-    /// El recolector no ve lo que captura el cierre: si guarda un [`Value`], lo mantiene vivo siempre. Cuando eso pueda
-    /// formar un ciclo hay que usar [`new_function_with`](Context::new_function_with).
+    /// El recolector no ve lo que captura el cierre: si guarda un [`Value`], lo mantiene vivo siempre, y las [copias](Context::fork_realm) de este mundo lo
+    /// compartirían. Cuando eso importe o pueda formar un ciclo hay que usar [`new_function_with`](Context::new_function_with).
     pub fn new_closure(
         &mut self,
         name: &str,
         length: u32,
         call: impl Fn(&mut Context, &Value, &[Value]) -> JsResult + 'static,
     ) -> Object {
-        self.native_function(JsString::new(name), length, NativeCode::Stateful(Rc::new(Untraced(call))), false)
+        let label = Label { name: JsString::new(name), length };
+        self.native_function(NativeCode::Stateful(Rc::new(Untraced(label, call))), false)
     }
 
     /// Crea una función de Rust con datos propios que el recolector puede recorrer.
@@ -401,7 +558,8 @@ impl Context {
         data: T,
         call: fn(&mut Context, &T, &Value, &[Value]) -> JsResult,
     ) -> Object {
-        self.native_function(JsString::new(name), length, NativeCode::Stateful(Rc::new(WithData { data, call })), false)
+        let label = Label { name: JsString::new(name), length };
+        self.native_function(NativeCode::Stateful(Rc::new(WithData { label, data, call })), false)
     }
 
     /// Lo mismo, si la función es de la biblioteca del lenguaje y V8 la enseña en las trazas.
@@ -412,8 +570,8 @@ impl Context {
         data: T,
         call: fn(&mut Context, &T, &Value, &[Value]) -> JsResult,
     ) -> Object {
-        let code = NativeCode::Stateful(Rc::new(WithData { data, call }));
-        new_native(self.current_realm(), JsString::new(name), length, code, false)
+        let label = Label { name: JsString::new(name), length };
+        new_native(self.current_realm(), NativeCode::Stateful(Rc::new(WithData { label, data, call })), false)
     }
 
     /// `new.target` de la función de Rust que se está ejecutando: `None` si se ha llamado sin `new`.

@@ -151,10 +151,7 @@ fn html(document: &Document, node: NodeId, e: &Element, out: &mut Hints<'_>) {
         }
         _ => {}
     }
-    if let Some(editable) = e.attr(&names::CONTENTEDITABLE)
-        && !editable.eq_ignore_ascii_case("false")
-        && !editable.eq_ignore_ascii_case("inherit")
-    {
+    if e.attr(&names::CONTENTEDITABLE).and_then(faro_css::editing) == Some(true) {
         out.set("overflow-wrap", "break-word");
     }
 }

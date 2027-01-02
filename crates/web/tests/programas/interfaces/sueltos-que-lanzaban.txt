@@ -1,0 +1,36 @@
+— orientation
+function undefined
+Promise
+NotSupportedError
+Promise
+TypeError
+Promise
+TypeError
+— controlsList
+DOMTokenList true 0 nofullscreen
+nodownload true true true true true false
+a b 2 true
+— fotogramas
+0 0 false
+— areas, labels, dirName
+HTMLCollection HTMLCollection [<area>, <area>] 2 true
+NodeList 1 1 M
+""
+x x
+— blocking
+DOMTokenList true 0 false
+render true render
+DOMTokenList true 0 false
+render true render
+DOMTokenList true 0 false
+render true render
+— File
+Date 86400000 true
+— constantes
+[[2, 2], [6, 6], [16, 16], [1, 1], [25, 25], [17, 17]]
+[0, 1, 2, 255] 0
+— domLoading
+number true true true true
+— localStorage
+true 0 [] true false
+1 true ["a"] 0 true

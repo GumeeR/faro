@@ -80,12 +80,15 @@ pub(crate) fn prepare(tree: &mut LayoutTree, document: &Document, range: Range<u
                 rows: cell.rows as u32,
                 columns: cell.columns as u32,
             });
-            if b.style.align_content().keyword == AlignKeyword::Normal {
+            let align = *b.style.align_content();
+            if align.keyword == AlignKeyword::Normal {
                 b.content_edge = match b.style.vertical_align() {
                     VerticalAlign::Keyword(VerticalAlignKeyword::Middle) => Edge::Center,
                     VerticalAlign::Keyword(VerticalAlignKeyword::Bottom) => Edge::End,
                     _ => Edge::Start,
                 };
+            } else {
+                (b.content_edge, b.content_spills) = align::content_edge(align);
             }
         }
         let spacing = if collapses {

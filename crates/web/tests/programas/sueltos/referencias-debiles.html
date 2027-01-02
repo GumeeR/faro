@@ -1,0 +1,73 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const crear = () => {
+  const mapa = new WeakMap(), conjunto = new WeakSet();
+  const a = document.createElement('div');
+  a.innerHTML = '<p><b>hondo</b></p><i></i>';
+  const [p, i, b] = [a.firstChild, a.lastChild, a.firstChild.firstChild];
+  mapa.set(a, 'a').set(b, { de: 'b' }).set(i, 'i');
+  conjunto.add(b).add(i);
+  return { mapa, conjunto, i, ref: new WeakRef(b) };
+};
+
+prueba('WeakMap, WeakSet y WeakRef', async () => {
+  const { mapa, conjunto, i, ref } = crear();
+  await pausa();
+  const a = i.parentNode, b = a.firstChild.firstChild;
+  log(mapa.get(a), mapa.get(b), mapa.get(i));
+  log(conjunto.has(b), conjunto.has(i), conjunto.has(a), ref.deref() === b, ref.deref()?.textContent);
+});
+
+prueba('símbolos como propiedad', async () => {
+  const clave = Symbol('clave');
+  const hijo = (() => {
+    const p = document.createElement('div'), h = p.appendChild(document.createElement('i'));
+    p[clave] = { de: 'padre' };
+    p[Symbol.for('faro.prueba')] = 2;
+    h.appendChild(document.createTextNode(''))[clave] = 'texto';
+    return h;
+  })();
+  await pausa();
+  log(hijo.parentNode[clave], hijo.parentNode[Symbol.for('faro.prueba')], hijo.firstChild[clave]);
+  log(Object.getOwnPropertySymbols(hijo.parentNode));
+});
+
+prueba('propiedades definidas y prototipo cambiado', async () => {
+  const hijo = (() => {
+    const p = document.createElement('div');
+    Object.defineProperty(p, 'oculta', { value: 5 });
+    Object.defineProperty(p, 'calculada', { get() { return this.localName + this.oculta; }, enumerable: true });
+    Object.setPrototypeOf(p, Object.create(HTMLDivElement.prototype, { saludo: { value: 'hola' } }));
+    return p.appendChild(document.createElement('i'));
+  })();
+  await pausa();
+  const p = hijo.parentNode;
+  log(p.oculta, p.calculada, p.saludo, Object.keys(p));
+});
+
+prueba('objeto congelado o sellado', async () => {
+  const hijo = (() => {
+    const p = document.createElement('div');
+    p.fija = 1;
+    Object.preventExtensions(p);
+    return p.appendChild(document.createElement('i'));
+  })();
+  await pausa();
+  log(hijo.parentNode.fija, Object.isExtensible(hijo.parentNode));
+});
+
+prueba('un nodo como clave que guarda otro nodo', async () => {
+  const [mapa, clave] = (() => {
+    const mapa = new WeakMap(), k = document.createElement('div'), h = k.appendChild(document.createElement('i'));
+    const v = document.createElement('section');
+    v.nombre = 'valor';
+    mapa.set(k, v.appendChild(document.createElement('u')));
+    return [mapa, h];
+  })();
+  await pausa();
+  log(mapa.get(clave.parentNode).parentNode.nombre);
+});
+</script>

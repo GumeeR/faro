@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>El suceso que avisa de que han cambiado las cookies</title><script src="../registro.js"></script>
+<script>
+// Las librerías de consentimiento leen estos `get` nada más empezar, y sin ellos no arrancan.
+for (const k of ['changed', 'deleted']) {
+  const d = Object.getOwnPropertyDescriptor(CookieChangeEvent.prototype, k);
+  log(k, typeof d.get, d.set, d.enumerable, d.configurable);
+  try { d.get.call(new Event('x')); } catch (e) { log(e.name, e.message); }
+}
+const e = new CookieChangeEvent('change', { changed: [{ name: 'a', value: '1' }], bubbles: true });
+log(e.type, e.bubbles, e.changed.length, e.changed[0].name, e.changed[0].value, Array.isArray(e.changed), Object.isFrozen(e.changed), e.changed === e.changed);
+log(e.deleted.length, Object.isFrozen(e.deleted), String(e));
+log(Object.getPrototypeOf(CookieChangeEvent) === Event, 'onchange' in cookieStore);
+</script>

@@ -7,6 +7,7 @@ use faro_css::ComputedStyle;
 use faro_css::properties::Change;
 use faro_dom::NodeId;
 
+use crate::anchored::Anchored;
 use crate::engine::Memo;
 use crate::overflow;
 use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, Line, LineItem, Source};
@@ -110,6 +111,7 @@ impl LayoutTree {
         }
         self.adrift.retain(|(id, _)| !old.contains(&id.index()));
         self.pegged.retain(|id| !old.contains(&id.index()));
+        self.anchored.retain(|own| !old.contains(&own.id().index()));
         self.stale.retain(|id| !old.contains(&id.index()));
         if grown != to {
             let renumber = |id: &mut BoxId| {
@@ -122,6 +124,7 @@ impl LayoutTree {
                 renumber(container);
             });
             self.pegged.iter_mut().chain(&mut self.stale).for_each(renumber);
+            self.anchored.iter_mut().for_each(|own| own.renumber(renumber));
             // Las de un nodo con varias cajas se cambian de una vez, al llegar a la primera.
             let mut seen = HashSet::default();
             for i in old.end..self.boxes.len() {
@@ -179,6 +182,11 @@ impl LayoutTree {
         if (&self.adrift, &self.pegged) != (&other.adrift, &other.pegged) {
             out.push(format!("sueltas: {:?} {:?}\n  {:?} {:?}", self.adrift, self.pegged, other.adrift, other.pegged));
         }
+        let held = |tree: &LayoutTree| tree.anchored().iter().map(Anchored::describe).collect::<Vec<_>>();
+        let (first, second) = (held(self), held(other));
+        if first != second {
+            out.push(format!("ancladas:\n  {}\n  {}", first.join("\n  "), second.join("\n  ")));
+        }
         for (i, b) in other.boxes.iter().enumerate() {
             if let Some(node) = own_node(b)
                 && self.boxes_of(node) != other.boxes_of(node)
@@ -230,7 +238,8 @@ impl LayoutBox {
         out.overflow = self.overflow;
         out.shrinks = self.shrinks;
         out.auto_size = self.auto_size;
-        out.content_edge = self.content_edge;
+        (out.content_edge, out.content_spills) = (self.content_edge, self.content_spills);
+        out.field = self.field;
         out.content_indent = self.content_indent;
         out
     }
@@ -244,6 +253,7 @@ impl LayoutBox {
         self.enclosing = old.enclosing;
         self.is_collapsed = old.is_collapsed;
         self.pushed = old.pushed;
+        self.trimmed = old.trimmed;
         self.offset = old.offset;
         self.carried = old.carried;
         self.resting = old.resting.clone();
@@ -263,7 +273,9 @@ impl LayoutBox {
             b.overflow,
             b.shrinks,
             b.auto_size,
-            b.content_edge,
+            (b.content_edge, b.content_spills),
+            b.field,
+            b.trimmed,
             b.content_indent,
             b.collapsed_border,
         );

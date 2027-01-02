@@ -20,6 +20,12 @@ pub(super) struct State {
     pub(super) direction: &'static str,
     pub(super) letter_spacing: (f32, Rc<str>),
     pub(super) word_spacing: (f32, Rc<str>),
+    pub(super) kerning: &'static str,
+    /// `fontStretch` y `fontVariantCaps`: al poner `font` toman lo que diga.
+    pub(super) stretch: &'static str,
+    pub(super) caps: &'static str,
+    pub(super) rendering: &'static str,
+    pub(super) lang: Rc<str>,
     pub(super) filters: Vec<Filter>,
     pub(super) filter: Rc<str>,
     pub(super) is_smooth: bool,
@@ -45,6 +51,11 @@ impl Default for State {
             direction: "inherit",
             letter_spacing: (0.0, "0px".into()),
             word_spacing: (0.0, "0px".into()),
+            kerning: "auto",
+            stretch: "normal",
+            caps: "normal",
+            rendering: "auto",
+            lang: "inherit".into(),
             filters: Vec::new(),
             filter: "none".into(),
             is_smooth: true,
@@ -75,9 +86,22 @@ impl State {
     }
 }
 
+/// Si lo que se dibuja en un contexto hay que llevarlo a otro sitio.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Link {
+    None,
+    Idle,
+    /// Se mandará al acabar lo que se está ejecutando.
+    Due,
+}
+
 /// El contexto de un lienzo.
 pub(super) struct Context2D {
-    pub(super) node: NodeId,
+    pub(super) element: Held,
+    /// Lo que da `canvas`: el elemento, o el `OffscreenCanvas` que lo lleva dentro.
+    pub(super) owner: Object,
+    /// Lo que se dibuje hay que mandárselo al lienzo de una página, y si ya está pedido.
+    pub(super) link: Cell<Link>,
     pub(super) sheet: Rc<RefCell<Sheet>>,
     pub(super) epoch: Cell<u32>,
     pub(super) state: RefCell<State>,
@@ -87,6 +111,8 @@ pub(super) struct Context2D {
 
 impl Trace for Context2D {
     fn trace(&self, tracer: &mut Tracer<'_>) {
+        self.element.trace(tracer);
+        self.owner.trace(tracer);
         for state in self.saved.borrow().iter().chain([&*self.state.borrow()]) {
             for ink in [&state.fill, &state.stroke] {
                 if let Some(object) = ink.object() {
@@ -139,7 +165,7 @@ impl Context2D {
     }
 
     /// Dibuja con el recorte, la transparencia, la mezcla, la sombra y los filtros del estado.
-    pub(super) fn draw(&self, world: &World, work: impl Fn(&mut Canvas<'_>, &State)) {
+    pub(super) fn draw(&self, ctx: &mut Context, work: impl Fn(&mut Canvas<'_>, &State)) {
         self.fresh();
         let state = self.state.borrow();
         if state.transform.invert().is_none() {
@@ -173,7 +199,22 @@ impl Context2D {
             }
             pass(state.filters.clone());
         }
-        world.core.borrow_mut().canvas_changed(self.node);
+        self.changed(ctx);
+    }
+
+    /// Se ha dibujado algo.
+    pub(super) fn changed(&self, ctx: &mut Context) {
+        let world = world(ctx);
+        match self.element.node_in(&world) {
+            Some(node) => world.core.borrow_mut().canvas_changed(node),
+            // Está en otro documento, o lo estaba.
+            None => self.element.with(ctx, |ctx, node| super::world(ctx).core.borrow_mut().canvas_changed(node)),
+        }
+        if self.link.get() == Link::Idle {
+            self.link.set(Link::Due);
+            let owner = self.owner.clone();
+            world.queue(move |ctx| super::world(ctx).hook(ctx, "canvasDrawn", &[owner.into()]).map(drop));
+        }
     }
 
     /// Hace algo con el trazado actual, o con el de un `Path2D`, en las coordenadas de ahora.
@@ -188,8 +229,9 @@ impl Context2D {
     }
 
     /// El estilo del que cuelga lo que se le ponga en `font`: el del lienzo, si se ve.
-    pub(super) fn style(&self, core: &mut Core) -> Arc<ComputedStyle> {
-        core.style_of(self.node).unwrap_or_else(|| Arc::new(ComputedStyle::initial().clone()))
+    pub(super) fn style(&self, world: &World, core: &mut Core) -> Arc<ComputedStyle> {
+        let style = self.element.node_in(world).and_then(|node| core.style_of(node));
+        style.unwrap_or_else(|| Arc::new(ComputedStyle::initial().clone()))
     }
 
     pub(super) fn font(&self, core: &mut Core) -> CanvasFont {

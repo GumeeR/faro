@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Lo que dicen los observadores mientras se desplaza</title><script src="../registro.js"></script>
+<style>body{margin:0}.f{height:37.5px;width:120px}iframe{border:0;display:block}</style><body><div id=sitio></div><script>
+const paso = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok))));
+const filas = (n, mas = '') => Array.from({ length: n }, (_, i) => `<div class=f id=f${i} ${mas}></div>`).join('');
+const pon = (html) => { scrollTo(0, 0); sitio.innerHTML = html; return [...sitio.querySelectorAll('.f')]; };
+const r = (b) => b ? [b.x, b.y, b.width, b.height].map((n) => +n.toFixed(2)).join(',') : 'nada';
+/** Lo que avisan, juntado por pasos. Con `medidas`, también dónde. */
+const mira = (cuales, o, { w = window, medidas = false } = {}) => {
+  const dicho = [], io = new w.IntersectionObserver((l) => l.forEach((e) => dicho.push(`${e.target.id}${e.isIntersecting ? '+' : '-'}${e.intersectionRatio.toFixed(2)}${medidas ? ` ${r(e.boundingClientRect)}/${r(e.intersectionRect)}` : ''}`)), o);
+  cuales.forEach((e) => io.observe(e));
+  return { io, async tras(nombre, f) { await f?.(); await paso(); log(nombre + ':', dicho.splice(0).join(' ') || 'nada'); } };
+};
+prueba('la página', async () => {
+  const todo = pon(filas(60)), m = mira(todo), u = mira(todo.slice(14, 20), { threshold: [0, 0.3, 0.5, 1] }), g = mira(todo, { rootMargin: '-40% 0px -50% 0px' });
+  await m.tras('al empezar'); await u.tras('umbrales'); await g.tras('franja');
+  for (const y of [10, 60, 61, 400, 402, 90, 0]) { await m.tras('a ' + y, () => scrollTo(0, y)); await u.tras('  umbrales'); await g.tras('  franja'); }
+  await m.tras('justo en el borde', () => scrollTo(0, 75)); await m.tras('un píxel antes', () => scrollTo(0, 74)); await m.tras('quieta');
+});
+prueba('dentro de otra caja', async () => {
+  const todo = pon(`<div style="height:100px"></div><div id=fuera style="height:200px;overflow:auto;border:3px solid"><div style="height:60px"></div><div id=dentro style="height:100px;width:100px;overflow:auto">${filas(20)}</div><div style="height:900px"></div></div><div style="height:2000px"></div>`);
+  const [fuera, dentro] = [sitio.querySelector('#fuera'), sitio.querySelector('#dentro')], a = mira(todo, {}, { medidas: true }), b = mira(todo, { root: dentro, rootMargin: '20px' }), c = mira(todo, { root: fuera, threshold: [0, 1] });
+  const di = async (n, f) => { await a.tras(n, f); await b.tras('  desde dentro'); await c.tras('  desde fuera'); };
+  await di('al empezar'); await di('la de dentro', () => { dentro.scrollTop = 90; }); await di('la de fuera', () => { fuera.scrollTop = 120; }); await di('la página', () => scrollTo(0, 150));
+  await di('las tres', () => { dentro.scrollTop = 30; fuera.scrollTop = 40; scrollTo(0, 20); }); await di('de lado', () => { dentro.scrollLeft = 15; });
+});
+prueba('lo que no va con la barra', async () => {
+  const quieto = (estilo, n) => `<div style="${estilo}"><div class=f id=f${n}></div></div>`;
+  const todo = pon(`<div style="height:300px"></div>${quieto('position:sticky;top:10px', 1)}<div style="height:300px"></div>${quieto('position:fixed;top:500px;left:200px', 2)}${quieto('position:absolute;top:900px;left:200px', 3)}<div style="height:3000px"></div>`);
+  const m = mira(todo, { rootMargin: '-200px 0px 0px 0px', threshold: [0, 1] }, { medidas: true });
+  await m.tras('al empezar'); for (const y of [50, 150, 320, 700, 900, 100]) await m.tras('a ' + y, () => scrollTo(0, y));
+});
+prueba('girado, estirado y movido', async () => {
+  const caja = (id, estilo) => `<div id=${id} style="height:80px;width:140px;overflow:auto;margin-bottom:30px;${estilo}">${Array.from({ length: 6 }, (_, i) => `<div class=f id=${id}${i}></div>`).join('')}</div>`;
+  const todo = pon(caja('a', 'transform:scale(2);transform-origin:0 0') + caja('b', 'transform:translate(10px,90px)') + caja('c', 'transform:rotate(90deg)') + `<div style="transform:scale(.5)">${caja('d', '')}</div>` + caja('e', 'perspective:200px'));
+  const e0 = sitio.querySelector('#e0'); e0.style.transform = 'translateZ(-50px)';
+  const m = mira(todo, { threshold: [0, 0.5] }); await m.tras('al empezar');
+  for (const y of [20, 60, 100]) for (const id of 'abcde') await m.tras(`${id} a ${y}`, () => { sitio.querySelector('#' + id).scrollTop = y; });
+});
+prueba('en columnas', async () => {
+  const todo = pon(`<div id=caja style="position:relative;columns:2;column-gap:10px;column-fill:auto;height:100px;width:250px;overflow:auto"><div style="position:absolute;top:0;width:1px;height:400px"></div>${filas(8, 'style="break-inside:avoid"')}</div><div style="height:2000px"></div>`), caja = sitio.querySelector('#caja');
+  const m = mira(todo, {}), sitios = (n) => log(n + ':', todo.slice(0, 7).map((e) => r(e.getBoundingClientRect())).join(' ')); await m.tras('al empezar'); sitios('dónde');
+  for (const y of [10, 30, 90]) { await m.tras('a ' + y, () => { caja.scrollTop = y; }); sitios('  dónde'); }
+  await m.tras('de lado', () => { caja.scrollTo(200, 0); }); sitios('  dónde'); await m.tras('la página', () => scrollTo(0, 60)); sitios('  dónde');
+});
+prueba('lo que cambia sin desplazar', async () => {
+  const todo = pon(`<div id=caja style="height:150px;overflow:hidden"><div id=va>${filas(8)}</div></div><div style="height:2000px"></div>`), caja = sitio.querySelector('#caja'), va = sitio.querySelector('#va');
+  const m = mira(todo, {}); await m.tras('al empezar');
+  await m.tras('un color', () => { va.style.color = 'red'; }); await m.tras('transform', () => { va.style.transform = 'translateY(-100px)'; }); await m.tras('sin él', () => { va.style.transform = ''; });
+  await m.tras('clip-path', () => { caja.style.clipPath = 'inset(60px 0 0 0)'; }); await m.tras('otro', () => { caja.style.clipPath = 'inset(0 0 60px 0)'; }); await m.tras('ninguno', () => { caja.style.clipPath = ''; });
+  await m.tras('más alta', () => { caja.style.height = '200px'; }); await m.tras('un hijo menos', () => { todo[0].remove(); }); await m.tras('otra vez', () => { va.prepend(todo[0]); });
+  await m.tras('sin dibujar', () => { va.style.display = 'none'; }); await m.tras('dibujada', () => { va.style.display = ''; }); await m.tras('visible', () => { caja.style.overflow = 'visible'; });
+  await m.tras('a otro sitio', () => { sitio.append(todo[1]); }); await m.tras('hasta abajo', () => scrollTo(0, 1e6));
+});
+prueba('dejar de mirar', async () => {
+  const todo = pon(filas(40)), m = mira(todo); await m.tras('al empezar');
+  await m.tras('sin uno de cada dos', () => { todo.forEach((e, i) => i % 2 && m.io.unobserve(e)); scrollTo(0, 300); }); await m.tras('otra vez', () => { todo.slice(0, 6).forEach((e) => m.io.observe(e)); });
+  await m.tras('ninguno', () => { m.io.disconnect(); scrollTo(0, 0); }); await m.tras('uno', () => m.io.observe(todo[3])); await m.tras('el mismo', () => m.io.observe(todo[3]));
+  const veces = [], uno = new IntersectionObserver((l, yo) => { for (const e of l) { veces.push(e.target.id + e.isIntersecting); if (e.isIntersecting) yo.unobserve(e.target); } }); todo.forEach((e) => uno.observe(e));
+  for (const y of [0, 200, 0, 500, 2000]) { scrollTo(0, y); await paso(); } log('una vez cada uno:', veces.join(' ')); log('pendientes:', uno.takeRecords().length);
+});
+prueba('en un marco', async () => {
+  pon('<div style="height:400px"></div><iframe style="width:150px;height:150px"></iframe><div style="height:2000px"></div>');
+  const m = sitio.querySelector('iframe'); await new Promise((ok) => { m.onload = ok; m.srcdoc = `<style>body{margin:0}.f{height:37.5px;width:120px}</style>${filas(10)}`; });
+  const w = m.contentWindow, todo = [...w.document.querySelectorAll('.f')], a = mira(todo, { threshold: [0, 1] }, { w }), b = mira(todo, { root: w.document }, { w });
+  const di = async (n, f) => { await a.tras(n, f); await b.tras('  desde su documento'); };
+  await di('al empezar'); await di('la página', () => scrollTo(0, 460)); await di('el marco', () => w.scrollTo(0, 50)); await di('los dos', () => { scrollTo(0, 0); w.scrollTo(0, 120); }); await di('fuera', () => scrollTo(0, 1500));
+});
+</script>

@@ -8,6 +8,7 @@ use faro_dom::{Document, DomError, NodeId, NodeKind, Recording};
 use faro_js::{Context, Object};
 
 use super::mutation::settle;
+use super::named::{FormNames, forms_changed};
 use super::target::{Kind, Target};
 use super::world::world;
 
@@ -35,18 +36,33 @@ pub(super) fn bring(ctx: &mut Context, object: &Object) -> Option<NodeId> {
     let pairs = {
         let from = old.core.borrow();
         let mut to = new.core.borrow_mut();
-        transplant(&from.document, &mut to.document, node)
+        let pairs = transplant(&from.document, &mut to.document, node);
+        for (before, after) in &pairs {
+            to.take_canvas(&from, *before, *after);
+        }
+        pairs
     };
     for (before, after) in &pairs {
+        old.note_moved(*before, || {
+            let known = old.known_object(*before);
+            known.unwrap_or_else(|| new.object(ctx, *after))
+        });
         let Some(object) = old.forget_object(*before) else { continue };
         let Some(target) = object.data::<Target>() else { continue };
         target.kind.set(Kind::Node(*after));
+        target.abode.replace(Some(ctx.global()));
         object.set_home(&here);
+        if target.is_form() {
+            target.set_form(FormNames::new(&new));
+            object.names_changed();
+        }
         new.adopt_object(*after, object);
         if target.is_on_wheel.get() {
             new.watch_wheel(&target);
         }
     }
+    // Sus campos se han ido sin que lo cuente nadie.
+    forms_changed(&old);
     pairs.first().map(|(_, after)| *after)
 }
 

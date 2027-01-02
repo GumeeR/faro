@@ -448,12 +448,14 @@ impl Context {
         if !bare.is_empty() && peek(receiver, &self.heap().key_from_str(bare)).is_some_and(|p| holds(&p)) {
             return Some(bare.to_owned());
         }
+        // Como en V8, una función de acceso que no lleva el nombre de su propiedad no dice cuál es.
+        let calls = |property: &Property| matches!(property, Property::Data { .. }) && holds(property);
         let mut found: Option<PropertyKey> = None;
         let mut current = Some(receiver.clone());
         while let Some(object) = current {
             for key in object.stored_keys() {
                 // De los elementos de un array no se dice en qué lugar están.
-                if matches!(key, PropertyKey::String(_)) && object.own(&key).is_some_and(|property| holds(&property)) {
+                if matches!(key, PropertyKey::String(_)) && object.own(&key).is_some_and(|property| calls(&property)) {
                     // Con dos nombres no se sabe cuál se ha usado.
                     if found.is_some() {
                         return None;

@@ -9,9 +9,7 @@ use faro_intl::{
 };
 
 use super::Kind;
-
-/// El idioma del navegador: el mismo que da `navigator.language`.
-pub(crate) const LANGUAGE: &str = "es-ES";
+use crate::languages::Languages;
 
 /// Una parte que se puede cambiar por separado.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -201,12 +199,19 @@ impl Pattern {
 
 /// Los que ya se han usado: prepararlos cuesta más que usarlos.
 #[derive(Default, Debug)]
-pub(crate) struct Patterns(RefCell<HashMap<(Kind, bool, bool), Rc<Pattern>>>);
+pub(crate) struct Patterns {
+    languages: Languages,
+    known: RefCell<HashMap<(Kind, bool, bool), Rc<Pattern>>>,
+}
 
 impl Patterns {
+    pub fn new(languages: Languages) -> Patterns {
+        Patterns { languages, known: RefCell::default() }
+    }
+
     pub fn get(&self, kind: Kind, has_seconds: bool, has_millis: bool) -> Rc<Pattern> {
-        let mut known = self.0.borrow_mut();
-        let new = || Rc::new(Pattern::new(LANGUAGE, kind, has_seconds, has_millis));
+        let mut known = self.known.borrow_mut();
+        let new = || Rc::new(Pattern::new(self.languages.first(), kind, has_seconds, has_millis));
         known.entry((kind, has_seconds, has_millis)).or_insert_with(new).clone()
     }
 }

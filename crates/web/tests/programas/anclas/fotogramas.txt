@@ -1,0 +1,102 @@
+— sigue a su ancla
+position-area: right: 90,55 20x30 → 90,35 20x30
+  más: 90,35 20x30 → 90,10 20x30
+  vuelve: 90,10 20x30 → 90,55 20x30
+left: anchor(right); top: anchor(top): 90,60 20x30 → 90,40 20x30
+  más: 90,40 20x30 → 90,15 20x30
+  vuelve: 90,15 20x30 → 90,60 20x30
+position-anchor: none; left: anchor(--a right); top: anchor(--a top): 90,60 20x30 → 90,60 20x30
+  más: 90,60 20x30 → 90,60 20x30
+  vuelve: 90,60 20x30 → 90,60 20x30
+place-self: anchor-center: 60,55 20x30 → 60,35 20x30
+  más: 60,35 20x30 → 60,10 20x30
+  vuelve: 60,10 20x30 → 60,55 20x30
+left: anchor(right); top: 5px: 90,5 20x30 → 90,5 20x30
+  más: 90,5 20x30 → 90,5 20x30
+  vuelve: 90,5 20x30 → 90,5 20x30
+width: anchor-size(width); left: 3px: 3,150 40x30 → 3,150 40x30
+  más: 3,150 40x30 → 3,150 40x30
+  vuelve: 3,150 40x30 → 3,150 40x30
+position-area: right; position: fixed: 90,55 20x30 → 90,35 20x30
+  más: 90,35 20x30 → 90,10 20x30
+  vuelve: 90,10 20x30 → 90,55 20x30
+— con la página
+absolute absolute 50: 240,270 → 240,270
+absolute absolute 130: 240,190 → 240,190
+absolute absolute 0: 240,320 → 240,320
+absolute fixed 50: 240,320 → 240,270
+absolute fixed 130: 240,270 → 240,190
+absolute fixed 0: 240,190 → 240,320
+fixed absolute 50: 240,270 → 240,270
+fixed absolute 130: 240,190 → 240,190
+fixed absolute 0: 240,320 → 240,320
+fixed fixed 50: 240,320 → 240,320
+fixed fixed 130: 240,320 → 240,320
+fixed fixed 0: 240,320 → 240,320
+— pegajosas y transformadas
+sticky a 10: 10,50 20x30 → 10,40 20x30
+sticky a 40: 10,40 20x30 → 10,30 20x30
+sticky a 200: 10,30 20x30 → 10,30 20x30
+sticky a 0: 10,30 20x30 → 10,50 20x30
+translate: 140,110 20x30 → 140,110 20x30
+translate(50px): 160,100 20x30 → 160,100 20x30
+scale(2): 110,110 20x30 → 110,110 20x30
+scale(3): 110,120 20x30 → 110,120 20x30
+translate(30px) scale(2): 140,110 20x30 → 140,110 20x30
+rotate(45deg): 110,111.22 20x30 → 110,111.22 20x30
+matrix(1, 0, 0, 1, 20, 0): 130,100 20x30 → 130,100 20x30
+none: 110,100 20x30 → 110,100 20x30
+skewX(10deg): 110,100 20x30 → 110,100 20x30
+translate(9px): 119,100 20x30 → 119,100 20x30
+con otra propiedad: 124,106 20x30 → 124,106 20x30
+y otra: 142,126 20x30 → 142,126 20x30
+scale: 110,110 20x30 → 110,110 20x30
+rotate: 110,110 20x30 → 110,110 20x30
+nada: 110,100 20x30 → 110,100 20x30
+left: 160,100 20x30 → 160,100 20x30
+crece: 160,130 20x30 → 160,130 20x30
+— traerlo a la vista
+position-area: right focus: 4040 4610 → 570
+position-area: right nearest: 4020 4610 → 590
+position-area: right center: 4040 4610 → 570
+left: anchor(right); top: 20px focus: 0 20 → 20
+left: anchor(right); top: 20px nearest: 0 20 → 20
+left: anchor(right); top: 20px center: 0 20 → 20
+left: 0; top: 2000px focus: 0 2000 → 2000
+left: 0; top: 2000px nearest: 0 2000 → 2000
+left: 0; top: 2000px center: 0 2000 → 2000
+position-area: right; position: absolute focus: 4040 570 → 570
+position-area: right; position: absolute nearest: 4020 590 → 590
+position-area: right; position: absolute center: 4040 570 → 570
+— recuerda la última que valió
+cabe arriba: 110,20 20x60 → 110,20 20x60
+ya no: 110,100 20x90 → 110,100 20x90
+volvería a caber: 110,100 20x60 → 110,100 20x60
+en ninguna: 110,50 20x150 → 110,50 20x150
+otra vez: 110,100 20x40 → 110,100 20x40
+otra lista: 110,40 20x40 → 110,40 20x40
+no cabe: 110,100 20x90 → 110,100 20x90
+escondida: -120,-120 0x0 → -120,-120 0x0
+a la vista: 110,30 20x50 → 110,30 20x50
+no cabe: 110,100 20x90 → 110,100 20x90
+escondida y a la vista: 110,100 20x50 → 110,100 20x50
+cambia el orden: 110,100 20x50 → 110,100 20x50
+el ancla baja: 140,135 20x50 → 140,135 20x50
+sube: 140,0 20x50 → 140,0 20x50
+— elige al desplazar
+a 5: 60,10 20x50 → 60,5 20x50
+a 15: 60,5 20x50 → 60,65 20x50
+a 30: 60,65 20x50 → 60,50 20x50
+a 5: 60,50 20x50 → 60,75 20x50
+a 0: 60,75 20x50 → 60,80 20x50
+— cambian las reglas
+140,45 20x90
+otra casilla: 80,45 20x90 → 80,45 20x90
+no está: 110,0 20x90 → 110,0 20x90
+otra vez: 110,100 20x90 → 110,100 20x90
+— ordenadas por sitio
+normal: 70,20 20x30 top
+most-width: 70,20 20x30 top
+most-height: 40,45 20x30 left
+most-inline-size: 70,20 20x30 top
+most-block-size: 40,45 20x30 left

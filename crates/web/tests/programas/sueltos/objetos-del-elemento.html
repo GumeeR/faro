@@ -1,0 +1,150 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const crear = (tag = 'div') => {
+  const e = document.createElement(tag);
+  e.nombre = 'dueño';
+  e.className = 'x y';
+  e.setAttribute('data-uno', '1');
+  e.style.color = 'red';
+  e.addEventListener('ping', function () { log('ping', this.nombre); });
+  return e;
+};
+// Devuelve el objeto pedido y un observador que, al cambiar algo, enseña de quién era.
+const vigilado = (sacar) => {
+  const e = crear();
+  new MutationObserver((r) => {
+    const t = r[0].target;
+    log('cambia', r[0].attributeName, t, t.nombre);
+    t.dispatchEvent(new Event('ping'));
+  }).observe(e, { attributes: true });
+  return sacar(e);
+};
+
+prueba('classList', async () => {
+  const c = vigilado((e) => e.classList);
+  await pausa();
+  log(c.value, c.length, c.contains('y'));
+  c.add('z');
+  await pausa();
+  log(c.value);
+});
+
+prueba('style', async () => {
+  const s = vigilado((e) => e.style);
+  await pausa();
+  log(s.color, s.cssText);
+  s.width = '3px';
+  await pausa();
+  log(s.cssText);
+});
+
+prueba('dataset', async () => {
+  const d = vigilado((e) => e.dataset);
+  await pausa();
+  log(d.uno, Object.keys(d));
+  d.dos = '2';
+  await pausa();
+  log(d.dos);
+});
+
+prueba('attributes', async () => {
+  const a = (() => crear().attributes)();
+  await pausa();
+  log(a.length, a);
+  const e = a[0].ownerElement;
+  log(e, e.nombre);
+  e.dispatchEvent(new Event('ping'));
+});
+
+prueba('getAttributeNode', async () => {
+  const a = (() => crear().getAttributeNode('data-uno'))();
+  await pausa();
+  log(a, a.ownerElement, a.ownerElement.nombre);
+  a.value = '9';
+  log(a.ownerElement.dataset.uno);
+  a.ownerElement.dispatchEvent(new Event('ping'));
+});
+
+prueba('un atributo ya quitado', async () => {
+  const a = (() => {
+    const e = crear();
+    const n = e.getAttributeNode('class');
+    n.propia = 'p';
+    e.removeAttributeNode(n);
+    return n;
+  })();
+  await pausa();
+  log(a, a.ownerElement, a.propia);
+});
+
+prueba('getComputedStyle de algo que se quita y vuelve', async () => {
+  const s = (() => {
+    const e = crear();
+    document.body.append(e);
+    const c = getComputedStyle(e);
+    e.remove();
+    return c;
+  })();
+  await pausa();
+  log(s.color, s.display);
+});
+
+prueba('getComputedStyle de un hijo con el padre en la página', async () => {
+  const s = (() => {
+    const e = crear();
+    e.innerHTML = '<span>s</span>';
+    document.body.append(e);
+    return getComputedStyle(e.firstChild);
+  })();
+  await pausa();
+  log(s.color);
+  document.body.lastElementChild.style.color = 'blue';
+  log(s.color);
+  document.body.lastElementChild.remove();
+});
+
+prueba('el contexto 2d de un canvas', async () => {
+  const ctx = (() => {
+    const c = document.createElement('canvas');
+    c.width = 20; c.height = 10; c.nombre = 'lienzo';
+    const x = c.getContext('2d');
+    x.fillStyle = '#123456';
+    x.fillRect(0, 0, 5, 5);
+    return x;
+  })();
+  await pausa();
+  log(ctx.canvas, ctx.canvas.nombre, ctx.canvas.width, ctx.canvas.height, ctx.fillStyle);
+  log(Array.from(ctx.getImageData(1, 1, 1, 1).data), ctx.canvas.getContext('2d') === ctx);
+});
+
+prueba('target y relatedTarget de un suceso pasado', async () => {
+  const s = (() => {
+    const a = crear(), b = crear('span');
+    b.nombre = 'el otro';
+    b.innerHTML = '<i></i>';
+    let guardado;
+    a.addEventListener('mouseover', (e) => { guardado = e; });
+    a.dispatchEvent(new MouseEvent('mouseover', { relatedTarget: b.firstChild }));
+    return guardado;
+  })();
+  await pausa();
+  log(s, s.target, s.target.nombre, s.currentTarget, s.composedPath());
+  log(s.relatedTarget, s.relatedTarget.parentNode.nombre);
+  s.target.dispatchEvent(new Event('ping'));
+});
+
+prueba('input.form y label.control', async () => {
+  const etiqueta = (() => {
+    const f = document.createElement('form');
+    f.nombre = 'formulario';
+    f.innerHTML = '<label><input value=v></label>';
+    return f.querySelector('label');
+  })();
+  await pausa();
+  const campo = etiqueta.control;
+  log(campo.value, campo.form.nombre, etiqueta.form === campo.form, campo.parentNode === etiqueta);
+});
+</script>

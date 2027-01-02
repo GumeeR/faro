@@ -17,6 +17,7 @@ use crate::fetch::outgoing::Trip;
 use crate::fetch::redirect::{self, MAX_REDIRECTS};
 use crate::fetch::referrer::ReferrerPolicy;
 use crate::fetch::{cors, security};
+use crate::gate::Verdict;
 use crate::headers::Headers;
 use crate::net::{Endpoint, Exchange, Reply, WireRequest};
 use crate::request::{CacheMode, Credentials, Mode, RedirectMode, Request};
@@ -46,6 +47,33 @@ pub(super) fn run(inner: &Inner, request: Request, canceller: &Canceller, emit: 
         Ok(()) if !has_ended => drop(emit(Event::Failed(Error::cancelled()))),
         Ok(()) => {}
     }
+}
+
+/// Lo que se contesta a una petición que no va a salir. `None` si sale.
+pub(super) fn turn_away(inner: &Inner, request: &Request) -> Option<Vec<Event>> {
+    match inner.judge(request) {
+        Verdict::Pass => None,
+        Verdict::Stop => Some(vec![Event::Failed(Error::filtered())]),
+        Verdict::Answer(script) => {
+            let trip = Trip::new(request.clone());
+            let visibility = next_visibility(&trip, Visibility::Basic);
+            Some(visibility.map_or_else(
+                |error| vec![Event::Failed(error)],
+                |visibility| substitute(trip, visibility, script).into(),
+            ))
+        }
+    }
+}
+
+/// Un suplente llega como si lo hubiera mandado el servidor.
+fn substitute(trip: Trip, visibility: Visibility, script: &str) -> [Event; 3] {
+    let head = ResponseHead {
+        visibility,
+        redirects: trip.redirects,
+        source: Source::Substitute,
+        ..ResponseHead::local(trip.request.url, "text/javascript; charset=utf-8")
+    };
+    [Event::Response(Box::new(head)), Event::Data(script.as_bytes().to_vec()), Event::End]
 }
 
 struct Load<'a> {
@@ -138,6 +166,15 @@ impl Load<'_> {
             if let Some(policy) = ReferrerPolicy::from_headers(&hop.headers) {
                 trip.request.referrer_policy = policy;
             }
+            match self.inner.judge(&trip.request) {
+                Verdict::Pass => {}
+                Verdict::Stop => return Err(Error::filtered()),
+                Verdict::Answer(script) => {
+                    let visibility = next_visibility(&trip, visibility)?;
+                    substitute(trip, visibility, script).into_iter().all(emit);
+                    return Ok(());
+                }
+            }
         }
     }
 
@@ -186,7 +223,8 @@ impl Load<'_> {
             cache: CacheMode::NoStore,
             ..request.clone()
         };
-        let headers = question.headers(&self.inner.identity, true, "");
+        let mut headers = question.headers(&self.inner.identity, true, "");
+        self.inner.add_wishes(request, &mut headers);
         let (mut exchange, status, _, answer, _) = self.exchange(&question.request, headers)?;
         self.drain(&mut exchange);
         cors::check_response(request, &origin, has_credentials, &answer)?;
@@ -203,6 +241,7 @@ impl Load<'_> {
         let cookies =
             if has_credentials { inner.cookies.for_request(&request.url, sends, inner.now()) } else { String::new() };
         let mut sent = trip.headers(&inner.identity, is_cors, &cookies);
+        inner.add_wishes(request, &mut sent);
         let mode = cache::effective_mode(request);
         let key = Key { partition: partition(request), url: request.url.without_fragment().href() };
         let mut stored = None;

@@ -1,0 +1,89 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+class Contador extends HTMLElement {
+  static observedAttributes = ['paso'];
+  #cuenta = 0;
+  campo = 'público';
+  connectedCallback() { log('conectado', this.campo, this.#cuenta); }
+  disconnectedCallback() { log('desconectado', this.campo, this.#cuenta, this.isConnected); }
+  attributeChangedCallback(n, a, v) { log('atributo', n, a, v, this.#cuenta); }
+  sumar() { return ++this.#cuenta; }
+}
+customElements.define('x-contador', Contador);
+
+const crear = () => {
+  const c = document.createElement('x-contador');
+  c.innerHTML = '<button>más</button>';
+  c.sumar(); c.sumar();
+  c.firstChild.addEventListener('click', function () { log('cuenta', this.parentNode.sumar()); });
+  return c.firstChild;
+};
+
+prueba('estado privado desde un hijo', async () => {
+  const b = crear();
+  await pausa();
+  log(b.parentNode, b.parentNode instanceof Contador, b.parentNode.campo);
+  b.click();
+  b.parentNode.setAttribute('paso', '2');
+});
+
+prueba('disconnectedCallback y vuelta a la página', async () => {
+  const b = (() => {
+    const b = crear();
+    document.body.append(b.parentNode);
+    b.parentNode.remove();
+    return b;
+  })();
+  await pausa();
+  document.body.append(b.parentNode);
+  b.click();
+  b.parentNode.remove();
+});
+
+prueba('se va con innerHTML y queda el hijo', async () => {
+  const b = (() => {
+    const d = document.createElement('div');
+    document.body.append(d);
+    d.innerHTML = '<x-contador><b></b></x-contador>';
+    d.firstChild.sumar();
+    const b = d.firstChild.firstChild;
+    d.innerHTML = '';
+    d.remove();
+    return b;
+  })();
+  await pausa();
+  log(b.parentNode.sumar(), b.parentNode.parentNode);
+});
+
+prueba('creado antes de definirse', async () => {
+  const h = (() => {
+    const p = document.createElement('x-tarde');
+    p.previa = 'antes';
+    p.innerHTML = '<i></i>';
+    return p.firstChild;
+  })();
+  customElements.define('x-tarde', class extends HTMLElement { hola() { return 'mejorado ' + this.previa; } });
+  await pausa();
+  log(typeof h.parentNode.hola);
+  customElements.upgrade(h.parentNode);
+  log(h.parentNode.hola());
+});
+
+prueba('ElementInternals', async () => {
+  customElements.define('x-interno', class extends HTMLElement {
+    static formAssociated = true;
+    constructor() { super(); this.internos = this.attachInternals(); this.internos.setFormValue('v'); this.internos.ariaLabel = 'etiqueta'; }
+  });
+  const internos = (() => {
+    const f = document.createElement('form');
+    f.nombre = 'formulario';
+    const x = f.appendChild(document.createElement('x-interno'));
+    return x.internos;
+  })();
+  await pausa();
+  log(internos.form.nombre, internos.ariaLabel, internos.form.firstChild.internos === internos);
+});
+</script>

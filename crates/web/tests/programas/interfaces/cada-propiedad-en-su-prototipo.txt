@@ -1,0 +1,328 @@
+— navigator
+[object Navigator] 
+userAgent Navigator get TypeError de llamada TypeError de llamada e c
+appName Navigator get TypeError de llamada TypeError de llamada e c
+appCodeName Navigator get TypeError de llamada TypeError de llamada e c
+appVersion Navigator get TypeError de llamada TypeError de llamada e c
+product Navigator get TypeError de llamada TypeError de llamada e c
+productSub Navigator get TypeError de llamada TypeError de llamada e c
+vendor Navigator get TypeError de llamada TypeError de llamada e c
+platform Navigator get TypeError de llamada TypeError de llamada e c
+language Navigator get TypeError de llamada TypeError de llamada e c
+languages Navigator get TypeError de llamada TypeError de llamada e c
+onLine Navigator get TypeError de llamada TypeError de llamada e c
+cookieEnabled Navigator get TypeError de llamada TypeError de llamada e c
+doNotTrack Navigator get TypeError de llamada TypeError de llamada e c
+hardwareConcurrency Navigator get TypeError de llamada TypeError de llamada e c
+maxTouchPoints Navigator get TypeError de llamada TypeError de llamada e c
+webdriver Navigator get TypeError de llamada TypeError de llamada e c
+pdfViewerEnabled Navigator get TypeError de llamada TypeError de llamada e c
+plugins Navigator get TypeError de llamada TypeError de llamada e c
+mimeTypes Navigator get TypeError de llamada TypeError de llamada e c
+permissions Navigator get TypeError de llamada TypeError de llamada e c
+userActivation Navigator get TypeError de llamada TypeError de llamada e c
+geolocation Navigator get TypeError de llamada TypeError de llamada e c
+sendBeacon Navigator función e c w
+javaEnabled Navigator función e c w
+vibrate Navigator función e c w
+getGamepads Navigator función e c w
+mediaSession Navigator get TypeError de llamada TypeError de llamada e c
+— screen
+[object Screen] 
+width Screen get TypeError de llamada TypeError de llamada e c
+height Screen get TypeError de llamada TypeError de llamada e c
+availWidth Screen get TypeError de llamada TypeError de llamada e c
+availHeight Screen get TypeError de llamada TypeError de llamada e c
+availLeft Screen get TypeError de llamada TypeError de llamada e c
+availTop Screen get TypeError de llamada TypeError de llamada e c
+colorDepth Screen get TypeError de llamada TypeError de llamada e c
+pixelDepth Screen get TypeError de llamada TypeError de llamada e c
+orientation Screen get TypeError de llamada TypeError de llamada e c
+— orientación
+[object ScreenOrientation] 
+type ScreenOrientation get TypeError de llamada TypeError de llamada e c
+angle ScreenOrientation get TypeError de llamada TypeError de llamada e c
+onchange ScreenOrientation get+set TypeError de llamada TypeError de llamada e c
+lock ScreenOrientation función e c w
+unlock ScreenOrientation función e c w
+addEventListener EventTarget función e c w
+— historial
+[object History] 
+length History get TypeError de llamada TypeError de llamada e c
+state History get TypeError de llamada TypeError de llamada e c
+scrollRestoration History get+set TypeError de llamada TypeError de llamada e c
+back History función e c w
+forward History función e c w
+go History función e c w
+pushState History función e c w
+replaceState History función e c w
+— almacén
+[object Storage] 
+length Storage get TypeError de llamada TypeError de llamada e c
+getItem Storage función e c w
+setItem Storage función e c w
+removeItem Storage función e c w
+key Storage función e c w
+clear Storage función e c w
+— petición
+[object XMLHttpRequest] 
+timeout XMLHttpRequest get+set TypeError de llamada TypeError de llamada e c
+withCredentials XMLHttpRequest get+set TypeError de llamada TypeError de llamada e c
+responseType XMLHttpRequest get+set TypeError de llamada TypeError de llamada e c
+readyState XMLHttpRequest get TypeError de llamada TypeError de llamada e c
+status XMLHttpRequest get TypeError de llamada TypeError de llamada e c
+statusText XMLHttpRequest get TypeError de llamada TypeError de llamada e c
+responseURL XMLHttpRequest get TypeError de llamada TypeError de llamada e c
+response XMLHttpRequest get TypeError de llamada TypeError de llamada e c
+responseText XMLHttpRequest get TypeError de llamada TypeError de llamada e c
+responseXML XMLHttpRequest get TypeError de llamada TypeError de llamada e c
+upload XMLHttpRequest get TypeError de llamada TypeError de llamada e c
+onreadystatechange XMLHttpRequest get+set TypeError de llamada TypeError de llamada e c
+onload XMLHttpRequestEventTarget get+set TypeError de llamada TypeError de llamada e c
+open XMLHttpRequest función e c w
+send XMLHttpRequest función e c w
+abort XMLHttpRequest función e c w
+— lector
+[object FileReader] 
+readyState FileReader get TypeError de llamada TypeError de llamada e c
+result FileReader get TypeError de llamada TypeError de llamada e c
+error FileReader get TypeError de llamada TypeError de llamada e c
+onload FileReader get+set TypeError de llamada TypeError de llamada e c
+readAsText FileReader función e c w
+abort FileReader función e c w
+— canal
+[object MessageChannel] 
+port1 MessageChannel get TypeError de llamada TypeError de llamada e c
+port2 MessageChannel get TypeError de llamada TypeError de llamada e c
+— punto
+[object DOMPoint] 
+x DOMPoint get+set TypeError de llamada TypeError de llamada e c
+y DOMPoint get+set TypeError de llamada TypeError de llamada e c
+z DOMPoint get+set TypeError de llamada TypeError de llamada e c
+w DOMPoint get+set TypeError de llamada TypeError de llamada e c
+toJSON DOMPointReadOnly función e c w
+— cuadrilátero
+[object DOMQuad] 
+p1 DOMQuad get TypeError de llamada TypeError de llamada e c
+p2 DOMQuad get TypeError de llamada TypeError de llamada e c
+p3 DOMQuad get TypeError de llamada TypeError de llamada e c
+p4 DOMQuad get TypeError de llamada TypeError de llamada e c
+getBounds DOMQuad función e c w
+toJSON DOMQuad función e c w
+— rectángulo
+[object DOMRect] 
+x DOMRect get+set TypeError de llamada TypeError de llamada e c
+y DOMRect get+set TypeError de llamada TypeError de llamada e c
+width DOMRect get+set TypeError de llamada TypeError de llamada e c
+height DOMRect get+set TypeError de llamada TypeError de llamada e c
+top DOMRectReadOnly get TypeError de llamada TypeError de llamada e c
+right DOMRectReadOnly get TypeError de llamada TypeError de llamada e c
+bottom DOMRectReadOnly get TypeError de llamada TypeError de llamada e c
+left DOMRectReadOnly get TypeError de llamada TypeError de llamada e c
+— excepción
+[object DOMException] 
+name DOMException get TypeError de llamada TypeError de llamada e c
+message DOMException get TypeError de llamada TypeError de llamada e c
+code DOMException get TypeError de llamada TypeError de llamada e c
+ABORT_ERR DOMException valor e
+— tiempos
+[object Performance] 
+timing Performance get TypeError de llamada TypeError de llamada e c
+navigation Performance get TypeError de llamada TypeError de llamada e c
+timeOrigin Performance get TypeError de llamada TypeError de llamada e c
+now Performance función e c w
+mark Performance función e c w
+— tiempos de la carga
+[object PerformanceTiming] 
+navigationStart PerformanceTiming get TypeError de llamada TypeError de llamada e c
+responseStart PerformanceTiming get TypeError de llamada TypeError de llamada e c
+domLoading PerformanceTiming get TypeError de llamada TypeError de llamada e c
+loadEventEnd PerformanceTiming get TypeError de llamada TypeError de llamada e c
+toJSON PerformanceTiming función e c w
+— hoja
+[object CSSStyleSheet] 
+type StyleSheet get TypeError de llamada TypeError de llamada e c
+href StyleSheet get TypeError de llamada TypeError de llamada e c
+ownerNode StyleSheet get TypeError de llamada TypeError de llamada e c
+parentStyleSheet StyleSheet get TypeError de llamada TypeError de llamada e c
+title StyleSheet get TypeError de llamada TypeError de llamada e c
+media StyleSheet get+set TypeError de llamada TypeError de llamada e c
+disabled StyleSheet get+set TypeError de llamada TypeError de llamada e c
+ownerRule CSSStyleSheet get TypeError de llamada TypeError de llamada e c
+cssRules CSSStyleSheet get TypeError de llamada TypeError de llamada e c
+rules CSSStyleSheet get TypeError de llamada TypeError de llamada e c
+insertRule CSSStyleSheet función e c w
+deleteRule CSSStyleSheet función e c w
+replaceSync CSSStyleSheet función e c w
+— regla de estilo
+[object CSSStyleRule] 
+selectorText CSSStyleRule get+set TypeError de llamada TypeError de llamada e c
+style CSSStyleRule get+set TypeError de llamada TypeError de llamada e c
+cssRules CSSStyleRule get TypeError de llamada TypeError de llamada e c
+insertRule CSSStyleRule función e c w
+type CSSRule get TypeError de llamada TypeError de llamada e c
+cssText CSSRule get+set TypeError de llamada TypeError de llamada e c
+parentRule CSSRule get TypeError de llamada TypeError de llamada e c
+parentStyleSheet CSSRule get TypeError de llamada TypeError de llamada e c
+— regla de medio
+[object CSSMediaRule] 
+media CSSMediaRule get+set TypeError de llamada TypeError de llamada e c
+conditionText CSSConditionRule get TypeError de llamada TypeError de llamada e c
+cssRules CSSGroupingRule get TypeError de llamada TypeError de llamada e c
+insertRule CSSGroupingRule función e c w
+type CSSRule get TypeError de llamada TypeError de llamada e c
+cssText CSSRule get+set TypeError de llamada TypeError de llamada e c
+— regla de fotogramas
+[object CSSKeyframesRule] 0
+cssRules CSSKeyframesRule get TypeError de llamada TypeError de llamada e c
+length CSSKeyframesRule get TypeError de llamada TypeError de llamada e c
+appendRule CSSKeyframesRule función e c w
+findRule CSSKeyframesRule función e c w
+deleteRule CSSKeyframesRule función e c w
+type CSSRule get TypeError de llamada TypeError de llamada e c
+— fotograma
+[object CSSKeyframeRule] 
+style CSSKeyframeRule get+set TypeError de llamada TypeError de llamada e c
+cssText CSSRule get+set TypeError de llamada TypeError de llamada e c
+— recorrido
+[object TreeWalker] 
+root TreeWalker get TypeError de llamada TypeError de llamada e c
+whatToShow TreeWalker get TypeError de llamada TypeError de llamada e c
+filter TreeWalker get TypeError de llamada TypeError de llamada e c
+currentNode TreeWalker get+set TypeError de llamada TypeError de llamada e c
+nextNode TreeWalker función e c w
+parentNode TreeWalker función e c w
+— recorrido plano
+[object NodeIterator] 
+root NodeIterator get TypeError de llamada TypeError de llamada e c
+whatToShow NodeIterator get TypeError de llamada TypeError de llamada e c
+filter NodeIterator get TypeError de llamada TypeError de llamada e c
+referenceNode NodeIterator get TypeError de llamada TypeError de llamada e c
+pointerBeforeReferenceNode NodeIterator get TypeError de llamada TypeError de llamada e c
+nextNode NodeIterator función e c w
+— rango
+[object Range] 
+startContainer NodeRange get TypeError de llamada TypeError de llamada e c
+startOffset AbstractRange get TypeError de llamada TypeError de llamada e c
+endContainer NodeRange get TypeError de llamada TypeError de llamada e c
+endOffset AbstractRange get TypeError de llamada TypeError de llamada e c
+collapsed AbstractRange get TypeError de llamada TypeError de llamada e c
+commonAncestorContainer Range get TypeError de llamada TypeError de llamada e c
+setStart Range función e c w
+— rango fijo
+[object StaticRange] 
+startContainer NodeRange get TypeError de llamada TypeError de llamada e c
+startOffset AbstractRange get TypeError de llamada TypeError de llamada e c
+endContainer NodeRange get TypeError de llamada TypeError de llamada e c
+endOffset AbstractRange get TypeError de llamada TypeError de llamada e c
+collapsed AbstractRange get TypeError de llamada TypeError de llamada e c
+— pista
+[object TextTrack] 
+kind TextTrack get TypeError de llamada TypeError de llamada e c
+label TextTrack get TypeError de llamada TypeError de llamada e c
+language TextTrack get TypeError de llamada TypeError de llamada e c
+id TextTrack get TypeError de llamada TypeError de llamada e c
+mode TextTrack get+set TypeError de llamada TypeError de llamada e c
+cues TextTrack get TypeError de llamada TypeError de llamada e c
+activeCues TextTrack get TypeError de llamada TypeError de llamada e c
+addCue TextTrack función e c w
+removeCue TextTrack función e c w
+— línea
+[object VTTCue] 
+id TextTrackCue get+set TypeError de llamada TypeError de llamada e c
+startTime TextTrackCue get+set TypeError de llamada TypeError de llamada e c
+endTime TextTrackCue get+set TypeError de llamada TypeError de llamada e c
+pauseOnExit TextTrackCue get+set TypeError de llamada TypeError de llamada e c
+track TextTrackCue get TypeError de llamada TypeError de llamada e c
+vertical VTTCue get+set TypeError de llamada TypeError de llamada e c
+snapToLines VTTCue get+set TypeError de llamada TypeError de llamada e c
+line VTTCue get+set TypeError de llamada TypeError de llamada e c
+position VTTCue get+set TypeError de llamada TypeError de llamada e c
+size VTTCue get+set TypeError de llamada TypeError de llamada e c
+align VTTCue get+set TypeError de llamada TypeError de llamada e c
+text VTTCue get+set TypeError de llamada TypeError de llamada e c
+getCueAsHTML VTTCue función e c w
+— lo que se copia
+[object DataTransfer] 
+dropEffect DataTransfer get+set TypeError de llamada TypeError de llamada e c
+effectAllowed DataTransfer get+set TypeError de llamada TypeError de llamada e c
+types DataTransfer get TypeError de llamada TypeError de llamada e c
+files DataTransfer get TypeError de llamada TypeError de llamada e c
+getData DataTransfer función e c w
+setData DataTransfer función e c w
+— lo que suena
+[object MediaMetadata] 
+title MediaMetadata get+set TypeError de llamada TypeError de llamada e c
+artist MediaMetadata get+set TypeError de llamada TypeError de llamada e c
+album MediaMetadata get+set TypeError de llamada TypeError de llamada e c
+artwork MediaMetadata get+set TypeError de llamada TypeError de llamada e c
+— medidas de un texto
+[object TextMetrics] 
+width TextMetrics get TypeError de llamada TypeError de llamada e c
+actualBoundingBoxLeft TextMetrics get TypeError de llamada TypeError de llamada e c
+— política
+[object TrustedTypePolicy] 
+name TrustedTypePolicy get TypeError de llamada TypeError de llamada e c
+createHTML TrustedTypePolicy función e c w
+— puntos de una imagen
+true ImageData get TypeError de llamada TypeError de llamada e c
+— lo que hacen las páginas
+object true,true,true,true,true,true,true
+xx
+mío
+true
+true
+TypeError TypeError
+object 0 3 number
+0 0 0 {"x":1,"y":2,"z":0,"w":1} {}
+true true
+— lo que se puede escribir
+12 true json
+json InvalidStateError
+manual
+manual
+d TypeError
+true
+rl start 20 3 true IndexSizeError
+true TypeError
+true
+text/plain,text/html a b
+none
+0
+2 true
+print print 1 NotFoundError
+print,tv
+all
+— copias
+true 2 3 true
+true 0
+DataCloneError
+DataCloneError
+DataCloneError
+DataCloneError
+DataCloneError
+— lo que dan los que miran
+[object IntersectionObserverEntry] 
+time IntersectionObserverEntry get TypeError de llamada TypeError de llamada e c
+rootBounds IntersectionObserverEntry get TypeError de llamada TypeError de llamada e c
+boundingClientRect IntersectionObserverEntry get TypeError de llamada TypeError de llamada e c
+intersectionRect IntersectionObserverEntry get TypeError de llamada TypeError de llamada e c
+isIntersecting IntersectionObserverEntry get TypeError de llamada TypeError de llamada e c
+intersectionRatio IntersectionObserverEntry get TypeError de llamada TypeError de llamada e c
+target IntersectionObserverEntry get TypeError de llamada TypeError de llamada e c
+— lo que dan los que miran
+[object ResizeObserverEntry] 
+target ResizeObserverEntry get TypeError de llamada TypeError de llamada e c
+contentRect ResizeObserverEntry get TypeError de llamada TypeError de llamada e c
+contentBoxSize ResizeObserverEntry get TypeError de llamada TypeError de llamada e c
+borderBoxSize ResizeObserverEntry get TypeError de llamada TypeError de llamada e c
+— lo que dan los que miran
+[object MutationRecord] 
+type MutationRecord get TypeError de llamada TypeError de llamada e c
+target MutationRecord get TypeError de llamada TypeError de llamada e c
+addedNodes MutationRecord get TypeError de llamada TypeError de llamada e c
+removedNodes MutationRecord get TypeError de llamada TypeError de llamada e c
+previousSibling MutationRecord get TypeError de llamada TypeError de llamada e c
+nextSibling MutationRecord get TypeError de llamada TypeError de llamada e c
+attributeName MutationRecord get TypeError de llamada TypeError de llamada e c
+oldValue MutationRecord get TypeError de llamada TypeError de llamada e c

@@ -1,0 +1,58 @@
+— sin nada enfocado
+nada selectAll=true,true,false,false,"" unselect=true,false,false,false,"" insertText=true,false,false,false,"" insertLineBreak=true,false,false,false,"" delete=true,false,false,false,"" forwardDelete=true,false,false,false,"" undo=true,false,false,false,"" redo=true,false,false,false,""
+false,false,false,false,"" false,false,false,false,"" false,false,false,false,"" false false TypeError
+copy  false []
+cut  false []
+— en un campo
+campo selectAll=true,true,false,false,"" unselect=true,true,false,false,"" insertText=true,true,false,false,"" insertLineBreak=true,true,false,false,"" delete=true,true,false,false,"" forwardDelete=true,true,false,false,"" undo=true,false,false,false,"" redo=true,false,false,false,""
+insertText adiós true ["input:insertText:adiós"]
+adiós mundo 5 5 true false
+delete  true ["input:deleteContentBackward:null"]
+adió mundo 4
+forwardDelete  true ["input:deleteContentForward:null"]
+dió mundo 0
+undo  true ["input:historyUndo:null"]
+adió mundo
+true
+redo  true ["input:historyRedo:null"]
+dió mundo
+delete  true ["input:deleteContentBackward:null"]
+d mundo 1
+selectAll  true []
+0 7
+INSERTTEXT z true ["input:insertText:z"]
+z
+insertLineBreak  true []
+z
+— en un área y en uno que no se escribe
+insertLineBreak  true ["input:insertLineBreak:null"]
+"a\nb"
+insertText q true ["input:insertText:q"]
+"a\nqb"
+insertText no false []
+delete  false []
+x false true
+— en texto editable
+editable selectAll=true,true,false,false,"" unselect=true,true,false,false,"" insertText=true,true,false,false,"" insertLineBreak=true,true,false,false,"" delete=true,true,false,false,"" forwardDelete=true,true,false,false,""
+insertText X true ["input:insertText:X"]
+uXo <b id="n">dos</b> <i id="it">tres</i>
+delete  true ["input:deleteContentBackward:null"]
+uo <b id="n">dos</b> <i id="it">tres</i>
+forwardDelete  true ["input:deleteContentForward:null"]
+u <b id="n">dos</b> <i id="it">tres</i>
+insertText ñ true ["input:insertText:ñ"]
+ñu dos tres
+unselect  true []
+0 true,false,false,false,""
+insertText no false []
+fijo false false
+— cómo está lo elegido
+n bold true "true" italic false "false" underline false "false" strikeThrough false "false" subscript false "false" superscript false "false" justifyLeft true "left" justifyCenter false "left" insertUnorderedList false "false" insertOrderedList false "false"
+it bold false "false" italic true "true" underline false "false" strikeThrough false "false" subscript false "false" superscript false "false" justifyLeft true "left" justifyCenter false "left" insertUnorderedList false "false" insertOrderedList false "false"
+u bold false "false" italic false "false" underline true "true" strikeThrough false "false" subscript false "false" superscript false "false" justifyLeft false "center" justifyCenter true "center" insertUnorderedList false "false" insertOrderedList false "false"
+s bold false "false" italic false "false" underline false "false" strikeThrough true "true" subscript false "false" superscript false "false" justifyLeft false "center" justifyCenter true "center" insertUnorderedList false "false" insertOrderedList false "false"
+sb bold false "false" italic false "false" underline false "false" strikeThrough false "false" subscript true "true" superscript false "false" justifyLeft false "center" justifyCenter true "center" insertUnorderedList false "false" insertOrderedList false "false"
+sp bold false "false" italic false "false" underline false "false" strikeThrough false "false" subscript false "false" superscript true "true" justifyLeft false "center" justifyCenter true "center" insertUnorderedList false "false" insertOrderedList false "false"
+li bold false "false" italic false "false" underline false "false" strikeThrough false "false" subscript false "false" superscript false "false" justifyLeft true "left" justifyCenter false "left" insertUnorderedList true "true" insertOrderedList false "false"
+p bold false "false" italic false "false" underline false "false" strikeThrough false "false" subscript false "false" superscript false "false" justifyLeft true "left" justifyCenter false "left" insertUnorderedList false "false" insertOrderedList false "false"
+false false false

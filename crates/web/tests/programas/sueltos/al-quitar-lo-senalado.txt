@@ -1,0 +1,6 @@
+— NodeIterator
+#text "uno" undefined 3 3
+— selección
+<div> caja 0 true
+— Range
+<div> caja 0 true

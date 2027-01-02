@@ -13,8 +13,9 @@ use crate::gc::Heap;
 use crate::key::PropertyKey;
 use crate::memory::Reservation;
 use crate::object::{NativeData, NewObject, Object, Property, Slot};
+use crate::realm::Intrinsics;
 use crate::shape::{Attrs, Shape};
-use crate::{Context, JsResult, JsString, Preview, StrView, Trace, Tracer, Value};
+use crate::{Context, Forker, JsResult, JsString, Preview, StrView, Trace, Tracer, Value};
 
 /// Pasos que se dan en una búsqueda antes de mirar si hay que parar: unas décimas de segundo. Cada vez que se agotan se empieza de nuevo
 /// con el doble, así que lo repetido nunca es más que lo útil.
@@ -210,6 +211,10 @@ impl NativeData for RegExpData {
         "RegExp"
     }
 
+    fn fork(&self, _: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        Some(Rc::new(self.clone()))
+    }
+
     fn preview(&self, ctx: &mut Context, object: &Object) -> Option<Preview> {
         // Node se lo pregunta al propio objeto, salvo que no tenga prototipo.
         let text = match object.raw_proto() {
@@ -274,6 +279,22 @@ impl RegexState {
     pub(crate) fn trace(&self, tracer: &mut Tracer<'_>) {
         self.prototype_functions.trace(tracer);
         self.species.trace(tracer);
+    }
+
+    /// Lo mismo para la copia de su mundo, que ya tiene lleno el prototipo.
+    pub(crate) fn fork(&self, from: &Intrinsics, into: &Intrinsics, forker: &mut Forker) -> RegexState {
+        let array = Some(&from.array_prototype);
+        let is_same = from.regexp_prototype.cacheable_shape_id() == self.prototype_shape;
+        RegexState {
+            instance_shape: forker.shape(&self.instance_shape, Some(&from.regexp_prototype)),
+            result_shapes: self.result_shapes.each_ref().map(|shape| forker.shape(shape, array)),
+            indices_shape: forker.shape(&self.indices_shape, array),
+            // Si ya lo había cambiado alguien, que tampoco valga para la copia: ninguna forma tiene el cero.
+            prototype_shape: if is_same { into.regexp_prototype.cacheable_shape_id() } else { 0 },
+            prototype_functions: self.prototype_functions.iter().map(|function| forker.object(function)).collect(),
+            species: self.species.as_ref().map(|species| forker.object(species)),
+            last_match: RefCell::default(),
+        }
     }
 
     fn is_prototype_untouched(&self, prototype: &Object) -> bool {

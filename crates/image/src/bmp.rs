@@ -137,6 +137,12 @@ impl Header {
         self.palette_at + self.colors * self.color_bytes
     }
 
+    /// Dónde empiezan los píxeles de un archivo. Los hay con el desplazamiento a cero o apuntando dentro de la cabecera.
+    fn pixels_at(&self, data: &[u8]) -> Result<usize> {
+        let offset = Reader::at(data, 10).u32_le()? as usize;
+        Ok(if offset < self.palette_at { self.palette_end() } else { offset })
+    }
+
     /// Fila de la imagen que corresponde a la fila `i` del archivo.
     fn row(&self, i: u32) -> u32 {
         if self.top_down { i } else { self.height - 1 - i }
@@ -190,10 +196,14 @@ pub(crate) fn dimensions(data: &[u8]) -> Result<(u32, u32)> {
 pub(crate) fn decode(data: &[u8], options: &Options) -> Result<(Image, bool)> {
     let header = Header::parse(data, FILE_HEADER)?;
     options.check(header.width, header.height)?;
-    let offset = Reader::at(data, 10).u32_le()? as usize;
-    // Hay archivos con el desplazamiento a cero o apuntando dentro de la cabecera.
-    let start = if offset < header.palette_at { header.palette_end() } else { offset };
-    read_pixels(&header, data, start, options)
+    read_pixels(&header, data, header.pixels_at(data)?, options)
+}
+
+/// Las medidas, si [`decode`] va a poder enseñar algo: le basta con que haya algún píxel.
+pub(crate) fn foresee(data: &[u8], options: &Options) -> Option<(u32, u32)> {
+    let header = Header::parse(data, FILE_HEADER).ok()?;
+    options.check(header.width, header.height).ok()?;
+    (header.pixels_at(data).ok()? < data.len()).then_some((header.width, header.height))
 }
 
 /// La imagen de un icono: un BMP sin cabecera de archivo y con el doble de alto, porque detrás de los colores va una máscara de un bit con

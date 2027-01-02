@@ -189,6 +189,9 @@ impl Compiler<'_> {
             let dst = self.place_register(arguments)?;
             self.emit(Op::MakeArguments { dst });
             self.init_place(arguments, dst);
+            if let Place::Register(reg) = arguments.place {
+                self.argument_lists[0] = reg;
+            }
             self.release(mark);
         }
         for (reg, param) in (1..).zip(&function.params) {
@@ -199,6 +202,13 @@ impl Compiler<'_> {
         }
         if let Some(rest) = &function.rest {
             self.needs_arguments = true;
+            if let PatternKind::Ident(name) = &rest.kind
+                && let Some(&Local { place: Place::Register(dst), .. }) = find(name)
+            {
+                self.emit(Op::MakeRest { dst });
+                self.argument_lists[1] = dst;
+                return Ok(());
+            }
             let mark = self.mark();
             let dst = self.alloc()?;
             self.emit(Op::MakeRest { dst });

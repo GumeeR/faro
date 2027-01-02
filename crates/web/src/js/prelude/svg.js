@@ -258,7 +258,7 @@ for (const [name, members] of Object.entries(MEMBERS)) faro.properties(G[`SVG${n
 for (const c of [SVGPolygonElement, SVGPolylineElement]) faro.properties(c.prototype, { points: own('points', (e) => points(e, 'points')), animatedPoints: { get() { return this.points; } } });
 faro.properties(SVGElement.prototype, { className: string('class') });
 const { text } = faro.reflect;
-faro.properties(SVGAElement.prototype, { download: text('download'), ping: text('ping'), rel: text('rel'), hreflang: text('hreflang'), type: text('type'), referrerPolicy: text('referrerpolicy'), relList: { get() { return faro.tokens(this, 'rel'); }, set(v) { this.setAttribute('rel', v); } } });
+faro.properties(SVGAElement.prototype, { download: text('download'), ping: text('ping'), rel: text('rel'), hreflang: text('hreflang'), type: text('type'), referrerPolicy: text('referrerpolicy'), relList: { get() { return faro.tokens(this, 'rel', 'noopener noreferrer opener'); }, set(v) { this.setAttribute('rel', v); } } });
 
 const named = (prefix, list) => Object.fromEntries(['UNKNOWN', ...list].map((n, i) => [prefix + n, i]));
 for (const [name, values] of Object.entries({
@@ -295,7 +295,7 @@ mixin(SVGGeometryElement.prototype, {
 });
 mixin(SVGSVGElement.prototype, {
   createSVGNumber() { return loose(SVGNumber, [0]); }, createSVGLength() { return looseLength(); }, createSVGAngle() { return looseAngle(); }, createSVGPoint() { return loose(SVGPoint, [0, 0]); }, createSVGMatrix() { return matrix(); }, createSVGRect() { return loose(SVGRect, [0, 0, 0, 0]); },
-  createSVGTransform() { return transform(); }, createSVGTransformFromMatrix(m) { const t = transform(); t.setMatrix(m); return t; }, currentScale: 1,
+  createSVGTransform() { return transform(); }, createSVGTransformFromMatrix(m) { const t = transform(); t.setMatrix(m); return t; }, get currentScale() { return 1; }, set currentScale(v) {},
   get currentTranslate() { return keep(this, 'currentTranslate', () => loose(SVGPoint, [0, 0])); }, suspendRedraw() { return 1; }, unsuspendRedraw() {}, unsuspendRedrawAll() {}, forceRedraw() {}, pauseAnimations() {}, unpauseAnimations() {}, animationsPaused() { return false; }, getCurrentTime() { return faro.now() / 1000; }, setCurrentTime() {}, deselectAll() { G.getSelection().removeAllRanges(); },
   checkIntersection(e, r) { const p = place(e); return !!p && p[0] < r.x + r.width && r.x < p[0] + p[2] && p[1] < r.y + r.height && r.y < p[1] + p[3]; }, checkEnclosure(e, r) { const p = place(e); return !!p && p[0] >= r.x && p[1] >= r.y && p[0] + p[2] <= r.x + r.width && p[1] + p[3] <= r.y + r.height; },
   getIntersectionList(r, top) { return [...(top ?? this).querySelectorAll('*')].filter((e) => e instanceof SVGGeometryElement && this.checkIntersection(e, r)); }, getEnclosureList(r, top) { return [...(top ?? this).querySelectorAll('*')].filter((e) => e instanceof SVGGeometryElement && this.checkEnclosure(e, r)); },

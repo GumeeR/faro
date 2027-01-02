@@ -31,6 +31,20 @@ pub(super) fn dimensions(data: &[u8]) -> Result<(u32, u32)> {
 /// Decodifica la imagen, opaca, y dice cuántas filas hay de verdad.
 pub(super) fn decode(data: &[u8]) -> Result<(Image, usize)> {
     let (width, height) = dimensions(data)?;
+    let (decoder, blocks_done) = read(data, width, height)?;
+    let rows = (blocks_done * 16).min(height as usize);
+    let mut image = Image::new(width, height);
+    to_rgba(&decoder.planes, &mut image, rows);
+    Ok((image, rows))
+}
+
+/// Si se va a poder leer al menos la primera fila de bloques.
+pub(super) fn has_first_row(data: &[u8]) -> bool {
+    dimensions(data).is_ok_and(|(width, _)| read(data, width, 1).is_ok_and(|(_, done)| done > 0))
+}
+
+/// Lee las filas que hagan falta para llegar a esa altura, y dice cuántas de bloques han salido.
+fn read(data: &[u8], width: u32, height: u32) -> Result<(Decoder, usize)> {
     let first_len = (u32::from_le_bytes([data[0], data[1], data[2], 0]) >> 5) as usize;
     let body = &data[FRAME_HEADER..];
     let (first, rest) = body.split_at(first_len.min(body.len()));
@@ -39,10 +53,7 @@ pub(super) fn decode(data: &[u8]) -> Result<(Image, usize)> {
     let partitions = split_partitions(rest, header.partitions)?;
     let mut decoder = Decoder::new(header, width as usize, height as usize);
     let blocks_done = decoder.run(&mut r, partitions);
-    let rows = (blocks_done * 16).min(height as usize);
-    let mut image = Image::new(width, height);
-    to_rgba(&decoder.planes, &mut image, rows);
-    Ok((image, rows))
+    Ok((decoder, blocks_done))
 }
 
 /// Los coeficientes van en una o varias partes, una de cada tantas filas, para poder decodificarlas en paralelo. Delante, sus tamaños.

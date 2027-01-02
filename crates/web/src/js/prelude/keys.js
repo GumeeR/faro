@@ -120,8 +120,8 @@ const walk = (value, path) => {
   if (path === '') return value;
   for (const name of path.split('.')) {
     if ((typeof value === 'string' || isArray(value)) && name === 'length') value = value.length;
-    else if (value instanceof Blob && (name === 'size' || name === 'type')) value = value[name];
-    else if (value instanceof File && (name === 'name' || name === 'lastModified')) value = value[name];
+    else if (faro.peek(value, 'Blob') && (name === 'size' || name === 'type')) value = value[name];
+    else if (faro.peek(value, 'File') && (name === 'name' || name === 'lastModified')) value = value[name];
     else if (isObject(value) && hasOwn(value, name)) value = value[name];
     else return undefined;
     if (value === undefined) return undefined;

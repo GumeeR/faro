@@ -124,7 +124,7 @@ impl Loaded {
     pub fn written(html: &str, path: &Path, size: Size, scale: f32, fonts: &Fonts) -> Loaded {
         let document = faro_html::parse_document(html, faro_html::Options::default());
         let files = Files::new(path, &document, size, fonts);
-        let page = lay_out(document, size, fonts, &files);
+        let page = lay_out(document, size, fonts, Some(&files));
         let image = |href: &str| files.get(href).map(faro_svg::Picture::Bitmap);
         files.vectors.borrow_mut().compile(&page, fonts, &image);
         Loaded { page, files, size, scale }

@@ -1,0 +1,19 @@
+— estado privado desde un hijo
+<x-contador> true público
+cuenta 3
+atributo paso null 2 3
+— disconnectedCallback y vuelta a la página
+conectado público 2
+desconectado público 2 false
+conectado público 2
+cuenta 3
+desconectado público 3 false
+— se va con innerHTML y queda el hijo
+conectado público 0
+desconectado público 1 false
+2 null
+— creado antes de definirse
+undefined
+mejorado antes
+— ElementInternals
+formulario etiqueta true

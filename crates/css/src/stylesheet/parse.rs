@@ -4,7 +4,8 @@ use std::sync::Arc;
 
 use super::{
     ContainerRule, CounterStyleRule, FontFaceRule, ImportRule, KeyframeRule, KeyframesRule, LayerName, NamespaceRule,
-    OwnedNesting, PageRule, PropertyRule, Rule, RuleError, RuleId, ScopeRule, StyleRule, Stylesheet, SupportsRule,
+    OwnedNesting, PageRule, PositionTryRule, PropertyRule, Rule, RuleError, RuleId, ScopeRule, StyleRule, Stylesheet,
+    SupportsRule,
 };
 use crate::conditions::{ContainerCondition, MediaList, evaluate_supports, evaluate_supports_test};
 use crate::context::ParseContext;
@@ -15,7 +16,7 @@ use crate::syntax::{
     BlockItem, Parser, RawAtRule, RawDeclaration, RawQualified, Token, block_items, declarations, has_loose_end,
     is_any_value, rule_items, single_rule, top_level_items,
 };
-use crate::values::{CustomIdent, SpecifiedUrl, serialize_identifier};
+use crate::values::{CustomIdent, DashedIdent, Parse, SpecifiedUrl, serialize_identifier};
 use crate::variables::RegisteredProperty;
 
 /// Dónde está lo que se lee, que decide qué se admite.
@@ -205,6 +206,14 @@ impl Builder<'_> {
                 let selector = page_selector(p)?.into();
                 let declarations = DeclarationBlock::from_list(self.plain_declarations(block, |_| true));
                 Rule::Page(PageRule { selector, declarations })
+            }
+            ("position-try", Some(block)) => {
+                let name = DashedIdent::parse(&mut p, &self.sheet.cx)?;
+                p.finish()?;
+                let list = self.plain_declarations(block, |raw| {
+                    !raw.important && PropertyName::from_name(raw.name).is_some_and(PositionTryRule::admits)
+                });
+                Rule::PositionTry(PositionTryRule { name, declarations: Arc::new(DeclarationBlock::from_list(list)) })
             }
             _ => return None,
         })

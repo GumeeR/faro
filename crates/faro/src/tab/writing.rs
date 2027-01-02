@@ -55,6 +55,7 @@ pub(super) struct Writing {
     margin: Margin,
     glance: Paced,
     hint: Paced,
+    pointer: Paced,
     asks_everywhere: Option<bool>,
     /// Hay algo que dibujar y todavía no se puede. Lo que se mueve en la página no cuenta hasta que se pueda: ya avisará quien haga falta.
     is_held: bool,
@@ -68,7 +69,7 @@ impl Writing {
 
     /// Mientras no se ve no hay nada que mirar.
     pub fn rest(&mut self) {
-        (self.margin, self.glance, self.hint) = Default::default();
+        (self.margin, self.glance, self.hint, self.pointer) = Default::default();
     }
 
     /// El ratón está en este punto de la pestaña.
@@ -85,9 +86,14 @@ impl Writing {
         self.margin.slide(now);
     }
 
+    /// La página ha cambiado, y puede querer otro puntero aunque el ratón no se mueva: los reproductores lo esconden al rato de estar quieto.
+    pub fn change(&mut self) {
+        self.pointer.ask(Instant::now());
+    }
+
     /// Cuándo toca hacer algo aunque no pase nada.
     fn next(&self) -> Option<Instant> {
-        [self.margin.due, self.glance.due, self.hint.due].into_iter().flatten().min()
+        [self.margin.due, self.glance.due, self.hint.due, self.pointer.due].into_iter().flatten().min()
     }
 }
 
@@ -217,6 +223,9 @@ impl Tab {
     /// Al moverse la página, el ratón está sobre otra cosa.
     pub(super) fn glance(&mut self) {
         let now = Instant::now();
+        if self.writing.pointer.take(now) && self.mouse.is_some() {
+            self.look_at_pointer();
+        }
         if !self.writing.glance.take(now) {
             return;
         }
@@ -271,6 +280,7 @@ impl Tab {
     pub(super) fn patience(&self) -> Option<Duration> {
         let is_held = self.writing.is_held;
         let next = if is_held { self.page.next_task() } else { self.page.next_wakeup() };
+        let next = next.into_iter().chain(self.page.next_upkeep()).min();
         let next = next.map(|at| at.saturating_sub(self.opened.elapsed()));
         if let Some(since) = self.unseen_since {
             return next.map(|wait| wait.max(unhurried(since.elapsed(), || self.page.is_sounding())));

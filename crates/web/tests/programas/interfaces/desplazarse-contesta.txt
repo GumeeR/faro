@@ -1,0 +1,31 @@
+— qué devuelven
+window.scrollTo Promise
+window.scroll Promise
+window.scrollBy Promise
+e.scrollTo Promise
+e.scroll Promise
+e.scrollBy Promise
+e.scrollIntoView Promise
+scrollIntoView(false) Promise
+scrollIntoViewIfNeeded Undefined
+nada Promise
+objeto vacío Promise
+— mal llamadas
+rechaza TypeError
+rechaza TypeError
+{"interrupted":false}
+rechaza TypeError
+rechaza TypeError
+rechaza TypeError
+{"interrupted":false}
+— cuándo se cumple
+suave {"interrupted":false} 400 true
+cortada {"interrupted":true} {"interrupted":false} 300
+nada {"interrupted":false} {"interrupted":false}
+de golpe corta {"interrupted":false} {"interrupted":true} 10
+ventana {"interrupted":false} 900
+por mitades {"interrupted":false} 1000
+into view {"interrupted":false} true
+— orden con los sucesos
+instant promesa,scroll,scrollend
+smooth scroll,scrollend,promesa

@@ -13,9 +13,14 @@ use std::time::Duration;
 
 use faro_base::{Point, Size};
 use faro_url::Url;
-use faro_web::{Answer, Modifiers, Mouse, Network, Options, Order, Page, Reply, STACK_SIZE, read_local};
+use faro_web::{
+    Answer, Failure, Modifiers, Mouse, Network, Options, Order, Outcome, Page, Reply, STACK_SIZE, read_local,
+};
 
 pub const NONE: Modifiers = Modifiers { shift: false, control: false, alt: false, meta: false };
+
+/// Un sitio al que no se deja pedir nada, como si fuera de anuncios.
+pub const STOPPED: &str = "anuncios.test";
 
 /// Lo que contesta la web. Lo que no está es un fallo de la red.
 #[derive(Default)]
@@ -25,6 +30,8 @@ pub struct Web {
     /// Mientras sea así no contesta: guarda las peticiones.
     pub is_slow: Cell<bool>,
     waiting: RefCell<Vec<(Order, Reply)>>,
+    /// Las cookies que ha escrito la página, como `nombre=valor`.
+    written: RefCell<Vec<String>>,
 }
 
 impl Web {
@@ -36,6 +43,7 @@ impl Web {
             Some("js") => "text/javascript",
             Some("css") => "text/css",
             Some("txt") => "text/plain",
+            Some("xml") => "text/xml",
             _ => "text/html",
         };
         let mut answer = Answer::local(url.clone(), Some(mime), body.as_bytes().to_vec());
@@ -50,15 +58,24 @@ impl Web {
         self.pages.borrow_mut().insert(url.href(), answer);
     }
 
-    fn find(&self, order: &Order) -> Result<Answer, String> {
+    /// Pone algo que no es texto. No dice de qué tipo es.
+    pub fn put_bytes(&self, url: &str, body: Vec<u8>) {
+        let url = Url::parse(url).expect("es una dirección");
+        self.pages.borrow_mut().insert(url.href(), Answer::local(url, None, body));
+    }
+
+    fn find(&self, order: &Order) -> Outcome {
         if matches!(order.url.scheme(), "data" | "file") {
             return read_local(&order.url);
+        }
+        if order.url.host_str() == STOPPED {
+            return Err(Failure { text: "no se deja".into(), is_stopped: true });
         }
         let key = order.url.without_fragment();
         let found = self.pages.borrow().get(&key.href()).cloned();
         found
             .map(|answer| Answer { url: order.url.clone(), ..answer })
-            .ok_or_else(|| format!("no hay nada en {}", key.href()))
+            .ok_or_else(|| format!("no hay nada en {}", key.href()).into())
     }
 
     /// Contesta a todo lo que tenía esperando.
@@ -88,7 +105,18 @@ impl Network for Shared {
     }
 
     fn cookies(&self, page: &Url) -> String {
-        format!("de={}", page.host_str())
+        let own = format!("de={}", page.host_str());
+        std::iter::once(own).chain(self.0.written.borrow().iter().cloned()).collect::<Vec<_>>().join("; ")
+    }
+
+    fn set_cookie(&self, _page: &Url, text: &str) {
+        let pair = text.split(';').next().unwrap_or_default();
+        let name = pair.split('=').next().unwrap_or_default();
+        let mut written = self.0.written.borrow_mut();
+        written.retain(|known| known.split('=').next() != Some(name));
+        if !text.contains("max-age=0") {
+            written.push(pair.to_owned());
+        }
     }
 }
 
@@ -100,6 +128,23 @@ pub fn spacious(work: impl FnOnce() + Send + 'static) {
     }
 }
 
+thread_local! {
+    static WARM: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Tres marcos que se abren y se quitan antes de nada: desde ahí, los del mismo origen ya son copias de un mundo preparado.
+const WARM_UP: &str = "<script>for (let i = 0; i < 3; i++) { const f = document.createElement('iframe'); document.documentElement.append(f); f.contentDocument; f.remove(); } document.currentScript.remove()</script>";
+
+/// Lo mismo que [`spacious`], dos veces: con los mundos de los marcos recién preparados y con los copiados.
+#[allow(dead_code)]
+pub fn both_ways(work: fn()) {
+    spacious(work);
+    spacious(move || {
+        WARM.set(true);
+        work();
+    });
+}
+
 /// Abre una página de `https://a.test/` con esa web detrás.
 pub fn open(web: &Rc<Web>, html: &str) -> Page {
     open_at(web, "https://a.test/dir/pagina.html", html)
@@ -107,7 +152,8 @@ pub fn open(web: &Rc<Web>, html: &str) -> Page {
 
 pub fn open_at(web: &Rc<Web>, url: &str, html: &str) -> Page {
     let url = Url::parse(url).expect("es una dirección");
-    let mut answer = Answer::local(url, Some("text/html"), format!("<!DOCTYPE html>{html}").into_bytes());
+    let warm = if WARM.get() { WARM_UP } else { "" };
+    let mut answer = Answer::local(url, Some("text/html"), format!("<!DOCTYPE html>{warm}{html}").into_bytes());
     answer.charset = Some("utf-8".into());
     let mut page = Page::open(&answer, Rc::new(Shared(web.clone())), Options::new(Size::new(800.0, 600.0)));
     run(&mut page, 50);

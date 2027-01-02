@@ -1,0 +1,51 @@
+— valores
+auto,normal,normal,auto,inherit [true, true, true, true, true]
+fontKerning "none" "none"
+fontKerning "normal" "normal"
+fontKerning "auto" "auto"
+fontKerning "NONE" "auto"
+fontKerning "otra" "auto"
+fontKerning "" "auto"
+fontStretch "condensed" "condensed"
+fontStretch "ultra-expanded" "ultra-expanded"
+fontStretch "semi-condensed" "semi-condensed"
+fontStretch "50%" "semi-condensed"
+fontStretch "CONDENSED" "semi-condensed"
+fontStretch "otra" "semi-condensed"
+fontStretch "normal" "normal"
+fontVariantCaps "small-caps" "small-caps"
+fontVariantCaps "all-small-caps" "all-small-caps"
+fontVariantCaps "petite-caps" "petite-caps"
+fontVariantCaps "all-petite-caps" "all-petite-caps"
+fontVariantCaps "unicase" "unicase"
+fontVariantCaps "titling-caps" "titling-caps"
+fontVariantCaps "SMALL-CAPS" "titling-caps"
+fontVariantCaps "otra" "titling-caps"
+fontVariantCaps "normal" "normal"
+textRendering "optimizeSpeed" "optimizeSpeed"
+textRendering "optimizeLegibility" "optimizeLegibility"
+textRendering "geometricPrecision" "geometricPrecision"
+textRendering "optimizespeed" "geometricPrecision"
+textRendering "otra" "geometricPrecision"
+textRendering "auto" "auto"
+lang "tr" "tr"
+lang "zh-Hans" "zh-Hans"
+lang "" ""
+lang "x y" "x y"
+lang "inherit" "inherit"
+none,normal,small-caps,optimizeSpeed,tr
+condensed
+none,normal,normal,optimizeSpeed,tr
+none,condensed,small-caps,optimizeSpeed,tr
+auto,normal,normal,auto,inherit
+— lo que cambia el dibujo
+kerning [1, true] [0, false] [0, false]
+versalitas [1, true] [-1, true] [0, false]
+anchura [-1, true] [0, false]
+turco [0, true] [0, false]
+-1
+— líneas de base
+alphabetic 71 -0 -22 89 22
+hanging 0 -71 -93 18 93
+ideographic 93 22 0 111 0
+true true true

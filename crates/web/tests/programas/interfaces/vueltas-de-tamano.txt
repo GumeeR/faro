@@ -1,0 +1,37 @@
+— hacia dentro
+al empezar: - / - / -
+uno: A[a200] B[c100] / - / -
+otro: A[a300] B[c150] / - / -
+los mismos: A[a80] A[b40 c40] B[c40] / - / -
+— hacia fuera
+al empezar: - / - / -
+el de dentro: A[b60] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / B[a180] / -
+él mismo: C[c32] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / C[c33] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / C[c34] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0!
+sigue: C[c37] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / C[c38] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / C[c39] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0!
+ya no: - / - / -
+— al lado
+al empezar: - / - / -
+cambia a: A[a140] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / B[b140] / -
+se quita: A[a0] B[b0] / - / -
+vuelve: A[a140] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / B[b140] / -
+— unos a otros
+al empezar: - / - / -
+deja uno: A[a40] B[b20] C[b20] / - / -
+deja todos: A[a60] B[b30] / - / -
+vuelve: A[a80] B[b40] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / B[a80] / -
+ya recolocado: A[a90] B[b7 a90] / - / -
+sin recolocar: A[a100] B[b50 a100] ¡ResizeObserver loop completed with undelivered notifications. null true false true 0 0! / B[b9] / -
+quitado: A[a110] B[b0 a110] / - / -
+— con los demás
+al empezar: - / - / -
+se ve ya cambiado: A[a33] io66 / - / -
+si uno falla: - / - / -
+— lo de un marco
+al empezar: A[d200] iodtrue
+30
+cambia dentro: A[d200]
+70
+otra vez: A[d90]
+se va: iodfalse
+vuelve: iodtrue
+se quita: A[d0] iodfalse

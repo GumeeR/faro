@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclas.js"></script>
+<body>
+<script>
+// Cambios al azar (sin que lo desplazado se ajuste solo: el orden en que Chromium ajusta unas cajas dentro de otras cambia de una vez a otra), y dónde está cada caja antes y después de cada fotograma.
+let s = 20270101;
+const r = (n) => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) % n; };
+const de = (xs) => xs[r(xs.length)];
+const SITIOS = ['position-area: bottom', 'position-area: top', 'position-area: right span-bottom', 'position-area: left', 'position-area: bottom span-right', 'left: anchor(right); top: anchor(top)', 'bottom: anchor(top); right: anchor(right)', 'left: anchor(left); top: calc(anchor(bottom) + 5px)', 'place-self: anchor-center', 'justify-self: anchor-center; top: anchor(bottom)'];
+const OTRAS = ['none', 'flip-block', 'flip-inline', 'flip-block, flip-inline, flip-block flip-inline', 'right, left, top, bottom', 'flip-start', '--x, flip-block'];
+const caso = () => {
+  const ancla = (n) => `<div class=a id=a${n} style="position: relative; left: ${r(20) * 10}px; top: 0; anchor-name: --a${n}"></div>`;
+  const t = (n) => `<div class=t id=t${n} style="position: ${de(['absolute', 'absolute', 'fixed'])}; position-anchor: --a${r(3)}; ${de(SITIOS)}; position-try-fallbacks: ${de(OTRAS)}; width: ${10 + r(8) * 10}px; height: ${10 + r(8) * 10}px"></div>`;
+  return `<style>@position-try --x { position-area: bottom right; margin: 3px; }</style><div class=barra id=c0 style="overflow-anchor: none; height: ${80 + r(8) * 10}px"><div style="height: ${r(6) * 10}px"></div>${ancla(0)}<div class=barra id=c1 style="height: 60px; ${de(['', 'position: relative'])}"><div style="height: ${r(4) * 10}px"></div>${ancla(1)}${r(2) ? t(2) : '<i id=t2></i>'}<div class=alto></div></div><div class=alto></div></div>${ancla(2)}${t(0)}${t(1)}`;
+};
+const todas = () => [0, 1, 2].map((n) => caja($('t' + n)).replace(/ .*/, '')).join(' ');
+for (let n = 0; n < 30; n++) prueba('caso ' + n, async () => {
+  pon(caso(), de(['', '', 'direction: rtl', 'height: 120px', 'overflow: hidden'])); await fotograma(); log(todas());
+  for (let paso = 0; paso < 8; paso++) {
+    const que = r(7), k = r(3), e = $('t' + k).style, a = $('a' + k).style;
+    if (que < 3) { const c = r(2); $('c' + c).scrollTop = r(9) * 10; log('desplaza', c, $('c' + c).scrollTop); }
+    else if (que === 3) { e.width = 10 + r(12) * 10 + 'px'; log('ancho', k, e.width); }
+    else if (que === 4) { e.height = 10 + r(12) * 10 + 'px'; log('alto', k, e.height); }
+    else if (que === 5) { a.left = r(25) * 10 + 'px'; log('ancla', k, a.left); }
+    else { a.height = 10 + r(5) * 10 + 'px'; log('ancla alta', k, a.height); }
+    const ya = todas(); await fotograma(); log(' ', ya, '→', todas());
+  }
+});
+</script>

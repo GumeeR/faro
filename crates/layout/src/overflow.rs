@@ -9,7 +9,7 @@ use faro_css::values::{
 };
 
 use crate::sizing;
-use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, LineItem, Source, Sticky};
+use crate::tree::{BoxId, BoxKind, FieldText, LayoutBox, LayoutTree, LineItem, Source, Sticky};
 
 /// Calcula [`scrollable`](LayoutBox::scrollable) y [`sticky`](LayoutBox::sticky) de todas las cajas (CSS Overflow 3 §3.2). Un padre va siempre antes
 /// que sus hijos en el árbol: del último al primero, cada caja ya sabe hasta dónde llega todo lo que contiene.
@@ -35,6 +35,9 @@ pub(crate) fn finish_stale(tree: &mut LayoutTree) {
     let mut adrift: HashMap<BoxId, Vec<BoxId>> = HashMap::default();
     for i in 0..tree.adrift.len() {
         let (id, container) = tree.adrift[i];
+        if tree.waiting.contains(&id) {
+            continue;
+        }
         if let Some(target) = target_in(tree, id, container) {
             adrift.entry(target).or_default().push(id);
         }
@@ -80,6 +83,28 @@ fn peg(tree: &mut LayoutTree) {
     }
 }
 
+/// Lo que se puede recorrer de una caja con barra contando solo lo que está en el flujo, en las coordenadas de su caja de borde.
+pub(crate) fn flow_area(tree: &LayoutTree, id: BoxId) -> Rect<Lu> {
+    let mut reach = Reach::default();
+    add_lines(tree, id, &mut reach);
+    let mut open = vec![id];
+    while let Some(owner) = open.pop() {
+        for child in tree[owner].children() {
+            let b = &tree[*child];
+            if b.is_fragmented() {
+                open.push(*child);
+            } else if !b.is_out_of_flow() {
+                add_child(tree, *child, id, &mut reach);
+            }
+        }
+    }
+    let b = &tree[id];
+    let rtl = *b.style.direction() == Direction::Rtl;
+    let (left, right) = if rtl { (b.padding.left, Lu::ZERO) } else { (Lu::ZERO, b.padding.right) };
+    let padded = reach.in_flow.map(|area| area.outset(Sides::new(Lu::ZERO, right, b.padding.bottom, left)));
+    reachable(b, padded.filter(|area| !area.is_empty()).unwrap_or(b.padding_box()))
+}
+
 /// Lo que llena una caja por dentro, en las coordenadas de su caja de borde.
 #[derive(Clone, Copy, Default)]
 struct Reach {
@@ -95,6 +120,10 @@ struct Reach {
 /// Añade lo que ocupan las líneas y las columnas de una caja, y sus pistas si es una rejilla.
 fn add_lines(tree: &LayoutTree, id: BoxId, r: &mut Reach) {
     let b = &tree[id];
+    if b.field == Some(FieldText::Hint) {
+        // El texto de ejemplo no se desplaza, por largo que sea.
+        return;
+    }
     if let Some(columns) = &b.columns {
         // Las líneas y los bloques que contiene están en la columna continua: lo que ocupan de verdad son las columnas.
         for slice in &columns.slices {
@@ -259,7 +288,7 @@ fn clip(b: &LayoutBox, all: Rect<Lu>) -> Rect<Lu> {
 fn scrollable(b: &LayoutBox, reach: &Reach) -> Rect<Lu> {
     let padding_box = b.padding_box();
     let mut all = reach.all.unwrap_or(padding_box);
-    if let Some(in_flow) = reach.in_flow.filter(|_| b.is_scroll_container()) {
+    if let Some(in_flow) = reach.in_flow.filter(|_| b.is_scroll_container() || b.field.is_some()) {
         // El relleno del final también se ve al llegar al fondo.
         let rtl = *b.style.direction() == Direction::Rtl;
         let (left, right) = if rtl { (b.padding.left, Lu::ZERO) } else { (Lu::ZERO, b.padding.right) };

@@ -253,16 +253,16 @@ macro_rules! with_longhands {
 
             reset SpacingGroup spacing {
                 MarginTop margin_top "margin-top":
-                    AutoOr<LengthPercentage> => AutoOr<LengthOrPercentage> = AutoOr::Value(LengthOrPercentage::ZERO), Layout,
+                    AutoOr<MarginLength> => AutoOr<LengthOrPercentage> = AutoOr::Value(LengthOrPercentage::ZERO), Layout,
                     quirky;
                 MarginRight margin_right "margin-right":
-                    AutoOr<LengthPercentage> => AutoOr<LengthOrPercentage> = AutoOr::Value(LengthOrPercentage::ZERO), Layout,
+                    AutoOr<MarginLength> => AutoOr<LengthOrPercentage> = AutoOr::Value(LengthOrPercentage::ZERO), Layout,
                     quirky;
                 MarginBottom margin_bottom "margin-bottom":
-                    AutoOr<LengthPercentage> => AutoOr<LengthOrPercentage> = AutoOr::Value(LengthOrPercentage::ZERO), Layout,
+                    AutoOr<MarginLength> => AutoOr<LengthOrPercentage> = AutoOr::Value(LengthOrPercentage::ZERO), Layout,
                     quirky;
                 MarginLeft margin_left "margin-left":
-                    AutoOr<LengthPercentage> => AutoOr<LengthOrPercentage> = AutoOr::Value(LengthOrPercentage::ZERO), Layout,
+                    AutoOr<MarginLength> => AutoOr<LengthOrPercentage> = AutoOr::Value(LengthOrPercentage::ZERO), Layout,
                     quirky;
                 PaddingTop padding_top "padding-top":
                     NonNegative<LengthPercentage> => LengthOrPercentage = LengthOrPercentage::ZERO, Layout, quirky;
@@ -272,10 +272,10 @@ macro_rules! with_longhands {
                     NonNegative<LengthPercentage> => LengthOrPercentage = LengthOrPercentage::ZERO, Layout, quirky;
                 PaddingLeft padding_left "padding-left":
                     NonNegative<LengthPercentage> => LengthOrPercentage = LengthOrPercentage::ZERO, Layout, quirky;
-                Top top "top": AutoOr<LengthPercentage> => AutoOr<LengthOrPercentage> = AutoOr::Auto, Layout, quirky;
-                Right right "right": AutoOr<LengthPercentage> => AutoOr<LengthOrPercentage> = AutoOr::Auto, Layout, quirky;
-                Bottom bottom "bottom": AutoOr<LengthPercentage> => AutoOr<LengthOrPercentage> = AutoOr::Auto, Layout, quirky;
-                Left left "left": AutoOr<LengthPercentage> => AutoOr<LengthOrPercentage> = AutoOr::Auto, Layout, quirky;
+                Top top "top": AutoOr<InsetLength> => AutoOr<LengthOrPercentage> = AutoOr::Auto, Layout, quirky;
+                Right right "right": AutoOr<InsetLength> => AutoOr<LengthOrPercentage> = AutoOr::Auto, Layout, quirky;
+                Bottom bottom "bottom": AutoOr<InsetLength> => AutoOr<LengthOrPercentage> = AutoOr::Auto, Layout, quirky;
+                Left left "left": AutoOr<InsetLength> => AutoOr<LengthOrPercentage> = AutoOr::Auto, Layout, quirky;
                 MarginTrim margin_trim "margin-trim": MarginTrim = MarginTrim::None, Layout;
             }
 
@@ -421,6 +421,17 @@ macro_rules! with_longhands {
                 ColumnRuleStyle column_rule_style "column-rule-style": BorderStyle = BorderStyle::None, Paint;
                 ColumnRuleColor column_rule_color "column-rule-color":
                     SpecifiedColor => Color = Color::CurrentColor, Paint;
+                // Con las columnas porque las usa muy poca gente y, mientras sea así, no ocupan nada en ningún estilo.
+                AnchorName anchor_names "anchor-name": AnchorNames = NoneOrList::none(), Layout;
+                AnchorScope anchor_scope "anchor-scope": AnchorScope = AnchorScope::None, Layout;
+                PositionAnchor position_anchor "position-anchor": PositionAnchor = PositionAnchor::Normal, Layout;
+                PositionArea position_area "position-area": NoneOr<PositionArea> = NoneOr::None, Layout;
+                PositionTryOrder position_try_order "position-try-order":
+                    PositionTryOrder = PositionTryOrder::Normal, Layout;
+                PositionTryFallbacks position_try_fallbacks "position-try-fallbacks":
+                    TryFallbacks = NoneOrList::none(), Layout;
+                PositionVisibility position_visibility "position-visibility":
+                    PositionVisibility = PositionVisibility::INITIAL, Layout;
             }
 
             reset DecorationGroup decoration {

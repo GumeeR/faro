@@ -223,3 +223,22 @@ fn en_privado_no_se_toca_el_disco() {
     assert_eq!(profile.save(), "");
     assert!(profile.dir.is_none() && profile.owner.is_none() && profile.is_dirty);
 }
+
+#[test]
+fn donde_no_se_bloquea_se_recuerda() {
+    let dir = Folder::new("escudo");
+    let trust = |names: &[&str]| names.iter().map(|&name| name.to_owned()).collect();
+    let mut one = dir.open();
+    assert_eq!(one.shield(), Choice::default());
+    one.set_shield(&Choice { is_off: true, trusted: trust(&["a.es", "b.es"]) });
+    one.save();
+    let mut two = dir.open();
+    assert_eq!(two.shield(), Choice { is_off: true, trusted: trust(&["b.es", "a.es"]) });
+    // Los sitios se olvidan con el historial; el ajuste, no.
+    two.forget();
+    two.save();
+    assert_eq!(dir.open().shield(), Choice { is_off: true, trusted: trust(&[]) });
+    two.set_shield(&Choice::default());
+    two.save();
+    assert_eq!(dir.open().shield(), Choice::default());
+}

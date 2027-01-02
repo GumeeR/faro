@@ -29,6 +29,7 @@ use self::objc::{
 };
 pub use self::pulse::Pulse;
 pub(crate) use self::surface::{Held, Surface};
+use crate::full::Turning;
 use crate::{App, Cursor, Error, Event, Menu, Modifiers, MouseButton, Scene, Swipe, WindowOptions};
 
 type CfRef = *const c_void;
@@ -154,6 +155,7 @@ pub struct Window {
     is_screen_off: Cell<bool>,
     /// Lo último que se contó con [`Event::Covered`].
     was_covered: Cell<bool>,
+    turning: RefCell<Turning>,
 }
 
 /// Despierta el bucle de la ventana desde cualquier hilo: llega un [`Event::Woken`].
@@ -330,6 +332,9 @@ impl Window {
             msg![id, c"setContentMinSize:", CgSize { width, height } => CgSize; ()];
             msg![id, c"setAcceptsMouseMovedEvents:", true => bool; ()];
             msg![id, c"setTabbingMode:", 2 => isize; ()];
+            /// `NSWindowCollectionBehaviorFullScreenPrimary`: el botón verde la lleva a su propio escritorio.
+            const FULL_SCREEN: usize = 1 << 7;
+            msg![id, c"setCollectionBehavior:", FULL_SCREEN => usize; ()];
 
             // La vista *aloja* su capa: ponérsela antes de `setWantsLayer:` hace que AppKit no dibuje nunca en ella.
             let view = Owned::from_new(msg![class(c"FaroView"), c"new"; Id]);
@@ -368,6 +373,7 @@ impl Window {
                 composing: Cell::new(false),
                 is_screen_off: Cell::new(false),
                 was_covered: Cell::new(false),
+                turning: RefCell::default(),
             }
         }
     }
@@ -540,6 +546,28 @@ impl Window {
     pub fn toggle_zoom(&self) {
         // SAFETY: `zoom:` recibe el remitente, que puede ser nulo.
         unsafe { msg![self.window.id(), c"zoom:", NIL => Id; ()] }
+    }
+
+    /// Ocupa toda la pantalla, en su propio escritorio. Mientras cambia, no.
+    pub fn is_full_screen(&self) -> bool {
+        let turning = self.turning.borrow();
+        turning.is_full && !turning.is_busy()
+    }
+
+    /// La pone a pantalla completa o la deja como estaba. Tarda casi un segundo: al acabar llega un [`Event::FullScreen`].
+    pub fn set_full_screen(&self, is_full: bool) {
+        if self.turning.borrow_mut().ask(is_full, Instant::now()) {
+            self.toggle_full_screen();
+        }
+    }
+
+    fn toggle_full_screen(&self) {
+        // SAFETY: es de NSObject, y `toggleFullScreen:` recibe el remitente, que puede ser nulo. Se hace en la siguiente vuelta del bucle: cambia el tamaño
+        // de la ventana, y ahora puede haber un suceso a medio atender.
+        unsafe {
+            msg![self.window.id(), c"performSelector:withObject:afterDelay:",
+                sel(c"toggleFullScreen:") => Sel, NIL => Id, 0.0 => f64; ()];
+        }
     }
 
     /// Cierra la ventana. [`run`] vuelve cuando la aplicación termine lo que está haciendo.
@@ -722,7 +750,16 @@ pub fn system_is_dark() -> bool {
     })
 }
 
-pub use memory::{Memory, with_own_memory};
+/// El idioma que la persona ha puesto en primer lugar en los ajustes del equipo, como `es-CO`. Vacío si no se sabe.
+pub fn system_language() -> String {
+    // SAFETY: firmas de NSLocale y de NSArray. `firstObject` da nulo si la lista está vacía.
+    autorelease_pool(|| unsafe {
+        let languages = msg![class(c"NSLocale"), c"preferredLanguages"; Id];
+        from_ns_string(msg![languages, c"firstObject"; Id])
+    })
+}
+
+pub use memory::{Memory, mark_short_lived, short_lived_sheets, with_own_memory};
 
 /// Al equipo le falta memoria: está comprimiendo la de los programas, o llevándola al disco.
 pub fn is_short_of_memory() -> bool {

@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<input id=i value="hola mundo"><textarea id=t>ab</textarea><input id=ro value=x readonly><div id=e contenteditable>uno <b id=n>dos</b> <i id=it>tres</i></div><p id=p>fijo</p>
+<div style="text-align:center" contenteditable id=c><u id=u>u</u><s id=s>s</s><sub id=sb>1</sub><sup id=sp>2</sup></div><ul contenteditable><li id=li>x</li></ul>
+<script>
+const ORDENES = ['selectAll', 'unselect', 'insertText', 'insertLineBreak', 'delete', 'forwardDelete', 'undo', 'redo'];
+const q = (n) => [document.queryCommandSupported(n), document.queryCommandEnabled(n), document.queryCommandState(n), document.queryCommandIndeterm(n), JSON.stringify(document.queryCommandValue(n))].join();
+const todas = (donde) => { log(donde, ORDENES.filter((n) => donde !== 'editable' || (n !== 'undo' && n !== 'redo')).map((n) => n + '=' + q(n)).join(' ')); };
+const sucesos = [];
+for (const type of ['beforeinput', 'input']) addEventListener(type, (x) => sucesos.push(type + ':' + x.inputType + ':' + x.data), true);
+// Faro no cambia por `&nbsp;` los espacios que se quedan sueltos al borrar.
+const ver = (x) => x.innerHTML.replaceAll('&nbsp;', ' ');
+const hacer = (orden, valor) => { sucesos.length = 0; const r = document.execCommand(orden, false, valor); log(orden, valor ?? '', r, sucesos); };
+prueba('sin nada enfocado', () => {
+  todas('nada'); log(q('nada'), q(''), q('paste'), document.execCommand('nada'), document.execCommand(''), lanza(() => document.execCommand()));
+  hacer('copy'); hacer('cut');
+});
+prueba('en un campo', () => {
+  i.focus(); i.setSelectionRange(0, 4); todas('campo');
+  hacer('insertText', 'adiós'); log(i.value, i.selectionStart, i.selectionEnd, document.queryCommandEnabled('undo'), document.queryCommandEnabled('redo'));
+  hacer('delete'); log(i.value, i.selectionStart);
+  i.setSelectionRange(0, 0); hacer('forwardDelete'); log(i.value, i.selectionStart);
+  hacer('undo'); log(i.value); log(document.queryCommandEnabled('redo')); hacer('redo'); log(i.value);
+  i.setSelectionRange(1, 3); hacer('delete'); log(i.value, i.selectionStart);
+  hacer('selectAll'); log(i.selectionStart, i.selectionEnd);
+  hacer('INSERTTEXT', 'z'); log(i.value);
+  hacer('insertLineBreak'); log(i.value);
+});
+prueba('en un área y en uno que no se escribe', () => {
+  t.focus(); t.setSelectionRange(1, 1); hacer('insertLineBreak'); log(JSON.stringify(t.value)); hacer('insertText', 'q'); log(JSON.stringify(t.value));
+  ro.focus(); ro.select(); hacer('insertText', 'no'); hacer('delete'); log(ro.value, document.queryCommandEnabled('insertText'), document.queryCommandEnabled('selectAll'));
+  document.activeElement.blur();
+});
+prueba('en texto editable', () => {
+  e.focus(); const s = getSelection(); s.setBaseAndExtent(e.firstChild, 1, e.firstChild, 2); todas('editable');
+  hacer('insertText', 'X'); log(ver(e)); hacer('delete'); log(ver(e)); hacer('forwardDelete'); log(ver(e));
+  s.setBaseAndExtent(e.firstChild, 0, e.firstChild, 0); hacer('insertText', 'ñ'); log(e.textContent.replace(/\u00a0/g, ' '));
+  hacer('unselect'); log(s.rangeCount, q('unselect'));
+  s.collapse(p.firstChild, 1); hacer('insertText', 'no'); log(p.textContent, document.queryCommandEnabled('insertText'), document.queryCommandEnabled('delete'));
+});
+prueba('cómo está lo elegido', () => {
+  const s = getSelection();
+  const como = (id, ...nombres) => { const x = document.getElementById(id); s.setBaseAndExtent(x.firstChild, 0, x.firstChild, x.firstChild.length); log(id, nombres.map((n) => n + ' ' + document.queryCommandState(n) + ' ' + JSON.stringify(document.queryCommandValue(n))).join(' ')); };
+  for (const id of ['n', 'it', 'u', 's', 'sb', 'sp', 'li', 'p']) como(id, 'bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'justifyLeft', 'justifyCenter', 'insertUnorderedList', 'insertOrderedList');
+  s.setBaseAndExtent(e.firstChild, 0, n.firstChild, 1); log(document.queryCommandState('bold'), document.queryCommandIndeterm('bold'), document.queryCommandValue('bold'));
+});
+</script>

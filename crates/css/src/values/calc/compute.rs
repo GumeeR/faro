@@ -1,8 +1,11 @@
 //! Del árbol analizado al calculado: se resuelve todo menos los porcentajes.
 
+use std::sync::Arc;
+
 use super::functions::MathFunction;
 use super::{CalcType, Node, Operator};
-use crate::context::ComputeContext;
+use crate::context::{ComputeContext, Dependencies};
+use crate::values::anchor::AnchorFunction;
 use crate::values::units::{Quantity, Unit};
 
 /// Valor de la forma `constante + porcentaje · base`, que cubre toda la aritmética con unidades sin funciones por medio.
@@ -42,6 +45,10 @@ impl Node {
                 });
                 Node::call(*function, args.collect())
             }
+            Node::Anchor(function) => {
+                cx.depend(Dependencies::ANCHORS);
+                Node::Anchor(Arc::new(function.compute(cx)))
+            }
         }
     }
 
@@ -54,7 +61,7 @@ impl Node {
                 let ty = unit.quantity().map_or(CalcType::NUMBER, CalcType::of);
                 Some(Linear { constant: *value, percent: None, ty })
             }
-            Node::Keyword(_) | Node::Call(..) => None,
+            Node::Keyword(_) | Node::Call(..) | Node::Anchor(_) => None,
             Node::Sum(terms) => {
                 let mut terms =
                     terms.iter().map(|(negative, t)| t.linear().map(|l| if *negative { l.scale(-1.0) } else { l }));
@@ -103,13 +110,15 @@ impl Node {
                 let values: Vec<f64> = args.iter().map(|a| a.evaluate(base)).collect();
                 function.apply(&values, degrees)
             }
+            // También se sustituyen antes. Donde no se ha hecho es que no hay ancla.
+            Node::Anchor(function) => function.fallback_node().map_or(0.0, |fallback| fallback.evaluate(base)),
         }
     }
 
     fn is_angle(&self) -> bool {
         match self {
             Node::Literal(_, unit) => *unit == Unit::Deg,
-            Node::Keyword(_) => false,
+            Node::Keyword(_) | Node::Anchor(_) => false,
             Node::Sum(terms) => terms.first().is_some_and(|(_, t)| t.is_angle()),
             Node::Product(items) => items.iter().any(Node::is_angle),
             Node::Typed(..) => self.linear().is_some_and(|l| l.ty == CalcType::of(Quantity::Angle)),
@@ -121,19 +130,39 @@ impl Node {
 
     /// Sustituye una palabra por un valor: `size` por el tamaño de verdad, `r` por el canal rojo.
     pub fn substitute(&self, value: &impl Fn(super::Keyword) -> Node) -> Node {
-        match self {
-            Node::Literal(..) => self.clone(),
-            Node::Keyword(keyword) => value(*keyword),
-            Node::Sum(terms) => Node::sum_all(terms.iter().map(|(negative, t)| (*negative, t.substitute(value)))),
+        let leaf = &mut |leaf: &Node| match leaf {
+            Node::Keyword(keyword) => Some(value(*keyword)),
+            other => Some(other.clone()),
+        };
+        self.rewrite(leaf).unwrap_or_else(|| self.clone())
+    }
+
+    /// Cambia las preguntas sobre anclas por lo que se conteste. `None` si alguna se queda sin respuesta: entonces no vale nada.
+    pub fn answer(&self, answer: &mut impl FnMut(&AnchorFunction) -> Option<Node>) -> Option<Node> {
+        self.rewrite(&mut |leaf| match leaf {
+            Node::Anchor(function) => answer(function),
+            other => Some(other.clone()),
+        })
+    }
+
+    /// El mismo árbol con otras hojas, vuelto a simplificar. `None` si alguna falta.
+    fn rewrite(&self, leaf: &mut impl FnMut(&Node) -> Option<Node>) -> Option<Node> {
+        Some(match self {
+            Node::Literal(..) | Node::Keyword(_) | Node::Anchor(_) => leaf(self)?,
+            Node::Sum(terms) => {
+                let terms: Option<Vec<_>> =
+                    terms.iter().map(|(negative, t)| Some((*negative, t.rewrite(leaf)?))).collect();
+                Node::sum_all(terms?)
+            }
             Node::Product(factors) => {
-                let factors = factors.iter().map(|f| f.substitute(value));
-                factors.reduce(|a, b| Node::product(a, b, false)).unwrap_or(Node::number(1.0))
+                let factors: Option<Vec<Node>> = factors.iter().map(|f| f.rewrite(leaf)).collect();
+                factors?.into_iter().reduce(|a, b| Node::product(a, b, false)).unwrap_or(Node::number(1.0))
             }
-            Node::Typed(op, sides) => {
-                Node::Typed(*op, Box::new([sides[0].substitute(value), sides[1].substitute(value)]))
+            Node::Typed(op, sides) => Node::Typed(*op, Box::new([sides[0].rewrite(leaf)?, sides[1].rewrite(leaf)?])),
+            Node::Call(function, args) => {
+                Node::call(*function, args.iter().map(|a| a.rewrite(leaf)).collect::<Option<_>>()?)
             }
-            Node::Call(function, args) => Node::call(*function, args.iter().map(|a| a.substitute(value)).collect()),
-        }
+        })
     }
 }
 

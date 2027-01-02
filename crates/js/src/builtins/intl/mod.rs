@@ -127,7 +127,8 @@ fn install_class<T: Kind>(ctx: &mut Context, intl: &Object, length: u32, constru
     let realm = ctx.realm();
     let prototype = T::prototype(realm.intrinsics());
     let name = T::NAME.trim_start_matches("Intl.");
-    let constructor = ctx.native_function(JsString::new(name), length, NativeCode::Plain(construct), true);
+    let constructor =
+        ctx.native_function(NativeCode::Plain { call: construct, name: JsString::new(name), length }, true);
     let names = ctx.names();
     constructor.put_own(&names.prototype, Property::data(prototype, Attrs::NONE));
     prototype.set_raw_proto(Some(realm.intrinsics().object_prototype.clone()));

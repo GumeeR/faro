@@ -1,7 +1,8 @@
 //! Pasa los programas de `tests/programas` y compara lo que apuntan con lo que apuntó Chromium.
 //!
 //! Con `PROGRAMAS=sombra` solo los que tienen eso en la ruta. Las respuestas se generan con
-//! `node herramientas/oraculo.mjs dorar registro crates/web/tests/programas`.
+//! `node herramientas/oraculo.mjs dorar registro crates/web/tests/programas`. Lo que salga por la consola también cuenta como apuntado, salvo que la página
+//! diga `<!-- avisa -->`.
 
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
@@ -37,26 +38,48 @@ fn show_until(page: &mut Page, now: &mut Duration, end: Duration) {
     page.advance(*now);
 }
 
-/// Lo que apunta un programa, y lo que haya salido por la consola. Con `is_shown`, mientras lo enseña una ventana.
-fn run(path: PathBuf, is_shown: bool) -> String {
+const AVISA: &[u8] = b"<!-- avisa -->";
+
+/// Cómo se pasan los programas.
+#[derive(Clone, Copy, PartialEq)]
+enum Way {
+    Plain,
+    /// Mientras los enseña una ventana.
+    Shown,
+    /// Soltando cada poco todo lo que no usa nadie: lo que se suelte de más se nota en lo que apuntan.
+    Cleaned,
+    /// Lo mismo mirando solo lo reciente, y todo de vez en cuando: así hay cosas de las dos edades.
+    Recent,
+}
+
+/// Lo que apunta un programa, y lo que haya salido por la consola.
+fn run(path: PathBuf, way: Way) -> String {
     let work = move || {
         let url = Url::from_file_path(&path.to_string_lossy()).expect("es una ruta");
         let answer = read_local(&url).expect("se lee");
-        let options = Options { moves_alone: is_shown, ..Options::new(Size::new(800.0, 600.0)) };
+        let size = Size::new(800.0, 600.0);
+        let options = Options { moves_alone: way == Way::Shown, full_screen: true, ..Options::new(size) };
         let (mut page, mut now) = (Page::open(&answer, Rc::new(Offline), options), Duration::from_millis(50));
         let mut wait = |page: &mut Page, until| {
-            if is_shown { show_until(page, &mut now, until) } else { page.run_until(until) }
+            if way == Way::Shown { show_until(page, &mut now, until) } else { page.run_until(until) }
         };
         page.run_until(Duration::from_millis(50));
         page.evaluate("registro.terminado().then((text) => { registro.final = text; }); 0").expect("carga el registro");
         for step in 1..=60 {
             wait(&mut page, Duration::from_millis(step * 100));
+            match way {
+                Way::Cleaned => page.clean(),
+                Way::Recent if step % 4 == 0 => page.clean(),
+                Way::Recent => page.clean_recent(),
+                Way::Plain | Way::Shown => {}
+            }
             if page.evaluate("'final' in registro ? 'sí' : ''").as_deref() == Ok("sí") {
                 break;
             }
         }
         let mut out = page.evaluate("registro.final ?? registro.texto() + '\\n(no termina)'").unwrap_or_else(|e| e);
-        for line in page.take_console() {
+        let may_warn = answer.body.windows(AVISA.len()).any(|part| part == AVISA);
+        for line in page.take_console().into_iter().filter(|_| !may_warn) {
             let _ = write!(out, "\n[{:?}] {}", line.level, line.text);
         }
         out
@@ -67,15 +90,25 @@ fn run(path: PathBuf, is_shown: bool) -> String {
 
 #[test]
 fn los_programas_apuntan_lo_mismo_que_en_chromium() {
-    compare(false);
+    compare(Way::Plain);
 }
 
 #[test]
 fn y_tambien_si_las_animaciones_las_mueve_la_ventana() {
-    compare(true);
+    compare(Way::Shown);
 }
 
-fn compare(is_shown: bool) {
+#[test]
+fn y_tambien_si_se_suelta_todo_lo_que_no_usa_nadie() {
+    compare(Way::Cleaned);
+}
+
+#[test]
+fn y_tambien_si_se_suelta_lo_reciente() {
+    compare(Way::Recent);
+}
+
+fn compare(way: Way) {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/programas");
     let filter = std::env::var("PROGRAMAS").ok();
     let mut all = Vec::new();
@@ -87,7 +120,7 @@ fn compare(is_shown: bool) {
             continue;
         }
         let golden = std::fs::read_to_string(path.with_extension("txt")).expect("falta su respuesta: hay que dorarlo");
-        let ours = run(path, is_shown);
+        let ours = run(path, way);
         let (mut expected, mut found) = (golden.trim_end().lines(), ours.trim_end().lines());
         loop {
             match (expected.next(), found.next()) {

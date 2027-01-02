@@ -111,7 +111,7 @@ fn construct(ctx: &mut Context, args: &[Value], is_shared: bool) -> JsResult {
         return Err(ctx.range_error("Invalid array buffer max length"));
     }
     // El máximo no se reserva, pero si nunca va a caber es mejor decirlo ya.
-    let reserved = ctx.reserve_bytes(max_length.unwrap_or(length))?;
+    let reserved = ctx.reserve_buffer(max_length.unwrap_or(length), 0)?;
     drop(reserved);
     let bytes = ctx.zeroed(length)?;
     let data = BufferData::new(bytes, max_length.map(|max| max as usize), is_shared);
@@ -205,7 +205,7 @@ fn transfer(ctx: &mut Context, this: &Value, args: &[Value], method: &str, keeps
     if max.is_some_and(|max| length > max as u64) {
         return Err(ctx.range_error("Invalid array buffer length"));
     }
-    let reserved = ctx.reserve_bytes(length.saturating_sub(data.len() as u64))?;
+    let reserved = ctx.reserve_buffer(length, data.len())?;
     drop(reserved);
     let mut bytes = data.detach();
     let length = length as usize;

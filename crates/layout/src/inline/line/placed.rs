@@ -6,6 +6,7 @@ use faro_css::values::{Direction, PositionScheme, TextAlign, TextAlignLast, Text
 use faro_unicode::visual_order;
 
 use super::{Draft, Extent, LeafKind, Node, Place, Setting, Text};
+use crate::absolute;
 use crate::engine::{Edge, Engine, StaticPosition};
 use crate::fonts::TextStyle;
 use crate::inline::breaker::Row;
@@ -14,6 +15,7 @@ use crate::inline::shape::Shaped;
 use crate::inline::spacing::space_out;
 use crate::sizing;
 use crate::tree::{InlineFragment, Line, LineItem, TextFragment, TextRole};
+use crate::trim::{self, Trim};
 
 impl Draft {
     /// Coloca la línea. Devuelve también dónde habrían quedado las cajas fuera del flujo que hay en ella.
@@ -209,7 +211,8 @@ impl Draft {
             if self.is_visible { (style.ascent, style.descent) } else { (Lu::ZERO, Lu::ZERO) }
         };
         let text_fragment = |x: Lu, width: Lu, node: usize, text: &Text| {
-            let style = &p.styles[self.nodes[node].style];
+            // El texto de ejemplo de un campo no está en ninguna caja, y su estilo va detrás del del campo.
+            let style = if p.is_field { p.styles.last() } else { None }.unwrap_or(&p.styles[self.nodes[node].style]);
             let (ascent, descent) = height(&style.text);
             let at = offsets[node] - setting.at;
             TextFragment {
@@ -230,7 +233,13 @@ impl Draft {
             while let Some(fragment) = spread.fragments.get(next).filter(|f| f.first == v) {
                 let node = &self.nodes[fragment.node];
                 let b = &engine.tree[node.id];
-                let (ascent, descent) = height(&p.styles[node.style].text);
+                let (mut ascent, mut descent) = height(&p.styles[node.style].text);
+                let trim = Trim::of_style(&b.style);
+                if self.is_visible && (trim.start || trim.end) {
+                    let (over, under) = trim::edges(&b.style, &p.styles[node.style].text);
+                    ascent = if trim.start { over } else { ascent };
+                    descent = if trim.end { under } else { descent };
+                }
                 let (above, below) = if self.is_visible {
                     (b.border.top + b.padding.top, b.border.bottom + b.padding.bottom)
                 } else {
@@ -316,8 +325,11 @@ impl Draft {
             }
             // Las cajas en línea en las que está también la mueven.
             let carried = sizing::inline_offset(&engine.tree, id, setting.percent);
-            let area = Rect::from_parts(point + carried - setting.at, Size::new(width, Lu::ZERO));
-            engine.set_static_position(id, StaticPosition { area, x: edge, ..StaticPosition::default() });
+            // De alto, lo que la línea.
+            let area = Rect::from_parts(point + carried - setting.at, Size::new(width, extent.height()));
+            let (across, down) = absolute::own_edges(engine.tree.base_style(id), place.rtl);
+            let (x, y) = (across.unwrap_or(edge), down.unwrap_or_default());
+            engine.set_static_position(id, StaticPosition { area, x, y, containing: None });
         }
     }
 }

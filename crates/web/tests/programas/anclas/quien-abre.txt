@@ -1,0 +1,61 @@
+— según cómo se abre
+popovertarget: true 140,100 20x30
+otra vez: false -120,-120 0x0
+el botón va detrás: true 140,100 20x30
+commandfor: true 140,100 20x30
+y lo cierra: false -120,-120 0x0
+showPopover con source: true 140,100 20x30
+togglePopover con source: true 140,100 20x30
+showPopover sin nada: true -120,-120 20x30
+sin usar su botón: true -120,-120 20x30
+primero con botón: true 140,100 20x30
+después sin él: true -120,-120 20x30
+— qué dice position-anchor
+normal con casilla: true 140,100 20x30
+normal con anchor(): true -113,-111 20x30
+normal centrado: true 270,165 20x30
+auto con casilla: true 140,100 20x30
+auto con anchor(): true 140,100 20x30
+auto centrado: true 110,75 20x30
+none con casilla: true -120,-120 20x30
+none con anchor(): true -113,-111 20x30
+none centrado: true 270,165 20x30
+--a con casilla: true 240,50 20x30
+--a con anchor(): true 240,50 20x30
+--a centrado: true 270,165 20x30
+--otro con casilla: true -120,-120 20x30
+--otro con anchor(): true -113,-111 20x30
+--otro centrado: true 270,165 20x30
+— si cambia el botón
+abierto: true 140,100 20x30
+se mueve: true 190,100 20x30
+se esconde: true -120,-120 20x30
+vuelve: true 190,100 20x30
+se va: true -120,-120 20x30
+el primero: true 140,100 20x30
+el segundo: true 240,140 20x30
+— sin sitio propio
+: true -120,-120 20x30
+position: absolute: true -120,-120 20x30
+left: anchor(right): true -120,-120 20x30
+top: anchor(bottom): true -120,-120 20x30
+dialog: -120,-120 20x30
+— pseudoelementos
+normal: 0px 0px 10px 12px bottom
+auto: 0px 0px 10px 12px bottom
+none: 0px 60px 10px 12px bottom
+con anchor(): 0px 140px 20px 12px
+— órdenes de un botón
+abre: p command toggle-popover true, p beforetoggle open true true false toggle-popover
+cierra: p command toggle-popover true, p beforetoggle closed true false false toggle-popover
+solo abre: p command show-popover true, p beforetoggle open true true false show-popover
+ya está: p command show-popover true true false show-popover
+solo cierra: p command hide-popover true, p beforetoggle closed true false false hide-popover
+no es ninguna:  false false 
+de la página: p command --mia true false false --mia
+a otro: n command --mia true false false --mia
+no es un popover: n command toggle-popover true false false toggle-popover
+se lo impiden: p command toggle-popover true false false toggle-popover
+apagado:  false false toggle-popover
+a nadie:  false false toggle-popover
+null null

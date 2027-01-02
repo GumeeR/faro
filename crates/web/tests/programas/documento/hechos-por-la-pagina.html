@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- avisa -->
+<meta charset="utf-8"><title>Guiones, módulos y hojas de direcciones blob:</title><script src="../registro.js"></script>
+<body>
+<script>
+window.orden = [];
+// Las direcciones no se escriben: cambian cada vez.
+const caso = (nombre, f) => prueba(nombre, async () => { try { log(String(await f())); } catch (e) { log(e.name, e.message.replace(/blob:\S+/g, 'BLOB')); } });
+const js = (t, type = 'text/javascript') => URL.createObjectURL(new Blob([t], { type }));
+const pon = (tag, a) => new Promise((ok) => { const e = document.createElement(tag); e.onload = () => ok('load'); e.onerror = () => ok('error'); a(e); document.body.append(e); if (e.suelta) URL.revokeObjectURL(e.suelta); setTimeout(() => ok('nada'), 800); });
+const color = (c) => { const e = document.createElement('p'); e.className = c; document.body.append(e); const v = getComputedStyle(e).color; e.remove(); return v; };
+caso('guion', async () => { const r = await pon('script', (e) => { e.src = js('window.a1 = document.currentScript.src.slice(0, 5)'); }); return r + window.a1; });
+caso('guion liberado', async () => { const r = await pon('script', (e) => { e.src = e.suelta = js('window.a2 = 1'); }); return r + window.a2; });
+caso('guion liberado antes', async () => { const r = await pon('script', (e) => { const u = js('window.a3 = 1'); URL.revokeObjectURL(u); e.src = u; }); return r + window.a3; });
+caso('guion src tarde', async () => { const s = document.createElement('script'); document.body.append(s); const u = js('window.a4 = 1'); return new Promise((ok) => { s.onload = () => ok('load' + window.a4); s.onerror = () => ok('error'); s.src = u; URL.revokeObjectURL(u); }); });
+caso('guion tipo raro', async () => { const r = await pon('script', (e) => { e.src = js('window.a5 = 1', 'text/html'); }); return r + window.a5; });
+caso('guion sin tipo', async () => { const r = await pon('script', (e) => { e.src = js('window.a6 = 1', ''); }); return r + window.a6; });
+caso('guion imagen', async () => { const r = await pon('script', (e) => { e.src = js('window.a7 = 1', 'image/png'); }); return r + window.a7; });
+caso('guion latin', async () => { const r = await pon('script', (e) => { e.src = js('window.a8 = "ñ"', ''); }); return r + window.a8; });
+caso('analizado', async () => { const f = document.createElement('iframe'); const u = js('window.x = document.getElementById("z")'); document.body.append(f); f.contentDocument.write(`<script src="${u}"><\/script><p id=z>`); f.contentDocument.close(); await new Promise((r) => setTimeout(r, 200)); return f.contentWindow.x === null; });
+caso('orden', async () => { const s = [1, 2, 3].map((i) => { const e = document.createElement('script'); e.async = false; e.src = i === 2 ? js('orden.push(2)') : 'data:text/javascript,orden.push(' + i + ')'; return e; }); document.body.append(...s); await new Promise((r) => setTimeout(r, 200)); return orden.join(); });
+caso('modulo', async () => { const r = await pon('script', (e) => { e.type = 'module'; e.src = js('window.b1 = import.meta.url.slice(0, 5)'); }); return r + window.b1; });
+caso('modulo liberado', async () => { const r = await pon('script', (e) => { e.type = 'module'; e.src = e.suelta = js('window.b2 = 1'); }); return r + window.b2; });
+caso('modulo sin tipo', async () => { const r = await pon('script', (e) => { e.type = 'module'; e.src = js('window.b3 = 1', ''); }); return r + window.b3; });
+caso('modulo html', async () => { const r = await pon('script', (e) => { e.type = 'module'; e.src = js('window.b4 = 1', 'text/html'); }); return r + window.b4; });
+caso('import()', async () => (await import(js('export const a = 7'))).a);
+caso('import() liberado', async () => { const u = js('export const a = 8'), p = import(u); URL.revokeObjectURL(u); return (await p).a; });
+caso('import() liberado antes', async () => { const u = js('export const a = 8'); URL.revokeObjectURL(u); return (await import(u)).a; });
+caso('import() dos veces', async () => { const u = js('export const a = {}'); const x = await import(u); URL.revokeObjectURL(u); return x === await import(u); });
+caso('import estatico', async () => (await import(js(`import { a } from '${js('export const a = 9')}'; export const b = a + 1`))).b);
+caso('import relativo', async () => (await import(js(`import { a } from './x.js'; export const b = a + 1`))).b);
+caso('import() sin tipo', async () => (await import(js('export const a = 7', ''))).a);
+caso('link', async () => { const r = await pon('link', (e) => { e.rel = 'stylesheet'; e.href = js('.c1{color:rgb(1,0,0)}', 'text/css'); }); return r + color('c1'); });
+caso('link liberado', async () => { const r = await pon('link', (e) => { e.rel = 'stylesheet'; e.href = e.suelta = js('.c2{color:rgb(2,0,0)}', 'text/css'); }); return r + color('c2'); });
+caso('link sin tipo', async () => { const r = await pon('link', (e) => { e.rel = 'stylesheet'; e.href = js('.c3{color:rgb(3,0,0)}', ''); }); return r + color('c3'); });
+caso('link html', async () => { const r = await pon('link', (e) => { e.rel = 'stylesheet'; e.href = js('.c3{color:rgb(3,0,0)}', 'text/html'); }); return r + color('c3'); });
+caso('link liberado antes', async () => { const r = await pon('link', (e) => { e.rel = 'stylesheet'; const u = js('.c4{color:rgb(4,0,0)}', 'text/css'); URL.revokeObjectURL(u); e.href = u; }); return r + color('c4'); });
+caso('link href tarde', async () => { const e = document.createElement('link'); e.rel = 'stylesheet'; document.body.append(e); const u = js('.c5{color:rgb(5,0,0)}', 'text/css'); return new Promise((ok) => { e.onload = () => ok('load' + color('c5')); e.onerror = () => ok('error'); e.href = u; URL.revokeObjectURL(u); }); });
+caso('@import', async () => { const u = js('.c6{color:rgb(6,0,0)}', 'text/css'); const r = await pon('style', (e) => { e.textContent = `@import url(${u});`; }); return r + color('c6'); });
+caso('@import liberado', async () => { const u = js('.c7{color:rgb(7,0,0)}', 'text/css'); const r = await pon('style', (e) => { e.textContent = `@import url(${u});`; e.suelta = u; }); return r + color('c7'); });
+caso('@import anidado', async () => { const u = js('.c8{color:rgb(8,0,0)}', 'text/css'); const r = await pon('link', (e) => { e.rel = 'stylesheet'; e.href = js(`@import url(${u});`, 'text/css'); }); return r + color('c8'); });
+caso('fuente', async () => { const f = new FontFace('x', `url(${js('no', 'font/ttf')})`); try { await f.load(); } catch (e) { return e.name; } });
+caso('link href', async () => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = js('.c9{color:rgb(9,0,0)}', 'text/css'); document.head.append(l); await new Promise((r) => l.onload = r); return [l.sheet.href.slice(0, 5), l.sheet.cssRules.length].join(); });
+caso('marco', async () => { const f = document.createElement('iframe'); document.body.append(f); const u = f.contentWindow.URL.createObjectURL(new f.contentWindow.Blob(['window.m1 = 1'], { type: 'text/javascript' })); const r = await pon('script', (e) => { e.src = u; }); return r + window.m1; });
+caso('ajeno', async () => { const r = await pon('script', (e) => { e.src = 'blob:https://otro.test/1234'; }); return r; });
+</script>

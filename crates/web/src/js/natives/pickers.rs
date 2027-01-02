@@ -99,7 +99,7 @@ pub(super) const PICKERS: &[(&str, NativeFn)] = &[
         let world = world(ctx);
         let piece = match args.arg(1) {
             Value::Object(_) => {
-                let spot = ctx.list_from_iterable(args.arg(1))?;
+                let spot = items(ctx, args.arg(1))?;
                 let point = Point::new(number(ctx, &spot, 0)? as f32, number(ctx, &spot, 1)? as f32);
                 world.core.borrow_mut().date_piece_at(node, point)
             }

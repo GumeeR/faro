@@ -6,9 +6,10 @@ use std::sync::Arc;
 use super::{CounterStyleRule, FontFaceRule, Stylesheet};
 use crate::conditions::{ContainerCondition, MediaList};
 use crate::declarations::DeclarationBlock;
+use crate::properties::{ComputedStyle, LonghandId, PropertyName, ShorthandId};
 use crate::selectors::SelectorList;
 use crate::syntax::{Parser, Token};
-use crate::values::{Identifier, Url};
+use crate::values::{DashedIdent, Identifier, Url};
 use crate::variables::RegisteredProperty;
 
 /// Una regla. Las que contienen a otras no las llevan dentro: las da [`Stylesheet::children`].
@@ -49,6 +50,8 @@ pub enum Rule {
     CounterStyle(CounterStyleRule),
     /// `@page`
     Page(PageRule),
+    /// `@position-try`
+    PositionTry(PositionTryRule),
 }
 
 /// Regla de estilo.
@@ -180,4 +183,55 @@ pub struct PageRule {
     pub selector: Box<str>,
     /// Sus declaraciones.
     pub declarations: DeclarationBlock,
+}
+
+/// `@position-try`: otra manera de colocar una caja anclada, para cuando no cabe.
+#[derive(Debug, Clone)]
+pub struct PositionTryRule {
+    /// Cómo la llama `position-try-fallbacks`.
+    pub name: DashedIdent,
+    /// Sus declaraciones.
+    pub declarations: Arc<DeclarationBlock>,
+}
+
+impl PositionTryRule {
+    /// Verdadero si una propiedad cabe en la regla: solo las que dicen dónde va la caja y cuánto mide.
+    pub fn admits(property: PropertyName) -> bool {
+        use {LonghandId as Long, ShorthandId as Short};
+        match property {
+            PropertyName::Shorthand(id) => matches!(
+                id,
+                Short::Margin
+                    | Short::MarginBlock
+                    | Short::MarginInline
+                    | Short::Inset
+                    | Short::InsetBlock
+                    | Short::InsetInline
+                    | Short::PlaceSelf
+            ),
+            // Las lógicas valen como sus físicas, que con cualquier escritura son del mismo grupo.
+            PropertyName::Longhand(id) => matches!(
+                id.to_physical(ComputedStyle::initial().axes()),
+                Long::MarginTop
+                    | Long::MarginRight
+                    | Long::MarginBottom
+                    | Long::MarginLeft
+                    | Long::Top
+                    | Long::Right
+                    | Long::Bottom
+                    | Long::Left
+                    | Long::Width
+                    | Long::Height
+                    | Long::MinWidth
+                    | Long::MinHeight
+                    | Long::MaxWidth
+                    | Long::MaxHeight
+                    | Long::AlignSelf
+                    | Long::JustifySelf
+                    | Long::PositionAnchor
+                    | Long::PositionArea
+            ),
+            PropertyName::All => false,
+        }
+    }
 }

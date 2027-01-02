@@ -1,0 +1,37 @@
+— template: solo la plantilla
+contenido 2 p
+ping li
+ping contenido
+— template: solo un nodo de dentro
+li contenido p false false
+ping li
+ping contenido
+— DocumentFragment: solo un hijo
+trozo q
+ping p
+ping trozo
+ping q
+ping trozo
+body q
+— DOMParser
+documento html body div false null leído
+ping div
+ping body
+ping html
+ping documento
+— createHTMLDocument
+documento html body div false null creado
+ping div
+ping body
+ping html
+ping documento
+— un nodo quitado de otro documento
+null documento div
+— un nodo adoptado desde otro documento
+true div null
+ping em
+ping div
+— XML
+xml a <a x="1"><b><c/></b></a>
+— un doctype suelto y el documento de un elemento
+tipo html nuevo true

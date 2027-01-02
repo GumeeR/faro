@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>navigator.mediaCapabilities y la batería</title><script src="../registro.js"></script>
+<body><script>
+const m = navigator.mediaCapabilities, falla = (f) => f().then((r) => 'da ' + Object.keys(r), (e) => `${e?.name}: ${e?.message}`);
+const v = (contentType, x = {}) => ({ type: 'file', video: { contentType, width: 1280, height: 720, bitrate: 2e6, framerate: 30, ...x } }), a = (contentType) => ({ type: 'file', audio: { contentType } });
+prueba('lo que no vale', async () => {
+  for (const o of [{}, undefined, { type: 'file' }, { ...v('video/mp4'), type: 'x' }, v('nada'), v('audio/mp4'), a('video/mp4'), a('nada'), v('video/mp4', { framerate: 0 }), v('video/mp4', { framerate: 'x' }), v('video/mp4', { height: undefined }), { type: 'file', video: { contentType: 'video/mp4' } }, { type: 'file', audio: {} }]) log(await falla(() => m.decodingInfo(o)));
+  log(await falla(() => m.decodingInfo()), await falla(() => m.encodingInfo({ type: 'record', video: v('video/mp4').video })));
+});
+prueba('lo que contesta', async () => {
+  // Cada equipo sabe lo suyo: se mira que diga lo mismo que `canPlayType`, y que no diga que sí si no se sabe por qué se pregunta.
+  const e = document.createElement('video');
+  for (const c of ['video/mp4; codecs="avc1.42E01E"', 'video/webm; codecs="vp09.00.10.08"', 'video/mp4; codecs="av01.0.04M.08"', 'video/mp4; codecs="zzzz"', 'video/x; codecs="avc1.42E01E"']) { const r = await m.decodingInfo(v(c)); log(c, r.supported === (e.canPlayType(c) === 'probably')); }
+  const r = await m.decodingInfo(a('audio/mp4; codecs="mp4a.40.2"')); log(r.supported, r.smooth, r.keySystemAccess, Object.keys(r));
+  for (const o of [v('video/mp4'), v('video/webm; codecs="vp9"'), v('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'), v('video/mp4; codecs="mp4a.40.2"'), { ...v('video/mp4; codecs="avc1.42E01E"'), ...a('audio/x') }]) log((await m.decodingInfo(o)).supported);
+});
+prueba('la batería', async () => {
+  const b = await navigator.getBattery(); let n = 0;
+  log(b.charging, b.chargingTime, b.dischargingTime, b.level, b.onlevelchange, String(b), b instanceof BatteryManager, b instanceof EventTarget, b === await navigator.getBattery());
+  b.onlevelchange = () => n++; b.dispatchEvent(new Event('levelchange')); log(n, Object.getOwnPropertyNames(BatteryManager.prototype).sort());
+  log(lanza(() => new BatteryManager()), lanza(() => BatteryManager.prototype.level), lanza(() => new MediaCapabilities()));
+});
+</script>

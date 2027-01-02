@@ -349,7 +349,11 @@ impl Document {
                     }
                 }
                 match (was_indexed, self.is_indexed(id)) {
-                    (false, true) => Key::ALL.into_iter().for_each(|key| self.add_to_index(id, key)),
+                    (false, true) => {
+                        if let Some(keys) = self.element(id).map(Key::of) {
+                            keys.for_each(|key| self.add_to_index(id, key));
+                        }
+                    }
                     (true, false) => leaving.push(id),
                     _ => {}
                 }
@@ -357,7 +361,7 @@ impl Document {
             }
         }
         for id in leaving {
-            for key in Key::ALL {
+            for key in self.element(id).map(Key::of).into_iter().flatten() {
                 if let Some(value) = self.element(id).and_then(|element| key.read(element)).map(str::to_owned) {
                     self.drop_from_index(id, key, &value);
                 }

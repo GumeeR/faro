@@ -1,0 +1,141 @@
+— sueltas
+sin dueño: Accept-Charset,Accept-Encoding,Access-Control-Request-Headers,Access-Control-Request-Method,Access-Control-Request-Private-Network,Connection,Content-Length,Cookie,Cookie2,Date,DNT,Expect,Host,Keep-Alive,Origin,Referer,Set-Cookie,TE,Trailer,Transfer-Encoding,Upgrade,User-Agent,Via,Proxy-Cosa,Sec-Cosa,Sec,Secreta,Accept,Accept-Language,Content-Language,Content-Type,Range,If-Modified-Since,Authorization,X-Mia
+en orden: a=1 | b=2, 3 | c=
+nombre malo: TypeError: Failed to construct 'Headers': Invalid name
+nombre vacío: TypeError: Failed to construct 'Headers': Invalid name
+con acento: TypeError: Failed to construct 'Headers': Invalid name
+valor con salto: TypeError: Failed to construct 'Headers': Invalid value
+valor con cero: TypeError: Failed to construct 'Headers': Invalid value
+valor con emoji: TypeError: Failed to construct 'Headers': String contains non ISO-8859-1 code point.
+valor con eñe: ñ
+bordes: "b  "
+append malo: TypeError: Failed to execute 'append' on 'Headers': Invalid name
+append sin valor: TypeError: Failed to execute 'append' on 'Headers': 2 arguments required, but only 1 present.
+set malo: TypeError: Failed to execute 'set' on 'Headers': Invalid value
+get malo: TypeError: Failed to execute 'get' on 'Headers': Invalid name
+has malo: TypeError: Failed to execute 'has' on 'Headers': Invalid name
+delete malo: TypeError: Failed to execute 'delete' on 'Headers': Invalid name
+de un texto: TypeError: Failed to construct 'Headers': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+de un número: TypeError: Failed to construct 'Headers': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+de null: TypeError: Failed to construct 'Headers': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+de undefined: (ninguna)
+parejas de uno: TypeError: Failed to construct 'Headers': Invalid value
+parejas de tres: TypeError: Failed to construct 'Headers': Invalid value
+de otra: x=1
+galletas: [["a=1","b=2"],"a=1, b=2","a=0 | set-cookie=a=1 | set-cookie=b=2 | x=1","a,set-cookie,set-cookie,x"]
+recorrer: ["a2true,b1true","2,1",true,"[object Headers]","[object Headers Iterator]","[object Function]"]
+borrar mientras: a,c
+añadir mientras: b,b,b,b
+— de una petición
+al hacerla: Access-Control-Request-Private-Network,Sec,Secreta,Accept,Accept-Language,Content-Language,Content-Type,Range,If-Modified-Since,Authorization,X-Mia
+después: Access-Control-Request-Private-Network,Sec,Secreta,Accept,Accept-Language,Content-Language,Content-Type,Range,If-Modified-Since,Authorization,X-Mia
+con set: Access-Control-Request-Private-Network,Sec,Secreta,Accept,Accept-Language,Content-Language,Content-Type,Range,If-Modified-Since,Authorization,X-Mia
+sin permiso: Accept,Content-Type
+sin permiso, después: Accept,Content-Type
+sin permiso y con tipo: [true,false,true,false,true]
+sin permiso y larga: [true,false]
+sin permiso y partida: 100
+mal nombre: TypeError: Failed to construct 'Request': Invalid name
+mal nombre prohibido: TypeError: Failed to construct 'Request': Invalid name
+mal valor prohibido: TypeError: Failed to construct 'Request': Invalid value
+borrar: (ninguna)
+otro método: 111,000,000,000,111,000,111
+de otra petición: a=1
+cambiar las de la primera: 12
+con cuerpo: content-type=text/plain;charset=UTF-8
+con cuerpo y sin permiso: (ninguna)
+un método prohibido: TypeError: Failed to construct 'Request': 'TRACE' HTTP method is unsupported.
+un método sin permiso: TypeError: Failed to construct 'Request': 'PUT' is unsupported in no-cors mode.
+navegar: TypeError: Failed to construct 'Request': Cannot construct a Request with a RequestInit whose mode member is set as 'navigate'.
+cabeceras malas, un texto: TypeError: Failed to construct 'Request': Failed to read the 'headers' property from 'RequestInit': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+en una respuesta, un texto: TypeError: Failed to construct 'Response': Failed to read the 'headers' property from 'ResponseInit': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+sueltas, un texto: TypeError: Failed to construct 'Headers': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+cabeceras malas, null: TypeError: Failed to construct 'Request': Failed to read the 'headers' property from 'RequestInit': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+en una respuesta, null: TypeError: Failed to construct 'Response': Failed to read the 'headers' property from 'ResponseInit': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+sueltas, null: TypeError: Failed to construct 'Headers': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+cabeceras malas, parejas de uno: TypeError: Failed to construct 'Request': Invalid value
+en una respuesta, parejas de uno: TypeError: Failed to construct 'Response': Invalid value
+sueltas, parejas de uno: TypeError: Failed to construct 'Headers': Invalid value
+cabeceras malas, lista de números: TypeError: Failed to construct 'Request': Failed to read the 'headers' property from 'RequestInit': The provided value cannot be converted to a sequence.
+en una respuesta, lista de números: TypeError: Failed to construct 'Response': Failed to read the 'headers' property from 'ResponseInit': The provided value cannot be converted to a sequence.
+sueltas, lista de números: TypeError: Failed to construct 'Headers': The provided value cannot be converted to a sequence.
+cabeceras malas, emoji: TypeError: Failed to construct 'Request': Failed to read the 'headers' property from 'RequestInit': String contains non ISO-8859-1 code point.
+en una respuesta, emoji: TypeError: Failed to construct 'Response': Failed to read the 'headers' property from 'ResponseInit': String contains non ISO-8859-1 code point.
+sueltas, emoji: TypeError: Failed to construct 'Headers': String contains non ISO-8859-1 code point.
+cabeceras malas, símbolo: TypeError: Failed to construct 'Request': Failed to read the 'headers' property from 'RequestInit': Cannot convert a Symbol value to a string
+en una respuesta, símbolo: TypeError: Failed to construct 'Response': Failed to read the 'headers' property from 'ResponseInit': Cannot convert a Symbol value to a string
+sueltas, símbolo: TypeError: Failed to construct 'Headers': Cannot convert a Symbol value to a string
+mode "x": TypeError: Failed to construct 'Request': Failed to read the 'mode' property from 'RequestInit': The provided value 'x' is not a valid enum value of type RequestMode.
+mode "cors": cors
+mode "same-origin": same-origin
+mode null: TypeError: Failed to construct 'Request': Failed to read the 'mode' property from 'RequestInit': The provided value 'null' is not a valid enum value of type RequestMode.
+credentials "x": TypeError: Failed to construct 'Request': Failed to read the 'credentials' property from 'RequestInit': The provided value 'x' is not a valid enum value of type RequestCredentials.
+credentials "omit": omit
+credentials null: TypeError: Failed to construct 'Request': Failed to read the 'credentials' property from 'RequestInit': The provided value 'null' is not a valid enum value of type RequestCredentials.
+cache "x": TypeError: Failed to construct 'Request': Failed to read the 'cache' property from 'RequestInit': The provided value 'x' is not a valid enum value of type RequestCache.
+cache "no-store": no-store
+cache "only-if-cached": TypeError: Failed to construct 'Request': 'only-if-cached' can be set only with 'same-origin' mode
+redirect "x": TypeError: Failed to construct 'Request': Failed to read the 'redirect' property from 'RequestInit': The provided value 'x' is not a valid enum value of type RequestRedirect.
+redirect "manual": manual
+referrerPolicy "x": TypeError: Failed to construct 'Request': Failed to read the 'referrerPolicy' property from 'RequestInit': The provided value 'x' is not a valid enum value of type ReferrerPolicy.
+referrerPolicy "": 
+referrerPolicy "origin": origin
+priority "x": TypeError: Failed to construct 'Request': Failed to read the 'priority' property from 'RequestInit': The provided value 'x' is not a valid enum value of type FetchPriority.
+priority "low": undefined
+duplex "x": TypeError: Failed to construct 'Request': Failed to read the 'duplex' property from 'RequestInit': The provided value 'x' is not a valid enum value of type RequestDuplex.
+duplex "half": half
+method "": TypeError: Failed to construct 'Request': '' is not a valid HTTP method.
+method "a b": TypeError: Failed to construct 'Request': 'a b' is not a valid HTTP method.
+method "post": POST
+method "patch": patch
+method "PoSt": POST
+method "track": TypeError: Failed to construct 'Request': 'track' HTTP method is unsupported.
+method "connect": TypeError: Failed to construct 'Request': 'connect' HTTP method is unsupported.
+solo lo guardado en otro sitio: only-if-cached
+un GET con cuerpo: TypeError: Failed to construct 'Request': Request with GET/HEAD method cannot have body.
+de una con cuerpo: TypeError: Failed to construct 'Request': Request with GET/HEAD method cannot have body.
+al copiarla: a=1 | b=2
+— al pedir
+mal nombre: TypeError: Failed to execute 'fetch' on 'Window': Invalid name
+un texto: TypeError: Failed to execute 'fetch' on 'Window': Failed to read the 'headers' property from 'RequestInit': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.
+mal modo: TypeError: Failed to execute 'fetch' on 'Window': Failed to read the 'mode' property from 'RequestInit': The provided value 'x' is not a valid enum value of type RequestMode.
+mal método: TypeError: Failed to execute 'fetch' on 'Window': 'TRACE' HTTP method is unsupported.
+sin permiso y PUT: TypeError: Failed to execute 'fetch' on 'Window': 'PUT' is unsupported in no-cors mode.
+— de una respuesta
+al hacerla: Accept-Charset,Accept-Encoding,Access-Control-Request-Headers,Access-Control-Request-Method,Access-Control-Request-Private-Network,Connection,Content-Length,Cookie,Cookie2,Date,DNT,Expect,Host,Keep-Alive,Origin,Referer,TE,Trailer,Transfer-Encoding,Upgrade,User-Agent,Via,Proxy-Cosa,Sec-Cosa,Sec,Secreta,Accept,Accept-Language,Content-Language,Content-Type,Range,If-Modified-Since,Authorization,X-Mia
+después: b=2 | content-type=text/plain;charset=UTF-8
+con cuerpo: content-type=text/plain;charset=UTF-8
+de json: content-type=application/json
+error, append x: TypeError: Failed to execute 'append' on 'Headers': Headers are immutable
+error, set x: TypeError: Failed to execute 'set' on 'Headers': Headers are immutable
+error, delete x: TypeError: Failed to execute 'delete' on 'Headers': Headers are immutable
+error, append a b: TypeError: Failed to execute 'append' on 'Headers': Invalid name
+error, get x: null
+error, append set-cookie: TypeError: Failed to execute 'append' on 'Headers': Headers are immutable
+redirect, append x: TypeError: Failed to execute 'append' on 'Headers': Headers are immutable
+redirect, set x: TypeError: Failed to execute 'set' on 'Headers': Headers are immutable
+redirect, delete x: TypeError: Failed to execute 'delete' on 'Headers': Headers are immutable
+redirect, append a b: TypeError: Failed to execute 'append' on 'Headers': Invalid name
+redirect, get x: null
+redirect, append set-cookie: TypeError: Failed to execute 'append' on 'Headers': Headers are immutable
+la que llega, append x: TypeError: Failed to execute 'append' on 'Headers': Headers are immutable
+la que llega, set x: TypeError: Failed to execute 'set' on 'Headers': Headers are immutable
+la que llega, delete x: TypeError: Failed to execute 'delete' on 'Headers': Headers are immutable
+la que llega, append a b: TypeError: Failed to execute 'append' on 'Headers': Invalid name
+la que llega, get x: null
+la que llega, append set-cookie: TypeError: Failed to execute 'append' on 'Headers': Headers are immutable
+su copia, append x: TypeError: Failed to execute 'append' on 'Headers': Headers are immutable
+su copia, set x: TypeError: Failed to execute 'set' on 'Headers': Headers are immutable
+su copia, delete x: TypeError: Failed to execute 'delete' on 'Headers': Headers are immutable
+su copia, append a b: TypeError: Failed to execute 'append' on 'Headers': Invalid name
+su copia, get x: null
+su copia, append set-cookie: TypeError: Failed to execute 'append' on 'Headers': Headers are immutable
+— de XMLHttpRequest
+prohibidas: sin error
+mal nombre: SyntaxError: Failed to execute 'setRequestHeader' on 'XMLHttpRequest': 'a b' is not a valid HTTP header field name.
+mal valor: SyntaxError: Failed to execute 'setRequestHeader' on 'XMLHttpRequest': 'b
+c' is not a valid HTTP header field value.
+valor con emoji: TypeError: Failed to execute 'setRequestHeader' on 'XMLHttpRequest': String contains non ISO-8859-1 code point.
+sin valor: TypeError: Failed to execute 'setRequestHeader' on 'XMLHttpRequest': 2 arguments required, but only 1 present.
+sin abrir: InvalidStateError: Failed to execute 'setRequestHeader' on 'XMLHttpRequest': The object's state must be OPENED.
+nombre vacío: SyntaxError: Failed to execute 'setRequestHeader' on 'XMLHttpRequest': '' is not a valid HTTP header field name.

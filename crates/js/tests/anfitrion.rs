@@ -447,6 +447,52 @@ fn recorrer_un_iterable_desde_rust() {
     assert!(error.to_std_string(&mut ctx).unwrap().contains("is not iterable"));
 }
 
+// ---------------------------------------------------------------------- la consola
+
+#[test]
+fn la_consola_dice_de_que_clase_es_cada_mensaje() {
+    let (watcher, mut ctx) = watched();
+    ctx.eval(
+        "console.assert(0, 'a'); console.count(); console.trace(); console.table(1); console.dir(2); console.debug(3)",
+    )
+    .unwrap();
+    assert_eq!(
+        watcher.take(),
+        "Error Assertion failed: a|Log default: 1|Log Trace\n    at <anonymous>:1:50|Log 1|Log 2|Debug 3"
+    );
+    ctx.eval(
+        "console.countReset('x'); console.time('t'); console.time('t'); console.timeEnd('z'); console.timeLog('%d')",
+    )
+    .unwrap();
+    let warned = "Warn Count for 'x' does not exist|Warn Timer 't' already exists|Warn Timer 'z' does not exist|Warn Timer '%d' does not exist";
+    assert_eq!(watcher.take(), warned);
+    ctx.eval("console.timeLog('t', 'más', {a: 1}); console.timeEnd('t'); console.timeEnd('t')").unwrap();
+    let said = watcher.take();
+    let lines: Vec<_> = said.split('|').collect();
+    assert!(lines[0].starts_with("Log t: ") && lines[0].ends_with("ms más { a: 1 }"), "{said}");
+    assert!(lines[1].starts_with("Log t: ") && lines[1].ends_with("ms"), "{said}");
+    assert_eq!(lines[2], "Warn Timer 't' does not exist");
+    // Cada mundo lleva la suya.
+    let other = ctx.new_realm();
+    ctx.eval("console.group(); console.count('m')").unwrap();
+    ctx.in_realm(&other, |ctx| ctx.eval("console.count('m')")).unwrap();
+    assert_eq!(watcher.take(), "Log   m: 1|Log m: 1");
+}
+
+#[test]
+fn una_pagina_no_puede_llenar_la_memoria_con_la_consola() {
+    let (watcher, mut ctx) = watched();
+    ctx.eval("for (let i = 0; i < 1000; i++) { console.count('c' + i); console.time('t' + i); console.group(); }")
+        .unwrap();
+    watcher.take();
+    ctx.eval("console.count('c0'); console.count('de más'); console.count('de más'); console.time('de más'); console.timeEnd('de más')").unwrap();
+    let margin = " ".repeat(40);
+    let said = ["Log c0: 2", "Log de más: 1", "Log de más: 1", "Warn Timer 'de más' does not exist"];
+    assert_eq!(watcher.take(), said.map(|line| line.replacen(' ', &format!(" {margin}"), 1)).join("|"));
+    ctx.eval("console.clear(); console.log('sin margen')").unwrap();
+    assert_eq!(watcher.take(), "Log sin margen");
+}
+
 // ---------------------------------------------------------------------- microtareas y promesas
 
 #[test]
@@ -693,6 +739,7 @@ impl NativeData for Resident {
             handles: |_| true,
             delete: None,
             overrides: false,
+            knows: None,
             enumerable: true,
         };
         Some(&ACCESS)

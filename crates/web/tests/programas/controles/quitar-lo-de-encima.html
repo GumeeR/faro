@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<dialog id=d><button>x</button></dialog><div id=p popover>uno</div><div id=m popover=manual>dos</div>
+<script>
+const [d, p, m] = ['d', 'p', 'm'].map((id) => document.getElementById(id));
+const pausa = () => new Promise((ok) => setTimeout(ok, 100));
+const ver = (...antes) => log(...antes, d.open, d.matches(':modal'), p.matches(':popover-open'), m.matches(':popover-open'));
+for (const t of ['close', 'cancel']) d.addEventListener(t, () => log('suceso', 'd', t));
+for (const e of [p, m]) for (const t of ['beforetoggle', 'toggle']) e.addEventListener(t, (s) => log('suceso', e.id, t, s.newState));
+
+prueba('un diálogo que se quita abierto', async () => {
+  d.showModal(); ver('abierto');
+  d.remove(); ver('quitado');
+  document.body.append(d); ver('devuelto');
+  await pausa();
+  d.close(); ver('cerrado');
+  await pausa();
+});
+prueba('unos avisos', async () => {
+  p.showPopover(); m.showPopover(); ver('abiertos');
+  await pausa();
+  p.remove(); m.remove(); ver('quitados');
+  document.body.append(p, m); ver('devueltos');
+  await pausa();
+  p.showPopover(); ver('otra vez');
+  await pausa();
+});
+prueba('un aviso que cambia de sitio', async () => {
+  const otro = document.body.appendChild(document.createElement('section'));
+  ver('antes');
+  otro.append(p); ver('movido');
+  await pausa();
+});
+</script>

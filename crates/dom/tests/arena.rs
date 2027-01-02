@@ -3,7 +3,9 @@
 use std::cmp::Ordering;
 
 use faro_base::rng;
-use faro_dom::{Attr, Document, DocumentKind, ErrorKind, Mutation, NodeId, NodeKind, Recording, ShadowInit, names};
+use faro_dom::{
+    Attr, Document, DocumentKind, Element, ErrorKind, Mutation, NodeId, NodeKind, Recording, ShadowInit, names,
+};
 
 /// `<ul id=lista><li>0<li>1…</ul>` colgado del documento.
 fn list(items: usize) -> (Document, NodeId) {
@@ -78,10 +80,40 @@ fn la_basura_es_lo_que_nadie_guarda() {
     let other = doc.create_document(DocumentKind::Html);
     let alien = doc.create_element(names::P);
     doc.append_child(other, alien).expect("cabe");
-    assert_eq!(doc.collect_garbage(|id| id == kept_text || id == alien), 2);
+    assert_eq!(doc.collect_garbage(|id| id == kept_text || id == alien).len(), 2);
     assert!(doc.is_alive(children[0]) && !doc.is_alive(children[1]) && doc.is_alive(other));
-    assert_eq!(doc.collect_garbage(|_| false), 4);
+    assert_eq!(doc.collect_garbage(|_| false).len(), 4);
     assert_eq!(doc.children(list).count(), 8);
+}
+
+#[test]
+fn de_que_arbol_suelto_es_cada_nodo() {
+    let (mut doc, list) = list(2);
+    let child = doc.first_child(list).expect("tiene");
+    let template = doc.create_element(names::TEMPLATE);
+    let contents = doc.element(template).and_then(Element::template_contents).expect("es una plantilla");
+    let inside = doc.create_element(names::P);
+    doc.append_child(contents, inside).expect("cabe");
+    let other = doc.create_document(DocumentKind::Html);
+    let alien = doc.create_element(names::P);
+    doc.append_child(other, alien).expect("cabe");
+    doc.detach(alien);
+    let mut trees = doc.trees();
+    assert_eq!([child, doc.root()].map(|id| trees.loose_root(id)), [None, None]);
+    assert_eq!([template, contents, inside].map(|id| trees.loose_root(id)), [Some(template); 3]);
+    assert_eq!(trees.carried(template).count(), 0, "el suyo es el principal");
+    // Sigue siendo del otro documento, y desde él se llega. Al revés no.
+    assert_eq!((trees.loose_root(alien), trees.carried(alien).collect::<Vec<_>>()), (Some(alien), vec![other]));
+    assert_eq!(trees.carried(other).count(), 0);
+    assert_eq!(doc.collect_garbage(|id| id == alien), [template, contents, inside]);
+    assert_eq!(doc.collect_garbage(|id| id == other), [alien]);
+    doc.append_child(list, child).expect("cabe");
+    let template = doc.create_element(names::TEMPLATE);
+    doc.append_child(list, template).expect("cabe");
+    let contents = doc.element(template).and_then(Element::template_contents).expect("es una plantilla");
+    let owner = doc.owner_document(contents).expect("tiene");
+    let mut trees = doc.trees();
+    assert_eq!([contents, owner].map(|id| trees.loose_root(id)), [None, None], "va con la página");
 }
 
 #[test]
@@ -150,15 +182,18 @@ fn los_indices_y_el_orden_se_mantienen_al_mover() {
         let top = doc.create_element(names::DIV);
         doc.append_child(doc.root(), top).expect("cabe");
         let mut nodes = vec![top];
+        doc.watch_shown();
+        let mut shown = [false; 2];
         for _ in 0..60 {
-            let tag = rng.pick(&[names::P, names::FORM, names::IMG]).clone();
+            let tag =
+                rng.pick(&[names::P, names::FORM, names::IMG, names::OBJECT, names::IFRAME, names::INPUT]).clone();
             let node = if rng.chance(0.5) { doc.create_element(tag) } else { *rng.pick(&nodes) };
             let parent = *rng.pick(&nodes);
             let before = doc.first_child(parent).filter(|_| rng.chance(0.5));
             // Muchas no caben (un nodo dentro de sí mismo), y entonces no debe cambiar nada.
             let _ = doc.insert_before(parent, node, before);
-            for attribute in [names::ID, names::NAME] {
-                if rng.chance(0.4) {
+            for attribute in [names::ID, names::NAME, names::FORM] {
+                if rng.chance(if attribute == names::FORM { 0.1 } else { 0.4 }) {
                     doc.set_attr(node, attribute, *rng.pick(&["a", "b", ""]));
                 }
             }
@@ -172,14 +207,37 @@ fn los_indices_y_el_orden_se_mantienen_al_mover() {
                     in_order.iter().copied().filter(|&n| doc.element(n).is_some_and(|e| e.id() == Some(id))).collect();
                 assert_eq!(doc.elements_by_id(id), expected, "{}", doc.outline(top));
                 // Por su `name` solo se llega a unos pocos: un `<p>` no es de esos.
-                let tags = [names::FORM, names::IMG];
+                let tags = [names::FORM, names::IMG, names::OBJECT];
                 let is_named =
                     |n: &NodeId| tags.iter().any(|t| doc.is_html(*n, t)) && doc.attr(*n, &names::NAME) == Some(id);
                 let is_expected = |n: &NodeId| expected.contains(n) || is_named(n);
                 let expected: Vec<NodeId> = in_order.iter().copied().filter(is_expected).collect();
                 assert_eq!(doc.elements_named(id), expected, "{}", doc.outline(top));
+                // Desde `document` también cuentan los marcos, y por su `id` menos.
+                let is_shown = |n: &NodeId| {
+                    let (own, name) = (doc.element(*n).and_then(Element::id), doc.attr(*n, &names::NAME).unwrap_or(""));
+                    let by_id = doc.is_html(*n, &names::OBJECT) || doc.is_html(*n, &names::IMG) && !name.is_empty();
+                    is_named(n) || doc.is_html(*n, &names::IFRAME) && name == id || by_id && own == Some(id)
+                };
+                let expected: Vec<NodeId> = in_order.iter().copied().filter(is_shown).collect();
+                assert_eq!(doc.elements_shown_as(id), expected, "{}", doc.outline(top));
+                assert_eq!(doc.is_shown(id), !expected.is_empty());
+                // Y desde un formulario, los suyos.
+                for form in nodes.iter().copied().filter(|form| doc.is_html(*form, &names::FORM)) {
+                    let has_name = |n: &NodeId| [names::ID, names::NAME].iter().any(|a| doc.attr(*n, a) == Some(id));
+                    let is_part = |n: &NodeId| doc.form_owner(*n) == Some(form) && has_name(n);
+                    let expected: Vec<NodeId> = in_order.iter().copied().filter(is_part).collect();
+                    let wanted = doc.is_connected(form).then_some(expected);
+                    assert_eq!(doc.form_parts_named(form, id), wanted, "{}", doc.outline(top));
+                }
             }
-            assert_eq!(doc.elements_named(""), []);
+            assert!(doc.elements_named("").is_empty() && doc.elements_shown_as("").is_empty());
+            // Todo el que aparece o desaparece se cuenta.
+            let changes = doc.take_shown_changes();
+            for (id, was) in ["a", "b"].iter().zip(&mut shown) {
+                let is = doc.is_shown(id);
+                assert!(std::mem::replace(was, is) == is || changes.iter().any(|name| &**name == *id));
+            }
             for pair in in_order.windows(2) {
                 assert_eq!(doc.document_order(pair[0], pair[1]), Some(Ordering::Less));
                 assert_eq!(doc.following(pair[0], doc.root()), Some(pair[1]));
@@ -237,9 +295,9 @@ fn recoger_un_arbol_hondo_no_tarda() {
     }
     let start = std::time::Instant::now();
     // Quien pregunta los tiene a todos, como una página que ha guardado cada uno en una variable.
-    assert_eq!(doc.collect_garbage(|_| true), 0);
-    assert_eq!(doc.collect_garbage(|id| id == last), 0, "con el último basta para que se quede entero");
-    assert_eq!(doc.collect_garbage(|_| false), 50_001);
+    assert_eq!(doc.collect_garbage(|_| true).len(), 0);
+    assert_eq!(doc.collect_garbage(|id| id == last).len(), 0, "con el último basta para que se quede entero");
+    assert_eq!(doc.collect_garbage(|_| false).len(), 50_001);
     assert!(!doc.is_alive(top));
     assert!(start.elapsed().as_secs() < 5, "ha tardado {:?}", start.elapsed());
 }

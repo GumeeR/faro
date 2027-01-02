@@ -1,0 +1,50 @@
+— si tapan a su ancla
+position-area: right: 0 true, 20 true, 49 true, 50 false, 51 false, 60 false, 30 true
+top: anchor(bottom): 0 true, 20 true, 49 true, 50 false, 51 false, 60 false, 30 true
+top: 5px: 0 true, 20 true, 49 true, 50 true, 51 true, 60 true, 30 true
+width: anchor-size(width); top: 5px: 0 true, 20 true, 49 true, 50 true, 51 true, 60 true, 30 true
+align-self: anchor-center; top: 0; bottom: 0: 0 true, 20 true, 49 true, 50 false, 51 false, 60 false, 30 true
+position-area: right; position-visibility: always: 0 true, 20 true, 49 true, 50 true, 51 true, 60 true, 30 true
+position-area: right; position-visibility: no-overflow: 0 false, 20 false, 49 false, 50 false, 51 false, 60 false, 30 false
+position-area: right; position-visibility: anchors-visible no-overflow: 0 false, 20 false, 49 false, 50 false, 51 false, 60 false, 30 false
+— qué la tapa
+overflow: hidden 0: true
+overflow: hidden 80: false
+overflow: clip 0: true
+overflow: clip 80: false
+overflow: visible; clip-path: inset(0 0 90px) 0: true
+overflow: visible; clip-path: inset(0 0 90px) 80: true
+contain: paint 0: true
+contain: paint 80: false
+overflow: hidden; position: relative 0: true
+overflow: hidden; position: relative 80: false
+— con la ventana
+0 fixed absolute: -100 true, 300 true, 590 true, 700 true, 750 true
+0 fixed fixed: -100 true, 300 true, 590 true, 700 true, 750 true
+0 absolute absolute: -100 true, 300 true, 590 true, 700 true, 750 true
+0 absolute fixed: -100 true, 300 true, 590 true, 700 true, 750 true
+100 fixed absolute: -100 true, 300 true, 590 true, 700 true, 750 true
+100 fixed fixed: -100 true, 300 true, 590 true, 700 true, 750 true
+100 absolute absolute: -100 true, 300 true, 590 true, 700 true, 750 true
+100 absolute fixed: -100 true, 300 true, 590 true, 700 true, 750 true
+— si su ancla no se ve
+visibility: hidden: false visible true
+opacity: 0: true visible true
+visibility: collapse: false visible true
+width: 0: true visible true
+height: 0; width: 0: true visible true
+luego: false
+y vuelve: true
+— no cabe
+cabe true
+159 true
+160 true
+161 false
+100 true
+sin ancla true
+y sin sitio false
+— una detrás de otra
+false true
+false false
+lo de dentro false
+lo de dentro false

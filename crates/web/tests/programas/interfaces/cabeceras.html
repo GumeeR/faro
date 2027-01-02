@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Las cabeceras que una página puede poner y las que no</title><script src="../registro.js"></script>
+<body><!-- avisa --><script>
+const t = (n, f) => { let v; try { v = f(); } catch (e) { v = `${e.name}: ${e.message}`; } log(n + ':', typeof v === 'string' ? v : JSON.stringify(v)); };
+const todas = (h) => [...h].map(([k, v]) => `${k}=${v}`).join(' | ') || '(ninguna)';
+const PROHIBIDAS = ['Accept-Charset', 'Accept-Encoding', 'Access-Control-Request-Headers', 'Access-Control-Request-Method', 'Access-Control-Request-Private-Network', 'Connection', 'Content-Length', 'Cookie', 'Cookie2', 'Date', 'DNT', 'Expect', 'Host', 'Keep-Alive', 'Origin', 'Referer', 'Set-Cookie', 'TE', 'Trailer', 'Transfer-Encoding', 'Upgrade', 'User-Agent', 'Via', 'Proxy-Cosa', 'Sec-Cosa', 'Sec', 'Secreta', 'Accept', 'Accept-Language', 'Content-Language', 'Content-Type', 'Range', 'If-Modified-Since', 'Authorization', 'X-Mia'];
+const con = (f) => PROHIBIDAS.filter((n) => f(n)).join();
+prueba('sueltas', () => {
+  t('sin dueño', () => con((n) => new Headers({ [n]: 'a' }).has(n)));
+  t('en orden', () => todas(new Headers([['b', '2'], ['A', '1'], ['b', ' 3\t'], ['c', '']])));
+  t('nombre malo', () => new Headers({ 'a b': '1' })); t('nombre vacío', () => new Headers([['', '1']])); t('con acento', () => new Headers({ 'ñ': '1' }));
+  t('valor con salto', () => new Headers({ a: 'b\nc' })); t('valor con cero', () => new Headers({ a: 'b\0c' })); t('valor con emoji', () => new Headers({ a: '😀' })); t('valor con eñe', () => new Headers({ a: 'ñ' }).get('a'));
+  t('bordes', () => JSON.stringify(new Headers({ a: '\r\n\t b \xa0\n' }).get('a')));
+  t('append malo', () => new Headers().append('a b', '1')); t('append sin valor', () => new Headers().append('a')); t('set malo', () => new Headers().set('a', 'b\nc')); t('get malo', () => new Headers().get('a b')); t('has malo', () => new Headers().has('')); t('delete malo', () => new Headers().delete('a:'));
+  t('de un texto', () => new Headers('a')); t('de un número', () => new Headers(1)); t('de null', () => todas(new Headers(null))); t('de undefined', () => todas(new Headers(undefined))); t('parejas de uno', () => new Headers([['a']])); t('parejas de tres', () => new Headers([['a', 'b', 'c']])); t('de otra', () => todas(new Headers(new Headers({ x: '1' }))));
+  t('galletas', () => { const h = new Headers([['set-cookie', 'a=1'], ['x', '1'], ['Set-Cookie', 'b=2'], ['a', '0']]); return [h.getSetCookie(), h.get('set-cookie'), todas(h), [...h.keys()].join()]; });
+  t('recorrer', () => { const h = new Headers({ b: '1', a: '2' }), o = []; h.forEach((v, k, x) => o.push(k + v + (x === h))); return [o.join(), [...h.values()].join(), h[Symbol.iterator] === h.entries, String(h), String(h.entries()), Object.prototype.toString.call(h.keys().next)]; });
+  t('borrar mientras', () => { const h = new Headers({ a: '1', b: '2', c: '3' }), o = []; for (const [k] of h) { o.push(k); h.delete(k); } return o.join(); });
+  t('añadir mientras', () => { const h = new Headers({ b: '1' }), o = []; for (const [k] of h) { o.push(k); if (o.length < 4) h.append('a' + o.length, '1'); } return o.join(); });
+});
+prueba('de una petición', () => {
+  const r = (h, o) => new Request('/x', { headers: h, ...o }).headers;
+  t('al hacerla', () => con((n) => r({ [n]: 'text/plain' }).has(n)));
+  t('después', () => con((n) => { const h = r(); h.append(n, 'text/plain'); return h.has(n); })); t('con set', () => con((n) => { const h = r(); h.set(n, 'text/plain'); return h.has(n); }));
+  t('sin permiso', () => con((n) => r({ [n]: 'text/plain' }, { mode: 'no-cors' }).has(n))); t('sin permiso, después', () => con((n) => { const h = r({}, { mode: 'no-cors' }); h.append(n, 'text/plain'); return h.has(n); }));
+  t('sin permiso y con tipo', () => ['text/plain', 'text/html', 'TEXT/plain;charset=x', 'application/json', 'multipart/form-data; boundary=a'].map((v) => r({ 'content-type': v }, { mode: 'no-cors' }).has('content-type')));
+  t('sin permiso y larga', () => ['a'.repeat(128), 'a'.repeat(129)].map((v) => r({ accept: v }, { mode: 'no-cors' }).has('accept'))); t('sin permiso y partida', () => { const h = r({}, { mode: 'no-cors' }); h.append('accept', 'a'.repeat(100)); h.append('accept', 'b'.repeat(100)); return h.get('accept').length; });
+  t('mal nombre', () => r({ 'a b': '1' })); t('mal nombre prohibido', () => r({ 'sec-a b': '1' })); t('mal valor prohibido', () => r({ cookie: 'a\nb' }));
+  t('borrar', () => { const h = r({ x: '1' }); h.delete('cookie'); h.delete('x'); return todas(h); });
+  t('otro método', () => ['GET', 'TRACE', 'trace', 'a, track', '"TRACE"', 'CONNECT,GET', 'TRACER'].map((v) => ['x-http-method', 'x-http-method-override', 'x-method-override'].map((n) => +r({ [n]: v }).has(n)).join('')).join());
+  t('de otra petición', () => todas(new Request(new Request('/x', { headers: { a: '1', cookie: 'b' } })).headers)); t('cambiar las de la primera', () => { const a = new Request('/x', { headers: { a: '1' } }), b = new Request(a); b.headers.set('a', '2'); return a.headers.get('a') + b.headers.get('a'); });
+  t('con cuerpo', () => todas(r({}, { method: 'POST', body: 'a' }))); t('con cuerpo y sin permiso', () => todas(r({}, { method: 'POST', body: new Blob(['a'], { type: 'application/json' }), mode: 'no-cors' }))); t('un método prohibido', () => new Request('/x', { method: 'TRACE' })); t('un método sin permiso', () => new Request('/x', { method: 'PUT', mode: 'no-cors' })); t('navegar', () => new Request('/x', { mode: 'navigate' }));
+  for (const [n, h] of [['un texto', 'a'], ['null', null], ['parejas de uno', [['a']]], ['lista de números', [1]], ['emoji', { a: '😀' }], ['símbolo', { a: Symbol('x') }]]) { t(`cabeceras malas, ${n}`, () => r(h)); t(`en una respuesta, ${n}`, () => new Response('', { headers: h })); t(`sueltas, ${n}`, () => new Headers(h)); }
+  for (const [k, ...v] of [['mode', 'x', 'cors', 'same-origin', null], ['credentials', 'x', 'omit', null], ['cache', 'x', 'no-store', 'only-if-cached'], ['redirect', 'x', 'manual'], ['referrerPolicy', 'x', '', 'origin'], ['priority', 'x', 'low'], ['duplex', 'x', 'half'], ['method', '', 'a b', 'post', 'patch', 'PoSt', 'track', 'connect']]) for (const x of v) t(`${k} ${JSON.stringify(x)}`, () => String(new Request('/x', { [k]: x })[k]));
+  t('solo lo guardado en otro sitio', () => new Request('/x', { cache: 'only-if-cached', mode: 'same-origin' }).cache); t('un GET con cuerpo', () => new Request('/x', { body: 'a' })); t('de una con cuerpo', () => new Request(new Request('/x', { method: 'POST', body: 'a' }), { method: 'GET' }));
+  t('al copiarla', () => { const c = new Request('/x', { headers: { a: '1' } }).clone().headers; c.append('cookie', 'x'); c.append('b', '2'); return todas(c); });
+});
+prueba('al pedir', async () => {
+  for (const [n, o] of [['mal nombre', { headers: { 'a b': '1' } }], ['un texto', { headers: 'a' }], ['mal modo', { mode: 'x' }], ['mal método', { method: 'TRACE' }], ['sin permiso y PUT', { method: 'PUT', mode: 'no-cors' }]]) log(n + ':', await fetch('data:text/plain,a', o).then((r) => r.status, (e) => `${e.name}: ${e.message}`));
+});
+prueba('de una respuesta', async () => {
+  const r = (h) => new Response('', { headers: h }).headers;
+  t('al hacerla', () => con((n) => r({ [n]: 'a' }).has(n))); t('después', () => { const h = r({ a: '1' }); h.append('set-cookie', 'a=1'); h.append('set-cookie2', 'a=1'); h.append('b', '2'); h.delete('a'); return todas(h); });
+  t('con cuerpo', () => todas(new Response('a').headers)); t('de json', () => todas(Response.json({}).headers));
+  for (const [n, x] of [['error', Response.error()], ['redirect', Response.redirect('/a')], ['la que llega', await fetch('data:text/plain,hola')], ['su copia', (await fetch('data:text/plain,hola')).clone()]]) for (const [m, ...a] of [['append', 'x', '1'], ['set', 'x', '1'], ['delete', 'x'], ['append', 'a b', '1'], ['get', 'x'], ['append', 'set-cookie', '1']]) t(`${n}, ${m} ${a[0]}`, () => String(x.headers[m](...a)));
+});
+prueba('de XMLHttpRequest', () => {
+  const x = () => { const x = new XMLHttpRequest(); x.open('GET', 'data:text/plain,a'); return x; };
+  t('prohibidas', () => { const a = x(); for (const n of PROHIBIDAS) a.setRequestHeader(n, 'a'); return 'sin error'; }); t('mal nombre', () => x().setRequestHeader('a b', '1')); t('mal valor', () => x().setRequestHeader('a', 'b\nc')); t('valor con emoji', () => x().setRequestHeader('a', '😀')); t('sin valor', () => x().setRequestHeader('a')); t('sin abrir', () => new XMLHttpRequest().setRequestHeader('a', '1')); t('nombre vacío', () => x().setRequestHeader('', '1'));
+});
+</script>

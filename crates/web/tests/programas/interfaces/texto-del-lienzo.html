@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<canvas id=c lang=es width=400 height=100></canvas>
+<script>
+const x = c.getContext('2d');
+const N = ['fontKerning', 'fontStretch', 'fontVariantCaps', 'textRendering', 'lang'];
+const estado = () => N.map((n) => x[n]).join();
+const VALORES = { fontKerning: ['none', 'normal', 'auto', 'NONE', 'otra', ''], fontStretch: ['condensed', 'ultra-expanded', 'semi-condensed', '50%', 'CONDENSED', 'otra', 'normal'], fontVariantCaps: ['small-caps', 'all-small-caps', 'petite-caps', 'all-petite-caps', 'unicase', 'titling-caps', 'SMALL-CAPS', 'otra', 'normal'], textRendering: ['optimizeSpeed', 'optimizeLegibility', 'geometricPrecision', 'optimizespeed', 'otra', 'auto'], lang: ['tr', 'zh-Hans', '', 'x y', 'inherit'] };
+prueba('valores', () => {
+  log(estado(), N.map((n) => n in CanvasRenderingContext2D.prototype));
+  for (const n of N) for (const v of VALORES[n]) { const antes = x[n]; x[n] = v; log(n, JSON.stringify(v), JSON.stringify(x[n])); }
+  x.fontKerning = 'none'; x.fontVariantCaps = 'small-caps'; x.textRendering = 'optimizeSpeed'; x.lang = 'tr';
+  x.save(); x.fontKerning = 'auto'; x.lang = 'de'; x.restore(); log(estado()); x.fontStretch = 'condensed'; log(x.fontStretch);
+  x.font = '20px serif'; log(estado());
+  x.font = 'small-caps condensed 20px serif'; log(estado());
+  x.reset(); log(estado());
+});
+const ancho = (t) => x.measureText(t).width;
+const dibujo = (t) => { x.clearRect(0, 0, 400, 100); x.fillText(t, 5, 60); return c.toDataURL(); };
+const cambia = (n, v, t) => { const a = ancho(t), d = dibujo(t), antes = x[n]; x[n] = v; const b = ancho(t), e = dibujo(t); x[n] = antes; return [Math.sign(Math.round((b - a) * 100)), d !== e]; };
+prueba('lo que cambia el dibujo', () => {
+  x.font = '40px "Times New Roman"';
+  log('kerning', cambia('fontKerning', 'none', 'AVAVAV To'), cambia('fontKerning', 'normal', 'AVAVAV To'), cambia('textRendering', 'optimizeSpeed', 'AVAVAV To'));
+  log('versalitas', cambia('fontVariantCaps', 'small-caps', 'abcdef'), cambia('fontVariantCaps', 'all-small-caps', 'ABCDEF'), cambia('fontVariantCaps', 'small-caps', 'ABCDEF'));
+  x.font = '40px "Helvetica Neue"';
+  log('anchura', cambia('fontStretch', 'condensed', 'Palabras largas'), cambia('fontStretch', 'expanded', 'Palabras largas'));
+  x.font = 'small-caps 40px "Times New Roman"'; log('turco', cambia('lang', 'tr', 'iiii'), cambia('lang', 'en', 'iiii'));
+  x.font = 'condensed 40px "Helvetica Neue"'; const a = ancho('Palabras'); x.font = '40px "Helvetica Neue"'; log(Math.sign(Math.round(a - ancho('Palabras'))));
+});
+prueba('líneas de base', () => {
+  x.font = '100px "Times New Roman"';
+  for (const b of ['alphabetic', 'hanging', 'ideographic']) {
+    x.textBaseline = b; const m = x.measureText('Hg');
+    log(b, ...['hangingBaseline', 'alphabeticBaseline', 'ideographicBaseline', 'fontBoundingBoxAscent', 'fontBoundingBoxDescent'].map((n) => Math.round(m[n])));
+  }
+  const p = TextMetrics.prototype; log('hangingBaseline' in p, 'alphabeticBaseline' in p, 'ideographicBaseline' in p);
+});
+</script>

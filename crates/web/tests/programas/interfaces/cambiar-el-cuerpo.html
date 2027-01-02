@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf-8><title>document.body = …</title><script src="../registro.js"></script>
+<body id=uno><p>hola</p>
+<script>
+const r = (v) => { try { document.body = v; return 'bien'; } catch (e) { return e.name + ': ' + e.message; } }, hay = () => document.body?.localName + '#' + document.body?.id + ' ' + document.documentElement.children.length;
+const nuevo = (n, id) => { const e = document.createElement(n); e.id = id; return e; };
+prueba('lo que no vale', () => { for (const v of ['texto', 5, null, undefined, {}, document.createTextNode('x'), document.createElementNS('http://www.w3.org/2000/svg', 'body'), nuevo('div', 'd')]) log(r(v), '|', hay()); });
+prueba('lo que vale', () => { log(r(document.body), hay()); log(r(nuevo('body', 'dos')), hay()); log(r(nuevo('frameset', 'tres')), hay()); log(r(nuevo('body', 'cuatro')), hay()); document.body.remove(); log(hay()); log(r(nuevo('body', 'cinco')), hay()); });
+prueba('sin raíz', () => { const d = document.implementation.createHTMLDocument(''); d.documentElement.remove(); try { d.body = d.createElement('body'); log('bien'); } catch (e) { log(e.name, e.message); } const x = new DOMParser().parseFromString('<a/>', 'text/xml'); try { x.body = document.createElement('body'); log('bien', x.documentElement.children.length, x.body); } catch (e) { log(e.name, e.message); } });
+</script>

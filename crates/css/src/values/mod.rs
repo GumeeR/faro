@@ -5,6 +5,7 @@
 //! defecto es la calculada, [`Computed`]: fuera de esta crate, `Shadow` a secas es una sombra con sus medidas en píxeles.
 
 mod align;
+pub(crate) mod anchor;
 mod animation;
 mod background;
 mod border;
@@ -41,6 +42,12 @@ mod url;
 mod writer;
 
 pub use align::*;
+pub use anchor::{
+    AnchorMeasure, AnchorNames, AnchorPart, AnchorQuery, AnchorScope, AnchorSide, AreaAxis, AreaSpan, AreaWord,
+    DashedIdent, PositionAnchor, PositionArea, PositionTryOrder, PositionVisibility, TryFallback, TryFallbacks,
+    TryTactic,
+};
+pub(crate) use anchor::{InsetLength, MarginLength};
 pub use animation::*;
 pub use background::*;
 pub use border::*;

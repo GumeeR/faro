@@ -74,6 +74,72 @@ pub(crate) fn own_sandbox(answer: &Answer) -> Sandbox {
     directives(answer, "sandbox").fold(Sandbox::default(), |all, value| all.with(Sandbox::parse(value)))
 }
 
+/// Si un documento puede ponerse a pantalla completa, y si puede dejárselo a los que lleva dentro (Permissions Policy, con una sola de sus funciones).
+#[derive(Clone, Debug)]
+pub(crate) struct Filling {
+    pub is_allowed: bool,
+    /// A quién nombra su cabecera, si dice algo.
+    list: Option<Vec<String>>,
+}
+
+/// Lo que decide de un marco el documento que lo contiene.
+pub(crate) struct Embedding {
+    pub outer: Filling,
+    pub origin: Origin,
+    /// Los atributos `allow` y `allowfullscreen`.
+    pub allow: Option<String>,
+    pub has_flag: bool,
+    /// De quién es lo que nombra `src`.
+    pub source: Option<Origin>,
+}
+
+impl Filling {
+    /// La de un documento de ese origen que ha llegado así.
+    pub fn of(answer: &Answer, around: Option<&Embedding>, own: &Origin) -> Filling {
+        let list = named_to_fill(answer);
+        let is_allowed = is_named(list.as_deref(), own, own) && around.is_none_or(|around| around.allows(own));
+        Filling { is_allowed, list }
+    }
+}
+
+impl Embedding {
+    /// Le deja a un documento de ese origen. Si no dice nada, solo a los del suyo.
+    fn allows(&self, own: &Origin) -> bool {
+        if !self.outer.is_allowed || !is_named(self.outer.list.as_deref(), own, &self.origin) {
+            return false;
+        }
+        let mut orders = self.allow.as_deref().unwrap_or_default().split(';').map(str::split_ascii_whitespace);
+        let Some(named) = orders.find_map(|mut words| (words.next() == Some("fullscreen")).then_some(words)) else {
+            return self.has_flag || *own == self.origin;
+        };
+        // Uno aislado no es de nadie, pero sigue siendo lo que se pidió.
+        let is_source = || matches!(own, Origin::Opaque(_)) || self.source.as_ref() == Some(own);
+        let mut named = named.peekable();
+        if named.peek().is_none() {
+            return is_source();
+        }
+        named.any(|word| match word {
+            "'src'" => is_source(),
+            word => matches(word, own, &self.origin),
+        })
+    }
+}
+
+/// Si una lista nombra a un origen. Sin lista, a todos. `own` es de quién es la lista.
+fn is_named(list: Option<&[String]>, origin: &Origin, own: &Origin) -> bool {
+    list.is_none_or(|list| list.iter().any(|word| (word == "self" && origin == own) || matches(word, origin, own)))
+}
+
+/// A quién nombra la cabecera `Permissions-Policy` para la pantalla completa: `fullscreen=(self "https://a.es")`, `fullscreen=*`.
+fn named_to_fill(answer: &Answer) -> Option<Vec<String>> {
+    // Dentro de cada lista no hay comas.
+    let members = header(answer, "permissions-policy").flat_map(|value| value.split(','));
+    let value = members.filter_map(|member| member.trim().strip_prefix("fullscreen=")).last()?;
+    let value = value.split(';').next().unwrap_or_default().trim();
+    let inside = value.strip_prefix('(').and_then(|value| value.strip_suffix(')')).unwrap_or(value);
+    Some(inside.split_ascii_whitespace().map(|word| word.trim_matches('"').to_owned()).collect())
+}
+
 /// Si lo que ha llegado se deja poner dentro de esos documentos, del más cercano al de fuera. `Err` dice qué lo impide.
 ///
 /// `frame-ancestors` manda sobre `X-Frame-Options` cuando están las dos (CSP 3 §7.7.1).
@@ -178,6 +244,53 @@ mod tests {
         answer.headers = value.split('|').map(|value| (name.to_owned(), value.to_owned())).collect();
         let ancestors: Vec<Origin> = ancestors.iter().map(|a| url(a).origin()).collect();
         may_embed(&answer, &ancestors).is_ok()
+    }
+
+    #[test]
+    fn quien_deja_ponerse_a_pantalla_completa() {
+        let origin = |text: &str| url(text).origin();
+        let answer = |policy: Option<&str>| {
+            let mut answer = Answer::local(url("https://a.es/"), Some("text/html"), Vec::new());
+            answer.headers.extend(policy.map(|policy| ("permissions-policy".to_owned(), policy.to_owned())));
+            answer
+        };
+        // El de fuera es siempre `a.es`, y el marco pide algo de `b.es`. Las respuestas a los atributos son las de Chromium.
+        let (a, b, c) = (origin("https://a.es/"), origin("https://b.es/"), origin("https://c.es/"));
+        let allows = |policy: Option<&str>, allow: Option<&str>, has_flag: bool, own: &Origin| {
+            let (outer, allow) = (Filling::of(&answer(policy), None, &a), allow.map(str::to_owned));
+            let around = Embedding { outer, origin: a.clone(), allow, has_flag, source: Some(b.clone()) };
+            Filling::of(&answer(None), Some(&around), own).is_allowed
+        };
+        assert!(allows(None, None, false, &a) && !allows(None, None, false, &b));
+        assert!(allows(None, None, true, &b) && allows(None, Some("camera; fullscreen *"), false, &b));
+        assert!(allows(None, Some("fullscreen"), false, &b) && allows(None, Some("fullscreen;"), false, &b));
+        assert!(allows(None, Some("fullscreen 'src'"), false, &b) && !allows(None, Some("fullscreen"), false, &c));
+        assert!(
+            !allows(None, Some("fullscreen 'self'"), false, &b) && allows(None, Some("fullscreen 'self'"), false, &a)
+        );
+        assert!(
+            !allows(None, Some("fullscreen 'none'"), true, &b) && !allows(None, Some("fullscreen 'none'"), true, &a)
+        );
+        assert!(!allows(None, Some("fullscreen https://c.es"), true, &b));
+        assert!(allows(None, Some("fullscreen https://c.es"), false, &c));
+        assert!(!allows(None, Some("fullscreen, camera"), false, &b) && !allows(None, Some("FULLSCREEN"), false, &b));
+        assert!(!allows(None, Some("fullscreen 'none'; fullscreen *"), false, &b), "cuenta la primera");
+        let isolated = Origin::opaque();
+        assert!(!allows(None, None, false, &isolated) && allows(None, Some("fullscreen"), false, &isolated));
+        // La cabecera del de fuera manda sobre sus marcos.
+        assert!(!allows(Some("camera=(), fullscreen=()"), None, true, &b));
+        assert!(
+            !allows(Some("fullscreen=(self)"), None, true, &b) && allows(Some("fullscreen=(self)"), None, false, &a)
+        );
+        assert!(allows(Some("fullscreen=(self \"https://b.es\")"), None, true, &b));
+        assert!(allows(Some("fullscreen=*"), None, true, &b) && allows(Some("camera=()"), None, true, &b));
+        let own = |policy: &str| Filling::of(&answer(Some(policy)), None, &a).is_allowed;
+        assert!(
+            !own("fullscreen=()")
+                && own("fullscreen=self")
+                && own("fullscreen=*")
+                && !own("fullscreen=(\"https://b.es\")")
+        );
     }
 
     #[test]

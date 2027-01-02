@@ -1,0 +1,122 @@
+— se quita lo elegido
+"dos ":1 "dos ":3 forward Range «os»
+div#caja:1 div#caja:1 none Caret «»
+avisos 0
+— se quita antes de lo elegido
+"dos ":1 "dos ":3 forward Range «os»
+"dos ":1 "dos ":3 forward Range «os»
+avisos 0
+— se quita después
+"dos ":1 "dos ":3 forward Range «os»
+"dos ":1 "dos ":3 forward Range «os»
+avisos 0
+— se mete antes
+"dos ":1 "dos ":3 forward Range «os»
+"dos ":1 "dos ":3 forward Range «os»
+avisos 0
+— se cambia el texto elegido
+"dos ":1 "dos ":3 forward Range «os»
+"XYZWs ":0 "XYZWs ":5 forward Range «XYZWs»
+avisos 1
+— se alarga el texto elegido
+"dos ":1 "dos ":3 forward Range «os»
+"dos más":1 "dos más":3 forward Range «os»
+avisos 0
+— se pone otro texto
+"dos ":1 "dos ":3 forward Range «os»
+"nada":0 "nada":0 none Caret «»
+avisos 1
+— al revés, se quita un extremo
+"cuatro":2 "uno":1 backward Range «nodos trescu»
+div#caja:2 "uno":1 backward Range «nodos tres»
+avisos 0
+— al revés, se quita el medio
+"cuatro":2 "uno":1 backward Range «nodos trescu»
+"cuatro":2 "uno":1 backward Range «nocu»
+avisos 0
+— el cursor, y se quita su nodo
+"dos ":2 "dos ":2 none Caret «»
+div#caja:1 div#caja:1 none Caret «»
+avisos 0
+— el cursor, y se escribe delante
+"dos ":2 "dos ":2 none Caret «»
+"abdos ":4 "abdos ":4 none Caret «»
+avisos 1
+— el cursor, y se escribe detrás
+"dos ":2 "dos ":2 none Caret «»
+"dosab ":2 "dosab ":2 none Caret «»
+avisos 0
+— se parte el texto
+"dos ":1 "dos ":3 forward Range «os»
+"do":1 "s ":1 forward Range «os»
+avisos 1
+— se juntan los textos
+"cd":1 "cd":2 forward Range «d»
+"abcd":3 "abcd":4 forward Range «d»
+avisos 1
+— innerHTML
+"dos ":1 "dos ":3 forward Range «os»
+div#caja:0 div#caja:0 none Caret «»
+avisos 0
+— se mueve lo elegido
+"dos ":1 "dos ":3 forward Range «os»
+div#caja:1 div#caja:1 none Caret «»
+avisos 0
+— el rango de la selección se cambia a mano
+"dos ":1 "dos ":3 forward Range «os»
+"dos ":1 "cuatro":3 none Range «os trescua»
+avisos 1
+— el rango añadido se cambia
+"dos ":0 "dos ":1 none Range «d»
+"dos ":1 "dos ":1 none Caret «»
+avisos 1
+— el rango que se quitó ya no cuenta
+"dos ":0 "dos ":1 none Range «d»
+"dos ":1 "dos ":1 none Caret «»
+avisos 1
+— selectAllChildren y se vacía
+div#caja:0 div#caja:3 forward Range «unodos trescuatro»
+div#caja:0 div#caja:0 none Caret «»
+avisos 0
+— sin cambios en lo suyo
+"dos ":1 "dos ":3 forward Range «os»
+"dos ":1 "dos ":3 forward Range «os»
+avisos 0
+— entre elementos, se quita antes
+div#caja:1 div#caja:3 forward Range «dos trescuatro»
+div#caja:0 div#caja:2 forward Range «dos trescuatro»
+avisos 0
+— entre elementos, se mete antes
+div#caja:1 div#caja:3 forward Range «dos trescuatro»
+div#caja:2 div#caja:4 forward Range «dos trescuatro»
+avisos 0
+— entre elementos, se quita dentro
+div#caja:1 div#caja:3 forward Range «dos trescuatro»
+div#caja:1 div#caja:2 forward Range «cuatro»
+avisos 0
+— entre elementos, se parte un hijo anterior
+div#caja:1 div#caja:3 forward Range «unodos tres»
+div#caja:2 div#caja:4 forward Range «unodos tres»
+avisos 0
+— se borra justo el cursor
+"dos ":2 "dos ":2 none Caret «»
+"d":1 "d":1 none Caret «»
+avisos 1
+— se cambia texto sin mover los números
+"dos ":1 "dos ":3 forward Range «os»
+"dOS ":1 "dOS ":1 none Caret «»
+avisos 1
+— se pone el mismo texto
+"dos ":2 "dos ":2 none Caret «»
+"dos ":0 "dos ":0 none Caret «»
+avisos 1
+— dos cambios seguidos
+"dos ":1 "dos ":3 forward Range «os»
+"bados ":3 "bados ":5 forward Range «os»
+avisos 1
+— dos elecciones seguidas avisan una vez
+"dos ":1 "dos ":3 forward Range «os»
+"dos ":1 "dos ":1 none Caret «»
+avisos 1
+— el mismo rango en la selección sigue siendo el mismo
+true "abc":1

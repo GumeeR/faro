@@ -67,6 +67,16 @@ impl Core {
         self.moves
     }
 
+    /// Cuántas veces ha podido cambiar dónde está algo por otra cosa que no sea desplazar una caja con barra.
+    pub(crate) fn stirs(&self) -> u64 {
+        self.stirs
+    }
+
+    /// Cuántas veces ha podido cambiar lo que mide algo.
+    pub(crate) fn layouts(&self) -> u64 {
+        self.layouts
+    }
+
     /// Queda algo sin colocar, que al ponerse al día puede mover cosas.
     pub(crate) fn is_unsettled(&self) -> bool {
         !self.document.mutations().is_empty()

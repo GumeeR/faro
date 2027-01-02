@@ -218,6 +218,39 @@ fn los_pseudoelementos_aparecen_y_desaparecen() {
 }
 
 #[test]
+fn los_que_solo_tienen_algunos_no_se_calculan_en_los_demas() {
+    use PseudoElement::{Backdrop, FileSelectorButton, Placeholder};
+    let css = "::placeholder { color: red } ::backdrop { color: red } ::file-selector-button { color: red } #modal { opacity: 0.5 }";
+    let mut page = Page::new(css, |d, body| {
+        for (tag, id) in
+            [("p", "p"), ("dialog", "modal"), ("input", "campo"), ("textarea", "area"), ("input", "archivo")]
+        {
+            element(d, body, tag, id);
+        }
+        d.set_attr(d.element_by_id("modal").unwrap(), "open", "");
+        d.set_attr(d.element_by_id("archivo").unwrap(), "type", "FILE");
+    });
+    let has = |page: &Page, id: &str| {
+        let node = page.document.element_by_id(id).unwrap();
+        [Placeholder, Backdrop, FileSelectorButton].map(|which| page.styles.pseudo(node, &which).is_some())
+    };
+    assert_eq!(has(&page, "p"), [false; 3]);
+    assert_eq!(has(&page, "modal"), [false; 3]);
+    assert_eq!([has(&page, "campo"), has(&page, "area")], [[true, false, false]; 2]);
+    assert_eq!(has(&page, "archivo"), [true, false, true]);
+    // Si un guion pregunta por ellos, se lo dicen igual.
+    let p = page.document.element_by_id("p").unwrap();
+    for which in [Placeholder, Backdrop, FileSelectorButton] {
+        let style = page.styles.compute_for(&page.document, &Mouse(None), p, Some(&which)).expect("hay una regla");
+        assert_eq!(style.resolved_value("color", None), "rgb(255, 0, 0)", "{which:?}");
+    }
+    // Y aparecen en cuanto el elemento los puede tener.
+    page.document.set_attr(page.document.element_by_id("campo").unwrap(), "type", "file");
+    page.update();
+    assert_eq!(has(&page, "campo"), [true, false, true]);
+}
+
+#[test]
 fn los_rem_siguen_a_la_raiz() {
     let mut page = Page::new("#a { width: 2rem }", |d, body| {
         element(d, body, "div", "a");
@@ -352,4 +385,27 @@ fn el_modo_de_compatibilidad_se_sabe_despues() {
     page.document.set_attr(pie, faro_dom::names::CLASS, "AVISO");
     page.update();
     assert_eq!(page.get("tabla", "color"), "rgb(0, 0, 0)");
+}
+
+#[test]
+fn lo_de_un_arbol_de_sombra_no_conserva_el_estilo_de_donde_estaba() {
+    let mut page = Page::new("#oculto { display: none } .rojo { color: red }", |document, body| {
+        let red = element(document, body, "div", "");
+        document.set_attr(red, "class", "rojo");
+        let host = element(document, red, "div", "anfitrion");
+        let shadow = document.attach_shadow(host, faro_dom::ShadowInit::default()).unwrap();
+        element(document, shadow, "p", "");
+        element(document, body, "div", "oculto");
+    });
+    let host = page.document.element_by_id("anfitrion").unwrap();
+    let inside = page.document.first_element_child(page.document.shadow_root(host).unwrap()).unwrap();
+    let color = |page: &mut Page| {
+        let style = page.styles.compute_for(&page.document, &(), inside, None);
+        style.map(|style| style.resolved_value("color", None))
+    };
+    assert_eq!(color(&mut page).as_deref(), Some("rgb(255, 0, 0)"));
+    let hidden = page.document.element_by_id("oculto").unwrap();
+    page.document.append_child(hidden, host).unwrap();
+    page.update();
+    assert_eq!(color(&mut page).as_deref(), Some("rgb(0, 0, 0)"));
 }

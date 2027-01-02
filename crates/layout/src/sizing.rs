@@ -131,39 +131,57 @@ pub(crate) fn inline_offset(tree: &LayoutTree, id: BoxId, percent: Size<Option<L
     inlines.fold(Point::default(), |sum, inline| sum + relative_offset(tree, inline, percent))
 }
 
+/// Lo que llega a medir el lado mayor de una proporción que hay que agrandar.
+const LARGE: f32 = (1 << 20) as f32;
+
 /// Proporción preferida de una caja que no es reemplazada (CSS Sizing 4 §5.1).
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub(crate) struct Ratio {
-    /// Ancho dividido entre alto.
-    pub value: f32,
+    /// Las dos medidas, y no su cociente: 564 de ancho con `564 / 390` son 390 de alto justos, y dividiendo antes sale una pizca menos.
+    pub width: Lu,
+    pub height: Lu,
     /// Se aplica a la caja de borde y no a la de contenido.
     pub border_box: bool,
 }
 
 impl Ratio {
+    /// La de un ancho y un alto. `None` si alguno no vale, como en `0 / 1`.
+    pub fn new(size: Size, border_box: bool) -> Option<Ratio> {
+        let is_good = |v: f32| v.is_finite() && v > 0.0;
+        if !is_good(size.width) || !is_good(size.height) {
+            return None;
+        }
+        // Lo que no se puede escribir en 1/64 de píxel, como `1.7778 / 1`, se agranda: solo cuenta lo que mide uno respecto del otro.
+        let is_exact = |v: f32| v < 1_000_000.0 && Lu::from_f32(v).to_f32() == v;
+        let by = if is_exact(size.width) && is_exact(size.height) { 1.0 } else { LARGE / size.width.max(size.height) };
+        let [width, height] = [size.width, size.height].map(|v| Lu::from_f32_round(v * by));
+        (width > Lu::ZERO && height > Lu::ZERO).then_some(Ratio { width, height, border_box })
+    }
+
     /// El `aspect-ratio` de una caja corriente.
     pub fn of(s: &ComputedStyle) -> Option<Ratio> {
         let ratio = s.aspect_ratio();
         // Con `auto 16/9` la cuenta se hace siempre con la caja de contenido.
         let border_box = *s.box_sizing() == BoxSizing::BorderBox && !ratio.auto;
-        ratio.value().map(|value| Ratio { value, border_box })
+        let [width, height] = ratio.ratio?;
+        Ratio::new(Size::new(width, height), border_box)
     }
 
     /// Ancho de contenido que corresponde a un alto de contenido.
     pub fn width(self, height: Lu, insets: Sides<Lu>) -> Lu {
         if self.border_box {
-            ((height + insets.vertical()).scale(self.value) - insets.horizontal()).non_negative()
+            ((height + insets.vertical()).mul_div(self.width, self.height) - insets.horizontal()).non_negative()
         } else {
-            height.scale(self.value)
+            height.mul_div(self.width, self.height)
         }
     }
 
     /// Alto de contenido que corresponde a un ancho de contenido.
     pub fn height(self, width: Lu, insets: Sides<Lu>) -> Lu {
         if self.border_box {
-            ((width + insets.horizontal()).scale(1.0 / self.value) - insets.vertical()).non_negative()
+            ((width + insets.horizontal()).mul_div(self.height, self.width) - insets.vertical()).non_negative()
         } else {
-            width.scale(1.0 / self.value)
+            width.mul_div(self.height, self.width)
         }
     }
 }
@@ -251,7 +269,10 @@ impl Sizer<'_> {
         if let (Some(ratio), Some(height)) = (self.ratio, height) {
             return ratio.width(height, self.edges.insets());
         }
-        if self.space.shrink || engine.tree[self.id].shrinks {
+        let b = &engine.tree[self.id];
+        // Fuera del flujo se estira todo menos las tablas, y quien la coloca ya dice cuándo.
+        let shrinks = b.shrinks && !(b.is_out_of_flow() && !matches!(b.kind, BoxKind::Table(_)));
+        if self.space.shrink || shrinks {
             self.intrinsic(engine, height).fit(self.available_width())
         } else {
             self.available_width()
@@ -346,7 +367,7 @@ pub(crate) fn frame(engine: &mut Engine<'_>, id: BoxId, space: &Space) -> Frame 
     if space.ignores_height {
         (frame.min_height, frame.max_height) = (Lu::ZERO, Lu::MAX);
     }
-    if let (None, Some(ratio)) = (height, sizer.ratio) {
+    if let (None, Some(ratio), false) = (height, sizer.ratio, space.ignores_ratio) {
         let height = ratio.height(width, insets).min(max_height).max(min_height);
         frame.percent_height = Some(height);
         let is_auto = style.height().is_auto() || is_intrinsic(style.height());

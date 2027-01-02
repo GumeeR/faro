@@ -6,7 +6,7 @@ use std::rc::Rc;
 use faro_js_syntax::ast::Span;
 
 use crate::JsString;
-use crate::memory::Reservation;
+use crate::memory::{Reservation, TreeReservation};
 
 /// Texto de un programa.
 pub(crate) struct Source {
@@ -25,9 +25,11 @@ pub(crate) struct Source {
     marks: OnceCell<Vec<u32>>,
     /// Es un módulo, que tiene sus propias reglas al analizarlo.
     pub(crate) is_module: Cell<bool>,
+    /// Lo ejecutan varios mundos, y cada clase suya es la misma en todos: sus nombres privados valen para los objetos de cualquiera.
+    pub(crate) is_shared: Cell<bool>,
     _memory: Reservation,
     /// Lo que ocupa su árbol mientras se compila.
-    tree: RefCell<Option<Reservation>>,
+    tree: RefCell<Option<TreeReservation>>,
 }
 
 /// Lo que ocupa el árbol de un programa, por cada byte de su texto. En código de verdad está entre 20 y 40; en el peor de los casos, que es
@@ -52,9 +54,10 @@ impl Source {
 
     fn new(name: Rc<str>, text: String, first_line: u32, origin: Option<Origin>, depth: u32) -> Rc<Source> {
         let _memory = Reservation::new(text.len());
-        let tree = RefCell::new(Some(Reservation::new(text.len() * TREE_BYTES)));
+        let tree = RefCell::new(Some(TreeReservation::new(text.len() * TREE_BYTES)));
         let (lines, marks, is_module) = (OnceCell::new(), OnceCell::new(), Cell::new(false));
-        Rc::new(Source { name, text, first_line, origin, depth, lines, marks, is_module, _memory, tree })
+        let is_shared = Cell::new(false);
+        Rc::new(Source { name, text, first_line, origin, depth, lines, marks, is_module, is_shared, _memory, tree })
     }
 
     /// Texto que se ejecuta con `eval`. Conserva el nombre del programa que lo contiene, porque un `import()` dentro de él

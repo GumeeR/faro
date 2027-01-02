@@ -1,0 +1,11 @@
+al abrir a1 a13 a21 a31 a45 a56 b2 b12 b22 b34 b45 b52 b63 b71 b81 b95 ba6 bb2 bc4 bh1 bi1 bj2 bk2 bl1 bm1 bd2 be4 bf2 bg4 c1 c13 d2 d12 d21 d31 d42 e2 e11 e21 e32 e41 e51 f1 f11 g1 g13 g21
+casan b b1 b2 b3 b4 b5 bb bc bj bk bd be bf bg d d1 d4 e e3
+no casan 24 de 47
+overflow-wrap b break-word, c normal, bd break-word, bf break-word, b6 break-word, d break-word
+g se puede escribir a1 a13 a21 a31 a45 a56 b2 b12 b22 b34 b45 b52 b63 b71 b81 b95 ba6 bb2 bc4 bh1 bi1 bj2 bk2 bl1 bm1 bd2 be4 bf2 bg4 c1 c13 d2 d12 d21 d31 d42 e2 e11 e21 e32 e41 e51 f1 f11 g2 g12 g24
+g1 no a1 a13 a21 a31 a45 a56 b2 b12 b22 b34 b45 b52 b63 b71 b81 b95 ba6 bb2 bc4 bh1 bi1 bj2 bk2 bl1 bm1 bd2 be4 bf2 bg4 c1 c13 d2 d12 d21 d31 d42 e2 e11 e21 e32 e41 e51 f1 f11 g2 g13 g21
+g ya no a1 a13 a21 a31 a45 a56 b2 b12 b22 b34 b45 b52 b63 b71 b81 b95 ba6 bb2 bc4 bh1 bi1 bj2 bk2 bl1 bm1 bd2 be4 bf2 bg4 c1 c13 d2 d12 d21 d31 d42 e2 e11 e21 e32 e41 e51 f1 f11 g1 g13 g21
+g1 se va a b a1 a13 a21 a31 a45 a56 b2 b12 b22 b34 b45 b52 b63 b71 b81 b95 ba6 bb2 bc4 bh1 bi1 bj2 bk2 bl1 bm1 bd2 be4 bf2 bg4 c1 c13 d2 d12 d21 d31 d42 e2 e11 e21 e32 e41 e51 f1 f11 g1 g12 g24
+b1 se va a a a1 a13 a21 a31 a45 a56 b2 b13 b21 b31 b45 b56 b63 b71 b81 b95 ba6 bb2 bc4 bh1 bi1 bj2 bk2 bl1 bm1 bd2 be4 bf2 bg4 c1 c13 d2 d12 d21 d31 d42 e2 e11 e21 e32 e41 e51 f1 f11 g1 g12 g24
+en la sombra 7 8
+en un hueco a1 a13 a21 a31 a45 a56 b2 b13 b21 b31 b45 b56 b63 b71 b81 b95 ba6 bb2 bc4 bh1 bi1 bj2 bk2 bl1 bm1 bd2 be4 bf2 bg4 c1 c13 d2 d12 d21 d31 d42 e2 e11 e21 e32 e41 e51 f1 f11 g2 g12 g24

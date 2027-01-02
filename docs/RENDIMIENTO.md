@@ -6,7 +6,8 @@ pierde, no para presumir: son **una sola medida** de cada cosa, en un MacBook Ai
 ## Dónde está
 
 **Procesador al abrir una web**, sumando todos los núcleos durante los primeros 16 segundos. No es lo que se espera delante de la pantalla. Está medido con la
-versión 0.1.0; después, con las mismas webs grabadas, ha bajado entre un 0 y un 12 %.
+versión 0.1.0. Después ha bajado: con las mismas webs grabadas y contando instrucciones, un 10 % en Twitch, un 14 % en
+Wikipedia, un 27 % en GitHub y un 35 % en YouTube.
 
 | Web | Faro | Brave | Memoria de Faro | Memoria de Brave |
 |---|---|---|---|---|
@@ -31,7 +32,8 @@ versión 0.1.0; después, con las mismas webs grabadas, ha bajado entre un 0 y u
 | Doce webs abiertas y despiertas (*) | 1.130-2.610 MB | **880 MB** |
 
 (*) Medido después, el 31 de diciembre de 2026, los dos con ventana y una sola web abierta, salvo las doce a la vez, que en Brave fueron sin ventana. Con varias, Brave reparte lo que tienen
-en común y Faro no. Que Faro llegue a 2.610 MB depende de una de ellas, que unas veces carga decenas de anuncios y otras no; Brave los bloquea. Una página sencilla ocupa en Faro 94 MB, donde
+en común y Faro no. Está medido antes de que Faro bloqueara los anuncios: llegaba a 2.610 MB cuando una de ellas
+cargaba decenas. Una página sencilla ocupa en Faro 94 MB, donde
 antes 184.
 
 **Al usar la ventana.** Cuánto gasta de un núcleo y, entre paréntesis, cuántas imágenes por segundo consigue. La pantalla da 60. Las webs son copias quietas, sin
@@ -118,8 +120,20 @@ Lo que se ve responde a la rueda entre 1 y 12 milésimas de segundo después, se
 | No despertar a la página por un observador si no ha cambiado nada | GitHub quieto, de 4 a 0 mW |
 | Animar fuera de la página lo que solo se transforma o cambia de opacidad | Una rueda de carga con la página ocupada, de 13 a 60 imágenes por segundo; Wikipedia quieta, de 23 a 7 mW |
 | Mirar si toca dibujar entre tarea y tarea | Una rueda con cientos de tareas cortas detrás, de parada a 60 imágenes por segundo |
+| Poner los árboles de los programas en hojas de memoria aparte | Twitch recién cargado, 140 MB menos; yendo y viniendo por él, 110 |
+| Guardar los elementos de un objeto de JavaScript donde los demás guardan sus datos | De 224 a 160 octetos por objeto. YouTube tras diez búsquedas, 115 MB menos |
+| Que al cambiar un prototipo solo se olvide lo que depende de él | Un método heredado, después de definir doce clases, de 23,5 a 9,5 ns. Abrir YouTube, un 3 % menos de instrucciones |
+| Copiar el mundo de un marco en vez de volver a prepararlo | Abrir un marco vacío, de 80 a 14 millones de instrucciones y de 4,9 a 0,9 ms. Cada uno ocupa 1,8 MB en vez de 2,6. Una portada con muchos anuncios de un mismo origen, un 44 % menos de instrucciones |
+| No calcular en cada elemento estilos que solo puede enseñar un diálogo o un campo de archivo | Abrir Wikipedia, un 11 % menos de instrucciones; GitHub, un 5; YouTube, un 4,5 |
+| Leer los píxeles de las imágenes al ir a dibujarlas, y soltarlos | Doscientas fotos de 1600×1000, de 1.389 a 302 MB |
 | No dibujar en una ventana que no se ve | Con la pantalla bloqueada, de 15-17 a 0 mW |
 | Contar por bloques la columna de cada error de JavaScript | GitHub: 145 millones de vueltas menos al abrirlo |
+| No pedir los anuncios ni los programas que siguen a la gente, ni dejar sus huecos | La portada de doce periódicos, un 59 % menos de instrucciones y un 45 % menos de memoria. BBC Mundo, de 177 a 26 miles de millones y de 749 a 200 MB |
+| Llamar desde código máquina a lo que va por `call`, `apply`, `get` y `set`, y no crear listas de argumentos que solo se pasan | Entre tres y siete veces menos por llamada. Abrir YouTube, un 5 % menos de instrucciones |
+| Recordar en qué ámbitos está cada elemento, y volver a calcular solo lo que puede cambiar | Abrir Notion, de 128 a 31 miles de millones de instrucciones |
+| No recorrer la página en cada `customElements.define`, y recordar dónde se escribe con una clave calculada | Abrir YouTube, de 28,8 a 24,4 miles de millones de instrucciones; Airbnb, de 33,0 a 27,6; GitHub, de 10,1 a 8,7 |
+| Medir solo lo vigilado que puede haber cambiado | Bajar por YouTube, un 48 % menos de instrucciones; por GitHub, un 34; por Airbnb, un 63 |
+| No repasar todas las cajas por un trozo de dibujo que gira, y calcular un degradado solo donde se ve | La portada de Steam, quieta, de 922 a 243 ms de procesador por segundo |
 
 El porqué de cada uno está en [DISENO.md](DISENO.md#decisiones-que-afectan-a-todos). Las ideas de compartir estilos, de recolocar por partes y de trasladar lo que
 se ha movido son propias, pero se apoyan en trabajos anteriores:
@@ -148,6 +162,8 @@ se ha movido son propias, pero se apoyan en trabajos anteriores:
 - Una web que atiende ella misma la rueda sigue siendo la que decide, y hay que esperarla. Pasa en YouTube, y no en Wikipedia, GitHub ni Twitch.
 - Con la página quieta y algo pequeño que no para de moverse, Faro gasta más que Brave: 12 mW frente a 2 con una rueda de carga. Ya no pasa por la página, pero la dibuja el procesador.
 - Una animación que cambia otra cosa, como el color o el tamaño, sigue esperando a la página. En Brave también.
+- Lo que se anima más abajo de lo que se ve gasta como si se viera. En Brave también.
+- Abrir Notion ocupa un 10 % más de memoria que antes en su momento más alto. Al acabar ocupa lo mismo.
 - Abrir GitHub gasta un 5 % más que antes: algo se anima mientras carga, y ahora se dibuja 60 veces por segundo donde antes se quedaba parado.
 - Una tarjeta con sombra que gira en 3D sin parar gasta un 15 % más que cuando se dibujaba aplastada, sin perspectiva. Una sencilla, un tercio menos.
 - Al desplazar de lado se vuelve a dibujar todo: solo se copian los píxeles que suben o bajan.

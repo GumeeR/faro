@@ -105,9 +105,53 @@ impl Occupied {
 /// volvería a recorrer todas las filas llenas.
 type Hints = HashMap<(Placement, Placement), Area>;
 
+/// Lo mismo en una rejilla que usa las pistas de otra y no puede añadir ninguna (§9.2): en el eje mayor, en el menor o en los dos no hay más que esas, y
+/// lo que se sale se queda en la última. Cómo se llega hasta ella no lo dice la norma: es como en Chromium.
+pub(super) fn place_within(
+    items: &[(Placement, Placement)],
+    minor_count: i32,
+    dense: bool,
+    (major_limit, minor_limit): (Option<i32>, Option<i32>),
+) -> Vec<Area> {
+    let clamp = |(start, end): (i32, i32), limit: Option<i32>| {
+        let Some(count) = limit else { return (start, end) };
+        let start = start.clamp(0, count - 1);
+        (start, end.clamp(start + 1, count))
+    };
+    // El final no se recorta siempre antes de empezar: los demás esquivan algo donde decía que iba, no donde acaba.
+    let fit = |placement: Placement, limit: Option<i32>, is_whole: bool| match placement {
+        Placement::At(start, end) if limit.is_some() && is_whole => Placement::At(start.max(0), end.max(1)),
+        Placement::At(start, end) => {
+            let (start, end) = clamp((start, end), limit);
+            Placement::At(start, end)
+        }
+        Placement::Auto(span) if is_whole => Placement::Auto(span),
+        Placement::Auto(span) => Placement::Auto(span.min(limit.unwrap_or(i32::MAX))),
+    };
+    // Lo que se sale por delante se recorta, pero ensancha igual lo que se recorre.
+    let ahead = items.iter().filter_map(|i| if let Placement::At(start, _) = i.1 { Some(-start) } else { None }).max();
+    let fit_both = |(major, minor): &(Placement, Placement)| {
+        (
+            fit(*major, major_limit, true),
+            fit(*minor, minor_limit, matches!((major, minor), (Placement::At(..), Placement::At(..)))),
+        )
+    };
+    let fitted: Vec<_> = items.iter().map(fit_both).collect();
+    let minor_count = minor_limit.map_or(minor_count, |count| count + ahead.unwrap_or(0).max(0));
+    let mut out = spread(&fitted, minor_count, dense, minor_limit.is_some());
+    for area in &mut out {
+        (area.major, area.minor) = (clamp(area.major, major_limit), clamp(area.minor, minor_limit));
+    }
+    out
+}
+
 /// Da sitio a todos los elementos. `items` son las colocaciones pedidas, en los ejes mayor y menor; `minor_count`, las pistas declaradas en
 /// el menor.
 pub(super) fn place(items: &[(Placement, Placement)], minor_count: i32, dense: bool) -> Vec<Area> {
+    spread(items, minor_count, dense, false)
+}
+
+fn spread(items: &[(Placement, Placement)], minor_count: i32, dense: bool, is_limited: bool) -> Vec<Area> {
     let mut out = vec![Area::default(); items.len()];
     let mut occupied = Occupied::default();
 
@@ -132,6 +176,11 @@ pub(super) fn place(items: &[(Placement, Placement)], minor_count: i32, dense: b
         while let Some(end) = occupied.obstacle(candidate) {
             candidate.minor = (end, end + span);
         }
+        if is_limited && candidate.minor.0 > minor_count {
+            // Ya no hay dónde: se queda al principio sin que nadie lo esquive.
+            *area = Area { minor: (0, span), ..candidate };
+            continue;
+        }
         last.insert(a, candidate.minor.1);
         hints.insert(*item, candidate);
         *area = candidate;
@@ -140,7 +189,7 @@ pub(super) fn place(items: &[(Placement, Placement)], minor_count: i32, dense: b
 
     // 3. Ancho del eje menor, que ya no puede crecer.
     let mut minor = (first_minor, minor_count);
-    for (area, item) in out.iter().zip(items) {
+    for (area, item) in out.iter().zip(items).filter(|_| !is_limited) {
         match item {
             (_, Placement::At(_, end)) => minor.1 = minor.1.max(*end),
             (Placement::At(..), _) => minor.1 = minor.1.max(area.minor.1),
@@ -218,6 +267,20 @@ mod tests {
     #[test]
     fn uno_detras_de_otro_por_filas() {
         assert_eq!(run(&[ONE; 5], 3, false), [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1)]);
+    }
+
+    #[test]
+    fn sin_pistas_que_anadir_lo_que_sobra_se_queda_en_la_ultima() {
+        let within = |items: &[(Placement, Placement)], limits| {
+            place_within(items, 2, false, limits).into_iter().map(|a| (a.major, a.minor)).collect::<Vec<_>>()
+        };
+        let (none, two) = ((None, Some(2)), (Some(2), None));
+        assert_eq!(within(&[(Auto(1), At(1, 5)), (Auto(1), Auto(7))], none), [((0, 1), (1, 2)), ((1, 2), (0, 2))]);
+        assert_eq!(within(&[(Auto(1), At(6, 7)), ONE], none), [((0, 1), (1, 2)), ((1, 2), (0, 1))]);
+        assert_eq!(within(&[(At(4, 5), Auto(1))], two), [((1, 2), (0, 1))]);
+        let full = [ONE; 6];
+        let rows: Vec<_> = within(&full, two).into_iter().map(|a| a.0.0).collect();
+        assert_eq!(rows, [0, 0, 1, 1, 1, 1], "unos encima de otros");
     }
 
     #[test]

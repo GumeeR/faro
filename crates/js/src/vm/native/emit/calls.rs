@@ -4,13 +4,41 @@ use super::*;
 
 impl<'a> Emitter<'a> {
     pub(super) fn call(&mut self, op: Op) -> Step {
-        let (Op::Call { dst, func, argc } | Op::CallPlain { dst, func, argc }) = op else {
-            return Ok(self.call_in_rust());
+        let (dst, func, argc) = match op {
+            Op::Call { dst, func, argc } | Op::CallPlain { dst, func, argc } => (dst, func, argc),
+            Op::CallForward { .. } => return Ok(self.leave_to(apply as *const () as usize)),
+            _ => return Ok(self.call_in_rust()),
         };
+        self.call_at(func, argc, dst, matches!(op, Op::CallPlain { .. }))
+    }
+
+    /// Llama a lo que hay en `func`. Con `is_plain`, su `this` aún no está puesto.
+    fn call_at(&mut self, func: Reg, argc: Reg, dst: Reg, is_plain: bool) -> Step {
         if self.guesses >= MAX_GUESSES {
             return Ok(self.call_in_rust());
         }
-        let Value::Object(function) = self.peek(func).ok_or(Look)? else { return Ok(self.call_in_rust()) };
+        let value = self.peek(func).ok_or(Look)?;
+        let Value::Object(function) = value else { return Ok(self.call_in_rust()) };
+        if argc > 0 && !is_plain && forwards_as(self.input.ctx, value, Forward::Call) {
+            // `f.call(x, a)` es la llamada que empieza un registro más allá: ahí está `f`, con `this` y lo demás detrás.
+            let _ = self.object(func)?;
+            self.flush();
+            self.check_function(func, function);
+            return self.call_at(func + 1, argc - 1, dst, false);
+        }
+        if argc == 2 && !is_plain && forwards_as(self.input.ctx, value, Forward::Apply) {
+            return Ok(self.leave_to(apply as *const () as usize));
+        }
+        if let Some(flow) = self.call_bound(function, func, argc, dst)? {
+            return Ok(flow);
+        }
+        if let Some(native) = native_call(self.input.ctx, function) {
+            let _ = self.object(func)?;
+            if is_plain {
+                self.set_empty(func + 1, Ty::Undefined);
+            }
+            return Ok(self.call_native(function, native, func, argc, dst));
+        }
         match reach(self.input.ctx, function) {
             Reach::Never => Ok(self.call_in_rust()),
             Reach::NotYet => {
@@ -24,18 +52,88 @@ impl<'a> Emitter<'a> {
                 if let Kind::Closure(closure) = &*function.kind() {
                     self.callees.push(Rc::downgrade(&closure.template));
                 }
-                Ok(self.call_directly(callee, dst, func, argc, matches!(op, Op::CallPlain { .. })))
+                Ok(self.call_directly(callee, dst, func, argc, is_plain))
             }
         }
     }
 
+    /// Llama a la función de Rust que hay en un registro sin averiguar otra vez qué es.
+    fn call_native(&mut self, function: &Object, native: NativeCall, func: Reg, argc: Reg, dst: Reg) -> Flow {
+        self.flush();
+        let fail = self.fail();
+        self.pointer(func, X(1));
+        self.invoke(function, native, X(1), (func + 1, argc), dst, fail)
+    }
+
+    /// Llama a una función de Rust que está en `found`, después de comprobar que sea la que se espera. Su `this` está en el registro `first`, con `argc`
+    /// argumentos detrás.
+    fn invoke(
+        &mut self,
+        function: &Object,
+        native: NativeCall,
+        found: X,
+        (first, argc): (Reg, Reg),
+        dst: Reg,
+        fail: Label,
+    ) -> Flow {
+        self.asm.mov_imm(X(9), address(function) as u64);
+        self.asm.cmp_x(found, X(9));
+        self.asm.b_if(Cond::Ne, fail);
+        self.natives.push(function.downgrade());
+        self.asm.mov_x(X(1), found);
+        self.asm.mov_imm_w(X(9), i32::from(first) * 16);
+        self.asm.add_x(X(2), REGS, X(9));
+        self.asm.mov_imm(X(3), u64::from(argc) | u64::from(dst) << 16 | (self.pc as u64) << 32);
+        self.asm.mov_imm(X(4), native.code as u64);
+        self.asm.mov_x(X(0), BRIDGE);
+        let invoke = if native.is_host { invoke::<true> as *const () } else { invoke::<false> as *const () };
+        self.call_rust(invoke as usize);
+        let error = self.error();
+        self.asm.cbnz_x(X(0), error);
+        self.after_call();
+        Flow::Next(self.pc + 1)
+    }
+
     /// Salta a otra función traducida. Es lo mismo que hace `hop` en Rust.
     pub(super) fn call_directly(&mut self, callee: Callee, dst: Reg, func: Reg, argc: Reg, is_plain: bool) -> Flow {
-        const FRAME: u32 = size_of::<Frame>() as u32;
         self.flush();
-        let layout = self.input.layout;
         let fail = self.fail();
         self.pointer(func, X(15));
+        self.check_callee(callee, fail);
+        // Desde aquí la función es la que se esperaba. Los argumentos que faltan son `undefined`, y los que sobran no los va a leer
+        // nadie, salvo que los guarde.
+        let first = func + 1;
+        if is_plain {
+            self.set_empty(first, Ty::Undefined);
+        }
+        let size = self.state.0.len() as Reg;
+        let missing = first + argc + 1..=first + callee.params;
+        for reg in missing.clone().filter(|reg| *reg < size) {
+            self.set_empty(reg, Ty::Undefined);
+        }
+        if !callee.keeps_arguments {
+            for reg in first + callee.params + 1..=first + argc {
+                self.set_empty(reg, Ty::Undefined);
+            }
+        }
+        let slow = self.asm.label();
+        self.check_room(first + callee.registers, slow);
+        // Los que están más allá de los de esta función no se pueden tocar hasta saber que existen.
+        for reg in missing.filter(|reg| *reg >= size) {
+            self.asm.ldr_b(X(11), REGS, slot(reg));
+            self.asm.ldr_x(X(12), REGS, slot(reg) + WIDE_AT);
+            self.asm.str_b(XZR, REGS, slot(reg));
+            self.drop_old(true);
+        }
+        self.pointer(func, X(15));
+        let this = self.var(first).ty;
+        let in_rust = call as *const () as usize;
+        self.pass_to(callee, &Site { first, argc, dst, this, in_rust, is_setter: false }, slow)
+    }
+
+    /// Comprueba que la función de `x15` sea la que se espera.
+    fn check_callee(&mut self, callee: Callee, fail: Label) {
+        let layout = self.input.layout;
         self.asm.ldr_b(X(9), X(15), layout.kind_tag);
         self.asm.cmp_imm_w(X(9), CLOSURE);
         self.asm.b_if(Cond::Ne, fail);
@@ -48,33 +146,24 @@ impl<'a> Emitter<'a> {
             self.asm.cmp_x(X(9), X(10));
             self.asm.b_if(Cond::Ne, fail);
         }
-        // Desde aquí la función es la que se esperaba. Los argumentos que faltan son `undefined`, y los que sobran no los va a leer nadie.
-        let first = func + 1;
-        if is_plain {
-            self.set_empty(first, Ty::Undefined);
-        }
-        let size = self.state.0.len() as Reg;
-        let missing = first + argc + 1..=first + callee.params;
-        for reg in missing.clone().filter(|reg| *reg < size) {
-            self.set_empty(reg, Ty::Undefined);
-        }
-        for reg in first + callee.params + 1..=first + argc {
-            self.set_empty(reg, Ty::Undefined);
-        }
-        let (slow, resume, back) = (self.asm.label(), self.asm.label(), self.asm.label());
-        // ¿Hay sitio para los registros y para el marco, y no toca hacer ningún control?
-        self.asm.mov_imm_w(X(11), i32::from(first + callee.registers) * 16);
+    }
+
+    /// Comprueba que en la pila quepan `size` registros, contando desde el primero de esta función.
+    fn check_room(&mut self, size: Reg, slow: Label) {
+        self.asm.mov_imm_w(X(11), i32::from(size) * 16);
         self.asm.add_x(X(11), X(11), REGS);
         self.asm.ldr_x(X(14), BRIDGE, offset_of!(Bridge, limit) as u32);
         self.asm.cmp_x(X(11), X(14));
         self.asm.b_if(Cond::Hi, slow);
-        // Los que están más allá de los de esta función no se pueden tocar hasta saber que existen.
-        for reg in missing.filter(|reg| *reg >= size) {
-            self.asm.ldr_b(X(11), REGS, slot(reg));
-            self.asm.ldr_x(X(12), REGS, slot(reg) + WIDE_AT);
-            self.asm.str_b(XZR, REGS, slot(reg));
-            self.drop_old(true);
-        }
+    }
+
+    /// Apila el marco de la función de `x15`, que ya está comprobada y con sitio para sus registros, y salta a ella. Si no cabe otro marco o toca hacer algún
+    /// control, sale por `slow`.
+    fn pass_to(&mut self, callee: Callee, site: &Site, slow: Label) -> Flow {
+        const FRAME: u32 = size_of::<Frame>() as u32;
+        let layout = self.input.layout;
+        let &Site { first, argc, dst, this, in_rust, is_setter } = site;
+        let (resume, back) = (self.asm.label(), self.asm.label());
         let frames = X(8);
         self.asm.ldr_w(X(9), FUEL, 0);
         self.asm.subs_imm_w(X(9), X(9), 1);
@@ -88,7 +177,6 @@ impl<'a> Emitter<'a> {
         self.asm.cmp_x(X(12), X(11));
         self.asm.b_if(Cond::Hs, slow);
         self.asm.str_w(X(9), FUEL, 0);
-        self.pointer(func, X(15));
         // El marco nuevo, en `x10`, y el de esta función, en `x14`.
         let (new, own) = (X(10), X(14));
         self.asm.ldr_x(X(14), frames, layout.vec[0]);
@@ -113,10 +201,17 @@ impl<'a> Emitter<'a> {
         // Con los que faltaban, que ya están puestos: si la función empieza por un bucle, no hay que volver a borrarlos.
         self.asm.mov_imm_w(X(9), i32::from(argc.max(callee.params)));
         self.asm.str_w(X(9), new, at!(argc));
-        // Con el registro van las dos marcas, que son falsas.
+        // Lo que hay detrás del registro no es de nadie.
         self.asm.mov_imm_w(X(9), i32::from(dst));
         self.asm.str_w(X(9), new, at!(dst));
-        self.asm.str_b(XZR, new, at!(is_detached));
+        // Las cuatro marcas de una vez.
+        if is_setter {
+            self.asm.mov_imm_w(X(9), 1);
+            self.asm.str_w(XZR, new, at!(is_entry));
+            self.asm.str_b(X(9), new, at!(is_setter));
+        } else {
+            self.asm.str_w(XZR, new, at!(is_entry));
+        }
         for field in [at!(new_target), at!(owner), at!(caller_realm), at!(args), at!(resume)] {
             self.asm.str_x(XZR, new, field);
         }
@@ -131,7 +226,6 @@ impl<'a> Emitter<'a> {
         self.asm.cbz_x(ENV, no_env);
         self.add_owner_of(ENV);
         self.asm.bind(no_env);
-        let this = self.var(first).ty;
         self.asm.ldr_x(X(9), REGS, slot(first));
         self.asm.ldr_x(X(11), REGS, slot(first) + WIDE_AT);
         self.asm.str_x(X(9), new, at!(this));
@@ -154,6 +248,12 @@ impl<'a> Emitter<'a> {
         self.asm.str_x(REGS, BRIDGE, offset_of!(Bridge, regs) as u32);
         self.asm.str_x(ENV, BRIDGE, offset_of!(Bridge, env) as u32);
         self.asm.str_x(X(9), BRIDGE, offset_of!(Bridge, code) as u32);
+        if callee.keeps_arguments {
+            self.asm.mov_x(X(0), BRIDGE);
+            self.asm.mov_imm_w(X(1), i32::from(argc));
+            self.asm.mov_imm_w(X(2), i32::from(callee.params));
+            self.call_rust(keep_arguments as *const () as usize);
+        }
         self.asm.b_to(callee.start);
         // Por aquí se vuelve, con los registros de JavaScript y el ámbito ya recuperados.
         self.asm.bind(resume);
@@ -161,8 +261,159 @@ impl<'a> Emitter<'a> {
         let state = self.state.clone();
         load_places(&mut self.asm, &state);
         self.asm.bind(back);
-        self.slow.push(Slow::Call { from: slow, resume, back, pc: self.pc });
+        self.slow.push(Slow::Call { from: slow, resume, back, pc: self.pc, in_rust });
         Flow::Next(self.pc + 1)
+    }
+
+    /// Lee o escribe una propiedad de `object` que tiene funciones para eso. Está en el puesto `at`, suyo o de `holder`, del que hereda.
+    pub(super) fn call_accessor(&mut self, access: Access, object: &Object, holder: Option<Object>, at: usize) -> Step {
+        let Access { object: reg, src, dst } = access;
+        let function = match holder.as_ref().unwrap_or(object).props().borrow().slots.get(at) {
+            Some(Slot::Accessor(pair)) if src.is_some() => pair.set.clone(),
+            Some(Slot::Accessor(pair)) => pair.get.clone(),
+            _ => None,
+        };
+        let Some(function) = function else { return Ok(self.access()) };
+        let first = self.state.0.len() as Reg;
+        let argc = Reg::from(src.is_some());
+        // Lo que se asigna tendría que ir detrás del objeto, y solo por casualidad está ahí.
+        let native = native_call(self.input.ctx, &function).filter(|_| src.is_none());
+        let callee = match reach(self.input.ctx, &function) {
+            _ if native.is_some() => None,
+            Reach::NotYet => {
+                let label = self.stub(Why::Later, self.pc);
+                self.asm.b(label);
+                return Ok(Flow::End);
+            }
+            Reach::Direct(callee)
+                if callee.params >= argc
+                    && !callee.keeps_arguments
+                    && usize::from(first + callee.params + 1) * 16 <= FAR =>
+            {
+                Some(callee)
+            }
+            Reach::Direct(_) | Reach::Never => return Ok(self.access()),
+        };
+        self.flush();
+        // Mientras no cambien sus prototipos, quien tenga esta forma llega a este objeto. La función sí puede ser otra.
+        let fail = if let Some(holder) = &holder {
+            let fail = self.check_lineage(reg, object);
+            self.asm.mov_imm(X(15), address(holder) as u64);
+            fail
+        } else {
+            let fail = self.fail();
+            self.pointer(reg, X(15));
+            self.check_shape(object.cacheable_shape_id(), fail);
+            fail
+        };
+        self.object_slots(at, fail);
+        let offset = self.reach(X(14), at * 16);
+        self.asm.ldr_x(X(14), X(14), offset + WIDE_AT);
+        let layout = self.input.layout;
+        self.asm.ldr_x(X(15), X(14), if src.is_some() { layout.setter } else { layout.getter });
+        if let Some(native) = native {
+            return Ok(self.invoke(&function, native, X(15), (reg, 0), dst, fail));
+        }
+        let Some(callee) = callee else { unreachable!("es de Rust o de JavaScript") };
+        self.asm.cbz_x(X(15), fail);
+        self.check_callee(callee, fail);
+        if let Kind::Closure(closure) = &*function.kind() {
+            self.callees.push(Rc::downgrade(&closure.template));
+        }
+        let values = [Some(Source::Register(reg)), src.map(Source::Register)];
+        let in_rust = super::access as *const () as usize;
+        Ok(self.call_beyond(callee, values.into_iter().flatten(), dst, in_rust, src.is_some()))
+    }
+
+    /// Llama a la función de `x15`, ya comprobada, con unos valores que no están seguidos: se colocan detrás de los registros de esta función. El primero es
+    /// `this`.
+    fn call_beyond<'v>(
+        &mut self,
+        callee: Callee,
+        values: impl Iterator<Item = Source<'v>>,
+        dst: Reg,
+        in_rust: usize,
+        is_setter: bool,
+    ) -> Flow {
+        let first = self.state.0.len() as Reg;
+        let slow = self.asm.label();
+        self.check_room(first + callee.registers, slow);
+        // Si donde van a ir quedara algo por soltar, que lo haga Rust.
+        for reg in first..=first + callee.params {
+            self.asm.ldr_b(X(11), REGS, slot(reg));
+            self.asm.subs_imm_w(X(13), X(11), tag::STRING);
+            self.asm.cmp_imm_w(X(13), tag::OBJECT - tag::STRING);
+            self.asm.b_if(Cond::Ls, slow);
+        }
+        let (mut to, mut this) = (first, Ty::Any);
+        // Los que sobran no los va a leer nadie.
+        for value in values.take(usize::from(callee.params) + 1) {
+            let ty = match value {
+                Source::Register(from) => {
+                    self.load_pair(REGS, slot(from));
+                    self.var(from).ty
+                }
+                Source::Fixed(value) => {
+                    self.asm.mov_imm(X(14), std::ptr::from_ref(value).addr() as u64);
+                    self.load_pair(X(14), 0);
+                    Ty::of(value)
+                }
+            };
+            self.asm.str_x(X(9), REGS, slot(to));
+            self.asm.str_x(X(10), REGS, slot(to) + WIDE_AT);
+            if ty.may_own() {
+                self.add_owner(ty == Ty::Any);
+            }
+            if to == first {
+                this = ty;
+            }
+            to += 1;
+        }
+        let argc = to - first - 1;
+        for reg in to..=first + callee.params {
+            self.asm.str_b(XZR, REGS, slot(reg));
+        }
+        self.pass_to(callee, &Site { first, argc, dst, this, in_rust, is_setter }, slow)
+    }
+
+    /// Llama a una función atada sin pasar por ella. `None` si tiene que hacerlo Rust.
+    fn call_bound(&mut self, function: &Object, func: Reg, argc: Reg, dst: Reg) -> Step<Option<Flow>> {
+        let kind = function.kind();
+        let Kind::Native(NativeFunction { code: NativeCode::Bound(bound), .. }) = &*kind else { return Ok(None) };
+        let size = self.state.0.len() as Reg;
+        let callee = match reach(self.input.ctx, &bound.target) {
+            Reach::Direct(callee) if !callee.keeps_arguments && usize::from(size + callee.params + 1) * 16 <= FAR => {
+                callee
+            }
+            Reach::NotYet => {
+                let label = self.stub(Why::Later, self.pc);
+                self.asm.b(label);
+                return Ok(Some(Flow::End));
+            }
+            _ => return Ok(None),
+        };
+        let _ = self.object(func)?;
+        self.flush();
+        self.check_function(func, function);
+        // Lo que lleva una función atada no cambia nunca, y vive tanto como ella.
+        self.asm.mov_imm(X(15), address(&bound.target) as u64);
+        if let Kind::Closure(closure) = &*bound.target.kind() {
+            self.callees.push(Rc::downgrade(&closure.template));
+        }
+        let fixed = std::iter::once(&bound.this).chain(bound.args.iter()).map(Source::Fixed);
+        let given = (func + 2..func + 2 + argc).map(Source::Register);
+        let in_rust = call as *const () as usize;
+        Ok(Some(self.call_beyond(callee, fixed.chain(given), dst, in_rust, false)))
+    }
+
+    /// Comprueba que en un registro esté precisamente esa función, y evita que otra cosa ocupe su sitio en la memoria.
+    fn check_function(&mut self, func: Reg, function: &Object) {
+        let fail = self.fail();
+        self.pointer(func, X(15));
+        self.asm.mov_imm(X(9), address(function) as u64);
+        self.asm.cmp_x(X(15), X(9));
+        self.asm.b_if(Cond::Ne, fail);
+        self.natives.push(function.downgrade());
     }
 
     /// Apunta otro dueño de lo que hay detrás de un puntero.
@@ -184,10 +435,20 @@ impl<'a> Emitter<'a> {
     }
 
     pub(super) fn call_in_rust(&mut self) -> Flow {
+        self.leave_to(call as *const () as usize)
+    }
+
+    /// Deja que Rust lea o escriba una propiedad con nombre, que puede ser llamar a una función.
+    pub(super) fn access(&mut self) -> Flow {
+        self.leave_to(access as *const () as usize)
+    }
+
+    /// Deja la instrucción a una función de Rust que puede pasar a otra de JavaScript.
+    fn leave_to(&mut self, function: usize) -> Flow {
         self.flush();
         let (hop, resume, back) = (self.asm.label(), self.asm.label(), self.asm.label());
         self.asm.adr(X(2), resume);
-        self.call_with_pc(call as *const () as usize, self.pc);
+        self.call_with_pc(function, self.pc);
         self.asm.cbnz_x(X(0), hop);
         self.asm.bind(back);
         self.after_call();
@@ -224,15 +485,11 @@ impl<'a> Emitter<'a> {
         self.asm.mov_imm_w(X(11), FRAME as i32);
         self.asm.umaddl(own, X(12), X(11), X(13));
         self.asm.sub_imm_x(caller, own, FRAME);
-        // Con el registro del resultado van las marcas de que se entró desde Rust o con `new`.
-        self.asm.ldr_w(X(9), own, at!(dst));
-        self.asm.lsr_imm_w(X(9), X(9), 16);
+        // Se entró desde Rust, con `new` o para escribir una propiedad: cada cosa termina a su manera.
+        self.asm.ldr_w(X(9), own, at!(is_entry));
         self.asm.cbnz_w(X(9), slow);
         self.asm.ldr_x(X(9), own, at!(owner));
         self.asm.ldr_x(X(10), own, at!(caller_realm));
-        self.asm.orr_x(X(9), X(9), X(10));
-        // Los argumentos juntos también hay que soltarlos.
-        self.asm.ldr_x(X(10), own, at!(args));
         self.asm.orr_x(X(9), X(9), X(10));
         self.asm.cbnz_x(X(9), slow);
         self.asm.ldr_x(X(9), caller, at!(resume));
@@ -284,6 +541,10 @@ impl<'a> Emitter<'a> {
         self.asm.mov_x(caller_kept, caller);
         self.asm.mov_x(first, X(13));
         self.asm.mov_x(second, X(14));
+        if code.needs_arguments {
+            self.asm.add_imm_x(X(0), own_kept, at!(args));
+            self.call_rust(release_arguments as *const () as usize);
+        }
         self.asm.ldr_b(X(11), own_kept, at!(this));
         self.asm.ldr_x(X(12), own_kept, at!(this) + WIDE_AT);
         self.drop_old(true);

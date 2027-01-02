@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title><script>: la marca «force async» y el orden de los que crea otro guion</title><script src="../registro.js"></script>
+<body><script id=p1>0</script><script id=p2 type=x async>0</script>
+<script>const h = (s) => [s.async, s.hasAttribute('async'), s.getAttribute('async')].join(); log('este:', h(document.currentScript)); document.write('<script id=w1><\/script>'); log('escrito:', h(w1));</script>
+<script>
+const t = (n, f) => log(n + ':', f()), c = () => document.createElement('script');
+prueba('la marca', () => {
+t('creado', () => h(c())); t('analizado', () => h(p1)); t('analizado async', () => h(p2)); 
+t('inner', () => { const d = document.createElement('div'); d.innerHTML = '<script><\/script>'; return h(d.firstChild); });
+t('inner async', () => { const d = document.createElement('div'); d.innerHTML = '<script async><\/script>'; const r = h(d.firstChild); d.firstChild.removeAttribute('async'); return r + h(d.firstChild); });
+t('clon creado', () => h(c().cloneNode())); t('clon creado false', () => { const s = c(); s.async = false; return h(s.cloneNode()); }); t('clon analizado', () => h(p1.cloneNode())); t('clon analizado async', () => h(p2.cloneNode()));
+t('importado', () => h(document.importNode(p1, true)));
+t('false', () => { const s = c(); s.async = false; return h(s); }); t('true', () => { const s = c(); s.async = true; return h(s); }); t('true false', () => { const s = c(); s.async = true; s.async = false; return h(s); });
+t('atributo', () => { const s = c(); s.setAttribute('async', ''); const r = h(s); s.removeAttribute('async'); return r + '|' + h(s); });
+t('atributo falso', () => { const s = c(); s.setAttribute('async', 'false'); return h(s); });
+t('quitar sin tener', () => { const s = c(); s.removeAttribute('async'); return h(s); });
+t('toggle', () => { const s = c(); s.toggleAttribute('async'); s.toggleAttribute('async'); return h(s); });
+t('ns', () => { const s = c(); s.setAttributeNS(null, 'async', ''); s.removeAttribute('async'); return h(s); });
+t('parser', () => h(new DOMParser().parseFromString('<script><\/script>', 'text/html').querySelector('script'))); t('parser xml', () => h(new DOMParser().parseFromString('<script xmlns="http://www.w3.org/1999/xhtml"/>', 'text/xml').querySelector('script')));
+t('otro doc', () => h(document.implementation.createHTMLDocument('').createElement('script')));
+t('fragmento', () => h(document.createRange().createContextualFragment('<script><\/script>').firstChild));
+t('plantilla', () => { const s = document.createElement('template'); s.innerHTML = '<script><\/script>'; return h(s.content.firstChild) + '|' + h(document.importNode(s.content, true).firstChild); });
+t('insertAdjacent', () => { const d = document.createElement('div'); d.insertAdjacentHTML('beforeend', '<script><\/script>'); return h(d.firstChild); });
+t('es', () => h(document.createElementNS('http://www.w3.org/1999/xhtml', 'script')));
+});
+prueba('el orden', async () => {
+  window.orden = [];
+  // Los que van en orden; los demás, en cuanto llegan.
+  const pon = (n, f, type = '') => { const s = c(); s.type = type; s.src = URL.createObjectURL(new Blob([`orden.push('${n}')`], { type: 'text/javascript' })); f?.(s); document.body.append(s); return new Promise((ok) => { s.onload = ok; }); };
+  await Promise.all([pon('a', (s) => { s.async = false; }), pon('b', (s) => { s.setAttribute('async', ''); s.removeAttribute('async'); }), pon('c', (s) => { s.async = false; }, 'module'), pon('d', (s) => { s.async = false; s.defer = true; })]);
+  log(orden.join());
+  orden.length = 0;
+  for (const f of [(s) => { s.async = false; }, () => {}]) await new Promise((ok) => { const s = c(); s.type = 'module'; f(s); s.textContent = 'orden.push(document.currentScript)'; document.body.append(s); setTimeout(ok, 30); });
+  log(orden);
+});
+prueba('los de un fragmento se ejecutan', () => {
+  window.hecho = [];
+  const f = document.createRange().createContextualFragment('<p><script>hecho.push("fragmento")<\/script></p>'); log(hecho); document.body.append(f); log(hecho);
+  const d = document.createElement('div'); d.innerHTML = '<script>hecho.push("inner")<\/script>'; document.body.append(d); document.body.append(d.firstChild.cloneNode(true)); log(hecho);
+});
+</script>

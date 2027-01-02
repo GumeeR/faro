@@ -19,10 +19,11 @@ pub(crate) use source::{Origin, Source, TREE_BYTES};
 
 use crate::builtins::regexp::RegexLiteral;
 use crate::compiler::{Analysis, Scope};
+use crate::gc::Heap;
 use crate::key::PropertyKey;
-use crate::memory::Reservation;
+use crate::memory::{Reservation, TreeReservation};
 use crate::shape::Shape;
-use crate::vm::native::NativeSlot;
+use crate::vm::native::{NativeSlot, reads, writes};
 use crate::{JsString, Value};
 
 /// Función compilada.
@@ -55,6 +56,8 @@ pub(crate) struct Code {
     pub(crate) is_generator: bool,
     /// Usa `arguments`, `...resto` o el constructor por defecto: hay que guardar los argumentos que sobren.
     pub(crate) needs_arguments: bool,
+    /// El registro de la variable `...resto`, si tiene uno suyo. [`NO_REG`] si no.
+    pub(crate) rest: Reg,
     /// Constructor de una clase con `extends`: `this` lo crea `super()`.
     pub(crate) is_derived: bool,
     pub(crate) source: Rc<Source>,
@@ -68,6 +71,45 @@ impl Code {
     /// Verdadero si es estricta la instrucción en marcha. `pc` ya apunta a la siguiente.
     pub(crate) fn is_strict_at(&self, pc: usize) -> bool {
         self.strict || self.strict_parts.iter().any(|part| part.contains(&(pc.saturating_sub(1) as u32)))
+    }
+
+    /// No crea los objetos `arguments` ni los arrays de `...resto` que solo se usan para pasarle los argumentos a otra función: esas instrucciones saben
+    /// hacerlo sin ellos. En una llamada, en vez de la lista va si son los de `...resto`.
+    pub(crate) fn skip_unread_arguments(&mut self) {
+        let is_mapped = self.mapped_params.as_ref().is_some_and(|slots| slots.iter().any(Option::is_some));
+        for at in 0..self.ops.len() {
+            let dst = match self.ops[at] {
+                Op::MakeArguments { dst } if !is_mapped => dst,
+                Op::MakeRest { dst } => dst,
+                _ => continue,
+            };
+            let (mut is_spread, mut is_forwarded, mut is_used) = (false, false, false);
+            for (pc, op) in self.ops.iter().enumerate() {
+                match *op {
+                    Op::SpreadLast { src, .. } if src == dst => is_spread = true,
+                    Op::CallForward { list, .. } if list == dst => is_forwarded = true,
+                    _ if pc == at => {}
+                    op => {
+                        reads(self, op, |first, count| is_used |= (first..first + count).contains(&dst));
+                        // Con otro valor dentro, la variable ya no son los argumentos.
+                        writes(self, pc, |w| is_used |= (w.first..w.first + w.count).contains(&dst));
+                    }
+                }
+            }
+            // `f.apply(x, arguments)` lo crea si `apply` no es la del lenguaje, y quien lo reciba puede cambiarlo: lo que se pase después tiene que ser eso.
+            if is_used || is_spread && is_forwarded {
+                continue;
+            }
+            let is_rest = matches!(self.ops[at], Op::MakeRest { .. });
+            self.ops[at] = Op::LoadEmpty { dst };
+            for op in &mut self.ops {
+                if let Op::SpreadLast { dst: list, src } = *op
+                    && src == dst
+                {
+                    *op = Op::LoadBool { dst: list, value: is_rest };
+                }
+            }
+        }
     }
 
     /// Qué parte del fuente corresponde a la instrucción `pc`.
@@ -165,12 +207,14 @@ pub(crate) struct CacheState {
     pub(crate) shape: u64,
     pub(crate) slot: u32,
     /// Cuántos prototipos hay que subir.
-    pub(crate) hops: u32,
-    /// Valor de `Heap::proto_epoch` al guardarla. Solo importa si depende de los prototipos. En una variable [léxica](CacheKind::Lexical), el
-    /// [`id`](crate::Realm::id) de su mundo.
-    pub(crate) epoch: u32,
+    pub(crate) hops: u8,
     pub(crate) kind: CacheKind,
+    /// La última época (`Heap::proto_epoch`) en la que se sabe que valía. Solo importa si depende de los prototipos. En una variable
+    /// [léxica](CacheKind::Lexical), el [`id`](crate::Realm::id) de su mundo.
+    pub(crate) epoch: u64,
 }
+
+const _: () = assert!(size_of::<CacheState>() == 24);
 
 /// Qué encontró el acceso que llenó una caché.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -219,7 +263,7 @@ pub(crate) struct Template {
 /// Lo que se guarda de una función hasta que se compila.
 pub(crate) enum Tree {
     /// Su árbol, y lo que se sabe de las variables del programa en el que está.
-    Whole { body: Body, analysis: Rc<Analysis>, _memory: Reservation },
+    Whole { body: Body, analysis: Rc<Analysis>, _memory: TreeReservation },
     /// Nada más que su sitio en el texto: hay que analizarla otra vez.
     Released {
         place: FunctionPlace,
@@ -232,7 +276,7 @@ impl Tree {
     /// El de una función escrita en el programa.
     pub(crate) fn of(function: &Rc<ast::Function>, analysis: &Rc<Analysis>) -> Tree {
         let length = (function.span.end - function.span.start) as usize;
-        let _memory = Reservation::new(length * TREE_BYTES);
+        let _memory = TreeReservation::new(length * TREE_BYTES);
         Tree::Whole { body: Body::Function(function.clone()), analysis: analysis.clone(), _memory }
     }
 }
@@ -296,15 +340,16 @@ impl Template {
     }
 
     /// Suelta el árbol: si al final se llama, se analiza otra vez.
-    pub(crate) fn release_tree(&self) {
+    pub(crate) fn release_tree(&self, heap: &Heap) {
         let mut tree = self.tree.borrow_mut();
         let Some(Tree::Whole { body: Body::Function(function), analysis, .. }) = &*tree else { return };
-        let place = FunctionPlace::of(function);
+        let mut place = FunctionPlace::of(function);
         debug_assert_eq!(
             faro_js_syntax::parse_again(&self.source.text, self.source.is_module.get(), &place).ok().as_ref(),
             Some(function),
             "no se recuperaría el mismo árbol"
         );
+        place.name = place.name.map(|name| heap.lasting_name(&name));
         let names_itself = analysis.names_itself(function);
         *tree = Some(Tree::Released { place, names_itself });
     }

@@ -4,7 +4,7 @@
 //! (una rueda de las que van a saltos), `desliza x y dy ms` (los dedos sobre un panel táctil: `dy` sesenta veces por segundo), `tecla nombre [⇧⌃⌥⌘]`, `escribe texto`, `compone texto` (vacío si se deja de componer),
 //! `inserta texto` (lo que sale de componer), `menú número`, `foto archivo.png` (lo que dibuja Faro), `retrato archivo.png` (lo que enseña el sistema),
 //! `captura archivo.png` (lo mismo que «Guardar una captura»), `apunta archivo` (desde ahí, a qué hora pasa cada cosa y se enseña cada imagen: ver
-//! [`Notebook`]), `duerme` (a las pestañas que no se ven), `tapa` y `destapa` (como si otra ventana la tapara) y `cierra`.
+//! [`Notebook`]), `duerme` (a las pestañas que no se ven), `limpia` (suelta ya lo que la pestaña de delante no usa), `tapa` y `destapa` (como si otra ventana la tapara) y `cierra`.
 
 use std::collections::VecDeque;
 use std::fs::File;
@@ -28,6 +28,8 @@ pub(crate) enum Step {
     Note(String),
     /// Se duermen todas las que no se ven, sin esperar.
     Sleep,
+    /// La de delante suelta todo lo que ya no usa.
+    Clean,
     Close,
 }
 
@@ -241,6 +243,7 @@ impl Rehearsal {
             "retrato" => self.pending.push_back(Step::Portrait(rest.to_owned())),
             "apunta" => self.pending.push_back(Step::Note(rest.to_owned())),
             "duerme" => self.pending.push_back(Step::Sleep),
+            "limpia" => self.pending.push_back(Step::Clean),
             "cierra" => self.pending.push_back(Step::Close),
             _ => eprintln!("faro: el ensayo no entiende «{line}»"),
         }

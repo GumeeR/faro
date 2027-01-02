@@ -7,13 +7,16 @@ use std::rc::Rc;
 use super::layout::{env_address, from_words};
 use super::{Code, SENTINEL};
 use crate::binary::Element;
-use crate::code::Op;
+use crate::code::{Op, Reg};
 use crate::env::Env;
-use crate::function::Closure;
-use crate::function::new_closure;
+use crate::function::{Closure, Forward, NativeFn, call_here, call_rust, new_closure};
 use crate::object::{Flags, Kind, Object};
 use crate::vm::arith::{self, Arith};
-use crate::vm::call::{enter_call, enter_construct, leave, store_result};
+use crate::vm::call::{
+    Reached, call_accessor, enter_accessor, enter_call, enter_construct, leave, place_accessor, reach_through,
+    store_result,
+};
+use crate::vm::property::Held;
 use crate::vm::registers::{clear, is_true, set, store};
 use crate::vm::{Frame, MAX_REGISTERS, constant_text, create, for_in, iterate, property, rare, scope};
 use crate::{Context, JsResult, Value};
@@ -27,8 +30,6 @@ pub(super) struct Bridge {
     pub env: usize,
     /// Los saltos que faltan para el próximo control.
     pub fuel: *const Cell<u32>,
-    /// Cuántas veces ha cambiado la estructura de algún prototipo.
-    pub epoch: *const Cell<u32>,
     /// La pila de marcos.
     pub frames: *mut Vec<Frame>,
     /// Dónde acaba la pila de registros.
@@ -148,28 +149,56 @@ pub(super) unsafe extern "C" fn decide(bridge: *mut Bridge, pc: u64) -> u64 {
 pub(super) unsafe extern "C" fn call(bridge: *mut Bridge, pc: u64, resume: usize) -> usize {
     // SAFETY: lo promete quien llama.
     let Scene { ctx, code, regs, pc, top } = unsafe { scene(bridge, pc) };
+    let mut op = code.ops[pc];
+    if let Op::CallForward { dst, func, list } = op {
+        let env = ctx.frames[top].env.clone();
+        match create::forwarded_arguments(ctx, code, regs, env.as_ref(), func, list) {
+            Some(args) => {
+                let base = ctx.frames[top].base as usize;
+                let list = ListCall { dst, func: func + 1, is_new: false, new_target: None, args };
+                // SAFETY: igual, y no se vuelve a usar ninguna de las referencias de arriba.
+                return unsafe { call_with_list(bridge, Ok(list), base, resume) };
+            }
+            None => op = Op::Call { dst, func, argc: 2 },
+        }
+    }
+    if let Op::Call { dst, func, argc } | Op::CallPlain { dst, func, argc } = op {
+        let first = usize::from(func);
+        if matches!(op, Op::CallPlain { .. }) {
+            store(&mut regs[first + 1], Value::Undefined);
+        }
+        if let Value::Object(function) = &regs[first]
+            && let Kind::Native(native) = &*function.kind()
+        {
+            if native.code.is_forward() {
+                let base = ctx.frames[top].base as usize;
+                // SAFETY: igual que abajo.
+                return unsafe { forward(bridge, base, (first, usize::from(argc)), dst, resume) };
+            }
+            let result =
+                call_rust(ctx, function, native, &regs[first + 1], &regs[first + 2..first + 2 + usize::from(argc)]);
+            // SAFETY: lo promete quien llama, y no se vuelve a usar ninguna de las referencias de arriba.
+            return unsafe { done(bridge, dst, result) };
+        }
+    }
     ctx.frames[top].resume = resume;
     let base = ctx.frames[top].base as usize;
-    if let Op::Call { dst, func, argc } | Op::CallPlain { dst, func, argc } = code.ops[pc] {
-        if matches!(code.ops[pc], Op::CallPlain { .. }) {
-            store(&mut regs[usize::from(func) + 1], Value::Undefined);
-        }
+    if let Op::Call { dst, func, argc } | Op::CallPlain { dst, func, argc } = op {
+        let at = base + usize::from(func);
         // SAFETY: igual; después no se vuelve a usar ninguna de las referencias de arriba.
-        let start = unsafe { hop(bridge, base, usize::from(func), usize::from(argc), dst) };
+        let start = unsafe { hop(bridge, Target::At(at), at + 1, usize::from(argc), dst, false) };
         if start != 0 {
             return start;
         }
     }
-    if matches!(
-        code.ops[pc],
-        Op::CallArray { .. } | Op::NewArrayArgs { .. } | Op::SuperCallArray { .. } | Op::SuperCallForward { .. }
-    ) {
+    // SAFETY: igual que arriba.
+    if let Some(list) = list_call(unsafe { scene(bridge, pc as u64) }) {
         // SAFETY: igual, y tampoco se vuelven a usar.
-        return unsafe { call_with_list(bridge, pc as u64, base, resume) };
+        return unsafe { call_with_list(bridge, list, base, resume) };
     }
     // SAFETY: igual que arriba.
-    let Scene { ctx, code, regs, pc, .. } = unsafe { scene(bridge, pc as u64) };
-    let (dst, entered) = match code.ops[pc] {
+    let Scene { ctx, regs, .. } = unsafe { scene(bridge, pc as u64) };
+    let (dst, entered) = match op {
         Op::Call { dst, func, argc } => (dst, enter_call(ctx, regs, base, usize::from(func), usize::from(argc), dst)),
         Op::CallPlain { dst, func, argc } => {
             set(&mut regs[usize::from(func) + 1], Value::Undefined);
@@ -202,6 +231,179 @@ pub(super) unsafe extern "C" fn call(bridge: *mut Bridge, pc: u64, resume: usize
     }
 }
 
+/// Lee o escribe una propiedad con nombre de la que el código máquina no sabe bastante. Si lo que hay es una función, la llama. Devuelve lo mismo que [`call`].
+pub(super) unsafe extern "C" fn access(bridge: *mut Bridge, pc: u64, resume: usize) -> usize {
+    // SAFETY: lo promete quien llama.
+    let mut scene = unsafe { scene(bridge, pc) };
+    let Accessor { function, this, value, dst } = match scene.access() {
+        Ok(None) => return 0,
+        Ok(Some(accessor)) => accessor,
+        // SAFETY: igual.
+        Err(error) => unsafe {
+            (*bridge).error = error;
+            return (*bridge).exits.error;
+        },
+    };
+    let Scene { ctx, code, top, .. } = scene;
+    ctx.frames[top].resume = resume;
+    let at = ctx.frames[top].base as usize + usize::from(code.registers);
+    // SAFETY: igual. De lo de arriba solo se sigue usando el contexto, que no es la pila.
+    let stack = unsafe { &mut *(*bridge).stack };
+    let argc = usize::from(value.is_some());
+    let enter = || -> JsResult<usize> {
+        place_accessor(ctx, stack, at, this, value)?;
+        // SAFETY: igual, y si no es 0 no se vuelve a usar ninguna de las dos.
+        match unsafe { hop(bridge, Target::Known(&function), at, argc, dst.unwrap_or(code.registers), dst.is_none()) } {
+            0 => enter_accessor(ctx, stack, &function, at, dst).map(|()| 0),
+            start => Ok(start),
+        }
+    };
+    match enter() {
+        // SAFETY: igual; ya no se usa nada de lo de arriba.
+        Ok(0) => unsafe { follow(bridge) },
+        Ok(start) => start,
+        // SAFETY: igual.
+        Err(error) => unsafe {
+            (*bridge).error = error;
+            (*bridge).exits.error
+        },
+    }
+}
+
+/// Una función de acceso escrita en JavaScript a la que hay que llamar.
+struct Accessor {
+    function: Object,
+    this: Value,
+    /// Lo que se asigna, si es para escribir.
+    value: Option<Value>,
+    /// Dónde va lo que se lee.
+    dst: Option<Reg>,
+}
+
+/// Llama a una función de Rust que el código máquina ya ha reconocido: es del mundo actual y `code` es lo que ejecuta. `this` está en la memoria, con los
+/// argumentos detrás, y `packed` lleva cuántos son, el registro del resultado y la instrucción. Si es del anfitrión (`HOST`), hay que mirar de qué mundo es su
+/// receptor. Devuelve 0, o [`SENTINEL`] si hay que lanzar un error.
+///
+/// # Safety
+///
+/// Como [`scene`]. `function` tiene que ser la dirección de un objeto vivo, y `code`, una [`NativeFn`], o 0 si es una función con datos.
+pub(super) unsafe extern "C" fn invoke<const HOST: bool>(
+    bridge: *mut Bridge,
+    function: usize,
+    this: *const Value,
+    packed: u64,
+    code: usize,
+) -> u64 {
+    let (argc, dst, pc) = (packed as u16, (packed >> 16) as u16, (packed >> 32) as u32);
+    // SAFETY: lo promete quien llama. Los argumentos están en la pila de registros, que nadie mueve mientras tanto.
+    let (ctx, function, this, args, code) = unsafe {
+        (
+            &mut *(*bridge).ctx,
+            std::mem::transmute::<&usize, &Object>(&function),
+            &*this,
+            std::slice::from_raw_parts(this.add(1), usize::from(argc)),
+            std::mem::transmute::<usize, Option<NativeFn>>(code),
+        )
+    };
+    if let Some(frame) = ctx.frames.last_mut() {
+        frame.pc = pc + 1;
+    }
+    let is_here = !HOST || this.as_object().is_none_or(|receiver| ctx.home_of(receiver).is_none());
+    let result = match code {
+        Some(code) if is_here => call_here(ctx, function, this, |ctx| code(ctx, this, args)),
+        // Si es la que da una propiedad, mientras se ejecuta la pueden quitar de ella. Arriba la mantiene viva su marco.
+        _ => function.clone().call(ctx, this, args),
+    };
+    // SAFETY: igual; no se vuelve a usar ninguna de las referencias de arriba.
+    unsafe {
+        match result {
+            Ok(value) => {
+                set(&mut *(*bridge).regs.add(usize::from(dst)), value);
+                0
+            }
+            Err(error) => {
+                (*bridge).error = error;
+                SENTINEL
+            }
+        }
+    }
+}
+
+/// Registros que se dejan detrás de los de una función para lo que llame.
+const ROOM: usize = 256;
+
+/// Llama a lo que hay detrás de `regs[func]`, que es `call`, `apply` o una función atada. Devuelve lo mismo que [`call`].
+///
+/// # Safety
+///
+/// Como [`scene`].
+unsafe fn forward(bridge: *mut Bridge, base: usize, (func, argc): (usize, usize), dst: Reg, resume: usize) -> usize {
+    // SAFETY: lo promete quien llama.
+    let (ctx, stack, registers) =
+        unsafe { (&mut *(*bridge).ctx, &mut *(*bridge).stack, usize::from((*(*bridge).code).registers)) };
+    // El código máquina coloca lo que llama detrás de sus registros: si no hay sitio, vendría siempre por aquí.
+    if stack.len() < base + registers + ROOM && ctx.check_registers(base + registers + ROOM).is_ok() {
+        stack.resize(base + registers + ROOM, Value::Undefined);
+    }
+    let result = match reach_through(ctx, stack, base + func, argc) {
+        Ok(Reached::Value(value)) => {
+            set(&mut stack[base + usize::from(dst)], value);
+            // SAFETY: igual, y no se vuelve a usar ninguna de las dos.
+            return unsafe {
+                // Si la pila ha cambiado de sitio, hay que seguir por donde se recuperan los registros.
+                let has_moved = !std::ptr::eq(stack[base..].as_ptr(), (*bridge).regs);
+                (*bridge).focus();
+                if has_moved { resume } else { 0 }
+            };
+        }
+        Ok(Reached::Callee(argc)) => {
+            if let Some(frame) = ctx.frames.last_mut() {
+                frame.resume = resume;
+            }
+            let at = base + func + 1;
+            // SAFETY: igual; si no es 0, tampoco se vuelven a usar.
+            let start = unsafe { hop(bridge, Target::At(at), at + 1, argc, dst, false) };
+            if start != 0 {
+                return start;
+            }
+            enter_call(ctx, &mut stack[base..], base, func + 1, argc, dst)
+        }
+        Err(error) => Err(error),
+    };
+    // SAFETY: igual; a partir de aquí no se usa ninguna.
+    unsafe {
+        match result {
+            Ok(_) => follow(bridge),
+            Err(error) => {
+                (*bridge).error = error;
+                (*bridge).exits.error
+            }
+        }
+    }
+}
+
+/// Una función de Rust ha terminado: deja su resultado en `regs[dst]` y dice por dónde se sigue, como [`call`].
+///
+/// # Safety
+///
+/// Como [`scene`].
+#[inline(always)]
+unsafe fn done(bridge: *mut Bridge, dst: u16, result: JsResult) -> usize {
+    // SAFETY: lo promete quien llama.
+    unsafe {
+        match result {
+            Ok(value) => {
+                set(&mut *(*bridge).regs.add(usize::from(dst)), value);
+                0
+            }
+            Err(error) => {
+                (*bridge).error = error;
+                (*bridge).exits.error
+            }
+        }
+    }
+}
+
 /// Dónde empieza la función cuyo marco se acaba de apilar.
 ///
 /// # Safety
@@ -216,37 +418,152 @@ unsafe fn follow(bridge: *mut Bridge) -> usize {
     }
 }
 
-/// Una llamada con los argumentos en una lista, como `f(...lista)`: los coloca en la pila, que puede tener que crecer.
+/// Como [`call`], cuando parece que es `f.apply(x, list)`. Si lo es, y la lista es un array corriente o los argumentos de esta función, los copia en la pila y
+/// pasa directamente a `f`.
+pub(super) unsafe extern "C" fn apply(bridge: *mut Bridge, pc: u64, resume: usize) -> usize {
+    // SAFETY: lo promete quien llama.
+    let start = unsafe { hand_over(bridge, pc as usize, resume) };
+    // SAFETY: igual. Si es 0, no se ha hecho nada.
+    if start == 0 { unsafe { call(bridge, pc, resume) } } else { start }
+}
+
+/// Lo que hace [`apply`] cuando puede. Devuelve lo mismo que [`hop`].
 ///
 /// # Safety
 ///
 /// Como [`scene`].
-unsafe fn call_with_list(bridge: *mut Bridge, pc: u64, base: usize, resume: usize) -> usize {
-    // SAFETY: lo promete quien llama. La pila no se toca hasta que se deja de usar `regs`.
-    let Scene { ctx, code, regs, pc, top } = unsafe { scene(bridge, pc) };
-    let op = code.ops[pc];
-    let mut prepare = || -> JsResult<(u16, u16, bool, Option<Object>, Vec<Value>)> {
-        let mut spread = |func: u16| create::spread_arguments(&mut regs[usize::from(func) + 2]);
-        Ok(match op {
-            Op::CallArray { dst, func } => (dst, func, false, None, spread(func)),
-            Op::NewArrayArgs { dst, func } => (dst, func, true, None, spread(func)),
-            Op::SuperCallArray { dst, func } => {
-                let args = spread(func);
-                create::check_super(ctx, &regs[usize::from(func)])?;
-                (dst, func, true, regs[usize::from(func) + 1].as_object().cloned(), args)
-            }
-            Op::SuperCallForward { dst, func } => {
-                create::check_super(ctx, &regs[usize::from(func)])?;
-                let frame = &mut ctx.frames[top];
-                let args = frame.args.take().map_or(Vec::new(), Vec::from);
-                (dst, func, true, frame.new_target.clone(), args)
-            }
-            op => unreachable!("{op:?} no lleva una lista"),
-        })
+#[inline(always)]
+unsafe fn hand_over(bridge: *mut Bridge, pc: usize, resume: usize) -> usize {
+    // SAFETY: lo promete quien llama.
+    let (ctx, stack, code) = unsafe { (&mut *(*bridge).ctx, &mut *(*bridge).stack, &*(*bridge).code) };
+    let Some(frame) = ctx.frames.last_mut() else { return 0 };
+    frame.pc = pc as u32 + 1;
+    let base = frame.base as usize;
+    let (dst, func, forwarded) = match code.ops[pc] {
+        Op::CallForward { dst, func, list } => (dst, base + usize::from(func), Some(list)),
+        Op::Call { dst, func, .. } => (dst, base + usize::from(func), None),
+        _ => return 0,
     };
-    let mut run = || -> JsResult<bool> {
-        let (dst, func, is_new, new_target, args) = prepare()?;
-        // SAFETY: lo promete quien llama, y `regs` ya no se usa.
+    if !create::forwards_as(ctx, &stack[func], Forward::Apply) {
+        return 0;
+    }
+    let first = func + 3;
+    let mut kept = None;
+    let argc = match forwarded {
+        Some(list) => {
+            let args = create::loose_arguments(ctx, code, list == code.rest);
+            if !stack[base + usize::from(list)].is_empty_marker() || stack.len() < first + args.len() {
+                return 0;
+            }
+            stack[first..].iter_mut().zip(args).for_each(|(slot, value)| set(slot, value.clone()));
+            args.len()
+        }
+        None => {
+            let Value::Object(list) = &stack[first] else { return 0 };
+            let Some(argc) = list.packed_length().filter(|argc| first + argc <= stack.len()) else { return 0 };
+            // Está justo donde va a ir el primero.
+            let list = list.clone();
+            list.copy_packed(&mut stack[first..]);
+            if argc == 0 {
+                stack[first] = Value::Undefined;
+            }
+            kept = Some(list);
+            argc
+        }
+    };
+    if let Some(frame) = ctx.frames.last_mut() {
+        frame.resume = resume;
+    }
+    // SAFETY: igual; si no es 0 no se vuelve a usar ninguna de las dos.
+    let start = unsafe { hop(bridge, Target::At(func + 1), func + 2, argc, dst, false) };
+    if start == 0 {
+        // Lo hará quien sigue. Aquí no puede quedar nada que nadie vaya a soltar.
+        clear(&mut stack[first..first + argc]);
+        if let Some(list) = kept {
+            stack[first] = Value::Object(list);
+        }
+        if let Some(frame) = ctx.frames.last_mut() {
+            frame.resume = 0;
+        }
+    }
+    start
+}
+
+/// Guarda los argumentos en el marco que se acaba de apilar. Están en la pila, detrás de `this`, y los que sobran hay que soltarlos: caen en registros que la
+/// función usará para otra cosa.
+///
+/// # Safety
+///
+/// Como [`scene`], con `regs` y el marco ya puestos para la función a la que se llama.
+pub(super) unsafe extern "C" fn keep_arguments(bridge: *mut Bridge, argc: u64, params: u64) {
+    let (argc, params) = (argc as usize, params as usize);
+    // SAFETY: lo promete quien llama. Estaban en registros de quien llama, que son de la pila.
+    let (ctx, args) = unsafe { (&mut *(*bridge).ctx, std::slice::from_raw_parts_mut((*bridge).regs.add(1), argc)) };
+    let kept = Some(Box::from(&*args));
+    if let Some(frame) = ctx.frames.last_mut() {
+        // SAFETY: no tenía ninguno.
+        unsafe { (&raw mut frame.args).write(kept) };
+    }
+    if argc > params {
+        clear(&mut args[params..]);
+    }
+}
+
+/// Una llamada con los argumentos en una lista, como `f(...lista)`.
+struct ListCall {
+    dst: Reg,
+    func: Reg,
+    is_new: bool,
+    new_target: Option<Object>,
+    args: Vec<Value>,
+}
+
+/// La que hace una instrucción, si es de esas.
+#[inline]
+fn list_call(scene: Scene<'_>) -> Option<JsResult<ListCall>> {
+    let Scene { ctx, code, regs, pc, top } = scene;
+    let (dst, func) = match code.ops[pc] {
+        Op::CallSpread { dst, func, argc } => {
+            let call = create::spread_call(ctx, code, regs, func, argc);
+            return Some(call.map(|(func, args)| ListCall { dst, func, is_new: false, new_target: None, args }));
+        }
+        Op::CallArray { dst, func } => {
+            let args = create::spread_arguments(&mut regs[usize::from(func) + 2]);
+            return Some(Ok(ListCall { dst, func, is_new: false, new_target: None, args }));
+        }
+        Op::NewArrayArgs { dst, func } => {
+            let args = create::spread_arguments(&mut regs[usize::from(func) + 2]);
+            return Some(Ok(ListCall { dst, func, is_new: true, new_target: None, args }));
+        }
+        Op::SuperCallArray { dst, func } | Op::SuperCallForward { dst, func } => (dst, func),
+        _ => return None,
+    };
+    let mut args = Vec::new();
+    if matches!(code.ops[pc], Op::SuperCallArray { .. }) {
+        args = create::spread_arguments(&mut regs[usize::from(func) + 2]);
+    }
+    if let Err(error) = create::check_super(ctx, &regs[usize::from(func)]) {
+        return Some(Err(error));
+    }
+    let new_target = if let Op::SuperCallForward { .. } = code.ops[pc] {
+        let frame = &mut ctx.frames[top];
+        args = frame.args.take().map_or(args, Vec::from);
+        frame.new_target.clone()
+    } else {
+        regs[usize::from(func) + 1].as_object().cloned()
+    };
+    Some(Ok(ListCall { dst, func, is_new: true, new_target, args }))
+}
+
+/// Coloca en la pila, que puede tener que crecer, los argumentos de una lista, y hace la llamada. Devuelve lo mismo que [`call`].
+///
+/// # Safety
+///
+/// Como [`scene`].
+unsafe fn call_with_list(bridge: *mut Bridge, list: JsResult<ListCall>, base: usize, resume: usize) -> usize {
+    let run = || -> JsResult<Ran> {
+        let ListCall { dst, func, is_new, new_target, args } = list?;
+        // SAFETY: lo promete quien llama.
         let (ctx, stack) = unsafe { (&mut *(*bridge).ctx, &mut *(*bridge).stack) };
         let (func, argc) = (usize::from(func), args.len());
         let first = base + func + 2;
@@ -255,22 +572,38 @@ unsafe fn call_with_list(bridge: *mut Bridge, pc: u64, base: usize, resume: usiz
             stack.resize(first + argc, Value::Undefined);
         }
         stack[first..].iter_mut().zip(args).for_each(|(slot, value)| store(slot, value));
+        if let Some(frame) = ctx.frames.last_mut() {
+            frame.resume = resume;
+        }
+        // SAFETY: igual; si no es 0 no se vuelve a usar ninguna de las dos.
+        let start = if is_new { 0 } else { unsafe { hop(bridge, Target::At(first - 2), first - 1, argc, dst, false) } };
+        if start != 0 {
+            return Ok(Ran::At(start));
+        }
         let regs = &mut stack[base..];
         let entered = if is_new {
             enter_construct(ctx, regs, base, func, argc, dst, new_target)?
         } else {
             enter_call(ctx, regs, base, func, argc, dst)?
         };
-        let Some(value) = entered else { return Ok(true) };
-        clear(&mut stack[first..first + argc]);
-        set(&mut stack[base + usize::from(dst)], value);
-        Ok(false)
+        Ok(match entered {
+            None => Ran::Entered,
+            Some(Value::Empty) => Ran::Forward((func, argc), dst),
+            Some(value) => {
+                clear(&mut stack[first..first + argc]);
+                set(&mut stack[base + usize::from(dst)], value);
+                Ran::Done
+            }
+        })
     };
     match run() {
+        Ok(Ran::At(start)) => start,
         // SAFETY: lo promete quien llama; ya no queda ninguna de las referencias de arriba.
-        Ok(true) => unsafe { follow(bridge) },
+        Ok(Ran::Entered) => unsafe { follow(bridge) },
+        // SAFETY: igual.
+        Ok(Ran::Forward(site, dst)) => unsafe { forward(bridge, base, site, dst, resume) },
         // SAFETY: igual. La pila puede haber cambiado de sitio: se sigue por donde se recuperan los registros.
-        Ok(false) => unsafe {
+        Ok(Ran::Done) => unsafe {
             (*bridge).focus();
             resume
         },
@@ -282,6 +615,17 @@ unsafe fn call_with_list(bridge: *mut Bridge, pc: u64, base: usize, resume: usiz
     }
 }
 
+/// Cómo ha quedado una llamada con una lista.
+enum Ran {
+    /// Se ha apilado el marco de una función de JavaScript.
+    Entered,
+    /// Igual, y ya se sabe dónde empieza.
+    At(usize),
+    Done,
+    /// Es de las que solo llaman a otra. Lleva dónde está y cuántos argumentos tiene, y el registro del resultado.
+    Forward((usize, usize), Reg),
+}
+
 /// Apila el marco de una llamada a una función corriente del mismo mundo.
 #[inline(always)]
 pub(super) fn push_frame(
@@ -291,20 +635,85 @@ pub(super) fn push_frame(
     function: &Object,
     this: Value,
     (base, argc, dst): (u32, u32, u16),
-    is_entry: bool,
+    (is_entry, is_setter): (bool, bool),
 ) {
     let (code, env, function) = (Some(code.clone()), closure.env.clone(), Some(function.clone()));
-    push_in_place(frames, || Frame { code, env, function, this, base, argc, dst, is_entry, ..Frame::empty() });
+    push_in_place(frames, || Frame {
+        code,
+        env,
+        function,
+        new_target: None,
+        owner: None,
+        caller_realm: None,
+        args: None,
+        resume: 0,
+        this,
+        pc: 0,
+        base,
+        argc,
+        dst,
+        is_entry,
+        is_construct: false,
+        is_setter,
+        is_detached: false,
+    });
 }
 
 /// Lo mismo para una función de Rust.
 #[inline(always)]
 pub(crate) fn push_native_frame(frames: &mut Vec<Frame>, function: &Object, this: &Value, is_construct: bool) {
     let (function, this) = (Some(function.clone()), this.clone());
-    push_in_place(frames, || Frame { function, this, is_construct, ..Frame::empty() });
+    push_in_place(frames, || Frame {
+        code: None,
+        env: None,
+        function,
+        new_target: None,
+        owner: None,
+        caller_realm: None,
+        args: None,
+        resume: 0,
+        this,
+        pc: 0,
+        base: 0,
+        argc: 0,
+        dst: 0,
+        is_entry: false,
+        is_construct,
+        is_setter: false,
+        is_detached: false,
+    });
 }
 
-/// Escribe un marco directamente donde va a quedarse: montarlo antes y copiarlo cuesta más que todo lo demás.
+/// Quita el marco de una función de Rust. De todo lo que cabe en uno, este solo tiene dos cosas que soltar.
+#[inline(always)]
+pub(crate) fn pop_native_frame(frames: &mut Vec<Frame>) {
+    let Some(top) = frames.len().checked_sub(1) else { return };
+    debug_assert!({
+        let frame = &frames[top];
+        frame.code.is_none()
+            && frame.env.is_none()
+            && frame.new_target.is_none()
+            && frame.owner.is_none()
+            && frame.caller_realm.is_none()
+            && frame.args.is_none()
+    });
+    // SAFETY: el marco deja de contar antes de que nadie más pueda verlo, y lo que tenía dueño se lee una sola vez.
+    let kept = unsafe {
+        frames.set_len(top);
+        let frame = frames.as_ptr().add(top);
+        ((&raw const (*frame).function).read(), (&raw const (*frame).this).read())
+    };
+    let (function, this) = kept;
+    drop(function);
+    if this.is_heap() {
+        drop(this);
+    } else {
+        std::mem::forget(this);
+    }
+}
+
+/// Escribe un marco directamente donde va a quedarse: montarlo antes y copiarlo cuesta más que todo lo demás. Por lo mismo, quien llama da todos sus campos en
+/// vez de partir de uno vacío.
 #[inline(always)]
 fn push_in_place(frames: &mut Vec<Frame>, frame: impl FnOnce() -> Frame) {
     let length = frames.len();
@@ -318,17 +727,37 @@ fn push_in_place(frames: &mut Vec<Frame>, frame: impl FnOnce() -> Frame) {
     }
 }
 
+/// A qué se llama.
+enum Target<'a> {
+    /// A lo que hay en este puesto de la pila.
+    At(usize),
+    Known(&'a Object),
+}
+
 /// El camino corto de una llamada: de una función traducida a otra corriente, también traducida y del mismo mundo. Devuelve dónde empieza, o 0 si no es el caso y
-/// entonces no ha hecho nada.
+/// entonces no ha hecho nada. `this` y los argumentos están en la pila desde `new_base`.
 ///
 /// # Safety
 ///
 /// Como [`scene`].
 #[inline(always)]
-unsafe fn hop(bridge: *mut Bridge, base: usize, func: usize, argc: usize, dst: u16) -> usize {
+unsafe fn hop(
+    bridge: *mut Bridge,
+    target: Target<'_>,
+    new_base: usize,
+    argc: usize,
+    dst: Reg,
+    is_setter: bool,
+) -> usize {
     // SAFETY: lo promete quien llama.
     let (ctx, stack) = unsafe { (&mut *(*bridge).ctx, &mut *(*bridge).stack) };
-    let Some(Value::Object(function)) = stack.get(base + func) else { return 0 };
+    let function = match target {
+        Target::Known(function) => function,
+        Target::At(at) => match stack.get(at) {
+            Some(Value::Object(function)) => function,
+            _ => return 0,
+        },
+    };
     if function.has_flag(Flags::CLASS) {
         return 0;
     }
@@ -336,8 +765,8 @@ unsafe fn hop(bridge: *mut Bridge, base: usize, func: usize, argc: usize, dst: u
     let Kind::Closure(closure) = &*kind else { return 0 };
     let Some(code) = closure.template.code.get() else { return 0 };
     let start = code.native.start(ctx);
-    let is_plain = !(code.needs_arguments || code.is_async || code.is_generator);
-    let (new_base, params, registers) = (base + func + 1, usize::from(code.params), usize::from(code.registers));
+    let is_plain = !(code.is_async || code.is_generator);
+    let (params, registers) = (usize::from(code.params), usize::from(code.registers));
     let end = new_base + registers;
     if start == 0
         || !is_plain
@@ -352,7 +781,12 @@ unsafe fn hop(bridge: *mut Bridge, base: usize, func: usize, argc: usize, dst: u
     let this = stack[new_base].clone();
     // Con los que faltan, que se ponen aquí mismo: si la función empieza por un bucle, no hay que volver a borrarlos.
     let given = argc.max(params) as u32;
-    push_frame(&mut ctx.frames, code, closure, function, this, (new_base as u32, given, dst), false);
+    push_frame(&mut ctx.frames, code, closure, function, this, (new_base as u32, given, dst), (false, is_setter));
+    if code.needs_arguments
+        && let Some(frame) = ctx.frames.last_mut()
+    {
+        frame.args = Some(stack[new_base + 1..=new_base + argc].into());
+    }
     let env = env_address(closure.env.as_ref());
     let code = Rc::as_ptr(code);
     drop(kind);
@@ -398,6 +832,7 @@ pub(super) unsafe extern "C" fn finish(bridge: *mut Bridge, src: u64) -> usize {
         && ctx.frames[top - 1].resume != 0
     {
         let dst = usize::from(frame.dst);
+        let value = if frame.is_setter { Value::Undefined } else { value };
         ctx.frames.pop();
         let caller = &mut ctx.frames[top - 1];
         let resume = std::mem::take(&mut caller.resume);
@@ -450,6 +885,16 @@ pub(super) unsafe extern "C" fn release(tag: u64, payload: u64) {
     drop(unsafe { from_words(tag, payload) });
 }
 
+/// Suelta los argumentos que guardaba el marco de una función que ha terminado.
+///
+/// # Safety
+///
+/// `args` tiene que ser la dirección de los de un marco que se acaba de quitar y que aún no ha pisado otro.
+pub(super) unsafe extern "C" fn release_arguments(args: *mut Option<Box<[Value]>>) {
+    // SAFETY: lo promete quien llama.
+    drop(unsafe { args.read() });
+}
+
 /// `a === b`, con los dos valores en la memoria.
 ///
 /// # Safety
@@ -472,6 +917,72 @@ impl Scene<'_> {
 
     fn put(&mut self, dst: u16, value: Value) {
         set(&mut self.regs[usize::from(dst)], value);
+    }
+
+    /// Lo que hace [`access`] hasta que toca cambiar de función.
+    fn access(&mut self) -> JsResult<Option<Accessor>> {
+        macro_rules! reg {
+            ($r:expr) => {
+                self.regs[usize::from($r)]
+            };
+        }
+        let (dst, object, found) = match self.code.ops[self.pc] {
+            Op::GetProp { dst, object, cache } => {
+                let cache = &self.code.caches[usize::from(cache)];
+                let own = property::cached_own(&reg!(object), cache).map(|value| value.clone());
+                let found = match own {
+                    Some(value) => Held::Value(value),
+                    None => property::find(self.ctx, &reg!(object), cache)?,
+                };
+                (dst, object, found)
+            }
+            Op::GetLength { dst, object, cache } => {
+                let found = match &reg!(object) {
+                    Value::Object(object) if object.is_array() => Held::Value(Value::from(object.array_length())),
+                    Value::String(text) => Held::Value(Value::from(text.len())),
+                    other => {
+                        let cache = &self.code.caches[usize::from(cache)];
+                        match property::typed_length(self.ctx, other, cache) {
+                            Some(length) => Held::Value(Value::from(length)),
+                            None => property::find(self.ctx, other, cache)?,
+                        }
+                    }
+                };
+                (dst, object, found)
+            }
+            Op::SetProp { object, src, cache } => {
+                let cache = &self.code.caches[usize::from(cache)];
+                let value = reg!(src).clone();
+                let pending = match &reg!(object) {
+                    Value::Object(object) => property::cached_set(self.ctx, object, cache, value),
+                    _ => Err(value),
+                };
+                let Err(value) = pending else { return Ok(None) };
+                let strict = self.code.is_strict_at(self.pc + 1);
+                let Some(function) = property::set(self.ctx, &reg!(object), cache, value, strict)? else {
+                    return Ok(None);
+                };
+                if call_accessor(self.ctx, &function, &reg!(object), Some(&reg!(src)))?.is_some() {
+                    return Ok(None);
+                }
+                let (this, value) = (reg!(object).clone(), Some(reg!(src).clone()));
+                return Ok(Some(Accessor { function, this, value, dst: None }));
+            }
+            op => unreachable!("{op:?} no es una propiedad con nombre"),
+        };
+        let value = match found {
+            Held::Value(value) => value,
+            Held::Getter(None) => Value::Undefined,
+            Held::Getter(Some(function)) => match call_accessor(self.ctx, &function, &reg!(object), None)? {
+                Some(value) => value,
+                None => {
+                    let this = reg!(object).clone();
+                    return Ok(Some(Accessor { function, this, value: None, dst: Some(dst) }));
+                }
+            },
+        };
+        self.put(dst, value);
+        Ok(None)
     }
 
     fn perform(&mut self) -> JsResult<()> {
@@ -646,30 +1157,7 @@ impl Scene<'_> {
                 let answer = self.decide()? == 1;
                 self.put(dst, Value::Bool(answer));
             }
-            Op::GetProp { dst, object, cache } => {
-                let cache = &self.code.caches[usize::from(cache)];
-                let found = property::cached_own(&reg!(object), cache).map(|value| value.clone());
-                let value = match found {
-                    Some(value) => value,
-                    None => property::get(self.ctx, &reg!(object), cache)?,
-                };
-                self.put(dst, value);
-            }
-            Op::GetLength { dst, object, cache } => {
-                let value = match &reg!(object) {
-                    Value::Object(object) if object.is_array() => Value::from(object.array_length()),
-                    Value::String(text) => Value::from(text.len()),
-                    other => {
-                        let cache = &self.code.caches[usize::from(cache)];
-                        match property::typed_length(self.ctx, other, cache) {
-                            Some(length) => Value::from(length),
-                            None => property::get(self.ctx, other, cache)?,
-                        }
-                    }
-                };
-                self.put(dst, value);
-            }
-            Op::SetProp { object, src, cache } | Op::InitProp { object, src, cache } => {
+            Op::InitProp { object, src, cache } => {
                 let cache = &self.code.caches[usize::from(cache)];
                 let value = reg!(src).clone();
                 let pending = match &reg!(object) {
@@ -677,12 +1165,7 @@ impl Scene<'_> {
                     _ => Err(value),
                 };
                 if let Err(value) = pending {
-                    if matches!(op, Op::InitProp { .. }) {
-                        property::init(self.ctx, &reg!(object), cache, value)?;
-                    } else {
-                        let strict = is_strict(self);
-                        property::set(self.ctx, &reg!(object), cache, value, strict)?;
-                    }
+                    property::init(self.ctx, &reg!(object), cache, value)?;
                 }
             }
             Op::GetElem { dst, object, key } => {
@@ -830,7 +1313,7 @@ impl Scene<'_> {
             Op::IterSkip { result, .. } => iterate::is_done(self.ctx, &reg!(result))?,
             Op::UnpackArray { first, count, .. } => {
                 let first = usize::from(first);
-                iterate::unpack(self.ctx, &mut self.regs[first..first + usize::from(count)])
+                iterate::unpack(self.ctx, self.code, &mut self.regs[first..first + usize::from(count)])
             }
             Op::ForInNext { dst, iter, .. } => match for_in::next(self.ctx, &reg!(iter))? {
                 Some(key) => {

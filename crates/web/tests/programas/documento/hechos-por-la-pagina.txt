@@ -1,0 +1,68 @@
+— guion
+loadblob:
+— guion liberado
+load1
+— guion liberado antes
+errorundefined
+— guion src tarde
+load1
+— guion tipo raro
+load1
+— guion sin tipo
+load1
+— guion imagen
+load1
+— guion latin
+loadñ
+— analizado
+true
+— orden
+1,2,3
+— modulo
+loadblob:
+— modulo liberado
+load1
+— modulo sin tipo
+errorundefined
+— modulo html
+errorundefined
+— import()
+7
+— import() liberado
+8
+— import() liberado antes
+TypeError Failed to fetch dynamically imported module: BLOB
+— import() dos veces
+true
+— import estatico
+10
+— import relativo
+TypeError Failed to resolve module specifier "./x.js". Invalid relative url or base scheme isn't hierarchical.
+— import() sin tipo
+TypeError Failed to fetch dynamically imported module: BLOB
+— link
+loadrgb(1, 0, 0)
+— link liberado
+loadrgb(2, 0, 0)
+— link sin tipo
+loadrgb(3, 0, 0)
+— link html
+loadrgb(3, 0, 0)
+— link liberado antes
+errorrgb(0, 0, 0)
+— link href tarde
+loadrgb(5, 0, 0)
+— @import
+loadrgb(6, 0, 0)
+— @import liberado
+loadrgb(7, 0, 0)
+— @import anidado
+loadrgb(8, 0, 0)
+— fuente
+NetworkError
+— link href
+blob:,1
+— marco
+load1
+— ajeno
+error

@@ -8277,3 +8277,256 @@ content	{var(--a)} !important
 --x	{var(--a)} !important		
 content	{}{var(--a)}		
 --x	{}{var(--a)}	--x: {}{var(--a)};	
+anchor-name	--a	anchor-name: --a;	--a
+anchor-name	--a,--b	anchor-name: --a, --b;	--a, --b
+anchor-name	--a, --a	anchor-name: --a, --a;	--a, --a
+anchor-name	a		
+anchor-name	--	anchor-name: --;	--
+anchor-name	inherit	anchor-name: inherit;	none
+anchor-name	auto		
+anchor-name	--a --b		
+anchor-scope	none	anchor-scope: none;	none
+anchor-scope	all	anchor-scope: all;	all
+anchor-scope	--a	anchor-scope: --a;	--a
+anchor-scope	--a, --b	anchor-scope: --a, --b;	--a, --b
+anchor-scope	all, --a		
+anchor-scope	--a none		
+position-anchor	--a	position-anchor: --a;	--a
+position-anchor	implicit		
+position-anchor	--a, --b		
+position-anchor	match-parent		
+position-area	left	position-area: left;	left
+position-area	top center	position-area: center top;	center top
+position-area	center top	position-area: center top;	center top
+position-area	center center	position-area: center;	center
+position-area	span-all span-all	position-area: span-all;	span-all
+position-area	span-all center	position-area: span-all center;	span-all center
+position-area	center span-all	position-area: center span-all;	center span-all
+position-area	block-start	position-area: block-start;	block-start
+position-area	block-start inline-start	position-area: block-start inline-start;	start
+position-area	inline-start block-start	position-area: block-start inline-start;	start
+position-area	block-end span-inline-end	position-area: block-end span-inline-end;	end span-end
+position-area	span-inline-end block-end	position-area: block-end span-inline-end;	end span-end
+position-area	start	position-area: start;	start
+position-area	end	position-area: end;	end
+position-area	start start	position-area: start;	start
+position-area	end end	position-area: end;	end
+position-area	span-start	position-area: span-start;	span-start
+position-area	span-start end	position-area: span-start end;	span-start end
+position-area	span-start span-end	position-area: span-start span-end;	span-start span-end
+position-area	self-start	position-area: self-start;	self-start
+position-area	self-start self-end	position-area: self-start self-end;	self-start self-end
+position-area	span-self-start	position-area: span-self-start;	span-self-start
+position-area	self-block-start	position-area: self-block-start;	self-block-start
+position-area	self-inline-end self-block-start	position-area: self-block-start self-inline-end;	self-start self-end
+position-area	x-start	position-area: x-start;	x-start
+position-area	y-end x-start	position-area: x-start y-end;	x-start y-end
+position-area	span-x-start	position-area: span-x-start;	span-x-start
+position-area	x-self-start		
+position-area	span-x-self-end y-self-start		
+position-area	self-x-start	position-area: self-x-start;	self-x-start
+position-area	top top		
+position-area	left right		
+position-area	block-start top		
+position-area	start self-start		
+position-area	span-top	position-area: span-top;	span-top
+position-area	span-left	position-area: span-left;	span-left
+position-area	span-top span-left	position-area: span-left span-top;	span-left span-top
+position-area	center self-start	position-area: center self-start;	center self-start
+position-area	self-start center	position-area: self-start center;	self-start center
+position-area	span-all self-start	position-area: span-all self-start;	self-inline-start
+position-area	bottom span-right	position-area: span-right bottom;	span-right bottom
+position-area	right span-bottom	position-area: right span-bottom;	right span-bottom
+position-area	inline-start	position-area: inline-start;	inline-start
+position-area	span-inline-start	position-area: span-inline-start;	span-inline-start
+position-area	inline-start center	position-area: center inline-start;	center start
+position-area	center inline-start	position-area: center inline-start;	center start
+position-area	span-all block-end	position-area: block-end;	block-end
+position-area	block-end span-all	position-area: block-end;	block-end
+position-area	self-block-start center	position-area: self-block-start center;	self-start center
+position-area	span-y-start x-end	position-area: x-end span-y-start;	x-end span-y-start
+position-area	x-end	position-area: x-end;	x-end
+position-area	center x-end	position-area: x-end center;	x-end center
+position-area	auto		
+position-area	span-block-start span-inline-start	position-area: span-block-start span-inline-start;	span-start
+position-area	start center	position-area: start center;	start center
+position-area	center start	position-area: center start;	center start
+position-area	top start		
+position-area	y-self-start x-self-end		
+position-area	span-self-block-end self-inline-start	position-area: span-self-block-end self-inline-start;	span-self-end self-start
+position-area	span-self-start span-self-end	position-area: span-self-start span-self-end;	span-self-start span-self-end
+position-try-order	most-block-size	position-try-order: most-block-size;	most-block-size
+position-try-order	most-inline-size	position-try-order: most-inline-size;	most-inline-size
+position-try-order	auto		
+position-try-fallbacks	flip-start	position-try-fallbacks: flip-start;	flip-start
+position-try-fallbacks	flip-x	position-try-fallbacks: flip-x;	flip-x
+position-try-fallbacks	flip-y	position-try-fallbacks: flip-y;	flip-y
+position-try-fallbacks	flip-inline flip-block	position-try-fallbacks: flip-inline flip-block;	flip-inline flip-block
+position-try-fallbacks	flip-start flip-block flip-inline	position-try-fallbacks: flip-start flip-block flip-inline;	flip-start flip-block flip-inline
+position-try-fallbacks	flip-block flip-start	position-try-fallbacks: flip-block flip-start;	flip-block flip-start
+position-try-fallbacks	flip-block flip-block		
+position-try-fallbacks	--a	position-try-fallbacks: --a;	--a
+position-try-fallbacks	--a flip-block	position-try-fallbacks: --a flip-block;	--a flip-block
+position-try-fallbacks	flip-block --a	position-try-fallbacks: --a flip-block;	--a flip-block
+position-try-fallbacks	flip-inline --a flip-block		
+position-try-fallbacks	--a, flip-block, top	position-try-fallbacks: --a, flip-block, top;	--a, flip-block, top
+position-try-fallbacks	top	position-try-fallbacks: top;	top
+position-try-fallbacks	start	position-try-fallbacks: start;	start
+position-try-fallbacks	end	position-try-fallbacks: end;	end
+position-try-fallbacks	left top	position-try-fallbacks: left top;	left top
+position-try-fallbacks	center	position-try-fallbacks: center;	center
+position-try-fallbacks	none, flip-block		
+position-try-fallbacks	top flip-block		
+position-try-fallbacks	flip-block top		
+position-try-fallbacks	span-all	position-try-fallbacks: span-all;	span-all
+position-try-fallbacks	--a --b		
+position-try-fallbacks	start flip-start		
+position-try-fallbacks	block-start span-inline-end	position-try-fallbacks: block-start span-inline-end;	start span-end
+position-try-fallbacks	flip-x flip-y	position-try-fallbacks: flip-x flip-y;	flip-x flip-y
+position-try-fallbacks	flip-block flip-x	position-try-fallbacks: flip-block flip-x;	flip-block flip-x
+position-try-fallbacks	none none		
+position-try-fallbacks	flip-block 1px		
+position-try-fallbacks	--a, none		
+position-try-fallbacks	top,		
+position-try-fallbacks	x-start y-start	position-try-fallbacks: x-start y-start;	x-start y-start
+position-try	none	position-try: none;	none	position-try-order: normal ¦ position-try-fallbacks: none
+position-try	flip-block	position-try: flip-block;	flip-block	position-try-order: normal ¦ position-try-fallbacks: flip-block
+position-try	most-width flip-block	position-try: most-width flip-block;	most-width flip-block	position-try-order: most-width ¦ position-try-fallbacks: flip-block
+position-try	most-width		
+position-try	normal flip-block	position-try: flip-block;	flip-block	position-try-order: normal ¦ position-try-fallbacks: flip-block
+position-try	normal none	position-try: none;	none	position-try-order: normal ¦ position-try-fallbacks: none
+position-try	flip-block most-width		
+position-try	most-height --a, --b	position-try: most-height --a, --b;	most-height --a, --b	position-try-order: most-height ¦ position-try-fallbacks: --a, --b
+position-try	top	position-try: top;	top	position-try-order: normal ¦ position-try-fallbacks: top
+position-try	most-width none	position-try: most-width none;	most-width none	position-try-order: most-width ¦ position-try-fallbacks: none
+position-try	normal		
+position-try	initial	position-try: initial;	none	position-try-order: initial ¦ position-try-fallbacks: initial
+position-visibility	anchors-valid		
+position-visibility	anchors-visible no-overflow	position-visibility: anchor-visible no-overflow;	anchor-visible no-overflow
+position-visibility	no-overflow anchors-visible	position-visibility: anchor-visible no-overflow;	anchor-visible no-overflow
+position-visibility	anchors-valid anchors-visible no-overflow		
+position-visibility	no-overflow anchors-valid		
+position-visibility	always anchors-visible		
+position-visibility	visible		
+top	anchor(--a top)	top: anchor(--a top);	auto
+top	anchor(top --a)	top: anchor(--a top);	auto
+top	anchor(bottom)	top: anchor(bottom);	auto
+top	anchor(left)	top: anchor(left);	auto
+top	anchor(right)	top: anchor(right);	auto
+top	anchor(50%)	top: anchor(50%);	auto
+top	anchor(150%)	top: anchor(150%);	auto
+top	anchor(-10%)	top: anchor(-10%);	auto
+top	anchor(center)	top: anchor(center);	auto
+top	anchor(start)	top: anchor(start);	auto
+top	anchor(end)	top: anchor(end);	auto
+top	anchor(self-start)	top: anchor(self-start);	auto
+top	anchor(self-end)	top: anchor(self-end);	auto
+top	anchor(inside)	top: anchor(inside);	auto
+top	anchor(outside)	top: anchor(outside);	auto
+top	anchor(--a inside, 10px)	top: anchor(--a inside, 10px);	10px
+top	anchor(top, 10px)	top: anchor(top, 10px);	10px
+top	anchor(top, 10%)	top: anchor(top, 10%);	10%
+top	anchor(top, anchor(bottom))	top: anchor(top, anchor(bottom));	auto
+top	anchor(top, anchor-size(width))	top: anchor(top, anchor-size(width));	auto
+top	anchor(top, auto)		
+top	anchor(top, 0)	top: anchor(top, 0px);	0px
+top	anchor(top, 1)		
+top	calc(anchor(top) + 10px)	top: calc(10px + anchor(top));	auto
+top	calc(10px + anchor(top))	top: calc(10px + anchor(top));	auto
+top	calc(anchor(top)*2)	top: calc(2 * anchor(top));	auto
+top	calc(2*anchor(top))	top: calc(2 * anchor(top));	auto
+top	calc(anchor(top) - 1em)	top: calc(-1em + anchor(top));	auto
+top	min(anchor(top), 10px)	top: min(anchor(top), 10px);	auto
+top	max(0px, anchor(--b bottom, 5px))	top: max(0px, anchor(--b bottom, 5px));	5px
+top	clamp(1px, anchor(top), 3px)	top: clamp(1px, anchor(top), 3px);	auto
+top	calc(anchor(top) + anchor(bottom))	top: calc(anchor(top) + anchor(bottom));	auto
+top	calc(1px - (anchor(top) + 2px))	top: calc(-1px - anchor(top));	auto
+top	anchor(calc(10% + 20%))	top: anchor(calc(30%));	auto
+top	anchor(calc(50%))	top: anchor(calc(50%));	auto
+top	anchor(10px)		
+top	anchor()		
+top	anchor(--a)		
+top	anchor(foo)		
+top	ANCHOR(TOP)	top: anchor(top);	auto
+top	anchor-size(width)	top: anchor-size(width);	auto
+top	anchor-size()	top: anchor-size();	auto
+top	anchor-size(--a)	top: anchor-size(--a);	auto
+top	anchor-size(--a width)	top: anchor-size(--a width);	auto
+top	anchor-size(width --a)	top: anchor-size(--a width);	auto
+top	anchor-size(height,10px)	top: anchor-size(height, 10px);	10px
+top	anchor-size(, 10px)		
+top	anchor-size(10px)	top: anchor-size(10px);	10px
+top	anchor-size(--a, 10px)	top: anchor-size(--a, 10px);	10px
+top	anchor-size(block)	top: anchor-size(block);	auto
+top	anchor-size(inline)	top: anchor-size(inline);	auto
+top	anchor-size(self-block)	top: anchor-size(self-block);	auto
+top	anchor-size(self-inline)	top: anchor-size(self-inline);	auto
+top	anchor-size(self-width)		
+top	anchor(x-start)		
+top	calc(100% - anchor(top))	top: calc(100% - anchor(top));	auto
+top	calc(anchor(top)/2)	top: calc(0.5 * anchor(top));	auto
+top	sign(anchor(top))		
+top	calc(1px*sign(anchor(top) - 10px))	top: calc(1px * sign(-10px + anchor(top)));	auto
+top	round(anchor(top), 1px)	top: round(anchor(top), 1px);	auto
+top	calc(-1*anchor(top))	top: calc(-1 * anchor(top));	auto
+top	calc(anchor(top, 10px) + 1px)	top: calc(1px + anchor(top, 10px));	11px
+top	calc(anchor(--a top, calc(1px + 2px)) + 1px)	top: calc(1px + anchor(--a top, calc(3px)));	4px
+top	anchor(top, calc(1px + 2px))	top: anchor(top, calc(3px));	3px
+top	anchor(top, 1em)	top: anchor(top, 1em);	20px
+top	anchor(--A top)	top: anchor(--A top);	auto
+top	anchor(  top  )	top: anchor(top);	auto
+top	-webkit-calc(anchor(top))	top: anchor(top);	auto
+top	calc(anchor(top))	top: anchor(top);	auto
+top	anchor(top,)		
+top	anchor(implicit top)		
+left	anchor(top)	left: anchor(top);	auto
+left	anchor(left)	left: anchor(left);	auto
+left	anchor(start)	left: anchor(start);	auto
+left	anchor(inside)	left: anchor(inside);	auto
+inset-inline-start	anchor(left)	inset-inline-start: anchor(left);	auto
+inset-inline-start	anchor(start)	inset-inline-start: anchor(start);	auto
+inset-inline-start	anchor(self-start)	inset-inline-start: anchor(self-start);	auto
+inset-block-end	anchor(top)	inset-block-end: anchor(top);	auto
+inset-block-end	anchor(start)	inset-block-end: anchor(start);	auto
+inset	anchor(top)	inset: anchor(top);	auto	top: anchor(top) ¦ right: anchor(top) ¦ bottom: anchor(top) ¦ left: anchor(top)
+inset	anchor(start)	inset: anchor(start);	auto	top: anchor(start) ¦ right: anchor(start) ¦ bottom: anchor(start) ¦ left: anchor(start)
+inset	anchor(top) auto auto anchor(left)	inset: anchor(top) auto auto anchor(left);	auto	top: anchor(top) ¦ right: auto ¦ bottom: auto ¦ left: anchor(left)
+inset	anchor(inside)	inset: anchor(inside);	auto	top: anchor(inside) ¦ right: anchor(inside) ¦ bottom: anchor(inside) ¦ left: anchor(inside)
+inset	anchor(50%) 10px	inset: anchor(50%) 10px;	auto 10px	top: anchor(50%) ¦ right: 10px ¦ bottom: anchor(50%) ¦ left: 10px
+width	anchor-size()	width: anchor-size();	auto
+width	anchor-size(width)	width: anchor-size(width);	auto
+width	anchor-size(--a width, 10px)	width: anchor-size(--a width, 10px);	10px
+width	calc(anchor-size(width) + 10px)	width: calc(10px + anchor-size(width));	auto
+width	anchor(top)		
+width	min(100%, anchor-size(height))	width: min(100%, anchor-size(height));	auto
+width	calc-size(anchor-size(width), size)	width: calc-size(anchor-size(width), size);	auto
+width	calc-size(auto, anchor-size(width) + size)	width: calc-size(auto, anchor-size(width) + size);	auto
+min-height	anchor-size()	min-height: anchor-size();	0px
+min-height	anchor-size(inline)	min-height: anchor-size(inline);	0px
+max-width	anchor-size()	max-width: anchor-size();	none
+max-width	max(anchor-size(width),10px)	max-width: max(anchor-size(width), 10px);	none
+flex-basis	anchor-size()		
+margin-left	anchor-size()	margin-left: anchor-size();	0px
+margin-left	calc(anchor-size(width)*-1)	margin-left: calc(-1 * anchor-size(width));	0px
+margin-left	anchor(left)		
+margin-left	anchor-size(width, 3px)	margin-left: anchor-size(width, 3px);	3px
+margin	anchor-size(width)	margin: anchor-size(width);	0px	margin-top: anchor-size(width) ¦ margin-right: anchor-size(width) ¦ margin-bottom: anchor-size(width) ¦ margin-left: anchor-size(width)
+margin	anchor-size(width) 1px	margin: anchor-size(width) 1px;	0px 1px	margin-top: anchor-size(width) ¦ margin-right: 1px ¦ margin-bottom: anchor-size(width) ¦ margin-left: 1px
+padding-left	anchor-size()		
+margin-inline-start	anchor-size()	margin-inline-start: anchor-size();	0px
+align-self	safe anchor-center	align-self: safe anchor-center;	anchor-center
+align-self	unsafe anchor-center	align-self: unsafe anchor-center;	anchor-center
+align-self	anchor-center safe		
+justify-self	unsafe anchor-center	justify-self: unsafe anchor-center;	anchor-center
+place-self	anchor-center	place-self: anchor-center;	anchor-center	align-self: anchor-center ¦ justify-self: anchor-center
+place-self	anchor-center start	place-self: anchor-center start;	anchor-center start	align-self: anchor-center ¦ justify-self: start
+place-self	anchor-center anchor-center	place-self: anchor-center;	anchor-center	align-self: anchor-center ¦ justify-self: anchor-center
+place-self	center anchor-center	place-self: center anchor-center;	center anchor-center	align-self: center ¦ justify-self: anchor-center
+place-items	anchor-center		
+font-size	anchor-size()		
+transform	translateX(anchor-size(width))		
+border-width	anchor-size()		
+gap	anchor-size()		
+row-gap	anchor-size()		
+scroll-margin-top	anchor-size()		
+contain-intrinsic-width	anchor-size()		

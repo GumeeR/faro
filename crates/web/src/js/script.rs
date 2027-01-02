@@ -12,7 +12,7 @@ use faro_url::Url;
 use super::mutation::settle_parsed;
 use super::target::Target;
 use super::world::{Waiting, World, world};
-use super::{event, exception};
+use super::{event, items};
 use crate::network::Outcome;
 
 /// En qué punto de la carga está el documento.
@@ -45,7 +45,7 @@ enum When {
     Deferred,
     /// El documento no sigue hasta entonces.
     Blocking,
-    /// Los que crea otro guion con `async = false`: en orden entre ellos.
+    /// Los que no ha puesto el analizador y tienen `async = false`: en orden entre ellos.
     Ordered,
 }
 
@@ -102,10 +102,14 @@ pub(crate) struct Loader {
     pub state: ReadyState,
     /// Los guiones en marcha, unos dentro de otros: `document.currentScript`.
     running: Vec<Option<NodeId>>,
+    /// Cuántos guiones del analizador hay en marcha, unos dentro de otros: mientras, lo que se escriba va donde están.
+    inserting: u32,
+    /// Cuántos de los que hay en marcha no pueden vaciar el documento con `document.write`: los de fuera y los módulos.
+    careful: u32,
     is_pumping: bool,
     /// Se ha dejado a medias para que se pueda dibujar.
     is_cut: bool,
-    has_loaded: bool,
+    pub(super) has_loaded: bool,
     /// Lo ha abierto un guion con `document.open`: no se acaba hasta que llame a `close`.
     is_open: bool,
 }
@@ -128,6 +132,8 @@ impl Loader {
             imports: ImportMap::default(),
             state: ReadyState::Loading,
             running: Vec::new(),
+            inserting: 0,
+            careful: 0,
             is_pumping: false,
             is_cut: false,
             has_loaded: false,
@@ -206,6 +212,11 @@ fn prepare(ctx: &mut Context, node: NodeId, is_parsed: bool) {
         return;
     }
     let has = |name: &str| world.read(|d| d.get_attribute(node, name).is_some());
+    let is_async = world.read(|d| d.element(node).is_some_and(|e| e.force_async())) || has("async");
+    // Uno del analizador que se queda en nada pasa a ser como los que crea un guion.
+    if is_parsed && !is_async {
+        world.write(|d| d.set_force_async(node, true));
+    }
     let (kind, src, text) = world.read(|d| {
         let src = d
             .attr(node, &names::SRC)
@@ -216,6 +227,9 @@ fn prepare(ctx: &mut Context, node: NodeId, is_parsed: bool) {
         return;
     }
     let Some(kind) = kind else { return };
+    if is_parsed {
+        world.write(|d| d.set_force_async(node, false));
+    }
     if kind == Kind::Classic && has("nomodule") {
         return;
     }
@@ -226,8 +240,8 @@ fn prepare(ctx: &mut Context, node: NodeId, is_parsed: bool) {
         if let Some(Value::Object(list)) = world.run(ctx, |ctx| world.hook(ctx, "importMap", &args)) {
             let entries = world.run(ctx, |ctx| {
                 let mut entries = Vec::new();
-                for pair in ctx.list_from_iterable(&list.clone().into())? {
-                    let pair = ctx.list_from_iterable(&pair)?;
+                for pair in items(ctx, &list.clone().into())? {
+                    let pair = items(ctx, &pair)?;
                     if let [key, value] = &pair[..] {
                         entries.push((key.to_std_string(ctx)?, value.to_std_string(ctx)?));
                     }
@@ -238,11 +252,9 @@ fn prepare(ctx: &mut Context, node: NodeId, is_parsed: bool) {
         }
         return;
     }
-    // Los que crea un guion son `async` salvo que diga lo contrario, y eso lo apunta la parte de JavaScript.
-    let is_async = has("async") || (!is_parsed && !world.is_ordered_script(node));
     let when = match (&kind, &src) {
         (Kind::Module, _) | (_, Some(_)) if is_async => When::Soon,
-        (_, Some(_)) if !is_parsed => When::Ordered,
+        (Kind::Module, _) | (_, Some(_)) if !is_parsed => When::Ordered,
         (Kind::Module, _) => When::Deferred,
         (_, Some(_)) if has("defer") => When::Deferred,
         _ => When::Blocking,
@@ -266,8 +278,9 @@ fn prepare(ctx: &mut Context, node: NodeId, is_parsed: bool) {
     };
     let url = if src.is_empty() { None } else { page.join(&src).ok() };
     let Some(url) = url else {
+        let script = world.object(ctx, node);
         world.queue(move |ctx| {
-            fire(ctx, node, "error");
+            event::dispatch_simple(ctx, &script, "error", false, false);
             Ok(())
         });
         return;
@@ -347,17 +360,33 @@ fn execute(ctx: &mut Context, node: NodeId, pending: Pending) {
         }
         Code::Text { text, url } => {
             let is_in_shadow = world.read(|d| d.containing_shadow_root(node).is_some());
-            world.loader.borrow_mut().running.push((!is_in_shadow).then_some(node));
+            {
+                let mut loader = world.loader.borrow_mut();
+                loader.running.push((!is_in_shadow).then_some(node));
+                loader.careful += u32::from(is_external);
+            }
             world.run(ctx, |ctx| ctx.run_script(&Script { source: &text, name: &url, first_line: 1 }).map(drop));
-            world.loader.borrow_mut().running.pop();
+            {
+                let mut loader = world.loader.borrow_mut();
+                loader.running.pop();
+                loader.careful -= u32::from(is_external);
+            }
             if is_external {
                 fire(ctx, node, "load");
             }
         }
         Code::Module(module) => {
-            world.loader.borrow_mut().running.push(None);
+            {
+                let mut loader = world.loader.borrow_mut();
+                loader.running.push(None);
+                loader.careful += 1;
+            }
             let result = world.run(ctx, |ctx| Ok(module.evaluate(ctx)));
-            world.loader.borrow_mut().running.pop();
+            {
+                let mut loader = world.loader.borrow_mut();
+                loader.running.pop();
+                loader.careful -= 1;
+            }
             // Lo que falle dentro lo cuenta la propia promesa, que nadie atiende.
             drop(result);
             if is_external {
@@ -457,39 +486,45 @@ fn step(ctx: &mut Context, world: &Rc<World>) -> Option<Step> {
 
 /// Ejecuta algo mientras el analizador espera: lo que se escriba entonces va en ese punto del documento.
 fn within_parser(ctx: &mut Context, world: &Rc<World>, work: impl FnOnce(&mut Context)) {
-    if let Some(parser) = &mut world.loader.borrow_mut().parser {
-        parser.begin_script();
-    }
+    let change = |by: i32| {
+        let mut loader = world.loader.borrow_mut();
+        loader.inserting = loader.inserting.saturating_add_signed(by);
+        if let Some(parser) = &mut loader.parser {
+            if by > 0 { parser.begin_script() } else { parser.end_script() }
+        }
+    };
+    change(1);
     work(ctx);
-    if let Some(parser) = &mut world.loader.borrow_mut().parser {
-        parser.end_script();
-    }
+    change(-1);
 }
 
 /// `document.write`
 pub(super) fn write(ctx: &mut Context, text: &str) -> JsResult<()> {
     let world = world(ctx);
-    // Cuando ya no se está leyendo nada, escribir empieza un documento nuevo.
-    if world.loader.borrow().parser.is_none() {
+    // Fuera de los guiones del analizador no hay dónde escribir: se empieza un documento nuevo. Uno que se ha cargado aparte no puede.
+    let (has_place, is_careful) = {
+        let loader = world.loader.borrow();
+        (loader.inserting > 0 || loader.is_open, loader.careful > 0)
+    };
+    if !has_place {
+        if is_careful {
+            world.log(
+                ConsoleLevel::Warn,
+                "Failed to execute 'write' on 'Document': It isn't possible to write into a document from an asynchronously-loaded external script unless it is explicitly opened."
+                    .to_owned(),
+            );
+            return Ok(());
+        }
         open(ctx);
     }
-    let is_open = {
+    {
         let mut loader = world.loader.borrow_mut();
-        let is_running = !loader.running.is_empty() || loader.is_open;
-        match &mut loader.parser {
-            Some(parser) if is_running => {
-                parser.write(text);
-                true
-            }
-            _ => false,
+        let Some(parser) = &mut loader.parser else { return Ok(()) };
+        parser.write(text);
+        // Lo que venga detrás de un guion que aún no ha llegado lo espera.
+        if loader.blocking.is_some() {
+            return Ok(());
         }
-    };
-    if !is_open {
-        return Err(exception(
-            ctx,
-            "InvalidStateError",
-            "Failed to execute 'write' on 'Document': It isn't possible to write into a document from an asynchronously-loaded external script unless it is explicitly opened.",
-        ));
     }
     while let Some(Step::Script(node)) = step(ctx, &world) {
         within_parser(ctx, &world, |ctx| prepare(ctx, node, true));
@@ -503,8 +538,8 @@ pub(super) fn write(ctx: &mut Context, text: &str) -> JsResult<()> {
 /// `document.open`: tira lo que haya y se queda esperando a que se escriba otro documento.
 pub(super) fn open(ctx: &mut Context) {
     let world = world(ctx);
-    // Mientras se está leyendo no hace nada.
-    if world.loader.borrow().parser.is_some() || !world.place.frame.is_alive.get() {
+    // Desde un guion del analizador no hace nada.
+    if world.loader.borrow().inserting > 0 || !world.place.frame.is_alive.get() {
         return;
     }
     // Lo que estuviera apuntado en la ventana y en el documento era del que se va.
@@ -551,6 +586,54 @@ pub(super) fn close(ctx: &mut Context) {
     pump(ctx);
 }
 
+/// Cuántos documentos sin ventana pueden estar a medio escribir. Lo que tienen entre manos no se puede soltar, así que al pasarse se da por cerrado el más
+/// antiguo.
+const MAX_APART: usize = 16;
+
+/// `document.open` en un documento sin ventana: lo vacía y espera a que se escriba otro.
+pub(super) fn open_apart(ctx: &mut Context, document: NodeId) {
+    let world = world(ctx);
+    world.write(|d| {
+        drop(d.replace_children(document, None));
+        d.set_quirks(document, faro_dom::QuirksMode::NoQuirks);
+    });
+    super::mutation::settle(ctx);
+    let mut apart = world.apart.borrow_mut();
+    apart.retain(|(other, _)| *other != document);
+    if apart.len() >= MAX_APART {
+        apart.remove(0);
+    }
+    apart.push((document, Parser::new(document, faro_html::Options::default())));
+}
+
+/// `document.write` en un documento sin ventana. Sus guiones no se ejecutan.
+pub(super) fn write_apart(ctx: &mut Context, document: NodeId, text: &str) {
+    let world = world(ctx);
+    if !is_open_apart(&world, document) {
+        open_apart(ctx, document);
+    }
+    if let Some((_, parser)) = world.apart.borrow_mut().iter_mut().find(|(other, _)| *other == document) {
+        parser.feed(text);
+        world.write(|d| while let Step::Script(_) = parser.step(d) {});
+    }
+    super::mutation::settle_parsed(ctx);
+}
+
+/// `document.close` en un documento sin ventana.
+pub(super) fn close_apart(ctx: &mut Context, document: NodeId) {
+    let world = world(ctx);
+    let found = world.apart.borrow_mut().extract_if(.., |(other, _)| *other == document).next();
+    if let Some((_, mut parser)) = found {
+        parser.close();
+        world.write(|d| while parser.step(d) != Step::Finished {});
+        super::mutation::settle_parsed(ctx);
+    }
+}
+
+pub(super) fn is_open_apart(world: &World, document: NodeId) -> bool {
+    world.apart.borrow().iter().any(|(other, _)| *other == document)
+}
+
 fn set_state(ctx: &mut Context, world: &Rc<World>, state: ReadyState) {
     world.loader.borrow_mut().state = state;
     let root = world.root();
@@ -572,6 +655,8 @@ fn advance_ending(ctx: &mut Context, world: &Rc<World>) -> bool {
     if !world.has_content_loaded.replace(true) {
         let root = world.object(ctx, world.root());
         event::dispatch_simple(ctx, &root, "DOMContentLoaded", true, false);
+        // Si ahí se ha escrito otro documento, ya está entero.
+        close(ctx);
         return true;
     }
     if world.loader.borrow().has_loaded || !world.loader.borrow().scripts.is_empty() {
@@ -590,6 +675,7 @@ fn advance_ending(ctx: &mut Context, world: &Rc<World>) -> bool {
     event::dispatch_simple(ctx, &global, "load", false, false);
     world.run(ctx, |ctx| world.hook(ctx, "loaded", &[]));
     super::frames::loaded(world);
+    super::refresh::start(ctx, world);
     false
 }
 

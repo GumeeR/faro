@@ -121,6 +121,10 @@ impl<'a> Moment<'a> {
         let found = self.tree.with_request(self.pass, self.node, self.up, |stylist, request| {
             let parent = request.parent.map(|_| &*self.up.plain);
             let request = StyleRequest { parent, starting: true, ..*request };
+            if !stylist.has_starting_style(&request, self.pseudo) {
+                // Casi todos los que aparecen: ninguna habla de ellos.
+                return Some(self.plain.clone());
+            }
             match (self.pseudo, self.owner) {
                 (Some(which), Some((_, plain))) => stylist.pseudo_style(&request, plain, which),
                 _ => Some(stylist.style(&request)),

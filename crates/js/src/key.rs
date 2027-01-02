@@ -5,6 +5,10 @@
 
 use std::fmt;
 use std::hash::{Hash, Hasher};
+use std::rc::Rc;
+
+use faro_base::hash::HashSet;
+use faro_js_syntax::ast::Name;
 
 use crate::gc::Heap;
 use crate::memory::List;
@@ -329,6 +333,39 @@ impl AtomTable {
     }
 }
 
+/// Los nombres de variables y de funciones que siguen haciendo falta cuando ya no está el árbol. En un programa se repiten mucho, y más si está comprimido.
+#[derive(Default)]
+pub(crate) struct NameTable(HashSet<Name>);
+
+impl NameTable {
+    /// Los más largos no se buscan: se copian y ya está.
+    const LONGEST: usize = 64;
+
+    /// El mismo nombre, reservado aquí y no con el árbol.
+    pub(crate) fn keep(&mut self, name: &Name) -> Name {
+        if name.len() > Self::LONGEST {
+            return Name::from(&**name);
+        }
+        if let Some(known) = self.0.get(name) {
+            return known.clone();
+        }
+        // Un programa que se escribe a sí mismo puede usar nombres nuevos sin parar: antes de crecer se quitan los que sobran.
+        if self.0.len() == self.0.capacity() {
+            self.sweep();
+            self.0.reserve(self.0.len() + 1);
+        }
+        let kept = Name::from(&**name);
+        self.0.insert(kept.clone());
+        kept
+    }
+
+    /// Quita los que solo conoce la tabla.
+    pub(crate) fn sweep(&mut self) {
+        self.0.retain(|name| Rc::strong_count(name) > 1);
+        self.0.shrink_to(self.0.len() * 2);
+    }
+}
+
 /// Reparte los bits de un resumen: el sondeo solo mira los de menor peso.
 #[inline]
 pub(crate) fn spread(hash: usize) -> usize {
@@ -340,6 +377,25 @@ pub(crate) fn spread(hash: usize) -> usize {
 mod tests {
     use super::*;
     use crate::gc::Scope;
+
+    #[test]
+    fn los_nombres_se_comparten_y_los_que_sobran_no_se_acumulan() {
+        let mut names = NameTable::default();
+        let name = Name::from("contador");
+        let kept = names.keep(&name);
+        assert!(!Rc::ptr_eq(&kept, &name), "sería el del árbol");
+        assert!(Rc::ptr_eq(&kept, &names.keep(&Name::from("contador"))));
+        for i in 0..100_000 {
+            names.keep(&Name::from(format!("nombre{i}")));
+        }
+        assert!(names.0.capacity() < 1000, "{}", names.0.capacity());
+        assert!(Rc::ptr_eq(&kept, &names.keep(&name)), "se ha quitado uno que se usa");
+        let long = Name::from("x".repeat(1000));
+        assert!(!Rc::ptr_eq(&names.keep(&long), &long) && !names.0.contains(&long));
+        drop(kept);
+        names.sweep();
+        assert!(names.0.is_empty());
+    }
 
     #[test]
     fn solo_la_forma_canonica_es_un_indice() {
@@ -379,7 +435,7 @@ mod tests {
         for i in 0..10_000 {
             heap.key_from_str(&format!("temporal {i}"));
         }
-        heap.collect(Scope::All);
+        heap.collect(Scope::All, &|| false);
         assert_eq!(heap.atoms.borrow().len, 1);
         assert!(kept == heap.key_from_str("se queda"));
     }

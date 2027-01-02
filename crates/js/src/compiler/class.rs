@@ -16,10 +16,11 @@ use super::emit::Compiler;
 use super::literal::{method_name, needs_home};
 use super::pattern::static_name;
 use super::resolve::{Analysis, NodeKey, Part};
-use super::{CompileError, Result};
-use crate::JsString;
+use super::{CompileError, Result, compile_function};
 use crate::code::{Body, Field, FieldKey, MethodKind, NO_REG, Op, Reg, Template, Tree};
-use crate::memory::Reservation;
+use crate::memory::TreeReservation;
+use crate::symbol::SymbolKind;
+use crate::{JsString, Symbol, Value};
 
 /// Registros de la clase que se está definiendo.
 #[derive(Clone, Copy)]
@@ -83,11 +84,17 @@ impl Compiler<'_> {
             let is_field = matches!(member.kind, ClassMemberKind::Field(..));
             let owner = class.name.as_deref().unwrap_or("anonymous");
             let text = match (is_field, member.is_static) {
+                // De las clases del anfitrión se dice lo mismo que de las que están escritas en Rust.
+                _ if self.source.is_shared.get() => format!("{private}\n"),
                 (true, _) => private.to_string(),
                 (false, true) => format!("{private}\nclass {owner}"),
                 (false, false) => format!("{private}\nan instance of class {owner}"),
             };
-            let text = self.name_constant(&text);
+            let text = if self.source.is_shared.get() {
+                self.constant(Value::Symbol(Symbol::with_kind(Some(JsString::new(&text)), SymbolKind::Private)))
+            } else {
+                self.name_constant(&text)
+            };
             let dst = self.alloc()?;
             self.emit(Op::NewPrivateName { dst, name: text });
             self.init_name(&private, dst);
@@ -106,7 +113,7 @@ impl Compiler<'_> {
                 name,
                 length: 0,
                 kind: if is_derived { FunctionKind::DerivedConstructor } else { FunctionKind::Constructor },
-                ..self.synthetic_template(Body::DefaultConstructor(is_derived), class.span)?
+                ..self.synthetic_template(Body::DefaultConstructor(is_derived), Rc::default(), class.span)
             },
         };
         // `toString()` devuelve la clase entera, no solo el constructor.
@@ -115,11 +122,9 @@ impl Compiler<'_> {
     }
 
     /// Función que no está escrita en el programa.
-    fn synthetic_template(&self, body: Body, span: Span) -> Result<Template> {
-        // El análisis del programa entero no se podría soltar hasta que se llamara a esta.
-        let analysis = Rc::new(Analysis::of_steps(&body, self.env)?);
-        let tree = Tree::Whole { body, analysis, _memory: Reservation::new(0) };
-        Ok(Template {
+    fn synthetic_template(&self, body: Body, analysis: Rc<Analysis>, span: Span) -> Template {
+        let tree = Tree::Whole { body, analysis, _memory: TreeReservation::new(0) };
+        Template {
             name: JsString::empty(),
             length: 0,
             kind: FunctionKind::Method,
@@ -131,7 +136,7 @@ impl Compiler<'_> {
             tree: RefCell::new(Some(tree)),
             code: OnceCell::new(),
             has_fields: false,
-        })
+        }
     }
 
     /// Define los métodos y evalúa las claves de los campos, en el orden en que están escritos.
@@ -232,8 +237,12 @@ impl Compiler<'_> {
             Field::Value(_, Some(function)) | Field::Block(function) => needs_home(function),
             _ => false,
         });
-        let template = self.synthetic_template(Body::Fields(steps.into()), class.span)?;
-        let index = self.add_function(Template { name: JsString::new(name), ..template });
+        let template = self.synthetic_template(Body::Fields(steps.into()), self.analysis.clone(), class.span);
+        let template = Template { name: JsString::new(name), ..template };
+        // Sus trozos no se pueden volver a sacar del texto por separado, así que no se espera a que se llame: el árbol no se soltaría hasta entonces, y el
+        // bytecode ocupa menos.
+        compile_function(self.env, &template)?;
+        let index = self.add_function(template);
         let func = self.alloc()?;
         self.emit(Op::MakeFunction { dst: func, index });
         if uses_home {

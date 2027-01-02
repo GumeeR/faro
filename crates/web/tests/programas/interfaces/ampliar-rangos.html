@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<div id=d><p id=p>Uno dos, tres. Cuatro <b id=b>cin</b>co seis.</p><p id=q>Otro párrafo.</p></div>
+<script>
+const punto = (n, o) => (n.id || (n.nodeType === 3 ? JSON.stringify(n.data.slice(0, 6)) : n.nodeName)) + ':' + o;
+const rango = (r) => punto(r.startContainer, r.startOffset) + ' ' + punto(r.endContainer, r.endOffset) + ' ' + JSON.stringify(r.toString());
+prueba('expand', () => {
+  const t = p.firstChild;
+  log(typeof Range.prototype.expand);
+  for (const unit of ['character', 'word', 'sentence', 'block', 'document', '', 'otra']) for (const [a, b] of [[5, 5], [0, 0], [2, 9], [7, 7]]) {
+    const r = document.createRange(); r.setStart(t, a); r.setEnd(t, b);
+    let out; try { out = String(r.expand(unit)); } catch (e) { out = e.name; }
+    log(unit, a, b, out, rango(r));
+  }
+});
+prueba('expand entre elementos', () => {
+  const r = document.createRange(); r.setStart(b.firstChild, 1); r.collapse(true);
+  r.expand('word'); log(rango(r));
+  r.setStart(q.firstChild, 2); r.collapse(true); r.expand('block'); log(rango(r));
+});
+</script>

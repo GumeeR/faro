@@ -8,6 +8,10 @@ use super::*;
 impl Browser {
     pub(super) fn obey(&mut self, window: &Window, order: Order) {
         let edit = |edit| Command::Edit(edit, None);
+        // Lo que se hace en la barra o al lado de la página necesita que se vean.
+        if matches!(order, Order::Address | Order::Find | Order::Tools) {
+            self.unfill(window);
+        }
         match order {
             Order::NewTab => self.open(window, pages::home(), true, false),
             Order::CloseTab => self.close(window, self.active),
@@ -20,7 +24,7 @@ impl Browser {
                 self.focus(Part::Interface);
                 self.call("faroUI.focusAddress", &[]);
             }
-            Order::Capture => self.capture(),
+            Order::Capture => self.capture(window),
             Order::Undo => self.send(self.focus, edit(Edit::Undo)),
             Order::Redo => self.send(self.focus, edit(Edit::Redo)),
             Order::Cut => self.send(self.focus, edit(Edit::Cut)),
@@ -44,6 +48,8 @@ impl Browser {
                 }
             }
             Order::Tools => self.toggle_tools(window),
+            Order::FullScreen if self.filled.is_some() => self.unfill(window),
+            Order::FullScreen => window.set_full_screen(!window.is_full_screen()),
             Order::Back => self.drive(Command::Go(-1)),
             Order::Forward => self.drive(Command::Go(1)),
             Order::Home => self.drive(Command::Open(pages::home())),
@@ -87,6 +93,15 @@ impl Browser {
         self.show_state();
     }
 
+    /// Bloquea o deja de bloquear los anuncios en este sitio o en todos, y vuelve a pedir la página.
+    fn turn_shield(&mut self, is_everywhere: bool) {
+        let Some(url) = self.tab().map(|tab| tab.state.url.clone()) else { return };
+        let Some(text) = self.shared.turn_shield(&url, is_everywhere) else { return };
+        self.drive(Command::Reload);
+        self.call("faroUI.showNotice", &[Arg::Text(&text)]);
+        self.show_state();
+    }
+
     /// Lo que se ve de la página, con sus vídeos y sin la interfaz.
     pub(super) fn page_picture(&self) -> Option<Image> {
         let tab = self.tab()?;
@@ -100,11 +115,13 @@ impl Browser {
     }
 
     /// Guarda lo que se ve de la página en una imagen.
-    pub(super) fn capture(&mut self) {
+    pub(super) fn capture(&mut self, window: &Window) {
         let Some(image) = self.page_picture() else { return };
-        let Some(path) = pick_save_path("captura.png") else { return };
-        let done = std::fs::write(&path, faro_image::png::encode(&image));
-        self.saved(&path, done);
+        self.outside(window, move |browser| {
+            let Some(path) = pick_save_path("captura.png") else { return };
+            let done = std::fs::write(&path, faro_image::png::encode(&image));
+            browser.saved(&path, done);
+        });
     }
 
     pub(super) fn saved(&self, path: &std::path::Path, done: std::io::Result<()>) {
@@ -167,6 +184,7 @@ impl Browser {
         match order[0] {
             "ready" => {
                 self.is_ready = true;
+                self.call("faroUI.whole", &[Arg::Flag(window.is_full_screen())]);
                 self.call("faroUI.showTools", &[Arg::Flag(self.has_tools)]);
                 self.call("faroUI.dark", &[Arg::Flag(self.taste.is_dark)]);
                 self.show_tabs();
@@ -207,6 +225,7 @@ impl Browser {
             "reload" => self.drive(Command::Reload),
             "stop" => self.drive(Command::Stop),
             "mark" => self.bookmark(),
+            "shield" => self.turn_shield(text == "all"),
             "copy" => self.send(Part::Page, Command::Edit(Edit::Copy, None)),
             "suggest" => {
                 let found = self.shared.profile().suggest(text, 8);
@@ -249,7 +268,7 @@ impl Browser {
             "forget" => self.forget(),
             "history" => self.obey(window, Order::History),
             "find" => self.obey(window, Order::Find),
-            "capture" => self.capture(),
+            "capture" => self.capture(window),
             "bigger" => self.obey(window, Order::Bigger),
             "smaller" => self.obey(window, Order::Smaller),
             "normal" => self.obey(window, Order::NormalSize),

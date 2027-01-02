@@ -207,7 +207,7 @@ fn las_medidas_llevan_puesto_el_zoom() {
     }
     page.parent = outside.clone();
     let tracks = Some(("[a] 30px [15px] 7.5px".to_owned(), "none".to_owned()));
-    let used = UsedValues { tracks, inset: Some(Sides::all(3.0)), ..UsedValues::default() };
+    let used = UsedValues { tracks, inset: Some(Sides::all(Some(3.0))), ..UsedValues::default() };
     let grid = style(&page, "display: grid; zoom: 1.5; grid-template-columns: [a] 20px 5px; position: relative");
     assert_eq!(grid.resolved_value("grid-template-columns", Some(&used)), "[a] 20px [15px] 5px");
     assert_eq!(grid.resolved_value("inset", Some(&used)), "2px");

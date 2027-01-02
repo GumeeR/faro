@@ -21,6 +21,7 @@ faro-crypto = { path = "crates/crypto" }
 faro-tls = { path = "crates/tls" }
 faro-url = { path = "crates/url" }
 faro-http = { path = "crates/http" }
+faro-filter = { path = "crates/filter" }
 faro-font = { path = "crates/font" }
 faro-gfx = { path = "crates/gfx" }
 faro-media = { path = "crates/media" }

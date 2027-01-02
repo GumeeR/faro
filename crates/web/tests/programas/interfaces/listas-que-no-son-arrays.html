@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Las listas del navegador no son arrays</title><script src="../registro.js"></script>
+<body><div id=d>x</div><style>p { color: red } b { top: 0 } @media print, screen { p { top: 0 } }</style><style></style><input type=file id=i multiple><video id=v></video>
+<script>
+const intenta = (f) => { try { return f(); } catch (e) { return e.name; } };
+const lista = (nombre, l, otra) => prueba(nombre, () => {
+  const P = Object.getPrototypeOf(l), C = l.constructor, all = Object.getOwnPropertyDescriptors(P), d = (x) => x && ['get', 'set', 'writable', 'enumerable', 'configurable'].filter((k) => x[k]).join();
+  log(C.name, Array.isArray(l), l instanceof Array, String(l), Object.getPrototypeOf(P) === Object.prototype, l.length, intenta(() => new C()));
+  log(Object.keys(all).sort().map((k) => k + ':' + d(all[k])).join(' '), d(all[Symbol.iterator]), P[Symbol.iterator] === Array.prototype.values, typeof l.map, typeof l.forEach);
+  log(Object.keys(l), Object.getOwnPropertyNames(l), 0 in l, 99 in l, l[99], intenta(() => l.item(99)), intenta(() => l[0] === l.item(0)), intenta(() => l.item()), [...l].length, d(Object.getOwnPropertyDescriptor(l, 0)));
+  log(intenta(() => { 'use strict'; l[0] = 1; return l[0] !== 1; }), intenta(() => { 'use strict'; l[50] = 1; return l[50]; }), intenta(() => { 'use strict'; l.length = 0; return l.length; }), intenta(() => { 'use strict'; return delete l[0]; }), intenta(() => Object.defineProperty(l, 60, { value: 1 })[60]), l.length);
+  log(intenta(() => all.length.get.call({})), intenta(() => P.item.call({}, 0)), intenta(() => P.length), all.length.get.name, P.item?.length);
+  l.mia = 3; log(l.mia, Object.keys(l).join()); delete l.mia; otra?.(l);
+});
+lista('hojas', document.styleSheets, (l) => { log(l === document.styleSheets, l.length, l[0] === l[0]); const s = document.createElement('style'); document.head.append(s); log(l.length); s.remove(); log(l.length); });
+lista('reglas', document.styleSheets[0].cssRules, (l) => { log(l === document.styleSheets[0].cssRules, l[0] === l[0]); const x = l[0]; document.styleSheets[0].insertRule('i {}', 0); log(l.length, l[1] === x); document.styleSheets[0].deleteRule(0); log(l.length, l[0] === x); });
+lista('medios', document.styleSheets[0].cssRules[2].media, (l) => log([...l], l.mediaText));
+lista('rectángulos', d.getClientRects(), (l) => log(l === d.getClientRects(), l[0].constructor.name));
+lista('archivos', i.files, (l) => log(l === i.files));
+const doc = location.ancestorOrigins; lista('textos', doc);
+const p = v.addTextTrack('captions'); p.mode = 'showing'; p.addCue(new VTTCue(0, 1, 'a')); p.addCue(new VTTCue(2, 3, 'b'));
+lista('pistas', p.cues, (l) => log(l === p.cues, l.getCueById('no'), l[0].text));
+</script>

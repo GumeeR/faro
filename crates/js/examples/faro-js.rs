@@ -410,6 +410,7 @@ fn list(path: &str) -> bool {
 }
 
 fn main() -> ExitCode {
+    faro_base::lifespan::connect(faro_window::mark_short_lived);
     let mut args: Vec<String> = std::env::args().collect();
     let (mut lists, mut memory) = (false, None);
     while let Some(option) = args.get(1).filter(|arg| arg.starts_with("--")) {

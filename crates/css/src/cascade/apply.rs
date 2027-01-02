@@ -241,6 +241,7 @@ pub(crate) fn compute_block(
     let touched = cascade.apply(&mut style, &declared);
     style.restyled |= is_control(&style) && takes_over(&cascade.by_author);
     cascade.note_margins(&mut style);
+    style.dependencies = style.dependencies.union(dependencies.get().only(Dependencies::ANCHORS));
     (touched, style)
 }
 

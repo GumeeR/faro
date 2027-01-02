@@ -5,6 +5,7 @@
 //! [`adjust`] retoca las combinaciones que la norma no permite y [`zoom`] agranda lo que haya que agrandar. [`stylist`] lo junta todo.
 
 mod adjust;
+mod anchored;
 mod apply;
 mod collect;
 mod controls;
@@ -17,6 +18,7 @@ mod sharing;
 mod stylist;
 mod zoom;
 
+pub(crate) use anchored::{Turn, answer_node};
 pub(crate) use zoom::Magnified;
 
 pub use highlight::Highlight;

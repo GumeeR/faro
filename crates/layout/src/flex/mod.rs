@@ -6,6 +6,7 @@
 mod lengths;
 
 use faro_base::{Lu, Point, Rect, Sides, Size};
+use faro_css::ComputedStyle;
 use faro_css::values::{
     AlignKeyword, Alignment, AutoOr, BoxAlign, BoxDirection, BoxOrient, BoxPack, BoxSize, Direction, DisplayInside,
     FlexWrap, LengthOrPercentage, NormalOr, SizeKeyword,
@@ -270,7 +271,7 @@ fn gaps(b: &LayoutBox, axes: Axes, frame: &Frame) -> (Lu, Lu) {
 }
 
 /// `align-self` ya resuelto, y si la caja se estira.
-fn alignment(container: &LayoutBox, b: &LayoutBox, axes: Axes, auto_margin: &Sides<bool>) -> (Alignment, bool) {
+fn alignment(container: &LayoutBox, style: &ComputedStyle, axes: Axes, auto_margin: &Sides<bool>) -> (Alignment, bool) {
     let align = if is_old_box(container) {
         Alignment::new(match container.style.box_align() {
             BoxAlign::Stretch => AlignKeyword::Stretch,
@@ -280,9 +281,9 @@ fn alignment(container: &LayoutBox, b: &LayoutBox, axes: Axes, auto_margin: &Sid
             BoxAlign::Baseline => AlignKeyword::Baseline,
         })
     } else {
-        align::self_or_items(*b.style.align_self(), *container.style.align_items())
+        align::self_or_items(*style.align_self(), *container.style.align_items())
     };
-    let size = if axes.is_row { b.style.height() } else { b.style.width() };
+    let size = if axes.is_row { style.height() } else { style.width() };
     let (from, to) = axes.cross_ends(auto_margin);
     let wants = matches!(align.keyword, AlignKeyword::Stretch | AlignKeyword::Normal | AlignKeyword::Auto);
     (align, wants && size.is_auto() && !from && !to)
@@ -317,7 +318,7 @@ fn measure_item(
         auto(style.margin_bottom()),
         auto(style.margin_left()),
     );
-    let (align, stretches) = alignment(&engine.tree[container], &engine.tree[id], axes, &auto_margin);
+    let (align, stretches) = alignment(&engine.tree[container], &engine.tree[id].style, axes, &auto_margin);
     let is_replaced = matches!(engine.tree[id].kind, BoxKind::Replaced(_));
     let ratio = if is_replaced { replaced::ratio(&engine.tree[id], insets) } else { Ratio::of(&style) };
     let sizer = Sizer { id, space: &space, edges: &edges, ratio };
@@ -356,6 +357,7 @@ fn measure_item(
             space = space.with_width(cross + insets.horizontal());
         }
         space.ignores_height = true;
+        space.ignores_ratio = wants_min && ratio.is_some();
         (engine.measure(id, space).size.height - insets.vertical()).non_negative()
     };
     let main_property = if axes.is_row { style.width() } else { style.height() };
@@ -425,7 +427,7 @@ fn measure_item(
         line_cross: Lu::ZERO,
         shared: None,
         baselines: Baselines::default(),
-        is_definite: if wanted.is_some() { !matches!(basis, BoxSize::Keyword(_)) } else { from_ratio.is_some() },
+        is_definite: if wanted.is_some() { !matches!(basis, BoxSize::Keyword(_)) } else { ratio.is_some() },
         stretched: stretched.map(|cross| cross + axes.cross_sum(&insets)),
     }
 }
@@ -666,7 +668,7 @@ fn note_static_positions(
         if !engine.tree[child].is_out_of_flow() {
             continue;
         }
-        let (align, _) = alignment(&engine.tree[frame.id], &engine.tree[child], axes, &Sides::all(false));
+        let (align, _) = alignment(&engine.tree[frame.id], engine.tree.base_style(child), axes, &Sides::all(false));
         let physical = |edge: Edge, reversed: bool| if reversed { opposite(edge) } else { edge };
         // Los repartos valen aquí lo que su alternativa: `space-between` es el principio, y los otros dos, el centro.
         let main = match justify.keyword {

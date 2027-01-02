@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>inicial</title><script src="../registro.js"></script>
+<body><form id=f><input name=a><button name=submit></button><input name=reset><input name=action><input name=method><input name=length><input name=title><input name=addEventListener><input name=toString><input name=onclick><input name=constructor></form>
+<form name=title id=ft></form><img name=cookie id=fc><form name=createElement id=fe></form><form name=mia id=fm></form><form name=onclick id=fo></form><form name=URL id=fu></form>
+<script>
+const que = (v) => v === undefined ? 'nada' : v?.tagName ? v.tagName + '/' + (v.getAttribute('name') ?? '') : typeof v === 'function' ? 'función' : String(v);
+const nombres = ['a', 'submit', 'reset', 'action', 'method', 'length', 'title', 'addEventListener', 'toString', 'onclick', 'constructor'], atributos = () => [...f.attributes].map((a) => a.name + '=' + a.value).join(' ');
+// Cada una se escribe con una función nueva: en Chromium, las que ya se han usado mucho se saltan algún error.
+const nueva = (modo, o, k, v) => { try { new Function('o', 'k', 'v', modo + 'o[k] = v;')(o, k, v); return 'bien'; } catch (e) { return e.message; } };
+prueba('con clave calculada', () => { for (const k of nombres) log(k, nueva('', f, k, 'get'), '|', nueva("'use strict';", f, k, 'post'), '|', que(f[k]), typeof f.onclick); log(atributos()); });
+prueba('con nombre', () => {
+  const r = (g) => { try { g(); return 'bien'; } catch (e) { return e.message; } };
+  f.action = 'x'; f.method = 'post'; f.title = 'uno'; f.a = 1; f.submit = 1; log(atributos(), que(f.action), que(f.title), que(f.a), que(f.submit));
+  log(r(() => { 'use strict'; f.a = 1; }), '|', r(() => { 'use strict'; f.submit = 1; }), '|', r(() => { 'use strict'; f.action = 'z'; }), '|', r(() => { 'use strict'; f.title = 'dos'; }), '|', r(() => { 'use strict'; f.toString = 1; })); log(atributos());
+  for (let i = 0; i < 300; i++) f.title = 'n' + i; log(atributos());
+});
+prueba('lo que hereda de él', () => { for (const k of nombres) { const o = Object.create(f); log(k, nueva("'use strict';", o, k, 1), Object.hasOwn(o, k), que(o[k])); } log(atributos()); });
+prueba('con otro receptor', () => { for (const k of ['a', 'submit', 'length']) { const o = {}; log(k, Reflect.set(f, k, 1, o), JSON.stringify(o)); } });
+prueba('en el documento', () => {
+  for (const k of ['title', 'cookie', 'createElement', 'mia', 'onclick', 'URL', 'otra']) log(k, que(document[k]), nueva('', document, k, k + '=1'), '|', nueva("'use strict';", document, k, k + '=2'), '|', que(document[k]));
+  log(document.querySelector('title').textContent); ft.remove(); log(document.title); document.title = 'otro'; log(document.title, document.querySelector('title').textContent);
+});
+</script>

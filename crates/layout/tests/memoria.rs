@@ -15,7 +15,7 @@ use faro_style::StyleTree;
 use fuentes::Fonts;
 
 const TEXTS: [&str; 6] = ["", " ", "uno dos", "tres-cuatro\ncinco", "שלום a ", "largo largo largo largo largo"];
-const STYLES: [&str; 30] = [
+const STYLES: [&str; 37] = [
     "",
     "font-size:23px",
     "display:inline-block",
@@ -46,6 +46,13 @@ const STYLES: [&str; 30] = [
     "position:fixed;bottom:2px",
     "transform:rotate(20deg)",
     "float:right;width:40%",
+    "text-box:trim-both cap alphabetic",
+    "display:block;text-box:trim-start ex text",
+    "display:block;text-box-trim:trim-end;padding-bottom:1px",
+    "display:grid;grid-template-columns:subgrid;grid-column:span 2",
+    "display:grid;grid-template:subgrid/subgrid;grid-row:span 2;gap:3px;padding:2px",
+    "display:grid;grid-template-rows:subgrid;align-items:baseline;grid-row:1/3",
+    "display:grid;grid-template:auto 20px/1fr auto",
 ];
 
 /// Todo lo que se decide al maquetar, en texto.
@@ -100,8 +107,18 @@ fn aprovechar_el_texto_da_lo_mismo_que_empezar_de_cero() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/azar");
     // La misma memoria para todas: tampoco importa que venga de otra página.
     let (mut memory, mut rng) = (TextMemory::new(), Rng::new(7));
-    for theme in ["bloques", "flotantes", "intrinseco", "lineas", "listas", "mezcla", "posicion", "sentidos", "tablas"]
-    {
+    for theme in [
+        "bloques",
+        "flotantes",
+        "intrinseco",
+        "lineas",
+        "listas",
+        "mezcla",
+        "posicion",
+        "sentidos",
+        "subgrid",
+        "tablas",
+    ] {
         let data = std::fs::read_to_string(dir.join(theme).with_extension("json")).expect("se lee");
         let data = Json::parse(&data).expect("es JSON");
         let prefix = data.get("antes").and_then(Json::as_str).unwrap_or_default();
@@ -267,6 +284,33 @@ fn al_vaciarse_un_bloque_lo_nota_quien_lo_contiene() {
     page.document.detach(page.first(&names::CANVAS));
     page.check(&fonts, &|| "sin el lienzo".to_owned());
     assert_eq!(page.parts, 1, "se ha hecho la página entera");
+}
+
+#[test]
+fn se_recorta_la_linea_que_ahora_es_la_ultima() {
+    let fonts = Fonts::for_tests();
+    let html = "<!DOCTYPE html><style>div{font:20px/40px Cuadros;text-box:trim-both cap alphabetic}p{margin:0}</style>\
+                <div><p>uno</p><section><p>dos</p></section></div><p>detrás</p>";
+    let mut page = Changing::open(html, &fonts);
+    let (first, last) = (page.first(&names::P), page.first(&names::SECTION));
+    let container = page.document.parent(first).expect("está dentro");
+    let height = |page: &Changing| page.tree[page.tree.box_of(container).expect("tiene caja")].rect.height;
+    let whole = height(&page);
+    page.document.detach(last);
+    page.check(&fonts, &|| "sin la última".to_owned());
+    assert_eq!(height(&page), whole - Lu::px(40));
+    page.document.append_child(container, last).expect("cabe");
+    page.check(&fonts, &|| "con ella otra vez".to_owned());
+    page.document.set_attr(container, "style", "text-box-trim:none");
+    page.check(&fonts, &|| "sin recortar".to_owned());
+    assert_eq!(height(&page), Lu::px(80));
+    page.document.set_attr(container, "style", "");
+    page.check(&fonts, &|| "recortando".to_owned());
+    page.document.set_attr(last, "style", "padding-bottom:1px");
+    page.check(&fonts, &|| "con algo entre medias".to_owned());
+    page.document.set_attr(last, "style", "float:left");
+    page.check(&fonts, &|| "con la última fuera".to_owned());
+    assert_eq!(height(&page), whole - Lu::px(40));
 }
 
 #[test]

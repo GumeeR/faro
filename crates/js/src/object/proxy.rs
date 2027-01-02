@@ -4,11 +4,12 @@
 //! no se puede cambiar tampoco puede parecer otra cosa a través del `Proxy`.
 
 use std::cell::RefCell;
+use std::rc::Rc;
 
 use super::{Flags, InternalMethods, NativeData, NewObject, Object, Property, PropertyDescriptor};
 use crate::describe::peek_value;
 use crate::key::PropertyKey;
-use crate::{Context, JsResult, Trace, Tracer, Value};
+use crate::{Context, Forker, JsResult, Trace, Tracer, Value};
 
 /// Destino y manejador, o nada si se ha revocado.
 pub(crate) struct ProxyData(RefCell<Option<(Object, Object)>>);
@@ -22,6 +23,12 @@ impl Trace for ProxyData {
 impl NativeData for ProxyData {
     fn class_name(&self) -> &'static str {
         "Proxy"
+    }
+
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        let parts = self.0.borrow();
+        let parts = parts.as_ref().map(|(target, handler)| (forker.object(target), forker.object(handler)));
+        Some(Rc::new(ProxyData(RefCell::new(parts))))
     }
 }
 

@@ -1,0 +1,206 @@
+nada enlazado 0 length:0wc callee:fwc ; length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+nada enlazado 1 0:awec length:1wc callee:fwc ; 0:Pwec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+nada enlazado 3 0:awec 1:bwec 2:cwec length:3wc callee:fwc ; 0:Pwec 1:Qwec 2:cwec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,c ; 3
+nada capturado 0 length:0wc callee:fwc ; undefined++, ;  ;  ; bien | bien | bien
+nada capturado 1 0:a+wec length:1wc callee:fwc ; a++, ; a++ ; 0 ; bien | bien | bien
+nada capturado 3 0:a+wec 1:bwec 2:cwec length:3wc callee:fwc ; a++,b ; a++ ; 0,1,2 ; bien | bien | bien
+nada estricto 0 length:0wc callee:get ; P ;  ; bien | bien | bien ; 0
+nada estricto 1 0:awec length:1wc callee:get ; P ; a ; bien | bien | bien ; 1
+nada estricto 3 0:awec 1:bwec 2:cwec length:3wc callee:get ; P ; a ; bien | bien | bien ; 3
+nada conValores 0 length:0wc callee:get ; P ;  ; bien | bien | bien ; {"0":"n","9":"n"}
+nada conValores 1 0:awec length:1wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","9":"n"}
+nada conValores 3 0:awec 1:bwec 2:cwec length:3wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","2":"c","9":"n"}
+escribe enlazado 0 0:Awec 2:Cwec length:0wc callee:fwc ; 0:Awec 2:Cwec length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+escribe enlazado 1 0:Awec 2:Cwec length:1wc callee:fwc ; 0:Pwec 2:Cwec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+escribe enlazado 3 0:Awec 1:bwec 2:Cwec length:3wc callee:fwc ; 0:Pwec 1:Qwec 2:Cwec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,C ; 3
+escribe capturado 0 0:Awec 2:Cwec length:0wc callee:fwc ; undefined++, ; A ; 0,2 ; bien | bien | bien
+escribe capturado 1 0:A+wec 2:Cwec length:1wc callee:fwc ; A++, ; A++ ; 0,2 ; bien | bien | bien
+escribe capturado 3 0:A+wec 1:bwec 2:Cwec length:3wc callee:fwc ; A++,b ; A++ ; 0,1,2 ; bien | bien | bien
+escribe estricto 0 0:Awec 2:Cwec length:0wc callee:get ; P ; A ; bien | bien | bien ; 0
+escribe estricto 1 0:Awec 2:Cwec length:1wc callee:get ; P ; A ; bien | bien | bien ; 1
+escribe estricto 3 0:Awec 1:bwec 2:Cwec length:3wc callee:get ; P ; A ; bien | bien | bien ; 3
+escribe conValores 0 0:Awec 2:Cwec length:0wc callee:get ; P ; A ; bien | bien | bien ; {"0":"n","2":"C","9":"n"}
+escribe conValores 1 0:Awec 2:Cwec length:1wc callee:get ; P ; A ; bien | bien | bien ; {"0":"n","2":"C","9":"n"}
+escribe conValores 3 0:Awec 1:bwec 2:Cwec length:3wc callee:get ; P ; A ; bien | bien | bien ; {"0":"n","2":"C","9":"n"}
+crece enlazado 0 3:Dwec 5:Fwec length:0wc callee:fwc ; 3:Dwec 5:Fwec length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+crece enlazado 1 0:awec 3:Dwec 5:Fwec length:1wc callee:fwc ; 0:Pwec 3:Dwec 5:Fwec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+crece enlazado 3 0:awec 1:bwec 2:cwec 3:Dwec 5:Fwec length:3wc callee:fwc ; 0:Pwec 1:Qwec 2:cwec 3:Dwec 5:Fwec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,c ; 3
+crece capturado 0 3:Dwec 5:Fwec length:0wc callee:fwc ; undefined++, ;  ; 3,5 ; bien | bien | bien
+crece capturado 1 0:a+wec 3:Dwec 5:Fwec length:1wc callee:fwc ; a++, ; a++ ; 0,3,5 ; bien | bien | bien
+crece capturado 3 0:a+wec 1:bwec 2:cwec 3:Dwec 5:Fwec length:3wc callee:fwc ; a++,b ; a++ ; 0,1,2,3,5 ; bien | bien | bien
+crece estricto 0 3:Dwec 5:Fwec length:0wc callee:get ; P ;  ; bien | bien | bien ; 0
+crece estricto 1 0:awec 3:Dwec 5:Fwec length:1wc callee:get ; P ; a ; bien | bien | bien ; 1
+crece estricto 3 0:awec 1:bwec 2:cwec 3:Dwec 5:Fwec length:3wc callee:get ; P ; a ; bien | bien | bien ; 3
+crece conValores 0 3:Dwec 5:Fwec length:0wc callee:get ; P ;  ; bien | bien | bien ; {"0":"n","3":"D","5":"F","9":"n"}
+crece conValores 1 0:awec 3:Dwec 5:Fwec length:1wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","3":"D","5":"F","9":"n"}
+crece conValores 3 0:awec 1:bwec 2:cwec 3:Dwec 5:Fwec length:3wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","2":"c","3":"D","5":"F","9":"n"}
+lejos enlazado 0 1:Bwec 1000000:Zwec length:0wc callee:fwc ; 1:Bwec 1000000:Zwec length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+lejos enlazado 1 0:awec 1:Bwec 1000000:Zwec length:1wc callee:fwc ; 0:Pwec 1:Bwec 1000000:Zwec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+lejos enlazado 3 0:awec 1:Bwec 2:cwec 1000000:Zwec length:3wc callee:fwc ; 0:Pwec 1:Qwec 2:cwec 1000000:Zwec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,c ; 3
+lejos capturado 0 1:Bwec 1000000:Zwec length:0wc callee:fwc ; undefined++, ;  ; 1,1000000 ; bien | bien | bien
+lejos capturado 1 0:a+wec 1:Bwec 1000000:Zwec length:1wc callee:fwc ; a++, ; a++ ; 0,1,1000000 ; bien | bien | bien
+lejos capturado 3 0:a+wec 1:Bwec 2:cwec 1000000:Zwec length:3wc callee:fwc ; a++,B ; a++ ; 0,1,2,1000000 ; bien | bien | bien
+lejos estricto 0 1:Bwec 1000000:Zwec length:0wc callee:get ; P ;  ; bien | bien | bien ; 0
+lejos estricto 1 0:awec 1:Bwec 1000000:Zwec length:1wc callee:get ; P ; a ; bien | bien | bien ; 1
+lejos estricto 3 0:awec 1:Bwec 2:cwec 1000000:Zwec length:3wc callee:get ; P ; a ; bien | bien | bien ; 3
+lejos conValores 0 1:Bwec 1000000:Zwec length:0wc callee:get ; P ;  ; bien | bien | bien ; {"0":"n","9":"n","1000000":"Z"}
+lejos conValores 1 0:awec 1:Bwec 1000000:Zwec length:1wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","9":"n","1000000":"Z"}
+lejos conValores 3 0:awec 1:Bwec 2:cwec 1000000:Zwec length:3wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","2":"c","9":"n","1000000":"Z"}
+borra enlazado 0 0:otrawec length:0wc callee:fwc ; 0:otrawec length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+borra enlazado 1 0:otrawec length:1wc callee:fwc ; 0:otrawec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+borra enlazado 3 0:otrawec 1:bwec length:3wc callee:fwc ; 0:otrawec 1:Qwec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,, ; 3
+borra capturado 0 0:otrawec length:0wc callee:fwc ; undefined++, ; otra ; 0 ; bien | bien | bien
+borra capturado 1 0:otrawec length:1wc callee:fwc ; a++, ; otra ; 0 ; bien | bien | bien
+borra capturado 3 0:otrawec 1:bwec length:3wc callee:fwc ; a++,b ; otra ; 0,1 ; bien | bien | bien
+borra estricto 0 0:otrawec length:0wc callee:get ; P ; otra ; bien | bien | bien ; 0
+borra estricto 1 0:otrawec length:1wc callee:get ; P ; otra ; bien | bien | bien ; 1
+borra estricto 3 0:otrawec 1:bwec length:3wc callee:get ; P ; otra ; bien | bien | bien ; 3
+borra conValores 0 0:otrawec length:0wc callee:get ; P ; otra ; bien | bien | bien ; {"0":"n","9":"n"}
+borra conValores 1 0:otrawec length:1wc callee:get ; P ; otra ; bien | bien | bien ; {"0":"n","9":"n"}
+borra conValores 3 0:otrawec 1:bwec length:3wc callee:get ; P ; otra ; bien | bien | bien ; {"0":"n","9":"n"}
+oculta enlazado 0 0:undefined 1:Bwec length:0wc callee:fwc ; 0:undefined 1:Bwec length:0wc callee:fwc ; P ; Q ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ;  ; 0
+oculta enlazado 1 0:ocultowc 1:Bwec length:1wc callee:fwc ; 0:Pwc 1:Bwec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+oculta enlazado 3 0:ocultowc 1:Bwec 2:cwec length:3wc callee:fwc ; 0:Pwc 1:Qwec 2:cwec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,c ; 3
+oculta capturado 0 0:undefined 1:Bwec length:0wc callee:fwc ; undefined++, ;  ; 1 ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien
+oculta capturado 1 0:oculto+wc 1:Bwec length:1wc callee:fwc ; oculto++, ; oculto++ ; 1 ; bien | bien | bien
+oculta capturado 3 0:oculto+wc 1:Bwec 2:cwec length:3wc callee:fwc ; oculto++,B ; oculto++ ; 1,2 ; bien | bien | bien
+oculta estricto 0 0:undefined 1:Bwec length:0wc callee:get ; P ;  ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; 0
+oculta estricto 1 0:ocultowc 1:Bwec length:1wc callee:get ; P ; oculto ; bien | bien | bien ; 1
+oculta estricto 3 0:ocultowc 1:Bwec 2:cwec length:3wc callee:get ; P ; oculto ; bien | bien | bien ; 3
+oculta conValores 0 0:undefined 1:Bwec length:0wc callee:get ; P ;  ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; {"9":"n"}
+oculta conValores 1 0:ocultowc 1:Bwec length:1wc callee:get ; P ; oculto ; bien | bien | bien ; {"9":"n"}
+oculta conValores 3 0:ocultowc 1:Bwec 2:cwec length:3wc callee:get ; P ; oculto ; bien | bien | bien ; {"2":"c","9":"n"}
+acceso enlazado 0 1:get length:0wc callee:fwc ; 1:get length:0wc callee:fwc ; P ; Q ; bien | bien | Cannot delete property '1' of #<Object> ;  ; 0
+acceso enlazado 1 0:awec 1:get length:1wc callee:fwc ; 0:Pwec 1:get length:1wc callee:fwc ; P ; Q ; bien | bien | Cannot delete property '1' of #<Object> ; n ; 1
+acceso enlazado 3 0:awec 1:getec 2:cwec length:3wc callee:fwc ; 0:Pwec 1:getec 2:cwec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,c ; 3
+acceso capturado 0 1:get length:0wc callee:fwc ; undefined++, ;  ;  ; bien | bien | Cannot delete property '1' of #<Object>
+acceso capturado 1 0:a+wec 1:get length:1wc callee:fwc ; a++, ; a++ ; 0 ; bien | bien | Cannot delete property '1' of #<Object>
+acceso capturado 3 0:a+wec 1:getec 2:cwec length:3wc callee:fwc ; a++,b ; a++ ; 0,1,2 ; bien | bien | bien
+acceso estricto 0 1:get length:0wc callee:get ; P ;  ; bien | bien | Cannot delete property '1' of #<Object> ; 0
+acceso estricto 1 0:awec 1:get length:1wc callee:get ; P ; a ; bien | bien | Cannot delete property '1' of #<Object> ; 1
+acceso estricto 3 0:awec 1:getec 2:cwec length:3wc callee:get ; P ; a ; bien | bien | bien ; 3
+acceso conValores 0 1:get length:0wc callee:get ; P ;  ; bien | bien | Cannot delete property '1' of #<Object> ; {"0":"n","9":"n"}
+acceso conValores 1 0:awec 1:get length:1wc callee:get ; P ; a ; bien | bien | Cannot delete property '1' of #<Object> ; {"0":"n","9":"n"}
+acceso conValores 3 0:awec 1:getec 2:cwec length:3wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","2":"c","9":"n"}
+fija enlazado 0 0:F length:0wc callee:fwc ; 0:F length:0wc callee:fwc ; P ; Q ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ;  ; 0
+fija enlazado 1 0:Fec length:1wc callee:fwc ; 0:Fec length:1wc callee:fwc ; P ; Q ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; F ; 1
+fija enlazado 3 0:Fec 1:bwec 2:cwec length:3wc callee:fwc ; 0:Fec 1:Qwec 2:cwec length:3wc callee:fwc ; P ; Q ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; F,,c ; 3
+fija capturado 0 0:F length:0wc callee:fwc ; undefined++, ; F ;  ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien
+fija capturado 1 0:Fec length:1wc callee:fwc ; F++, ; F ; 0 ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien
+fija capturado 3 0:Fec 1:bwec 2:cwec length:3wc callee:fwc ; F++,b ; F ; 0,1,2 ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien
+fija estricto 0 0:F length:0wc callee:get ; P ; F ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; 0
+fija estricto 1 0:Fec length:1wc callee:get ; P ; F ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; 1
+fija estricto 3 0:Fec 1:bwec 2:cwec length:3wc callee:get ; P ; F ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; 3
+fija conValores 0 0:F length:0wc callee:get ; P ; F ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; {"9":"n"}
+fija conValores 1 0:Fec length:1wc callee:get ; P ; F ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; {"0":"F","9":"n"}
+fija conValores 3 0:Fec 1:bwec 2:cwec length:3wc callee:get ; P ; F ; Cannot assign to read only property '0' of object '#<Object>' | bien | bien ; {"0":"F","2":"c","9":"n"}
+fijaLibre enlazado 0 0:Awec 2:F length:0wc callee:fwc ; 0:Awec 2:F length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+fijaLibre enlazado 1 0:Awec 2:F length:1wc callee:fwc ; 0:Pwec 2:F length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+fijaLibre enlazado 3 0:Awec 1:bwec 2:Fec length:3wc callee:fwc ; 0:Pwec 1:Qwec 2:Fec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,F ; 3
+fijaLibre capturado 0 0:Awec 2:F length:0wc callee:fwc ; undefined++, ; A ; 0 ; bien | bien | bien
+fijaLibre capturado 1 0:A+wec 2:F length:1wc callee:fwc ; A++, ; A++ ; 0 ; bien | bien | bien
+fijaLibre capturado 3 0:A+wec 1:bwec 2:Fec length:3wc callee:fwc ; A++,b ; A++ ; 0,1,2 ; bien | bien | bien
+fijaLibre estricto 0 0:Awec 2:F length:0wc callee:get ; P ; A ; bien | bien | bien ; 0
+fijaLibre estricto 1 0:Awec 2:F length:1wc callee:get ; P ; A ; bien | bien | bien ; 1
+fijaLibre estricto 3 0:Awec 1:bwec 2:Fec length:3wc callee:get ; P ; A ; bien | bien | bien ; 3
+fijaLibre conValores 0 0:Awec 2:F length:0wc callee:get ; P ; A ; bien | bien | bien ; {"0":"n","9":"n"}
+fijaLibre conValores 1 0:Awec 2:F length:1wc callee:get ; P ; A ; bien | bien | bien ; {"0":"n","9":"n"}
+fijaLibre conValores 3 0:Awec 1:bwec 2:Fec length:3wc callee:get ; P ; A ; bien | bien | bien ; {"0":"n","2":"F","9":"n"}
+sella enlazado 0 length:0w callee:fw ; length:0w callee:fw ; P ; Q ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ;  ; 0
+sella enlazado 1 0:awe length:1w callee:fw ; 0:Pwe length:1w callee:fw ; P ; Q ; bien | Cannot add property 9, object is not extensible | bien ; n ; 1
+sella enlazado 3 0:awe 1:bwe 2:cwe length:3w callee:fw ; 0:Pwe 1:Qwe 2:cwe length:3w callee:fw ; P ; Q ; bien | Cannot add property 9, object is not extensible | Cannot delete property '1' of #<Object> ; n,Q,c ; 3
+sella capturado 0 length:0w callee:fw ; undefined++, ;  ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien
+sella capturado 1 0:a+we length:1w callee:fw ; a++, ; a++ ; 0 ; bien | Cannot add property 9, object is not extensible | bien
+sella capturado 3 0:a+we 1:bwe 2:cwe length:3w callee:fw ; a++,b ; a++ ; 0,1,2 ; bien | Cannot add property 9, object is not extensible | Cannot delete property '1' of #<Object>
+sella estricto 0 length:0w callee:get ; P ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ; 0
+sella estricto 1 0:awe length:1w callee:get ; P ; a ; bien | Cannot add property 9, object is not extensible | bien ; 1
+sella estricto 3 0:awe 1:bwe 2:cwe length:3w callee:get ; P ; a ; bien | Cannot add property 9, object is not extensible | Cannot delete property '1' of #<Object> ; 3
+sella conValores 0 length:0w callee:get ; P ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ; {}
+sella conValores 1 0:awe length:1w callee:get ; P ; a ; bien | Cannot add property 9, object is not extensible | bien ; {"0":"n"}
+sella conValores 3 0:awe 1:bwe 2:cwe length:3w callee:get ; P ; a ; bien | Cannot add property 9, object is not extensible | Cannot delete property '1' of #<Object> ; {"0":"n","1":"b","2":"c"}
+congela enlazado 0 length:0 callee:f ; length:0 callee:f ; P ; Q ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ;  ; 0
+congela enlazado 1 0:ae length:1 callee:f ; 0:ae length:1 callee:f ; P ; Q ; Cannot assign to read only property '0' of object '#<Object>' | Cannot add property 9, object is not extensible | bien ; a ; 1
+congela enlazado 3 0:ae 1:be 2:ce length:3 callee:f ; 0:ae 1:be 2:ce length:3 callee:f ; P ; Q ; Cannot assign to read only property '0' of object '#<Object>' | Cannot add property 9, object is not extensible | Cannot delete property '1' of #<Object> ; a,b,c ; 3
+congela capturado 0 length:0 callee:f ; undefined++, ;  ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien
+congela capturado 1 0:ae length:1 callee:f ; a++, ; a ; 0 ; Cannot assign to read only property '0' of object '#<Object>' | Cannot add property 9, object is not extensible | bien
+congela capturado 3 0:ae 1:be 2:ce length:3 callee:f ; a++,b ; a ; 0,1,2 ; Cannot assign to read only property '0' of object '#<Object>' | Cannot add property 9, object is not extensible | Cannot delete property '1' of #<Object>
+congela estricto 0 length:0 callee:get ; P ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ; 0
+congela estricto 1 0:ae length:1 callee:get ; P ; a ; Cannot assign to read only property '0' of object '#<Object>' | Cannot add property 9, object is not extensible | bien ; 1
+congela estricto 3 0:ae 1:be 2:ce length:3 callee:get ; P ; a ; Cannot assign to read only property '0' of object '#<Object>' | Cannot add property 9, object is not extensible | Cannot delete property '1' of #<Object> ; 3
+congela conValores 0 length:0 callee:get ; P ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ; {}
+congela conValores 1 0:ae length:1 callee:get ; P ; a ; Cannot assign to read only property '0' of object '#<Object>' | Cannot add property 9, object is not extensible | bien ; {"0":"a"}
+congela conValores 3 0:ae 1:be 2:ce length:3 callee:get ; P ; a ; Cannot assign to read only property '0' of object '#<Object>' | Cannot add property 9, object is not extensible | Cannot delete property '1' of #<Object> ; {"0":"a","1":"b","2":"c"}
+cierra enlazado 0 length:0wc callee:fwc ; length:0wc callee:fwc ; P ; Q ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ;  ; 0
+cierra enlazado 1 0:awec length:1wc callee:fwc ; 0:Pwec length:1wc callee:fwc ; P ; Q ; bien | Cannot add property 9, object is not extensible | bien ; n ; 1
+cierra enlazado 3 0:awec 1:bwec 2:cwec length:3wc callee:fwc ; 0:Pwec 1:Qwec 2:cwec length:3wc callee:fwc ; P ; Q ; bien | Cannot add property 9, object is not extensible | bien ; n,,c ; 3
+cierra capturado 0 length:0wc callee:fwc ; undefined++, ;  ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien
+cierra capturado 1 0:a+wec length:1wc callee:fwc ; a++, ; a++ ; 0 ; bien | Cannot add property 9, object is not extensible | bien
+cierra capturado 3 0:a+wec 1:bwec 2:cwec length:3wc callee:fwc ; a++,b ; a++ ; 0,1,2 ; bien | Cannot add property 9, object is not extensible | bien
+cierra estricto 0 length:0wc callee:get ; P ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ; 0
+cierra estricto 1 0:awec length:1wc callee:get ; P ; a ; bien | Cannot add property 9, object is not extensible | bien ; 1
+cierra estricto 3 0:awec 1:bwec 2:cwec length:3wc callee:get ; P ; a ; bien | Cannot add property 9, object is not extensible | bien ; 3
+cierra conValores 0 length:0wc callee:get ; P ;  ; Cannot add property 0, object is not extensible | Cannot add property 9, object is not extensible | bien ; {}
+cierra conValores 1 0:awec length:1wc callee:get ; P ; a ; bien | Cannot add property 9, object is not extensible | bien ; {"0":"n"}
+cierra conValores 3 0:awec 1:bwec 2:cwec length:3wc callee:get ; P ; a ; bien | Cannot add property 9, object is not extensible | bien ; {"0":"n","2":"c"}
+vacia enlazado 0 0:de nuevowec length:0wc callee:fwc ; 0:de nuevowec length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+vacia enlazado 1 0:de nuevowec length:1wc callee:fwc ; 0:de nuevowec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+vacia enlazado 3 0:de nuevowec length:3wc callee:fwc ; 0:de nuevowec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,, ; 3
+vacia capturado 0 0:de nuevowec length:0wc callee:fwc ; undefined++, ; de nuevo ; 0 ; bien | bien | bien
+vacia capturado 1 0:de nuevowec length:1wc callee:fwc ; a++, ; de nuevo ; 0 ; bien | bien | bien
+vacia capturado 3 0:de nuevowec length:3wc callee:fwc ; a++,b ; de nuevo ; 0 ; bien | bien | bien
+vacia estricto 0 0:de nuevowec length:0wc callee:get ; P ; de nuevo ; bien | bien | bien ; 0
+vacia estricto 1 0:de nuevowec length:1wc callee:get ; P ; de nuevo ; bien | bien | bien ; 1
+vacia estricto 3 0:de nuevowec length:3wc callee:get ; P ; de nuevo ; bien | bien | bien ; 3
+vacia conValores 0 0:de nuevowec length:0wc callee:get ; P ; de nuevo ; bien | bien | bien ; {"0":"n","9":"n"}
+vacia conValores 1 0:de nuevowec length:1wc callee:get ; P ; de nuevo ; bien | bien | bien ; {"0":"n","9":"n"}
+vacia conValores 3 0:de nuevowec length:3wc callee:get ; P ; de nuevo ; bien | bien | bien ; {"0":"n","9":"n"}
+ordena enlazado 0 length:0wc callee:fwc ; length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+ordena enlazado 1 0:awec length:1wc callee:fwc ; 0:Pwec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+ordena enlazado 3 0:cwec 1:bwec 2:awec length:3wc callee:fwc ; 0:Pwec 1:Qwec 2:awec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,a ; 3
+ordena capturado 0 length:0wc callee:fwc ; undefined++, ;  ;  ; bien | bien | bien
+ordena capturado 1 0:a+wec length:1wc callee:fwc ; a++, ; a++ ; 0 ; bien | bien | bien
+ordena capturado 3 0:c+wec 1:bwec 2:awec length:3wc callee:fwc ; c++,b ; c++ ; 0,1,2 ; bien | bien | bien
+ordena estricto 0 length:0wc callee:get ; P ;  ; bien | bien | bien ; 0
+ordena estricto 1 0:awec length:1wc callee:get ; P ; a ; bien | bien | bien ; 1
+ordena estricto 3 0:cwec 1:bwec 2:awec length:3wc callee:get ; P ; c ; bien | bien | bien ; 3
+ordena conValores 0 length:0wc callee:get ; P ;  ; bien | bien | bien ; {"0":"n","9":"n"}
+ordena conValores 1 0:awec length:1wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","9":"n"}
+ordena conValores 3 0:cwec 1:bwec 2:awec length:3wc callee:get ; P ; c ; bien | bien | bien ; {"0":"n","2":"a","9":"n"}
+longitud enlazado 0 length:1wc callee:fwc ; length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+longitud enlazado 1 0:awec length:1wc callee:fwc ; 0:Pwec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+longitud enlazado 3 0:awec 1:bwec 2:cwec length:1wc callee:fwc ; 0:Pwec 1:Qwec 2:cwec length:1wc callee:fwc ; P ; Q ; bien | bien | bien ; n ; 1
+longitud capturado 0 length:1wc callee:fwc ; undefined++, ;  ;  ; bien | bien | bien
+longitud capturado 1 0:a+wec length:1wc callee:fwc ; a++, ; a++ ; 0 ; bien | bien | bien
+longitud capturado 3 0:a+wec 1:bwec 2:cwec length:1wc callee:fwc ; a++,b ; a++ ; 0,1,2 ; bien | bien | bien
+longitud estricto 0 length:1wc callee:get ; P ;  ; bien | bien | bien ; 1
+longitud estricto 1 0:awec length:1wc callee:get ; P ; a ; bien | bien | bien ; 1
+longitud estricto 3 0:awec 1:bwec 2:cwec length:1wc callee:get ; P ; a ; bien | bien | bien ; 1
+longitud conValores 0 length:1wc callee:get ; P ;  ; bien | bien | bien ; {"0":"n","9":"n"}
+longitud conValores 1 0:awec length:1wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","9":"n"}
+longitud conValores 3 0:awec 1:bwec 2:cwec length:1wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","2":"c","9":"n"}
+mete enlazado 0 0:Dwec 1:Ewec length:2wc callee:fwc ; 0:Dwec 1:Ewec length:2wc callee:fwc ; P ; Q ; bien | bien | bien ; n, ; 2
+mete enlazado 1 0:awec 1:Dwec 2:Ewec length:3wc callee:fwc ; 0:Pwec 1:Dwec 2:Ewec length:3wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,E ; 3
+mete enlazado 3 0:awec 1:bwec 2:cwec 3:Dwec 4:Ewec length:5wc callee:fwc ; 0:Pwec 1:Qwec 2:cwec 3:Dwec 4:Ewec length:5wc callee:fwc ; P ; Q ; bien | bien | bien ; n,,c,D,E ; 5
+mete capturado 0 0:Dwec 1:Ewec length:2wc callee:fwc ; undefined++, ; D ; 0,1 ; bien | bien | bien
+mete capturado 1 0:a+wec 1:Dwec 2:Ewec length:3wc callee:fwc ; a++, ; a++ ; 0,1,2 ; bien | bien | bien
+mete capturado 3 0:a+wec 1:bwec 2:cwec 3:Dwec 4:Ewec length:5wc callee:fwc ; a++,b ; a++ ; 0,1,2,3,4 ; bien | bien | bien
+mete estricto 0 0:Dwec 1:Ewec length:2wc callee:get ; P ; D ; bien | bien | bien ; 2
+mete estricto 1 0:awec 1:Dwec 2:Ewec length:3wc callee:get ; P ; a ; bien | bien | bien ; 3
+mete estricto 3 0:awec 1:bwec 2:cwec 3:Dwec 4:Ewec length:5wc callee:get ; P ; a ; bien | bien | bien ; 5
+mete conValores 0 0:Dwec 1:Ewec length:2wc callee:get ; P ; D ; bien | bien | bien ; {"0":"n","9":"n"}
+mete conValores 1 0:awec 1:Dwec 2:Ewec length:3wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","2":"E","9":"n"}
+mete conValores 3 0:awec 1:bwec 2:cwec 3:Dwec 4:Ewec length:5wc callee:get ; P ; a ; bien | bien | bien ; {"0":"n","2":"c","3":"D","4":"E","9":"n"}
+quita enlazado 0 length:0wc callee:fwc ; length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+quita enlazado 1 length:0wc callee:fwc ; length:0wc callee:fwc ; P ; Q ; bien | bien | bien ;  ; 0
+quita enlazado 3 0:bwec 1:cwec length:2wc callee:fwc ; 0:Pwec 1:Qwec length:2wc callee:fwc ; P ; Q ; bien | bien | bien ; n, ; 2
+quita capturado 0 length:0wc callee:fwc ; undefined++, ;  ;  ; bien | bien | bien
+quita capturado 1 length:0wc callee:fwc ; a++, ;  ;  ; bien | bien | bien
+quita capturado 3 0:b+wec 1:cwec length:2wc callee:fwc ; b++,c ; b++ ; 0,1 ; bien | bien | bien
+quita estricto 0 length:0wc callee:get ; P ;  ; bien | bien | bien ; 0
+quita estricto 1 length:0wc callee:get ; P ;  ; bien | bien | bien ; 0
+quita estricto 3 0:bwec 1:cwec length:2wc callee:get ; P ; b ; bien | bien | bien ; 2
+quita conValores 0 length:0wc callee:get ; P ;  ; bien | bien | bien ; {"0":"n","9":"n"}
+quita conValores 1 length:0wc callee:get ; P ;  ; bien | bien | bien ; {"0":"n","9":"n"}
+quita conValores 3 0:bwec 1:cwec length:2wc callee:get ; P ; b ; bien | bien | bien ; {"0":"n","9":"n"}
+54300 undefined29923undefinedundefinedx23y [object Arguments]
+2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51 [Arguments] { '0': 11, '1': 1, '2': {} }

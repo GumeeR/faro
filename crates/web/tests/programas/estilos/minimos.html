@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lo que dice getComputedStyle de un mínimo automático</title>
+<script src="../registro.js"></script>
+<body>
+<script>
+  for (const display of ['block', 'flex', 'inline-flex', 'grid', 'inline-grid', 'none', 'table']) {
+    for (const ratio of ['auto', '2 / 1']) {
+      const outer = document.createElement('div'), e = document.createElement('div');
+      outer.style.display = display;
+      e.style.aspectRatio = ratio;
+      outer.append(e);
+      document.body.append(outer);
+      const s = getComputedStyle(e);
+      log(display, ratio, s.minWidth, s.minHeight, s.minBlockSize, s.minInlineSize, s.maxHeight);
+      e.style.minHeight = '3px';
+      e.style.minWidth = '10%';
+      log('con medida', s.minWidth, s.minHeight);
+    }
+  }
+  const outer = document.createElement('div');
+  outer.style.display = 'flex';
+  outer.innerHTML = '<div style="display: contents"><i></i></div><b style="position: absolute"></b>';
+  document.body.append(outer);
+  log('a través de contents', getComputedStyle(outer.querySelector('i')).minWidth);
+  log('fuera del flujo', getComputedStyle(outer.querySelector('b')).minWidth);
+  log('antes', getComputedStyle(outer, '::before').minWidth);
+</script>

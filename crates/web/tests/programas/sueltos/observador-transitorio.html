@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const arbol = (opciones, f) => {
+  const a = document.createElement('div'), b = a.appendChild(document.createElement('p')), c = b.appendChild(document.createElement('span'));
+  a.nombre = 'a'; b.nombre = 'b'; c.nombre = 'c';
+  new MutationObserver(f).observe(a, opciones);
+  return c;
+};
+const contar = (rs) => { for (const r of rs) log(r.type, r.target.nombre, r.attributeName, Array.from(r.addedNodes, (n) => n.nombre), Array.from(r.removedNodes, (n) => n.nombre)); };
+
+prueba('lo quitado de un árbol observado sigue observado hasta el aviso', async () => {
+  const c = arbol({ subtree: true, attributes: true, childList: true }, contar);
+  await pausa();
+  const b = c.parentNode;
+  b.remove();
+  c.title = 'en el aire';
+  await pausa();
+  c.title = 'ya fuera';
+  await pausa();
+});
+</script>

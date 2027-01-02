@@ -1,0 +1,322 @@
+## Cajas ancladas a otra: cómo se escribe cada cosa y dónde vale.
+[anchor-name]
+none
+--a
+--a,--b
+--a, --a
+a
+--
+inherit
+auto
+--a --b
+[anchor-scope]
+none
+all
+--a
+--a, --b
+all, --a
+--a none
+[position-anchor]
+auto
+normal
+none
+--a
+implicit
+--a, --b
+match-parent
+[position-area]
+none
+top
+left
+center
+top left
+left top
+top center
+center top
+center center
+span-all
+span-all span-all
+top span-all
+span-all top
+span-all center
+center span-all
+block-start
+block-start inline-start
+inline-start block-start
+block-end span-inline-end
+span-inline-end block-end
+start
+end
+start end
+start start
+end end
+span-start
+span-start end
+span-start span-end
+self-start
+self-start self-end
+span-self-start
+self-block-start
+self-inline-end self-block-start
+x-start
+x-start y-end
+y-end x-start
+span-x-start
+x-self-start
+span-x-self-end y-self-start
+self-x-start
+top top
+top bottom
+left right
+block-start top
+start self-start
+span-top
+span-left
+span-top span-left
+center self-start
+self-start center
+span-all self-start
+bottom span-right
+right span-bottom
+inline-start
+span-inline-start
+inline-start center
+center inline-start
+span-all block-end
+block-end span-all
+self-block-start center
+span-y-start x-end
+x-end
+center x-end
+auto
+span-block-start span-inline-start
+start center
+center start
+top start
+y-self-start x-self-end
+span-self-block-end self-inline-start
+span-self-start span-self-end
+[position-try-order]
+normal
+most-width
+most-height
+most-block-size
+most-inline-size
+auto
+[position-try-fallbacks]
+none
+flip-block
+flip-inline
+flip-start
+flip-x
+flip-y
+flip-block flip-inline
+flip-inline flip-block
+flip-start flip-block flip-inline
+flip-block flip-start
+flip-block flip-block
+--a
+--a flip-block
+flip-block --a
+flip-inline --a flip-block
+--a, flip-block, top
+top
+start
+end
+top left
+left top
+center
+none, flip-block
+top flip-block
+flip-block top
+span-all
+--a --b
+start flip-start
+block-start span-inline-end
+flip-x flip-y
+flip-block flip-x
+none none
+flip-block 1px
+--a, none
+top,
+x-start y-start
+[position-try]
+none
+flip-block
+most-width flip-block
+most-width
+normal flip-block
+normal none
+flip-block most-width
+most-height --a, --b
+top
+most-width none
+normal
+initial
+[position-visibility]
+always
+anchors-visible
+no-overflow
+anchors-valid
+anchors-visible no-overflow
+no-overflow anchors-visible
+anchors-valid anchors-visible no-overflow
+no-overflow anchors-valid
+always anchors-visible
+visible
+[top]
+anchor(top)
+anchor(--a top)
+anchor(top --a)
+anchor(bottom)
+anchor(left)
+anchor(right)
+anchor(50%)
+anchor(150%)
+anchor(-10%)
+anchor(center)
+anchor(start)
+anchor(end)
+anchor(self-start)
+anchor(self-end)
+anchor(inside)
+anchor(outside)
+anchor(--a inside, 10px)
+anchor(top, 10px)
+anchor(top, 10%)
+anchor(top, anchor(bottom))
+anchor(top, anchor-size(width))
+anchor(top, auto)
+anchor(top, 0)
+anchor(top, 1)
+calc(anchor(top) + 10px)
+calc(10px + anchor(top))
+calc(anchor(top)*2)
+calc(2*anchor(top))
+calc(anchor(top) - 1em)
+min(anchor(top), 10px)
+max(0px, anchor(--b bottom, 5px))
+clamp(1px, anchor(top), 3px)
+calc(anchor(top) + anchor(bottom))
+calc(1px - (anchor(top) + 2px))
+anchor(calc(10% + 20%))
+anchor(calc(50%))
+anchor(10px)
+anchor()
+anchor(--a)
+anchor(foo)
+ANCHOR(TOP)
+anchor-size(width)
+anchor-size()
+anchor-size(--a)
+anchor-size(--a width)
+anchor-size(width --a)
+anchor-size(height,10px)
+anchor-size(, 10px)
+anchor-size(10px)
+anchor-size(--a, 10px)
+anchor-size(block)
+anchor-size(inline)
+anchor-size(self-block)
+anchor-size(self-inline)
+anchor-size(self-width)
+anchor(x-start)
+calc(100% - anchor(top))
+calc(anchor(top)/2)
+sign(anchor(top))
+calc(1px*sign(anchor(top) - 10px))
+round(anchor(top), 1px)
+calc(-1*anchor(top))
+calc(anchor(top, 10px) + 1px)
+calc(anchor(--a top, calc(1px + 2px)) + 1px)
+anchor(top, calc(1px + 2px))
+anchor(top, 1em)
+anchor(--A top)
+anchor(  top  )
+-webkit-calc(anchor(top))
+calc(anchor(top))
+anchor(top,)
+anchor(implicit top)
+[left]
+anchor(top)
+anchor(left)
+anchor(start)
+anchor(inside)
+[inset-inline-start]
+anchor(left)
+anchor(start)
+anchor(top)
+anchor(self-start)
+[inset-block-end]
+anchor(top)
+anchor(start)
+[inset]
+anchor(top)
+anchor(start)
+anchor(top) auto auto anchor(left)
+anchor(inside)
+anchor(50%) 10px
+[width]
+anchor-size()
+anchor-size(width)
+anchor-size(--a width, 10px)
+calc(anchor-size(width) + 10px)
+anchor(top)
+min(100%, anchor-size(height))
+calc-size(anchor-size(width), size)
+calc-size(auto, anchor-size(width) + size)
+[min-height]
+anchor-size()
+anchor-size(inline)
+[max-width]
+anchor-size()
+max(anchor-size(width),10px)
+[flex-basis]
+anchor-size()
+[margin-left]
+anchor-size()
+calc(anchor-size(width)*-1)
+anchor(left)
+anchor-size(width, 3px)
+[margin]
+anchor-size(width)
+anchor-size(width) 1px
+[padding-left]
+anchor-size()
+[margin-inline-start]
+anchor-size()
+[align-self]
+anchor-center
+safe anchor-center
+unsafe anchor-center
+anchor-center safe
+[justify-self]
+anchor-center
+unsafe anchor-center
+[place-self]
+anchor-center
+anchor-center start
+anchor-center anchor-center
+center anchor-center
+[align-items]
+anchor-center
+[justify-items]
+anchor-center
+[place-items]
+anchor-center
+[align-content]
+anchor-center
+[font-size]
+anchor-size()
+[transform]
+translateX(anchor-size(width))
+[border-width]
+anchor-size()
+[gap]
+anchor-size()
+[row-gap]
+anchor-size()
+[scroll-margin-top]
+anchor-size()
+[contain-intrinsic-width]
+anchor-size()

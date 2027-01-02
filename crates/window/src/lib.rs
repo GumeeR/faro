@@ -26,6 +26,7 @@
 //! otros hilos, que avisan con un [`Waker`]. En otros sistemas la crate compila, pero [`run`] devuelve un error.
 
 mod event;
+mod full;
 mod keys;
 mod pane;
 mod scene;
@@ -42,8 +43,8 @@ pub use event::{
 };
 pub use pane::{Draft, Pane, Part, Seen, Shown};
 pub use platform::{
-    Memory, Pulse, Waker, Window, clipboard_text, is_short_of_memory, mark_as_downloaded, pick_files, pick_save_path,
-    put_thread_first, release_memory, run, set_clipboard_text, system_is_dark, system_reduces_motion,
-    system_scrolls_gradually, with_own_memory,
+    Memory, Pulse, Waker, Window, clipboard_text, is_short_of_memory, mark_as_downloaded, mark_short_lived, pick_files,
+    pick_save_path, put_thread_first, release_memory, run, set_clipboard_text, short_lived_sheets, system_is_dark,
+    system_language, system_reduces_motion, system_scrolls_gradually, with_own_memory,
 };
 pub use scene::{Bar, Film, Level, Scene};

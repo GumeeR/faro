@@ -1,6 +1,7 @@
 //! La ventana: reparte lo que hace la persona entre la interfaz y la pestaña que se ve, y junta los dibujos de las dos.
 
 mod compose;
+mod fullscreen;
 pub(crate) mod gestures;
 mod menu;
 mod naps;
@@ -32,6 +33,7 @@ use crate::tab::{
 };
 use crate::text::{FIELD, address, clip};
 use crate::{Arguments, pages};
+use fullscreen::Filled;
 use gestures::{Gestures, Step as Turn};
 use menu::*;
 
@@ -68,6 +70,8 @@ struct Side {
     id: u64,
     line: Line,
     frame: Option<Shown>,
+    /// En el dibujo no hay nada, si se ha mirado.
+    is_clear: Option<bool>,
     /// Los vídeos que se ven por los huecos de la página.
     films: Vec<Floating>,
     caret: Option<Caret>,
@@ -92,6 +96,7 @@ impl Side {
             id,
             line,
             frame: None,
+            is_clear: None,
             films: Vec::new(),
             caret: None,
             part: None,
@@ -110,6 +115,9 @@ impl Side {
         self.line.tell(command);
     }
 }
+
+/// Algo que se hace más tarde.
+type Task = Box<dyn FnOnce(&mut Browser)>;
 
 struct Browser {
     shared: Arc<Shared>,
@@ -130,6 +138,12 @@ struct Browser {
     /// Quién tenía el teclado antes.
     before_modal: Option<Part>,
     has_tools: bool,
+    /// Una página tiene toda la ventana para un elemento suyo.
+    filled: Option<Filled>,
+    /// La tecla Escape está pulsada, y era para salir de ahí.
+    is_escaping: bool,
+    /// Lo que espera a que la ventana deje de ocupar la pantalla.
+    waiting: Vec<Task>,
     focus: Part,
     is_focused: bool,
     /// La ventana no se ve.
@@ -188,6 +202,9 @@ pub(crate) fn run(args: Arguments) -> Result<(), String> {
         is_modal: false,
         before_modal: None,
         has_tools: false,
+        filled: None,
+        is_escaping: false,
+        waiting: Vec::new(),
         focus: Part::Interface,
         is_focused: true,
         is_covered: false,
@@ -227,6 +244,7 @@ impl App for Browser {
     fn event(&mut self, window: &Window, event: Event) {
         match event {
             Event::Resized => self.resize(window),
+            Event::FullScreen(is_full) => self.turned(window, is_full),
             Event::CloseRequested => self.quit(window),
             Event::Focused(is_focused) => {
                 (self.is_focused, self.is_dirty) = (is_focused, true);
@@ -408,6 +426,7 @@ impl Browser {
         let ((width, height), scale) = (window.size(), window.scale() as f32);
         let height = match part {
             Part::Interface => height,
+            Part::Page if self.filled.is_some() => height,
             Part::Page => height - TOP - if self.has_tools { TOOLS } else { 0.0 },
         };
         View {
@@ -415,6 +434,7 @@ impl Browser {
             scale,
             taste: self.taste,
             is_covered: self.is_covered,
+            is_whole: window.is_full_screen(),
         }
     }
 
@@ -490,6 +510,7 @@ impl Browser {
                         self.ask_to_sleep(id, Instant::now());
                     }
                 }
+                Step::Clean => self.send(Part::Page, Command::Clean),
                 Step::Close => {
                     (self.rehearsal, self.notebook) = (None, None);
                     self.quit(window);
@@ -541,6 +562,7 @@ impl Browser {
         if id == self.active || !self.tabs.iter().any(|tab| tab.id == id) {
             return;
         }
+        self.unfill(window);
         // Lo que se estuviera escribiendo en la barra era para la otra.
         self.focus(Part::Page);
         let old = self.active;
@@ -580,6 +602,7 @@ impl Browser {
             return;
         }
         if id == self.active {
+            self.unfill(window);
             let next = self.tabs[at.min(self.tabs.len() - 1)].id;
             self.active = INTERFACE;
             self.activate(window, next);
@@ -607,8 +630,12 @@ impl Browser {
     fn show_state(&mut self) {
         let Some(state) = self.tab().map(|tab| tab.state.clone()) else { return };
         let is_marked = self.shared.profile().is_bookmarked(&state.url);
+        let shield = self.shared.shield(&state.url).filter(|_| !state.is_failed).map_or("null".to_owned(), |shield| {
+            let site = crate::text::quote(&shield.site.unwrap_or_default());
+            format!("{{site:{site},isTrusted:{},isOff:{},count:{}}}", shield.is_trusted, shield.is_off, state.blocked)
+        });
         let code = format!(
-            "{{url:{},host:{},isFailed:{},isLoading:{},back:{},forward:{},marked:{is_marked}}}",
+            "{{url:{},host:{},isFailed:{},isLoading:{},back:{},forward:{},marked:{is_marked},shield:{shield}}}",
             crate::text::quote(&clip(&state.url, MAX_SHOWN)),
             crate::text::quote(&crate::text::shown_host(&state.url)),
             state.is_failed,
@@ -637,7 +664,7 @@ impl Browser {
 
     /// Un punto de la ventana en las coordenadas de una parte.
     fn place(&self, part: Part, x: f64, y: f64) -> Point {
-        point(x, if part == Part::Page { y - TOP } else { y })
+        point(x, if part == Part::Page { y - self.top() } else { y })
     }
 
     fn mouse(&self, part: Part, x: f64, y: f64, what: Mouse, modifiers: faro_window::Modifiers) {
@@ -646,7 +673,7 @@ impl Browser {
 
     /// Qué hay en un punto: la interfaz donde haya dibujado algo y, donde no, la página.
     fn part_at(&self, x: f64, y: f64) -> Part {
-        if self.is_modal || y < TOP {
+        if self.is_modal || y < self.top() {
             return Part::Interface;
         }
         let frame = self.interface.as_ref().and_then(|side| side.frame.as_ref());
@@ -686,7 +713,10 @@ impl Browser {
         self.held = None;
         self.over(x, y, modifiers);
         let part = self.over;
-        let is_title = part == Part::Interface && y < STRIP && (x > self.strip_end || x < BUTTONS) && !self.is_modal;
+        // A pantalla completa los botones los esconde el sistema, y las pestañas empiezan en el borde.
+        let buttons = if window.is_full_screen() { 0.0 } else { BUTTONS };
+        let is_bar = part == Part::Interface && y < STRIP && self.filled.is_none() && !self.is_modal;
+        let is_title = is_bar && (x > self.strip_end || x < buttons);
         if is_title && button == MouseButton::Left {
             if clicks == 2 {
                 window.toggle_zoom()
@@ -720,6 +750,9 @@ impl Browser {
             Key::Dead => "Dead".to_owned(),
             Key::Named(name) => name.to_owned(),
         };
+        if key == "Escape" && self.escape(window, is_down) {
+            return;
+        }
         // ⌃⇥ cambia de pestaña.
         if is_down && key == "Tab" && event.modifiers.control {
             self.turn(window, if event.modifiers.shift { -1 } else { 1 });

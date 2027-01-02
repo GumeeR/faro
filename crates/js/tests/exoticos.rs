@@ -61,6 +61,7 @@ impl NativeData for HtmlCollection {
             delete: None,
             handles: |_| true,
             overrides: false,
+            knows: None,
             enumerable: false,
         };
         Some(&NAMED)
@@ -126,6 +127,7 @@ where
             }),
             handles: |_| true,
             overrides: OVERRIDES,
+            knows: None,
             enumerable: true,
         }
     }

@@ -418,7 +418,7 @@ impl Stylist {
         if is_uncalled && pseudo.is_some_and(|pseudo| !self.styles_pseudo(request, pseudo)) {
             return None;
         }
-        let Some((hits, false)) = self.shared_matching(request, pseudo) else { return plainly() };
+        let Some((hits, in_containers)) = self.shared_matching(request, pseudo) else { return plainly() };
         if is_uncalled && sharing.hits(hits).is_empty() {
             return None;
         }
@@ -426,14 +426,26 @@ impl Stylist {
             None => Wearer::of(request.element),
             Some(pseudo) => Wearer::of_pseudo(pseudo),
         };
-        let (control, on_top, is_wrapped) = wearer.traits();
+        let build = || {
+            let matching = self.shared_blocks(request, sharing, pseudo, hits, in_containers);
+            let style = match pseudo {
+                None => Some(self.finish(request, &matching, parent, container_box, &wearer, None)),
+                Some(pseudo) => self.shown(request, &matching, parent, pseudo),
+            };
+            style.map(finished)
+        };
+        if in_containers {
+            // Depende de lo que mida el contenedor, que no está en la clave.
+            return build();
+        }
+        let (control, [on_top, is_wrapped, is_collapsed]) = wearer.traits();
         let key = StyleKey {
             hits,
             heritage: sharing.heritage(hits, pseudo, [parent, container_box]),
             pseudo: pseudo.cloned(),
-            tag: sharing.signature(request.element).tag,
+            tag: sharing.signature(request.element, request.matcher).tag,
             control,
-            traits: [on_top, is_wrapped, is_figure(request.element)],
+            traits: [on_top, is_wrapped, is_collapsed, is_figure(request.element)],
         };
         let around = [root, body];
         if let Some(known) = sharing.style(&key, around) {
@@ -451,12 +463,7 @@ impl Stylist {
             );
             return known;
         }
-        let matching = self.shared_blocks(request, sharing, pseudo, hits, false);
-        let style = match pseudo {
-            None => Some(self.finish(request, &matching, parent, container_box, &wearer, None)),
-            Some(pseudo) => self.shown(request, &matching, parent, pseudo),
-        };
-        let style = style.map(finished);
+        let style = build();
         let dependencies = style.as_ref().map_or(Dependencies::default(), |style| style.dependencies());
         sharing.keep(key, around, [parent, container_box], style.clone(), dependencies);
         style
@@ -495,7 +502,7 @@ impl Stylist {
                 });
             }
         };
-        let own = sharing.signature(request.element).own;
+        let own = sharing.signature(request.element, request.matcher).own;
         let plain = sharing.found(lineage, own, pseudo).unwrap_or_else(|| {
             let mut hits = Vec::new();
             look(Drawer::Plain, &mut hits);
@@ -540,18 +547,11 @@ impl Stylist {
         pseudo: Option<&'s PseudoElement>,
         containers: &'s dyn Fn(&RuleData) -> bool,
     ) -> Search<'s, E> {
-        Search {
-            element: request.element,
-            pseudo,
-            matcher: request.matcher,
-            filter: request.filter,
-            starting: request.starting,
-            containers,
-        }
+        Search { element: request.element, pseudo, matcher: request.matcher, filter: request.filter, containers }
     }
 
     /// Los bloques que valen para el elemento, o para uno de sus pseudoelementos.
-    fn matching<'r, E: Element>(
+    pub(super) fn matching<'r, E: Element>(
         &'r self,
         request: &StyleRequest<'r, E>,
         pseudo: Option<&PseudoElement>,
@@ -567,8 +567,35 @@ impl Stylist {
             self.container_rules_hold(request, rule)
         };
         let search = self.search(request, pseudo, &containers);
+        let drawers: &[Drawer] = if request.starting { &Drawer::ALL } else { &Drawer::USUAL };
         let mut matched = Vec::with_capacity(32);
-        let mut collect = |source: &Source<'r>| search.collect(source, &Drawer::ALL, |_, block| matched.push(block));
+        let own_tree = self.each_source(request, |source| {
+            search.collect(source, drawers, |_, block| matched.push(block));
+        });
+        matched.extend(attached(request, pseudo, own_tree));
+        Matching { blocks: matched, in_containers: in_containers.get() }
+    }
+
+    /// Verdadero si alguna regla de un `@starting-style` vale para el elemento, o para uno de sus pseudoelementos. Si no, el estilo del que parte es el
+    /// que tiene.
+    pub fn has_starting_style<E: Element>(
+        &self,
+        request: &StyleRequest<'_, E>,
+        pseudo: Option<&PseudoElement>,
+    ) -> bool {
+        let containers = |rule: &RuleData| self.container_rules_hold(request, rule);
+        let search = self.search(request, pseudo, &containers);
+        let mut found = false;
+        self.each_source(request, |source| {
+            if source.rules.has_starting_styles() && !found {
+                search.collect(source, &[Drawer::Starting], |_, _| found = true);
+            }
+        });
+        found
+    }
+
+    /// Da todos los conjuntos de reglas que le pueden tocar al elemento, cada uno con su sitio en la cascada. Devuelve cuál es el árbol en el que está él.
+    fn each_source<'r, E>(&'r self, request: &StyleRequest<'r, E>, mut collect: impl FnMut(&Source<'r>)) -> usize {
         for (rules, origin) in [(Some(&self.user_agent), Origin::UserAgent), (self.user.as_ref(), Origin::User)] {
             if let Some(rules) = rules {
                 collect(&Source { rules, origin, tree: 0, reach: Reach::Inside, host: None });
@@ -592,8 +619,7 @@ impl Stylist {
                 collect(&Source { reach: Reach::Part, ..source });
             }
         }
-        matched.extend(attached(request, pseudo, own_tree));
-        Matching { blocks: matched, in_containers: in_containers.get() }
+        own_tree
     }
 
     fn finish<E: Element>(
@@ -610,6 +636,7 @@ impl Stylist {
         });
         style.dependencies = style.dependencies.union(matching.dependencies());
         adjust(&mut style, container_box, wearer);
+        style.settle_anchors(parent);
         let zoom = outer_zoom(request.element, parent).map_or(1.0, |outer| outer * style.zoom());
         style.magnified_by(zoom, parent, &self.device)
     }
@@ -649,10 +676,19 @@ impl Stylist {
         base: &ComputedStyle,
         keyframe: &Keyframe,
     ) -> (LonghandSet, ComputedStyle) {
+        self.block_style(request, base, &keyframe.declarations)
+    }
+
+    /// Unas declaraciones sueltas encima del estilo de un elemento: las propiedades que tocan y lo que resulta.
+    pub(super) fn block_style<E: Element>(
+        &self,
+        request: &StyleRequest<'_, E>,
+        base: &ComputedStyle,
+        declarations: &DeclarationBlock,
+    ) -> (LonghandSet, ComputedStyle) {
         let parent = request.parent.unwrap_or_else(|| ComputedStyle::initial());
-        let (touched, style) = self.with_surroundings(request, parent, None, |around| {
-            compute_block(&keyframe.declarations, base.natural(), around)
-        });
+        let (touched, style) =
+            self.with_surroundings(request, parent, None, |around| compute_block(declarations, base.natural(), around));
         (touched, style.magnified_like(base, &self.device))
     }
 

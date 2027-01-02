@@ -27,15 +27,15 @@ use std::sync::Arc;
 use faro_base::{Lu, Size};
 use faro_css::ComputedStyle;
 use faro_css::values::{
-    AlignKeyword, BoxOrient, Content, ContentItem, ContentQuote, ContentVisibility, Direction, Display, DisplayInside,
+    BoxOrient, Content, ContentItem, ContentQuote, ContentVisibility, Direction, Display, DisplayInside,
     DisplayInternal, DisplayOutside, Float, HorizontalSide, Image, ListStylePosition, ListStyleType, NoneOr, Overflow,
     WhiteSpaceCollapse,
 };
 use faro_dom::{Document, NodeId, NodeKind, names};
 use faro_font::FontContext;
 
+use crate::align;
 use crate::block::goes_on;
-use crate::engine::Edge;
 use crate::input::{ContentSource, StyleSource};
 use crate::offsets::TextOffsets;
 use crate::tree::{
@@ -520,13 +520,7 @@ impl Builder<'_> {
             b.overflow = [*s.overflow_x(), *s.overflow_y()];
         }
         if matches!(b.kind, BoxKind::Block) {
-            b.content_edge = match s.align_content().keyword {
-                AlignKeyword::Center => Edge::Center,
-                AlignKeyword::End | AlignKeyword::FlexEnd | AlignKeyword::FlowEnd | AlignKeyword::LastBaseline => {
-                    Edge::End
-                }
-                _ => Edge::Start,
-            };
+            (b.content_edge, b.content_spills) = align::content_edge(*s.align_content());
         }
         b.shrinks = matches!(b.kind, BoxKind::Table(_));
         proto

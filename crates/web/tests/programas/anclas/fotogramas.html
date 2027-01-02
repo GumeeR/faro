@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclas.js"></script>
+<body>
+<script>
+// Lo que cambia de un fotograma a otro: lo que se desplaza y con qué alternativa se queda.
+const dentro = (mas = '', ancla = '') => `<div class="barra" id=c style="height: 150px; width: 250px"><div style="height: 60px"></div><div class=a id=a style="position: relative; left: 50px; top: 0; ${ancla}"></div><div class=alto></div></div><div class=t id=t style="${mas}"></div>`;
+const por = async (nombre, cambia) => { cambia(); const ya = caja(); await fotograma(); log(nombre + ':', ya, '→', caja()); };
+const baja = (id, v) => () => { $(id).scrollTop = v; };
+prueba('sigue a su ancla', async () => {
+  for (const mas of ['position-area: right', 'left: anchor(right); top: anchor(top)', 'position-anchor: none; left: anchor(--a right); top: anchor(--a top)', 'place-self: anchor-center', 'left: anchor(right); top: 5px', 'width: anchor-size(width); left: 3px', 'position-area: right; position: fixed']) {
+    pon(dentro(mas)); await fotograma();
+    await por(mas, baja('c', 20)); await por('  más', baja('c', 45)); await por('  vuelve', baja('c', 0));
+  }
+});
+prueba('con la página', async () => {
+  const largo = document.createElement('div'); largo.style.height = '3000px'; document.body.append(largo);
+  for (const [a, t] of [['absolute', 'absolute'], ['absolute', 'fixed'], ['fixed', 'absolute'], ['fixed', 'fixed']]) {
+    pon(`<div class=a style="position: ${a}; left: 200px; top: 300px"></div><div class=t id=t style="position: ${t}; position-area: bottom right"></div>`, 'position: static'); await fotograma();
+    const ve = () => { const r = $('t').getBoundingClientRect(); return redondo(r.x) + ',' + redondo(r.y); };
+    for (const y of [50, 130, 0]) { scrollTo(0, y); const ya = ve(); await fotograma(); log(a, t, y + ':', ya, '→', ve()); }
+  }
+  largo.remove();
+});
+prueba('pegajosas y transformadas', async () => {
+  pon(`<div class="barra" id=c style="height: 150px; width: 250px"><div style="height: 30px"></div><div class=a id=a style="position: sticky; top: 10px; left: 0"></div><div class=alto></div></div><div class=t id=t style="position-area: bottom"></div>`); await fotograma();
+  for (const y of [10, 40, 200, 0]) await por('sticky a ' + y, baja('c', y));
+  pon(`<div class=a id=a></div><div class=t id=t style="position-area: bottom"></div>`); await fotograma();
+  await por('translate', () => { $('a').style.transform = 'translate(30px, 10px)'; });
+  for (const t of ['translate(50px)', 'scale(2)', 'scale(3)', 'translate(30px) scale(2)', 'rotate(45deg)', 'matrix(1, 0, 0, 1, 20, 0)', 'none', 'skewX(10deg)', 'translate(9px)']) await por(t, () => { $('a').style.transform = t; });
+  await por('con otra propiedad', () => { $('a').style.translate = '5px 6px'; });
+  await por('y otra', () => { $('a').style.scale = '3'; }); $('a').style.translate = $('a').style.scale = '';
+  await por('scale', () => { $('a').style.transform = 'scale(2)'; });
+  await por('rotate', () => { $('a').style.transform = 'rotate(90deg)'; });
+  await por('nada', () => { $('a').style.transform = ''; });
+  await por('left', () => { $('a').style.left = '150px'; });
+  await por('crece', () => { $('a').style.height = '50px'; });
+});
+prueba('traerlo a la vista', async () => {
+  const largo = document.createElement('div'); largo.style.height = '3000px'; document.body.append(largo);
+  for (const mas of ['position-area: right', 'left: anchor(right); top: 20px', 'left: 0; top: 2000px', 'position-area: right; position: absolute']) for (const como of ['focus', 'nearest', 'center']) {
+    pon(`<div style="height: 1500px"></div><div class=a style="position: static"></div><div class=t id=t style="position: fixed; ${mas}"><button id=i style="width: 10px; height: 10px; padding: 0; border: 0; display: block"></button></div>`, 'position: static');
+    scrollTo(0, 0); await fotograma();
+    const ve = () => redondo($('t').getBoundingClientRect().y);
+    como === 'focus' ? $('i').focus() : $('i').scrollIntoView({ block: como });
+    const ya = ve(); await fotograma(); log(mas, como + ':', Math.round(scrollY), ya, '→', Math.round(ve()));
+  }
+  scrollTo(0, 0); largo.remove();
+});
+prueba('recuerda la última que valió', async () => {
+  const alto = (v) => () => { $('t').style.height = v + 'px'; };
+  pon(`<div class=a id=a></div><div class=t id=t style="position-area: top; position-try-fallbacks: flip-block"></div>`); await fotograma();
+  await por('cabe arriba', alto(60)); await por('ya no', alto(90)); await por('volvería a caber', alto(60)); await por('en ninguna', alto(150)); await por('otra vez', alto(40));
+  await por('otra lista', () => { $('t').style.positionTryFallbacks = 'flip-block, right'; });
+  await por('no cabe', alto(90)); await por('escondida', () => { $('t').style.display = 'none'; }); alto(50)(); await por('a la vista', () => { $('t').style.display = ''; });
+  await por('no cabe', alto(90)); await por('escondida y a la vista', () => { alto(50)(); $('t').style.display = 'none'; caja(); $('t').style.display = ''; });
+  await por('cambia el orden', () => { $('t').style.positionTryOrder = 'most-height'; });
+  await por('el ancla baja', () => { $('a').style.top = '150px'; }); await por('sube', () => { $('a').style.top = '10px'; });
+});
+prueba('elige al desplazar', async () => {
+  pon(dentro('position-area: top; height: 50px; position-try-fallbacks: flip-block')); await fotograma();
+  for (const y of [5, 15, 30, 5, 0]) await por('a ' + y, baja('c', y));
+});
+prueba('cambian las reglas', async () => {
+  const hoja = document.createElement('style'); hoja.textContent = '@position-try --x { position-area: right; }'; document.head.append(hoja);
+  pon(`<div class=a id=a></div><div class=t id=t style="position-area: top; height: 90px; position-try-fallbacks: --x"></div>`); await fotograma();
+  log(caja());
+  await por('otra casilla', () => { hoja.sheet.cssRules[0].style.positionArea = 'left'; });
+  await por('no está', () => { hoja.sheet.deleteRule(0); });
+  await por('otra vez', () => { hoja.sheet.insertRule('@position-try --x { position-area: bottom; }', 0); });
+  hoja.remove();
+});
+prueba('ordenadas por sitio', async () => {
+  for (const orden of ['normal', 'most-width', 'most-height', 'most-inline-size', 'most-block-size']) {
+    pon(`<div class=a style="left: 60px; top: 50px"></div><div class=t id=t style="position-area: top; position-try: ${orden} left, right, bottom"></div>`); await fotograma();
+    log(orden + ':', caja(), getComputedStyle($('t')).positionArea);
+  }
+});
+</script>

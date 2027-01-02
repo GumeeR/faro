@@ -120,6 +120,8 @@ pub(crate) struct Animations {
     tracks: HashMap<Place, Track>,
     /// Elementos cuyos valores han dejado de valer.
     touched: Vec<NodeId>,
+    /// Lo que está cambiando de sitio sin desmontarse, hasta que se recalculen los estilos.
+    moved_along: faro_base::hash::HashSet<NodeId>,
     notices: Vec<Notice>,
     /// Lo que otro puede mover se le puede dar.
     pub can_share: bool,
@@ -455,8 +457,31 @@ impl Animations {
         self.tracks.retain(|_, track| !track.is_empty());
     }
 
+    /// Los elementos a los que hay que contarles algo.
+    pub fn noticed(&self) -> impl Iterator<Item = NodeId> + '_ {
+        self.notices.iter().filter_map(|notice| match &notice.kind {
+            NoticeKind::Event { place, .. } => Some(place.0),
+            NoticeKind::Playback { .. } => None,
+        })
+    }
+
+    /// Quita las de los nodos que ya no existen. Nadie puede nombrarlas: quien tiene el objeto de una tiene también su elemento.
+    pub fn forget_freed(&mut self, is_alive: impl Fn(&NodeId) -> bool) {
+        self.all.retain(|_, animation| animation.place.as_ref().is_none_or(|(node, _)| is_alive(node)));
+        self.tracks.retain(|(node, _), _| is_alive(node));
+        self.carried.retain(|(node, _), _| is_alive(node));
+        self.touched.retain(is_alive);
+    }
+
+    /// Estos nodos cambian de sitio con `moveBefore`: aunque se les vuelva a calcular el estilo desde cero, sus animaciones siguen.
+    pub fn move_along(&mut self, nodes: impl Iterator<Item = NodeId>) {
+        self.moved_along.extend(nodes);
+    }
+
     /// Cancela lo que han puesto las reglas en lo que ya no se dibuja.
     pub fn sweep(&mut self, is_drawn: impl Fn(&Place) -> bool) {
+        // Se llama tras recalcular los estilos: lo que cambiaba de sitio ya está en el suyo.
+        self.moved_along.clear();
         let is_from_rules = |track: &Track| !track.rules.is_empty() || !track.moving.is_empty();
         let gone = self.tracks.iter().filter(|(place, track)| is_from_rules(track) && !is_drawn(place));
         for place in gone.map(|(place, _)| place.clone()).collect::<Vec<_>>() {

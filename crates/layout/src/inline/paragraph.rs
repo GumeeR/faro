@@ -4,7 +4,7 @@
 
 use faro_base::hash::{HashMap, HashSet};
 use std::cell::OnceCell;
-use std::hash::{BuildHasher, RandomState};
+use std::hash::{BuildHasher, Hash, Hasher, RandomState};
 use std::mem::Discriminant;
 use std::ops::{Deref, Range};
 use std::rc::Rc;
@@ -53,6 +53,20 @@ pub(super) struct InlineStyle {
 }
 
 impl InlineStyle {
+    /// El de un campo de una línea: no se parte ni pierde ningún espacio, diga lo que diga su `white-space`.
+    fn in_field(fonts: &FontContext, computed: Arc<ComputedStyle>) -> InlineStyle {
+        InlineStyle {
+            text: TextStyle::of_field(fonts, &computed),
+            spaces: LineEndSpaces::Stay,
+            wraps: false,
+            breaks_words: false,
+            breaks_words_in_min: false,
+            hyphen: OnceCell::new(),
+            ellipsis: OnceCell::new(),
+            computed,
+        }
+    }
+
     fn new(fonts: &FontContext, computed: Arc<ComputedStyle>) -> InlineStyle {
         let s = &*computed;
         let wraps = *s.text_wrap_mode() == TextWrapMode::Wrap;
@@ -217,7 +231,7 @@ pub struct TextMemory {
     seed: RandomState,
 }
 
-/// Los párrafos por el resumen de su texto.
+/// Los párrafos por el resumen de su texto y de sus estilos.
 type Known = HashMap<u64, Vec<Rc<Composed>>>;
 
 impl TextMemory {
@@ -248,7 +262,7 @@ impl TextMemory {
 
     /// Un párrafo compuesto con lo mismo que este, si lo hay.
     fn compose(&mut self, fonts: &FontContext, raw: Raw) -> Rc<Composed> {
-        let key = self.seed.hash_one(raw.text.as_str());
+        let key = self.summary(&raw);
         let now = self.now.entry(key).or_default();
         if let Some(known) = now.iter().find(|known| known.is_from(&raw)) {
             return known.clone();
@@ -259,6 +273,15 @@ impl TextMemory {
         self.fresh += 1;
         composed
     }
+
+    /// El resumen de lo que casi siempre distingue a un párrafo de otro. Solo con el texto, cada vez que una web cambia el estilo de una caja habría otro más en
+    /// la misma lista, y se repasarían todos.
+    fn summary(&self, raw: &Raw) -> u64 {
+        let mut hasher = self.seed.build_hasher();
+        raw.text.hash(&mut hasher);
+        raw.styles.iter().for_each(|style| Arc::as_ptr(style).hash(&mut hasher));
+        hasher.finish()
+    }
 }
 
 /// Un párrafo por componer. Con las fuentes que haya, es todo lo que hace falta.
@@ -268,6 +291,8 @@ struct Raw {
     /// El primero es el del bloque.
     styles: Vec<Arc<ComputedStyle>>,
     allowed: Vec<usize>,
+    /// Es el de un campo de una línea.
+    is_field: bool,
 }
 
 /// Un párrafo ya compuesto, sin decir de qué cajas es.
@@ -285,6 +310,8 @@ pub(crate) struct Composed {
     /// De lo que salió: cómo eran los elementos antes de dividirlos, y dónde se podía cortar de todas formas.
     marks: Vec<Mark>,
     allowed: Vec<usize>,
+    /// Es el de un campo de una línea.
+    pub(super) is_field: bool,
 }
 
 impl Paragraph {
@@ -293,17 +320,18 @@ impl Paragraph {
         let style = collector.style(&tree[id].style);
         collector.children(id, style);
         let Collector { text, items, ids, styles, allowed, .. } = collector;
-        let composed = memory.compose(fonts, Raw { text, items, styles, allowed });
+        let composed = memory.compose(fonts, Raw { text, items, styles, allowed, is_field: tree[id].field.is_some() });
         Paragraph { composed, ids: ids.into() }
     }
 }
 
 impl Composed {
     fn new(fonts: &FontContext, raw: Raw) -> Composed {
-        let Raw { text, items, styles, allowed } = raw;
+        let Raw { text, items, styles, allowed, is_field } = raw;
         let marks = items.iter().map(Mark::of).collect();
         let root = styles[0].clone();
-        let styles: Vec<InlineStyle> = styles.into_iter().map(|style| InlineStyle::new(fonts, style)).collect();
+        let style = if is_field { InlineStyle::in_field } else { InlineStyle::new };
+        let styles: Vec<InlineStyle> = styles.into_iter().map(|computed| style(fonts, computed)).collect();
         let rtl = *root.direction() == Direction::Rtl;
         let base = if *root.unicode_bidi() == UnicodeBidi::Plaintext {
             BaseDirection::Auto
@@ -337,13 +365,14 @@ impl Composed {
             }
         }
         let breaks = opportunities(&text, &out, &styles, &allowed);
-        Composed { marks, allowed, text, items: out, styles, breaks, is_bidi, bases }
+        Composed { marks, allowed, is_field, text, items: out, styles, breaks, is_bidi, bases }
     }
 
     /// Salió de lo mismo. Los estilos se distinguen por su dirección, que mientras los tenga este párrafo no puede ser la de otros.
     fn is_from(&self, raw: &Raw) -> bool {
         self.text == raw.text
             && self.allowed == raw.allowed
+            && self.is_field == raw.is_field
             && self.styles.iter().map(|style| Arc::as_ptr(&style.computed)).eq(raw.styles.iter().map(Arc::as_ptr))
             && raw.items.iter().map(Mark::of).eq(self.marks.iter().cloned())
     }
@@ -723,8 +752,41 @@ pub(super) mod tests {
             bases: vec![(u32::MAX, 0)],
             marks: Vec::new(),
             allowed: Vec::new(),
+            is_field: false,
         };
         (Paragraph { composed: Rc::new(composed), ids }, sizes)
+    }
+
+    #[test]
+    fn cada_parrafo_se_encuentra_a_la_primera() {
+        let fonts = FontContext::system();
+        let mut memory = TextMemory::new();
+        memory.start(&fonts);
+        let styles: Vec<_> = (0..200).map(|_| Arc::new(ComputedStyle::initial().clone())).collect();
+        let compose = |memory: &mut TextMemory, text: &str, style: &Arc<ComputedStyle>| {
+            memory.compose(
+                &fonts,
+                Raw {
+                    text: text.to_owned(),
+                    items: Vec::new(),
+                    styles: vec![style.clone()],
+                    allowed: Vec::new(),
+                    is_field: false,
+                },
+            )
+        };
+        let all = |memory: &mut TextMemory| -> Vec<_> {
+            let texts = ["", "a", "\u{fffc}"];
+            styles.iter().flat_map(|style| texts.map(|text| compose(memory, text, style))).collect()
+        };
+        let first = all(&mut memory);
+        for _ in 0..2 {
+            let again = all(&mut memory);
+            assert!(first.iter().zip(&again).all(|(a, b)| Rc::ptr_eq(a, b)));
+            assert!(memory.now.len() == 600 && memory.now.values().all(|same| same.len() == 1));
+            // Al maquetarlo todo otra vez se recupera lo de antes.
+            memory.start(&fonts);
+        }
     }
 
     #[test]

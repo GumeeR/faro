@@ -8,14 +8,17 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use faro_css::ElementState;
-use faro_dom::{Document, NodeId, NodeKind};
+use faro_dom::{Document, NodeId, NodeKind, names};
+use faro_html::Parser;
 use faro_js::{
     ConsoleLevel, Context, ErrorLocation, Host, JsResult, ModuleRequest, Object, Reservation, Script, Trace, Tracer,
-    Value,
+    Value, WeakObject,
 };
 
 use faro_url::Url;
 
+use super::loose::{Grove, Hoard, Lists};
+use super::named::{self, FormNames};
 use super::natives::OwnDesk;
 use super::script::Loader;
 use super::scrolls::{Hand, Scrolls};
@@ -24,6 +27,7 @@ use crate::core::Core;
 use crate::embedder::Embedder;
 use crate::frames::{Place, Pulse, Shift};
 use crate::input::Popup;
+use crate::languages::Languages;
 use crate::live::Live;
 use crate::network::{Arrival, Order, Purpose};
 use crate::workers::WorkerNews;
@@ -124,8 +128,21 @@ pub(super) enum Waiting {
 
 type Task = Box<dyn FnOnce(&mut Context) -> JsResult<()>>;
 
+/// Qué es cada uno de los objetos que deja apuntados la preparación de un mundo.
+#[derive(Clone)]
+pub(crate) enum Noted {
+    Prototype(String),
+    Hook(String),
+    /// El del propio documento.
+    Document,
+}
+
+pub(crate) type Setup = Vec<(Noted, Object)>;
+
 /// El estado de un documento con guiones. Va en su mundo de JavaScript, y se va con él.
 pub(crate) struct World {
+    /// El número de su mundo.
+    pub(super) realm: u32,
     /// En qué marco está y qué puede hacer.
     pub place: Place,
     /// Cuánto JavaScript hay en marcha en su montón, que puede tener más documentos.
@@ -134,11 +151,26 @@ pub(crate) struct World {
     pub(super) is_silent: Cell<bool>,
     /// Está atendiendo su `unload`.
     pub(super) is_leaving: Cell<bool>,
+    /// El nodo del documento, que no cambia. Está aparte para poder preguntarlo con `core` en uso.
+    root: NodeId,
     pub core: RefCell<Core>,
     pub loader: RefCell<Loader>,
-    /// El objeto de cada nodo que ya tiene uno: pedir dos veces el mismo nodo da el mismo objeto. Los guarda mientras dure la página, porque
-    /// JavaScript puede haberles puesto propiedades.
-    objects: RefCell<HashMap<NodeId, Object>>,
+    /// El objeto de cada nodo que ya tiene uno: pedir dos veces el mismo nodo da el mismo objeto. Los guarda mientras viva el nodo, porque JavaScript
+    /// puede haberles puesto propiedades. Ver `loose.rs`.
+    pub(super) objects: RefCell<HashMap<NodeId, Object>>,
+    /// Los formularios de los que se recuerda algo: hay que decirles cuándo pueden haber cambiado sus campos.
+    pub(super) forms: RefCell<Vec<WeakObject>>,
+    /// Los documentos sin ventana en los que la página está escribiendo, con su analizador.
+    pub(super) apart: RefCell<Vec<(NodeId, Parser)>>,
+    /// Los nombres que son una propiedad del objeto del documento.
+    pub(super) shown_names: RefCell<HashSet<Box<str>>>,
+    /// Las listas de los elementos que comparten nombre, desde la ventana y desde el documento.
+    pub(super) named_lists: RefCell<HashMap<String, WeakObject>>,
+    /// Las listas de nodos que no cambian.
+    pub(super) lists: RefCell<Lists>,
+    /// Cómo están repartidos los nodos sueltos, durante una recolección a fondo.
+    pub(super) grove: RefCell<Option<Grove>>,
+    pub(super) hoard: Cell<Hoard>,
     /// El prototipo de cada interfaz.
     prototypes: RefCell<HashMap<String, Object>>,
     /// Las funciones que la parte de JavaScript da a la de Rust.
@@ -156,11 +188,15 @@ pub(crate) struct World {
     /// La hora de la página, desde que se abrió.
     pub now: Cell<Duration>,
     pub focused: Cell<Option<NodeId>>,
+    /// El que ha abierto algo por encima de la página y espera a que la persona elija. Un campo de archivos no suele estar en el documento.
+    pub asking: Cell<Option<NodeId>>,
     pub hovered: Cell<Option<NodeId>>,
     pub active: Cell<Option<NodeId>>,
     pub(super) is_observing: Cell<bool>,
     /// La página ha definido algún elemento.
     pub(super) has_customs: Cell<bool>,
+    /// Lo que se está cambiando de sitio es un `moveBefore`: no se desmonta nada.
+    pub(super) moving: Cell<bool>,
     /// Hay algún árbol de sombra.
     pub(super) has_shadows: Cell<bool>,
     /// Lo que enseñaba cada ranura la última vez que se avisó de que había cambiado.
@@ -168,8 +204,6 @@ pub(crate) struct World {
     /// Los árboles de sombra cuyas ranuras hay que volver a mirar.
     pub(super) slots_due: RefCell<HashSet<NodeId>>,
     pub(super) has_content_loaded: Cell<bool>,
-    /// Los `<script>` creados por otro guion a los que se les ha puesto `async = false`.
-    pub(super) ordered_scripts: RefCell<HashSet<NodeId>>,
     /// Los `MutationObserver` que miran algo.
     pub(super) observers: RefCell<Vec<Object>>,
     /// Los WebSocket y los `EventSource`.
@@ -182,12 +216,20 @@ pub(crate) struct World {
     pub(super) failures: Cell<u32>,
     /// Hay observadores que miran la página en cada fotograma.
     pub(super) watches_frames: Cell<bool>,
+    /// Hay que contar a la página lo que ha entrado o salido de la pantalla completa.
+    pub(super) owes_screen_news: Cell<bool>,
+    /// Alguno ha mirado algo de otro documento.
+    pub(super) watches_others: Cell<bool>,
+    /// La página ha dicho que se va a ir sola.
+    pub(super) refresh: RefCell<Option<super::refresh::Refresh>>,
     /// Por qué movimiento iba la página la última vez que miraron. Sin ninguno, hay uno nuevo que aún no ha mirado.
     pub(super) seen_moves: Cell<Option<u64>>,
+    /// Y qué recolocación. Ninguna si acaban de empezar a mirar algo.
+    pub(super) seen_layouts: Cell<Option<u64>>,
     /// Los temporizadores anulados mientras se llama a los que tocan.
     pub(super) cleared: RefCell<HashSet<u32>>,
     /// Lo que se desplaza, para contarlo en el próximo fotograma.
-    scrolls: RefCell<Scrolls>,
+    pub(super) scrolls: RefCell<Scrolls>,
     /// Las imágenes que aún no han contado cómo han acabado.
     pub(super) images: RefCell<Vec<NodeId>>,
     /// Lo que tiene, o ha tenido, alguna función para la rueda.
@@ -215,9 +257,7 @@ impl Trace for World {
                 map.values().for_each(|object| object.trace(tracer));
             }
         }
-        if let Ok(objects) = self.objects.try_borrow() {
-            objects.values().for_each(|object| object.trace(tracer));
-        }
+        self.trace_nodes(tracer);
         if let Ok(timers) = self.timers.try_borrow() {
             for timer in timers.values() {
                 timer.callback.trace(tracer);
@@ -227,9 +267,6 @@ impl Trace for World {
         if let Ok(callbacks) = self.frame_callbacks.try_borrow() {
             callbacks.values().for_each(|object| object.trace(tracer));
         }
-        if let Ok(observers) = self.observers.try_borrow() {
-            observers.iter().for_each(|object| object.trace(tracer));
-        }
         if let Ok(waiting) = self.waiting.try_borrow() {
             for waiting in waiting.values() {
                 if let Waiting::Call(object) = waiting {
@@ -238,20 +275,34 @@ impl Trace for World {
             }
         }
     }
+
+    fn purge(&self) {
+        self.purge_nodes();
+    }
 }
 
 impl World {
-    pub fn new(core: Core, loader: Loader, pulse: Rc<Pulse>, place: Place) -> World {
+    pub fn new(realm: u32, mut core: Core, loader: Loader, pulse: Rc<Pulse>, place: Place) -> World {
+        core.document.watch_shown();
         let wake = place.tree.options.borrow().wake.clone();
         World {
+            realm,
             live: Live::new(wake),
             place,
             pulse,
             is_silent: Cell::new(false),
             is_leaving: Cell::new(false),
+            root: core.document.root(),
             core: RefCell::new(core),
             loader: RefCell::new(loader),
             objects: RefCell::default(),
+            forms: RefCell::default(),
+            apart: RefCell::default(),
+            shown_names: RefCell::default(),
+            named_lists: RefCell::default(),
+            lists: RefCell::default(),
+            grove: RefCell::default(),
+            hoard: Cell::default(),
             prototypes: RefCell::default(),
             hooks: RefCell::default(),
             timers: RefCell::default(),
@@ -264,20 +315,25 @@ impl World {
             observers: RefCell::default(),
             now: Cell::new(Duration::ZERO),
             focused: Cell::new(None),
+            asking: Cell::new(None),
             hovered: Cell::new(None),
             active: Cell::new(None),
             is_observing: Cell::new(false),
             has_customs: Cell::new(false),
+            moving: Cell::new(false),
             has_shadows: Cell::new(false),
             slots: RefCell::default(),
             slots_due: RefCell::default(),
             has_content_loaded: Cell::new(false),
-            ordered_scripts: RefCell::default(),
             sums: RefCell::default(),
             desk: RefCell::default(),
             failures: Cell::new(0),
             watches_frames: Cell::new(false),
+            owes_screen_news: Cell::new(false),
+            watches_others: Cell::new(false),
+            refresh: RefCell::default(),
             seen_moves: Cell::new(None),
+            seen_layouts: Cell::new(None),
             cleared: RefCell::default(),
             scrolls: RefCell::default(),
             images: RefCell::default(),
@@ -287,10 +343,6 @@ impl World {
             collected: Cell::default(),
             is_hidden: Cell::new(false),
         }
-    }
-
-    pub(super) fn is_ordered_script(&self, node: NodeId) -> bool {
-        self.ordered_scripts.borrow().contains(&node)
     }
 
     /// Lee algo del documento.
@@ -328,6 +380,8 @@ impl World {
 
     /// Pide abrir algo por encima de la página.
     pub fn open_popup(&self, popup: Popup) {
+        let is_over = matches!(&popup, Popup::Suggestions { suggestions, .. } if suggestions.is_empty());
+        self.asking.set((!is_over).then(|| popup.node()));
         *self.place.tree.popup.borrow_mut() = Some((self.place.frame.id, popup));
     }
 
@@ -418,7 +472,7 @@ impl World {
     }
 
     pub fn root(&self) -> NodeId {
-        self.read(Document::root)
+        self.root
     }
 
     // ------------------------------------------------------------------ clases y objetos
@@ -431,21 +485,66 @@ impl World {
         self.prototypes.borrow().get(name).cloned()
     }
 
+    /// De qué clase es el objeto del documento.
+    pub fn document_interface(document: &Document) -> &'static str {
+        interface(document, document.root())
+    }
+
+    /// Lo que deja apuntado la preparación.
+    pub fn setup(&self) -> Setup {
+        let (prototypes, hooks, objects) = (self.prototypes.borrow(), self.hooks.borrow(), self.objects.borrow());
+        debug_assert!(objects.len() <= 1, "nadie ha usado más nodos que el documento");
+        let prototypes = prototypes.iter().map(|(name, object)| (Noted::Prototype(name.clone()), object.clone()));
+        let hooks = hooks.iter().map(|(name, object)| (Noted::Hook(name.clone()), object.clone()));
+        let document = objects.get(&self.root()).map(|object| (Noted::Document, object.clone()));
+        prototypes.chain(hooks).chain(document).collect()
+    }
+
+    /// Apunta lo mismo en el estado de un mundo que es copia de ese.
+    pub fn adopt_setup(&self, setup: Setup) {
+        for (noted, object) in setup {
+            match noted {
+                Noted::Prototype(name) => self.register(&name, object),
+                Noted::Hook(name) => self.set_hook(&name, object),
+                Noted::Document => {
+                    // El número puede ser otro.
+                    if let Some(target) = object.data::<Target>() {
+                        target.kind.set(Kind::Node(self.root()));
+                    }
+                    self.adopt_object(self.root(), object);
+                }
+            }
+        }
+    }
+
     /// El objeto de un nodo: el que ya tuviera, o uno nuevo de su clase.
     pub fn object(&self, ctx: &mut Context, node: NodeId) -> Object {
         if let Some(object) = self.objects.borrow().get(&node) {
             return object.clone();
         }
+        debug_assert!(self.read(|d| d.is_alive(node)), "alguien ha guardado el número de un nodo y no el nodo");
         let interface = self.read(|d| interface(d, node));
         let proto = self.prototype(interface).or_else(|| self.prototype(fallback(interface)));
         let proto = proto.or_else(|| self.prototype("Node")).expect("las clases se definen al empezar");
-        let object = ctx.new_object_with(&proto, Target::new(Kind::Node(node)));
-        self.objects.borrow_mut().insert(node, object.clone());
+        let object = ctx.new_object_with(&proto, self.target(ctx, node));
+        self.adopt_object(node, object.clone());
         object
+    }
+
+    /// Lo que lleva dentro el objeto de un nodo.
+    pub(super) fn target(&self, ctx: &Context, node: NodeId) -> Target {
+        if self.read(|d| d.is_html(node, &names::FORM)) {
+            Target::form(node, FormNames::new(&world(ctx)))
+        } else {
+            Target::new(Kind::Node(node))
+        }
     }
 
     /// Dice cuál es el objeto de un nodo que acaba de crear un constructor.
     pub fn adopt_object(&self, node: NodeId, object: Object) {
+        if node == self.root() {
+            named::prepare_document(&object);
+        }
         self.objects.borrow_mut().insert(node, object);
     }
 
@@ -471,15 +570,9 @@ impl World {
         if !is_due && self.core.borrow().document.len() < count + count / 2 + 1000 {
             return;
         }
-        let objects = self.objects.borrow();
-        let loader = self.loader.borrow();
-        let used = loader.retained();
-        let kept = [self.focused.get(), self.hovered.get(), self.active.get()];
-        self.core
-            .borrow_mut()
-            .document
-            .collect_garbage(|n| objects.contains_key(&n) || used.contains(&n) || kept.contains(&Some(n)));
-        self.core.borrow_mut().forget_players();
+        self.free_nodes();
+        self.count_loose();
+        self.core.borrow_mut().forget_images();
         self.collected.set((now, self.core.borrow().document.len()));
     }
 
@@ -487,6 +580,11 @@ impl World {
 
     pub fn set_hook(&self, name: &str, function: Object) {
         self.hooks.borrow_mut().insert(name.to_owned(), function);
+    }
+
+    /// La función, para quien la necesita a ella.
+    pub(super) fn hook_function(&self, name: &str) -> Option<Object> {
+        self.hooks.borrow().get(name).cloned()
     }
 
     /// En el documento se está oyendo algo.
@@ -680,6 +778,7 @@ impl World {
     /// Alguien quiere que se le llame antes de dibujar.
     fn wants_frame(&self) -> bool {
         !self.frame_callbacks.borrow().is_empty()
+            || self.owes_screen_news.get()
             || self.scrolls.borrow().is_due()
             || self.core.borrow().owes_shifts()
             || self.observers_are_behind()
@@ -690,12 +789,20 @@ impl World {
         if !self.watches_frames.get() {
             return false;
         }
-        let core = self.core.borrow();
-        self.seen_moves.get() != Some(core.moves()) || core.is_unsettled()
+        self.seen_moves.get() != Some(self.moves()) || self.core.borrow().is_unsettled()
     }
 
-    /// Da un paso en todo lo que se desplaza poco a poco. Devuelve lo que hay que contar: quién y qué.
-    fn step_scrolls(&self, now: Duration) -> Vec<(NodeId, &'static str)> {
+    /// Por qué movimiento va todo lo que decide lo que ven los observadores de este documento: también cuentan los que lo contienen y, si han mirado algo de
+    /// otro, todos.
+    fn moves(&self) -> u64 {
+        let (tree, own) = (&self.place.tree, &self.place.frame);
+        let others = if self.watches_others.get() { tree.all() } else { tree.lineage(own) };
+        let others = others.iter().filter(|frame| !Rc::ptr_eq(frame, own)).filter_map(|f| f.living.borrow().clone());
+        self.core.borrow().moves() + others.map(|other| other.world.core.borrow().moves()).sum::<u64>()
+    }
+
+    /// Da un paso en todo lo que se desplaza poco a poco. Devuelve lo que hay que contar: quién y qué, y quién ha llegado a donde le mandaron.
+    fn step_scrolls(&self, now: Duration) -> (Vec<(NodeId, &'static str)>, Vec<NodeId>) {
         let (mut core, mut scrolls) = (self.core.borrow_mut(), self.scrolls.borrow_mut());
         for node in core.take_shifts() {
             scrolls.pass(node);
@@ -709,13 +816,13 @@ impl World {
             core.is_back(node);
             scrolls.pass(node);
         }
-        arrived.into_iter().for_each(|node| scrolls.settle(node));
+        arrived.iter().for_each(|node| scrolls.settle(*node));
         let every = self.grid().map_or(FRAME, |grid| grid.every);
         for node in core.step_rides(now, every) {
             core.is_back(node);
             scrolls.carry(node);
         }
-        scrolls.take(now, |node| core.is_riding(node))
+        (scrolls.take(now, |node| core.is_riding(node)), arrived)
     }
 
     /// Lo que va antes de cada fotograma: `scroll`, las animaciones, `requestAnimationFrame` y los observadores de tamaño y de visibilidad.
@@ -723,11 +830,22 @@ impl World {
         let time = self.frame_time();
         let now = time.as_secs_f64() * 1000.0;
         self.core.borrow_mut().begin_frame(now);
-        for (node, kind) in self.step_scrolls(time) {
+        let (news, arrived) = self.step_scrolls(time);
+        let has_scrolled = !news.is_empty();
+        for (node, kind) in news {
             let object = self.object(ctx, node);
             super::event::dispatch_simple(ctx, &object, kind, node == self.root(), false);
         }
+        // Las promesas de lo que se mandó desplazar se cumplen detrás de sus sucesos.
+        if has_scrolled {
+            let arrived: Vec<Value> = arrived.into_iter().map(|node| self.object(ctx, node).into()).collect();
+            let arrived = ctx.new_array(arrived).into();
+            self.run(ctx, |ctx| self.hook(ctx, "glided", &[arrived]));
+        }
         super::animation::run_step(ctx, self, now);
+        if self.owes_screen_news.take() {
+            self.run(ctx, |ctx| self.hook(ctx, "screenNews", &[]));
+        }
         let time = Value::from(now);
         let last = self.last_timer.get();
         // Los que se pidan desde aquí son para el siguiente.
@@ -739,22 +857,41 @@ impl World {
                 self.call(ctx, &callback, &Value::Undefined, std::slice::from_ref(&time));
             }
         }
+        self.settle_shifts();
         {
-            // Al acabar se ve si alguna caja con barra no está donde estaba por lo que se ha recolocado.
             let mut core = self.core.borrow_mut();
-            if core.owes_shifts() {
+            if core.has_moorings() {
                 core.update_layout();
-                core.settle_shifts();
+                core.follow_anchors();
             }
         }
-        // Se apunta con las cajas puestas y antes de llamarlos: lo que cambien ellos pide otro fotograma.
         if self.watches_frames.get() {
-            let mut core = self.core.borrow_mut();
-            core.settle_for_observers();
-            self.seen_moves.set(Some(core.moves()));
+            self.tell_observers(ctx);
         }
-        self.run(ctx, |ctx| self.hook(ctx, "frame", &[]));
         self.core.borrow_mut().end_frame();
+    }
+
+    /// Mira si alguna caja con barra no está donde estaba por lo que se ha recolocado.
+    fn settle_shifts(&self) {
+        let mut core = self.core.borrow_mut();
+        if core.owes_shifts() {
+            core.update_layout();
+            core.settle_shifts();
+        }
+    }
+
+    /// Avisa a los observadores. Primero a los de tamaños: lo que cambien al enterarse se coloca antes de dibujar y antes de mirar qué se ve.
+    fn tell_observers(&self, ctx: &mut Context) {
+        self.core.borrow_mut().settle_for_observers();
+        let layouts = Some(self.core.borrow().layouts());
+        let is_settled = self.seen_layouts.replace(layouts) == layouts;
+        let is_late = self.run(ctx, |ctx| self.hook(ctx, "sizes", &[is_settled.into()]));
+        self.settle_shifts();
+        // Se apunta con las cajas puestas y antes de llamarlos: lo que cambien ellos pide otro fotograma. Y lo que no se haya contado, también.
+        self.core.borrow_mut().settle_for_observers();
+        let is_done = !is_late.is_some_and(|is_late| is_late.to_boolean());
+        self.seen_moves.set(is_done.then(|| self.moves()));
+        self.run(ctx, |ctx| self.hook(ctx, "sights", &[]));
     }
 
     /// Lo que haya dicho la preparación desde que había `lines` mensajes no es de la página, salvo que sea un fallo.
@@ -781,6 +918,7 @@ impl World {
 
     /// Recoge lo que ha llegado de la red y lo entrega en el mismo orden.
     pub fn take_answers(&self, ctx: &mut Context) {
+        super::frames::give_blobs(ctx, self);
         let answers = self.core.borrow_mut().receive();
         self.arrived.borrow_mut().extend(answers);
         loop {
@@ -816,7 +954,11 @@ impl World {
             Waiting::Script(node) => super::script::arrived(ctx, node, outcome),
             Waiting::Module(request) => {
                 let text = match outcome {
-                    Ok(answer) if answer.is_ok() => Ok(crate::sheets::decode(&answer)),
+                    Ok(answer)
+                        if answer.is_ok() && (answer.url.scheme() != "blob" || super::workers::is_known(&answer)) =>
+                    {
+                        Ok(crate::sheets::decode(&answer))
+                    }
                     _ => Err(ctx.type_error(format!("Failed to fetch dynamically imported module: {}", request.url()))),
                 };
                 self.run(ctx, |ctx| {
@@ -866,9 +1008,13 @@ pub(crate) fn report(ctx: &mut Context, world: &World, error: &Value) {
 }
 
 /// Lo que el motor de JavaScript le pide a la página.
-pub(crate) struct WebHost;
+pub(crate) struct WebHost(pub Languages);
 
 impl Host for WebHost {
+    fn locale(&self) -> &str {
+        self.0.first()
+    }
+
     fn console(&self, ctx: &mut Context, level: ConsoleLevel, args: &[Value]) -> JsResult<()> {
         let text = ctx.format_log(args)?;
         world(ctx).log(level, text);
@@ -906,9 +1052,12 @@ impl Host for WebHost {
         let base = referrer.and_then(|r| faro_url::Url::parse(r).ok()).unwrap_or(page);
         let found = world.loader.borrow().imports.resolve(specifier, &base);
         found.ok_or_else(|| {
-            ctx.type_error(format!(
-                "Failed to resolve module specifier \"{specifier}\". Relative references must start with either \"/\", \"./\", or \"../\"."
-            ))
+            let why = if ["/", "./", "../"].iter().any(|start| specifier.starts_with(start)) {
+                "Invalid relative url or base scheme isn't hierarchical."
+            } else {
+                "Relative references must start with either \"/\", \"./\", or \"../\"."
+            };
+            ctx.type_error(format!("Failed to resolve module specifier \"{specifier}\". {why}"))
         })
     }
 

@@ -7,6 +7,8 @@ use crate::reader::Reader;
 use crate::{Error, Result};
 
 type Tables = [Option<Box<Table>>; 4];
+/// La de los continuos y la de los alternos.
+type Pair<'a> = (Option<&'a Table>, Option<&'a Table>);
 
 /// Qué ha salido de una pasada.
 pub(super) struct Scanned {
@@ -68,16 +70,8 @@ impl Scan {
         Ok(scan)
     }
 
-    /// Decodifica los datos que empiezan en `pos` y devuelve también dónde acaban.
-    pub fn run(
-        &self,
-        frame: &mut Frame,
-        dc_tables: &Tables,
-        ac_tables: &Tables,
-        restart_interval: usize,
-        data: &[u8],
-        pos: usize,
-    ) -> Result<(Scanned, usize)> {
+    /// Las tablas de cada componente. Falla si falta alguna de las que va a usar.
+    pub fn tables<'a>(&self, dc_tables: &'a Tables, ac_tables: &'a Tables) -> Result<Vec<Pair<'a>>> {
         const MISSING: Error = Error::Invalid("falta una tabla de Huffman de JPEG");
         let needs_dc = self.first == 0 && self.high == 0;
         let needs_ac = self.last > 0;
@@ -90,7 +84,18 @@ impl Scan {
             }
             tables.push((dc, ac));
         }
+        Ok(tables)
+    }
 
+    /// Decodifica los datos que empiezan en `pos` y devuelve también dónde acaban.
+    pub fn run(
+        &self,
+        frame: &mut Frame,
+        tables: &[Pair<'_>],
+        restart_interval: usize,
+        data: &[u8],
+        pos: usize,
+    ) -> Result<(Scanned, usize)> {
         // Un componente solo se lee por bloques, sin relleno; varios, por unidades con todos sus bloques.
         let single = self.components.len() == 1;
         let (wide, high) = match self.components[..] {
@@ -163,7 +168,7 @@ impl Scan {
     fn progressive_block(
         &self,
         bits: &mut Bits,
-        (dc, ac): (Option<&Table>, Option<&Table>),
+        (dc, ac): Pair<'_>,
         state: &mut State,
         slot: usize,
         block: &mut [i16; 64],

@@ -49,7 +49,7 @@
 //! | Módulos, consola y errores que nadie captura | [`Host`] |
 //! | La hora, la zona horaria y el idioma | [`Host::now`], [`Host::time_zone`] y [`Host::locale`] |
 //! | Microtareas | [`Context::run_jobs`] cuando toque, [`Context::queue_job`], [`Context::new_promise`] y [`Context::when_settled`] |
-//! | Marcos | [`Context::new_realm`] y [`Context::in_realm`]: cada documento tiene su propio `Array`. [`Realm::set_state`] guarda su estado, y [`Object::home`] dice en cuál se atiende a un objeto |
+//! | Marcos | [`Context::new_realm`] y [`Context::in_realm`]: cada documento tiene su propio `Array`. [`Context::fork_realm`] copia uno ya lleno. [`Realm::set_state`] guarda su estado, y [`Object::home`] dice en cuál se atiende a un objeto |
 //! | Que nadie abuse | [`Host::should_stop`], [`Context::set_memory_limit`] y [`Context::set_stack_size`] |
 //!
 //! # Lo que conviene saber
@@ -123,6 +123,7 @@ mod convert;
 mod describe;
 mod env;
 mod error;
+mod fork;
 mod function;
 mod gc;
 mod host;
@@ -141,6 +142,7 @@ mod realm;
 mod shape;
 mod string;
 mod symbol;
+mod tally;
 mod value;
 mod vm;
 
@@ -153,8 +155,9 @@ pub use convert::Hint;
 pub use error::ErrorLocation;
 /// Una zona horaria, para [`Host::time_zone`]. Es la de `faro-intl`.
 pub use faro_intl::TimeZone;
+pub use fork::Forker;
 pub use function::{Args, NativeFn};
-pub use gc::{Trace, Tracer};
+pub use gc::{Group, Trace, Tracer};
 pub use host::{ConsoleLevel, Host};
 pub use inspect::{InspectOptions, Preview};
 pub use iteration::IteratorRecord;
@@ -163,13 +166,15 @@ pub use memory::Reservation;
 pub use module::{Module, ModuleRequest};
 pub use names::WellKnownSymbol;
 pub use object::{
-    IndexedAccess, InternalMethods, NamedAccess, NativeData, Object, Property, PropertyDescriptor, WeakObject,
+    IndexedAccess, InternalMethods, KnowsName, NamedAccess, NativeData, Object, Property, PropertyDescriptor,
+    WeakObject,
 };
 pub use program::{HandlerSource, Script};
 pub use realm::Realm;
 pub use shape::Attrs;
 pub use string::{JsString, StrView, StringBuilder};
 pub use symbol::Symbol;
+pub use tally::{Sweep, SweepDue, Urgency};
 pub use value::{JsResult, Value};
 #[doc(hidden)]
 pub use vm::native::set_native_threshold;

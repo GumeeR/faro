@@ -1,4 +1,4 @@
-//! Lo que se mueve sin la página: lo que lleva dentro cada caja con barra, y las cajas `sticky`.
+//! Lo que se mueve sin la página: lo que lleva dentro cada caja con barra, las cajas `sticky` y las que están ancladas a otra.
 //!
 //! Se escribe en coordenadas propias, y al desplazar algo solo cambia cómo se pasa de unas a otras. Cuando moverlo no es solo trasladarlo, se escribe donde
 //! está y se apunta que esa caja con barra no se puede mover sola.
@@ -12,7 +12,7 @@ use faro_css::values::{BackfaceVisibility, Matrix4, Overflow, OverscrollBehavior
 use faro_layout::{BoxId, Source};
 
 use super::effects::border_box;
-use super::{Painter, Place, Plane, is_shift};
+use super::{Painter, Place, Plane};
 use crate::list::SpaceId;
 use crate::moves::{Motion, Moving};
 use crate::roll::Scroller;
@@ -154,6 +154,42 @@ impl Painter<'_> {
         place.space = space;
     }
 
+    /// Pone en su sitio una caja anclada a otra que se mueve sin ella.
+    pub(super) fn moor(&mut self, id: BoxId, container: BoxId, place: &mut Place) {
+        let tree = self.tree;
+        // Se pregunta por todas las cajas, y en casi ninguna página hay alguna.
+        if tree.anchored().is_empty() {
+            return;
+        }
+        let Some(pull) = tree.pull(id) else { return };
+        // Se colocó con lo desplazado sin ajustar a los píxeles.
+        place.at = place.at + tree.anchor_drift(id, self.scene.scroll);
+        let mut scrollers = Vec::new();
+        for scroller in pull.scrollers {
+            // Puede que aún no se haya pasado por ella: no tiene nada que ver con lo que rodea a esta.
+            if !self.bars.contains_key(&scroller)
+                && let Some(outer) = self.places(scroller).first().copied()
+            {
+                self.inside(scroller, &outer);
+            }
+            let index = self.bars.get(&scroller).filter(|bar| bar.has_content).and_then(|bar| bar.index);
+            scrollers.extend(index.filter(|index| self.out.is_free(*index)).map(|index| index as u32));
+        }
+        let pegs: Vec<u32> = pull.pegs.into_iter().filter_map(|b| self.peg(b)).collect();
+        let is_odd = !pull.is_plain || place.column.is_some();
+        if is_odd || tree.keeps_depth(container) || tree.perspective(container).is_some() {
+            scrollers.iter().for_each(|index| self.out.hold(*index as usize));
+            pegs.iter().for_each(|peg| self.out.hold(self.out.scroller_of(*peg)));
+            return;
+        }
+        if scrollers.is_empty() && pegs.is_empty() {
+            return;
+        }
+        let (space, by) = self.out.follow(place.space, pull.axes, scrollers, pegs);
+        self.add_plane(space, place.space);
+        (place.space, place.at) = (space, place.at + by);
+    }
+
     /// El puesto de una caja `sticky` entre las que se mueven. `None` si nada la mueve.
     fn peg(&mut self, id: BoxId) -> Option<u32> {
         if let Some(known) = self.pegs.get(&id) {
@@ -195,7 +231,7 @@ impl Painter<'_> {
         }
         let (corner, rest) = self.corner(place.at);
         // Lo que solo se desplaza conserva la fracción de píxel, como lo que está quieto.
-        let at = if motion.sweep().matrices.iter().all(is_shift) { rest } else { Point::default() };
+        let at = if motion.sweep().matrices.iter().all(Matrix4::is_translation) { rest } else { Point::default() };
         let size = self.tree[id].border_box().to_f32().size();
         // Dentro de una transformación no se corta por columnas.
         let clip = place.column.as_ref().map_or(place.clip, |column| column.clip);

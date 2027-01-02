@@ -25,7 +25,7 @@ const byNumber = (key) => { const f = byKey.get(key); return f instanceof WeakRe
 class FontFace {
   constructor(family, source, descriptors = {}) {
     if (arguments.length < 2) throw new TypeError(`Failed to construct 'FontFace': 2 arguments required, but only ${arguments.length} present.`);
-    const given = new Map([['font-family', String(family)]]), isData = source instanceof ArrayBuffer || ArrayBuffer.isView(source);
+    const given = new Map([['font-family', String(family)]]), isData = faro.isBuffer(source);
     NAMES.forEach((name, n) => { if (n && descriptors?.[name] !== undefined) given.set(CSS[n], String(descriptors[name])); });
     let src = null;
     if (!isData) src = String(source);

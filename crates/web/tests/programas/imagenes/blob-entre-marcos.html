@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8>
+<!-- Una dirección `blob:` vale en todos los documentos del mismo origen, y se pierde con el que la hizo. -->
+<script src="../registro.js"></script>
+<body>
+<script>
+const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="4"/>';
+const acaba = (i) => new Promise((ok) => { i.onload = () => ok('load'); i.onerror = () => ok('error'); });
+const marco = async (html) => { const f = document.createElement('iframe'); f.srcdoc = html; const listo = new Promise((ok) => { f.onload = ok; }); document.body.append(f); await listo; return f; };
+
+prueba('de la página, en un marco', async () => {
+  const f = await marco('<p>hola</p>'), i = f.contentDocument.createElement('img');
+  i.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); f.contentDocument.body.append(i);
+  log(await acaba(i), i.naturalWidth); f.remove();
+});
+prueba('de un marco, en la página', async () => {
+  const f = await marco('<p>hola</p>'), w = f.contentWindow, i = new Image();
+  i.src = w.URL.createObjectURL(new w.Blob([svg], { type: 'image/svg+xml' }));
+  log(await acaba(i), i.naturalWidth); f.remove();
+});
+</script>

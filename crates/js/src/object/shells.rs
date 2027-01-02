@@ -17,7 +17,7 @@
 use std::cell::RefMut;
 use std::rc::Rc;
 
-use super::{Dense, Elements, Flags, Kind, NewObject, ORDINARY, Object, ObjectInner, Props, Slot, array};
+use super::{Dense, Flags, Kind, NewObject, ORDINARY, Object, ObjectInner, Props, Slot, array};
 use crate::Value;
 use crate::gc::Heap;
 use crate::shape::Shape;
@@ -211,14 +211,13 @@ impl Object {
         let Some(shell) = heap.take_shell(true, count) else {
             return Object::array_from(heap, proto, items.collect());
         };
-        let mut props = proto.with_root_shape(|shape| shell.fit(shape, Some(proto.clone())));
-        props.length = count as u32;
+        drop(proto.with_root_shape(|shape| shell.fit(shape, Some(proto.clone()))));
         if count > 0
-            && let Some(dense) = props.elements.dense_mut()
+            && let Some(dense) = shell.kind.borrow_mut().dense_mut()
         {
             dense.data.fill(count, items);
+            dense.length = count as u32;
         }
-        drop(props);
         shell.flags.set(Flags::ARRAY);
         shell.methods.set(&array::ARRAY);
         Object(shell)
@@ -227,8 +226,7 @@ impl Object {
     /// Lo mismo, con una lista que ya está hecha.
     pub(crate) fn array_from(heap: &Rc<Heap>, proto: &Object, items: Vec<Value>) -> Object {
         let mut new = NewObject::ordinary(proto.root_shape(), Some(proto.clone()));
-        new.length = items.len() as u32;
-        new.elements = Elements::Dense(Dense::from(items));
+        new.kind = Kind::Dense(Dense::from(items));
         new.flags = Flags::ARRAY;
         new.methods = &array::ARRAY;
         new.alloc(heap)
@@ -240,7 +238,7 @@ impl Object {
         let inner = &*self.0;
         let heap = &inner.header.heap;
         // La referencia débil que siempre hay es la del registro.
-        if Rc::weak_count(&self.0) != 1 || inner.rare.get().is_some() || !heap.shells.borrow().is_open {
+        if Rc::weak_count(&self.0) != 1 || inner.annex.get().is_some() || !heap.shells.borrow().is_open {
             return;
         }
         let mut props = inner.props.borrow_mut();
@@ -248,35 +246,24 @@ impl Object {
         if props.shape.is_dictionary() || !heap.enter_drop() {
             return;
         }
+        let is_array = inner.flags.replace(Flags::NONE).has(Flags::ARRAY);
+        // Cada una conserva una sola lista. La otra sería sitio de más en el próximo objeto.
+        let (max_slots, max_elements) = if is_array { (0, MAX_ROOM) } else { (MAX_ROOM, 0) };
         // Soltar lo que tiene puede llevar a cualquier otro objeto, pero a este no: no queda quien lo conozca.
-        let slots = props.slots.empty(MAX_ROOM, |slot| slot.value().is_none_or(Value::is_heap));
-        let elements = props.elements.empty(MAX_ROOM);
+        let slots = props.slots.empty(max_slots, |slot| slot.value().is_none_or(Value::is_heap));
         props.proto = None;
-        props.length = 0;
         drop(props);
-        let flags = inner.flags.replace(Flags::NONE);
         inner.methods.set(&ORDINARY);
-        if !matches!(&*inner.kind.borrow(), Kind::Ordinary) {
-            *inner.kind.borrow_mut() = Kind::Ordinary;
-        }
+        let elements = match &mut *inner.kind.borrow_mut() {
+            Kind::Dense(dense) => dense.empty(max_elements),
+            other => {
+                *other = Kind::default();
+                0
+            }
+        };
         inner.home.set(0);
         heap.leave_drop();
-        // Cada una conserva una sola lista. La otra sería sitio de más en el próximo objeto.
-        let is_array = flags.has(Flags::ARRAY);
-        let mut props = inner.props.borrow_mut();
-        let room = if is_array {
-            if slots > 0 {
-                props.slots = Default::default();
-            }
-            elements
-        } else {
-            if elements > 0 {
-                props.elements = Default::default();
-            }
-            slots
-        };
-        drop(props);
-        heap.keep_shell(is_array, room, self.0.clone());
+        heap.keep_shell(is_array, slots.max(elements), self.0.clone());
     }
 }
 
@@ -387,10 +374,7 @@ mod tests {
         assert_eq!(kept(&ctx), 2);
         let array = ctx.new_array_of([Value::Int(7), Value::from("x")].into_iter());
         assert!(array.is_array() && array.props().borrow().slots.capacity() == 0 && kept(&ctx) == 1);
-        assert!(matches!(
-            array.props().borrow().elements.dense().map(Dense::as_slice),
-            Some([Value::Int(7), Value::String(_)])
-        ));
+        assert!(matches!(array.kind().dense().map(Dense::as_slice), Some([Value::Int(7), Value::String(_)])));
     }
 
     #[test]
@@ -403,8 +387,59 @@ mod tests {
         let arrays: Vec<_> = (0..100).map(|_| ctx.new_array(Vec::new())).collect();
         drop(arrays);
         assert_eq!((kept(&ctx), ctx.heap().shells.borrow().arrays.by_room[0].len()), (MAX_SHELLS, 100));
-        ctx.collect_recent_garbage();
+        ctx.collect_new_garbage();
         assert_eq!(kept(&ctx), FEW_SHELLS);
+    }
+
+    #[test]
+    fn una_cascara_pasa_de_una_clase_a_otra() {
+        const MAKERS: [&str; 14] = [
+            "({})",
+            "({ 0: {}, 1: 'b', x: 1 })",
+            "({ 5000000: {} })",
+            "[{}, 'b']",
+            "[]",
+            "new Array(7)",
+            "Object.defineProperty([1, 2], 5000000, { value: {} })",
+            "(() => 1)",
+            "(() => 1).bind(null, 2)",
+            "new Map([[1, {}]])",
+            "new Uint16Array(3)",
+            "(function () { return arguments; })({}, 'b')",
+            "(function (p, q) { return arguments; })({}, 'b')",
+            "class { x = 1; static 0 = {}; }",
+        ];
+        let describe = |ctx: &mut Context, object: &Object| {
+            let text = ctx.inspect(&Value::Object(object.clone())).unwrap();
+            let (flags, length) = (object.0.flags.get(), object.array_length());
+            let mut keys = Vec::new();
+            object.add_index_keys(&mut keys, false);
+            format!("{text} {} {flags:?} {length} {keys:?} {}", object.class_name(), object.is_plain())
+        };
+        let make =
+            |ctx: &mut Context, source: &str| ctx.eval(&format!("({source})")).unwrap().as_object().cloned().unwrap();
+        let expected = MAKERS.map(|source| {
+            let mut ctx = fresh();
+            ctx.heap().close_shells();
+            let object = make(&mut ctx, source);
+            describe(&mut ctx, &object)
+        });
+        let mut reused = 0;
+        for first in MAKERS {
+            for (second, expected) in MAKERS.iter().zip(&expected) {
+                let mut ctx = fresh();
+                let old: Vec<_> = (0..40).map(|_| make(&mut ctx, first)).collect();
+                let places: Vec<_> = old.iter().map(Object::address).collect();
+                drop(old);
+                let new: Vec<_> = (0..40).map(|_| make(&mut ctx, second)).collect();
+                reused += new.iter().filter(|object| places.contains(&object.address())).count();
+                ctx.collect_new_garbage();
+                for object in &new {
+                    assert_eq!(&describe(&mut ctx, object), expected, "{first} y después {second}");
+                }
+            }
+        }
+        assert!(reused > 1000, "{reused}");
     }
 
     /// Al soltarse crea y suelta otros objetos.

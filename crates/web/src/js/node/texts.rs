@@ -72,6 +72,8 @@ pub(super) fn define_texts(ctx: &mut Context) {
                     let new = world.write(|d| d.split_text(node, at as usize));
                     let new = new.map_err(|e| throw(ctx, &e, "'splitText' on 'Text'"))?;
                     settle(ctx);
+                    let half = world.object(ctx, new).into();
+                    follow(ctx, "textSplit", node, &[at.into(), half]);
                     Ok(world.object(ctx, new).into())
                 })
         },
@@ -125,6 +127,15 @@ pub(super) fn doctype(ctx: &mut Context, this: &Value, get: fn(&faro_dom::Doctyp
 
 pub(super) fn replace_data(ctx: &mut Context, this: &Value, from: u32, count: u32, text: &str, what: &str) -> JsResult {
     let node = this_node(ctx, this)?;
-    change(ctx, what, |d| d.replace_data(node, from as usize, count as usize, text))?;
+    let result = world(ctx).write(|d| d.replace_data(node, from as usize, count as usize, text));
+    result.map_err(|error| throw(ctx, &error, what))?;
+    data_replaced(ctx, node, from, count, text);
+    settle(ctx);
     Ok(Value::Undefined)
+}
+
+/// Los rangos que señalaban a dentro de un texto se recolocan según el trozo que ha cambiado.
+pub(super) fn data_replaced(ctx: &mut Context, node: NodeId, from: u32, count: u32, text: &str) {
+    let length = text.encode_utf16().count() as f64;
+    follow(ctx, "dataReplaced", node, &[from.into(), count.into(), length.into()]);
 }

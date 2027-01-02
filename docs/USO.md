@@ -22,6 +22,7 @@ Lo que se escribe en la barra de direcciones puede ser una dirección, un archiv
 | ⌘L | Ir a la barra de direcciones | ⌘Y, ⌘D | Historial, y poner o quitar el marcador |
 | ⌘R | Recargar | ⌥⌘I, ⌥⌘U | Inspector y código fuente |
 | ⌘[, ⌘] | Atrás y adelante | ⇧⌘S | Guardar una captura |
+| ⌃⌘F | Pantalla completa | Esc | Salir de la que ha puesto una web |
 
 ### Pestañas dormidas
 
@@ -34,6 +35,15 @@ el botón derecho sobre la pestaña se puede pedir que un sitio no se duerma nun
 ### Ventanas y descargas
 
 Cada clic da para una ventana nueva y una descarga. Lo que una página intente abrir por su cuenta se bloquea, y Faro lo avisa.
+
+### Anuncios y rastreadores
+
+Faro no pide los anuncios ni los programas que siguen a la gente de una web a otra, quita los huecos que dejan y dice a las webs que no vendan los datos de quien las visita
+(`Sec-GPC`). El escudo de la barra de direcciones cuenta lo que se ha parado en la página. Al pulsarlo se puede dejar de bloquear en ese sitio o en todos; se recuerda, y la
+página se recarga.
+
+No quita los anuncios de dentro de los vídeos de YouTube o Twitch, que llegan mezclados con el vídeo, ni los que pone una web desde su propia dirección. Tampoco los avisos de
+cookies. Si una web no funciona bien, lo primero es probar a no bloquear en ella.
 
 ## Qué guarda, y dónde
 
@@ -61,6 +71,7 @@ faro js      <página> <código>       # ejecuta JavaScript en ella y escribe el
 | `--espera` | Milisegundos que se esperan después de cargar | 500 |
 | `--entera` | Captura la página entera, no solo lo que cabe | — |
 | `--oscuro` | Pide a la página sus colores oscuros | — |
+| `--con-anuncios` | No bloquea anuncios ni rastreadores | — |
 
 ```sh
 faro captura https://es.wikipedia.org/wiki/Faro faro.png --entera --escala 2

@@ -18,6 +18,8 @@ use crate::error::{Error, ErrorKind, Result};
 use crate::fetch::cors::PreflightCache;
 use crate::fetch::outgoing::Identity;
 use crate::fetch::security::Hsts;
+use crate::gate::{Gate, Tally, Verdict};
+use crate::headers::Headers;
 use crate::net::Pool;
 use crate::queue::{Pop, Queue};
 use crate::request::Request;
@@ -40,13 +42,19 @@ const MAX_WAITING: usize = 1 << 20;
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
 #[derive(Clone)]
-pub struct Client(Arc<Inner>);
+pub struct Client {
+    inner: Arc<Inner>,
+    /// Quien quiere saber cuánto no ha salido, si alguien quiere.
+    tally: Option<Tally>,
+}
 
 pub(crate) struct Inner {
     identity: Identity,
     pool: Arc<Pool>,
     /// Contesta en lugar de la red, si se ha pedido.
     server: Option<builder::Server>,
+    /// Decide qué no llega a salir, si hay quien decida.
+    gate: Option<Arc<dyn Gate>>,
     cookies: CookieJar,
     cache: Mutex<Cache>,
     hsts: Mutex<Hsts>,
@@ -89,6 +97,12 @@ impl Client {
         ClientBuilder::new()
     }
 
+    /// El mismo cliente, pero lo que se pida con esta copia y no salga se apunta en `tally`. Sirve para contar por páginas.
+    #[must_use]
+    pub fn counting(&self, tally: Tally) -> Client {
+        Client { inner: self.inner.clone(), tally: Some(tally) }
+    }
+
     /// Empieza una petición y vuelve enseguida. Los sucesos se recogen del [`Fetch`]; si se suelta antes del final, se cancela.
     pub fn fetch(&self, request: Request) -> Fetch {
         let queue = Arc::new(Queue::new());
@@ -98,7 +112,7 @@ impl Client {
     }
 
     /// Empieza una petición y vuelve enseguida. Llama a `sink` con cada suceso, desde otro hilo y de uno en uno; mientras no vuelva, no se
-    /// recibe más del servidor.
+    /// recibe más del servidor. Lo que no deja pasar el [`Gate`] se contesta antes de volver y desde este mismo hilo.
     ///
     /// Es la forma más cómoda de llevar muchas peticiones a un solo canal: `move |event| drop(channel.send((id, event)))`. Después de
     /// cancelar, el último suceso es un [`Failed`](Event::Failed) de clase [`Cancelled`](crate::ErrorKind::Cancelled).
@@ -110,9 +124,15 @@ impl Client {
 
     /// Como [`start`](Self::start), con algo que ya se tiene para cancelarla: puede hacer falta antes de haber empezado.
     pub fn start_unless(&self, canceller: &Canceller, request: Request, sink: impl FnMut(Event) + Send + 'static) {
-        let (inner, theirs, priority) = (self.0.clone(), canceller.clone(), request.priority);
-        let mut sink = Guarded { sink, is_finished: false };
-        self.0.workers.run(priority, move || load::run(&inner, request, &theirs, &mut |event| sink.send(event)));
+        let mut sink = Guarded { sink, tally: self.tally.clone(), is_finished: false };
+        if let Some(events) = load::turn_away(&self.inner, &request) {
+            for event in events {
+                sink.send(event);
+            }
+            return;
+        }
+        let (inner, theirs, priority) = (self.inner.clone(), canceller.clone(), request.priority);
+        self.inner.workers.run(priority, move || load::run(&inner, request, &theirs, &mut |event| sink.send(event)));
     }
 
     /// Hace una petición y espera a tener la respuesta entera.
@@ -131,11 +151,14 @@ impl Client {
     /// Los de [`load`](Self::load), y uno de clase [`Cancelled`](crate::ErrorKind::Cancelled) si se cancela.
     pub fn load_unless(&self, canceller: &Canceller, request: Request) -> Result<Response> {
         let (mut head, mut body, mut failure) = (None, Vec::new(), None);
-        load::run(&self.0, request, canceller, &mut |event| {
+        let mut take = |event: Event| {
+            if let Some(tally) = &self.tally {
+                tally.note(&event);
+            }
             match event {
                 Event::Response(h) => head = Some(*h),
                 // Sin tope, un servidor podría llenar la memoria. Quien quiera algo enorme lo recoge a trozos con `fetch`.
-                Event::Data(data) if (body.len() + data.len()) as u64 > self.0.max_body => {
+                Event::Data(data) if (body.len() + data.len()) as u64 > self.inner.max_body => {
                     failure = Some(Error::new(ErrorKind::TooLarge, "la respuesta es demasiado grande"));
                     return false;
                 }
@@ -146,7 +169,15 @@ impl Client {
                 }
             }
             true
-        });
+        };
+        match load::turn_away(&self.inner, &request) {
+            Some(events) => {
+                for event in events {
+                    take(event);
+                }
+            }
+            None => load::run(&self.inner, request, canceller, &mut take),
+        }
         match (head, failure) {
             (Some(head), None) => Ok(Response { head, body }),
             (_, failure) => Err(failure.unwrap_or_else(Error::closed)),
@@ -155,32 +186,37 @@ impl Client {
 
     /// Abre un WebSocket y vuelve enseguida. Llama a `sink` con cada suceso, desde otro hilo y de uno en uno.
     pub fn websocket(&self, request: SocketRequest, sink: impl FnMut(SocketEvent) + Send + 'static) -> WebSocket {
-        socket::open(&self.0, request, Box::new(sink))
+        socket::open(&self.inner, request, self.tally.as_ref(), Box::new(sink))
+    }
+
+    /// Si con esta petición se diría que la persona no quiere que se vendan ni se compartan sus datos: ver [`Gate::wants_privacy`].
+    pub fn wants_privacy(&self, request: &Request) -> bool {
+        self.inner.gate.as_ref().is_some_and(|gate| gate.wants_privacy(request))
     }
 
     /// Las cookies.
     pub fn cookies(&self) -> &CookieJar {
-        &self.0.cookies
+        &self.inner.cookies
     }
 
     /// Las direcciones `blob:`.
     pub fn blobs(&self) -> &BlobStore {
-        &self.0.blobs
+        &self.inner.blobs
     }
 
     /// La hora que usa el cliente, en segundos desde 1970. Es la que hay que dar a [`cookies`](Self::cookies).
     pub fn now(&self) -> i64 {
-        self.0.now()
+        self.inner.now()
     }
 
     /// Bytes que ocupa la caché.
     pub fn cache_size(&self) -> usize {
-        lock(&self.0.cache).size()
+        lock(&self.inner.cache).size()
     }
 
     /// Vacía la caché. Las cookies se quedan.
     pub fn clear_cache(&self) {
-        lock(&self.0.cache).clear();
+        lock(&self.inner.cache).clear();
     }
 }
 
@@ -188,17 +224,32 @@ impl Inner {
     fn now(&self) -> i64 {
         (self.clock)()
     }
+
+    fn judge(&self, request: &Request) -> Verdict {
+        self.gate.as_ref().map_or(Verdict::Pass, |gate| gate.judge(request))
+    }
+
+    /// Dice lo que no quiere la persona que se haga con sus datos (Global Privacy Control §3.2).
+    fn add_wishes(&self, request: &Request, headers: &mut Headers) {
+        if self.gate.as_ref().is_some_and(|gate| gate.wants_privacy(request)) {
+            headers.set("Sec-GPC", "1");
+        }
+    }
 }
 
 /// Asegura que quien escucha recibe siempre un último suceso, aunque la petición se quede sin hilo o el suyo falle.
 struct Guarded<S: FnMut(Event)> {
     sink: S,
+    tally: Option<Tally>,
     is_finished: bool,
 }
 
 impl<S: FnMut(Event)> Guarded<S> {
     fn send(&mut self, event: Event) -> bool {
         self.is_finished |= event.is_last();
+        if let Some(tally) = &self.tally {
+            tally.note(&event);
+        }
         (self.sink)(event);
         true
     }

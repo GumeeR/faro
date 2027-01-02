@@ -55,6 +55,19 @@ staged! {
 }
 
 impl Image {
+    /// Da cada dirección que nombra, también las de las alternativas y las de lo que mezcla.
+    pub fn each_url(&self, each: &mut dyn FnMut(&super::Url)) {
+        match self {
+            Image::Url(url) => each(url),
+            Image::CrossFade(from, to, _) => {
+                from.each_url(each);
+                to.each_url(each);
+            }
+            Image::Set(options) => options.iter().for_each(|option| option.image.each_url(each)),
+            Image::Gradient(_) | Image::Solid(_) => {}
+        }
+    }
+
     /// La imagen que hay que usar: ella misma, o la alternativa de `image-set()` que mejor va con la pantalla. `supported` dice
     /// si se entiende un tipo MIME. `None` si no sirve ninguna.
     pub fn select(&self, device_pixel_ratio: f32, supported: impl Fn(&str) -> bool) -> Option<(&Image, f32)> {

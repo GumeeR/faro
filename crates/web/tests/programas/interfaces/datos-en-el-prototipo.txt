@@ -1,0 +1,40 @@
+— cruces
+IntersectionObserverEntry 0 time:gec rootBounds:gec boundingClientRect:gec intersectionRect:gec isIntersecting:gec isVisible:gec intersectionRatio:gec target:gec constructor:cw
+propias: [] JSON: {} [object IntersectionObserverEntry] get time
+TypeError: Failed to construct 'IntersectionObserverEntry': Illegal constructor | TypeError: Illegal invocation | TypeError: Illegal invocation | TypeError: Illegal invocation
+al recorrerlo: time,rootBounds,boundingClientRect,intersectionRect,isIntersecting,isVisible,intersectionRatio,target
+<div#a> true false 1 20 50 DOMRectReadOnly false false
+TypeError: Cannot set property time of #<IntersectionObserverEntry> which has only a getter
+true
+— medidas
+ResizeObserverEntry 0 target:gec contentRect:gec contentBoxSize:gec borderBoxSize:gec devicePixelContentBoxSize:gec constructor:cw
+propias: [] JSON: {} [object ResizeObserverEntry] get target
+TypeError: Failed to construct 'ResizeObserverEntry': Illegal constructor | TypeError: Illegal invocation | TypeError: Illegal invocation | TypeError: Illegal invocation
+al recorrerlo: target,contentRect,contentBoxSize,borderBoxSize,devicePixelContentBoxSize
+ResizeObserverSize 0 inlineSize:gec blockSize:gec constructor:cw
+propias: [] JSON: {} [object ResizeObserverSize] get inlineSize
+TypeError: Failed to construct 'ResizeObserverSize': Illegal constructor | TypeError: Illegal invocation | TypeError: Illegal invocation | TypeError: Illegal invocation
+al recorrerlo: inlineSize,blockSize
+DOMRectReadOnly true true true 20 50
+— cambios
+MutationRecord 0 type:gec target:gec addedNodes:gec removedNodes:gec previousSibling:gec nextSibling:gec attributeName:gec attributeNamespace:gec oldValue:gec constructor:cw
+propias: [] JSON: {} [object MutationRecord] get type
+TypeError: Failed to construct 'MutationRecord': Illegal constructor | TypeError: Illegal invocation | TypeError: Illegal invocation | TypeError: Illegal invocation
+al recorrerlo: type,target,addedNodes,removedNodes,previousSibling,nextSibling,attributeName,attributeNamespace,oldValue
+attributes <div#a> 0 true null title null
+— rendimiento
+[] [object PerformanceMark] ["name", "entryType", "startTime", "duration", "navigationId"] x mark 5 0 3
+[] [object PerformanceMeasure] ["name", "entryType", "startTime", "duration", "navigationId"] y measure 1 2 null
+TypeError: Failed to construct 'PerformanceMark': 1 argument required, but only 0 present. 1 1 TypeError: Failed to construct 'PerformanceMeasure': Illegal constructor TypeError: Illegal invocation
+[true, true, true, true, true, true]
+— lo que se pide a los observadores
+TypeError: Failed to construct 'IntersectionObserver': 1 argument required, but only 0 present.
+SyntaxError: Failed to construct 'IntersectionObserver': rootMargin must be specified in absolute length units or percent.
+RangeError: Failed to construct 'IntersectionObserver': Threshold values must be numbers between 0 and 1
+TypeError: Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'.
+TypeError: Failed to construct 'ResizeObserver': 1 argument required, but only 0 present.
+TypeError: Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element'.
+null 1px 20% 1px 20% [0, 0.5] [] true
+— copias
+["DOMRect{\"x\":1,\"y\":2,\"width\":3,\"height\":4,\"top\":2,\"right\":4,\"bottom\":6,\"left\":1}", "DOMRectReadOnly{\"x\":1,\"y\":2,\"width\":3,\"height\":4,\"top\":2,\"right\":4,\"bottom\":6,\"left\":1}", "DOMPoint{\"x\":1,\"y\":2,\"z\":0,\"w\":1}", "DOMMatrix{\"a\":2,\"b\":0,\"c\":0,\"d\":1,\"e\":0,\"f\":0,\"m11\":2,\"m12\":0,\"m13\":0,\"m14\":0,\"m21\":0,\"m22\":1,\"m23\":0,\"m24\":0,\"m31\":0,\"m32\":0,\"m33\":1,\"m34\":0,\"m41\":0,\"m42\":0,\"m43\":0,\"m44\":1,\"is2D\":true,\"isIdentity\":false}"]
+DataCloneError: Failed to execute 'structuredClone' on 'Window': PerformanceMark object could not be cloned. | DataCloneError: Failed to execute 'structuredClone' on 'Window': AbortController object could not be cloned. | DataCloneError: Failed to execute 'structuredClone' on 'Window': Event object could not be cloned.

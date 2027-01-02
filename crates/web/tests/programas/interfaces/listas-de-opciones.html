@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<form id=fo><input name=a id=ia><input name=b><input name=item id=it></form>
+<select id=se><option>1<option>2</select>
+<select id=gr><optgroup label=g><option value=a>A</option></optgroup><option value=b>B</option></select>
+<script>
+const opciones = (s) => [...s.options].map((o) => o.text + (o.selected ? '*' : '')).join(' ');
+prueba('form.elements', () => {
+  const e = fo.elements;
+  log(Object.prototype.toString.call(e), e.constructor.name, e instanceof HTMLCollection);
+  log(e.length, 'namedItem' in e, 'item' in e, Symbol.iterator in e, 'a' in e, 'zz' in e, 0 in e, 9 in e);
+  log([...e].map((c) => c.name), e.item(0).id, e.item(9), e.namedItem('a').id, e.namedItem('zz'), e.a.id, e[1].name, typeof e.item);
+});
+prueba('options', () => {
+  const o = se.options;
+  log(o === se.options, Object.prototype.toString.call(o), o.constructor.name, o instanceof HTMLCollection, o.length, o.selectedIndex);
+  o.add(new Option('3')); log(opciones(se));
+  o.add(new Option('0'), 0); log(opciones(se));
+  o.add(new Option('m'), o[2]); log(opciones(se));
+  o.remove(0); log(opciones(se));
+  o.remove(99); log(opciones(se));
+  o.selectedIndex = 2; log(opciones(se), se.selectedIndex, o.selectedIndex);
+  o.length = 1; log(opciones(se), o.length, se.length);
+  o.length = 3; log(opciones(se), o.length);
+  o[1] = new Option('x', 'y'); log(opciones(se));
+  o[5] = new Option('z'); log(opciones(se), o.length);
+  o[1] = null; log(opciones(se), o.length);
+  se.length = 2; log(opciones(se));
+  se.length = 4; log(opciones(se));
+  se.add(new Option('w')); log(opciones(se));
+  se.add(new Option('q'), 1); log(opciones(se));
+  log(se.item(0).text, se.namedItem('no'), o.item(1).text, o.namedItem('no'));
+  log(lanza(() => o.add(document.createElement('div'))), lanza(() => o.add(new Option('n'), document.body)), lanza(() => { o[0] = 3; }), lanza(() => new HTMLOptionsCollection()));
+});
+prueba('con grupos', () => {
+  const o = gr.options;
+  o.add(new Option('C'), 1); log(gr.innerHTML.replace(/\s+/g, ' '));
+  log(lanza(() => o.add(new Option('D'), o[0])), lanza(() => gr.add(new Option('E'), 0)), opciones(gr));
+});
+</script>

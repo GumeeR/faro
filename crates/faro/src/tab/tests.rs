@@ -39,15 +39,14 @@ impl Bench {
         server: impl Fn(&Sighting) -> Served + Send + Sync + 'static,
         hear: impl Fn(&Report) + Send + Sync + 'static,
     ) -> Bench {
-        let client = Client::builder().server(server).build();
-        let shared = Arc::new(Shared::with(client, Profile::default()));
+        let shared = Arc::new(Shared::with(Client::builder().server(server), Profile::default()));
         let (sender, reports) = channel();
         let sender = Mutex::new(sender);
         let report: Reporter = Arc::new(move |report| {
             hear(&report);
             let _ = sender.lock().unwrap_or_else(PoisonError::into_inner).send(report);
         });
-        let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: CALM, is_covered: false };
+        let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: CALM, is_whole: false, is_covered: false };
         let tab = spawn(Start::At(Url::parse(url).expect("es una dirección")), view, true, shared.clone(), report);
         Bench { tab, reports, shared, state: State::default() }
     }
@@ -636,7 +635,7 @@ impl Bench {
         let report: Reporter = Arc::new(move |report| {
             let _ = sender.lock().unwrap_or_else(PoisonError::into_inner).send(report);
         });
-        let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: CALM, is_covered };
+        let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: CALM, is_whole: false, is_covered };
         self.tab = spawn(first, view, true, self.shared.clone(), report);
         (self.reports, self.state) = (reports, State::default());
     }
@@ -801,14 +800,110 @@ fn el_video_vuelve_con_su_pestana() {
     bench.wait("que siga", |_, report| is_film(report).then_some(()));
 }
 
+impl Bench {
+    /// Hace de ventana: espera a que la página pida toda la pantalla, o deje de quererla, y se lo da.
+    fn turn(&mut self, is_full: bool) {
+        let what = if is_full { "que la pida" } else { "que la deje" };
+        self.wait(what, |_, report| matches!(report, Report::FullScreen(wanted) if *wanted == is_full).then_some(()));
+        let size = if is_full { Size::new(640.0, 400.0) } else { Size::new(400.0, 300.0) };
+        self.tell(Command::View(View { size, scale: 1.0, taste: CALM, is_whole: is_full, is_covered: false }));
+        self.tell(Command::Fill(is_full));
+    }
+
+    /// Cuántas imágenes recoge la ventana por su cuenta en un rato, cuántas veces se pinta la página, y los vídeos que lleva suelto el último dibujo.
+    fn films(&mut self, time: Duration) -> (usize, usize, Option<usize>) {
+        let (mut films, mut paints, mut floating) = (0, 0, None);
+        for report in self.listen(time) {
+            match report {
+                Report::Film => films += 1,
+                Report::Films(..) => paints += 1,
+                Report::Frame(frame) => (paints, floating) = (paints + 1, Some(frame.films.len())),
+                _ => {}
+            }
+        }
+        (films, paints, floating)
+    }
+}
+
+#[test]
+fn un_video_a_pantalla_completa_no_cuesta_mas_que_en_la_ventana() {
+    const PAGE: &str = "<style>body { margin: 0 } video { display: block; width: 100vw; height: 100vh }</style>
+        <div style='overflow: hidden; border-radius: 9px'><video src=/v.mp4 autoplay muted loop></video></div><script>
+        const v = document.querySelector('video');
+        document.onfullscreenchange = () => { document.title = document.fullscreenElement ? 'entera' : 'normal'; };
+        onclick = () => document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen();
+    </script>";
+    let mut bench = with_film(PAGE);
+    bench.wait("que empiece", |_, report| matches!(report, Report::Film).then_some(()));
+    let size = Size::new(640.0, 400.0);
+    bench.tell(Command::View(View { size, scale: 1.0, taste: CALM, is_whole: false, is_covered: false }));
+    bench.listen(Duration::from_millis(500));
+    let (films, paints, _) = bench.films(Duration::from_secs(1));
+    println!("llenando la ventana: {films} imágenes y {paints} veces pintada");
+    bench.click();
+    bench.turn(true);
+    bench.wait("que entre", |state, _| (state.title == "entera").then_some(()));
+    let (_, _, floating) = bench.films(Duration::from_millis(500));
+    assert!(floating.is_none_or(|count| count == 1), "va suelto: {floating:?}");
+    // Son 25 por segundo, y la página no se vuelve a pintar por ninguna.
+    let (films, paints, _) = bench.films(Duration::from_secs(1));
+    println!("a pantalla completa: {films} imágenes y {paints} veces pintada");
+    assert!(films >= 15 && paints <= 1, "{films} imágenes y {paints} veces pintada");
+    bench.click();
+    bench.turn(false);
+    bench.wait("que salga", |state, _| (state.title == "normal").then_some(()));
+}
+
+#[test]
+fn la_pagina_que_se_va_deja_la_pantalla() {
+    let mut bench = Bench::open("https://a.es/", |request| {
+        html(if request.url.path().as_str() == "/" {
+            "<p>uno<script>onclick = () => document.body.requestFullscreen().then(() => { document.title = 'entera'; \
+             setTimeout(() => { location = '/otra'; }, 200); })</script>"
+        } else {
+            "<title>otra</title>"
+        })
+    });
+    bench.arrive("https://a.es/");
+    bench.click();
+    bench.turn(true);
+    bench.wait("que la suelte", |_, report| matches!(report, Report::FullScreen(false)).then_some(()));
+    bench.arrive("https://a.es/otra");
+    // Y la nueva no hereda el permiso.
+    assert!(!bench.listen(SOON).iter().any(|report| matches!(report, Report::FullScreen(_))));
+}
+
+#[test]
+fn el_puntero_se_esconde_aunque_no_se_mueva_el_raton() {
+    let mut bench = Bench::open("https://a.es/", |_| {
+        html(
+            "<body style='height: 100vh'><script>onmousemove = () => setTimeout(() => { document.body.style.cursor = 'none'; }, 300)</script>",
+        )
+    });
+    bench.arrive("https://a.es/");
+    bench.tell(Command::Mouse(Point::new(20.0, 20.0), Mouse::Move, Modifiers::default()));
+    bench.wait("el puntero", |_, report| matches!(report, Report::Cursor(name) if name == "none").then_some(()));
+}
+
 /// Una pestaña sin pintor y en este hilo. Devuelve también quien le manda cosas y por dónde le llegan.
 fn alone(server: impl Fn(&Sighting) -> Served + Send + Sync + 'static) -> (Tab, Sender<Command>, Receiver<Command>) {
-    let shared = Arc::new(Shared::with(Client::builder().server(server).build(), Profile::default()));
-    let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: LIVELY, is_covered: false };
+    let shared = Arc::new(Shared::with(Client::builder().server(server), Profile::default()));
+    let view = View { size: Size::new(400.0, 300.0), scale: 1.0, taste: LIVELY, is_whole: false, is_covered: false };
     let (sender, commands) = channel();
     let start = Start::At(Url::parse("https://a.test/").expect("es una dirección"));
     let (desk, place) = (Arc::new(Desk::new(true, Arc::default())), Arc::default());
-    let tab = Tab::new(start, view, true, shared, Arc::new(|_| {}), sender.clone(), Arc::default(), desk, place);
+    let tab = Tab::new(
+        start,
+        view,
+        true,
+        shared,
+        Arc::new(|_| {}),
+        sender.clone(),
+        Arc::default(),
+        Arc::default(),
+        desk,
+        place,
+    );
     (tab, sender, commands)
 }
 
@@ -874,4 +969,123 @@ fn si_vuelve_a_faltar_una_hoja_de_estilos_se_espera_a_que_llegue() {
     }
     let count = turns(&mut tab, &sender, &commands, Duration::from_millis(400));
     assert!(count < 20, "{count} vueltas en 400 ms sin poder hacer nada");
+}
+
+#[test]
+fn en_un_rato_tranquilo_suelta_lo_que_la_pagina_ya_no_usa() {
+    let page = "<script>setTimeout(() => {
+        let all = [];
+        for (let i = 0; i < 60000; i++) { const o = { i }; o.me = o; all.push(o); }
+        all = null;
+    }, 3300)</script>";
+    let (mut tab, sender, commands) = alone(|_| html(page));
+    turns(&mut tab, &sender, &commands, Duration::from_millis(3200));
+    let before = tab.page.counts().1;
+    // Nada la despierta después de eso: tiene que acordarse ella.
+    turns(&mut tab, &sender, &commands, Duration::from_millis(1500));
+    let after = tab.page.counts().1;
+    assert!(after < before + 5000, "{before} → {after}");
+}
+
+#[test]
+fn un_clic_corta_la_limpieza() {
+    const MESS: &str = "(() => {
+        let all = [];
+        for (let i = 0; i < 60000; i++) { const o = { i }; o.me = o; all.push(o); }
+    })()";
+    let page = "<body style='height: 300px' onclick='clicks++'><script>clicks = 0</script>";
+    let (mut tab, sender, commands) = alone(|_| html(page));
+    let line =
+        Line { sender: sender.clone(), hurry: tab.hurry.clone(), told: tab.told.clone(), desk: tab.desk.clone() };
+    let click = || {
+        for what in [Mouse::Down { button: 0, clicks: 1 }, Mouse::Up { button: 0, clicks: 1 }] {
+            line.tell(Command::Mouse(Point::new(50.0, 50.0), what, Modifiers::default()));
+        }
+    };
+    let clicks = |tab: &mut Tab| tab.page.evaluate("String(clicks)").expect("no falla");
+    turns(&mut tab, &sender, &commands, Duration::from_millis(3300));
+    let clean = tab.page.counts().1;
+
+    // Llega en mitad: se deja en la primera pregunta que se haga después, que son unas decenas de nodos.
+    tab.page.evaluate(MESS).expect("no falla");
+    let dirty = tab.page.counts().1;
+    assert!(dirty > clean + 50_000);
+    let (told, asked) = (tab.told.clone(), std::cell::Cell::new(0));
+    tab.page.keep_up(tab.opened.elapsed(), || {
+        asked.set(asked.get() + 1);
+        if asked.get() == 100 {
+            click();
+        }
+        told.load(Ordering::Relaxed)
+    });
+    assert_eq!((asked.get(), tab.page.counts().1), (100, dirty));
+    // La pestaña lo atiende antes que nada, y con eso se apaga la señal. No limpia, porque la persona acaba de hacer algo.
+    tab.turn(&commands).expect("hay quien mande");
+    assert_eq!(clicks(&mut tab), "1");
+    assert!(!tab.told.load(Ordering::Relaxed) && tab.page.counts().1 > clean + 50_000);
+    turns(&mut tab, &sender, &commands, Duration::from_millis(1000));
+    assert!(tab.page.counts().1 < clean + 5000, "no se ha vuelto a intentar");
+
+    // Si ya estaba en la cola ni se empieza.
+    tab.page.evaluate(MESS).expect("no falla");
+    click();
+    tab.turn(&commands).expect("hay quien mande");
+    assert_eq!(clicks(&mut tab), "2");
+    assert!(tab.page.counts().1 > clean + 50_000);
+    turns(&mut tab, &sender, &commands, Duration::from_millis(1000));
+    assert!(tab.page.counts().1 < clean + 5000);
+
+    // Una señal que se ha quedado encendida por algo que ya se leyó no cuenta.
+    tab.page.evaluate(MESS).expect("no falla");
+    tab.told.store(true, Ordering::Relaxed);
+    turns(&mut tab, &sender, &commands, Duration::from_millis(600));
+    assert!(tab.page.counts().1 < clean + 5000, "no se limpia nunca");
+}
+
+#[test]
+fn el_escudo_para_los_anuncios_y_se_puede_quitar() {
+    let asked = Arc::new(Mutex::new(Vec::new()));
+    let theirs = asked.clone();
+    let mut bench = Bench::open("https://www.web.es/", move |request| {
+        theirs.lock().unwrap().push((request.url.href(), request.headers.get("sec-gpc").is_some()));
+        match &*request.url.host_str() {
+            "www.web.es" => html(
+                "<title>web</title><img src='https://cdn.taboola.com/a.png'><img src=/salta><img src=https://otra.es/b.png>
+                <script>fetch('https://ib.adnxs.com/ut').catch((e) => { document.title = e.name; })</script>",
+            ),
+            _ => Served::status(404),
+        }
+    });
+    let take = || {
+        let mut all = std::mem::take(&mut *asked.lock().unwrap());
+        all.sort();
+        all
+    };
+    let is_done =
+        |state: &State, blocked: usize| !state.is_loading && state.blocked == blocked && state.title == "TypeError";
+    bench.wait("los dos parados", |state, _| is_done(state, 2).then_some(()));
+    let own =
+        ["https://otra.es/b.png", "https://www.web.es/", "https://www.web.es/salta"].map(|url| (url.to_owned(), true));
+    assert_eq!(take(), own);
+
+    // La persona se fía de este sitio: sale todo, y no se pide nada especial.
+    let (url, shared) = (bench.state.url.clone(), bench.shared.clone());
+    let text = shared.turn_shield(&url, false);
+    assert_eq!(text.as_deref(), Some("Ya no se bloquean los anuncios en web.es"));
+    assert_eq!(shared.shield(&url), Some(Shield { site: Some("web.es".into()), is_trusted: true, is_off: false }));
+    bench.tell(Command::Reload);
+    bench.wait("ninguno parado", |state, _| is_done(state, 0).then_some(()));
+    let all = take();
+    assert_eq!((all.len(), all.iter().any(|(_, wish)| *wish)), (5, false), "{all:?}");
+
+    // En otro sitio se sigue bloqueando, hasta que se quite del todo.
+    shared.turn_shield(&url, false);
+    assert_eq!(shared.turn_shield(&url, true).as_deref(), Some("Ya no se bloquean los anuncios en ninguna web"));
+    bench.tell(Command::Reload);
+    bench.wait("ninguno parado", |state, _| is_done(state, 0).then_some(()));
+    shared.turn_shield(&url, true);
+    bench.tell(Command::Reload);
+    bench.wait("los dos parados otra vez", |state, _| is_done(state, 2).then_some(()));
+    assert_eq!(shared.shield("faro:inicio"), None);
+    assert_eq!(shared.turn_shield("about:blank", true), None);
 }

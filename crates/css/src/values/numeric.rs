@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use super::anchor::AnchorUse;
 use super::calc::{CalcSyntax, CalcType, Node, PercentBasis, parse_math};
 use super::measures::{
     AngleOrPercentage, Degrees, Dppx, LengthOrPercentage, Percent100, Px, Seconds, clamp_length, round_to_integer,
@@ -69,6 +70,7 @@ struct Expected {
     percent: Percent,
     /// `0` vale como cero de la magnitud.
     zero: bool,
+    anchors: AnchorUse,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -92,7 +94,7 @@ impl Numeric {
                     Percent::AsAngle => PercentBasis::Resolved(Quantity::Angle),
                     Percent::No | Percent::Alternative => PercentBasis::Itself,
                 };
-                let (node, ty) = parse_math(p, &CalcSyntax::new(basis))?;
+                let (node, ty) = parse_math(p, &CalcSyntax { anchors: expected.anchors, ..CalcSyntax::new(basis) })?;
                 // Donde no se admiten porcentajes no se sabe de qué lo serían, aunque el resultado sea una longitud:
                 // `calc(1px * sign(10%))`.
                 let has_percentage = node.any(&|n| matches!(n, Node::Literal(_, Unit::Percent)));
@@ -164,7 +166,8 @@ macro_rules! specified_numeric {
             impl $Name {
                 /// Lee un valor dentro de un intervalo.
                 pub fn parse_in(p: &mut Parser<'_>, range: Range) -> Option<Self> {
-                    let expected = Expected { quantity: $quantity, percent: $percent, zero: $zero };
+                    let anchors = AnchorUse::Nothing;
+                    let expected = Expected { quantity: $quantity, percent: $percent, zero: $zero, anchors };
                     Numeric::parse(p, expected, range).map($Name)
                 }
             }
@@ -264,6 +267,13 @@ impl LengthPercentage {
             Numeric::Literal(_, unit) => *unit == Unit::Percent || unit.is_measured_in_fonts(),
             Numeric::Calc(calc) => matches!(calc.node, Node::Literal(_, Unit::Percent)),
         }
+    }
+
+    /// Una en la que además se puede preguntar por un ancla.
+    pub fn parse_anchored(p: &mut Parser<'_>, cx: &ParseContext, range: Range, anchors: AnchorUse) -> Option<Self> {
+        let (quantity, percent) = (Some(Quantity::Length), Percent::AsLength);
+        let number = Numeric::parse(p, Expected { quantity, percent, zero: true, anchors }, range);
+        number.or_else(|| unitless(p, cx, range)).map(LengthPercentage)
     }
 
     /// Longitud de SVG, donde un número pelado son unidades de usuario en cualquier sitio.

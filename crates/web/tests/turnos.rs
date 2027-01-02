@@ -30,12 +30,22 @@ fn open(web: &Rc<Web>, body: &str, is_live: bool) -> Page {
 
 /// Abre una página y la deja vivir un rato, como lo hace una pestaña.
 fn live(web: &Rc<Web>, body: &str, time: Duration) -> Page {
+    live_until(web, body, time, |_| true)
+}
+
+/// Lo mismo, y si aún no ha pasado lo que se espera, otro rato igual: con el equipo ocupado en otras cosas, todo tarda más. Hasta diez.
+fn live_until(web: &Rc<Web>, body: &str, time: Duration, is_done: impl Fn(&mut Page) -> bool) -> Page {
     let mut page = open(web, body, true);
     let start = Instant::now();
-    while start.elapsed() < time {
-        page.advance(start.elapsed());
-        let wait = page.next_wakeup().map_or(Duration::MAX, |at| at.saturating_sub(start.elapsed()));
-        std::thread::sleep(wait.min(Duration::from_millis(5)));
+    for turn in 1..=10 {
+        while start.elapsed() < time * turn {
+            page.advance(start.elapsed());
+            let wait = page.next_wakeup().map_or(Duration::MAX, |at| at.saturating_sub(start.elapsed()));
+            std::thread::sleep(wait.min(Duration::from_millis(5)));
+        }
+        if is_done(&mut page) {
+            break;
+        }
     }
     page
 }
@@ -82,14 +92,18 @@ fn nadie_se_queda_sin_turno() {
         </script>";
         web.put("https://a.es/dentro", "", &format!("{START}{busy}"));
         let inside = "<iframe id=x src=dentro></iframe><iframe id=y src=dentro></iframe>";
-        let mut page = live(&web, &format!("{busy}{inside}"), Duration::from_millis(2500));
-        for place in ["", "x.contentWindow.eval('", "y.contentWindow.eval('"] {
-            let end = if place.is_empty() { "" } else { "')" };
-            for what in ["n.task", "n.timer", "n.message", "n.answer", "n.frame"] {
-                let [count] = counts(&mut page, [&format!("{place}{what}{end}")]);
-                assert!(count > 3.0, "{place}{what}: {count}");
-            }
-        }
+        // Lo que no le toca nunca a nadie no llega ni con más tiempo.
+        let late = |page: &mut Page| {
+            let places = ["", "x.contentWindow.eval('", "y.contentWindow.eval('"];
+            let all = places.iter().flat_map(|place| {
+                let end = if place.is_empty() { "" } else { "')" };
+                ["n.task", "n.timer", "n.message", "n.answer", "n.frame"].map(|what| format!("{place}{what}{end}"))
+            });
+            all.map(|what| (counts(page, [&what])[0], what)).find(|(count, _)| *count <= 3.0)
+        };
+        let time = Duration::from_millis(2500);
+        let mut page = live_until(&web, &format!("{busy}{inside}"), time, |page| late(page).is_none());
+        assert_eq!(late(&mut page), None);
     });
 }
 

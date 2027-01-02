@@ -35,7 +35,7 @@ codec('TextEncoderStream', 0, () => {
 }, { encoding: () => 'utf-8' });
 
 const BYTES = "The provided value is not of type '(ArrayBuffer or ArrayBufferView)'.";
-const bytesOf = (chunk) => { const bytes = chunk instanceof Blob ? undefined : faro.fromArray(chunk); if (bytes === undefined) throw new TypeError(BYTES); return bytes; };
+const bytesOf = (chunk) => { const bytes = faro.blobData(chunk) ? undefined : faro.fromArray(chunk); if (bytes === undefined) throw new TypeError(BYTES); return bytes; };
 codec('TextDecoderStream', 0, ([label = 'utf-8', options], what) => {
   const { fatal, ignoreBOM } = dictionary(options, 'TextDecoderOptions', what), encoding = faro.encoding(String(label));
   if (!encoding || encoding === 'replacement') throw new RangeError(`${what}The encoding label provided ('${label}') is invalid.`);

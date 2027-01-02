@@ -34,7 +34,8 @@ use crate::floats::Band;
 use crate::fonts::TextStyle;
 use crate::query::has_no_margin;
 use crate::sizing::{self, Edges};
-use crate::tree::{BoxId, BoxKind, LayoutBox, LayoutTree, Source};
+use crate::tree::{BoxId, BoxKind, FieldText, LayoutBox, LayoutTree, Source};
+use crate::trim::{self, Trim};
 
 pub(crate) use self::line::align_shift;
 pub(crate) use self::paragraph::Paragraph;
@@ -62,6 +63,11 @@ pub(crate) fn font_metrics(fonts: &FontContext, style: &ComputedStyle) -> FontMe
 /// Alto de una línea en la que solo hay texto de ese estilo.
 pub(crate) fn line_height(fonts: &FontContext, style: &ComputedStyle) -> Lu {
     TextStyle::new(fonts, style).line_height
+}
+
+/// Alto de la línea de un campo de una línea con ese estilo.
+pub(crate) fn field_line_height(fonts: &FontContext, style: &ComputedStyle) -> Lu {
+    TextStyle::of_field(fonts, style).line_height
 }
 
 /// Lo que sube y lo que baja de su línea base una línea en la que solo hay texto de ese estilo.
@@ -282,11 +288,19 @@ pub(crate) fn layout(engine: &mut Engine<'_>, frame: &Frame, flow: &mut Flow, at
     let indent = Indent::new(&engine.tree, frame.id, Some(frame.width));
     let has_floats = p.items.iter().any(|i| matches!(i.kind, ItemKind::Float));
     let b = &engine.tree[frame.id];
-    let ellipsis = b.overflow[0] != Overflow::Visible && *b.style.text_overflow() != TextOverflow::Clip;
+    let ellipsis = b.overflow[0] != Overflow::Visible
+        && *b.style.text_overflow() != TextOverflow::Clip
+        && b.field != Some(FieldText::Typing);
     let balances = *b.style.text_wrap_style() == TextWrapStyle::Balance && !has_floats && flow.floats.is_empty();
     let balanced = if balances { balance(&breaker, &indent, frame.width) } else { None };
     let wraps = *b.style.text_wrap_mode() == TextWrapMode::Wrap;
     let has_marker = b.children().iter().any(|c| engine.tree[*c].is_marker);
+    let trim = Trim::of(b, frame);
+    // Lo que sobra por encima y por debajo de una línea, si hay que recortarla.
+    let spare = |extent: Extent| {
+        let (over, under) = trim::edges(&p.styles[0].computed, &p.styles[0].text);
+        (extent.ascent - over, extent.descent - under)
+    };
 
     let mut floats = FloatPlacer { frame, at, within, next: 0 };
     let mut open = OpenBoxes::new();
@@ -294,6 +308,8 @@ pub(crate) fn layout(engine: &mut Engine<'_>, frame: &Frame, flow: &mut Flow, at
     let mut baselines = Baselines::default();
     let mut cursor = Cursor::default();
     let mut y = origin.y;
+    // Lo que hay que quitar por debajo si ya no hay más líneas.
+    let mut below = Lu::ZERO;
     let (mut is_first, mut after_break) = (true, false);
     while cursor.item < p.items.len() {
         if has_floats {
@@ -305,7 +321,7 @@ pub(crate) fn layout(engine: &mut Engine<'_>, frame: &Frame, flow: &mut Flow, at
         // comprueba que no toque otros de más abajo.
         let saved = has_floats.then(|| flow.floats.clone());
         let mut height = Lu::ZERO;
-        let start = (y, flow.floats.band(y, Lu::ZERO, within));
+        let mut start = (y, flow.floats.band(y, Lu::ZERO, within));
         let (row, draft, mut band, found) = loop {
             if let Some(saved) = &saved {
                 flow.floats = saved.clone();
@@ -378,7 +394,26 @@ pub(crate) fn layout(engine: &mut Engine<'_>, frame: &Frame, flow: &mut Flow, at
         }
         let extent = draft.extent();
         let is_visible = draft.is_visible;
-        let bottom = y + extent.height();
+        let above = if trim.start && is_first && is_visible { spare(extent).0 } else { Lu::ZERO };
+        if above != Lu::ZERO && y == start.0 {
+            // La línea sube con los flotantes que lleva, aunque a los demás les siguen estorbando donde estaban.
+            start.0 -= above;
+            for item in p.items[cursor.item..floats.next].iter().filter(|i| matches!(i.kind, ItemKind::Float)) {
+                engine.tree[p.id(item)].rect.y -= above;
+            }
+        }
+        y -= above;
+        let mut bottom = y + extent.height();
+        if is_visible {
+            below = if trim.end { spare(extent).1 } else { Lu::ZERO };
+            if let Some(clamp) = flow.clamp.filter(|clamp| clamp.is_at_last() && (clamp.trims || trim.end)) {
+                // Donde se cortan las líneas es como si acabaran. Chromium, si acaban justo ahí, no recorta lo que pide la caja que pone el límite.
+                if row.next.item < p.items.len() || !trim.end || !clamp.trims {
+                    bottom -= spare(extent).1;
+                }
+                below = Lu::ZERO;
+            }
+        }
         let is_clamped = is_visible && flow.clamp_line(bottom, row.next.item < p.items.len());
         let place = Place {
             y,
@@ -423,7 +458,7 @@ pub(crate) fn layout(engine: &mut Engine<'_>, frame: &Frame, flow: &mut Flow, at
             }
         }
     }
-    Filled { height: y - origin.y, baselines }
+    Filled { height: y - below - origin.y, baselines }
 }
 
 /// Detrás de un flotante se puede cortar la línea: si lo que sigue tiene que bajar, todo lo que no ocupa nada hasta el último flotante, y lo que va
@@ -629,14 +664,26 @@ pub(crate) struct Clamp {
     end: Option<Lu>,
     /// Ha habido más después.
     exceeded: bool,
+    /// La última que se ve se recorta por debajo.
+    trims: bool,
 }
 
 impl Clamp {
-    pub fn of(style: &ComputedStyle) -> Option<Clamp> {
+    pub fn of(b: &LayoutBox, frame: &Frame) -> Option<Clamp> {
         use faro_css::values::BoxOrient;
-        let NoneOr::Value(lines) = style.line_clamp() else { return None };
-        let applies = *style.box_orient() == BoxOrient::Vertical;
-        applies.then(|| Clamp { left: u32::try_from(*lines).unwrap_or(1).max(1), end: None, exceeded: false })
+        let NoneOr::Value(lines) = b.style.line_clamp() else { return None };
+        let applies = *b.style.box_orient() == BoxOrient::Vertical;
+        applies.then(|| Clamp {
+            left: u32::try_from(*lines).unwrap_or(1).max(1),
+            end: None,
+            exceeded: false,
+            trims: Trim::of(b, frame).end,
+        })
+    }
+
+    /// La línea que viene es la última que se ve.
+    fn is_at_last(self) -> bool {
+        self.left == 1
     }
 
     /// Donde acaba la caja si tiene más líneas de las que se ven.

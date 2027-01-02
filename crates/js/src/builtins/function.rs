@@ -5,7 +5,7 @@ use std::rc::Rc;
 use faro_js_syntax::DynamicKind;
 
 use crate::describe::function_source;
-use crate::function::{Bound, NativeCode, new_native};
+use crate::function::{Bound, Forward, Label, NativeCode, make_forward, new_native};
 use crate::object::{Flags, Object, Property, PropertyDescriptor, new_sloppy_arguments};
 use crate::shape::Attrs;
 use crate::vm::arith::ordinary_has_instance;
@@ -44,11 +44,8 @@ pub(super) fn install(ctx: &mut Context) {
         .method("toString", 0, to_string)
         .accessor("arguments", arguments, ignore)
         .accessor("caller", caller, ignore);
-    for name in ["apply", "call"] {
-        if let Some(Property::Data { value: Value::Object(function), .. }) = proto.own(&ctx.heap().key_from_str(name)) {
-            function.set_flag(Flags::UNTRACED);
-        }
-    }
+    make_forward(ctx, proto, "apply", Forward::Apply);
+    make_forward(ctx, proto, "call", Forward::Call);
     ctx.fill_function(
         &intrinsics.has_instance,
         JsString::new("[Symbol.hasInstance]"),
@@ -154,8 +151,9 @@ fn bind(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let name = JsString::new("bound ").concat(&name).unwrap_or(name);
     let is_constructor = target.is_constructor();
     let proto = target.prototype(ctx)?;
-    let code = NativeCode::Bound(Rc::new(Bound { target, this: args.arg(0).clone(), args: extra.into() }));
-    let bound = new_native(ctx.current_realm(), name, 0, code, is_constructor);
+    let label = Label { name, length: 0 };
+    let code = NativeCode::Bound(Rc::new(Bound { label, target, this: args.arg(0).clone(), args: extra.into() }));
+    let bound = new_native(ctx.current_realm(), code, is_constructor);
     bound.set_flag(Flags::UNTRACED);
     bound.materialize();
     if bound.raw_proto() != proto {

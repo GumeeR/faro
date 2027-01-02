@@ -1,0 +1,51 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lo que tiene nombre se ve como una propiedad de `document`</title><script src="../registro.js"></script>
+<body><form name=uno id=dos></form><img name=foto id=fotoid><img id=soloid><iframe name=marco id=marcoid></iframe><embed name=emb id=embid><object id=obj name=objn></object><form name=rep></form><form name=rep></form><form name=cookie></form><div name=divn id=divi></div><a name=enlace></a>
+<object id=fuera name=fueran><object id=dentro></object></object><object id=conotro>x</object><form name=""></form><form name="7"></form>
+<script>
+const intenta = (f) => { try { return f(); } catch (e) { return e.name; } };
+const que = (v) => v === undefined ? 'nada' : v?.tagName ? v.tagName + '/' + (v.getAttribute('name') ?? '') + '/' + v.id : v && typeof v === 'object' ? Object.prototype.toString.call(v) : String(v);
+const todos = (...names) => log(names.map((n) => n + ' ' + que(document[n]) + ' ' + (n in document)).join(', '));
+prueba('quién se ve', () => {
+  todos('uno', 'dos', 'foto', 'fotoid', 'soloid', 'marco', 'marcoid', 'emb', 'embid', 'obj', 'objn', 'rep', 'divn', 'divi', 'enlace', 'fuera', 'fueran', 'dentro', 'conotro', '', '7', 'nadie');
+  log(document.marco === frames.marco, document.marco === window[0], document[7]?.name, document.rep.length, document.rep instanceof HTMLCollection, document.rep === document.rep, [...document.rep].every((f) => f.name === 'rep'));
+});
+prueba('tapan lo del documento', () => {
+  log(que(document.cookie), typeof Object.getOwnPropertyDescriptor(Document.prototype, 'cookie').get.call(document));
+  const f = document.createElement('form'); f.name = 'getElementById'; document.body.append(f);
+  log(que(document.getElementById), typeof Document.prototype.getElementById.call(document, 'dos'));
+  f.remove(); log(typeof document.getElementById);
+  f.name = 'body'; document.body.append(f); log(que(document.body)); f.name = 'otra'; log(que(document.body), que(document.otra)); f.remove();
+});
+prueba('como propiedad', () => {
+  log(Object.hasOwn(document, 'uno'), Object.hasOwn(document, 'nadie'), Object.keys(document).join(), Object.getOwnPropertyNames(document).join());
+  const d = Object.getOwnPropertyDescriptor(document, 'uno'); log(que(d.value), d.writable, d.enumerable, d.configurable);
+  log(Object.getOwnPropertyDescriptor(document, 'location').configurable);
+});
+prueba('escribir y borrar', () => {
+  document.uno = 5; log(que(document.uno));
+  log(intenta(() => { 'use strict'; document.uno = 6; return que(document.uno); }));
+  log(intenta(() => que(Object.defineProperty(document, 'foto', { value: 1, configurable: true }).foto)));
+  log(intenta(() => { 'use strict'; return delete document.emb; }), que(document.emb));
+  document.mia = 3; log(document.mia, Object.hasOwn(document, 'mia'));
+  const f = document.createElement('form'); f.name = 'mia'; document.body.append(f); log(que(document.mia)); f.remove(); log(document.mia); delete document.mia; log(document.mia);
+});
+prueba('sigue a la página', () => {
+  // Muchas veces por el mismo sitio, para que lo que se recuerde de una no valga en la siguiente.
+  const lee = () => que(document.nueva), seen = [], f = document.createElement('form');
+  for (let i = 0; i < 3; i++) { for (let j = 0; j < 300; j++) lee(); seen.push(lee()); f.name = 'nueva'; document.body.append(f); seen.push(lee()); for (let j = 0; j < 300; j++) lee(); f.name = 'vieja'; seen.push(lee()); f.name = 'nueva'; seen.push(lee()); f.remove(); }
+  log(seen);
+  const img = document.createElement('img'); img.id = 'nueva'; document.body.append(img); log(lee()); img.name = 'x'; log(lee()); img.id = ''; log(lee()); img.id = 'nueva'; log(lee()); img.name = ''; log(lee()); img.remove();
+  const o = document.createElement('object'); o.id = 'nueva'; document.body.append(o); log(lee()); o.append(document.createElement('object')); log(lee()); o.textContent = ''; log(lee()); o.remove(); log(lee());
+  const box = document.createElement('div'); document.body.append(box); box.innerHTML = '<p><form name=nueva></form></p>'; log(lee()); box.innerHTML = ''; log(lee());
+  const hijo = Object.create(document), h = () => que(hijo.nueva); for (let j = 0; j < 300; j++) h(); box.innerHTML = '<form name=nueva></form>'; log(h()); box.remove(); log(h());
+});
+prueba('otros documentos', () => {
+  const d = new DOMParser().parseFromString('<form name=f></form><img name=i>', 'text/html'); log(que(d.f), que(d.i), que(d.uno), Object.hasOwn(d, 'f'));
+  const x = new DOMParser().parseFromString('<form xmlns="http://www.w3.org/1999/xhtml" name="f"/>', 'text/xml'); log(x.constructor.name, que(x.f));
+  const h = document.implementation.createHTMLDocument(''); h.body.innerHTML = '<form name=g></form>'; log(que(h.g));
+  const m = document.querySelector('iframe').contentDocument; m.body.innerHTML = '<form name=z></form>'; log(que(m.z), m.defaultView.eval('document.z.name'), que(document.z));
+});
+prueba('desde un atributo', () => {
+  const b = document.createElement('button'); b.setAttribute('onclick', 'visto = uno.id'); document.body.append(b); b.click(); log(window.visto); b.remove();
+});
+</script>

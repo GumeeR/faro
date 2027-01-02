@@ -38,6 +38,8 @@ pub(crate) enum Step {
     Scroll(u32),
     /// Lo que se haya movido una caja `sticky`.
     Stick(u32),
+    /// Lo que se haya movido el ancla de una caja anclada.
+    Follow(u32),
     /// Lo que se haya movido algo que se mueve solo.
     Move(u32),
     /// Una lente. No hay matriz plana que las pase a las de fuera.
@@ -89,6 +91,19 @@ pub(crate) struct Stick {
     pub area: Rect<Lu>,
     /// Lo que se le ha sumado al sitio de lo que lleva: todo lo que la movían las cajas `sticky` al escribirla, menos los píxeles enteros.
     pub at: Point<Lu>,
+}
+
+/// Unas coordenadas que se mueven con algo que está en otra parte: las de una caja anclada.
+#[derive(Clone, Debug)]
+pub(crate) struct Follow {
+    /// A lo ancho y a lo alto.
+    pub axes: [bool; 2],
+    /// Las cajas con barra que mueven a su ancla y no a ella.
+    pub scrollers: Vec<u32>,
+    /// Y las `sticky`.
+    pub pegs: Vec<u32>,
+    /// Lo que se ha dejado sumado al sitio de lo que lleva de lo que la mueven las `sticky`: ver [`Poses::rest`].
+    pub rest: Point<Lu>,
 }
 
 /// Un trozo en el que hay que preguntar a la página: en unas coordenadas y con lo que lo recorta.
@@ -171,6 +186,8 @@ pub(crate) struct Poses {
     pegs: Vec<Pose>,
     /// De cada una, los píxeles que se ha movido desde donde se ha escrito, y los que quedan quitando lo que ya la mueven las de fuera.
     sticks: Vec<(Point<i32>, Point)>,
+    /// Lo que se ha movido cada caja anclada desde donde se ha escrito.
+    follows: Vec<Point>,
     /// De cada cosa que se mueve sola, lo que pasa sus coordenadas a las de fuera. `None` si ahora no se ve.
     moves: Vec<Option<Affine>>,
     /// Alguna ha quedado en un sitio en el que lo que lleva dentro se ajusta a los píxeles de otra manera.
@@ -253,6 +270,29 @@ impl Poses {
         self.is_off |= is_off;
     }
 
+    /// La siguiente caja anclada. `tracks` son las cajas con barra, que ya están todas.
+    pub fn add_follow(&mut self, follow: &Follow, tracks: &[Track]) {
+        let (own, scale) = (self.way(&follow.pegs).0, f64::from(self.scale));
+        let mut is_off = false;
+        let mut step = |axis: usize, own: Lu, pixels: i32, rest: Lu, offset: &dyn Fn(usize) -> i32| {
+            if !follow.axes[axis] {
+                return 0.0;
+            }
+            let scrolled: f64 = follow
+                .scrollers
+                .iter()
+                .map(|i| tracks[*i as usize].anchor[axis] - f64::from(offset(*i as usize)))
+                .sum();
+            let far = f64::from((own - rest).raw()) / f64::from(Lu::SCALE);
+            is_off |= [far, far * scale].iter().any(|v| (v - v.round()).abs() >= 1e-4);
+            ((scrolled + f64::from(pixels) + (far * scale).round()) / scale) as f32
+        };
+        let x = step(0, own.own.x, own.pixels.x, follow.rest.x, &|i| self.offsets[i].1.x);
+        let y = step(1, own.own.y, own.pixels.y, follow.rest.y, &|i| self.offsets[i].1.y);
+        self.follows.push(Point::new(x, y));
+        self.is_off |= is_off;
+    }
+
     /// Lo siguiente que se mueve solo.
     pub fn add_move(&mut self, at: Option<Affine>) {
         self.moves.push(at);
@@ -270,6 +310,7 @@ impl Poses {
             Step::Still(own) => own,
             Step::Scroll(i) => shift(self.tracks.get(i as usize)),
             Step::Stick(i) => shift(self.sticks.get(i as usize).map(|(_, by)| by)),
+            Step::Follow(i) => shift(self.follows.get(i as usize)),
             Step::Move(i) => self.moves.get(i as usize).copied().flatten().unwrap_or(Affine::scale(0.0, 0.0)),
             Step::Lens(_) => Affine::IDENTITY,
         }
@@ -289,6 +330,7 @@ pub(crate) struct Sheet {
     pub tracks: Vec<Track>,
     pub pegs: Vec<Pegged>,
     pub sticks: Vec<Stick>,
+    pub follows: Vec<Follow>,
     pub tilts: Vec<Tilt>,
     /// Lo que se mueve solo, y la hora a la que se ha escrito todo en el reloj de la página.
     pub moves: Vec<Moving>,
@@ -343,6 +385,7 @@ impl Sheet {
         self.tracks.iter().enumerate().for_each(|(i, track)| poses.add_track(track, self.offset(i, offsets)));
         self.pegs.iter().for_each(|peg| poses.add_peg(peg));
         self.sticks.iter().for_each(|stick| poses.add_stick(stick));
+        self.follows.iter().for_each(|follow| poses.add_follow(follow, &self.tracks));
         self.moves.iter().for_each(|moving| poses.add_move(moving.flat(self.hour_of(moving, at))));
         poses
     }
@@ -354,7 +397,7 @@ impl Sheet {
 
     /// Ver [`Roll::is_exact`](crate::Roll::is_exact).
     pub fn is_exact(&self, offsets: &[Point<Lu>]) -> bool {
-        self.sticks.is_empty() || !self.poses(offsets, None).is_off
+        self.sticks.is_empty() && self.follows.is_empty() || !self.poses(offsets, None).is_off
     }
 
     /// Lo que pasa cada una de las coordenadas a las de la ventana o, si se ven por una lente, a las del otro lado de ella.
@@ -527,7 +570,7 @@ impl Sheet {
                     Step::Still(own) => own.apply_rect(&rect),
                     // Lo de dentro puede estar en cualquier parte de lo que enseña.
                     Step::Scroll(i) => self.port_in(&self.tracks[i as usize], parent),
-                    Step::Stick(_) | Step::Lens(_) | Step::Move(_) => EVERYTHING,
+                    Step::Stick(_) | Step::Follow(_) | Step::Lens(_) | Step::Move(_) => EVERYTHING,
                 };
                 space = parent;
             }

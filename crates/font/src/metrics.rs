@@ -4,6 +4,7 @@
 //! unas. De estas depende `line-height: normal`, así que un píxel de diferencia mueve toda la página.
 
 use crate::Face;
+use crate::emoji;
 use crate::shape::ShapeFont;
 use crate::tables::name;
 use crate::web::FaceRule;
@@ -58,7 +59,7 @@ impl FontMetrics {
         let varied = |value: i16, tag: &[u8; 4]| f32::from(value) + face.metric_delta(tag, font.coords);
 
         // Los emoji de Apple ocupan más de lo que dicen a tamaños pequeños, también a lo alto.
-        let line_scale = font.size * font.advance_scale;
+        let line_scale = if face.is_apple_emoji() { emoji::image_size(font.size) } else { font.size };
         let [ascender, descender, mut line_gap] = line_box(font);
         // A las fuentes descargadas no se les permite juntar las líneas. Algunas del sistema lo hacen.
         if rule.is_some() {

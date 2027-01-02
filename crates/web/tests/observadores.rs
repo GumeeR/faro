@@ -138,3 +138,89 @@ fn frames_fall_on_the_screen_grid_one_per_refresh() {
         }
     });
 }
+
+/// Una caja al azar, con otras dentro. Casi todas las que llevan barra tienen a dónde ir.
+fn some_box(seed: &mut u64, depth: u32, count: &mut u32) -> String {
+    let mut pick = |list: &[&str]| list[random(seed, list.len() as u64) as usize].to_owned();
+    let mut style = pick(&[
+        "",
+        "",
+        "overflow:auto;height:90px",
+        "overflow:auto;height:120.5px;width:150px",
+        "overflow:hidden;height:70px",
+        "overflow-x:clip;width:80px",
+    ]);
+    style += &pick(&[
+        "",
+        "",
+        "",
+        ";transform:translate(7px,-12.25px)",
+        ";transform:scale(1.5)",
+        ";transform:scale(.3)",
+        ";transform:rotate(30deg)",
+        ";perspective:90px",
+        ";transform:rotateX(40deg)",
+    ]);
+    style += &pick(&[
+        "",
+        "",
+        "",
+        "",
+        ";position:sticky;top:5px",
+        ";position:relative;left:20px",
+        ";position:absolute;top:130px",
+        ";position:fixed;top:40px",
+        ";display:inline-block",
+    ]);
+    style += &pick(&[
+        "",
+        "",
+        ";border:3px solid",
+        ";padding:7.3px",
+        ";clip-path:inset(10px 0 5px 0)",
+        ";columns:2",
+        ";direction:rtl",
+        ";margin-top:33px",
+    ]);
+    let id = *count;
+    *count += 1;
+    let mut inside = String::new();
+    for _ in 0..if depth == 0 { 0 } else { 1 + random(seed, 4) } {
+        inside += &some_box(seed, depth - 1, count);
+    }
+    let fill = 20 + random(seed, 90);
+    format!("<div id=c{id} style='{style}'>{inside}<div id=d{id} style='height:{fill}.4px;width:60px'></div></div>")
+}
+
+/// Al desplazar no se vuelve a medir nada de lo que se mira. En las pruebas, [`Page`] comprueba cada vez que al medirlo saldría lo mismo.
+#[test]
+fn desplazar_cualquier_cosa_da_lo_mismo_que_medirlo_todo() {
+    spacious(|| {
+        for page_seed in 1..=25 {
+            let (mut seed, mut count) = ((page_seed * 0x9e37_79b9) | 1, 0);
+            let boxes: String = (0..4).map(|_| some_box(&mut seed, 3, &mut count)).collect();
+            let html = format!("<style>body{{margin:0}}</style>{boxes}<div style='height:3000px'></div>");
+            let mut page = open(&Rc::new(Web::default()), &html);
+            js(
+                &mut page,
+                "log = 0; all = [...document.querySelectorAll('[id]')]; const count = (list) => { log += list.length; };
+                for (const o of [{}, { threshold: [0, .2, .5, 1] }, { rootMargin: '-20% 10px 5%', threshold: [.1, .9] }, { root: document }]) { const io = new IntersectionObserver(count, o); all.forEach((e) => io.observe(e)); }
+                for (const root of all.filter((e) => e.scrollHeight > e.clientHeight)) { const io = new IntersectionObserver(count, { root, threshold: [0, 1] }); root.querySelectorAll('[id]').forEach((e) => io.observe(e)); }",
+            );
+            run(&mut page, 50);
+            for _ in 0..60 {
+                let (who, to) = (random(&mut seed, u64::from(count) + 4), random(&mut seed, 160));
+                let order = match random(&mut seed, 12) {
+                    0 => format!("c{}.style.transform = 'translateY({to}px)'", who % u64::from(count)),
+                    1 => format!("c{}.style.color = 'rgb({to},0,0)'", who % u64::from(count)),
+                    2 => format!("d{}.style.height = '{to}px'", who % u64::from(count)),
+                    _ if who >= u64::from(count) => format!("scrollTo(0, {})", to * 7),
+                    _ => format!("c{who}.scrollTop = {to}; c{who}.scrollLeft = {}", to / 4),
+                };
+                js(&mut page, &order);
+                run(&mut page, 20);
+            }
+            assert!(js(&mut page, "log").parse::<u32>().is_ok_and(|log| log > 0));
+        }
+    });
+}

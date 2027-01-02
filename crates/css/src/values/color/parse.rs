@@ -162,7 +162,7 @@ fn component(p: &mut Parser<'_>, hue: bool, channels: &Channels) -> Option<Compo
         return channel;
     }
     if let Some(Token::Function(_)) = p.peek() {
-        let syntax = CalcSyntax { percent: PercentBasis::Itself, keywords: channels };
+        let syntax = CalcSyntax { keywords: channels, ..CalcSyntax::new(PercentBasis::Itself) };
         let (node, ty) = parse_math(p, &syntax)?;
         let angle = hue && ty == CalcType::of(Quantity::Angle);
         let valid = ty == CalcType::NUMBER || angle || (!hue && ty == CalcType::of(Quantity::Percent));

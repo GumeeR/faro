@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Cómo se recorren Headers, URLSearchParams y FormData</title><script src="../registro.js"></script>
+<body><script>
+const t = (n, f) => { let v; try { v = f(); } catch (e) { v = `${e.name}: ${e.message}`; } log(n + ':', typeof v === 'string' ? v : JSON.stringify(v)); };
+prueba('todo', () => {
+for (const [n, mk] of [['Headers', () => new Headers({ a: '1', b: '2', c: '3' })], ['URLSearchParams', () => new URLSearchParams('a=1&b=2&c=3')], ['FormData', () => { const f = new FormData(); f.append('a', '1'); f.append('b', '2'); f.append('c', '3'); return f; }]]) {
+  const o = mk(), P = Object.getPrototypeOf(o), I = Object.getPrototypeOf(o.entries());
+  t(n + ' propias', () => Object.getOwnPropertyNames(P).filter((k) => ['entries', 'keys', 'values', 'forEach'].includes(k)).map((k) => k + JSON.stringify(Object.getOwnPropertyDescriptor(P, k)) + P[k].length + P[k].name));
+  t(n + ' iterator', () => [P[Symbol.iterator] === P.entries, Object.getOwnPropertyDescriptor(P, Symbol.iterator).enumerable, P[Symbol.iterator].name]);
+  t(n + ' del que recorre', () => [Reflect.ownKeys(I).map(String), Object.getOwnPropertyDescriptor(I, 'next').enumerable, I.next.length, I.next.name, String(o.keys()), I === Object.getPrototypeOf(o.keys()), Object.getPrototypeOf(I) === Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]())), o.keys()[Symbol.iterator]() === o.keys()]);
+  t(n + ' next de otro', () => I.next.call({})); t(n + ' next de otra clase', () => I.next.call([][Symbol.iterator]())); t(n + ' entries de otro', () => P.entries.call({}));
+  t(n + ' forEach sin nada', () => o.forEach()); t(n + ' forEach de un texto', () => o.forEach('a')); t(n + ' forEach de un objeto', () => o.forEach({}));
+  t(n + ' forEach', () => { const r = []; o.forEach(function (v, k, x) { r.push(k, v, x === o, this.z, arguments.length); }, { z: 1 }); return r; });
+  t(n + ' borrar mientras', () => { const o = mk(), r = []; for (const [k] of o) { r.push(k); o.delete(k); } return r; });
+  t(n + ' borrar en forEach', () => { const o = mk(), r = []; o.forEach((v, k) => { r.push(k); o.delete(k); }); return r; });
+  t(n + ' después de acabar', () => { const o = mk(), i = o.keys(), r = []; for (;;) { const s = i.next(); if (s.done) break; r.push(s.value); } o.append('z', '9'); r.push(i.next()); return r; });
+  t(n + ' otra vez', () => { const i = o.entries(); return [i.next().value, i.next().value, [...i], [...i]]; });
+}
+});
+</script>

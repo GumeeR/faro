@@ -35,6 +35,7 @@
 //!   haga `fetch()` tiene que mirar [`Visibility`] y no enseñar el cuerpo de una respuesta opaca.
 //! - [`CookieJar`] tiene lo que necesita `document.cookie`, [`BlobStore`] las direcciones `blob:` y [`WebSocket`] lo suyo.
 //! - [`cors`] son reglas puras, sin red.
+//! - [`Gate`] decide qué no llega a salir. Sin ninguno, sale todo.
 //!
 //! Por dentro, HTTP/1.1, HTTP/2 y WebSocket son máquinas de estados que reciben y devuelven bytes, sin sockets ni relojes. `net` les pone
 //! dos hilos por conexión, y `client` ordena el recorrido: seguridad, permisos, caché, red y redirecciones.
@@ -76,6 +77,7 @@ pub mod date;
 mod decode;
 mod error;
 mod fetch;
+mod gate;
 mod h1;
 mod h2;
 mod headers;
@@ -95,8 +97,10 @@ pub use client::{Client, ClientBuilder, Fetch, Served, Sighting, SocketEvent, So
 pub use cookie::{Cookie, CookieJar, SameSite, public_suffix, registrable_domain};
 pub use error::{Error, ErrorKind, Result};
 pub use fetch::cors;
+pub use fetch::name::user_agent;
 pub use fetch::referrer::ReferrerPolicy;
 pub use fetch::site::{is_same_site, is_trustworthy};
+pub use gate::{Gate, Tally, Verdict};
 pub use headers::Headers;
 pub use mime::Mime;
 pub use net::{Connector, Duplex, Tls, TlsProvider, TlsSession};

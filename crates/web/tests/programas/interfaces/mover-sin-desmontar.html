@@ -1,0 +1,49 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<style>@keyframes a{from{left:0}to{left:100px}} #anim{position:relative;animation:a 100s linear}</style>
+<div id=uno><iframe id=m srcdoc="<p>hijo"></iframe><input id=i><div id=anim>x</div></div><div id=dos></div>
+<x-a></x-a><x-b></x-b>
+<script>
+const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const avisos = [];
+customElements.define('x-a', class extends HTMLElement { connectedCallback() { avisos.push('a+'); } disconnectedCallback() { avisos.push('a-'); } connectedMoveCallback() { avisos.push('a~' + this.parentNode.id); } });
+customElements.define('x-b', class extends HTMLElement { connectedCallback() { avisos.push('b+' + this.isConnected); } disconnectedCallback() { avisos.push('b-' + this.isConnected); } });
+prueba('lo que se queda como estaba', async () => {
+  await new Promise((ok) => (document.readyState === 'complete' ? ok() : addEventListener('load', ok)));
+  await pausa(200);
+  const w = m.contentWindow; w.marca = 7; let cargas = 0; m.onload = () => cargas++;
+  i.focus(); let perdidas = 0; i.onblur = () => perdidas++;
+  const animacion = anim.getAnimations()[0], antes = animacion.currentTime;
+  const cambios = []; new MutationObserver((l) => { for (const r of l) cambios.push(r.target.id + ' +' + r.addedNodes.length + ' -' + r.removedNodes.length); }).observe(document.body, { childList: true, subtree: true });
+  dos.moveBefore(m, null); dos.moveBefore(i, m); dos.moveBefore(anim, null);
+  await pausa(200);
+  log(m.parentNode, m.contentWindow === w, w.marca, cargas);
+  log(document.activeElement, perdidas);
+  log(anim.getAnimations()[0] === animacion, animacion.currentTime > antes, animacion.playState);
+  log(cambios);
+});
+prueba('elementos propios', () => {
+  avisos.length = 0;
+  dos.moveBefore(document.querySelector('x-a'), dos.firstChild); dos.moveBefore(document.querySelector('x-b'), null);
+  log(avisos);
+});
+prueba('lo que se añade desde el aviso se pone como siempre', async () => {
+  const hechos = []; window.hecho = (x) => hechos.push(x);
+  customElements.define('x-c', class extends HTMLElement { connectedCallback() { hecho('c+'); } });
+  customElements.define('x-d', class extends HTMLElement {
+    connectedMoveCallback() {
+      const s = document.createElement('script'); s.textContent = 'hecho("guion")';
+      const f = document.createElement('iframe'); f.srcdoc = '<p>dentro'; f.onload = () => hecho('marco ' + f.contentDocument.body.textContent);
+      document.body.append(s, document.createElement('x-c'), f);
+    }
+  });
+  const e = document.createElement('x-d'); uno.append(e); dos.moveBefore(e, null);
+  await pausa(200); log(hechos);
+});
+prueba('lo que no se puede', () => {
+  const suelto = document.createElement('div'), texto = document.createTextNode('t'), c = document.createComment('c');
+  log(lanza(() => dos.moveBefore(suelto, null)), lanza(() => suelto.moveBefore(uno, null)), lanza(() => uno.moveBefore(document.body, null)), lanza(() => dos.moveBefore(i)), lanza(() => dos.moveBefore(i, uno)), lanza(() => dos.moveBefore(null, null)), lanza(() => dos.moveBefore(document.doctype, null)), lanza(() => dos.moveBefore(document.createDocumentFragment(), null)));
+  const otro = document.createElement('div'); otro.append(texto, c); const hijo = document.createElement('b'); otro.append(hijo);
+  log(lanza(() => otro.moveBefore(c, texto)), otro.firstChild === c, lanza(() => otro.moveBefore(hijo, hijo)), otro.childNodes.length);
+  dos.moveBefore(i, i); log(i.parentNode, typeof uno.moveBefore, typeof document.moveBefore, typeof document.createDocumentFragment().moveBefore, typeof texto.moveBefore);
+});
+</script>

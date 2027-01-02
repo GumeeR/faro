@@ -5,14 +5,14 @@
 
 use faro_base::hash::HashMap;
 use std::cell::RefCell;
-use std::rc::Weak;
+use std::rc::{Rc, Weak};
 
 use super::object::for_each_entry;
 use crate::jobs::Job;
 use crate::memory::Reservation;
 use crate::object::{NativeData, Object, WeakObject};
 use crate::symbol::{SymbolInner, SymbolKind};
-use crate::{Args, Context, JsResult, Symbol, Trace, Tracer, Value};
+use crate::{Args, Context, Forker, JsResult, Symbol, Trace, Tracer, Value};
 
 /// Un `WeakMap` o un `WeakSet`.
 struct WeakTable {
@@ -29,6 +29,10 @@ impl Trace for WeakTable {
 impl NativeData for WeakTable {
     fn class_name(&self) -> &'static str {
         if self.is_set { "WeakSet" } else { "WeakMap" }
+    }
+
+    fn fork(&self, forker: &mut Forker) -> Option<Rc<dyn NativeData>> {
+        Some(Rc::new(WeakTable { id: forker.weak_map(self.id), is_set: self.is_set }))
     }
 }
 
@@ -164,7 +168,7 @@ fn install_set(ctx: &mut Context) {
         .tag("WeakSet");
 }
 
-fn table(ctx: &mut Context, this: &Value, is_set: bool, method: &str) -> JsResult<std::rc::Rc<WeakTable>> {
+fn table(ctx: &mut Context, this: &Value, is_set: bool, method: &str) -> JsResult<Rc<WeakTable>> {
     match this.as_object().and_then(Object::data::<WeakTable>).filter(|table| table.is_set == is_set) {
         Some(table) => Ok(table),
         None => {

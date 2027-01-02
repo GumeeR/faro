@@ -83,8 +83,8 @@ fn written(face: &FontFace) -> [String; SHOWN.len()] {
 fn rule_arg(ctx: &mut Context, value: &Value) -> JsResult<(FontFaceRule, bool)> {
     let css = world(ctx).core.borrow().style_context();
     let (mut rule, mut is_valid) = (FontFaceRule::default(), true);
-    for pair in ctx.list_from_iterable(value)? {
-        let pair = ctx.list_from_iterable(&pair)?;
+    for pair in items(ctx, value)? {
+        let pair = items(ctx, &pair)?;
         let (name, value) = (text(ctx, &pair, 0)?, text(ctx, &pair, 1)?);
         let is_understood = !value.trim().is_empty() && rule.set_descriptor(&name, &value, &css);
         if name == "font-family" && !is_understood {

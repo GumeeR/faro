@@ -1,0 +1,18 @@
+— los nombres de antes
+null 0 null 0 0
+"dos":2 "uno ":1
+["\"uno \":1 \"dos\":2,[object StaticRange],false"]
+— sombras
+BODY:1 BODY:2
+BODY:1 BODY:2
+"dentro":1 "dentro":4
+BODY:2 BODY:3
+#document-fragment:0 #document-fragment:1
+"hondo":1 "hondo":3
+— atributos con espacio
+x:cosa cosa urn:x 1 hola p null null
+1 p null
+1 2 3
+null true <p#p>
+y:cosa null NotFoundError q
+InUseAttributeError TypeError

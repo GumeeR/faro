@@ -11,7 +11,10 @@ mod parse;
 pub(crate) use functions::MathFunction;
 pub(crate) use parse::{CalcSyntax, PercentBasis, parse_math, parse_sum_inside};
 
+use std::sync::Arc;
+
 use super::Magnify;
+use super::anchor::AnchorFunction;
 use super::units::{Quantity, Unit};
 use super::writer::{CssWriter, ToCss};
 
@@ -70,6 +73,8 @@ pub(crate) enum Node {
     /// Operación con división o producto de magnitudes, que se deja como se escribió.
     Typed(Operator, Box<[Node; 2]>),
     Call(MathFunction, Vec<Node>),
+    /// Una medida de un ancla.
+    Anchor(Arc<AnchorFunction>),
 }
 
 /// Suma a medio hacer. Se le van añadiendo términos y se ordena una sola vez, al acabar.
@@ -133,6 +138,7 @@ impl Magnify for Node {
             Node::Sum(terms) => terms.iter_mut().for_each(|(_, term)| term.magnify(factor)),
             Node::Product(nodes) | Node::Call(_, nodes) => nodes.magnify(factor),
             Node::Typed(_, sides) => sides.magnify(factor),
+            Node::Anchor(function) => Arc::make_mut(function).magnify(factor),
         }
     }
 }
@@ -225,6 +231,7 @@ impl Node {
     pub fn any(&self, test: &impl Fn(&Node) -> bool) -> bool {
         match self {
             Node::Literal(..) | Node::Keyword(_) => test(self),
+            Node::Anchor(function) => test(self) || function.fallback_node().is_some_and(|fallback| fallback.any(test)),
             Node::Sum(terms) => terms.iter().any(|(_, t)| t.any(test)),
             Node::Product(items) | Node::Call(_, items) => items.iter().any(|n| n.any(test)),
             Node::Typed(_, sides) => sides.iter().any(|n| n.any(test)),
@@ -284,6 +291,7 @@ impl Node {
                 sides[1].write(w, true);
             }
             Node::Call(function, args) => function.write(w, args),
+            Node::Anchor(function) => function.write(w),
         }
         if parens {
             w.char(')');
@@ -305,7 +313,8 @@ fn write_literal(w: &mut CssWriter, value: f64, unit: Unit) {
 impl ToCss for Node {
     /// Como valor suelto: con `calc()` alrededor, salvo que ya sea una función de comparación.
     fn to_css(&self, w: &mut CssWriter) {
-        let bare = matches!(self, Node::Call(function, _) if function.stands_alone());
+        let bare =
+            matches!(self, Node::Call(function, _) if function.stands_alone()) || matches!(self, Node::Anchor(_));
         if bare {
             return self.write(w, false);
         }

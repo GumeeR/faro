@@ -69,6 +69,11 @@ impl Scrolls {
         }
     }
 
+    /// Lo que se ha movido y aún no se ha terminado de contar.
+    pub fn nodes(&self) -> impl Iterator<Item = NodeId> + '_ {
+        self.moved.iter().chain(&self.settled).chain(&self.held).copied()
+    }
+
     /// Hay algo que contar en el próximo fotograma.
     pub fn is_due(&self) -> bool {
         !self.moved.is_empty() || !self.settled.is_empty()

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Lo que avisa el navegador no depende de lo que la página haya cambiado en la biblioteca</title><script src="../registro.js"></script>
+<body><div id=a style="height: 50px; width: 20px">a</div>
+<script>
+// Cada función de la biblioteca falla si se usa mientras `roto`, y queda apuntado quién la ha usado.
+let roto = false; const usadas = [], { apply } = Reflect, { defineProperty, getOwnPropertyDescriptor } = Object, { ownKeys } = Reflect;
+// Quien pasa la prueba usa la biblioteca para preguntar: no se rompe nada hasta que lo ha hecho.
+const termina = registro.terminado, preguntado = new Promise((ok) => { registro.terminado = () => { setTimeout(ok, 30); return termina(); }; });
+const parte = (o, nombre, menos = []) => {
+  const nombres = ownKeys(o);
+  for (let i = 0; i < nombres.length; i++) {
+    const k = nombres[i], d = getOwnPropertyDescriptor(o, k);
+    if (k === 'constructor' || menos.includes(k) || typeof d.value !== 'function' || !d.configurable) continue;
+    const f = d.value;
+    defineProperty(o, k, { ...d, value: function (...args) { if (roto) { usadas[usadas.length] = nombre + '.' + String(k); throw new Error('rota'); } return apply(f, this, args); } });
+  }
+};
+const rompe = () => {
+  for (const C of [Array, Map, Set, WeakMap, WeakSet, WeakRef, Promise, String, RegExp, Number, Date, ArrayBuffer]) parte(C.prototype, C.name);
+  for (const n of ['Object', 'Reflect', 'JSON', 'Math', 'Array', 'Promise', 'Number', 'String']) parte(window[n], n, ['prototype']);
+  parte(Object.getPrototypeOf(Uint8Array.prototype), 'TypedArray'); parte(Object.getPrototypeOf([][Symbol.iterator]()), 'ArrayIterator'); parte(Function.prototype, 'Function', ['toString', Symbol.hasInstance]);
+  for (const C of [Event, EventTarget, Node, Element, AbortSignal, Blob, MessagePort, Response, Headers]) parte(C.prototype, C.name);
+};
+// Hace algo con todo roto hasta que avisan, y dice lo que ha llegado.
+const caso = (nombre, f) => prueba(nombre, async () => {
+  // El registro encadena promesas: que acabe antes.
+  for (let i = 0; i < 5; i++) await null;
+  usadas.length = 0;
+  const visto = await new Promise((listo) => {
+    const llega = (x) => { roto = false; listo(x); }, tope = setTimeout(() => llega('no avisa'), 1500);
+    try { f(llega, () => { roto = true; }); } catch (e) { llega(e.message); }
+  });
+  roto = false; log(visto, usadas.join());
+});
+prueba('se rompe', async () => { await preguntado; rompe(); });
+caso('cruces', (llega, ya) => { new IntersectionObserver((l) => llega([l.length, l[0].isIntersecting, l[0].target.id])).observe(a); ya(); });
+caso('medidas', (llega, ya) => { new ResizeObserver((l) => llega([l.length, l[0].contentRect.width])).observe(a); ya(); });
+caso('cambios', (llega, ya) => { new MutationObserver((l) => llega([l.length, l[0].attributeName])).observe(a, { attributes: true }); a.title = 'x'; ya(); });
+caso('sucesos', (llega, ya) => { const o = new EventTarget(), e = new CustomEvent('x', { detail: 3 }), envia = o.dispatchEvent; o.addEventListener('x', (e) => llega([e.type, e.detail, e.target === o])); a.addEventListener('scroll', () => 0); setTimeout(() => o.dispatchEvent(e)); });
+caso('medios', (llega, ya) => { const m = matchMedia('(min-width: 1px)'); requestAnimationFrame(() => llega(m.matches)); ya(); });
+caso('abortar', (llega, ya) => { const c = new AbortController(), s = AbortSignal.any([c.signal]); s.onabort = (e) => llega([e.type, s.aborted, s.reason.name]); ya(); c.abort(); });
+caso('a su hora', (llega, ya) => { const s = AbortSignal.timeout(5); s.onabort = () => llega(s.reason.name); ya(); });
+caso('puertos', (llega, ya) => { const c = new MessageChannel(); c.port1.onmessage = (e) => llega([e.data.a, e.ports.length]); c.port2.postMessage({ a: [1, new Map([[1, 2]])] }); ya(); });
+caso('leer un archivo', (llega, ya) => { const r = new FileReader(); r.onload = () => llega(r.result); r.readAsText(new Blob(['hola'])); ya(); });
+caso('respuestas', (llega, ya) => { const r = new Response('{"a":1}'), p = r.text(); p.then(llega, (e) => llega(e.message)); ya(); });
+caso('pedir', (llega, ya) => { const p = fetch('data:text/plain,hola'); p.then((r) => llega([r.status, r.ok, r.type]), (e) => llega(e.message)); ya(); });
+caso('pedir a la antigua', (llega, ya) => { const x = new XMLHttpRequest(); x.open('GET', 'data:text/plain,hola'); x.onload = () => llega([x.status, x.responseText]); x.onerror = () => llega('mal'); x.send(); ya(); });
+caso('rendimiento', (llega, ya) => { new PerformanceObserver((l) => llega(l.getEntries()[0].name)).observe({ entryTypes: ['mark'] }); performance.mark('uno'); ya(); });
+caso('historial', (llega, ya) => { onhashchange = (e) => llega(e.type); location.hash = 'b'; ya(); });
+caso('fotogramas', (llega, ya) => { requestAnimationFrame((t) => llega(typeof t)); ya(); });
+</script>

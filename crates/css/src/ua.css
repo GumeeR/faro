@@ -420,6 +420,7 @@ dialog:modal {
   max-height: none !important;
   margin: 0 !important;
   transform: none !important;
+  object-fit: contain;
 }
 iframe:fullscreen { border: none !important; padding: 0 !important }
 

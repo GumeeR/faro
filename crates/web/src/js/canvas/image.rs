@@ -1,12 +1,25 @@
 //! Dibujar imágenes.
 
 use super::*;
+use crate::js::secret;
+use crate::js::target::Target;
 use faro_paint::Film as _;
 
 /// Lo que se puede dibujar con `drawImage`, y lo que mide. `None` si todavía no hay nada que dibujar.
 pub(super) fn picture(ctx: &mut Context, value: &Value, method: &str) -> JsResult<Option<(Picture, f32, f32)>> {
-    let world = world(ctx);
-    let node = as_node(ctx, value);
+    // Puede ser de otro marco, y los que no están en ninguna página llevan dentro uno que sí es un elemento.
+    let own = ["OffscreenCanvas", "ImageBitmap"].iter().find_map(|class| secret::read(value, class, 0));
+    if own.as_ref().is_some_and(Value::is_nullish) {
+        let message =
+            format!("Failed to execute '{method}' on 'CanvasRenderingContext2D': The image source is detached.");
+        return Err(exception(ctx, "InvalidStateError", &message));
+    }
+    let object = own.as_ref().unwrap_or(value).as_object().cloned();
+    let world = match &object {
+        Some(object) => ctx.at_home(object, |ctx| world(ctx)),
+        None => world(ctx),
+    };
+    let node = object.and_then(|object| object.data::<Target>()?.node());
     let is = |name: &Name| node.is_some_and(|n| world.read(|d| d.is_html(n, name)));
     if let Some(node) = node {
         if is(&names::CANVAS) {
@@ -78,8 +91,7 @@ pub(super) fn draw_image(ctx: &mut Context, this: &Value, args: &[Value]) -> JsR
         inside.height * ky,
     );
     src = inside;
-    let world = world(ctx);
-    ctx.receiver::<Context2D>(this)?.draw(&world, |canvas, state| match &picture {
+    ctx.receiver::<Context2D>(this)?.draw(ctx, |canvas, state| match &picture {
         Picture::Bitmap(image) => {
             // La imagen puede tener más píxeles que unidades: con `srcset`, por ejemplo.
             let (dx, dy) = (image.width() as f32 / width, image.height() as f32 / height);

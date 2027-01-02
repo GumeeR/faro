@@ -1,0 +1,25 @@
+— new Image con onload
+carga suelta 1 1 true
+— new Image con onerror
+falla rota error
+— imagen con addEventListener y con su árbol
+carga padre
+— setTimeout que lleva el nodo
+argumento padre
+ping
+cierre padre
+— promesas que llevan el nodo
+prometido
+— una promesa que solo resuelve un oyente del nodo
+esperada 1
+— un script de texto añadido y quitado
+corre propia
+sigue propia false
+— un script con src añadido y quitado
+corre externa
+carga externa false
+— requestAnimationFrame y microtarea
+micro cuadro
+cuadro cuadro
+— un mensaje que espera
+llega mensaje

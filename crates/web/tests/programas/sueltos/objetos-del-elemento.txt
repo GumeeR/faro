@@ -1,0 +1,39 @@
+— classList
+x y 2 true
+cambia class <div.x.y.z> dueño
+ping dueño
+x y z
+— style
+red color: red;
+cambia style <div.x.y> dueño
+ping dueño
+color: red; width: 3px;
+— dataset
+1 ["uno"]
+cambia data-dos <div.x.y> dueño
+ping dueño
+2
+— attributes
+3 NamedNodeMap [@class="x y", @data-uno="1", @style="color: red;"]
+<div.x.y> dueño
+ping dueño
+— getAttributeNode
+@data-uno="1" <div.x.y> dueño
+9
+ping dueño
+— un atributo ya quitado
+@class="x y" null p
+— getComputedStyle de algo que se quita y vuelve
+ 
+— getComputedStyle de un hijo con el padre en la página
+rgb(255, 0, 0)
+rgb(0, 0, 255)
+— el contexto 2d de un canvas
+<canvas> lienzo 20 10 #123456
+[18, 52, 86, 255] true
+— target y relatedTarget de un suceso pasado
+MouseEvent(mouseover) <div.x.y> dueño null []
+<i> el otro
+ping dueño
+— input.form y label.control
+v formulario true true

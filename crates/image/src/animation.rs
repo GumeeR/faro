@@ -224,6 +224,22 @@ pub(crate) fn decode_all(data: &[u8], format: Format, options: &Options) -> Resu
     Ok(Decoded { format, frames, plays, complete, hotspot: None })
 }
 
+/// Las medidas, si [`decode_all`] va a poder dar al menos un fotograma.
+pub(crate) fn foresee(data: &[u8], format: Format, options: &Options) -> Option<(u32, u32)> {
+    let size = match format {
+        Format::Png => png::Source::foresee(data)?,
+        Format::Gif => {
+            let mut source = gif::Source::open(data, options).ok()?;
+            options.check(source.size().0, source.size().1).ok()?;
+            source.next(data).ok()??;
+            source.size()
+        }
+        Format::WebP => webp::Source::open(data).ok().filter(|source| source.is_sure(data))?.size(),
+        _ => return None,
+    };
+    options.check(size.0, size.1).ok().map(|()| size)
+}
+
 /// La duración que usan los navegadores: hay muchas animaciones antiguas que piden cero y contaban con que nadie corría tanto.
 pub(crate) fn frame_duration(milliseconds: u64) -> Duration {
     Duration::from_millis(if milliseconds <= 10 { 100 } else { milliseconds })

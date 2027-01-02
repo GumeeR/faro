@@ -55,6 +55,12 @@ impl Jobs {
         self.kept.entry(address).or_insert_with(|| value.clone());
     }
 
+    /// Verdadero si queda algo por hacer en ese mundo.
+    pub(crate) fn mentions(&self, realm: &Realm) -> bool {
+        let mut realms = self.queue.iter().map(|(_, own, _)| own).chain(self.rejected.iter().map(|(_, own)| own));
+        realms.any(|own| own.ptr_eq(realm))
+    }
+
     pub(crate) fn note_rejection(&mut self, promise: &Object, realm: Realm) {
         self.rejected.push((promise.clone(), realm));
     }

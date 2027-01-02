@@ -1,0 +1,78 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const caja = (nombre) => {
+  const e = document.createElement('div');
+  e.style.cssText = 'width:50px;height:20px';
+  e.nombre = nombre;
+  document.body.append(e);
+  return e;
+};
+const mirarCruce = (e) => new IntersectionObserver((es) => { for (const x of es) log('cruce', x.target.nombre, x.isIntersecting, x.intersectionRatio); }).observe(e);
+const mirarTalla = (e) => new ResizeObserver((es) => { for (const x of es) log('talla', x.target.nombre, x.contentRect.width, x.contentRect.height); }).observe(e);
+
+prueba('IntersectionObserver sin guardar, en la página', async () => {
+  (() => mirarCruce(caja('fija')))();
+  await pausa();
+  document.body.lastElementChild.style.marginLeft = '5000px';
+  await pausa();
+  document.body.lastElementChild.style.marginLeft = '0';
+  await pausa();
+  document.body.lastElementChild.remove();
+  await pausa();
+});
+
+prueba('ResizeObserver sin guardar, en la página', async () => {
+  (() => mirarTalla(caja('fija')))();
+  await pausa();
+  document.body.lastElementChild.style.width = '70px';
+  await pausa();
+  document.body.lastElementChild.remove();
+  await pausa();
+});
+
+prueba('IntersectionObserver: se quita, se guarda y vuelve', async () => {
+  const e = (() => { const e = caja('viajera'); mirarCruce(e); return e; })();
+  await pausa();
+  e.remove();
+  await pausa();
+  await pausa();
+  log('vuelve');
+  document.body.append(e);
+  await pausa();
+  e.remove();
+  await pausa();
+});
+
+prueba('ResizeObserver: se quita, se guarda y vuelve', async () => {
+  const e = (() => { const e = caja('viajera'); mirarTalla(e); return e; })();
+  await pausa();
+  e.remove();
+  await pausa();
+  log('vuelve');
+  e.style.height = '30px';
+  document.body.append(e);
+  await pausa();
+  e.remove();
+  await pausa();
+});
+
+prueba('ResizeObserver desde un hijo del observado', async () => {
+  (() => { mirarTalla(caja('con hijo')); })();
+  await pausa();
+  const hijo = (() => {
+    const e = document.body.lastElementChild;
+    const h = e.appendChild(document.createElement('i'));
+    e.remove();
+    return h;
+  })();
+  await pausa();
+  log('vuelve');
+  document.body.append(hijo.parentNode);
+  await pausa();
+  hijo.parentNode.remove();
+  await pausa();
+});
+</script>

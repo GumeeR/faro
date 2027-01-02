@@ -1,0 +1,2 @@
+— attributes es siempre el mismo objeto
+true puesta

@@ -143,7 +143,7 @@ impl Painter<'_> {
 
 /// Dónde queda un contenido con esas medidas en una caja, según `object-fit` y `object-position`.
 fn fit(style: &ComputedStyle, area: Size, natural: NaturalSize) -> Rect {
-    let own = match (natural.width, natural.height, natural.ratio) {
+    let own = match (natural.width, natural.height, natural.aspect()) {
         (Some(w), Some(h), _) => Some(Size::new(w, h)),
         (_, _, Some(ratio)) => {
             let w = area.width.min(area.height * ratio);

@@ -3,8 +3,8 @@
 ## 1. Qué es y qué se aprende
 
 Un navegador con ventana, pestañas, historial y marcadores, **sin una sola dependencia externa**. Todo lo que hay entre una dirección y los
-píxeles está en este repositorio: TLS, HTTP/2, HTML, CSS, un motor de JavaScript, fuentes, imágenes, maquetación y dibujo. Son 27 crates y
-unas 330.000 líneas de Rust, contando pruebas y tablas de datos.
+píxeles está en este repositorio: TLS, HTTP/2, HTML, CSS, un motor de JavaScript, fuentes, imágenes, maquetación y dibujo. Son 28 crates y
+unas 355.000 líneas de Rust, contando pruebas y tablas de datos.
 
 ![Una de las páginas de ejemplo, dibujada por Faro](docs/panel.png)
 
@@ -48,6 +48,7 @@ target/release/faro --ayuda
 | ⌘L | Ir a la barra de direcciones | ⌘Y, ⌘D | Historial, y poner o quitar el marcador |
 | ⌘R | Recargar | ⌥⌘I, ⌥⌘U | Inspector y código fuente |
 | ⌘[, ⌘] | Atrás y adelante | ⇧⌘S | Guardar una captura |
+| ⌃⌘F | Pantalla completa | Esc | Salir de la que ha puesto una web |
 
 Con `--privado` no guarda nada, y con `--perfil <carpeta>` usa otra carpeta para el historial, los marcadores y las cookies.
 
@@ -87,7 +88,7 @@ JavaScript, y `openssl`, `zlib` y las herramientas de macOS para el resto. Las r
 esos programas ni conexión.
 
 ```sh
-cargo test --workspace             # 1.821 pruebas y 201 ejemplos de la documentación
+cargo test --workspace             # 2.058 pruebas y 210 ejemplos de la documentación
 herramientas/comprobar.sh          # además, formato, clippy y documentación
 herramientas/comprobar.sh css      # solo una crate
 ```
@@ -101,8 +102,8 @@ están en archivos `diferencias.txt`, cada una con su motivo, y la prueba falla 
 **No tiene:**
 
 - Vídeo con sistema anticopia: Netflix, Disney+ y muchos canales de pago lo exigen y Faro no lo tiene. Lo demás se reproduce: MP4 y WebM con H.264,
-  HEVC, VP9 o AV1, también por trozos, como lo mandan Vimeo, los directos de Twitch o los reproductores de DASH y HLS. No hay Ogg, MP3 suelto,
-  pantalla completa ni ventana flotante, y los subtítulos salen siempre abajo y sin estilos.
+  HEVC, VP9 o AV1, también por trozos, como lo mandan Vimeo, los directos de Twitch o los reproductores de DASH y HLS. No hay Ogg, MP3 suelto
+  ni ventana flotante, y los subtítulos salen siempre abajo y sin estilos.
 - YouTube: se puede recorrer, pero a veces pide iniciar sesión para comprobar que no eres un robot, y entonces no manda el vídeo.
 - WebGL, WebAssembly, *service workers*, extensiones ni PDF.
 - HTTP/3, ni comprobación de certificados revocados.
@@ -115,13 +116,12 @@ están en archivos `diferencias.txt`, cada una con su motivo, y la prueba falla 
   procesador de Intel se queda en el intérprete.
 - **Memoria.** Cada pestaña es un hilo y no un proceso: un fallo del código no se contagia a las demás, pero no hay aislamiento del sistema. Las webs
   más pesadas pasan de 500 MB, y un directo de Twitch llega a 1.900. Las que no se miran se duermen: sueltan la página y al volver se abre como
-  estaba. Doce webs reales ocupan unos 1.150 MB despiertas y 320 con once dormidas. Un Brave, que no las duerme tan pronto, ocupa unos 880. Si cargan
-  muchos anuncios, que Faro no bloquea, llegan a 2.600. Lo que una web quita de la página no se suelta hasta que se cierra la pestaña: en un chat
-  abierto durante horas se nota.
+  estaba. Doce webs reales ocupan unos 1.150 MB despiertas y 320 con once dormidas. Un Brave, que no las duerme tan pronto, ocupa unos 880. Está medido
+  antes de que Faro bloqueara los anuncios.
 - **Descargas.** No enseñan cuánto falta ni se pueden cancelar, y tienen un tope de 256 MB.
 - **Maquetación al cambiar algo.** Se recoloca solo lo que cambia, y lo demás se traslada. No vale donde hay flotantes, columnas o textos con un límite
   de líneas: ahí se vuelve a hacer más, y a veces la página entera.
-- **Detalles.** Los campos de fecha y hora se escriben siempre en español. La política de seguridad de contenidos (CSP) solo se aplica a los
+- **Detalles.** Los menús y los avisos del propio navegador están solo en español. La política de seguridad de contenidos (CSP) solo se aplica a los
   marcos.
 
 Cuánto gasta, comparado con un navegador de verdad, está en [docs/RENDIMIENTO.md](docs/RENDIMIENTO.md), y lo que viene después, en la
@@ -136,7 +136,7 @@ De menos a más:
 1. Añade una propiedad de CSS sencilla de principio a fin: analizarla en `css`, usarla en `paint` y compararla con Chromium.
 2. Haz que una pestaña recuerde su ampliación por sitio.
 3. Escribe el decodificador de otro formato de imagen y somételo a entradas truncadas y al azar.
-4. Implementa `Temporal`, o los campos de fecha en otro idioma.
+4. Implementa `Temporal`, o los menús del navegador en otro idioma.
 5. Al desplazar una página de lado se vuelve a dibujar todo, porque `paint/src/motion.rs` solo mueve filas. Haz que mueva también columnas.
 6. Meter un mensaje en una lista de mil obliga a sumar otra vez sus mil letras (`layout/src/block.rs`). Como da igual en qué orden se junten, se pueden
    guardar ya sumadas por grupos: haz que solo se vuelva a sumar el grupo que cambia. Es lo más difícil, y con listas cortas puede no compensar.

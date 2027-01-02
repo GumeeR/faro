@@ -8,6 +8,7 @@
 //! - `build` decide qué cajas hay: anónimas, viñetas, contenido generado, controles de formulario.
 //! - `engine` reparte el trabajo y recuerda las medidas de prueba. `sizing` pasa las propiedades de tamaño a píxeles.
 //! - Un módulo por algoritmo: `block` (y `floats`), `inline`, `flex`, `grid`, `table`, `columns`, `absolute` y `replaced`.
+//! - `anchored` coloca al final las cajas que van al lado de otra (`anchor()`, `position-area`), y prueba sus alternativas si no caben.
 //! - `again` vuelve a colocar solo lo que ha cambiado, y `graft` cambia unas cajas por otras sin tocar las demás.
 //! - `overflow` mide lo que se sale cuando todo está colocado, y `query` contesta a JavaScript y al ratón.
 //!
@@ -19,6 +20,7 @@
 mod absolute;
 mod again;
 mod align;
+mod anchored;
 mod block;
 mod build;
 mod columns;
@@ -44,19 +46,21 @@ mod stacking;
 mod sticky;
 mod table;
 mod tree;
+mod trim;
 
 use faro_base::{Lu, Size};
 use faro_dom::Document;
 use faro_font::FontContext;
 
-pub use again::{Changes, layout_changes};
+pub use again::{Changes, layout_anchored, layout_changes};
+pub use anchored::{Anchored, Pull, Recall};
 pub use build::{list_rows, overflow_source};
 pub use fonts::{font_request, unit_metrics};
 pub use grid::TrackList;
 pub use inline::TextMemory;
 pub use input::{ContentSource, DatePart, NaturalSize, StyleSource};
 pub use offsets::TextOffsets;
-pub use query::{Hit, TextPosition};
+pub use query::{Hit, Ride, Sight, TextPosition};
 pub use scroll::{ScrollOffsets, on_pixel};
 pub use stacking::{
     Broods, Layer, LayerId, Phases, Span, StackingTree, creates_stacking_context, paint_order_children,
@@ -89,5 +93,6 @@ pub fn layout_again(
     memory: &mut TextMemory,
 ) -> LayoutTree {
     let tree = build::build(document, styles, content, fonts, viewport);
-    engine::Engine::new(tree, document, fonts, memory).run()
+    let around = anchored::Around { document, styles, content };
+    engine::Engine::new(tree, document, fonts, memory).run(around)
 }

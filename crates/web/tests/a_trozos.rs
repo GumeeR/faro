@@ -182,8 +182,8 @@ fn random_page(seed: u64) -> String {
     const LOOKS: &str = "['', 'background:#eef', 'background:rgb(0 90 200 / .3);border-radius:12px', 'box-shadow:3px 4px 9px navy', 'overflow:auto;height:90px',
         'position:sticky;top:4px;background:#fee', 'opacity:.6', 'filter:blur(2px)', 'transform:translateY(5px)', 'border:3px dashed green', 'clip-path:circle(40%)',
         'position:relative;z-index:2;overflow:hidden;border-radius:20px', 'backdrop-filter:blur(3px)', 'mix-blend-mode:multiply', 'position:fixed;top:30px;right:9px']";
-    const THEMES: [&str; 9] =
-        ["apilamiento", "bloques", "flex", "flotantes", "grid", "lineas", "mezcla", "posicion", "tablas"];
+    const THEMES: [&str; 10] =
+        ["apilamiento", "bloques", "flex", "flotantes", "grid", "lineas", "mezcla", "posicion", "subgrid", "tablas"];
     let (mut rng, mut out) = (Rng::new(seed), String::new());
     for _ in 0..14 {
         let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../layout/tests/azar");

@@ -1,0 +1,7 @@
+changed function undefined true true
+TypeError Illegal invocation
+deleted function undefined true true
+TypeError Illegal invocation
+change true 1 a 1 true true true
+0 true [object CookieChangeEvent]
+true true

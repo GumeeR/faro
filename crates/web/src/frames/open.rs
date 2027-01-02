@@ -9,8 +9,10 @@ use faro_html::{Options as HtmlOptions, parse_document};
 use faro_js::{ConsoleLevel, Context};
 use faro_url::{Origin, Url};
 
-use super::{Agent, Frame, Living, Place, Sandbox, Tree, Visit};
+use super::model::{self, Recipe};
+use super::{Agent, Filling, Frame, Living, Place, Sandbox, Tree, Visit};
 use crate::core::{Core, Line};
+use crate::fields::Fields;
 use crate::js::{self, Loader, World};
 use crate::network::Answer;
 use crate::page::{Source, source};
@@ -80,28 +82,52 @@ pub(crate) fn open(
     let mut core = Core::new(url, document, device, fonts, line);
     core.fallback_base = fresh.base;
     core.is_transparent = options.is_transparent || !is_top;
+    core.fields = Fields::new(options.languages.clone());
     // Un marco se dibuja entero cada vez que cambia.
     core.animations.can_share = is_top && options.moves_alone;
+    if options.reads_apart {
+        core.read_apart();
+    }
     core.shared.clock.follow(&agent.pulse);
-    let realm = if agent.is_new.replace(false) { ctx.realm() } else { ctx.new_realm() };
+    let filling = Filling::of(&fresh.answer, tree.embedding(frame).as_ref(), &fresh.origin);
     let place = Place {
         tree: tree.clone(),
         frame: frame.clone(),
         agent: Rc::downgrade(agent),
         origin: fresh.origin,
         sandbox: fresh.sandbox,
+        filling,
         opened: tree.now.get(),
         is_scripting,
     };
+    let recipe = Recipe { is_secure: place.is_secure(&core.url), document: World::document_interface(&core.document) };
+    let copied = if is_top { None } else { model::copy(ctx, agent, recipe) };
+    let (realm, setup) = match copied {
+        Some((realm, setup)) => (realm, Some(setup)),
+        None if agent.is_new.replace(false) => (ctx.realm(), None),
+        None => (ctx.prepare(Context::new_realm), None),
+    };
     let is_live = place.tree.options.borrow().is_live;
-    let world = World::new(core, loader, agent.pulse.clone(), place);
+    let world = World::new(realm.id(), core, loader, agent.pulse.clone(), place);
     world.set_time(Duration::ZERO, is_live);
     realm.set_state(world);
     let world = realm.state::<World>().expect("se acaba de guardar");
     world.is_hidden.set(tree.is_hidden.get());
+    world.core.borrow_mut().set_hidden(tree.is_hidden.get());
     ctx.in_realm(&realm, |ctx| {
         let lines = tree.console.borrow().len();
-        if let Err(error) = js::install(ctx) {
+        let is_copy = setup.is_some();
+        let result = match setup {
+            Some(setup) => {
+                world.adopt_setup(setup);
+                js::start_copy(ctx)
+            }
+            None => ctx.prepare(js::install),
+        };
+        if result.is_ok() && !is_copy && !is_top {
+            model::note(ctx, agent, recipe, &world);
+        }
+        if let Err(error) = result {
             let text = ctx.format_error(&error);
             // A un `Worker` lo pueden parar antes de que empiece.
             if tree.inside.as_ref().is_none_or(|inside| !inside.is_over()) {
@@ -110,6 +136,9 @@ pub(crate) fn open(
         }
         world.forget_setup(lines);
         js::attach_window(ctx, tree, agent, frame);
+        if let Some((_, text)) = fresh.answer.headers.iter().find(|(name, _)| name == "refresh") {
+            js::refresh::note(ctx, &world, text);
+        }
         let living = Rc::new(Living { world: world.clone(), realm: realm.clone(), agent: agent.clone() });
         *frame.living.borrow_mut() = Some(living.clone());
         if is_whole {

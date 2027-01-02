@@ -102,7 +102,7 @@ impl<'a> FontBasis<'a> {
 
 /// De qué depende un estilo además de las reglas que casan. Dice qué hay que recalcular cuando cambia el entorno.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct Dependencies(u8);
+pub struct Dependencies(u16);
 
 impl Dependencies {
     /// Unidades de ventana, como `vw`.
@@ -121,6 +121,8 @@ impl Dependencies {
     pub const PARENT: Dependencies = Dependencies(64);
     /// Tamaño de la letra o alto de línea del propio elemento, como `em` y `lh`.
     pub const FONT: Dependencies = Dependencies(128);
+    /// `anchor()` y `anchor-size()`, que no se saben hasta que se coloca la caja.
+    pub const ANCHORS: Dependencies = Dependencies(256);
 
     /// Verdadero si incluye alguna de las otras.
     pub const fn intersects(self, other: Dependencies) -> bool {
@@ -131,6 +133,18 @@ impl Dependencies {
     #[must_use]
     pub const fn union(self, other: Dependencies) -> Dependencies {
         Dependencies(self.0 | other.0)
+    }
+
+    /// Las que también están en las otras.
+    #[must_use]
+    pub(crate) const fn only(self, other: Dependencies) -> Dependencies {
+        Dependencies(self.0 & other.0)
+    }
+
+    /// Estas sin las otras.
+    #[must_use]
+    pub(crate) const fn without(self, other: Dependencies) -> Dependencies {
+        Dependencies(self.0 & !other.0)
     }
 }
 

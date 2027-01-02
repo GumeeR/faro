@@ -15,7 +15,7 @@ use crate::declarations::{DeclarationBlock, Declared};
 use crate::properties::LonghandId;
 use crate::selectors::{
     AncestorHashes, Change, Compound, Effect, Element, Names, Place as Side, PseudoClass, PseudoElement,
-    PseudoElementSelector, Selector, SelectorList, Simple, Triggers,
+    PseudoElementSelector, ScopeChain, Selector, SelectorList, Simple, Triggers,
 };
 use crate::stylesheet::{ContainerRule, CounterStyleRule, FontFace, Rule, RuleId, ScopeRule, Stylesheet};
 use crate::variables::RegisteredProperty;
@@ -72,15 +72,6 @@ pub(super) struct ContainerChain {
     pub outer: Option<Arc<ContainerChain>>,
 }
 
-/// Los `@scope` en los que está una regla, de dentro afuera.
-#[derive(Debug)]
-pub(super) struct ScopeChain {
-    pub rule: ScopeRule,
-    /// Elemento que contiene a la hoja.
-    pub owner: Option<usize>,
-    pub outer: Option<Arc<ScopeChain>>,
-}
-
 /// Lo que se aplica cuando casa alguno de los selectores de una regla.
 #[derive(Debug)]
 pub(super) struct RuleData {
@@ -90,8 +81,6 @@ pub(super) struct RuleData {
     pub layer: u32,
     pub containers: Option<Arc<ContainerChain>>,
     pub scope: Option<Arc<ScopeChain>>,
-    /// Está en un `@starting-style`: solo vale para el estilo del que parte un elemento que acaba de aparecer.
-    pub starting: bool,
 }
 
 /// Un selector y la regla a la que lleva.
@@ -109,21 +98,24 @@ impl Entry {
     }
 }
 
-/// En qué mitad de los cajones está un selector.
+/// En qué grupo de cajones está un selector.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Drawer {
     /// Lo que contesta depende solo de la [huella](super::sharing) del elemento.
     Plain,
     Special,
+    /// Es de un `@starting-style`.
+    Starting,
 }
 
 impl Drawer {
-    pub const ALL: [Drawer; 2] = [Drawer::Plain, Drawer::Special];
+    pub const USUAL: [Drawer; 2] = [Drawer::Plain, Drawer::Special];
+    pub const ALL: [Drawer; 3] = [Drawer::Plain, Drawer::Special, Drawer::Starting];
 }
 
-/// Los dos grupos de cajones.
+/// Los grupos de cajones, uno por cada [`Drawer`].
 #[derive(Debug, Default)]
-pub(super) struct Buckets([Keyed; 2]);
+pub(super) struct Buckets([Keyed; 3]);
 
 /// Cajones por lo que pide el selector a su sujeto.
 #[derive(Debug, Default)]
@@ -209,8 +201,8 @@ impl Buckets {
         self.0[drawer as usize].insert(entry);
     }
 
-    /// Llama a `f` con los selectores de esas mitades que pueden casar con el elemento.
-    pub fn each<'a, E: Element>(&'a self, element: &E, drawers: &[Drawer], mut f: impl FnMut(&'a Entry)) {
+    /// Llama a `f` con los selectores de esos grupos que pueden casar con el elemento, y con la clase de este que ha llevado hasta ellos.
+    pub fn each<'a, E: Element>(&'a self, element: &E, drawers: &[Drawer], mut f: impl FnMut(&'a Entry, Option<&str>)) {
         for drawer in drawers {
             self.0[*drawer as usize].each(element, &mut f);
         }
@@ -235,20 +227,22 @@ impl Keyed {
         }
     }
 
-    fn each<'a, E: Element>(&'a self, element: &E, mut f: impl FnMut(&'a Entry)) {
-        let mut all = |entries: Option<&'a Vec<Arc<Entry>>>| entries.into_iter().flatten().for_each(|entry| f(entry));
+    fn each<'a, E: Element>(&'a self, element: &E, mut f: impl FnMut(&'a Entry, Option<&str>)) {
+        let mut all = |entries: Option<&'a Vec<Arc<Entry>>>, class: Option<&str>| {
+            entries.into_iter().flatten().for_each(|entry| f(entry, class));
+        };
         if !self.ids.is_empty()
             && let Some(id) = element.id()
         {
-            all(self.ids.get(&*folded(id)));
+            all(self.ids.get(&*folded(id)), None);
         }
         if !self.classes.is_empty() {
-            element.each_class(&mut |class| all(self.classes.get(&*folded(class))));
+            element.each_class(&mut |class| all(self.classes.get(&*folded(class)), Some(class)));
         }
         if !self.types.is_empty() {
-            all(self.types.get(&*folded(element.local_name())));
+            all(self.types.get(&*folded(element.local_name())), None);
         }
-        all(Some(&self.rest));
+        all(Some(&self.rest), None);
     }
 }
 
@@ -297,10 +291,14 @@ pub struct RuleSet {
     font_faces: Vec<FontFace>,
     properties: Vec<RegisteredProperty>,
     counter_styles: HashMap<Arc<str>, CounterStyleRule>,
+    /// Las de `@position-try`.
+    placements: HashMap<Arc<str>, Arc<DeclarationBlock>>,
     media: Vec<(MediaList, bool)>,
     triggers: Triggers,
     /// Distinto en cada conjunto que se hace.
     pub(super) id: u64,
+    /// Alguna está en un `@starting-style`.
+    starts: bool,
     /// De qué pseudoelementos habla alguna.
     pseudos: Vec<PseudoElement>,
     /// Los selectores que van en [`Drawer::Plain`].
@@ -319,9 +317,11 @@ impl RuleSet {
                 font_faces: Vec::new(),
                 properties: Vec::new(),
                 counter_styles: HashMap::default(),
+                placements: HashMap::default(),
                 media: Vec::new(),
                 triggers: Triggers::default(),
                 id: NEXT.fetch_add(1, Ordering::Relaxed),
+                starts: false,
                 pseudos: Vec::new(),
                 plain: Vec::new(),
             },
@@ -330,6 +330,8 @@ impl RuleSet {
             keyframes: Vec::new(),
             properties: Vec::new(),
             counter_styles: Vec::new(),
+            placements: Vec::new(),
+            scopes: HashMap::default(),
         };
         for source in sheets {
             if source.media.is_none_or(|media| builder.media(media)) {
@@ -359,7 +361,7 @@ impl RuleSet {
 
     /// Verdadero si alguna regla está en un `@starting-style`.
     pub fn has_starting_styles(&self) -> bool {
-        self.rules.iter().any(|rule| rule.starting)
+        self.starts
     }
 
     /// Las fuentes que ofrece, en orden. Entre dos que sirvan para lo mismo gana la última.
@@ -375,6 +377,11 @@ impl RuleSet {
     /// El estilo de contador con ese nombre.
     pub fn counter_style(&self, name: &str) -> Option<&CounterStyleRule> {
         self.counter_styles.get(name)
+    }
+
+    /// Lo que dice el `@position-try` con ese nombre.
+    pub(super) fn placement(&self, name: &str) -> Option<&Arc<DeclarationBlock>> {
+        self.placements.get(name)
     }
 
     /// A quién puede cambiar de estilo un cambio en un elemento.
@@ -426,7 +433,13 @@ struct Builder<'a> {
     keyframes: Vec<(LayerId, Arc<str>, Keyframes)>,
     properties: Vec<(LayerId, RegisteredProperty)>,
     counter_styles: Vec<(LayerId, CounterStyleRule)>,
+    placements: Vec<(LayerId, Arc<str>, Arc<DeclarationBlock>)>,
+    /// Los `@scope` que ya han salido, por lo que llevan escrito.
+    scopes: HashMap<String, Vec<Arc<ScopeChain>>>,
 }
+
+/// Cuántos `@scope` que se escriben igual se comparan antes de darlos por distintos.
+const MAX_TWINS: usize = 16;
 
 impl Builder<'_> {
     fn sheet(&mut self, sheet: &Stylesheet, place: &Place) {
@@ -491,10 +504,10 @@ impl Builder<'_> {
             }),
             Rule::Scope(rule) => {
                 for list in rule.start.iter().chain(&rule.end) {
-                    list.selectors().iter().for_each(|selector| self.out.triggers.add_remote(selector));
+                    list.selectors().iter().for_each(|selector| self.out.triggers.add_edge(selector));
                 }
-                let chain = ScopeChain { rule: rule.clone(), owner: place.owner, outer: place.scope.clone() };
-                self.rules(sheet, children, &Place { selectors: None, scope: Some(Arc::new(chain)), ..place.clone() });
+                let scope = Some(self.scope_chain(rule, place));
+                self.rules(sheet, children, &Place { selectors: None, scope, ..place.clone() });
             }
             Rule::StartingStyle => self.rules(sheet, children, &Place { starting: true, ..place.clone() }),
             Rule::Import(rule) => {
@@ -526,8 +539,29 @@ impl Builder<'_> {
             }
             Rule::Property(rule) => self.properties.push((place.layer, rule.property.clone())),
             Rule::CounterStyle(rule) => self.counter_styles.push((place.layer, rule.clone())),
+            Rule::PositionTry(rule) => {
+                self.placements.push((place.layer, rule.name.0.clone(), rule.declarations.clone()));
+            }
             Rule::Namespace(_) | Rule::Keyframe(_) | Rule::Page(_) => {}
         }
+    }
+
+    /// Los `@scope` en los que están las reglas de uno. Hay hojas que repiten el mismo decenas de veces, y preguntar por uno vale para todos.
+    fn scope_chain(&mut self, rule: &ScopeRule, place: &Place) -> Arc<ScopeChain> {
+        let text = [&rule.start, &rule.end].map(|list| list.as_ref().map_or(String::new(), SelectorList::to_string));
+        let twins = self.scopes.entry(text.join(" to ")).or_default();
+        // Un mismo texto puede decir otra cosa: `&` depende de dónde esté, y los prefijos, de la hoja.
+        let is_same = |known: &&Arc<ScopeChain>| {
+            let outer = (known.outer.as_ref().map(Arc::as_ptr), place.scope.as_ref().map(Arc::as_ptr));
+            outer.0 == outer.1 && known.owner == place.owner && (&known.start, &known.end) == (&rule.start, &rule.end)
+        };
+        if let Some(known) = twins.iter().take(MAX_TWINS).find(is_same) {
+            return known.clone();
+        }
+        let (start, end) = (rule.start.clone(), rule.end.clone());
+        let new = Arc::new(ScopeChain { start, end, owner: place.owner, outer: place.scope.clone() });
+        twins.push(new.clone());
+        new
     }
 
     fn style(&mut self, selectors: &SelectorList, declarations: &Arc<DeclarationBlock>, place: &Place) {
@@ -542,15 +576,17 @@ impl Builder<'_> {
             layer: u32::try_from(place.layer).unwrap_or(u32::MAX),
             containers: place.containers.clone(),
             scope: place.scope.clone(),
-            starting: place.starting,
         });
+        self.out.starts |= place.starting;
         for (index, selector) in (0..).zip(selectors.selectors()) {
             self.out.triggers.add(selector);
             let entry =
                 Arc::new(Entry { list: selectors.clone(), index, ancestors: AncestorHashes::of(selector), rule });
             let (reaches, pseudo) = destination(selector);
-            let is_free = place.containers.is_none() && place.scope.is_none() && !place.starting;
-            let drawer = if is_free && *reaches == [Reach::Inside] && is_plain(selector) {
+            let is_free = place.containers.is_none() && place.scope.is_none();
+            let drawer = if place.starting {
+                Drawer::Starting
+            } else if is_free && *reaches == [Reach::Inside] && is_plain(selector) {
                 self.out.plain.push(entry.clone());
                 Drawer::Plain
             } else {
@@ -576,6 +612,8 @@ impl Builder<'_> {
         self.keyframes.sort_by_key(|(layer, ..)| ranks[*layer]);
         self.properties.sort_by_key(|(layer, _)| ranks[*layer]);
         self.counter_styles.sort_by_key(|(layer, _)| ranks[*layer]);
+        self.placements.sort_by_key(|(layer, ..)| ranks[*layer]);
+        out.placements = self.placements.into_iter().map(|(_, name, block)| (name, block)).collect();
         out.keyframes = self.keyframes.into_iter().map(|(_, name, frames)| (name, frames)).collect();
         out.counter_styles = self.counter_styles.into_iter().map(|(_, rule)| (rule.name.clone(), rule)).collect();
         let properties: HashMap<Arc<str>, RegisteredProperty> =

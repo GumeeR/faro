@@ -7,9 +7,9 @@
 use std::any::TypeId;
 use std::rc::Rc;
 
-use crate::function::NativeCode;
+use crate::function::{NativeCode, NativeFunction};
 use crate::key::{PropertyKey, ToKey};
-use crate::object::{Flags, NativeData, NewObject, Object, Property};
+use crate::object::{Flags, NativeData, NewObject, Object, Property, new_prototype};
 use crate::shape::Attrs;
 use crate::vm::prototype_for;
 use crate::{Context, JsResult, JsString, NativeFn, Value};
@@ -109,7 +109,7 @@ impl Definer<'_> {
     fn function(&self, key: &PropertyKey, prefix: &str, length: u32, call: NativeFn) -> Object {
         let name = key.function_name();
         let name = if prefix.is_empty() { name } else { JsString::new(&format!("{prefix}{name}")) };
-        self.ctx.native_function(name, length, NativeCode::Plain(call), false)
+        self.ctx.native_function(NativeCode::Plain { call, name, length }, false)
     }
 
     fn put(self, key: &PropertyKey, property: Property) -> Self {
@@ -246,18 +246,19 @@ impl Context {
     /// Crea una clase cuyas instancias llevan dentro un `T`. `construct` solo se ejecuta con `new` (o con `super()`): sin él,
     /// JavaScript recibe un `TypeError`.
     pub fn class<T: NativeData>(&mut self, name: &str, length: u32, construct: NativeFn) -> ClassBuilder<'_> {
-        self.new_class::<T>(name, length, NativeCode::Class(construct))
+        self.new_class::<T>(name, NativeCode::Class { call: construct, name: JsString::new(name), length })
     }
 
     /// Crea una clase que JavaScript puede nombrar pero no crear, como `Node`: su constructor siempre falla con `Illegal
     /// constructor`. Las instancias las hace Rust con [`new_instance`](Context::new_instance).
     pub fn abstract_class<T: NativeData>(&mut self, name: &str) -> ClassBuilder<'_> {
-        self.new_class::<T>(name, 0, NativeCode::Abstract)
+        self.new_class::<T>(name, NativeCode::Abstract { name: JsString::new(name) })
     }
 
-    fn new_class<T: NativeData>(&mut self, name: &str, length: u32, code: NativeCode) -> ClassBuilder<'_> {
-        let prototype = self.new_object();
-        let constructor = self.native_function(JsString::new(name), length, code, true);
+    fn new_class<T: NativeData>(&mut self, name: &str, code: NativeCode) -> ClassBuilder<'_> {
+        let parent = self.current_realm().intrinsics().object_prototype.clone();
+        let prototype = new_prototype(self.heap(), Some(parent));
+        let constructor = self.native_function(code, true);
         constructor.put_own(&self.names().prototype, Property::data(&prototype, PROTOTYPE_ATTRS));
         prototype.put_own(&self.names().constructor, Property::data(&constructor, Attrs::HIDDEN));
         self.define(&prototype).tag(name);
@@ -325,14 +326,13 @@ impl Context {
 
     /// Convierte en función de Rust un objeto que se creó vacío.
     pub(crate) fn fill_function(&mut self, object: &Object, name: JsString, length: u32, call: NativeFn) {
-        let realm = self.realm();
-        let native = crate::function::NativeFunction { code: NativeCode::Plain(call), name, length, realm };
-        self.fill(object, native, Flags::CALLABLE);
+        self.fill(object, name, length, call, Flags::CALLABLE);
     }
 
-    fn fill(&mut self, object: &Object, native: crate::function::NativeFunction, flags: Flags) {
+    fn fill(&mut self, object: &Object, name: JsString, length: u32, call: NativeFn, flags: Flags) {
         let names = self.names();
-        let (length, name) = (native.length, native.name.clone());
+        let code = NativeCode::Plain { call, name: name.clone(), length };
+        let native = NativeFunction { code, realm: self.realm() };
         object.set_raw_proto(Some(self.current_realm().intrinsics().function_prototype.clone()));
         object.set_flag(flags);
         object.replace_kind(crate::object::Kind::Native(native));
@@ -374,9 +374,7 @@ impl Context {
 
     /// Igual, sin hacerlo global: solo se llega a él por otros objetos.
     pub(crate) fn fill_constructor(&mut self, constructor: &Object, name: &str, length: u32, call: NativeFn) {
-        let (code, realm) = (NativeCode::Plain(call), self.realm());
-        let native = crate::function::NativeFunction { code, name: JsString::new(name), length, realm };
-        self.fill(constructor, native, Flags::CALLABLE.with(Flags::CONSTRUCTOR));
+        self.fill(constructor, JsString::new(name), length, call, Flags::CALLABLE.with(Flags::CONSTRUCTOR));
     }
 
     /// Crea una variable global como las de los objetos predefinidos.

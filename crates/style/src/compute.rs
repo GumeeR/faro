@@ -9,8 +9,8 @@ use faro_base::Size;
 use faro_css::properties::Change;
 use faro_css::values::{ContainerNames, ContainerType, Display};
 use faro_css::{
-    AncestorFilter, ComputedStyle, Container, DeclarationBlock, Dependencies, Element, Kin, Lineage, PseudoElement,
-    Relation, StyleRequest, Stylist, Tree,
+    AncestorFilter, ComputedStyle, Container, DeclarationBlock, Dependencies, Element, ElementState, Kin, Lineage,
+    PseudoElement, Relation, StyleRequest, Stylist, Tree,
 };
 use faro_dom::{Document, NodeId, NodeKind, names};
 
@@ -184,28 +184,46 @@ struct Resting<'a> {
     plain: Arc<ComputedStyle>,
 }
 
-/// Pseudoelementos que se calculan siempre que alguna regla hable de ellos. Los demás, cuando alguien los pide.
-const PSEUDOS: [PseudoElement; 8] = [
+/// Pseudoelementos que puede tener cualquiera. Se calculan siempre que alguna regla hable de ellos; los demás, cuando alguien los pide.
+static PSEUDOS: [PseudoElement; 5] = [
     PseudoElement::Before,
     PseudoElement::After,
     PseudoElement::Marker,
     PseudoElement::FirstLine,
     PseudoElement::FirstLetter,
-    PseudoElement::Placeholder,
-    PseudoElement::Backdrop,
-    PseudoElement::FileSelectorButton,
 ];
 
-/// Los de los campos de fecha, que en los demás elementos ni se miran.
+/// Los que solo tienen algunos.
+static SPECIAL: [PseudoElement; 3] =
+    [PseudoElement::Placeholder, PseudoElement::Backdrop, PseudoElement::FileSelectorButton];
+
+/// Los de los campos de fecha.
 static DATE_PSEUDOS: LazyLock<Vec<PseudoElement>> =
     LazyLock::new(|| PseudoElement::DATE_PARTS.map(|name| PseudoElement::Other(name.into())).into());
 
-/// Verdadero en los campos que se escriben por partes.
-fn is_date(document: &Document, node: NodeId) -> bool {
-    const TYPES: [&str; 5] = ["date", "time", "datetime-local", "month", "week"];
+/// Los pseudoelementos que puede tener un elemento por lo que es o por cómo está. Las reglas que hablan de ellos suelen valer para cualquiera, como `::backdrop { … }`:
+/// calcularlos en toda la página sería hacer miles de estilos que no se ven.
+fn special_pseudos(
+    pass: &Pass<'_>,
+    node: NodeId,
+    style: &ComputedStyle,
+) -> impl Iterator<Item = &'static PseudoElement> {
+    const DATES: [&str; 5] = ["date", "time", "datetime-local", "month", "week"];
+    let document = pass.document;
     let input = document.element(node).filter(|_| document.is_html(node, &names::INPUT));
-    let kind = input.and_then(|input| input.attr(&names::TYPE));
-    kind.is_some_and(|kind| TYPES.iter().any(|known| kind.eq_ignore_ascii_case(known)))
+    let kind = input.and_then(|input| input.attr(&names::TYPE)).unwrap_or_default();
+    let is_date = DATES.iter().any(|known| kind.eq_ignore_ascii_case(known));
+    let is_file = kind.eq_ignore_ascii_case("file");
+    let has_hint = input.is_some() || document.is_html(node, &names::TEXTAREA);
+    // Lo que se pone por encima de la página está siempre fuera del flujo, y mirar eso cuesta menos.
+    let on_top = ElementState::MODAL | ElementState::POPOVER_OPEN | ElementState::FULLSCREEN;
+    let has_backdrop = style.position().is_out_of_flow() && pass.host.state(document, node).intersects(on_top);
+    let special = SPECIAL.iter().filter(move |which| match which {
+        PseudoElement::Placeholder => has_hint,
+        PseudoElement::Backdrop => has_backdrop,
+        _ => is_file,
+    });
+    special.chain(if is_date { DATE_PSEUDOS.as_slice() } else { &[] })
 }
 
 impl StyleTree {
@@ -217,7 +235,8 @@ impl StyleTree {
         let filter = element.as_ref().map_or(up.filter, |element| up.filter.with(element));
         // Los que se enseñan dentro de un anfitrión son los de su árbol de sombra, y ahí se empieza de nuevo.
         let lineage = up.lineage.filter(|_| pass.document.shadow_root(node).is_none());
-        let lineage = lineage.zip(element.as_ref()).map(|(above, element)| self.sharing.below(above, element));
+        let lineage =
+            lineage.zip(element.as_ref()).map(|(above, element)| self.sharing.below(above, element, &self.matcher));
         // Todos los elementos contestan a las consultas de estilo, pero casi ninguno tiene nombre ni medidas que consultar.
         let is_named = *style.container_name() != ContainerNames::none();
         let is_container = *style.container_type() != ContainerType::default() || is_named || up.query.is_none();
@@ -300,8 +319,7 @@ impl StyleTree {
     ) -> Vec<(PseudoElement, Look)> {
         let mut pseudos = Vec::new();
         if *look.own.display() != Display::None {
-            let dates: &[PseudoElement] = if is_date(pass.document, node) { &DATE_PSEUDOS } else { &[] };
-            for which in PSEUDOS.iter().chain(dates) {
+            for which in PSEUDOS.iter().chain(special_pseudos(pass, node, &look.own)) {
                 let before = old.and_then(|entry| entry.pseudo(which));
                 if let Some(look) = self.compute_pseudo_look(pass, node, up, look, which, before, cause, mover) {
                     pseudos.push((which.clone(), look));

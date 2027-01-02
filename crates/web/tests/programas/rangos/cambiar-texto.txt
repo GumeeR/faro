@@ -1,0 +1,140 @@
+— replaceData más corto
+"abcdef":0 → "abXf":0
+"abcdef":1 → "abXf":1
+"abcdef":2 → "abXf":2
+"abcdef":3 → "abXf":2
+"abcdef":4 → "abXf":2
+"abcdef":5 → "abXf":2
+"abcdef":6 → "abXf":4
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "abXf":1.."abXf":2
+— replaceData más largo
+"abcdef":0 → "abVWXYZef":0
+"abcdef":1 → "abVWXYZef":1
+"abcdef":2 → "abVWXYZef":2
+"abcdef":3 → "abVWXYZef":2
+"abcdef":4 → "abVWXYZef":2
+"abcdef":5 → "abVWXYZef":8
+"abcdef":6 → "abVWXYZef":9
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "abVWXYZef":1.."abVWXYZef":8
+— replaceData sin quitar
+"abcdef":0 → "abcXYdef":0
+"abcdef":1 → "abcXYdef":1
+"abcdef":2 → "abcXYdef":2
+"abcdef":3 → "abcXYdef":3
+"abcdef":4 → "abcXYdef":6
+"abcdef":5 → "abcXYdef":7
+"abcdef":6 → "abcXYdef":8
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "abcXYdef":1.."abcXYdef":7
+— replaceData hasta más allá del final
+"abcdef":0 → "abcdZ":0
+"abcdef":1 → "abcdZ":1
+"abcdef":2 → "abcdZ":2
+"abcdef":3 → "abcdZ":3
+"abcdef":4 → "abcdZ":4
+"abcdef":5 → "abcdZ":4
+"abcdef":6 → "abcdZ":4
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "abcdZ":1.."abcdZ":4
+— replaceData con pares
+"abcdef":0 → "a😀def":0
+"abcdef":1 → "a😀def":1
+"abcdef":2 → "a😀def":1
+"abcdef":3 → "a😀def":1
+"abcdef":4 → "a😀def":4
+"abcdef":5 → "a😀def":5
+"abcdef":6 → "a😀def":6
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "a😀def":1.."a😀def":5
+— appendData
+"abcdef":0 → "abcdefgh":0
+"abcdef":1 → "abcdefgh":1
+"abcdef":2 → "abcdefgh":2
+"abcdef":3 → "abcdefgh":3
+"abcdef":4 → "abcdefgh":4
+"abcdef":5 → "abcdefgh":5
+"abcdef":6 → "abcdefgh":6
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "abcdefgh":1.."abcdefgh":5
+— insertData
+"abcdef":0 → "abcXYdef":0
+"abcdef":1 → "abcXYdef":1
+"abcdef":2 → "abcXYdef":2
+"abcdef":3 → "abcXYdef":3
+"abcdef":4 → "abcXYdef":6
+"abcdef":5 → "abcXYdef":7
+"abcdef":6 → "abcXYdef":8
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "abcXYdef":1.."abcXYdef":7
+— deleteData
+"abcdef":0 → "aef":0
+"abcdef":1 → "aef":1
+"abcdef":2 → "aef":1
+"abcdef":3 → "aef":1
+"abcdef":4 → "aef":1
+"abcdef":5 → "aef":2
+"abcdef":6 → "aef":3
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "aef":1.."aef":2
+— data
+"abcdef":0 → "uvwxyz":0
+"abcdef":1 → "uvwxyz":0
+"abcdef":2 → "uvwxyz":0
+"abcdef":3 → "uvwxyz":0
+"abcdef":4 → "uvwxyz":0
+"abcdef":5 → "uvwxyz":0
+"abcdef":6 → "uvwxyz":0
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "uvwxyz":0
+— nodeValue
+"abcdef":0 → "uv":0
+"abcdef":1 → "uv":0
+"abcdef":2 → "uv":0
+"abcdef":3 → "uv":0
+"abcdef":4 → "uv":0
+"abcdef":5 → "uv":0
+"abcdef":6 → "uv":0
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "uv":0
+— textContent del texto
+"abcdef":0 → "abcdef":0
+"abcdef":1 → "abcdef":0
+"abcdef":2 → "abcdef":0
+"abcdef":3 → "abcdef":0
+"abcdef":4 → "abcdef":0
+"abcdef":5 → "abcdef":0
+"abcdef":6 → "abcdef":0
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:1
+de 1 a 5 → "abcdef":0
+— textContent del elemento
+"abcdef":0 → div#caja:0
+"abcdef":1 → div#caja:0
+"abcdef":2 → div#caja:0
+"abcdef":3 → div#caja:0
+"abcdef":4 → div#caja:0
+"abcdef":5 → div#caja:0
+"abcdef":6 → div#caja:0
+div#caja:0 → div#caja:0
+div#caja:1 → div#caja:0
+de 1 a 5 → div#caja:0
+— un comentario
+#comment:0 → #comment:0
+#comment:1 → #comment:1
+#comment:2 → #comment:1
+#comment:3 → #comment:1
+#comment:4 → #comment:1
+#comment:5 → #comment:2
+#comment:6 → #comment:3

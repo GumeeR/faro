@@ -12,10 +12,11 @@ use crate::cancel::Canceller;
 use crate::error::{Error, ErrorKind, Result};
 use crate::fetch::outgoing::Trip;
 use crate::fetch::{cors, security, site};
+use crate::gate::{Tally, Verdict};
 use crate::net::websocket::{self as driver, End, Order};
 use crate::net::{Endpoint, LinkCommander};
 use crate::random;
-use crate::request::{Initiator, Mode, Request};
+use crate::request::{Destination, Initiator, Mode, Request};
 use crate::websocket::{Handshake, Message, is_valid_close_code};
 
 /// Cierre que no se ha acordado: la conexión se cortó. Nunca viaja.
@@ -133,8 +134,26 @@ impl Shared {
     }
 }
 
-pub(super) fn open(inner: &Arc<Inner>, request: SocketRequest, sink: Sink) -> WebSocket {
+impl SocketRequest {
+    /// La petición con la que empieza.
+    fn first(&self, url: Url) -> Request {
+        Request {
+            initiator: self.initiator.clone(),
+            destination: Destination::Empty,
+            mode: Mode::NoCors,
+            ..Request::navigate(url)
+        }
+    }
+}
+
+pub(super) fn open(inner: &Arc<Inner>, request: SocketRequest, tally: Option<&Tally>, mut sink: Sink) -> WebSocket {
     static OPEN: AtomicUsize = AtomicUsize::new(0);
+    if inner.gate.is_some() && inner.judge(&request.first(request.url.clone())) != Verdict::Pass {
+        tally.into_iter().for_each(Tally::add);
+        sink(SocketEvent::Failed(Error::filtered()));
+        let shared = Arc::new(Shared { line: Mutex::new(Line::Over), buffered: Arc::default() });
+        return WebSocket { shared, canceller: Canceller::new() };
+    }
     let shared = Arc::new(Shared { line: Mutex::new(Line::Waiting(Vec::new())), buffered: Arc::default() });
     let canceller = Canceller::new();
     let socket = WebSocket { shared: shared.clone(), canceller: canceller.clone() };
@@ -198,21 +217,21 @@ fn converse(
     random::fill(&mut nonce);
     let handshake = Handshake::new(nonce, &request.protocols)?;
 
-    let mut page_request = Request::navigate(url.clone());
-    page_request.initiator = request.initiator.clone();
-    page_request.destination = crate::request::Destination::Empty;
-    page_request.mode = Mode::NoCors;
+    let page_request = request.first(url.clone());
     page_request.validate()?;
     let trip = Trip::new(page_request);
     let (sends, receives) = trip.cookie_contexts();
     let mut headers =
         trip.headers(&inner.identity, trip.origin().is_some(), &inner.cookies.for_request(&url, sends, inner.now()));
-    headers.retain(|name, _| !cors::is_forbidden_request_header(name, "") || matches!(name, "Origin" | "Cookie"));
+    headers.retain(|name, _| {
+        !cors::is_forbidden_request_header(name, "") || matches!(name, "Origin" | "Cookie" | "User-Agent")
+    });
     for name in ["Accept", "Priority"] {
         headers.remove(name);
     }
     headers.set("Pragma", "no-cache");
     headers.set("Cache-Control", "no-cache");
+    inner.add_wishes(&trip.request, &mut headers);
     handshake.add_headers(&mut headers);
 
     let host = url

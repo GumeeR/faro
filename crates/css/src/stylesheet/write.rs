@@ -99,6 +99,10 @@ impl Stylesheet {
             Rule::CounterStyle(rule) => {
                 write!(out, "@counter-style {} {{ {}}}", Identifier(&rule.name), rule.descriptors_text())
             }
+            Rule::PositionTry(rule) => {
+                let head = format!("@position-try {}", Identifier(&rule.name.0));
+                write_block(out, &head, &rule.declarations.css_text())
+            }
             Rule::Page(rule) => {
                 let space = if rule.selector.is_empty() { "" } else { " " };
                 write_block(out, &format!("@page{space}{}", rule.selector), &rule.declarations.css_text())

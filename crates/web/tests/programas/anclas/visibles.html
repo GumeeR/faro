@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../registro.js"></script>
+<script src="anclas.js"></script>
+<body>
+<script>
+// Cuándo no se enseña una caja anclada.
+const dentro = (mas = '', corte = 'overflow: auto', ancla = '') => `<div id=c style="height: 100px; width: 250px; ${corte}"><div style="height: 30px"></div><div class=a id=a style="position: relative; left: 50px; top: 0; ${ancla}"></div><div class=alto></div></div><div class=t id=t style="left: 200px; ${mas}"></div>`;
+const baja = async (...ys) => { const out = []; for (const y of ys) { $('c').scrollTop = y; await fotograma(); out.push(y + ' ' + visible()); } return out.join(', '); };
+prueba('si tapan a su ancla', async () => {
+  for (const mas of ['position-area: right', 'top: anchor(bottom)', 'top: 5px', 'width: anchor-size(width); top: 5px', 'align-self: anchor-center; top: 0; bottom: 0', 'position-area: right; position-visibility: always', 'position-area: right; position-visibility: no-overflow', 'position-area: right; position-visibility: anchors-visible no-overflow']) {
+    pon(dentro(mas)); await fotograma(); log(mas + ':', await baja(0, 20, 49, 50, 51, 60, 30));
+  }
+});
+prueba('qué la tapa', async () => {
+  for (const corte of ['overflow: hidden', 'overflow: clip', 'overflow: visible; clip-path: inset(0 0 90px)', 'contain: paint', 'overflow: hidden; position: relative']) {
+    for (const top of [0, 80]) { pon(dentro('position-area: right', corte, `top: ${top}px`)); await fotograma(); log(corte, top + ':', visible()); }
+  }
+});
+prueba('con la ventana', async () => {
+  const largo = document.createElement('div'); largo.style.height = '3000px'; document.body.append(largo);
+  for (const y of [0, 100]) for (const a of ['fixed', 'absolute']) for (const t of ['absolute', 'fixed']) {
+    const por = [];
+    for (const top of [-100, 300, 590, 700, 750]) {
+      pon(`<div class=a style="position: ${a}; left: 0; top: ${top}px"></div><div class=t id=t style="position: ${t}; left: max(300px, anchor(left)); top: ${t === 'absolute' ? 300 + y : 300}px"></div>`, 'position: static');
+      scrollTo(0, y); await fotograma(); await fotograma(); por.push(top + ' ' + visible());
+    }
+    log(y, a, t + ':', por.join(', '));
+  }
+  scrollTo(0, 0); largo.remove();
+});
+prueba('si su ancla no se ve', async () => {
+  for (const como of ['visibility: hidden', 'opacity: 0', 'visibility: collapse', 'width: 0', 'height: 0; width: 0']) {
+    pon(dentro('position-area: right; align-self: start', 'overflow: auto', como)); await fotograma(); log(como + ':', visible(), getComputedStyle($('t')).visibility, $('t').checkVisibility({ visibilityProperty: true }));
+  }
+  pon(dentro('position-area: right')); await fotograma();
+  $('a').style.visibility = 'hidden'; await fotograma(); log('luego:', visible());
+  $('a').style.visibility = ''; await fotograma(); log('y vuelve:', visible());
+});
+prueba('no cabe', async () => {
+  pon(`<div class=a id=a></div><div class=t id=t style="position-area: right; position-visibility: no-overflow"></div>`); await fotograma(); log('cabe', visible());
+  for (const w of [159, 160, 161, 100]) { $('t').style.width = w + 'px'; await fotograma(); log(w, visible()); }
+  pon(`<div class=t id=t style="position-anchor: none; left: 0; position-visibility: no-overflow"></div>`); await fotograma(); log('sin ancla', visible());
+  $('t').style.width = '301px'; await fotograma(); log('y sin sitio', visible());
+});
+prueba('una detrás de otra', async () => {
+  pon(dentro('position-area: right; anchor-name: --b') + `<div class=t id=u style="position-anchor: --b; position-area: right"></div>`); await fotograma();
+  log(visible(), visible($('u'))); $('c').scrollTop = 60; await fotograma(); log(visible(), visible($('u')));
+  $('t').innerHTML = '<div id=h style="visibility: visible; width: 20px; height: 30px"></div>'; await fotograma(); log('lo de dentro', visible($('h')));
+  $('c').scrollTop = 0; await fotograma(); log('lo de dentro', visible($('h')));
+});
+</script>

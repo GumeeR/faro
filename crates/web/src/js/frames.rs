@@ -6,11 +6,12 @@ use faro_dom::{Document, NodeId, names};
 use faro_js::{Args, ConsoleLevel, Context, JsResult, NativeFn, Script, Value};
 use faro_url::{Origin, Url};
 
-use super::event;
 use super::parcel::{Parcel, Waiting};
 use super::proxy::{child_of, window_of};
 use super::script::pump;
 use super::world::{World, world};
+use super::{event, items};
+use crate::core::Blob;
 use crate::frames::{self, Frame, Fresh, How, Request, Sandbox, Visit};
 use crate::network::Answer;
 
@@ -161,6 +162,22 @@ fn jump(frame: &Frame, url: &Url, replaces: bool) {
     }
 }
 
+/// Lleva un marco a una dirección. Un sitio dentro del mismo documento no lo cambia, así que se queda como está.
+pub(super) fn take_frame(world: &World, frame: Rc<Frame>, url: String, replaces: bool) {
+    let near = Url::parse(&url).ok().filter(|url| {
+        let living = frame.living.borrow().clone();
+        url.fragment().is_some()
+            && living.is_some_and(|l| l.world.core.borrow().url.without_fragment() == url.without_fragment())
+    });
+    match near {
+        Some(url) => jump(&frame, &url, replaces),
+        None => {
+            let request = Request { url, frame: Some(frame), replaces, ..Request::default() };
+            world.place.tree.go(world, request);
+        }
+    }
+}
+
 /// Lo que hay detrás de una dirección `blob:`, la haya hecho este documento u otro de su origen.
 fn blob_source(ctx: &mut Context, world: &World, url: &Url) -> Option<Value> {
     let place = &world.place;
@@ -172,17 +189,57 @@ fn blob_source(ctx: &mut Context, world: &World, url: &Url) -> Option<Value> {
     })
 }
 
+/// Lo que ha hecho un `Worker`.
+fn made_outside(world: &World, url: &Url) -> Option<(String, std::sync::Arc<[u8]>)> {
+    super::ports::made(&world.place.tree, &world.place.origin, &url.without_fragment().href())
+}
+
 /// Lo mismo, como si hubiera llegado de la red.
 pub(super) fn blob(ctx: &mut Context, world: &World, url: Url) -> Option<Answer> {
-    let found = blob_source(ctx, world, &url)?;
-    let found = found.as_object()?;
-    let mime = found.get(ctx, "type").ok()?.to_std_string(ctx).ok()?;
-    let body = found.get(ctx, "bytes").ok()?.to_js_string(ctx).ok()?;
-    let body = body.view().units().map(|unit| unit as u8).collect();
+    let (mime, body) = match blob_source(ctx, world, &url) {
+        Some(found) => {
+            let found = found.as_object()?;
+            let mime = found.get(ctx, "type").ok()?.to_std_string(ctx).ok()?;
+            let body = found.get(ctx, "bytes").ok()?.to_js_string(ctx).ok()?;
+            (mime, body.view().units().map(|unit| unit as u8).collect())
+        }
+        None => {
+            let (mime, bytes) = made_outside(world, &url)?;
+            (mime, bytes.to_vec())
+        }
+    };
     let essence = mime.split(';').next().unwrap_or("").trim().to_owned();
     let mut answer = Answer::local(url, Some(if essence.is_empty() { "text/plain" } else { &essence }), body);
     answer.charset = mime.split_once("charset=").map(|(_, label)| label.trim_matches('"').to_owned());
     Some(answer)
+}
+
+/// Da a la página lo que ha pedido de lo que ha hecho ella.
+pub(super) fn give_blobs(ctx: &mut Context, world: &World) {
+    let wanted = world.core.borrow_mut().take_blobs();
+    give_all(ctx, world, wanted);
+}
+
+/// Lo mismo en la microtarea siguiente, que es cuando mira Chromium la dirección de un elemento. Si la página la libera antes, no se ve.
+pub(super) fn give_blobs_later(ctx: &mut Context, world: &Rc<World>) {
+    if world.core.borrow().has_blobs() {
+        let world = world.clone();
+        ctx.queue_job(move |ctx| {
+            give_blobs(ctx, &world);
+            Ok(())
+        });
+    }
+}
+
+fn give_all(ctx: &mut Context, world: &World, wanted: Vec<Blob>) {
+    for Blob { order, reply, .. } in wanted {
+        match blob(ctx, world, order.url.clone()) {
+            Some(answer) => reply.send(Ok(answer)),
+            // En un `Worker` puede ser de quien lo ha creado.
+            None if world.place.tree.inside.is_some() => world.place.tree.network.start(order, reply),
+            None => reply.send(Err("no existe".into())),
+        }
+    }
 }
 
 /// Abre en un marco algo que ya se tiene, con el origen de quien lo da.
@@ -221,7 +278,7 @@ fn evaluate(world: &Rc<World>, frame: &Rc<Frame>, source: String) {
             let mut answer = Answer::local(url, Some("text/html"), html.to_std_string().into_bytes());
             answer.charset = Some("utf-8".to_owned());
             give(&outer, &frame, answer, How::Replace);
-        } else if let Some(node) = frame.owner.get() {
+        } else if let Some(node) = frame.owner.get().filter(|_| frame.is_alive.get()) {
             fire_load(ctx, node);
         }
         Ok(())
@@ -390,7 +447,21 @@ pub(super) const FRAMES: &[(&str, NativeFn)] = &[
         // {type, bytes} de una dirección que no es de este documento, o null
         let Ok(url) = Url::parse(&text(ctx, args, 0)?) else { return Ok(Value::Null) };
         let own = world(ctx);
-        Ok(blob_source(ctx, &own, &url).unwrap_or(Value::Null))
+        if let Some(found) = blob_source(ctx, &own, &url) {
+            return Ok(found);
+        }
+        let Some((mime, bytes)) = made_outside(&own, &url) else { return Ok(Value::Null) };
+        let found = ctx.new_object();
+        found.set(ctx, "type", mime)?;
+        found.set(ctx, "bytes", faro_js::JsString::from_latin1(&bytes))?;
+        Ok(found.into())
+    }),
+    ("blobLeaves", |ctx, _, args| {
+        // (dirección): se va a liberar
+        let (own, url) = (world(ctx), text(ctx, args, 0)?);
+        let wanted = own.core.borrow_mut().take_blobs_leaving(&url);
+        give_all(ctx, &own, wanted);
+        Ok(Value::Undefined)
     }),
     ("isClosed", |ctx, _, args| {
         let frame = if args.is_empty() { Some(world(ctx).place.frame.clone()) } else { frame_arg(ctx, args, 0)? };
@@ -442,19 +513,7 @@ pub(super) const FRAMES: &[(&str, NativeFn)] = &[
         let (url, replaces) = (text(ctx, args, 1)?, args.arg(2).to_boolean());
         let Some(frame) = frame_arg(ctx, args, 0)? else { return Ok(Value::Undefined) };
         let world = world(ctx);
-        let near = Url::parse(&url).ok().filter(|url| {
-            let living = frame.living.borrow().clone();
-            url.fragment().is_some()
-                && living.is_some_and(|l| l.world.core.borrow().url.without_fragment() == url.without_fragment())
-        });
-        // Un sitio dentro del mismo documento no lo cambia, así que se queda como está.
-        match near {
-            Some(url) => jump(&frame, &url, replaces),
-            None => {
-                let request = Request { url, frame: Some(frame), replaces, ..Request::default() };
-                world.place.tree.go(&world, request);
-            }
-        }
+        take_frame(&world, frame, url, replaces);
         Ok(Value::Undefined)
     }),
     ("focusFrame", |ctx, _, args| {
@@ -479,7 +538,7 @@ pub(super) const FRAMES: &[(&str, NativeFn)] = &[
         // (en cuál está, [dirección, lo que guardó o null…])
         let at = args.arg(0).to_uint32(ctx)? as usize;
         let mut steps = Vec::new();
-        for [url, state] in ctx.list_from_iterable(args.arg(1))?.as_chunks::<2>().0 {
+        for [url, state] in items(ctx, args.arg(1))?.as_chunks::<2>().0 {
             let state = if state.is_nullish() { None } else { Some(Parcel::pack(ctx, state)?) };
             steps.push((url.to_std_string(ctx)?, state));
         }
@@ -509,5 +568,4 @@ pub(super) const FRAMES: &[(&str, NativeFn)] = &[
         tree.strides.set(tree.strides.get().saturating_add(by));
         Ok(Value::Undefined)
     }),
-    ("storageVersion", |ctx, _, _| Ok(world(ctx).place.tree.storage_version.get().into())),
 ];

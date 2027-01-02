@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use faro_base::{Affine, Rect};
+use faro_base::{Affine, Point, Rect, Size};
 use faro_dom::{Namespace, NodeId};
 use faro_layout::NaturalSize;
 use faro_svg::Figure;
@@ -20,7 +20,56 @@ pub(crate) struct Place {
     pub to_view: Affine,
 }
 
+/// Lo que mide un elemento, lo giren o lo estiren lo que lo giren o lo estiren.
+#[derive(Clone, Copy, Default, Debug)]
+pub(crate) struct Sizes {
+    /// La caja de contenido, desde la esquina de la de relleno.
+    pub content: Rect,
+    /// La de borde.
+    pub border: Size,
+    /// Sus líneas van de arriba abajo.
+    pub is_vertical: bool,
+}
+
 impl Core {
+    /// Lo que mide un elemento. Cero si no se dibuja o va en una línea, como el texto. Con `as_laid` es lo que medía al recolocar por última vez.
+    pub fn sizes(&mut self, node: NodeId, as_laid: bool) -> Sizes {
+        if self.is_part(node) {
+            let border = self.place(node).map_or(Size::default(), |place| place.own.size());
+            return Sizes { content: Rect::from_parts(Point::default(), border), border, is_vertical: false };
+        }
+        if !as_laid {
+            self.update_layout();
+        }
+        let find = || {
+            // Al quitarlo ya no mide nada, aunque su caja siga hasta que se recoloque.
+            let tree = &self.view.as_ref().filter(|_| self.document.is_connected(node))?.tree;
+            let b = &tree[tree.box_of(node)?];
+            let content = b.content_box().translate(-b.padding_box().origin());
+            let is_vertical = b.style.writing_mode().is_vertical();
+            (!b.is_fragmented()).then(|| Sizes {
+                content: content.to_f32(),
+                border: b.rect.size().to_f32(),
+                is_vertical,
+            })
+        };
+        find().unwrap_or_default()
+    }
+
+    /// Los puntos de la pantalla que ocupa la caja de contenido de un elemento: los que tiene que tener un `<canvas>` para verse nítido.
+    pub fn size_in_points(&mut self, node: NodeId, as_laid: bool) -> Size {
+        let (size, scale) = (self.sizes(node, as_laid).content.size(), self.scale);
+        let find = || {
+            let tree = &self.view.as_ref()?.tree;
+            let id = tree.box_of(node)?;
+            let seen = *tree.to_viewport(id, tree[id].border_box(), &self.scroll.on_pixels(scale)).first()?;
+            // Si algo lo gira o lo estira ya no cae en los puntos de la pantalla.
+            (seen.size() == tree[id].rect.size().to_f32()).then(|| seen.origin())
+        };
+        let at = find().unwrap_or_default();
+        Rect::new(at.x * scale, at.y * scale, size.width * scale, size.height * scale).snap().size()
+    }
+
     /// Lo que ocupa un nodo en la ventana.
     pub fn bounding_rect(&mut self, node: NodeId) -> Rect {
         if self.is_part(node) {
@@ -48,7 +97,7 @@ impl Core {
     }
 
     /// Es una parte de un `<svg>`, y no su caja.
-    fn is_part(&self, node: NodeId) -> bool {
+    pub(super) fn is_part(&self, node: NodeId) -> bool {
         let is_svg = |n: NodeId| self.document.element(n).is_some_and(|e| *e.namespace() == Namespace::Svg);
         is_svg(node) && self.document.parent(node).is_some_and(is_svg)
     }

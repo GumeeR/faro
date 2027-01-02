@@ -1,0 +1,51 @@
+<!DOCTYPE html><meta charset=utf-8><title>Los campos de un formulario son propiedades suyas</title><script src="../registro.js"></script>
+<body><form id=f><input name=a id=ia><input name=b><input id=solo><button name=submit></button><input name=action value=x><input type=radio name=r value=1><input type=radio name=r value=2 checked><input type=image name=imagen><img name=foto id=fotoid><fieldset name=grupo><select name=lista></select></fieldset><object name=objeto></object><p name=p id=pp></p></form>
+<input name=lejos form=f><form id=g></form>
+<script>
+const intenta = (f) => { try { return f(); } catch (e) { return e.name; } };
+const que = (v) => v === undefined ? 'nada' : v?.tagName ? v.tagName + '/' + (v.getAttribute('name') ?? '') + '/' + v.id : v && typeof v === 'object' ? Object.prototype.toString.call(v) + (v.length ?? '') : typeof v === 'function' ? 'función' : String(v);
+const todos = (form, ...names) => log(names.map((n) => n + ' ' + que(form[n]) + ' ' + (n in form)).join(', '));
+prueba('quién se ve', () => {
+  todos(f, 'a', 'ia', 'b', 'solo', 'submit', 'action', 'r', 'imagen', 'foto', 'fotoid', 'grupo', 'lista', 'objeto', 'p', 'pp', 'lejos', 'nadie', '', '0', '1', '12', '99');
+  log(f.r.value, f.r instanceof RadioNodeList, f.r instanceof NodeList, f.r[0].value, f.a === f[0], f.a === f.elements.a, f.length);
+  f.r.value = '1'; log(f.r.value, f.r[0].checked); f.r.value = 'otra'; log(f.r.value);
+});
+prueba('como propiedad', () => {
+  log(Object.hasOwn(f, 'a'), Object.hasOwn(f, 0), Object.hasOwn(f, 99), Object.keys(f).join(), '|', Object.getOwnPropertyNames(f).join());
+  const ver = (d) => d && [que(d.value), d.writable, d.enumerable, d.configurable].join(); log(ver(Object.getOwnPropertyDescriptor(f, 'a')), ver(Object.getOwnPropertyDescriptor(f, 0)), ver(Object.getOwnPropertyDescriptor(f, 'submit')));
+  const vistos = []; for (const k in f) if (String(k >>> 0) === k || Object.hasOwn(f, k)) vistos.push(k); log(vistos.join());
+});
+prueba('escribir y borrar', () => {
+  f.a = 5; log(que(f.a)); log(intenta(() => { 'use strict'; f.a = 6; return que(f.a); }), intenta(() => { 'use strict'; f[0] = 6; return que(f[0]); }), intenta(() => { 'use strict'; f[50] = 6; return que(f[50]); }));
+  log(intenta(() => { 'use strict'; return delete f.a; }), intenta(() => { 'use strict'; return delete f[0]; }), intenta(() => delete f.nadie));
+  log(intenta(() => que(Object.defineProperty(f, 'a', { value: 1, configurable: true }).a)));
+  f.mia = 1; log(f.mia, Object.hasOwn(f, 'mia')); const n = document.createElement('input'); n.name = 'mia'; f.append(n); log(que(f.mia)); n.remove(); log(que(f.mia)); delete f.mia; log(que(f.mia));
+});
+prueba('sigue a la página', () => {
+  const lee = (x) => que(x.nueva), vistos = [], n = document.createElement('input'), pone = HTMLFormElement.prototype.append;
+  for (let i = 0; i < 3; i++) { for (let j = 0; j < 300; j++) lee(g); vistos.push(lee(g)); n.name = 'nueva'; g.append(n); vistos.push(lee(g), lee(f)); for (let j = 0; j < 300; j++) lee(g); n.remove(); vistos.push(lee(g)); n.removeAttribute('name'); g.append(n); vistos.push(lee(g)); n.id = 'nueva'; vistos.push(lee(g)); n.remove(); n.id = ''; }
+  log(vistos);
+  // Uno que no está en el documento.
+  const s = document.createElement('form'), x = document.createElement('input'); for (let j = 0; j < 300; j++) lee(s); x.name = 'nueva'; s.append(x); log(lee(s)); x.type = 'image'; log(lee(s)); x.type = 'text'; log(lee(s)); s.textContent = ''; log(lee(s));
+  // Por el atributo `form`.
+  const y = document.createElement('input'); y.name = 'nueva'; document.body.append(y); log(lee(g)); y.setAttribute('form', 'g'); log(lee(g)); y.setAttribute('form', 'f'); log(lee(g), lee(f)); y.remove(); log(lee(f));
+  const d = document.createElement('div'); g.append(d); log(lee(g)); d.innerHTML = '<p><select name=nueva></select></p>'; log(lee(g)); d.innerHTML = ''; log(lee(g)); d.remove();
+});
+prueba('los nombres que tuvo', () => {
+  const n = document.createElement('input'); n.name = 'antes'; g.append(n); log(que(g.antes)); n.name = 'despues'; log(que(g.antes), que(g.despues), 'antes' in g, Object.getOwnPropertyNames(g).join());
+  const m = document.createElement('input'); m.name = 'antes'; g.append(m); log(g.antes === m); m.remove(); log(g.antes === n); n.remove(); log(que(g.antes)); g.append(n); log(que(g.antes), que(g.despues)); n.remove();
+});
+prueba('lo del prototipo', () => {
+  log(typeof HTMLFormElement.prototype.submit, que(f.submit), que(f.action), typeof f.reset, typeof f.addEventListener, typeof g.submit, g.method, typeof g.hasOwnProperty, g.toString());
+  const mas = document.createElement('input'); mas.name = 'addEventListener'; g.append(mas); log(que(g.addEventListener)); mas.remove(); log(typeof g.addEventListener);
+  log(Object.getPrototypeOf(HTMLFormElement.prototype) === HTMLElement.prototype, g instanceof HTMLElement, g instanceof EventTarget, intenta(() => HTMLFormElement.prototype.length));
+  class Propio extends HTMLFormElement { constructor() { super(); } get doble() { return this.length * 2; } } customElements.define('mi-form', Propio, { extends: 'form' });
+  const p = document.createElement('form', { is: 'mi-form' }); p.innerHTML = '<input name=c>'; log(p.doble, que(p.c), 'c' in p, p instanceof Propio);
+});
+prueba('en otro documento', () => {
+  const i = document.createElement('iframe'); document.body.append(i); const d = i.contentDocument, o = d.createElement('form'); o.innerHTML = '<input name=dentro>'; log(que(o.dentro)); document.body.append(o); log(que(o.dentro)); const n = document.createElement('input'); n.name = 'otro'; for (let j = 0; j < 300; j++) que(o.otro); o.append(n); log(que(o.otro)); o.remove(); i.remove();
+});
+prueba('desde un atributo', () => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('onclick', 'visto = ia.id + a.id'); f.append(b); b.click(); log(window.visto); b.remove();
+});
+</script>

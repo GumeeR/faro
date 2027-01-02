@@ -155,6 +155,13 @@ impl Gradient {
         self
     }
 
+    /// El mismo, llevado a otro sitio o estirado: `through` se aplica después de la que ya tenga.
+    #[must_use]
+    pub fn moved(mut self, through: &Affine) -> Gradient {
+        self.transform = through.then_inner(&self.transform);
+        self
+    }
+
     /// Con otra forma de interpolar.
     #[must_use]
     pub fn with_interpolation(mut self, interpolation: Interpolation) -> Gradient {

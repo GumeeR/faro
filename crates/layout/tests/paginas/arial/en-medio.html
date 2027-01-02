@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>align-content en cajas corrientes, celdas, columnas y botones, cuando cabe y cuando no</title>
+<style>
+  body { margin: 0; font: 16px/20px Arial; display: grid; grid-template-columns: repeat(7, 90px); gap: 40px 8px; align-items: start; padding-top: 40px; }
+  .c { width: 80px; background: #eee; }
+  .h { height: 40px; background: #9cf; }
+  .poco { height: 20px; }
+  .mucho { height: 70px; }
+  button { width: 80px; padding: 0; border: 0; font: inherit; }
+</style>
+<!-- No cabe: se queda arriba, salvo que se pida lo contrario -->
+<div class="c poco" style="align-content: center"><div class="h"></div></div>
+<div class="c poco" style="align-content: end"><div class="h"></div></div>
+<div class="c poco" style="align-content: unsafe center"><div class="h"></div></div>
+<div class="c poco" style="align-content: unsafe end; overflow: hidden"><div class="h"></div></div>
+<div class="c poco" style="align-content: last baseline"><div class="h"></div></div>
+<div class="c poco" style="align-content: space-around; overflow: auto"><div class="h"></div></div>
+<div class="c poco" style="align-content: center">hola hola hola hola</div>
+<!-- Cabe -->
+<div class="c mucho" style="align-content: center"><div class="h"></div></div>
+<div class="c mucho" style="align-content: end"><div class="h"></div></div>
+<div class="c mucho" style="align-content: last baseline"><div class="h"></div></div>
+<div class="c mucho" style="align-content: space-around"><div class="h"></div></div>
+<div class="c mucho" style="align-content: space-evenly"><div class="h"></div></div>
+<div class="c mucho" style="align-content: space-between"><div class="h"></div></div>
+<div class="c" style="align-content: center; min-height: 70px; padding: 3px 0">hola</div>
+<!-- Celdas -->
+<div style="display: table"><div class="c mucho" style="display: table-cell; align-content: center"><div class="h"></div></div></div>
+<div style="display: table"><div class="c mucho" style="display: table-cell; align-content: end; vertical-align: top"><div class="h"></div></div></div>
+<div style="display: table"><div class="c mucho" style="display: table-cell; align-content: normal; vertical-align: bottom"><div class="h"></div></div></div>
+<!-- Columnas -->
+<div class="c mucho" style="columns: 2; align-content: center; gap: 4px"><div class="h"></div></div>
+<div class="c mucho" style="columns: 2; align-content: end; gap: 4px"><div class="h poco"></div><div style="column-span: all" class="h poco"></div><div class="h"></div></div>
+<div class="c poco" style="columns: 2; align-content: center; gap: 4px"><div class="h poco"></div><div style="column-span: all" class="h poco"></div></div>
+<!-- Botones -->
+<button class="poco"><div class="h"></div></button>
+<button class="mucho"><div class="h"></div></button>
+<button class="poco" style="align-content: unsafe center"><div class="h"></div></button>
+<button class="mucho" style="align-content: end"><div class="h"></div></button>

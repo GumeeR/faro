@@ -49,7 +49,7 @@ pub(crate) fn peek_value(object: &Object, key: &PropertyKey) -> Option<Value> {
 pub(crate) fn function_name(function: &Object) -> JsString {
     let original = match &*function.kind() {
         Kind::Closure(closure) => closure.template.name.clone(),
-        Kind::Native(native) => native.name.clone(),
+        Kind::Native(native) => native.label().0.clone(),
         _ => JsString::empty(),
     };
     if function.has_flag(crate::object::Flags::LAZY) {
@@ -65,7 +65,7 @@ pub(crate) fn function_name(function: &Object) -> JsString {
 pub(crate) fn function_source(function: &Object) -> String {
     let name = match &*function.kind() {
         Kind::Closure(closure) => return closure.template.source.slice(closure.template.span).to_owned(),
-        Kind::Native(native) if !matches!(native.code, NativeCode::Bound(_)) => native.name.to_std_string(),
+        Kind::Native(native) if !matches!(native.code, NativeCode::Bound(_)) => native.label().0.to_std_string(),
         _ => String::new(),
     };
     format!("function {name}() {{ [native code] }}")

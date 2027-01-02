@@ -1,0 +1,38 @@
+— lo que da
+a,exclusive,true,0 shared [] []
+RangeError: mal [] []
+string5 1 2
+— errores
+TypeError: Failed to execute 'request' on 'LockManager': 2 arguments required, but only 0 present.
+TypeError: Failed to execute 'request' on 'LockManager': 2 arguments required, but only 1 present.
+TypeError: Failed to execute 'request' on 'LockManager': parameter 2 is not of type 'Function'.
+TypeError: Failed to execute 'request' on 'LockManager': parameter 2 is not of type 'Function'.
+TypeError: Failed to execute 'request' on 'LockManager': parameter 3 is not of type 'Function'.
+NotSupportedError: Failed to execute 'request' on 'LockManager': Names cannot start with '-'.
+TypeError: Failed to execute 'request' on 'LockManager': Failed to read the 'mode' property from 'LockOptions': The provided value 'x' is not a valid enum value of type LockMode.
+TypeError: Failed to execute 'request' on 'LockManager': Failed to read the 'signal' property from 'LockOptions': Failed to convert value to 'AbortSignal'.
+NotSupportedError: Failed to execute 'request' on 'LockManager': The 'steal' and 'ifAvailable' options cannot be used together.
+NotSupportedError: Failed to execute 'request' on 'LockManager': The 'steal' option may only be used with 'exclusive' locks.
+NotSupportedError: Failed to execute 'request' on 'LockManager': The 'signal' and 'steal' options cannot be used together.
+NotSupportedError: Failed to execute 'request' on 'LockManager': The 'signal' and 'ifAvailable' options cannot be used together.
+rechaza ya
+TypeError: Failed to execute 'request' on 'LockManager': Illegal invocation TypeError: Failed to execute 'query' on 'LockManager': Illegal invocation
+— turnos
+[t:exclusive] [t:exclusive,t:shared,t:shared,t:shared]
+null u
+["1+", "2+", "1-", "2-", "3+", "3-", "4+", "4-"]
+[] []
+— detrás de quien espera
+[d:shared] [d:exclusive,d:shared] null
+b c
+— dejar de esperar
+[s:exclusive] [s:exclusive]
+AbortError: signal is aborted without reason [s:exclusive] []
+acaba
+— quitarlo
+mío AbortError: Lock broken by another request with the 'steal' option. luego [] []
+— con otro marco
+[m:exclusive] [m:exclusive] 32
+ya
+[m:exclusive] [m:exclusive]
+se ha ido [] []

@@ -2,25 +2,6 @@
 
 use super::*;
 
-/// Los campos de un formulario, en orden: los que lleva dentro y los que lo nombran con `form`.
-pub(super) fn form_controls(document: &faro_dom::Document, form: NodeId) -> Vec<NodeId> {
-    let is_control = |n: NodeId| {
-        let known = [
-            &names::BUTTON,
-            &names::FIELDSET,
-            &names::INPUT,
-            &names::OBJECT,
-            &names::OUTPUT,
-            &names::SELECT,
-            &names::TEXTAREA,
-        ];
-        let is_known = known.iter().any(|name| document.is_html(n, name));
-        is_known && !(document.is_html(n, &names::INPUT) && fields::input_type(document, n) == "image")
-    };
-    let top = document.tree_root(form);
-    document.descendants(top).filter(|n| is_control(*n) && document.form_owner(*n) == Some(form)).collect()
-}
-
 // ---------------------------------------------------------------------- formularios
 
 pub(super) const FORMS: &[(&str, NativeFn)] = &[

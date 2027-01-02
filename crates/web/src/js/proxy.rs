@@ -223,6 +223,11 @@ pub(crate) fn detach_window(window: &Object) {
     }
 }
 
+/// Es una ventana con el documento de otro origen.
+pub(super) fn is_remote(object: &Object) -> bool {
+    object.is::<WindowProxy>() && target(object).is_none()
+}
+
 /// El objeto global que hay detrás de una ventana. Los demás objetos se quedan como están.
 pub(super) fn behind(object: &Object) -> Object {
     target(object).unwrap_or_else(|| object.clone())

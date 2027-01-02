@@ -4,6 +4,7 @@ use faro_http::Message;
 use faro_js::{Args, Context, JsResult, JsString, NativeFn, Value};
 use faro_url::Url;
 
+use super::items;
 use super::world::{World, world};
 use crate::live::News;
 use crate::network::{Policy, Purpose};
@@ -48,7 +49,7 @@ pub(super) const LIVE: &[(&str, NativeFn)] = &[
     ("openSocket", |ctx, _, args| {
         // (dirección, subprotocolos)
         let url = text(ctx, args, 0)?;
-        let list = ctx.list_from_iterable(args.arg(1))?;
+        let list = items(ctx, args.arg(1))?;
         let protocols = list.iter().map(|p| p.to_std_string(ctx)).collect::<JsResult<Vec<_>>>()?;
         let Ok(url) = Url::parse(&url) else { return Ok(0.into()) };
         let world = world(ctx);

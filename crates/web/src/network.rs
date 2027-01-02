@@ -2,10 +2,11 @@
 //!
 //! La página no sabe si detrás hay una red de verdad, archivos o respuestas inventadas para una prueba: habla con un [`Network`].
 
+use std::fmt;
 use std::sync::Arc;
 use std::sync::mpsc::Sender;
 
-use faro_http::{CacheMode, Canceller, Credentials, Event, Message, Mode, RedirectMode, SocketEvent};
+use faro_http::{CacheMode, Canceller, Credentials, ErrorKind, Event, Message, Mode, RedirectMode, SocketEvent};
 use faro_url::Url;
 
 /// Para qué se pide algo.
@@ -112,6 +113,8 @@ pub struct Answer {
     pub length: Option<u64>,
     /// El contenido.
     pub body: Vec<u8>,
+    /// No es lo que manda el servidor: ni se le ha pedido. Es lo que pone en su lugar quien decide qué sale ([`Gate`](faro_http::Gate)).
+    pub is_substitute: bool,
 }
 
 impl Answer {
@@ -119,7 +122,8 @@ impl Answer {
     pub fn local(url: Url, mime: Option<&str>, body: Vec<u8>) -> Answer {
         let mime = mime.map(str::to_owned);
         let (status_text, kind, length) = ("OK".to_owned(), "basic", Some(body.len() as u64));
-        Answer { url, status: 200, status_text, kind, mime, charset: None, headers: Vec::new(), length, body }
+        let (charset, headers, is_substitute) = (None, Vec::new(), false);
+        Answer { url, status: 200, status_text, kind, mime, charset, headers, length, body, is_substitute }
     }
 
     /// El servidor ha dado lo que se le pedía.
@@ -128,8 +132,41 @@ impl Answer {
     }
 }
 
-/// El resultado de una petición. El error es un texto para una persona.
-pub type Outcome = Result<Answer, String>;
+/// Por qué no se ha podido conseguir algo.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Failure {
+    /// Un texto para una persona.
+    pub text: String,
+    /// La red no tiene la culpa: quien decide qué sale ([`Gate`](faro_http::Gate)) no ha dejado pedirlo.
+    pub is_stopped: bool,
+}
+
+impl fmt::Display for Failure {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.text)
+    }
+}
+
+impl From<String> for Failure {
+    fn from(text: String) -> Failure {
+        Failure { text, is_stopped: false }
+    }
+}
+
+impl From<&str> for Failure {
+    fn from(text: &str) -> Failure {
+        text.to_owned().into()
+    }
+}
+
+impl From<faro_http::Error> for Failure {
+    fn from(error: faro_http::Error) -> Failure {
+        Failure { text: error.to_string(), is_stopped: error.kind() == ErrorKind::Filtered }
+    }
+}
+
+/// El resultado de una petición.
+pub type Outcome = Result<Answer, Failure>;
 
 /// Lo que llega de una respuesta: ella entera o, a quien quiere cada trozo en cuanto lo hay, por partes.
 #[derive(PartialEq, Debug)]
@@ -141,7 +178,7 @@ pub(crate) enum Arrival {
     /// Más contenido.
     More(Vec<u8>),
     /// No hay más. Lleva el motivo si es que se ha cortado.
-    Over(Result<(), String>),
+    Over(Result<(), Failure>),
 }
 
 impl Arrival {
@@ -186,6 +223,11 @@ pub trait Network {
     /// Otra igual, para usarla desde otro hilo: la de un `Worker`. Sin ella, lo que pida se pide desde el hilo de la página.
     fn share(&self) -> Option<Box<dyn Network + Send>> {
         None
+    }
+
+    /// A los de esa pestaña hay que decirles que la persona no quiere que se vendan ni se compartan sus datos.
+    fn wants_privacy(&self, _top: &Url) -> bool {
+        false
     }
 
     /// Las cookies que puede leer una página, como en `document.cookie`.
@@ -288,8 +330,8 @@ impl Reply {
     }
 
     /// Dice que ya no hay más, porque se ha acabado o por ese motivo.
-    pub fn finish(mut self, result: Result<(), String>) {
-        let answer = self.so_far.take().ok_or_else(|| ABANDONED.to_owned());
+    pub fn finish(mut self, result: Result<(), Failure>) {
+        let answer = self.so_far.take().ok_or_else(|| ABANDONED.into());
         self.end(result.and(answer));
     }
 
@@ -317,7 +359,7 @@ const ABANDONED: &str = "la petición se ha abandonado";
 impl Drop for Reply {
     fn drop(&mut self) {
         if self.sender.is_some() {
-            self.end(Err(ABANDONED.to_owned()));
+            self.end(Err(ABANDONED.into()));
         }
     }
 }
@@ -340,8 +382,8 @@ pub fn read_local(url: &Url) -> Outcome {
             let body = std::fs::read(&path).map_err(|error| format!("no se puede leer {path}: {error}"))?;
             Ok(Answer::local(url.clone(), mime_for(&path), body))
         }
-        "data" => read_data(url).ok_or_else(|| "la dirección data: está mal escrita".to_owned()),
-        scheme => Err(format!("no hay conexión para abrir direcciones {scheme}:")),
+        "data" => read_data(url).ok_or_else(|| "la dirección data: está mal escrita".into()),
+        scheme => Err(format!("no hay conexión para abrir direcciones {scheme}:").into()),
     }
 }
 
@@ -460,7 +502,7 @@ mod tests {
         assert_eq!(first.join(more("b")), None);
         assert_eq!(first, Arrival::Begun(some("ab")));
         // Si se corta, hay que contar antes lo que sí llegó.
-        assert_eq!(first.join(Arrival::Over(Err("x".to_owned()))), Some(Arrival::Over(Err("x".to_owned()))));
+        assert_eq!(first.join(Arrival::Over(Err("x".into()))), Some(Arrival::Over(Err("x".into()))));
         assert_eq!(first.join(Arrival::Over(Ok(()))), None);
         assert_eq!(first, Arrival::Whole(Ok(some("ab"))));
         let mut second = more("a");

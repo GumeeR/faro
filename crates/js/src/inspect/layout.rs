@@ -16,7 +16,7 @@ pub(super) enum Kind {
 pub(super) type Braces = (String, &'static str);
 
 /// Columnas que ocupa un texto en una terminal.
-fn width(text: &str) -> usize {
+pub(crate) fn width(text: &str) -> usize {
     if text.is_ascii() {
         return text.len();
     }

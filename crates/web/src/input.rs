@@ -5,6 +5,7 @@ use std::ops::Range;
 use std::time::Duration;
 
 use faro_base::{Color, Lu, Point, Rect};
+use faro_css::values::{Direction, TextAlign};
 use faro_dom::{NodeId, Position, names};
 use faro_layout::BoxKind;
 
@@ -222,6 +223,19 @@ pub enum Popup {
     },
 }
 
+impl Popup {
+    /// El elemento que lo pide.
+    pub(crate) fn node(&self) -> NodeId {
+        match self {
+            Popup::Options { node, .. }
+            | Popup::Date { node, .. }
+            | Popup::Color { node, .. }
+            | Popup::Suggestions { node, .. }
+            | Popup::Files { node, .. } => *node,
+        }
+    }
+}
+
 /// Una opción de una lista.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Choice {
@@ -345,7 +359,18 @@ impl Core {
             if !is_new_line {
                 let is_line = core.document.is_html(field, &names::INPUT);
                 let y = if is_line { inner.y + (inner.height - height) / 2.0 } else { inner.y };
-                return Rect::new(inner.x, y, 0.0, height);
+                // Sin nada escrito, está donde saldría la primera letra.
+                let rtl = *style.direction() == Direction::Rtl;
+                let x = match style.text_align() {
+                    TextAlign::Center | TextAlign::WebkitCenter => inner.x + inner.width / 2.0,
+                    TextAlign::Right | TextAlign::WebkitRight => inner.right(),
+                    TextAlign::Left | TextAlign::WebkitLeft => inner.x,
+                    TextAlign::End if !rtl => inner.right(),
+                    TextAlign::End => inner.x,
+                    _ if rtl => inner.right(),
+                    _ => inner.x,
+                };
+                return Rect::new(x, y, 0.0, height);
             }
             if let Some(rect) =
                 rects(byte).into_iter().find(|_| byte < shown.text.len() && !shown.text[byte..].starts_with('\n'))
@@ -366,8 +391,8 @@ impl Core {
         let caret = self.caret_in_field(field, units);
         let inner = self.with_view(|core, view| {
             let id = view.tree.box_of(field)?;
-            // Lo de dentro se mueve; el borde interior, no.
-            let area = view.tree[id].padding_box();
+            // Lo de dentro se mueve; por donde se ve, no.
+            let area = view.tree[id].view_box();
             view.tree.to_viewport(id, area, &core.scroll).first().copied()
         });
         let Some(inner) = inner.flatten() else { return };
@@ -380,13 +405,35 @@ impl Core {
                 0.0
             }
         };
-        let dx = off(caret.x, caret.x + 1.0, inner.x + 1.0, inner.x + inner.width - 1.0);
-        let dy = off(caret.y, caret.y + caret.height, inner.y, inner.y + inner.height);
-        if dx != 0.0 || (dy != 0.0 && self.document.is_html(field, &names::TEXTAREA)) {
+        let (dx, dy) = if self.document.is_html(field, &names::TEXTAREA) {
+            let dx = off(caret.x, caret.x + 1.0, inner.x + 1.0, inner.x + inner.width - 1.0);
+            (dx, off(caret.y, caret.y + caret.height, inner.y, inner.y + inner.height))
+        } else if caret.x < inner.x || caret.x > inner.x + inner.width {
+            // En una sola línea, si se sale va al centro: así se ve lo que tiene a los dos lados.
+            (caret.x - inner.x - (inner.width / 2.0).floor(), 0.0)
+        } else {
+            (0.0, 0.0)
+        };
+        if dx != 0.0 || dy != 0.0 {
             let now = self.scroll_offset(field);
             self.scroll_node(field, Point::new(now.x + dx, now.y + dy));
         }
         self.stale = self.stale.max(faro_css::properties::Change::Paint);
+    }
+
+    /// Se empieza a escribir en un campo, o se deja. Uno de una línea vuelve entonces al principio, y mientras se escribe en él no se recorta con puntos
+    /// suspensivos.
+    pub fn turn_field(&mut self, field: NodeId, is_typing: bool) {
+        if !self.document.is_html(field, &names::INPUT) {
+            return;
+        }
+        if !is_typing && self.scroll_offset(field) != Point::default() {
+            self.scroll_node(field, Point::default());
+        }
+        let clips = |style: &faro_css::ComputedStyle| *style.text_overflow() == faro_css::values::TextOverflow::Clip;
+        if self.style_of(field).is_some_and(|style| !clips(&style)) {
+            self.relayout_contents(field);
+        }
     }
 
     /// La raya del cursor, si hay dónde escribir y no hay nada seleccionado.
@@ -400,7 +447,10 @@ impl Core {
                 return None;
             }
             let caret = self.caret_in_field(field, to);
-            let area = self.bounding_rect(field);
+            let area = self.with_view(|core, view| {
+                let id = view.tree.box_of(field)?;
+                view.tree.to_viewport(id, view.tree[id].view_box(), &core.scroll).first().copied()
+            })??;
             // Al final de un texto que no cabe, la raya va sobre el último píxel del campo.
             let last = area.right() - 1.0;
             let x = if caret.x <= area.right() + 1.0 { caret.x.min(last) } else { caret.x };

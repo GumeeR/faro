@@ -107,6 +107,16 @@ pub(crate) fn distribute(alignment: Alignment, sides: AxisSides, free: Lu, count
     }
 }
 
+/// Dónde va, según `align-content`, lo que lleva dentro una caja que no es flexible ni una rejilla, y si va ahí aunque no quepa (§5.1.1).
+pub(crate) fn content_edge(alignment: Alignment) -> (Edge, bool) {
+    let edge = match alignment.keyword {
+        // Con una sola cosa, repartir es centrar.
+        AlignKeyword::SpaceAround | AlignKeyword::SpaceEvenly => Edge::Center,
+        keyword => AxisSides::FORWARD.edge(keyword).unwrap_or_default(),
+    };
+    (edge, alignment.safety == Some(AlignSafety::Unsafe))
+}
+
 /// Los márgenes `auto` se quedan con lo que sobre.
 pub(crate) fn share_auto(free: Lu, start: (bool, &mut Lu), end: (bool, &mut Lu)) {
     let free = free.non_negative();

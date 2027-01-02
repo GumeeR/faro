@@ -1,0 +1,24 @@
+— find
+function 0
+["dos"] true a:"Uno ":4 a:"Uno ":7 "dos"
+["dos"] true b:"DOS ":0 b:"DOS ":3 "DOS"
+["dos"] true b:"do":0 b:"s cu":1 "dos"
+["dos"] false b:"do":0 b:"s cu":1 "dos"
+["dos"] false b:"do":0 b:"s cu":1 "dos"
+["dos",false,false,true] true a:"Uno ":4 a:"Uno ":7 "dos"
+["dos",false,true] false a:"Uno ":4 a:"Uno ":7 "dos"
+["dos",false,true] false a:"Uno ":4 a:"Uno ":7 "dos"
+["dos",false,true] false a:"Uno ":4 a:"Uno ":7 "dos"
+["dos",false,true,true] true b:"do":0 b:"s cu":1 "dos"
+["DOS",true] true b:"DOS ":0 b:"DOS ":3 "DOS"
+["DOS",true] false b:"DOS ":0 b:"DOS ":3 "DOS"
+["dos",true,false,true] true b:"do":0 b:"s cu":1 "dos"
+["Dos",true,false,true] false b:"do":0 b:"s cu":1 "dos"
+["no está"] false nada
+[""] false nada
+["cinco"] false nada
+[] false nada
+["tres"] true a:"Uno ":8 a:"Uno ":12 "tres"
+["no está"] false a:"Uno ":8 a:"Uno ":12 "tres"
+["dos",false,true] true b:"do":0 b:"s cu":1 "dos"
+["dos",false,true,true] true b:"DOS ":0 b:"DOS ":3 "DOS"

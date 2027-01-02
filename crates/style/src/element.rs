@@ -104,7 +104,11 @@ impl Element for ElementRef<'_> {
 
     fn attribute(&self, name: &str) -> Option<&str> {
         let element = self.data();
-        let exact = element.attr(&Name::new(name));
+        // Se compara el texto: hacer un nombre de `data-…` pide memoria, y de estos hay uno por cada regla y cada elemento.
+        let is_named = |attr: &&faro_dom::Attr| {
+            attr.local_name().as_str() == name && *attr.namespace() == faro_dom::Namespace::None
+        };
+        let exact = element.attrs().iter().find(is_named).map(faro_dom::Attr::value);
         if exact.is_some() || element.namespace() == &faro_dom::Namespace::Html || !self.in_html_document() {
             return exact;
         }
@@ -123,6 +127,12 @@ impl Element for ElementRef<'_> {
         self.data().attrs().iter().find(fits).map(faro_dom::Attr::value)
     }
 
+    fn own_language(&self) -> Option<&str> {
+        let element = self.data();
+        let xml = || element.attr_ns(&faro_dom::Namespace::Xml, "lang");
+        (!element.attrs().is_empty()).then(|| xml().or_else(|| element.attr(&names::LANG))).flatten()
+    }
+
     fn each_attribute(&self, f: &mut dyn FnMut(&str)) {
         self.data().attrs().iter().for_each(|attr| f(attr.local_name().as_str()));
     }
@@ -133,7 +143,14 @@ impl Element for ElementRef<'_> {
 
     fn has_state(&self, state: ElementState) -> bool {
         self.host.state(self.document, self.id).intersects(state)
-            || (state.intersects(ElementState::READ_WRITE) && is_editable(self.document, self.id))
+    }
+
+    fn own_editing(&self) -> Option<bool> {
+        match *self.document.html_name(self.id)? {
+            // En un campo manda lo suyo, aunque esté dentro de un editor.
+            names::INPUT | names::TEXTAREA => Some(false),
+            _ => self.data().attr(&names::CONTENTEDITABLE).and_then(faro_css::editing),
+        }
     }
 
     fn direction(&self) -> Direction {
@@ -204,8 +221,8 @@ fn text_direction(document: &Document, id: NodeId) -> Option<Direction> {
 
 /// Los estados que se deducen del documento, sin contar lo que hace la persona ni lo que ha escrito en los campos.
 ///
-/// Que se pueda escribir en un elemento porque un antepasado lleva `contenteditable` lo mira aparte [`ElementRef`], y solo si alguien lo pregunta:
-/// hay que subir hasta la raíz, y los estados se piden varias veces por cada elemento.
+/// Que se pueda escribir en un elemento porque él o un antepasado lleva `contenteditable` se mira aparte, y solo si alguien lo pregunta: ver
+/// [`Element::own_editing`].
 pub fn document_state(document: &Document, node: NodeId) -> ElementState {
     use ElementState as S;
     let Some(element) = document.element(node) else { return S::NONE };
@@ -216,8 +233,8 @@ pub fn document_state(document: &Document, node: NodeId) -> ElementState {
             && (has(&names::HREF) || element.attr_ns(&faro_dom::Namespace::XLink, "href").is_some());
         return if is_link { S::LINK | S::DEFINED } else { S::DEFINED };
     };
-    // Un nombre con guion es de un elemento que alguien tendrá que registrar.
-    let mut state = if name.as_str().contains('-') { S::NONE } else { S::DEFINED };
+    // Un nombre con guion, o uno del navegador que dice ser otro, es de un elemento que alguien tendrá que registrar.
+    let mut state = if name.as_str().contains('-') || has(&names::IS) { S::NONE } else { S::DEFINED };
     let kind = || element.attr(&names::TYPE).unwrap_or("text").to_ascii_lowercase();
     match name {
         &names::A | &names::AREA if has(&names::HREF) => state |= S::LINK,
@@ -304,15 +321,6 @@ fn is_disabled(document: &Document, node: NodeId) -> bool {
             }
         }
         child = ancestor;
-    }
-    false
-}
-
-fn is_editable(document: &Document, node: NodeId) -> bool {
-    for id in document.inclusive_ancestors(node) {
-        if let Some(value) = document.attr(id, &names::CONTENTEDITABLE) {
-            return !value.eq_ignore_ascii_case("false") && !value.eq_ignore_ascii_case("inherit");
-        }
     }
     false
 }

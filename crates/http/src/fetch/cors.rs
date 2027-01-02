@@ -48,7 +48,13 @@ pub fn is_safelisted_request_header(name: &str, value: &str) -> bool {
     }
 }
 
-/// Cabeceras que un guion no puede poner: las controla el navegador, y falsearlas engañaría al servidor.
+/// Si se puede mandar a otro origen sin pedirle permiso ni después (`mode: 'no-cors'`, Fetch §2.2.2).
+pub fn is_simple_request_header(name: &str, value: &str) -> bool {
+    !name.eq_ignore_ascii_case("range") && is_safelisted_request_header(name, value)
+}
+
+/// Cabeceras que un guion no puede poner: las controla el navegador, y falsearlas engañaría al servidor. `User-Agent` ya no está en la norma, pero Chrome
+/// tampoco la deja.
 pub fn is_forbidden_request_header(name: &str, value: &str) -> bool {
     let name = name.to_ascii_lowercase();
     match name.as_str() {
@@ -72,6 +78,7 @@ pub fn is_forbidden_request_header(name: &str, value: &str) -> bool {
         | "trailer"
         | "transfer-encoding"
         | "upgrade"
+        | "user-agent"
         | "via" => true,
         "x-http-method" | "x-http-method-override" | "x-method-override" => syntax::list(value)
             .any(|method| ["CONNECT", "TRACE", "TRACK"].iter().any(|m| method.eq_ignore_ascii_case(m))),

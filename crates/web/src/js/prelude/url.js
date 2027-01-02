@@ -5,6 +5,7 @@ const update = Symbol('cambiar');
 class URLSearchParams {
   #pairs = [];
   #owner = null;
+  static { faro.isQuery = (v) => v !== null && typeof v === 'object' && #pairs in v; faro.pairs(this, (o) => (faro.isQuery(o) ? o.#pairs : undefined)); }
   constructor(init = '') {
     if (init !== null && typeof init === 'object') {
       if (init[Symbol.iterator]) {
@@ -38,13 +39,8 @@ class URLSearchParams {
     this.#changed();
   }
   sort() { this.#pairs.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)); this.#changed(); }
-  forEach(f, self) { for (const [n, v] of this.#pairs) f.call(self, v, n, this); }
-  *entries() { for (let i = 0; i < this.#pairs.length; i++) yield [...this.#pairs[i]]; }
-  *keys() { for (const [n] of this.entries()) yield n; }
-  *values() { for (const [, v] of this.entries()) yield v; }
   toString() { return faro.writeQuery(this.#pairs); }
 }
-URLSearchParams.prototype[Symbol.iterator] = URLSearchParams.prototype.entries;
 
 class URL {
   #parts;
@@ -57,7 +53,10 @@ class URL {
   }
   static canParse(url, base) { return !!(base === undefined ? faro.url(String(url)) : faro.url(String(url), String(base))); }
   static parse(url, base) { return URL.canParse(url, base) ? new URL(url, base) : null; }
-  static createObjectURL(blob) { return faro.blobUrl(blob); }
+  static createObjectURL(blob) {
+    if (!arguments.length) throw new TypeError("Failed to execute 'createObjectURL' on 'URL': 1 argument required, but only 0 present.");
+    return faro.blobUrl(blob) ?? (() => { throw new TypeError("Failed to execute 'createObjectURL' on 'URL': Overload resolution failed."); })();
+  }
   static revokeObjectURL(url) { faro.forgetBlob(String(url)); }
   #set(part, value) {
     this.#parts = faro.changeUrl(this.#parts[HREF], part, String(value)) ?? this.#parts;

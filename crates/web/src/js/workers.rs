@@ -37,6 +37,9 @@ pub(crate) fn deliver(tree: &Rc<Tree>, mail: Mail) {
             let list = parcel.unpack(ctx).into();
             world.hook(ctx, "channelMessage", &[(id as f64).into(), list, origin.into()]).map(drop)
         }),
+        Mail::Lock { frame, id, is_held } => queue(tree, frame, move |ctx, world| {
+            world.hook(ctx, "lockChanged", &[(id as f64).into(), is_held.into()]).map(drop)
+        }),
         Mail::Message(parcel) => {
             let Some(inside) = &tree.inside else { return };
             if inside.is_ready.get() {
@@ -100,12 +103,22 @@ fn hear_worker(tree: &Rc<Tree>, frame: u32, id: u32, news: WorkerNews) {
                 tree.network.start(order, reply);
                 return;
             }
+            // La de su propio guion puede estar ya liberada.
+            let kept = tree
+                .workers
+                .borrow()
+                .get(&id)
+                .and_then(|handle| handle.kept.borrow_mut().take_if(|answer| answer.url == order.url));
+            if let Some(answer) = kept {
+                reply.send(Ok(answer));
+                return;
+            }
             queue(tree, frame, move |ctx, world| {
                 match super::frames::blob(ctx, world, order.url.clone()) {
                     Some(answer) => reply.send(Ok(answer)),
                     // Puede ser de quien creó a su vez a este `Worker`.
                     None if world.place.tree.inside.is_some() => world.place.tree.network.start(order, reply),
-                    None => reply.send(Err("no existe".to_owned())),
+                    None => reply.send(Err("no existe".into())),
                 }
                 Ok(())
             });
@@ -119,8 +132,8 @@ fn hear_worker(tree: &Rc<Tree>, frame: u32, id: u32, news: WorkerNews) {
     }
 }
 
-/// Un guion con el que se puede poner en marcha un `Worker`.
-fn is_script(answer: &Answer) -> bool {
+/// Dice que es JavaScript.
+pub(super) fn is_known(answer: &Answer) -> bool {
     const KINDS: [&str; 5] = [
         "text/javascript",
         "application/javascript",
@@ -128,9 +141,13 @@ fn is_script(answer: &Answer) -> bool {
         "text/ecmascript",
         "application/ecmascript",
     ];
-    let is_known = answer.mime.as_deref().is_some_and(|mime| KINDS.contains(&mime));
+    answer.mime.as_deref().is_some_and(|mime| KINDS.contains(&mime))
+}
+
+/// Un guion con el que se puede poner en marcha un `Worker`.
+fn is_script(answer: &Answer) -> bool {
     // Lo que no viene de un servidor no siempre dice lo que es.
-    is_known || !matches!(answer.url.scheme(), "http" | "https")
+    is_known(answer) || !matches!(answer.url.scheme(), "http" | "https")
 }
 
 /// El guion de un `Worker` es siempre UTF-8, diga lo que diga quien lo manda.
@@ -231,7 +248,11 @@ pub(super) const WORKERS: &[(&str, NativeFn)] = &[
             });
             return Ok(id.into());
         }
-        tree.workers.borrow_mut().insert(id, Handle::new(place.frame.id, launch_data));
+        let handle = Handle::new(place.frame.id, launch_data);
+        if is_module {
+            handle.kept.replace(found.clone());
+        }
+        tree.workers.borrow_mut().insert(id, handle);
         if is_module {
             // Lo pide él mismo, como a los demás módulos.
             world.queue(move |ctx| {
@@ -246,7 +267,7 @@ pub(super) const WORKERS: &[(&str, NativeFn)] = &[
             "blob" => match found {
                 Some(answer) => Some(Ok(answer)),
                 None if tree.inside.is_some() => None,
-                None => Some(Err("no existe".to_owned())),
+                None => Some(Err("no existe".into())),
             },
             _ => None,
         };

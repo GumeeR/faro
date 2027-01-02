@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Avisos de tamaño que provocan otros</title><script src="../registro.js"></script>
+<style>body{margin:0}#sitio div{height:10px}</style><body><div id=sitio></div><script>
+const n2 = (n) => +n.toFixed(2), foto = () => new Promise((ok) => requestAnimationFrame(ok)), tarea = () => new Promise((ok) => setTimeout(ok)), dicho = [];
+const pon = (html) => { sitio.innerHTML = html; return Object.fromEntries([...sitio.querySelectorAll('[id]')].map((e) => [e.id, e])); };
+const ro = (nombre, f) => new ResizeObserver((l, o) => { dicho.push(`${nombre}[${l.map((e) => e.target.id + n2(e.contentRect.width)).join(' ')}]`); f?.(l, o); });
+addEventListener('error', (e) => { dicho.push(`¡${e.message} ${e.error} ${e.cancelable} ${e.bubbles} ${e.filename === location.href} ${e.lineno} ${e.colno}!`); e.preventDefault(); });
+/** Lo que se ha dicho en cada fotograma: entre el principio de uno y el del siguiente. */
+const fotogramas = async (n) => { const out = []; await foto(); for (let i = 0; i < n; i++) { dicho.length = 0; await foto(); out.push(dicho.join(' ') || '-'); } return out.join(' / '); };
+const cambia = async (nombre, f, n = 4) => { await foto(); await tarea(); dicho.length = 0; await foto(); f(); await foto(); const uno = dicho.splice(0).join(' ') || '-'; await foto(); const dos = dicho.splice(0).join(' ') || '-'; await foto(); log(`${nombre}: ${uno} / ${dos} / ${dicho.splice(0).join(' ') || '-'}`); };
+prueba('hacia dentro', async () => {
+  const { a, b, c } = pon('<div id=a style="width:100px"><div id=b style="width:50px"><div id=c></div></div></div>');
+  const o = ro('A', (l) => { if (l.some((e) => e.target === a)) b.style.width = a.offsetWidth / 2 + 'px'; }), p = ro('B'); o.observe(a); p.observe(c); await cambia('al empezar', () => {});
+  await cambia('uno', () => { a.style.width = '200px'; }); await cambia('otro', () => { a.style.width = '300px'; }); o.observe(b); o.observe(c); await cambia('los mismos', () => { a.style.width = '80px'; });
+});
+prueba('hacia fuera', async () => {
+  const { a, b, c } = pon('<div id=a style="width:100px"><div id=b style="width:50px"></div></div><div id=c style="width:30px"></div>');
+  const o = ro('A', (l) => { if (l.some((e) => e.target === b)) a.style.width = b.offsetWidth * 3 + 'px'; }), p = ro('B'); p.observe(a); o.observe(b); await cambia('al empezar', () => {});
+  await cambia('el de dentro', () => { b.style.width = '60px'; });
+  const q = ro('C', () => { c.style.width = c.offsetWidth + 1 + 'px'; }); q.observe(c); await cambia('él mismo', () => {}); await cambia('sigue', () => {}); q.disconnect(); await cambia('ya no', () => {});
+});
+prueba('al lado', async () => {
+  const { a, b, c } = pon('<div id=a style="width:100px"></div><div id=b style="width:50px"></div><div><div><div id=c style="width:10px"></div></div></div>');
+  const o = ro('A', () => { b.style.width = a.offsetWidth + 'px'; c.style.width = a.offsetWidth / 10 + 'px'; }), p = ro('B'), q = ro('C', (l, yo) => { yo.unobserve(c); }); o.observe(a); p.observe(b); q.observe(c); await cambia('al empezar', () => {});
+  await cambia('cambia a', () => { a.style.width = '140px'; }); await cambia('se quita', () => { a.remove(); }); await cambia('vuelve', () => { sitio.append(a); });
+});
+prueba('unos a otros', async () => {
+  const { a, b } = pon('<div id=a style="width:100px"></div><div id=b style="width:50px"></div>'); let quita = () => {};
+  const o = ro('A', () => quita()), p = ro('B'), q = ro('C'); o.observe(a); p.observe(a); p.observe(b); q.observe(b); await cambia('al empezar', () => {});
+  const mueve = (n) => () => { a.style.width = n + 'px'; b.style.width = n / 2 + 'px'; };
+  quita = () => p.unobserve(a); await cambia('deja uno', mueve(40)); quita = () => q.disconnect(); await cambia('deja todos', mueve(60)); quita = () => p.observe(a); await cambia('vuelve', mueve(80));
+  quita = () => { b.style.width = '7px'; b.offsetWidth; }; await cambia('ya recolocado', mueve(90)); quita = () => { b.style.width = '9px'; }; await cambia('sin recolocar', mueve(100)); quita = () => { b.remove(); }; await cambia('quitado', mueve(110));
+});
+prueba('con los demás', async () => {
+  const { a, b } = pon('<div id=a style="width:100px"></div><div id=b style="width:50px"></div>');
+  const io = new IntersectionObserver((l) => dicho.push('io' + l.map((e) => n2(e.boundingClientRect.width)))), o = ro('A', () => { b.style.width = a.offsetWidth * 2 + 'px'; }); io.observe(b); o.observe(a);
+  await cambia('al empezar', () => {}); await cambia('se ve ya cambiado', () => { a.style.width = '33px'; b.style.marginTop = '9000px'; });
+  const f = ro('F', () => { throw new Error('mal'); }), g = ro('G'); f.observe(a); g.observe(a); await cambia('si uno falla', () => {});
+});
+prueba('lo de un marco', async () => {
+  const { m } = pon('<iframe id=m style="width:200px;height:100px;border:0;display:block"></iframe>'), rato = () => new Promise((ok) => setTimeout(ok, 150)), di = async (nombre, f) => { dicho.length = 0; f(); await rato(); log(nombre + ':', dicho.splice(0).join(' ') || '-'); };
+  await new Promise((ok) => { m.onload = ok; m.srcdoc = '<style>body{margin:0}</style><div id=d style="height:30px"></div>'; });
+  const d = m.contentDocument.getElementById('d'), o = ro('A', () => { m.style.height = d.offsetHeight + 'px'; }), io = new IntersectionObserver((l) => dicho.push(...l.map((e) => 'io' + e.target.id + e.isIntersecting)));
+  await di('al empezar', () => { o.observe(d); io.observe(d); }); log(m.offsetHeight); await di('cambia dentro', () => { d.style.height = '70px'; }); log(m.offsetHeight); await di('otra vez', () => { d.style.width = '90px'; });
+  await di('se va', () => { d.style.marginTop = '900px'; }); await di('vuelve', () => { d.style.marginTop = ''; }); await di('se quita', () => { d.remove(); });
+});
+</script>

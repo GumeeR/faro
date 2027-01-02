@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script><script src="marcas.js"></script>
+<body>
+<script>
+const caso = (titulo, hacer) => prueba(titulo, () => {
+  const d = caja('abcdef'), t = d.firstChild, m = marcar(t).concat(marcar(d), [['de 1 a 5', rango(t, 1, t, 5)]]);
+  hacer(t, d);
+  contar(m);
+  d.remove();
+});
+
+caso('replaceData más corto', (t) => t.replaceData(2, 3, 'X'));
+caso('replaceData más largo', (t) => t.replaceData(2, 2, 'VWXYZ'));
+caso('replaceData sin quitar', (t) => t.replaceData(3, 0, 'XY'));
+caso('replaceData hasta más allá del final', (t) => t.replaceData(4, 100, 'Z'));
+caso('replaceData con pares', (t) => t.replaceData(1, 2, '😀'));
+caso('appendData', (t) => t.appendData('gh'));
+caso('insertData', (t) => t.insertData(3, 'XY'));
+caso('deleteData', (t) => t.deleteData(1, 3));
+caso('data', (t) => { t.data = 'uvwxyz'; });
+caso('nodeValue', (t) => { t.nodeValue = 'uv'; });
+caso('textContent del texto', (t) => { t.textContent = 'abcdef'; });
+caso('textContent del elemento', (t, d) => { d.textContent = 'xyz'; });
+
+prueba('un comentario', () => {
+  const c = document.createComment('abcdef'), m = marcar(c);
+  c.deleteData(1, 3);
+  contar(m);
+});
+</script>

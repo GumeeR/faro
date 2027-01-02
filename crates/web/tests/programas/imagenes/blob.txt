@@ -1,0 +1,50 @@
+— suelta
+false 0
+load true 7 5
+— en la página
+load true 8 6
+8 6
+— liberada en la misma función
+error true 0 0
+— liberada en la microtarea siguiente
+load true 7 5
+— liberada en la tarea siguiente
+load true 7 5
+— liberada al llegar
+load true 7 5
+true 7
+— liberada antes de ponerla
+error true 0 0
+— con HTML y liberada enseguida
+error true 0 0
+— otra con la misma, a la vez
+load true 7 5
+load true 7 5
+— con fragmento
+load true 7 5
+— en srcset
+load true 7 5
+— sin tipo
+load true 7 5
+— con un tipo que no es
+load true 7 5
+— un SVG
+load true 9 4
+— un SVG sin tipo
+error true 0 0
+— lo que no es una imagen
+error true 0 0
+— vacía
+error true 0 0
+— decode
+true 7
+— decode de una que no está
+EncodingError
+— lo que sale de un lienzo
+load true 12 3
+— createImageBitmap
+7 5
+InvalidStateError
+— los píxeles
+load true 2 2
+[10, 200, 30, 255]

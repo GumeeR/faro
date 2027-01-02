@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset=utf-8>
+<!-- Lo que ocupa una imagen que no se puede ver: sin dirección, con una que falla, con texto y sin él. -->
+<script src="../registro.js"></script>
+<style>div, figure { width: 300px; margin: 0 } .b { display: block; width: 100% } figure { aspect-ratio: 5/2 }</style>
+<body>
+<script>
+const rota = 'src="data:image/png,x"';
+const casos = {
+  'sin nada': '<div><img></div>',
+  'sin nada, a lo ancho': '<div><img class=b></div>',
+  'con alto automático': '<div><img class=b style="height: auto"></div>',
+  'con texto': '<div><img class=b alt=hola></div>',
+  'con título': '<div><img class=b title=hola></div>',
+  'con texto vacío': '<div><img class=b alt=""></div>',
+  'con texto vacío y título': '<div><img class=b alt="" title=hola></div>',
+  'con medidas': '<div><img width=100 height=50></div>',
+  'con medidas, a lo ancho': '<div><img class=b width=100 height=50></div>',
+  'con medidas, a lo ancho y alto automático': '<div><img class=b width=100 height=50 style="height: auto"></div>',
+  'con la dirección vacía': '<div><img class=b src=""></div>',
+  'rota': `<div><img ${rota}></div>`,
+  'rota, a lo ancho': `<div><img class=b ${rota}></div>`,
+  'rota con texto, a lo ancho': `<div><img class=b alt=hola ${rota}></div>`,
+  'rota con medidas y alto automático': `<div><img class=b width=100 height=50 style="height: auto" ${rota}></div>`,
+  'rota y solo con srcset': '<div><img class=b srcset="data:image/png,x 1x"></div>',
+  'con alto mínimo': '<div><img class=b style="object-fit: cover; min-height: 20px"></div>',
+  'con proporción': '<div><img class=b style="aspect-ratio: 5/2"></div>',
+  'en un picture que espera': '<div><picture><source data-srcset="x.png 2x"><img class=b data-src=x.png></picture></div>',
+  'del alto de su caja': '<figure><picture><img class=b style="height: 100%"></picture></figure>',
+  'en una caja con proporción': '<figure><picture><img class=b style="height: auto"></picture></figure>',
+  'solo con ancho': '<div><img style="width: 100px"></div>',
+  'solo con alto': '<div><img style="display: block; height: 40px"></div>',
+  'en una fila': '<div style="display: flex"><img></div>',
+  'en una fila, a lo ancho': '<div style="display: flex"><img style="width: 100%"></div>',
+  'en una rejilla': '<div style="display: grid"><img></div>',
+  'fuera del flujo': '<div style="position: relative; height: 100px"><img style="position: absolute; inset: 0; width: 100%"></div>',
+};
+for (const [nombre, html] of Object.entries(casos)) {
+  prueba(nombre, async () => {
+    document.body.insertAdjacentHTML('beforeend', html);
+    const caja = document.body.lastElementChild, img = caja.querySelector('img');
+    if (img.src || img.srcset) await new Promise((ok) => { img.addEventListener('error', ok); setTimeout(ok, 200); });
+    const r = img.getBoundingClientRect();
+    log(r.width, r.height, caja.offsetHeight, getComputedStyle(img).width, getComputedStyle(img).height); caja.remove();
+  });
+}
+</script>

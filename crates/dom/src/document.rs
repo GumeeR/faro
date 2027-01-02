@@ -1,12 +1,12 @@
 //! La arena: crear nodos, consultarlos y liberarlos.
 
-use faro_base::hash::HashMap;
+use faro_base::hash::{HashMap, HashSet};
 use std::num::NonZeroU32;
 use std::ops::Index;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::error::DomError;
-use crate::ids::Lookup;
+use crate::ids::Lookups;
 use crate::log::{Mutation, Recording};
 use crate::name::Name;
 use crate::names;
@@ -34,7 +34,9 @@ pub struct Document {
     free: Vec<u32>,
     root: NodeId,
     /// Por cada [`Key`](crate::ids::Key), los elementos que tienen cada valor.
-    pub(crate) lookups: [Lookup; 2],
+    pub(crate) lookups: Lookups,
+    /// Los nombres de los que se ven como `document.nombre` que han cambiado, si alguien quiere saberlo.
+    pub(crate) shown_changes: Option<Vec<Box<str>>>,
     /// Lo que se ha asignado a cada `<slot>` con `slot.assign()`. Se usa tan poco que no merece un campo en cada elemento.
     pub(crate) manual_slots: HashMap<NodeId, Vec<NodeId>>,
     /// Formulario al que el analizador ha asociado un control que no está dentro de él.
@@ -71,6 +73,7 @@ impl Document {
             free: Vec::new(),
             root,
             lookups: Default::default(),
+            shown_changes: None,
             manual_slots: HashMap::default(),
             parsed_forms: HashMap::default(),
             recording: Recording::default(),
@@ -299,6 +302,11 @@ impl Document {
         self.get(id).is_some_and(|node| node.flags.connected)
     }
 
+    /// Si está en el árbol del documento principal, cruzando raíces de sombra.
+    pub fn is_in_page(&self, id: NodeId) -> bool {
+        self.get(id).is_some_and(|node| node.flags.connected && node.owner == self.root)
+    }
+
     /// Datos del documento `id`, o del principal si `id` no lo es.
     pub fn document_info(&self, id: NodeId) -> &DocumentInfo {
         match (self.kind(id), &self.nodes[0].kind) {
@@ -370,10 +378,10 @@ impl Document {
         }
     }
 
-    /// Marca un `<script>` como puesto por el analizador.
-    pub fn set_parser_inserted(&mut self, id: NodeId, value: bool) {
+    /// Pone o quita [`Element::force_async`](crate::Element::force_async).
+    pub fn set_force_async(&mut self, id: NodeId, value: bool) {
         if let Some(element) = self.element_mut(id) {
-            element.parser_inserted = value;
+            element.force_async = value;
         }
     }
 
@@ -389,9 +397,9 @@ impl Document {
         self.free_tree(id);
     }
 
-    /// Libera un árbol que ya no cuelga de ningún sitio.
-    fn free_tree(&mut self, root: NodeId) {
-        let mut pending = vec![root];
+    /// Libera un árbol que ya no cuelga de ningún sitio, y dice qué nodos eran.
+    fn free_tree(&mut self, root: NodeId) -> Vec<NodeId> {
+        let (mut pending, mut freed) = (vec![root], Vec::new());
         while let Some(id) = pending.pop() {
             pending.extend(self.children(id));
             if let Some(element) = self.element(id) {
@@ -408,64 +416,96 @@ impl Document {
                 node.generation = next;
                 self.free.push(id.index);
             }
+            freed.push(id);
         }
+        freed
     }
 
-    /// Libera los árboles sueltos de los que nadie guarda nada, y dice cuántos nodos eran.
+    /// Para ir preguntando de qué árbol suelto es cada nodo.
+    pub fn trees(&self) -> Trees<'_> {
+        Trees { document: self, roots: Vec::new() }
+    }
+
+    /// Libera los árboles sueltos de los que nadie guarda nada, y dice qué nodos eran.
     ///
     /// `keep` contesta si alguien de fuera (JavaScript, el analizador) tiene ese nodo. Basta con que tenga uno para que se quede el árbol
-    /// entero, porque desde él se llega a todos los demás. Recorre la arena completa: conviene llamarla de tarde en tarde.
-    pub fn collect_garbage(&mut self, mut keep: impl FnMut(NodeId) -> bool) -> usize {
-        let before = self.len();
-        let mut kept = vec![false; self.nodes.len()];
-        let mut roots = vec![None; self.nodes.len()];
-        self.keep_tree(self.root, &mut kept, &mut roots);
-        for index in 0..self.nodes.len() {
-            let id = NodeId { index: index as u32, generation: self.nodes[index].generation };
-            if !self.nodes[index].flags.free && keep(id) {
-                self.keep_tree(id, &mut kept, &mut roots);
+    /// entero, porque desde él se llega a todos los demás. Por los que están en la página no pregunta. Recorre la arena completa: conviene llamarla de
+    /// tarde en tarde.
+    pub fn collect_garbage(&mut self, mut keep: impl FnMut(NodeId) -> bool) -> Vec<NodeId> {
+        let mut trees = self.trees();
+        let (mut all, mut kept) = (Vec::new(), HashSet::default());
+        for id in (0..self.nodes.len()).filter_map(|index| self.node_at(index)) {
+            let Some(root) = trees.loose_root(id) else { continue };
+            if id == root {
+                all.push(root);
             }
-        }
-        for index in 0..self.nodes.len() {
-            let id = NodeId { index: index as u32, generation: self.nodes[index].generation };
-            if !self.nodes[index].flags.free && !kept[index] && self.parent(id).or_else(|| self.host(id)).is_none() {
-                self.free_tree(id);
-            }
-        }
-        before - self.len()
-    }
-
-    /// Anota como necesarios la raíz del árbol de `id` y los documentos a los que pertenece.
-    fn keep_tree(&self, id: NodeId, kept: &mut [bool], roots: &mut [Option<NodeId>]) {
-        let mut pending = vec![id];
-        while let Some(id) = pending.pop() {
-            let root = self.outer_root(id, roots);
-            if std::mem::replace(&mut kept[root.index()], true) {
+            if kept.contains(&root) || !keep(id) {
                 continue;
             }
-            pending.extend(self.owner_document(root));
-            if let Some(NodeKind::Document(info)) = self.kind(root) {
-                pending.extend(info.inert);
+            let mut pending = vec![root];
+            while let Some(root) = pending.pop() {
+                if kept.insert(root) {
+                    pending.extend(trees.carried(root));
+                }
             }
         }
+        all.retain(|root| !kept.contains(root));
+        all.into_iter().flat_map(|root| self.free_tree(root)).collect()
+    }
+}
+
+/// De qué árbol es cada nodo, recordando lo ya mirado: en uno muy hondo, subir desde todos hasta arriba sería eterno.
+///
+/// Un árbol es todo lo que vive junto: las raíces de sombra van con su anfitrión, y el contenido de una plantilla, con la plantilla.
+pub struct Trees<'d> {
+    document: &'d Document,
+    /// Adónde se llega desde cada nodo.
+    roots: Vec<Option<NodeId>>,
+}
+
+impl Trees<'_> {
+    /// La raíz del árbol suelto en el que está un nodo. Ninguna si vive con la página: si está en ella, en una de sus plantillas, o si es el documento
+    /// al que pertenece lo que llevan dentro.
+    pub fn loose_root(&mut self, id: NodeId) -> Option<NodeId> {
+        if self.document.is_in_page(id) {
+            return None;
+        }
+        let root = self.root(id);
+        Some(root).filter(|root| !self.is_permanent(*root))
     }
 
-    /// Sube hasta que no hay más, pasando de una raíz de sombra a su anfitrión y del contenido de una plantilla a la plantilla. En `roots` se apunta
-    /// adónde se llega desde cada nodo: en un árbol muy hondo, subir desde todos hasta arriba sería eterno.
-    fn outer_root(&self, id: NodeId, roots: &mut [Option<NodeId>]) -> NodeId {
-        let mut path = vec![id];
-        let root = loop {
-            let at = path[path.len() - 1];
-            if let Some(root) = roots[at.index()] {
-                break root;
-            }
-            match self.parent(at).or_else(|| self.host(at)) {
-                Some(up) => path.push(up),
-                None => break at,
-            }
+    /// Los demás árboles sueltos que se quedan mientras se quede el que tiene esa raíz: el de su documento. Al revés no, porque de un documento no se
+    /// llega a lo que se ha creado con él.
+    pub fn carried(&self, root: NodeId) -> impl Iterator<Item = NodeId> + use<> {
+        let inert = match self.document.kind(root) {
+            Some(NodeKind::Document(info)) => info.inert,
+            _ => None,
         };
-        for node in path {
-            roots[node.index()] = Some(root);
+        let owner = self.document.owner_document(root);
+        [owner, inert]
+            .map(|other| other.filter(|other| *other != root && !self.is_permanent(*other)))
+            .into_iter()
+            .flatten()
+    }
+
+    fn is_permanent(&self, root: NodeId) -> bool {
+        let main = self.document.root;
+        root == main || self.document.document_info(main).inert == Some(root)
+    }
+
+    /// Sube hasta que no hay más, y lo apunta en todos por los que pasa.
+    fn root(&mut self, id: NodeId) -> NodeId {
+        let document = self.document;
+        self.roots.resize(document.nodes.len(), None);
+        let up = |node: NodeId| document.parent(node).or_else(|| document.host(node));
+        let mut root = id;
+        while let Some(next) = self.roots[root.index()].filter(|known| *known != root).or_else(|| up(root)) {
+            root = next;
+        }
+        let mut at = Some(id);
+        while let Some(node) = at.filter(|node| self.roots[node.index()].is_none()) {
+            self.roots[node.index()] = Some(root);
+            at = up(node);
         }
         root
     }

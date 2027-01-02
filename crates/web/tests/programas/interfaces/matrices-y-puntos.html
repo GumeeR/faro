@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<script>
+const r = (n) => { const v = Math.round(n * 10000) / 10000; return Object.is(v, -0) ? 0 : v; };
+const m = (x) => (x.is2D ? [x.a, x.b, x.c, x.d, x.e, x.f] : Array.from(x.toFloat64Array())).map(r).join() + ' ' + x.is2D;
+const p = (q) => [q.x, q.y, q.z, q.w].map(r).join();
+prueba('matrixTransform', () => {
+  const base = new DOMMatrix([1, 2, 3, 4, 5, 6]), q = new DOMPoint(2, 3);
+  log(p(q.matrixTransform(base)), p(q.matrixTransform()), p(q.matrixTransform({ a: 2, e: 1 })), p(q.matrixTransform({ m11: 2, m41: 7 })), Object.prototype.toString.call(q.matrixTransform(base)));
+  log(p(new DOMPointReadOnly(1, 2, 3, 4).matrixTransform(new DOMMatrix().translate(1, 1, 1).rotate(10, 20, 30))));
+  log(lanza(() => q.matrixTransform({ a: 1, m11: 2 })), lanza(() => q.matrixTransform({ is2D: true, m33: 2 })));
+});
+prueba('lo que faltaba de DOMMatrix', () => {
+  const base = () => new DOMMatrix([1, 2, 3, 4, 5, 6]);
+  for (const [n, a] of [['rotateAxisAngle', [0, 0, 1, 30]], ['rotateAxisAngle', [1, 2, 3, 40]], ['rotateAxisAngle', []], ['rotateAxisAngle', [0, 0, 0, 40]], ['rotateFromVector', [1, 1]], ['rotateFromVector', [0, 0]], ['rotateFromVector', []], ['rotateFromVector', [-1, 0]], ['scale3d', [2]], ['scale3d', [2, 1, 1, 1]], ['scale3d', []], ['scaleNonUniform', [2, 3]], ['scaleNonUniform', []]]) {
+    const x = base();
+    log(n, a, m(x[n](...a)), m(x));
+    if (x[n + 'Self']) { const y = base(); log(y[n + 'Self'](...a) === y, m(y)); }
+  }
+  log(typeof DOMMatrixReadOnly.prototype.scaleNonUniform, typeof DOMMatrixReadOnly.prototype.rotateAxisAngleSelf);
+});
+</script>

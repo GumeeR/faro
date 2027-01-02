@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="registro.js"></script><script src="clips.js"></script><body><script>
+// El reproductor sabe lo que mide el vídeo antes que la página, que se entera entre una tarea y otra: mientras se ejecuta un guion no puede cambiar nada.
+prueba('mientras se ejecuta un guion', async () => {
+  const v = document.createElement('video'), seen = new Set(); v.muted = true; document.body.append(v);
+  // Con otro `display` se vuelve a preguntar lo que mide.
+  const look = () => { v.style.display = v.style.display ? '' : 'block'; seen.add([v.readyState > 0, v.videoWidth, v.videoHeight, v.offsetWidth, v.offsetHeight].join()); };
+  v.addEventListener('loadedmetadata', () => { look(); log('loadedmetadata', ...seen); });
+  v.src = URL.createObjectURL(new Blob([clip('v1')], { type: 'video/mp4' }));
+  for (let i = 0; i < 15 || !v.readyState; i++) {
+    for (const start = performance.now(); performance.now() - start < 20;) look();
+    await new Promise((done) => setTimeout(done));
+  }
+  log('al final', ...seen);
+});
+</script>

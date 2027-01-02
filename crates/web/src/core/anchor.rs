@@ -35,6 +35,17 @@ pub(super) struct Anchors {
     due: Vec<NodeId>,
 }
 
+impl Anchors {
+    /// Olvida los nodos que ya no existen.
+    pub(super) fn forget_freed(&mut self, is_alive: impl Fn(&NodeId) -> bool) {
+        self.held.retain(|node, _| is_alive(node));
+        self.shaken.retain(|node, _| is_alive(node));
+        self.before.retain(|node, _| is_alive(node));
+        self.changed.retain(&is_alive);
+        self.due.retain(is_alive);
+    }
+}
+
 /// Lo que no se tiene que mover. Las cajas son otras después de recolocar, y se busca por su origen.
 #[derive(Clone, Copy)]
 struct Anchor {
@@ -343,7 +354,7 @@ fn find(tree: &LayoutTree, source: Source) -> Option<BoxId> {
 }
 
 /// Lo que tapa por cada lado `scroll-padding`.
-fn scroll_padding(style: &ComputedStyle, tree: &LayoutTree, scroller: BoxId) -> Sides<Lu> {
+pub(super) fn scroll_padding(style: &ComputedStyle, tree: &LayoutTree, scroller: BoxId) -> Sides<Lu> {
     let view = tree[scroller].padding_box().to_f32();
     let side = |v: &AutoOr<LengthOrPercentage>, whole: f32| Lu::from_f32(v.value().map_or(0.0, |v| v.resolve(whole)));
     Sides::new(

@@ -164,7 +164,7 @@ class KeyframeEffect extends AnimationEffect {
 const push = (e, what) => {
   if (!e.animation) return;
   const { handle } = parts.get(e.animation);
-  if (what !== 'frames') faro.motionPlace(handle, e.target, e.pseudo);
+  if (what !== 'frames') { faro.motionPlace(handle, e.target, e.pseudo); hold(e.animation); }
   if (what !== 'place') faro.motionFrames(handle, packFrames(e.frames), e.composite);
 };
 
@@ -172,8 +172,21 @@ const push = (e, what) => {
 
 /** Lo de cada animación: su número y su asidero en el motor, su efecto y sus promesas. */
 const parts = new WeakMap();
-/** El objeto de cada animación. Solo se conserva sin más mientras esté haciendo algo: puede tener quien la escuche aunque la página no la guarde. */
-const known = new Map(), busy = new Map();
+/** El objeto de cada animación. Puede tener quien la escuche aunque la página no la guarde: las que algún día acaban se conservan hasta entonces, y las
+ * demás, mientras hagan algo y siga existiendo su elemento. */
+const known = new Map(), busy = new Map(), owned = new WeakMap();
+let limit = 64;
+const remember = (id, a) => {
+  if (known.size >= limit) { for (const [old, ref] of known) if (!ref.deref()) known.delete(old); limit = Math.max(64, known.size * 2); }
+  known.set(id, new WeakRef(a));
+};
+const release = (id, p) => { busy.delete(id); if (p?.home) { owned.get(p.home).delete(id); p.home = null; } };
+const hold = (a) => {
+  const p = parts.get(a), { id } = p, target = p.effect ? effects.get(p.effect).target : null, s = state(a);
+  release(id, p);
+  if (target) { if (!owned.has(target)) owned.set(target, new Map()); owned.get(target).set(id, a); p.home = target; }
+  if (s[3] === 'running' && s[2] !== 0 && Number.isFinite(faro.motionMoment(p.handle)[3])) busy.set(id, a);
+};
 const wrap = (id) => {
   const old = known.get(id)?.deref();
   if (old) return old;
@@ -182,7 +195,7 @@ const wrap = (id) => {
   const [kind, handle] = found, a = new kinds[kind](made, id, handle), [name, target, pseudo] = faro.motionAbout(handle), effect = new KeyframeEffect(made);
   Object.assign(parts.get(a), { name, effect });
   effects.set(effect, { target, pseudo, animation: a, isStyled: true, timing: START, frames: [], composite: 'replace' });
-  busy.set(id, a);
+  hold(a);
   return a;
 };
 const state = (a) => faro.motionState(parts.get(a).handle);
@@ -207,7 +220,7 @@ const act = (a, what, value, prefix) => {
   // Sin esto, una promesa que nadie ha pedido todavía y que se rompe ahora parecería que nunca existió.
   const wrong = faro.motionDo(p.handle, what, value);
   if (wrong) { const text = `${prefix}: ${wrong[1]}`; if (wrong[0] === 'TypeError') throw new TypeError(text); faro.fail(wrong[0], text); }
-  busy.set(p.id, a);
+  hold(a);
   settle(a);
 };
 const number = (v, name) => { if (v === null || v === undefined) return null; v = +v; if (!Number.isFinite(v)) throw new TypeError(`Failed to set the '${name}' property on 'Animation': The provided double value is non-finite.`); return v; };
@@ -216,12 +229,12 @@ class Animation extends EventTarget {
   #id = '';
   constructor(effect = null, clock = timeline, handle) {
     super();
-    if (effect === made) { parts.set(this, { id: clock, handle, timeline }); known.set(clock, new WeakRef(this)); return; }
+    if (effect === made) { parts.set(this, { id: clock, handle, timeline }); remember(clock, this); return; }
     if (effect !== null && !(effect instanceof AnimationEffect)) throw new TypeError("Failed to construct 'Animation': parameter 1 is not of type 'AnimationEffect'.");
     if (clock !== null && !(clock instanceof AnimationTimeline)) throw new TypeError("Failed to construct 'Animation': parameter 2 is not of type 'AnimationTimeline'.");
     const [id, own] = faro.motionCreate();
     parts.set(this, { id, handle: own, timeline: clock, effect: null });
-    known.set(id, new WeakRef(this));
+    remember(id, this);
     if (!clock) faro.motionDo(own, 'timeline', false);
     if (effect) attach(this, effect);
   }
@@ -251,7 +264,7 @@ const attach = (a, effect) => {
   const p = parts.get(a), old = p.effect && effects.get(p.effect);
   if (old) old.animation = null;
   p.effect = effect;
-  if (!effect) { faro.motionPlace(p.handle, null, null); faro.motionFrames(p.handle, [], 'replace'); faro.motionTiming(p.handle, packed(START)); return; }
+  if (!effect) { release(p.id, p); faro.motionPlace(p.handle, null, null); faro.motionFrames(p.handle, [], 'replace'); faro.motionTiming(p.handle, packed(START)); return; }
   const e = current(effect);
   if (e.animation && e.animation !== a) e.animation.effect = null;
   Object.assign(e, { animation: a, isStyled: false });
@@ -289,10 +302,10 @@ faro.mixin(ShadowRoot.prototype, { getAnimations() { return wrapAll(faro.motionL
 
 // ---------------------------------------------------------------------- avisos del motor
 
-faro.hook('motionStep', (ids) => { for (const id of ids) { const a = known.get(id)?.deref(); if (a) keep(a); } });
-faro.hook('motionIdle', (ids) => { for (const id of ids) busy.delete(id); for (const [id, ref] of known) if (!ref.deref()) known.delete(id); });
+faro.hook('motionStep', (ids) => { for (const id of ids) { const a = known.get(id)?.deref(); if (a) { keep(a); hold(a); } } });
+faro.hook('motionIdle', (ids) => { for (const id of ids) { const a = known.get(id)?.deref(); release(id, a && parts.get(a)); } });
 faro.hook('motionEvent', (type, target, name, elapsedTime, pseudoElement) => {
   if (typeof target === 'number') { const a = known.get(target)?.deref(); if (a) fire(a, type, AnimationPlaybackEvent, { currentTime: name, timelineTime: timeline.currentTime }); return; }
   const isTransition = type.startsWith('transition');
-  fire(target, type, isTransition ? G.TransitionEvent : G.AnimationEvent, { [isTransition ? 'propertyName' : 'animationName']: name, elapsedTime, pseudoElement, bubbles: true, cancelable: true });
+  fire(target, type, isTransition ? faro.Events.TransitionEvent : faro.Events.AnimationEvent, { [isTransition ? 'propertyName' : 'animationName']: name, elapsedTime, pseudoElement, bubbles: true, cancelable: true });
 });

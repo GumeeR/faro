@@ -1,0 +1,94 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body>
+<script>
+const pausa = () => new Promise((ok) => setTimeout(ok, 250));
+
+const montar = (mode) => {
+  const h = document.createElement('div');
+  h.nombre = 'anfitrión ' + mode;
+  h.innerHTML = '<span slot=s>ranurado</span>';
+  h.firstChild.marca = 'claro';
+  h.addEventListener('ping', (e) => log('llega al anfitrión', e.target.nombre, e.composedPath().length));
+  const r = h.attachShadow({ mode });
+  r.propia = 'raíz de sombra';
+  r.innerHTML = '<style>p{color:green}</style><p><slot name=s>vacía</slot></p><button>b</button>';
+  const b = r.lastChild;
+  b.nombre = 'botón';
+  b.onclick = function () { log('clic en', this.getRootNode().host.nombre); };
+  r.addEventListener('ping', () => log('pasa por la raíz'));
+  return { h, r, b };
+};
+const usar = (b) => {
+  const r = b.getRootNode();
+  log(r.propia, r.mode, r.host.nombre, r.host.firstChild.marca);
+  b.click();
+  b.dispatchEvent(new Event('ping', { bubbles: true, composed: true }));
+};
+
+for (const mode of ['open', 'closed']) {
+  prueba('solo algo de dentro, ' + mode, async () => {
+    const b = (() => montar(mode).b)();
+    await pausa();
+    usar(b);
+  });
+
+  prueba('solo el contenido claro, ' + mode, async () => {
+    const s = (() => montar(mode).h.firstChild)();
+    await pausa();
+    log(s.parentNode.nombre, s.parentNode.shadowRoot?.propia ?? null, mode === 'open' ? s.assignedSlot.name : '-');
+    s.parentNode.addEventListener('q', (e) => log(e.composedPath().length));
+    s.dispatchEvent(new Event('q', { bubbles: true }));
+  });
+
+  prueba('solo la ranura, ' + mode, async () => {
+    const ranura = (() => montar(mode).r.querySelector('slot'))();
+    await pausa();
+    log(ranura.assignedNodes(), ranura.assignedNodes()[0].marca, ranura.textContent, ranura.getRootNode().host.nombre);
+  });
+
+  prueba('solo la raíz de sombra, ' + mode, async () => {
+    const r = (() => montar(mode).r)();
+    await pausa();
+    usar(r.lastChild);
+  });
+}
+
+prueba('solo el anfitrión, abierto', async () => {
+  const h = (() => montar('open').h)();
+  await pausa();
+  usar(h.shadowRoot.lastChild);
+});
+
+prueba('anfitrión en la página, sombra sin tocar', async () => {
+  (() => { document.body.append(montar('closed').h); })();
+  await pausa();
+  const h = document.body.lastElementChild;
+  log(h.nombre, h.shadowRoot, h.firstChild.getBoundingClientRect().height > 0);
+  h.remove();
+});
+
+prueba('elemento propio con sombra cerrada', async () => {
+  customElements.define('x-cerrado', class extends HTMLElement {
+    #raiz = this.attachShadow({ mode: 'closed' });
+    constructor() { super(); this.#raiz.innerHTML = '<b>dentro</b>'; this.#raiz.firstChild.marca = 'b'; }
+    mirar() { return [this.#raiz.firstChild.marca, this.#raiz.textContent, this.#raiz.host === this]; }
+  });
+  const claro = (() => {
+    const e = document.createElement('x-cerrado');
+    return e.appendChild(document.createElement('i'));
+  })();
+  await pausa();
+  log(claro.parentNode.mirar());
+});
+
+prueba('sombra dentro de sombra', async () => {
+  const hondo = (() => {
+    const a = document.createElement('div'), ra = a.attachShadow({ mode: 'closed' });
+    const b = ra.appendChild(document.createElement('div')), rb = b.attachShadow({ mode: 'closed' });
+    a.nombre = 'a'; b.nombre = 'b';
+    return rb.appendChild(document.createElement('i'));
+  })();
+  await pausa();
+  log(hondo.getRootNode().host.nombre, hondo.getRootNode().host.getRootNode().host.nombre);
+});
+</script>
