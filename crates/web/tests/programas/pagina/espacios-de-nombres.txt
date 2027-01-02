@@ -1,0 +1,46 @@
+— lo analizado
+DIV http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+P http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+#text http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+#comment http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+svg http://www.w3.org/2000/svg | http://www.w3.org/2000/svg | http://www.w3.org/2000/svg |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+g http://www.w3.org/2000/svg | http://www.w3.org/2000/svg | http://www.w3.org/2000/svg |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+I http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+#document http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml | http://www.w3.org/1999/xhtml |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+html  |  |  |  |  |  |  |  | 
+#document-fragment  |  |  |  |  |  |  |  | 
+— lo escrito con espacio
+ |  |  |  |  | urn:r | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+ |  |  |  |  | urn:r | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+ |  |  |  |  | urn:r | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+urn:h | urn:h | urn:h |  | urn:q | urn:r | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+urn:h | urn:h | urn:h |  | urn:q | urn:r | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+ |  |  |  |  | urn:r | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+ |  |  |  |  | urn:r | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+null urn:r null x x:r x:r r h
+— lo escrito sin espacio
+urn:1 | urn:1 | urn:1 |  |  |  | http://www.w3.org/XML/1998/namespace | http://www.w3.org/2000/xmlns/ | 
+— el de siempre
+true false false false
+false true false false
+true false false false
+true false false false
+true false false false
+true true
+— sin argumentos
+TypeError Failed to execute 'lookupNamespaceURI' on 'Node': 1 argument required, but only 0 present.
+1 lookupNamespaceURI true
+TypeError Failed to execute 'isDefaultNamespace' on 'Node': 1 argument required, but only 0 present.
+1 isDefaultNamespace true
+— los nombres
+DIV DIV div null http://www.w3.org/1999/xhtml
+X-É X-É x-É null http://www.w3.org/1999/xhtml
+DIV DIV Div null http://www.w3.org/1999/xhtml
+P:DIV P:DIV Div p http://www.w3.org/1999/xhtml
+linearGradient linearGradient linearGradient null http://www.w3.org/2000/svg
+Div Div Div null http://www.w3.org/1999/xhtml
+div div div null http://www.w3.org/1999/xhtml
+div div div null null
+true true DIVdiv
+DIV div
+div div

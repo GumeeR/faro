@@ -1,0 +1,51 @@
+<!DOCTYPE html><meta charset=utf-8>
+<!-- Lo que copia un `<use>` de otro archivo: cuándo avisa, qué mide antes y después, y qué archivos valen. -->
+<script src="../registro.js"></script>
+<body style="margin: 0">
+<svg width="0" height="0" style="position: absolute"><rect id="propio" width="7" height="7"/></svg>
+<div id="sitio"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg', XLINK = 'http://www.w3.org/1999/xlink', pausa = (ms = 60) => new Promise((ok) => setTimeout(ok, ms));
+const dibujos = `<svg xmlns="${NS}"><symbol id="lupa" viewBox="0 0 10 10"><rect id="dentro" width="10" height="10"/></symbol>
+  <g id="grupo"><rect x="2" y="2" width="10" height="10"/><rect x="14" y="5" width="3" height="3"/></g><rect id="ñ b" width="9" height="9"/><rect id="%41" width="5" height="5"/>
+  <script>top.ejecutado = true<\/script></svg>`;
+const archivo = (texto = dibujos, type = 'image/svg+xml') => URL.createObjectURL(new Blob([texto], { type }));
+const caja = (e) => { const b = e.getBBox(), r = e.getBoundingClientRect(), s = e.ownerSVGElement.getBoundingClientRect(); return [b.x, b.y, b.width, b.height, '/', r.x - s.x, r.y - s.y, r.width, r.height].join(' '); };
+const toca = (e, x = 5, y = 5) => { const s = e.ownerSVGElement.getBoundingClientRect(), t = document.elementFromPoint(s.x + x, s.y + y); return t === e ? 'use' : t?.localName; };
+// Un `<svg>` de 40×40 con un `<use>` dentro, que apunta cómo acaba.
+const pon = (href, atributos = {}, entra = true) => {
+  const svg = document.createElementNS(NS, 'svg'), use = document.createElementNS(NS, 'use'); svg.setAttribute('width', 40); svg.setAttribute('height', 40); svg.append(use);
+  for (const suceso of ['load', 'error']) use.addEventListener(suceso, (e) => log(suceso, e.bubbles, e.cancelable, e.constructor.name));
+  for (const [nombre, valor] of Object.entries({ ...atributos, href })) use.setAttribute(nombre, valor);
+  if (entra) sitio.append(svg); return use;
+};
+const comun = archivo();
+
+prueba('antes y después de llegar', async () => { const u = pon(archivo() + '#lupa', { x: 3, y: 4, width: 20, height: 20 }); await pausa(); log(caja(u), toca(u), toca(u, 30, 30)); });
+prueba('un grupo', async () => { const u = pon(comun + '#grupo', { x: 3 }); await pausa(); log(caja(u), toca(u), toca(u, 16, 3), toca(u, 18, 6)); });
+prueba('los nombres de dentro no salen', async () => { pon(comun + '#lupa'); await pausa(); log(document.getElementById('dentro'), document.querySelector('use rect'), window.ejecutado); });
+prueba('un id que no está', async () => { const u = pon(comun + '#nada', { x: 3, y: 4 }); await pausa(); log(caja(u), toca(u)); });
+prueba('el archivo entero', async () => { const u = pon(archivo(`<svg xmlns="${NS}" width="12" height="8"><rect width="40" height="40"/></svg>`)); await pausa(); log(caja(u), toca(u), toca(u, 5, 10)); });
+prueba('ids con escapes', async () => { for (const id of ['ñ b', '%C3%B1%20b', '%2541', '%41']) { const u = pon(comun + '#' + id); await pausa(20); log(id, u.getBBox().width); } });
+prueba('tipos', async () => { for (const tipo of ['text/xml', 'application/xml', 'application/xhtml+xml', 'application/atom+xml', 'text/plain', 'text/html', 'image/png', '']) { const u = pon(archivo(dibujos, tipo) + '#lupa'); await pausa(20); log(tipo, u.getBBox().width); } });
+prueba('mal escrito', async () => { const u = pon(archivo(`<svg xmlns="${NS}"><rect id="a" width="6" height="6"/><g></svg>`) + '#a'); await pausa(); log(caja(u)); });
+prueba('data:', async () => { const u = pon('data:image/svg+xml,' + encodeURIComponent(dibujos) + '#lupa'); await pausa(); log(caja(u)); });
+prueba('liberada en la misma función', async () => { const d = archivo(), u = pon(d + '#lupa'); URL.revokeObjectURL(d); await pausa(); log(caja(u)); });
+prueba('liberada antes', async () => { const d = archivo(); URL.revokeObjectURL(d); pon(d + '#lupa'); await pausa(); });
+prueba('el mismo otra vez', async () => { const u = pon(comun + '#lupa'); await pausa(); u.setAttribute('href', comun + '#lupa'); await pausa(); });
+prueba('de un archivo a la página y vuelta', async () => { const u = pon(comun + '#lupa'); await pausa(); u.setAttribute('href', '#propio'); log(caja(u)); await pausa(); u.setAttribute('href', comun + '#lupa'); await pausa(); log(caja(u)); });
+prueba('la dirección de la página', async () => { const u = pon(location.href.replace(/#.*/, '') + '#propio'); log(caja(u)); await pausa(); });
+prueba('quitar el href antes de llegar', async () => { const u = pon(archivo() + '#lupa'); u.removeAttribute('href'); await pausa(); log(caja(u)); });
+prueba('cambiarlo antes de llegar', async () => { const u = pon(archivo() + '#lupa'); u.setAttribute('href', archivo() + '#grupo'); await pausa(); log(caja(u)); });
+prueba('xlink:href', async () => { const u = pon('#propio'); u.setAttributeNS(XLINK, 'xlink:href', comun + '#lupa'); await pausa(); log(caja(u)); u.removeAttribute('href'); await pausa(); log(caja(u)); });
+prueba('sin estar en la página', async () => { const u = pon(archivo() + '#lupa', {}, false); await pausa(); log('entra'); sitio.append(u.parentNode); log(caja(u)); await pausa(); });
+prueba('quitado antes de llegar', async () => { const u = pon(archivo() + '#lupa'), s = u.parentNode; s.remove(); await pausa(); log('vuelve'); sitio.append(s); await pausa(); log(caja(u)); });
+prueba('copiado', async () => { const u = pon(comun + '#lupa'); await pausa(); const s = u.parentNode.cloneNode(true); s.firstChild.onload = () => log('la copia'); sitio.append(s); await pausa(); log(caja(s.firstChild)); });
+prueba('innerHTML suelto', async () => { const d = document.createElement('div'); d.innerHTML = `<svg width="40" height="40"><use href="${comun}#lupa" onload="log('no debería')"/></svg>`; await pausa(); sitio.append(d); await pausa(); log(caja(d.querySelector('use'))); });
+prueba('un atributo onload', async () => { sitio.insertAdjacentHTML('beforeend', `<svg width="40" height="40"><use href="${comun}#lupa" onload="log(event.type, this.localName)"/></svg>`); await pausa(); });
+prueba('un símbolo de la página que usa un archivo', async () => {
+  sitio.insertAdjacentHTML('beforeend', `<svg width="0" height="0"><symbol id="mio"><use href="${archivo()}#lupa" width="12" height="12"/></symbol></svg>`);
+  const u = pon('#mio'); log(caja(u)); await pausa(); log(caja(u), toca(u));
+});
+prueba('con una base puesta después', async () => { const u = pon(comun + '#lupa'), b = document.createElement('base'); b.href = 'https://otra.test/'; document.head.append(b); const v = pon('#propio'); await pausa(); log(caja(u), caja(v)); b.remove(); });
+</script>

@@ -68,6 +68,18 @@ const MAX_EXPANSION: usize = 1 << 20;
 ///
 /// [`XmlError`] si no está bien formado, o si anida o expande más de lo razonable.
 pub fn parse_xml(xml: &str) -> Result<Document, XmlError> {
+    let (document, error) = read_xml(xml);
+    error.map_or(Ok(document), Err)
+}
+
+/// Lo mismo, sin perder lo que había antes del error, si lo hay.
+///
+/// ```
+/// let (doc, error) = faro_html::read_xml("<a><b id='c'/><d></a>");
+/// assert!(error.is_some());
+/// assert!(doc.element_by_id("c").is_some());
+/// ```
+pub fn read_xml(xml: &str) -> (Document, Option<XmlError>) {
     let normalized;
     let xml = xml.strip_prefix('\u{feff}').unwrap_or(xml);
     let text = if xml.contains('\r') {
@@ -85,15 +97,13 @@ pub fn parse_xml(xml: &str) -> Result<Document, XmlError> {
         expanded: 0,
         budget: MAX_EXPANSION + 10 * text.len(),
     };
-    match parser.document(&mut cursor) {
-        Ok(()) => Ok(parser.doc),
-        Err(message) => {
-            let read = &text[..cursor.at()];
-            let line_start = read.rfind('\n').map_or(0, |at| at + 1);
-            let line = read.matches('\n').count() + 1;
-            Err(XmlError { line, column: read[line_start..].chars().count() + 1, message })
-        }
-    }
+    let error = parser.document(&mut cursor).err().map(|message| {
+        let read = &text[..cursor.at()];
+        let line_start = read.rfind('\n').map_or(0, |at| at + 1);
+        let line = read.matches('\n').count() + 1;
+        XmlError { line, column: read[line_start..].chars().count() + 1, message }
+    });
+    (parser.doc, error)
 }
 
 struct Parser {

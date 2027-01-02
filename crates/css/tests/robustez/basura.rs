@@ -7,7 +7,7 @@ use faro_base::Size;
 use faro_base::rng::{Rng, check};
 use faro_css::properties::LonghandId;
 use faro_css::{
-    ComputedStyle, DeclarationBlock, Device, Matcher, MediaList, ParseContext, RuleId, RuleSet, SelectorList,
+    ComputedStyle, DeclarationBlock, Device, Finder, Matcher, MediaList, ParseContext, RuleId, RuleSet, SelectorList,
     SheetSource, Stylesheet, supports_condition,
 };
 
@@ -314,6 +314,13 @@ fn selectores() {
         for element in document.elements() {
             let found = matcher.matches(&list, &element, None);
             assert_eq!(found, other.matches(&again, &element, None), "{text:?} y {css:?}");
+        }
+        // Quien busca entre muchos mira antes lo que más distingue, y tiene que decir lo mismo.
+        let scope = document.elements().nth(rng.below(document.elements().count()));
+        let finder = Finder::new(&list, quirks, scope.as_ref(), None);
+        for element in document.elements() {
+            let expected = matcher.matches(&list, &element, scope.as_ref());
+            assert_eq!(finder.finds(&element), expected, "{text:?} al buscar");
         }
     });
 }

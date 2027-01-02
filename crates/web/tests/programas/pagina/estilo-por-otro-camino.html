@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<base href="https://a.test/uno/"><b id=b>x</b><i id=i style="top:1px;color:red">y</i>
+<script>
+const todo = (e) => { const s = e.style; return [e.getAttribute('style'), s.cssText, s.length, [...s].join(), s.top, s.color].join(' | '); };
+const nuevo = (t) => { const e = document.createElement('b'); if (t !== undefined) e.setAttribute('style', t); return e; };
+prueba('cada camino', () => {
+  const e = b, s = e.style;
+  s.top = '1px'; log(todo(e)); e.setAttribute('style', 'top:2px;color:blue'); log(todo(e)); s.color = 'red'; log(todo(e));
+  e.removeAttribute('style'); log(todo(e)); s.top = '3px'; e.attributes.style.value = 'top: 4px'; log(todo(e)); s.left = '1px'; log(todo(e));
+  s.cssText = 'color:green'; log(todo(e)); e.toggleAttribute('style'); log(todo(e)); s.setProperty('top', '5px', 'important'); log(todo(e)); s.top = '6px'; log(todo(e));
+  e.style = 'top:7px'; log(todo(e)); e.setAttributeNS(null, 'style', 'top:8px'); log(todo(e));
+});
+prueba('dos iguales', () => { const x = nuevo('top:1px'), y = nuevo('top:1px'), z = x.cloneNode(); log(x.style.top, y.style.top, z.style.top); x.style.top = '2px'; log(todo(x), todo(y), todo(z)); y.style.top = '2px'; y.style.color = 'red'; log(todo(x), todo(y)); });
+prueba('innerHTML', () => { const d = document.createElement('div'); d.innerHTML = '<p style="top:1px">'; const p = d.firstChild; p.style.top = '9px'; log(d.innerHTML); d.innerHTML = '<p style="top:1px">'; log(todo(d.firstChild), todo(p)); });
+prueba('otro documento', () => { const d = document.implementation.createHTMLDocument(), e = nuevo('top:1px'), s = e.style; d.body.append(e); log(s === e.style, s.top); s.top = '2px'; log(todo(e)); document.body.append(e); s.color = 'red'; log(todo(e)); e.remove(); });
+prueba('el orden', () => {
+  for (const t of ['margin:1px;color:red', 'top:1px;top:2px', '--a: x y ;--B:2;top:1px', 'border:1px solid', 'padding:var(--a);color:red']) { const e = nuevo(t), s = e.style; log(todo(e)); s.opacity = '.5'; log(todo(e)); s.opacity = ''; log(todo(e)); s.marginTop = '3px'; log(todo(e)); s.margin; s.margin = ''; log(todo(e), s.margin); }
+});
+prueba('lo que no cambia nada', () => {
+  const e = nuevo('TOP:1px;  nada:2'), s = e.style; s.color = 'esto no'; log(todo(e)); s.top = '1px'; log(todo(e)); s.left = ''; log(todo(e)); s.removeProperty('left'); log(todo(e)); s.setProperty('nada', 1); log(todo(e)); s.top = ' '; log(todo(e)); s.top = ''; log(todo(e));
+  const f = nuevo('margin-top:1px'); f.style.margin = ''; log(todo(f)); const g = nuevo('margin-top:1px'); log(JSON.stringify(g.style.removeProperty('margin')), todo(g)); const h = nuevo('--x:1'); h.style.setProperty('--x', ' '); log(todo(h)); h.style.setProperty('--x', ''); log(todo(h)); h.style.color = null; log(todo(h));
+});
+prueba('los números', () => { const e = nuevo(), s = e.style; for (const v of [0, 1, -1, 100, 999999, 1000000, 1234567, 0.5, -0.25, 33.333333333, 1e-7, 16777217, 99999.95, 12345.678]) { s.width = v + 'px'; s.top = v + 'px'; s.transform = `translate(${v}px, 0) rotate(${v}deg)`; s.zIndex = v; log(v, s.cssText); } });
+prueba('los avisos', async () => {
+  const e = nuevo('top:1px'), o = new MutationObserver(() => {}), ver = () => o.takeRecords().map((r) => r.attributeName + ':' + r.oldValue).join(', ') || 'ninguno'; o.observe(e, { attributes: true, attributeOldValue: true }); const s = e.style;
+  s.top = '2px'; log(ver()); s.top = '2px'; log(ver()); s.top = 'no'; log(ver()); s.left = ''; log(ver()); s.top = '3px'; s.left = '1px'; log(ver()); s.cssText = s.cssText; log(ver()); s.removeProperty('color'); log(ver()); s.removeProperty('top'); log(ver()); s.margin = ''; log(ver()); s.top = ' '; log(ver());
+});
+prueba('attributeChangedCallback', () => { const visto = []; customElements.define('x-mio', class extends HTMLElement { static observedAttributes = ['style']; attributeChangedCallback(n, a, b) { visto.push(`${a}→${b}|${this.style.top}`); if (this.style.top === '2px') this.style.top = '3px'; } }); const e = document.createElement('x-mio'); e.style.top = '1px'; e.style.top = '2px'; e.style.left = '1px'; log(visto.join(' ; ')); });
+prueba('las direcciones', () => { const e = nuevo(); e.style.backgroundImage = 'url(a.png)'; log(todo(e), e.style.backgroundImage); e.style.top = '1px'; log(todo(e)); });
+</script>

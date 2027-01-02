@@ -630,9 +630,11 @@ fn finish(mut compounds: Vec<Compound>) -> Option<Selector> {
         specificity += simple.specificity();
         cost.size = cost.size.saturating_add(1);
         cost.has_scope |= simple.has_scope();
+        cost.has_host |= matches!(simple, Simple::PseudoClass(_, PseudoClass::Host) | Simple::HostMatching { .. });
         if let Some(inside) = simple.list().map(|list| list.0.cost) {
             cost.size = cost.size.saturating_add(inside.size);
             cost.reach = cost.reach.max(inside.reach);
+            cost.has_host |= inside.has_host;
         }
     }
     cost.reach = cost.reach.saturating_add(u32::try_from(compounds.len()).unwrap_or(u32::MAX));

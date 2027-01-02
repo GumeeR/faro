@@ -45,6 +45,8 @@ pub(crate) struct Table {
     is_fixed: bool,
     /// Los porcentajes de sus columnas cuentan para lo que pide. Dentro de una celda, de flex o de una rejilla no: podrían pedir un ancho infinito.
     scales: bool,
+    /// Y para el ancho que acaba teniendo, que no pasa de lo que hay: todas menos las de `width: max-content`.
+    spreads: bool,
     rtl: bool,
     /// Lo que piden las columnas. Se calcula la primera vez que hace falta.
     columns: OnceCell<Vec<Column>>,
@@ -59,6 +61,7 @@ pub(crate) fn prepare(tree: &mut LayoutTree, document: &Document, range: Range<u
     for id in tables {
         let style = tree[id].style.clone();
         let is_free = matches!(style.width(), BoxSize::Keyword(SizeKeyword::Auto | SizeKeyword::MaxContent));
+        let spreads = !matches!(style.width(), BoxSize::Keyword(SizeKeyword::MaxContent));
         let is_fixed = *style.table_layout() == TableLayout::Fixed && !is_free;
         let structure = Structure::new(tree, document, id, is_fixed);
         let rtl = *style.direction() == Direction::Rtl;
@@ -98,10 +101,10 @@ pub(crate) fn prepare(tree: &mut LayoutTree, document: &Document, range: Range<u
             Size::new(Lu::from_f32(spacing.first.0), Lu::from_f32(spacing.second.0))
         };
         let limits = |b: BoxId| matches!(tree[b].kind, BoxKind::TableCell(_) | BoxKind::Flex | BoxKind::Grid);
-        let scales = !tree.ancestors(id).any(limits);
+        let scales = spreads && !tree.ancestors(id).any(limits);
         out.insert(
             id,
-            Rc::new(Table { structure, collapsed, spacing, is_fixed, scales, rtl, columns: OnceCell::new() }),
+            Rc::new(Table { structure, collapsed, spacing, is_fixed, scales, spreads, rtl, columns: OnceCell::new() }),
         );
     }
     out
@@ -220,10 +223,10 @@ impl Table {
         self.structure.top_captions.iter().chain(&self.structure.bottom_captions).copied()
     }
 
-    /// Anchos de la caja de borde. Nunca es más estrecha que lo menos que puede medir un título.
-    fn intrinsic(&self, engine: &mut Engine<'_>, edges: &Edges) -> MinMax {
+    /// Anchos de la caja de borde, contando o no con los porcentajes de las columnas. Nunca es más estrecha que lo menos que puede medir un título.
+    fn sizes(&self, engine: &mut Engine<'_>, edges: &Edges, percentages: bool) -> MinMax {
         let columns = self.columns(engine);
-        let (min, max) = widths::totals(columns, self.is_fixed, self.scales);
+        let (min, max) = widths::totals(columns, self.is_fixed, percentages);
         let extra = self.column_gaps(columns) + edges.insets().horizontal();
         let caption = self.captions().map(|c| engine.contribution(c, None, None).min).max().unwrap_or_default();
         MinMax { min: (min + extra).max(caption), max: (max + extra).max(caption) }
@@ -231,7 +234,7 @@ impl Table {
 
     /// Ancho de la caja de borde.
     fn used_width(&self, engine: &mut Engine<'_>, id: BoxId, space: &Space, edges: &Edges) -> Lu {
-        let content = self.intrinsic(engine, edges);
+        let content = self.sizes(engine, edges, self.spreads);
         if let Some(width) = space.forced.width {
             return width.max(content.min);
         }
@@ -240,7 +243,10 @@ impl Table {
         let sizer = Sizer { id, space, edges, ratio: None };
         let mut get = |size: &BoxSize| sizer.width(engine, size, None).map(|w| w + insets);
         let available = (space.width - edges.margin.horizontal()).non_negative();
-        let width = get(style.width()).unwrap_or_else(|| content.fit(available));
+        // `fit-content` es lo mismo que no decir nada.
+        let own =
+            if matches!(style.width(), BoxSize::Keyword(SizeKeyword::FitContent)) { None } else { get(style.width()) };
+        let width = own.unwrap_or_else(|| content.fit(available));
         let max = get(style.max_width()).unwrap_or(Lu::MAX);
         let min = get(style.min_width()).unwrap_or(Lu::ZERO);
         width.min(max).max(min).max(content.min)
@@ -296,7 +302,8 @@ fn wanted_by_cell(engine: &mut Engine<'_>, id: BoxId, is_fixed: bool) -> Wanted 
 /// Anchos de la caja de borde.
 pub(crate) fn intrinsic(engine: &mut Engine<'_>, id: BoxId) -> MinMax {
     let edges = sizing::edges(&engine.tree[id], None);
-    engine.table(id).intrinsic(engine, &edges)
+    let table = engine.table(id);
+    table.sizes(engine, &edges, table.scales)
 }
 
 /// Una celda ya medida con el ancho de sus columnas.

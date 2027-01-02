@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset=utf-8>
+<!-- ventana 240x260 -->
+<!-- Dibujos copiados de otro archivo. Qué estilos les llegan, los de allí y los de aquí, y dónde se busca lo que nombran. -->
+<style>
+  body { margin: 0; line-height: 0; font-size: 10px }
+  body > svg { margin: 2px; color: blue }
+  .pagina { fill: fuchsia } body rect.rojo { fill: cyan } .verde { fill: green } .tema { --tema: gold } symbol rect { stroke: lime; stroke-width: 4 } rect { opacity: .5 }
+</style>
+<body>
+<svg width="0" height="0" style="position: absolute"><clipPath id="mitad"><rect width="10" height="20"/></clipPath><linearGradient id="de-aqui"><stop stop-color="green"/></linearGradient>
+  <linearGradient id="degradado"><stop stop-color="yellow"/></linearGradient><marker id="punto" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse"><rect width="8" height="8" fill="purple" style="opacity: 1"/></marker>
+  <pattern id="trama" width="10" height="10" patternUnits="userSpaceOnUse"><use href="" class="otro" width="5" height="5"/></pattern></svg>
+<script>
+const archivo = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="olive" viewBox="0 0 20 20" width="20" height="20" class="raiz">
+<style>.rojo { fill: red } rect.tema { fill: var(--tema, gray) } :root { --de-alli: orange } .suya { fill: var(--de-alli, pink) } .padre .hijo { fill: brown } .raiz .dentro { fill: coral } .fuera { fill: yellow } #conid { fill: crimson }
+symbol:only-child > .solo { fill: lime } * + symbol .segundo { fill: lime } .grupo .pieza { fill: lime } .nada { display: none } .em { width: 1em }
+.pagina.importa { fill: lime !important } @media (min-width: 1px) { .ancho { fill: lime } } @media (prefers-color-scheme: light) { .claro { fill: lime } } @media print { .papel { fill: lime } }</style>
+<defs><linearGradient id="degradado"><stop offset="0.5" stop-color="red"/><stop offset="0.5" stop-color="blue"/></linearGradient><linearGradient id="otro-degradado" href="#degradado"/>
+<linearGradient id="de-color"><stop stop-color="currentColor"/></linearGradient><pattern id="rayas" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="red"/><rect x="5" width="5" height="10" fill="lime"/></pattern>
+<clipPath id="corte"><rect width="10" height="20"/></clipPath><clipPath id="corte-copiado"><use href="#cuadro"/></clipPath><mask id="mascara"><rect width="20" height="10" fill="white"/></mask>
+<filter id="filtro" x="0" y="0" width="1" height="1"><feFlood flood-color="purple"/></filter><marker id="punta" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><rect width="10" height="10" fill="magenta"/></marker></defs>
+${Object.entries({ liso: '', color: 'fill="currentColor"', clase: 'class="rojo"', degradado2: 'fill="url(#degradado)"', degradado3: 'fill="url(#otro-degradado)"', rayado: 'fill="url(#rayas)"', cortado: 'clip-path="url(#corte)"', cortado2: 'clip-path="url(#corte-copiado)"',
+  tapado: 'mask="url(#mascara)"', filtrado: 'filter="url(#filtro)"', tema: 'class="tema"', pagina: 'class="pagina"', suya: 'class="suya"', importa: 'class="pagina importa"', solo: 'class="solo"', segundo: 'class="segundo"', em: 'class="em"', ancho: 'class="ancho"', claro: 'class="claro"', papel: 'class="papel"',
+}).map(([id, mas]) => `<symbol id="${id}" viewBox="0 0 20 20"><rect width="20" height="20" ${mas}/></symbol>`).join('')}
+<symbol id="de-color2" viewBox="0 0 20 20" color="green"><rect width="20" height="20" fill="url(#de-color)"/></symbol><symbol id="con-punta" viewBox="0 0 20 20"><path d="M0 0H20V20" fill="none" stroke="none" marker-start="url(#punta)"/></symbol>
+<symbol id="doble" viewBox="0 0 20 20"><use href="#cuadro"/><use x="10" y="10" xlink:href="#cuadro"/></symbol><symbol id="anidado" viewBox="0 0 20 20"><use href="#clase"/></symbol><rect id="cuadro" width="10" height="10"/>
+<symbol id="grupo" class="grupo" viewBox="0 0 20 20"><rect width="20" height="20" class="pieza"/></symbol><g class="padre"><rect id="hijo" class="hijo" width="20" height="20"/></g><rect id="dentro" class="dentro" width="20" height="20"/><rect id="conid" width="20" height="20"/>
+<symbol id="nada" class="nada" viewBox="0 0 20 20"><rect width="20" height="20"/></symbol><g display="none"><rect id="en-oculto" width="20" height="20" fill="teal"/></g><symbol id="porciento" viewBox="0 0 40 20"><rect width="50%" height="100%" fill="maroon"/></symbol>
+<symbol id="linea" viewBox="0 0 20 20"><path d="M4 4H12V12" fill="none"/></symbol><svg id="ventana" viewBox="0 0 10 10" width="10" height="10"><rect width="10" height="10"/></svg>
+<symbol id="imagen" viewBox="0 0 20 20"><image width="20" height="20" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='20' height='20' fill='lime'/%3E%3C/svg%3E"/></symbol></svg>`;
+const direccion = URL.createObjectURL(new Blob([archivo], { type: 'image/svg+xml' })), ids = archivo.matchAll(/<(?:symbol|svg|rect|linearGradient|clipPath) id="([^"]*)"/g);
+document.querySelector('.otro').setAttribute('href', direccion + '#liso');
+const pon = (id, atributos = '', clase = '') => document.body.insertAdjacentHTML('beforeend', `<svg width="20" height="20" class="${clase}"><use ${atributos} href="${direccion}${id}"/></svg>`);
+for (const [, id] of ids) pon('#' + id);
+pon('#liso', 'fill="green"'); pon('#liso', '', 'verde'); pon('#tema', '', 'tema'); pon('#cuadro', 'class="fuera"'); pon('#color', 'color="red"'); pon('#liso', 'width="10" height="10"'); pon('#liso', 'x="5" y="5" width="10" height="10"');
+pon('#cuadro', 'x="5" y="5" width="3"'); pon('#cuadro', 'transform="translate(10 10)"'); pon('#ventana', 'width="20" height="20"'); pon('#liso', 'visibility="hidden"'); pon('#liso', 'clip-path="url(#mitad)"'); pon('');
+pon('#degradado2', 'fill="url(#de-aqui)"'); pon('#liso', 'fill="url(#de-aqui)"'); pon('#liso', 'fill="url(#degradado)"'); pon('#liso', 'fill="url(#de-color)"'); pon('#liso', 'fill="url(#no-hay) teal"'); pon('#liso', 'fill="url(#trama)"'); pon('#linea', 'marker-mid="url(#punto)"');
+</script>

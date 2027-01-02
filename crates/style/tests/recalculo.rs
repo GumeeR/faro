@@ -409,3 +409,65 @@ fn lo_de_un_arbol_de_sombra_no_conserva_el_estilo_de_donde_estaba() {
     page.update();
     assert_eq!(color(&mut page).as_deref(), Some("rgb(0, 0, 0)"));
 }
+
+#[test]
+fn lo_que_entra_por_un_hueco_esta_en_la_caja_del_que_lo_contiene() {
+    let css = "slot { display: contents } #anfitrion { display: block } .fila { display: flex !important }";
+    let mut page = Page::new(css, |document, body| {
+        let host = element(document, body, "div", "anfitrion");
+        let shadow = document.attach_shadow(host, faro_dom::ShadowInit::default()).unwrap();
+        element(document, shadow, "slot", "");
+        element(document, host, "i", "dentro");
+    });
+    assert_eq!(page.get("dentro", "display"), "inline");
+    let host = page.document.element_by_id("anfitrion").unwrap();
+    page.document.set_attr(host, "class", "fila");
+    page.update();
+    assert_eq!(page.get("dentro", "display"), "block");
+}
+
+/// Aunque veinte usen las mismas, cambiarlas en una no toca a las demás.
+#[test]
+fn las_reglas_de_una_raiz_solo_recalculan_su_componente() {
+    let mut page = Page::new("p { margin: 0 }", |document, body| {
+        for i in 0..20 {
+            let host = element(document, body, "div", &format!("h{i}"));
+            let shadow = document.attach_shadow(host, faro_dom::ShadowInit::default()).unwrap();
+            element(document, shadow, "p", "");
+        }
+    });
+    let shadow = |page: &Page, i: usize| {
+        let host = page.document.element_by_id(&format!("h{i}")).unwrap();
+        page.document.shadow_root(host).unwrap()
+    };
+    let prepare = |page: &Page, css: &str| {
+        let sheet = Stylesheet::parse(css, &ParseContext::default());
+        std::rc::Rc::new(page.styles.prepare(&[SheetSource { sheet: &sheet, media: None, owner: None }]))
+    };
+    let color = |page: &Page, i: usize| page.styles.style(shadow_child(page, i)).unwrap().resolved_value("color", None);
+    let (red, blue) = (prepare(&page, "p { color: red }"), prepare(&page, "p { color: blue }"));
+    for i in 0..20 {
+        let scope = shadow(&page, i);
+        assert!(page.styles.set_rules(&page.document, scope, Some(red.clone())));
+    }
+    page.update();
+    assert!((0..20).all(|i| color(&page, i) == "rgb(255, 0, 0)"));
+
+    let (scope, before) = (shadow(&page, 3), page.styles.style(shadow_child(&page, 7)).unwrap().clone());
+    assert!(!page.styles.set_rules(&page.document, scope, Some(red)), "ya eran esas");
+    assert!(!page.styles.is_dirty());
+    assert!(page.styles.set_rules(&page.document, scope, Some(blue)));
+    page.update();
+    assert_eq!(color(&page, 3), "rgb(0, 0, 255)");
+    assert_eq!(color(&page, 7), "rgb(255, 0, 0)");
+    assert!(std::sync::Arc::ptr_eq(&before, page.styles.style(shadow_child(&page, 7)).unwrap()), "no se ha tocado");
+    page.styles.set_rules(&page.document, scope, None);
+    page.update();
+    assert_eq!(color(&page, 3), "rgb(0, 0, 0)");
+}
+
+/// Lo primero que hay en el árbol de sombra de uno de los de arriba.
+fn shadow_child(page: &Page, i: usize) -> NodeId {
+    let host = page.document.element_by_id(&format!("h{i}")).unwrap();
+    page.document.first_element_child(page.document.shadow_root(host).unwrap()).unwrap()
+}

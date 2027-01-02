@@ -24,7 +24,7 @@ pub(crate) use element::HTML_NAMESPACE;
 pub use element::{Element, ElementState, editing};
 pub(crate) use invalidation::Triggers;
 pub use invalidation::{Change, Effect, Names, Place};
-pub use matching::Matcher;
+pub use matching::{Finder, Matcher};
 pub(crate) use matching::{Subject, hosts_up_to, matches_attribute, matches_ranges};
 use nth::{AnPlusB, NthKind};
 pub use parse::Namespaces;
@@ -91,6 +91,7 @@ impl FromIterator<Selector> for SelectorList {
             reach: all.reach.max(selector.cost.reach),
             has_scope: all.has_scope || selector.cost.has_scope,
             needs_every_scope: all.needs_every_scope || selector.cost.needs_every_scope,
+            has_host: all.has_host || selector.cost.has_host,
         });
         SelectorList(Arc::new(List { selectors, specificity, cost }))
     }
@@ -123,6 +124,11 @@ impl SelectorList {
     /// El resultado depende de cuál sea la raíz del ámbito.
     pub(crate) fn has_scope(&self) -> bool {
         self.0.cost.has_scope
+    }
+
+    /// En alguna parte señala al anfitrión de la sombra: el resultado depende de desde cuál se pregunte.
+    pub fn has_host(&self) -> bool {
+        self.0.cost.has_host
     }
 
     /// De todas las raíces posibles basta con mirar la más lejana.
@@ -171,6 +177,8 @@ struct Cost {
     has_scope: bool,
     /// Y no basta con que esté por encima de todo lo demás: lo que vale con una raíz puede no valer con otra más lejana.
     needs_every_scope: bool,
+    /// En alguna parte dice `:host`.
+    has_host: bool,
 }
 
 impl Selector {

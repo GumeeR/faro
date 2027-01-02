@@ -73,7 +73,7 @@ faro.hook('unload', () => { fire(G, 'pagehide', faro.Events.PageTransitionEvent,
 faro.hook('frameBlur', () => {
   const e = faro.focused();
   // Sigue siendo el que lo tiene en este documento, para cuando se vuelva.
-  if (e && e.tagName !== 'IFRAME') { fire(e, 'blur', faro.Events.FocusEvent, { composed: true }); fire(e, 'focusout', faro.Events.FocusEvent, { bubbles: true, composed: true }); }
+  if (e && e.tagName !== 'IFRAME') { faro.leaving?.(e); fire(e, 'blur', faro.Events.FocusEvent, { composed: true }); fire(e, 'focusout', faro.Events.FocusEvent, { bubbles: true, composed: true }); }
   fire(G, 'blur');
 });
 /** Se ha ido a uno de los de dentro: aquí, quien lo tiene es su `<iframe>`. */
@@ -83,5 +83,5 @@ faro.hook('frameEntered', (_, isNew) => {
   fire(G, 'focus');
   const e = faro.focused();
   // Si se ha enfocado mientras tanto, ya se le ha dicho.
-  if (!isNew && e) { fire(e, 'focus', faro.Events.FocusEvent, { composed: true }); fire(e, 'focusin', faro.Events.FocusEvent, { bubbles: true, composed: true }); }
+  if (!isNew && e) { faro.entering?.(e); fire(e, 'focus', faro.Events.FocusEvent, { composed: true }); fire(e, 'focusin', faro.Events.FocusEvent, { bubbles: true, composed: true }); }
 });

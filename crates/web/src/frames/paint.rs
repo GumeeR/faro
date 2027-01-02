@@ -57,22 +57,27 @@ impl Tree {
         let (Some(parent), Some(owner)) = (self.parent(frame), frame.owner.get()) else { return };
         self.fit(&parent);
         let Some(outer) = parent.living.borrow().clone() else { return };
-        let size = {
+        let (size, zoom, ratio) = {
             let Ok(mut core) = outer.world.core.try_borrow_mut() else { return };
-            let size =
-                core.with_view(|_, view| view.tree.box_of(owner).map(|id| view.tree[id].content_box().size().to_f32()));
+            let found = core.with_view(|_, view| {
+                let b = &view.tree[view.tree.box_of(owner)?];
+                let (size, zoom) = (b.content_box().size().to_f32(), b.style.effective_zoom());
+                Some((Size::new(size.width / zoom, size.height / zoom), zoom))
+            });
             // Sin caja, por `display: none`, no mide nada.
-            size.flatten().unwrap_or_default()
+            let (size, zoom) = found.flatten().unwrap_or((Size::default(), 1.0));
+            (size, zoom, core.styles.device().device_pixel_ratio * zoom)
         };
         frame.size.set(size);
+        frame.zoom.set(parent.zoom.get() * zoom);
         let is_first = !frame.is_fitted.replace(true);
         let Some(living) = frame.living.borrow().clone() else { return };
         let Ok(mut core) = living.world.core.try_borrow_mut() else { return };
-        if core.styles.device().viewport == size {
+        if core.styles.device().viewport == size && core.styles.device().device_pixel_ratio == ratio {
             return;
         }
         let mut device = core.styles.device().clone();
-        device.viewport = size;
+        (device.viewport, device.device_pixel_ratio) = (size, ratio);
         core.set_device(device);
         if !is_first {
             living.world.queue(|ctx| js::world(ctx).hook(ctx, "resized", &[]).map(drop));
@@ -140,7 +145,8 @@ impl Tree {
             let (reach, scale) = {
                 let mut core = living.world.core.borrow_mut();
                 core.update_layout();
-                (core.frame_reach(owner, margin), core.scale)
+                // Lo de dentro de un marco agrandado se dibuja con más puntos.
+                (core.frame_reach(owner, margin), core.scale * (child.zoom.get() / frame.zoom.get()))
             };
             child.reach.set(reach);
             match reach {
@@ -241,8 +247,8 @@ impl Tree {
         core.with_view(|core, view| {
             let id = view.tree.box_of(owner)?;
             let local = view.tree.from_viewport(id, at, &core.scroll)?;
-            let inner = view.tree[id].content_box().to_f32();
-            Some(Point::new(local.x - inner.x, local.y - inner.y))
+            let (inner, zoom) = (view.tree[id].content_box().to_f32(), view.tree[id].style.effective_zoom());
+            Some(Point::new((local.x - inner.x) / zoom, (local.y - inner.y) / zoom))
         })
         .flatten()
     }
@@ -309,7 +315,8 @@ impl Tree {
             let id = view.tree.box_of(owner)?;
             let inner = view.tree[id].content_box();
             let place = view.tree.to_viewport(id, inner, &core.scroll).first().copied()?;
-            let size = inner.size().to_f32();
+            let (size, zoom) = (inner.size().to_f32(), view.tree[id].style.effective_zoom());
+            let size = Size::new(size.width / zoom, size.height / zoom);
             let (sx, sy) = (place.width / size.width.max(1.0), place.height / size.height.max(1.0));
             Some(Affine { a: sx, b: 0.0, c: 0.0, d: sy, e: place.x, f: place.y })
         })

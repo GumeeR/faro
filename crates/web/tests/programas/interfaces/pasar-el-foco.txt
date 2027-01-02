@@ -1,0 +1,97 @@
+— de uno a otro
+a
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  al acabar INPUT.a INPUT.a caja+a
+de a a b
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  focusout INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  focus INPUT.b → INPUT.a | activo INPUT.b | :focus INPUT.b | dentro caja+b | elegido Caret SPAN
+  focusin INPUT.b → INPUT.a | activo INPUT.b | :focus INPUT.b | dentro caja+b | elegido Caret SPAN
+  al acabar INPUT.b INPUT.b caja+b
+de a a c
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → INPUT.c | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  focusout INPUT.a → INPUT.c | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  focus INPUT.c → INPUT.a | activo INPUT.c | :focus INPUT.c | dentro c | elegido Caret BODY
+  focusin INPUT.c → INPUT.a | activo INPUT.c | :focus INPUT.c | dentro c | elegido Caret BODY
+  al acabar INPUT.c INPUT.c c
+a y fuera
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → null | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  focusout INPUT.a → null | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  al acabar BODY  
+cambiado
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  change INPUT.a → null | activo BODY | :focus  | dentro · | elegido Caret DIV.caja
+  blur INPUT.a → INPUT.c | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  focusout INPUT.a → INPUT.c | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  focus INPUT.c → INPUT.a | activo INPUT.c | :focus INPUT.c | dentro c | elegido Caret BODY
+  focusin INPUT.c → INPUT.a | activo INPUT.c | :focus INPUT.c | dentro c | elegido Caret BODY
+  al acabar INPUT.c INPUT.c c
+— alguien se mete por medio
+al soltarlo se lo da a otro
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  focus INPUT.c → null | activo INPUT.c | :focus INPUT.c | dentro caja+c | elegido Caret BODY
+  focusin INPUT.c → null | activo INPUT.c | :focus INPUT.c | dentro caja+c | elegido Caret BODY
+  focusout INPUT.a → null | activo INPUT.c | :focus INPUT.c | dentro c | elegido Caret BODY
+  al acabar INPUT.c INPUT.c c
+lo mismo en focusout
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  focusout INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  focus INPUT.c → null | activo INPUT.c | :focus INPUT.c | dentro caja+c | elegido Caret BODY
+  focusin INPUT.c → null | activo INPUT.c | :focus INPUT.c | dentro caja+c | elegido Caret BODY
+  al acabar INPUT.c INPUT.c c
+al recibirlo se lo da a otro
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → INPUT.c | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  focusout INPUT.a → INPUT.c | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  focus INPUT.c → INPUT.a | activo INPUT.c | :focus INPUT.c | dentro c | elegido Caret BODY
+  focusin INPUT.c → INPUT.a | activo INPUT.c | :focus INPUT.c | dentro c | elegido Caret BODY
+  al acabar INPUT.c INPUT.c c
+al recibirlo lo suelta
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → null | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  focusout INPUT.a → null | activo BODY | :focus  | dentro  | elegido Caret DIV.caja
+  al acabar BODY  
+desactivan al siguiente
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  focusout INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  al acabar BODY  ·
+quitan al siguiente
+  focus INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  focusin INPUT.a → null | activo INPUT.a | :focus INPUT.a | dentro caja+a | elegido Caret DIV.caja
+  blur INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  focusout INPUT.a → INPUT.b | activo BODY | :focus  | dentro caja | elegido Caret DIV.caja
+  al acabar BODY  caja
+lanza ReferenceError
+— un menú que se abre al tener el foco dentro
+BUTTON.boton block
+  se ve block
+A.uno block
+  se ve block
+A.dos block
+  se ve none
+INPUT.a none
+INPUT.a none
+— un componente cerrado
+  focus x Caret DIV.z 0 "" DIV.casa true true
+x Caret DIV.z 0 "" DIV.casa true true
+x entero Range DIV.z 0 "en cerrada" DIV.casa true true
+  blur x Range DIV.z 0 "en cerrada" BODY false true
+y Caret DIV.z 0 "" DIV.casa true true
+  blur y Caret DIV.z 0 "" BODY false true
+editor Caret DIV.z 0 "" DIV.casa true true
+#editable
+fuera Caret BODY 2 "" INPUT.c false false

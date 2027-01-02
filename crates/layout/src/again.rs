@@ -21,7 +21,7 @@
 
 use faro_base::hash::HashSet;
 use faro_css::properties::Change;
-use faro_css::values::{Display, NoneOr};
+use faro_css::values::Display;
 use faro_dom::{Document, Mutation, Name, Namespace, NodeId, NodeKind, names};
 use faro_font::FontContext;
 use faro_style::Damage;
@@ -309,10 +309,10 @@ impl Work<'_> {
     fn left_nothing(&self, tree: &LayoutTree, parent: NodeId, child: NodeId) -> bool {
         match self.document.kind(child) {
             // Si tenía `display: contents`, las de lo que llevaba dentro siguen ahí.
-            Some(NodeKind::Element(_)) => !tree.has_contents,
+            Some(NodeKind::Element(_)) => !tree.contents.contains(&child),
             // Unos espacios que han desaparecido entre bloques dan igual. Dentro de una línea pueden separar dos cosas.
             Some(NodeKind::Text(_)) => match *tree.boxes_of(parent) {
-                [] => !tree.has_contents,
+                [] => !tree.contents.contains(&parent),
                 [id] => can_hold(&tree[id]),
                 _ => false,
             },
@@ -358,7 +358,7 @@ impl Work<'_> {
             return false;
         }
         let old = match *tree.boxes_of(node) {
-            [] if tree.has_contents => return false,
+            [] if tree.contents.contains(&node) => return false,
             [] => None,
             [id] if tree[id].parent == Some(container) && is_loose(tree, id) => Some(id),
             _ => return false,
@@ -557,7 +557,7 @@ fn can_open(tree: &LayoutTree, container: BoxId, old: Option<BoxId>, place: usiz
 
 /// Algo de lo que contiene a una caja, o ella, mira las líneas de lo que lleva dentro por hondo que esté, o la página es demasiado profunda.
 fn looks_inside(tree: &LayoutTree, id: BoxId) -> bool {
-    let looks = |b: &LayoutBox| columns::is_multicol(b) || !matches!(b.style.line_clamp(), NoneOr::None);
+    let looks = |b: &LayoutBox| columns::is_multicol(b) || b.style.clamped_lines().is_some();
     let mut depth = 0;
     std::iter::once(id).chain(tree.ancestors(id)).any(|a| {
         depth += 1;

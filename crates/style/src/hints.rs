@@ -40,7 +40,9 @@ struct Hints<'a> {
 
 impl Hints<'_> {
     fn set(&mut self, name: &str, value: &str) {
-        self.block.set_property(name, value, false, self.cx);
+        if !value.is_empty() {
+            self.block.set_property(name, value, false, self.cx);
+        }
     }
 
     fn set_all(&mut self, names: &[&str], value: &str) {
@@ -111,29 +113,21 @@ fn html(document: &Document, node: NodeId, e: &Element, out: &mut Hints<'_>) {
                 out.length("height", e.attr(&names::HEIGHT));
             }
         }
-        names::COL | names::COLGROUP => out.length("width", e.attr(&names::WIDTH)),
+        names::COL | names::COLGROUP => {
+            cell_align(&align, out);
+            vertical_align(e, out);
+            out.length("width", e.attr(&names::WIDTH));
+        }
         names::CAPTION => match &*align {
             "bottom" => out.set("caption-side", "bottom"),
             "top" => out.set("caption-side", "top"),
             _ => {}
         },
-        names::LEGEND => out.set("text-align", &align),
-        names::DIV | names::P => match &*align {
-            "center" | "middle" => out.set("text-align", "-webkit-center"),
-            "left" => out.set("text-align", "-webkit-left"),
-            "right" => out.set("text-align", "-webkit-right"),
-            "justify" => out.set("text-align", "justify"),
-            _ => {}
-        },
-        names::H1 | names::H2 | names::H3 | names::H4 | names::H5 | names::H6 => {
-            out.set("text-align", if align == "middle" { "center" } else { &align });
+        names::DIV | names::P => block_align(&align, out),
+        names::BR => {
+            let clear = e.attr(&names::CLEAR).unwrap_or("");
+            out.set("clear", if clear.eq_ignore_ascii_case("all") { "both" } else { clear });
         }
-        names::BR => match e.attr(&names::CLEAR).unwrap_or("").to_ascii_lowercase().as_str() {
-            "left" => out.set("clear", "left"),
-            "right" => out.set("clear", "right"),
-            "all" | "both" => out.set("clear", "both"),
-            _ => {}
-        },
         names::HR => rule(e, &align, out),
         names::FONT => font(e, out),
         names::IMG | names::IFRAME | names::VIDEO | names::OBJECT | names::EMBED | names::INPUT | names::CANVAS => {
@@ -151,6 +145,35 @@ fn html(document: &Document, node: NodeId, e: &Element, out: &mut Hints<'_>) {
         }
         _ => {}
     }
+    // En los que no le dan otro sentido, `align` es como están las letras.
+    let is_own = matches!(
+        *e.local_name(),
+        names::TABLE
+            | names::CAPTION
+            | names::COL
+            | names::COLGROUP
+            | names::THEAD
+            | names::TBODY
+            | names::TFOOT
+            | names::TR
+            | names::TD
+            | names::TH
+            | names::DIV
+            | names::P
+            | names::HR
+            | names::IMG
+            | names::IFRAME
+            | names::OBJECT
+            | names::EMBED
+            | names::INPUT
+            | names::BUTTON
+            | names::SELECT
+            | names::TEXTAREA
+            | names::MARQUEE
+    );
+    if !is_own {
+        out.set("text-align", if align == "middle" { "center" } else { &align });
+    }
     if e.attr(&names::CONTENTEDITABLE).and_then(faro_css::editing) == Some(true) {
         out.set("overflow-wrap", "break-word");
     }
@@ -158,10 +181,10 @@ fn html(document: &Document, node: NodeId, e: &Element, out: &mut Hints<'_>) {
 
 fn table(e: &Element, align: &str, out: &mut Hints<'_>) {
     out.background(e);
-    match align {
-        "left" | "right" => out.set("float", align),
-        "center" => out.set("margin-inline", "auto"),
-        _ => {}
+    if align == "center" {
+        out.set("margin-inline", "auto");
+    } else {
+        out.set("float", align);
     }
     out.length("width", e.attr(&names::WIDTH).filter(|v| !is_zero(v)));
     out.length("height", e.attr(&names::HEIGHT).filter(|v| !is_zero(v)));
@@ -229,22 +252,24 @@ fn cell_in_table(table: &Element, out: &mut Hints<'_>) {
     out.set("border-color", "inherit");
 }
 
+/// `align` donde también mueve las cajas de dentro. Chromium reconoce unas pocas palabras y lo demás se lo da al lector de CSS: por eso vale también con un
+/// espacio de más, y lo mismo pasa con `valign` y con `clear`.
+fn block_align(align: &str, out: &mut Hints<'_>) {
+    let value = match align {
+        "center" | "middle" => "-webkit-center",
+        "left" => "-webkit-left",
+        "right" => "-webkit-right",
+        _ => align,
+    };
+    out.set("text-align", value);
+}
+
 fn cell_align(align: &str, out: &mut Hints<'_>) {
-    match align {
-        "center" | "middle" => out.set("text-align", "-webkit-center"),
-        "absmiddle" => out.set("text-align", "center"),
-        "left" => out.set("text-align", "-webkit-left"),
-        "right" => out.set("text-align", "-webkit-right"),
-        "justify" => out.set("text-align", "justify"),
-        _ => {}
-    }
+    if align == "absmiddle" { out.set("text-align", "center") } else { block_align(align, out) }
 }
 
 fn vertical_align(e: &Element, out: &mut Hints<'_>) {
-    let value = e.attr(&names::VALIGN).unwrap_or("").to_ascii_lowercase();
-    if matches!(&*value, "top" | "middle" | "bottom" | "baseline") {
-        out.set("vertical-align", &value);
-    }
+    out.set("vertical-align", e.attr(&names::VALIGN).unwrap_or(""));
 }
 
 /// Imágenes, marcos y vídeos.
@@ -254,14 +279,16 @@ fn embedded(e: &Element, align: &str, out: &mut Hints<'_>) {
     if !is_image {
         return;
     }
-    match align {
+    // A los vídeos y a los lienzos no los mueve.
+    let moves = !matches!(*e.local_name(), names::VIDEO | names::CANVAS);
+    match if moves { align } else { "" } {
         "left" | "right" => {
             out.set("float", align);
             out.set("vertical-align", "top");
         }
         "top" | "texttop" => out.set("vertical-align", if align == "top" { "top" } else { "text-top" }),
-        "middle" => out.set("vertical-align", "-webkit-baseline-middle"),
-        "absmiddle" | "abscenter" | "center" => out.set("vertical-align", "middle"),
+        "middle" | "center" => out.set("vertical-align", "-webkit-baseline-middle"),
+        "absmiddle" | "abscenter" => out.set("vertical-align", "middle"),
         "bottom" | "baseline" => out.set("vertical-align", "baseline"),
         "absbottom" => out.set("vertical-align", "bottom"),
         _ => {}

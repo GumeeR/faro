@@ -1,0 +1,78 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body><div id=zona></div>
+<script>
+// Varias raíces con la misma lista de hojas: lo que se cambie en una hoja lo notan todas las que la usan y ninguna más.
+const cs = (e, k) => getComputedStyle(e)[k], hoja = (css, o) => { const s = new CSSStyleSheet(o); s.replaceSync(css); return s; };
+const pon = (html, hojas = [], clase = '') => { const e = document.createElement('div'); e.className = clase; e.innerHTML = '<b>b</b><i>i</i>'; const r = e.attachShadow({ mode: 'open' }); r.innerHTML = html; r.adoptedStyleSheets = hojas; zona.append(e); return e; };
+const DENTRO = '<p class=p>p</p><slot></slot>';
+const ve = (...es) => es.map((e) => [cs(e, 'color'), cs(e.shadowRoot.querySelector('p'), 'color'), cs(e.firstChild, 'color'), cs(e.shadowRoot.querySelector('p'), 'paddingLeft')].join(' ')).join(' | ');
+const A = 'p{color:rgb(1,1,1);padding-left:1px} :host{color:rgb(2,2,2)} ::slotted(b){color:rgb(3,3,3)}', B = 'p{color:rgb(4,4,4)} :host(.x){color:rgb(5,5,5)} ::slotted(.y){color:rgb(6,6,6)}';
+
+prueba('cambiar una hoja por cada camino', () => {
+  const a = hoja(A), b = hoja(B), igual = hoja(A), x = pon(DENTRO, [a, b]), y = pon(DENTRO, [a, b]), z = pon(DENTRO, [igual, b]), di = (que) => log(que, ve(x, y, z));
+  di('al empezar');
+  b.insertRule('p{padding-left:9px}', b.cssRules.length); di('insertRule');
+  b.deleteRule(b.cssRules.length - 1); di('deleteRule');
+  a.cssRules[0].style.paddingLeft = '7px'; di('style');
+  a.cssRules[1].selectorText = ':host(.nadie)'; di('selectorText');
+  b.disabled = true; di('disabled'); b.disabled = false; di('otra vez');
+  b.media.mediaText = 'print'; di('media'); b.media.mediaText = ''; di('sin media');
+  a.replaceSync(A); di('replaceSync a lo de antes'); a.replaceSync('p{color:rgb(8,8,8)}'); di('replaceSync a otra cosa'); a.replaceSync(''); di('vacía');
+  zona.textContent = '';
+});
+
+prueba('una la deja y la otra no, y en otro orden', () => {
+  const a = hoja(A), b = hoja(B), x = pon(DENTRO, [a, b]), y = pon(DENTRO, [a, b]), di = (que) => log(que, ve(x, y)); di('al empezar');
+  x.shadowRoot.adoptedStyleSheets = [b, a]; di('al revés'); x.shadowRoot.adoptedStyleSheets = [a]; di('solo una'); x.shadowRoot.adoptedStyleSheets = []; di('ninguna');
+  a.insertRule('p{color:rgb(9,9,9)}', a.cssRules.length); di('cambia la que ya no usa'); x.shadowRoot.adoptedStyleSheets.push(a, b, a); di('vuelve, y la última cuenta');
+  y.shadowRoot.adoptedStyleSheets.pop(); di('pop'); y.shadowRoot.adoptedStyleSheets[0] = b; di('con índice');
+  zona.textContent = '';
+});
+
+prueba('anfitriones distintos con lo mismo dentro', () => {
+  const l = [hoja(A), hoja(B + ':host([a=si]) p{padding-left:4px} :host-context(.oscuro) p{padding-left:5px} :host(:first-child) p{text-indent:3px}')], x = pon(DENTRO, l), y = pon(DENTRO, l, 'x'), z = pon(DENTRO, l, 'otra'), di = (que) => log(que, ve(x, y, z), [x, y, z].map((e) => cs(e.shadowRoot.querySelector('p'), 'textIndent')).join(' '));
+  di('al empezar'); x.classList.add('x'); y.classList.remove('x'); di('se cambian la clase'); z.setAttribute('a', 'si'); di('atributo'); y.firstChild.className = 'y'; di('lo de la ranura');
+  zona.className = 'oscuro'; di('alrededor'); zona.className = ''; di('y se quita'); zona.append(x); di('cambia de puesto'); y.style.color = 'rgb(200,0,0)'; di('style');
+  zona.textContent = '';
+});
+
+prueba('cada una con su <style> igual', () => {
+  const S = `<style>${A}</style>`, x = pon(S + DENTRO), y = pon(S + DENTRO), z = pon(S + DENTRO), di = (que) => log(que, ve(x, y, z)), de = (e) => e.shadowRoot.querySelector('style'); di('al empezar');
+  log(de(x).sheet === de(y).sheet, de(x).sheet.cssRules[0] === de(y).sheet.cssRules[0], de(x).sheet.cssRules.length);
+  de(x).sheet.cssRules[0].style.color = 'rgb(50,0,0)'; di('cambia una regla de una'); log(de(x).sheet.cssRules[0].cssText, de(y).sheet.cssRules[0].cssText);
+  de(y).sheet.insertRule('p{padding-left:30px}', 3); di('insertRule en otra'); log(de(x).sheet.cssRules.length, de(y).sheet.cssRules.length, de(z).sheet.cssRules.length);
+  const w = pon(S + DENTRO); log('una más', ve(w)); de(z).sheet.disabled = true; di('disabled'); z.append(document.createElement('u')); z.shadowRoot.append(document.createElement('style')); di('sigue apagada'); de(z).sheet.disabled = false; di('encendida');
+  de(x).textContent = A; di('el mismo texto otra vez'); de(y).media = 'print'; di('media'); de(y).media = 'screen'; di('otro media'); de(z).firstChild.data += 'p{color:rgb(60,0,0)}'; di('más texto'); de(z).type = 'text/nada'; di('otro tipo'); de(z).type = ''; di('y vuelve');
+  const s = de(x); y.shadowRoot.prepend(s); di('se muda delante'); y.shadowRoot.append(s); di('detrás'); s.remove(); di('se va'); log(s.sheet, y.shadowRoot.styleSheets.length, x.shadowRoot.styleSheets.length);
+  zona.textContent = '';
+});
+
+prueba('<style> y adoptadas', () => {
+  const a = hoja('p{color:rgb(70,0,0)}'), x = pon('<style>p{color:rgb(71,0,0)}</style>' + DENTRO, [a]), y = pon('<style>p{color:rgb(71,0,0)}</style>' + DENTRO), di = (que) => log(que, ve(x, y)); di('mandan las adoptadas');
+  x.shadowRoot.append(Object.assign(document.createElement('style'), { textContent: 'p{color:rgb(72,0,0)}' })); di('aunque entre otra'); x.shadowRoot.adoptedStyleSheets = []; di('sin ellas');
+  zona.textContent = '';
+});
+
+prueba('ámbitos sin raíz dicha', () => {
+  const S = '<section><style>@scope{b{color:rgb(80,0,0)} :scope{padding-left:8px}}</style><b>b</b></section><section><b>b</b></section>', es = [pon(S), pon(S), pon(S.replace('<section>', '<section><b>b</b></section><section>'))];
+  const di = (que) => log(que, es.map((e) => [...e.shadowRoot.querySelectorAll('section')].map((s) => cs(s, 'paddingLeft') + ' ' + cs(s.querySelector('b'), 'color')).join(' ')).join(' | ')); di('al empezar');
+  const r = es[1].shadowRoot; r.lastChild.append(r.querySelector('style')); di('se muda a la otra');
+  const a = hoja('@scope{b{color:rgb(81,0,0)} :scope{padding-left:3px}}'); es.forEach((e) => { e.shadowRoot.adoptedStyleSheets = [a]; }); di('adoptada'); log(es.map((e) => cs(e, 'paddingLeft')).join(' '));
+  zona.textContent = '';
+});
+
+prueba('capas', () => {
+  const a = hoja('@layer uno{p{color:rgb(90,0,0)}} @layer dos{p{color:rgb(91,0,0)}}'), b = hoja('@layer dos{p{color:rgb(92,0,0)}} @layer uno{p{color:rgb(93,0,0)}}'), x = pon(DENTRO, [a, b]), y = pon(DENTRO, [b, a]), z = pon(DENTRO, [a]); log(ve(x, y, z));
+  b.insertRule('@layer dos, uno;', 0); log(ve(x, y, z)); a.insertRule('@layer dos, uno;', 0); log(ve(x, y, z)); zona.textContent = '';
+});
+
+prueba('según lo ancho de la ventana', async () => {
+  const f = document.createElement('iframe'); f.style.cssText = 'width:400px;height:100px;border:0'; f.srcdoc = '<body><div></div><div></div><div></div>'; await new Promise((ok) => { f.onload = ok; zona.append(f); });
+  const d = f.contentDocument, w = f.contentWindow, H = (css, o) => { const s = new w.CSSStyleSheet(o); s.replaceSync(css); return s; }, es = [...d.querySelectorAll('div')];
+  const a = H('p{color:rgb(1,0,0)} @media (max-width:300px){p{color:rgb(2,0,0)}}'), b = H('p{padding-left:5px}', { media: '(max-width:200px)' });
+  es.forEach((e, i) => { const r = e.attachShadow({ mode: 'open' }); r.innerHTML = '<p>p</p>' + (i === 2 ? '<style media="(min-width:250px)">p{text-indent:6px}</style>' : ''); r.adoptedStyleSheets = i === 1 ? [a] : [a, b]; });
+  const di = (que) => log(que, es.map((e) => { const s = w.getComputedStyle(e.shadowRoot.querySelector('p')); return [s.color, s.paddingLeft, s.textIndent].join(' '); }).join(' | '));
+  const pausa = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+  for (const ancho of [400, 280, 220, 150, 400]) { f.style.width = ancho + 'px'; void f.offsetWidth; await pausa(); di(ancho); } zona.textContent = '';
+});
+</script>

@@ -1,6 +1,5 @@
 //! Los nodos que se han liberado: olvidar lo que se guardaba de ellos.
 
-use faro_base::Point;
 use faro_dom::NodeId;
 
 use super::Core;
@@ -22,6 +21,7 @@ impl Core {
         self.states.retain(|node, _| is_alive(node));
         self.containers.retain(|node, _| is_alive(node));
         self.vectors.retain(|node, _| is_alive(node));
+        self.sprites.forget_freed(is_alive);
         self.selected.retain(|node, _| is_alive(node));
         self.choices.get_mut().retain(|node, _| is_alive(node));
         self.unrevealed.retain(|(select, option)| is_alive(select) && is_alive(option));
@@ -36,8 +36,10 @@ impl Core {
         self.moorings.forget_freed(is_alive);
         self.animations.forget_freed(is_alive);
         self.sheets.forget_freed(is_alive);
+        if let Some(view) = &mut self.view {
+            view.tree.forget_freed(is_alive);
+        }
         self.fields.forget(&self.document);
-        let scrolled: Vec<NodeId> = self.scroll.nodes().filter(|node| !is_alive(node)).collect();
-        scrolled.into_iter().for_each(|node| self.scroll.set(node, Point::default()));
+        self.scroll.forget_freed(|node| is_alive(&node));
     }
 }

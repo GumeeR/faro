@@ -137,6 +137,11 @@ fn write_g6(out: &mut String, value: f64, js: bool) {
         });
         return;
     }
+    // Lo corriente: un número entero que cabe en las seis.
+    if value.fract() == 0.0 && value.abs() < 1e6 {
+        let _ = write!(out, "{}", value as i32);
+        return;
+    }
     // Primero se redondea a seis cifras, porque al redondear puede cambiar el exponente: 999999.9 es 1e+06.
     let scientific = format!("{:.5e}", value.abs());
     let (mantissa, exponent) = scientific.split_once('e').unwrap_or((&scientific, "0"));

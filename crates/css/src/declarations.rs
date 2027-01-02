@@ -188,9 +188,8 @@ impl DeclarationBlock {
     /// Declara una propiedad, o la quita si el valor está vacío. Devuelve si ha cambiado algo: un valor que no se entiende deja
     /// el bloque como estaba.
     pub fn set_property(&mut self, name: &str, value: &str, important: bool, cx: &ParseContext) -> bool {
-        // En una variable un valor en blanco es válido; solo quita la declaración el que no tiene ni eso.
-        let blank = if name.starts_with("--") { value.is_empty() } else { value.trim().is_empty() };
-        if blank {
+        // Uno en blanco no es lo mismo: en una variable es un valor válido, y en lo demás, uno que no se entiende.
+        if value.is_empty() {
             let before = self.list.len();
             self.remove_property(name);
             return self.list.len() != before;
@@ -264,7 +263,7 @@ impl DeclarationBlock {
         old
     }
 
-    /// El bloque como texto, con las abreviadas reconstruidas (CSSOM §6.6.1).
+    /// El bloque como texto, con las abreviadas reconstruidas (CSSOM §6.6.1). Los números van con seis cifras, así que al leerlo no sale siempre lo mismo.
     pub fn css_text(&self) -> String {
         let mut out = String::new();
         let mut written = LonghandSet::default();

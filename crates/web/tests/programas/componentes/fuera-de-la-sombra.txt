@@ -1,0 +1,41 @@
+— se va, se guarda y vuelve
+sin poner fuera | fuera | fuera
+puestas rgb(1, 1, 1) 2px 1px | rgb(1, 1, 1) 2px 1px | rgb(1, 1, 1) 2px 1px
+sale una fuera | rgb(1, 1, 1) 2px 1px | rgb(1, 1, 1) 2px 1px
+cambia la hoja fuera | rgb(2, 2, 2) 2px 1px | rgb(2, 2, 2) 2px 1px
+vuelve rgb(2, 2, 2) 2px 1px | rgb(2, 2, 2) 2px 1px | rgb(2, 2, 2) 2px 1px
+vuelve con otras rgb(2, 2, 2) 2px 1px | rgb(0, 0, 0) 9px 0px | rgb(2, 2, 2) 2px 1px
+sin su <style> rgb(2, 2, 2) 2px 1px | rgb(0, 0, 0) 9px 0px | rgb(2, 2, 2) 0px 1px
+todas fuera fuera | fuera | fuera
+todas dentro rgb(2, 2, 2) 2px 1px | rgb(0, 0, 0) 9px 0px | rgb(2, 2, 2) 0px 1px
+de un sitio a otro rgb(2, 2, 2) 2px 1px | rgb(0, 0, 0) 9px 0px | rgb(2, 2, 2) 0px 1px
+fuera con quien la contiene fuera | rgb(0, 0, 0) 9px 0px | rgb(2, 2, 2) 0px 1px
+y suelta rgb(2, 2, 2) 2px 1px | rgb(0, 0, 0) 9px 0px | rgb(2, 2, 2) 0px 1px
+dentro de otra, sin ranura rgb(2, 2, 2) 2px 1px | rgb(0, 0, 0) 9px 0px | rgb(2, 2, 2) 0px 1px
+con ranura rgb(2, 2, 2) 2px 1px | rgb(0, 0, 0) 9px 20px | rgb(2, 2, 2) 0px 1px
+— uno dentro de otro, con piezas y variables
+al empezar rgb(10, 0, 0) 4px rgb(11, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(10, 0, 0) 4px rgb(11, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(10, 0, 0) 4px rgb(11, 0, 0) 2px 1px rgb(10, 0, 0)
+una sin hojas rgb(0, 0, 0) 0px rgb(12, 0, 0) 2px 1px rgb(0, 0, 1) | rgb(10, 0, 0) 4px rgb(11, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(10, 0, 0) 4px rgb(11, 0, 0) 2px 1px rgb(10, 0, 0)
+otra vez rgb(10, 0, 0) 4px rgb(11, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(10, 0, 0) 4px rgb(11, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(10, 0, 0) 4px rgb(11, 0, 0) 2px 1px rgb(10, 0, 0)
+la de fuera cambia rgb(10, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(10, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(10, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0)
+la de dentro rgb(0, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0)
+no ofrece la pieza con ese nombre rgb(0, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(13, 0, 0) normal 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0)
+ya no es la pieza rgb(0, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(13, 0, 0) normal 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(12, 0, 0) normal 1px rgb(10, 0, 0)
+variable del anfitrión rgb(0, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(13, 0, 0) normal 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(12, 0, 0) normal 1px rgb(14, 0, 0)
+el documento rgb(0, 0, 0) 4px rgb(13, 0, 0) 5px 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(13, 0, 0) normal 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(12, 0, 0) normal 1px rgb(14, 0, 0)
+sin eso rgb(0, 0, 0) 4px rgb(13, 0, 0) 2px 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(13, 0, 0) normal 1px rgb(10, 0, 0) | rgb(0, 0, 0) 4px rgb(12, 0, 0) normal 1px rgb(14, 0, 0)
+— nombres de toda la página
+al empezar 1px 0px | 0px 0px | 1px 0px | 0px 0px | 2px 0px
+una los define 1px 0px | 0px 0px | 1px 20px | 0px 30px | 2px 0px
+las dos 1px 20px | 0px 30px | 1px 20px | 0px 30px | 2px 0px
+una los deja 1px 20px | 0px 30px | 1px 0px | 0px 0px | 2px 0px
+y la otra se va   |   | 1px 0px | 0px 0px | 2px 0px
+— lo que se pregunta a los de dentro
+al empezar rgb(0, 0, 0) 0px 0px 9px | rgb(0, 0, 0) 0px 0px 9px | rgb(0, 0, 0) 0px 0px 9px
+marca dentro rgb(0, 0, 0) 0px 0px 9px | rgb(0, 0, 0) 2px 0px 9px | rgb(0, 0, 0) 0px 0px 9px
+marca en el anfitrión rgb(0, 0, 0) 0px 0px 9px | rgb(0, 0, 0) 2px 0px 9px | rgb(20, 0, 0) 0px 0px 9px
+un hermano rgb(0, 0, 0) 0px 1px 9px | rgb(0, 0, 0) 2px 0px 9px | rgb(20, 0, 0) 0px 0px 9px
+una lista rgb(0, 0, 0) 0px 1px 0px rgb(0, 0, 0) rgb(21, 0, 0) | rgb(0, 0, 0) 2px 0px 9px | rgb(20, 0, 0) 0px 0px 9px
+otro delante rgb(0, 0, 0) 0px 1px 0px rgb(0, 0, 0) rgb(21, 0, 0) rgb(0, 0, 0) | rgb(0, 0, 0) 2px 0px 9px | rgb(20, 0, 0) 0px 0px 9px
+sin hojas rgb(0, 0, 0) 0px 0px 0px rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) | rgb(0, 0, 0) 0px 0px 0px | rgb(0, 0, 0) 0px 0px 0px
+una con ellas rgb(0, 0, 0) 0px 0px 0px rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) | rgb(0, 0, 0) 0px 0px 0px | rgb(20, 0, 0) 0px 0px 9px

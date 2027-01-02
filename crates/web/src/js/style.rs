@@ -2,9 +2,9 @@
 
 use faro_css::properties::{PropertyName, property_names};
 use faro_css::{DeclarationBlock, FontFaceRule, PositionTryRule, PseudoElement, Rule, RuleId, Stylesheet};
-use faro_dom::names;
 use faro_js::{
-    Args, Context, IndexedAccess, JsResult, JsString, NamedAccess, NativeData, Object, Trace, Tracer, Value,
+    Args, Attrs, Context, IndexedAccess, JsResult, JsString, NamedAccess, NativeData, Object, Property, Trace, Tracer,
+    Value, WellKnownSymbol,
 };
 
 use super::exception;
@@ -200,12 +200,9 @@ impl Style {
     /// Lee el bloque de declaraciones, si es de los que se escriben.
     fn with_block<T>(&self, ctx: &mut Context, read: impl FnOnce(&DeclarationBlock) -> T) -> Option<T> {
         match self {
-            Style::Inline(element) => element.with(ctx, |ctx, node| {
-                let world = world(ctx);
-                let core = world.core.borrow();
-                let text = core.document.attr(node, &names::STYLE).unwrap_or("");
-                Some(read(&DeclarationBlock::parse(text, &core.style_context())))
-            }),
+            Style::Inline(element) => {
+                element.with(ctx, |ctx, node| Some(world(ctx).core.borrow().read_inline(node, read)))
+            }
             Style::Rule(owner, path) | Style::Placement(owner, path) => {
                 owner.with(ctx, |ctx, node| world(ctx).core.borrow().rule_declarations(node, path).map(read))
             }
@@ -261,15 +258,9 @@ impl Style {
             Style::FontFace(..) => {}
             Style::Inline(element) => element.with(ctx, |ctx, node| {
                 let world = world(ctx);
-                let text = {
-                    let core = world.core.borrow();
-                    let cx = core.style_context();
-                    let before = core.document.attr(node, &names::STYLE).unwrap_or("");
-                    let mut block = DeclarationBlock::parse(before, &cx);
-                    change(&mut block, &cx).then(|| block.css_text())
-                };
-                if let Some(text) = text {
-                    world.write(|d| d.set_attr(node, names::STYLE, text));
+                let new = world.core.borrow().change_inline(node, change);
+                if let Some((text, meaning)) = new {
+                    world.write(|d| d.set_style(node, text, meaning));
                     settle(ctx);
                 }
             }),
@@ -291,14 +282,7 @@ impl Style {
         if matches!(self, Style::Placement(..)) && !is_placing() {
             return Ok(());
         }
-        self.change(ctx, |block, cx| {
-            if value.trim().is_empty() {
-                let is_known = !block.property_value(name).is_empty();
-                block.remove_property(name);
-                return is_known;
-            }
-            block.set_property(name, value, important, cx)
-        })
+        self.change(ctx, |block, cx| block.set_property(name, value, important, cx))
     }
 }
 
@@ -313,6 +297,8 @@ fn name_arg(ctx: &mut Context, value: &Value) -> JsResult<String> {
 }
 
 pub(super) fn define(ctx: &mut Context) {
+    // Se recorre como un array, aunque no lo sea.
+    let values = ctx.eval("Array.prototype.values").expect("es una función predefinida");
     let class = ctx
         .abstract_class::<Style>("CSSStyleDeclaration")
         .getter("length", |ctx, this, _| Ok(ctx.receiver::<Style>(this)?.len(ctx).into()))
@@ -362,12 +348,11 @@ pub(super) fn define(ctx: &mut Context) {
             if matches!(*style, Style::FontFace(..)) {
                 style.change_face(ctx, |face, cx| face.remove_descriptor(&name, cx));
             }
-            style.change(ctx, |block, _| {
-                block.remove_property(&name);
-                !old.is_empty()
-            })?;
+            // De una abreviada puede haber solo alguna de sus largas: no tiene valor, pero se quitan.
+            style.change(ctx, |block, cx| block.set_property(&name, "", false, cx))?;
             Ok(old.into())
         })
+        .property(WellKnownSymbol::Iterator, Property::data(&values, Attrs::HIDDEN))
         .finish();
     let global = ctx.global();
     drop(ctx.define(&global).value("CSSStyleDeclaration", class));

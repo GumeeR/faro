@@ -112,6 +112,10 @@ misma función de Rust que usa el intérprete. Las dos formas comparten registro
 cualquier instrucción. `FARO_NATIVE=0` lo traduce todo desde el principio y `FARO_NATIVE=4294967295`, nada: las pruebas pasan de las dos maneras. Todo el
 `unsafe` está en esa carpeta y en la crate `native`.
 
+**De lo que escribe un guion se recuerda lo que significa, y nunca de qué elemento era.** Los últimos selectores (`World::selectors`) y los últimos atributos `style` (`core/inline.rs`) se buscan por su texto, así que da igual por
+dónde haya cambiado un atributo: no hay nada que invalidar, ningún nodo se queda sujeto y los dos tienen un tope. De lo que se escribe en `style` solo se guarda el bloque si al volver a leer ese texto saldría el mismo
+(`css_text_and_back`).
+
 **Un guion compartido no recuerda nada de un solo mundo.** El código compilado de un guion sirve para varios documentos. Lo que se guarda en él (formas de
 los literales, puestos de las variables, traducciones) lleva el número del mundo (`Realm::id`), nunca su dirección, que otro mundo puede volver a ocupar.
 
@@ -165,6 +169,14 @@ Lo que un elemento toma de los que lo contienen sin que nadie lo escriba en él 
 ámbitos de `@scope` está. Las raíces de un ámbito en las que está un elemento son las de su padre y, si acaso, él (`crates/css/src/selectors/scope.rs`). Y un selector que cuenta hermanos
 (`:nth-child(… of …)`) solo obliga a mirar a los de la misma familia (`Effect::family`).
 
+**Mil componentes con las mismas hojas son un juego de reglas.** Las webs hechas con componentes le ponen a cada uno su raíz de sombra y en todas repiten las mismas hojas. Una hoja escrita igual se lee una
+vez (`crates/web/src/sheets/library.rs`) y se copia si la web cambia una desde JavaScript; una misma lista de hojas se prepara una vez (`RuleSet`) y la llevan todas las raíces que la tienen. Como la clave es
+qué hojas son y en qué versión, cambiar una da otra lista en todas las que la usan y en ninguna más. Solo va aparte lo que depende de dónde esté el `<style>`, que es un `@scope` sin raíz dicha. «¿A quién afecta
+este cambio?» se pregunta una vez por lista (`crates/style/src/scopes.rs`), y cambiar las de una raíz recalcula su anfitrión y lo que cuelga de él al dibujarse, que es hasta donde llegan: `:host`, lo que
+entra por los huecos y las piezas de los componentes de dentro. La página entera, solo si con eso cambian las fuentes que ofrece. Si una lista la usan muchas raíces para las reglas que tiene, los elementos de
+todas comparten estilos igual que los del documento, cada uno con los de su árbol: al pasar del anfitrión a su sombra se empieza de nuevo, y al entrar por un hueco se sigue por donde iba. Lo que viene de otro
+árbol (`::slotted`, `::part`, `:host`) se busca siempre. Las reglas se preparan cuando alguien pide un estilo: una web que mete doscientos `<style>` y mira lo que hay en cada uno no las rehace doscientas veces.
+
 **Lo que se vigila se mide cuando puede haber cambiado.** Una web pide que la avisen de lo que entra en pantalla (`IntersectionObserver`) o cambia de tamaño (`ResizeObserver`), y hay que contestar en cada
 imagen. Tres cuentas dicen qué ha pasado desde la última vez: cuántas veces se ha recolocado, cuántas ha podido moverse algo sin que nadie desplazara nada y cuántas ha podido moverse, a secas. Sin
 recolocar no hay tamaños nuevos. Y si solo se ha desplazado una caja con barra, lo que lleva dentro se ha movido lo mismo que ella: cada cosa vigilada tiene apuntado desde qué punto del recorrido hasta cuál
@@ -188,6 +200,11 @@ Da igual en qué orden se junten, y como son números enteros no hay redondeos: 
 bloques vacíos siguen la misma regla con algún caso más. Al llegar un mensaje a una lista de mil se coloca ese mensaje y se suman las mil letras, sin mirar
 dentro de ninguno. No vale donde hay flotantes, que se meten entre los bloques sin preguntar.
 
+**El texto de un bloque es una sola tira, aunque lo formen varios elementos** (`crates/layout/src/inline/paragraph.rs`). Las letras de elementos seguidos se componen juntas si llevan la
+misma fuente y nada las separa, y después se reparte lo que mide cada una: así el punto que sigue a un enlace se le acerca como a cualquier palabra. Al mirar si algo cabe en una línea se
+perdona un paso, que es 1/64 de píxel, como en Chromium, y lo dice una sola función (`breaker::limit`): si quien reparte las líneas y quien las coloca no perdonan lo mismo, una que
+llene justo el hueco se queda sin sitio y lo que falta del párrafo no se ve. En los bloques, las cajas flexibles y las rejillas no se perdona ninguno.
+
 **Solo se escribe lo que se va a ver.** La lista de dibujo se rehace en cada fotograma, así que lo que cae lejos de la ventana se salta
 (`crates/paint/src/painter/sight.rs`), con margen para sombras, contornos y letras que se salen de su línea. De cada caja se sabe hasta dónde llega lo que
 lleva dentro, y con eso se salta una rama entera sin recorrerla. Dentro de un filtro se escribe todo, porque un filtro puede traer a la vista algo de
@@ -197,7 +214,10 @@ fuera.
 lienzo, unas filas más arriba o más abajo. Se emparejan los elementos de la lista de dibujo de antes y los de la nueva, y cada pareja vota cuánto se ha
 movido, con más peso cuanto más ocupa. La zona que gana se copia a su sitio nuevo (`Surface::slide`) y se dibuja solo lo que asoma y lo que no se ha movido
 con lo demás, como una cabecera fija. Da igual quién lo haya movido: no hay que saber si ha sido la rueda o un guion. Está en `crates/paint/src/motion.rs`.
-Solo se mueven filas enteras, así que el desplazamiento se dibuja en píxeles enteros de la pantalla (`ScrollOffsets::on_pixels`), aunque se guarde el exacto.
+Solo se mueven filas enteras, así que la página va siempre en píxeles enteros de la pantalla, y eso es también lo que ven los guiones: lo que una web mueve al compás de `scrollY` no baila respecto a lo
+demás. Un trackpad avanza menos de uno por vez; lo que lleve de más se guarda aparte (`ScrollOffsets::exact`), y a la web no se la avisa hasta que cambia de píxel. Hasta dónde se puede llegar
+(`LayoutTree::scroll_range`) y lo que pide un guion también son enteros: así, en el final, `scrollTop` más `clientHeight` dan `scrollHeight`, que es en lo que se fijan las páginas que cargan más al acabarse
+una lista.
 
 **Desplazarse no espera a la página.** La página no escribe solo lo que se ve: escribe un `Roll`, con margen de más por arriba y por abajo, en el que cada cosa
 va en las coordenadas de lo que la mueve. Al desplazar algo no cambia ninguna orden, solo cómo se pasa de unas coordenadas a otras (`Roll::through`, unas
@@ -278,7 +298,7 @@ siga estando vacío, sin llegar a uno que tenga algo que ver ni llevarse por del
 - **Un rótulo solo no es un hueco.** Puede ser el que dice que lo de al lado es de pago, y ese tiene que verse siempre, o un enlace del pie. Hace falta el sitio del anuncio: un elemento
   vacío con su pista, o que sobre sitio alrededor del rótulo. Y un rótulo es lo que no dice nada más: «Crear anuncio» no lo es.
 - **Donde los anuncios son lo que se viene a ver no se quita ninguno.** En una web de segunda mano todo se llama `ad`, y lo que está vacío es que aún no ha llegado. Se sabe porque hay más
-  con algo que enseñar que huecos. Tampoco se quita nada mientras la página entera está en blanco.
+  con algo que enseñar que huecos. Tampoco se quita nada mientras la página entera está en blanco. Un nombre como `with-ad` o `no-ads` dice que el anuncio es otro, y no cuenta.
 - **Una medida sola no basta.** `card-300x250` puede ser una tarjeta que se llena al acercarse, y escondida no se llenaría nunca: hace falta también una palabra, como `banner`.
 
 **El tiempo y la red entran por parámetro.** Los protocolos son máquinas de estados sin sockets, y las animaciones reciben el
@@ -352,7 +372,9 @@ del anfitrión, un cargador de módulos y un interruptor para cortar guiones que
 
 ### `dom` → `html`, `style`, `layout`, `web`
 `Document` es la arena. `NodeId` es `Copy`. Recorrer es barato (padre, hermanos y primer hijo son campos). Mutar pasa siempre por
-métodos que mantienen índices y anotan qué ha cambiado, para invalidar estilos y avisar a `MutationObserver`.
+métodos que mantienen índices y anotan qué ha cambiado, para invalidar estilos y avisar a `MutationObserver`. De un atributo `style` que
+escribe un guion guarda también lo ya entendido (`Document::set_style`), sin saber qué es: `style` lo recoge tal cual, con todas sus cifras y sin leer el texto otra vez,
+y se olvida en cuanto el texto es otro.
 
 ### `css` → `style`, `layout`, `paint`, `svg`, `web`
 `ComputedStyle` tiene un campo con tipo por cada propiedad que alguien usa: los porcentajes y `calc()` siguen ahí, pero `em`, `rem`,
@@ -439,6 +461,11 @@ Si `caps` no es `Normal` y la fuente no tiene esas versalitas, se fingen con may
 está cada una (`bounds`): de ahí salen los clics sobre un mapa o un gráfico, `getBoundingClientRect`, `getBBox` y `getScreenCTM`. Para la maquetación un
 `<svg>` es una sola caja, así que `web` (`src/core/drawings.rs`) junta las dos respuestas. `Figure` mide y recorre una figura suelta, aunque no esté en la
 página. Los atributos vistos como objetos (`transform.baseVal`, `points`…) están escritos en JavaScript, en `src/js/prelude/svg.js`.
+
+Un `<use>` puede copiar de otro archivo (`<use href="iconos.svg#lupa">`). El archivo es un `File`: otro documento con sus estilos, que recorre otro constructor y gasta del mismo tope. De ahí no sale
+ningún número de nodo, porque hacia fuera todo es el `<use>`. Hacia dentro pasa lo que se hereda, y si nombra algo de la página, como `fill: url(#degradado)`, se vuelve a ella a buscarlo.
+En `web`, `src/core/sprites.rs` los pide y los guarda, y `Sprite` (`src/vector.rs`) es cada uno ya leído. No se ejecuta nada suyo ni puede pedir nada. Sus reglas ven lo copiado suelto, sin lo que lo rodeaba,
+así que de cada elemento usado se guarda una copia aparte si el archivo trae alguna hoja de estilos. Cada archivo sabe qué dibujos se hicieron sin él: al llegar se rehacen esos, sin recolocar nada.
 
 ### `gfx` → `paint`, `svg`, `web`
 `Canvas` dibuja sobre una `Surface` con transformación, recorte, opacidad, mezcla y filtros. No sabe de texto: recibe trazados y

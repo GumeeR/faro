@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body><div id=ed contenteditable><p id=p>uno <b id=b>dos</b></p><p contenteditable=false id=no>fuera <i id=i contenteditable>sí</i></p><a id=en href="#x">enlace</a></div><details id=de><summary id=s1>s</summary><summary id=s2>t</summary></details><summary id=s3>z</summary>
+<script>
+prueba('qué se queda con el foco', () => {
+  for (const e of [p, b, no, i, en, s1, s2, s3, ed]) { document.activeElement?.blur(); e.focus(); log(e.id, document.activeElement.id || 'nadie', e.tabIndex, e.isContentEditable); }
+});
+</script>

@@ -66,11 +66,10 @@ impl Tree {
         let urge = wheel.is_smooth.then_some(Urge::Wheel);
         let pushed = living.world.core.borrow_mut().push(stops, wheel.delta, urge);
         match pushed {
-            Push::Moved(node) => {
+            Push::Moved(node, is_moved) => {
                 self.claim.borrow_mut().moves = Some((Rc::downgrade(&living), node));
                 living.world.grip(Hand::Wheel, wheel.pause);
-                // Si va poco a poco, se apunta con cada paso.
-                if !wheel.is_smooth {
+                if is_moved {
                     living.world.carried(node);
                 }
                 Some(Wheeled::Moved(frame.parent.is_none().then_some(node)))

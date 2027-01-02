@@ -1,5 +1,7 @@
 //! Correspondencia entre el texto que se ve y el del documento.
 
+use std::ops::Range;
+
 /// Con qué parte del texto original se corresponde cada parte del que se ve. Las posiciones son bytes.
 ///
 /// No son el mismo texto: los espacios seguidos se juntan, los saltos de línea pasan a ser espacios y `text-transform: uppercase`
@@ -68,6 +70,15 @@ impl TextOffsets {
         last.source_len -= len;
         self.0.pop_if(|p| p.shown_len == 0);
         self.push(0, len + hidden);
+    }
+
+    /// Los trozos que se ven, seguidos: dónde está cada uno en el texto visible y de qué parte del original sale.
+    pub(crate) fn seen(&self) -> impl Iterator<Item = (Range<usize>, Range<usize>)> {
+        let range = |start: u32, len: u32| start as usize..(start + len) as usize;
+        self.0
+            .iter()
+            .filter(|p| p.shown_len > 0)
+            .map(move |p| (range(p.shown, p.shown_len), range(p.source, p.source_len)))
     }
 
     /// Posición en el original de una posición del texto visible. Dentro de un trozo que no es literal, su principio.

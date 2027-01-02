@@ -1,0 +1,130 @@
+— elegir en un campo
+text: 0,0,none,"abcde"
+text llamadas: nada nada nada nada nada nada
+text al final: 0,6,none,"abXcde"
+search: 0,0,none,"abcde"
+search llamadas: nada nada nada nada nada nada
+search al final: 0,6,none,"abXcde"
+tel: 0,0,none,"abcde"
+tel llamadas: nada nada nada nada nada nada
+tel al final: 0,6,none,"abXcde"
+url: 0,0,none,"abcde"
+url llamadas: nada nada nada nada nada nada
+url al final: 0,6,none,"abXcde"
+password: 0,0,none,"abcde"
+password llamadas: nada nada nada nada nada nada
+password al final: 0,6,none,"abXcde"
+email: ,,,"abcde"
+email llamadas: InvalidStateError «Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection.» InvalidStateError «Failed to set the 'selectionStart' property on 'HTMLInputElement': The input element's type ('email') does not support selection.» InvalidStateError «Failed to set the 'selectionEnd' property on 'HTMLInputElement': The input element's type ('email') does not support selection.» InvalidStateError «Failed to set the 'selectionDirection' property on 'HTMLInputElement': The input element's type ('email') does not support selection.» InvalidStateError «Failed to execute 'setRangeText' on 'HTMLInputElement': The input element's type ('email') does not support selection.» nada
+email al final: ,,,"abcde"
+number: ,,,"12345"
+number llamadas: InvalidStateError InvalidStateError InvalidStateError InvalidStateError InvalidStateError nada
+number al final: ,,,"12345"
+date: ,,,""
+date llamadas: InvalidStateError InvalidStateError InvalidStateError InvalidStateError InvalidStateError nada
+date al final: ,,,""
+range: ,,,"50"
+range llamadas: InvalidStateError InvalidStateError InvalidStateError InvalidStateError InvalidStateError nada
+range al final: ,,,"50"
+color: ,,,"#000000"
+color llamadas: InvalidStateError InvalidStateError InvalidStateError InvalidStateError InvalidStateError nada
+color al final: ,,,"#000000"
+hidden: ,,,"abcde"
+hidden llamadas: InvalidStateError InvalidStateError InvalidStateError InvalidStateError InvalidStateError nada
+hidden al final: ,,,"abcde"
+checkbox: ,,,"abcde"
+checkbox llamadas: InvalidStateError «Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('checkbox') does not support selection.» InvalidStateError «Failed to set the 'selectionStart' property on 'HTMLInputElement': The input element's type ('checkbox') does not support selection.» InvalidStateError «Failed to set the 'selectionEnd' property on 'HTMLInputElement': The input element's type ('checkbox') does not support selection.» InvalidStateError «Failed to set the 'selectionDirection' property on 'HTMLInputElement': The input element's type ('checkbox') does not support selection.» InvalidStateError «Failed to execute 'setRangeText' on 'HTMLInputElement': The input element's type ('checkbox') does not support selection.» nada
+checkbox al final: ,,,"abcde"
+file: ,,,""
+file llamadas: InvalidStateError InvalidStateError InvalidStateError InvalidStateError InvalidStateError nada
+file al final: ,,,""
+submit: ,,,"abcde"
+submit llamadas: InvalidStateError InvalidStateError InvalidStateError InvalidStateError InvalidStateError nada
+submit al final: ,,,"abcde"
+otro: 0,0,none,"abcde"
+otro llamadas: nada nada nada nada nada nada
+otro al final: 0,6,none,"abXcde"
+setSelectionRange [1]: TypeError «Failed to execute 'setSelectionRange' on 'HTMLInputElement': 2 arguments required, but only 1 present.» 0,0,none,"abcdefgh"
+setSelectionRange [1,2,"x"]: nada 1,2,none,"abcdefgh"
+setSelectionRange [null,null]: nada 0,0,none,"abcdefgh"
+setSelectionRange [-1,3]: nada 3,3,none,"abcdefgh"
+setSelectionRange [5,2]: nada 2,2,none,"abcdefgh"
+setSelectionRange [0,99]: nada 0,8,none,"abcdefgh"
+setSelectionRange ["1","3"]: nada 1,3,none,"abcdefgh"
+setSelectionRange [null,2]: nada 0,2,none,"abcdefgh"
+setSelectionRange [1,null]: nada 0,0,none,"abcdefgh"
+setSelectionRange []: TypeError «Failed to execute 'setSelectionRange' on 'HTMLInputElement': 2 arguments required, but only 0 present.» 0,0,none,"abcdefgh"
+setSelectionRange [1.9,3.9]: nada 1,3,none,"abcdefgh"
+setSelectionRange [2,4,"backward"]: nada 2,4,backward,"abcdefgh"
+setSelectionRange [2,4,"forward"]: nada 2,4,forward,"abcdefgh"
+setSelectionRange [2,4,"none"]: nada 2,4,none,"abcdefgh"
+setSelectionRange [3,3,"backward"]: nada 3,3,backward,"abcdefgh"
+setSelectionRange [2,4,null]: nada 2,4,none,"abcdefgh"
+setSelectionRange [2,4,null]: nada 2,4,none,"abcdefgh"
+setRangeText ["X"]: nada 2,3,none,"abXfgh"
+setRangeText ["XYZ",1,3]: nada 1,6,none,"aXYZdefgh"
+setRangeText ["XYZ",1,3,"select"]: nada 1,4,none,"aXYZdefgh"
+setRangeText ["XYZ",1,3,"start"]: nada 1,1,none,"aXYZdefgh"
+setRangeText ["XYZ",1,3,"end"]: nada 4,4,none,"aXYZdefgh"
+setRangeText ["XYZ",1,3,"preserve"]: nada 1,6,none,"aXYZdefgh"
+setRangeText ["XYZ",1,3,"otro"]: TypeError «Failed to execute 'setRangeText' on 'HTMLTextAreaElement': The provided value 'otro' is not a valid enum value of type SelectionMode.» 2,5,backward,"abcdefgh"
+setRangeText ["X",3,1]: IndexSizeError «Failed to execute 'setRangeText' on 'HTMLTextAreaElement': The provided start value (3) is larger than the provided end value (1).» 2,5,backward,"abcdefgh"
+setRangeText ["X",6,99]: nada 2,5,none,"abcdefX"
+setRangeText ["X",99,100]: nada 2,5,none,"abcdefghX"
+setRangeText ["",0,2]: nada 0,3,none,"cdefgh"
+setRangeText ["X",1]: TypeError «Failed to execute 'setRangeText' on 'HTMLTextAreaElement': Overload resolution failed.» 2,5,backward,"abcdefgh"
+setRangeText ["LARGO",5,6]: nada 2,5,none,"abcdeLARGOgh"
+setRangeText ["L",0,8]: nada 0,1,none,"L"
+setRangeText []: TypeError «Failed to execute 'setRangeText' on 'HTMLTextAreaElement': 1 argument required, but only 0 present.» 2,5,backward,"abcdefgh"
+setRangeText ["XYZ",4,4]: nada 2,8,none,"abcdXYZefgh"
+setRangeText [null,1,2]: nada 1,8,none,"anullcdefgh"
+setRangeText ["Z",2,6]: nada 2,3,none,"abZgh"
+mismo valor: 2,4,none,"abcdefgh"
+otro valor: 3,3,none,"abc"
+vacío: 0,0,none,""
+largo: 15,15,none,"largo de verdad"
+atributo con valor propio: 1,2,none,"largo de verdad"
+recién hecho: 0,0,none,"abcdefgh"
+atributo: 2,4,none,"xy"
+atributo largo: 2,4,none,"más largo que antes"
+defaultValue: 2,4,none,"q"
+con foco: 0,0,none,"abcdefgh"
+a email: ,,,"abcdefgh"
+y vuelve: 0,0,none,"abcdefgh"
+a password: 0,0,none,"abcdefgh"
+copia: 0,0,none,"abcdefgh"
+fuera: 0,0,none,"abcdefgh"
+fuera, otro: 1,2,none,"abcdefgh"
+dentro otra vez: 1,2,none,"abcdefgh"
+suelto: 4,4,none,"hola"
+suelto elegido: 1,3,none,"hola"
+suelto entero: 0,4,none,"hola"
+entra: 0,4,none,"hola"
+entra y foco: 0,4,none,"hola"
+textarea: 0,0,none,"uno\ndos\ntres"
+saltos: 3,5,none,"uno\ndos\ntres"
+saltos puestos: 7,7,none,"a\nb\nc\nd"
+textContent: 7,7,none,"a\nb\nc\nd"
+reset: 8,8,none,"abcdefgh" 1,3,none,"largo"
+inicio 5: 5,5,none,"abcdefgh"
+final 3: 3,3,none,"abcdefgh"
+inicio 6: 6,6,none,"abcdefgh"
+sentido: 6,6,backward,"abcdefgh"
+final 8: 6,8,backward,"abcdefgh"
+raro: 6,8,none,"abcdefgh"
+inicio nulo: 0,8,none,"abcdefgh"
+final indefinido: 0,0,none,"abcdefgh"
+avisos rango: select+Event selectionchange+Event |
+avisos igual: |
+avisos sentido: select+Event selectionchange+Event |
+avisos cursor: select+Event selectionchange+Event |
+avisos dos veces: select+Event select+Event selectionchange+Event |
+avisos ida y vuelta: select+Event select+Event selectionchange+Event |
+avisos valor: selectionchange+Event |
+avisos mismo valor: |
+avisos setRangeText: |
+avisos select: select+Event selectionchange+Event |
+avisos blur: |
+avisos foco: |
+avisos atributo: |
+avisos fuera: |

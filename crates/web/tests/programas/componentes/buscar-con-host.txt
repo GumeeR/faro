@@ -1,0 +1,115 @@
+— a quién señala :host al buscar
+s :host: nada
+d1 :host: nada
+b1 :host: false nada
+h :host: false nada
+e2 :host: false nada nada
+doc :host: nada
+s :host .x: d1 b1 u1 p1
+d1 :host .x: b1 u1
+b1 :host .x: true b1
+h :host .x: false nada
+e2 :host .x: true e2 e2
+doc :host .x: nada
+s :host > .x: d1 p1
+d1 :host > .x: nada
+b1 :host > .x: false d1
+h :host > .x: false nada
+e2 :host > .x: true e2 e2
+doc :host > .x: nada
+s :host > div: d1
+d1 :host > div: nada
+b1 :host > div: false d1
+h :host > div: false nada
+e2 :host > div: false nada nada
+doc :host > div: nada
+s :host(.a) .x: d1 b1 u1 p1
+d1 :host(.a) .x: b1 u1
+b1 :host(.a) .x: true b1
+h :host(.a) .x: false nada
+e2 :host(.a) .x: false nada nada
+doc :host(.a) .x: nada
+s :host(.z) .x: nada
+d1 :host(.z) .x: nada
+b1 :host(.z) .x: false nada
+h :host(.z) .x: false nada
+e2 :host(.z) .x: false nada nada
+doc :host(.z) .x: nada
+s :host-context(body) .x: d1 b1 u1 p1
+d1 :host-context(body) .x: b1 u1
+b1 :host-context(body) .x: true b1
+h :host-context(body) .x: false nada
+e2 :host-context(body) .x: true e2 e2
+doc :host-context(body) .x: nada
+s :host + .x: nada
+d1 :host + .x: nada
+b1 :host + .x: false nada
+h :host + .x: false nada
+e2 :host + .x: false nada nada
+doc :host + .x: nada
+s .a .x: nada
+d1 .a .x: nada
+b1 .a .x: false nada
+h .a .x: false nada
+e2 .a .x: false nada nada
+doc .a .x: luz
+s body .x: nada
+d1 body .x: nada
+b1 body .x: false nada
+h body .x: false nada
+e2 body .x: false nada nada
+doc body .x: luz
+s :scope: nada
+d1 :scope: nada
+b1 :scope: true b1
+h :scope: true h
+e2 :scope: true e2 nada
+doc :scope: nada
+s :scope .x: nada
+d1 :scope .x: b1 u1
+b1 :scope .x: false nada
+h :scope .x: false nada
+e2 :scope .x: false nada nada
+doc :scope .x: luz
+s :scope > .x: nada
+d1 :scope > .x: b1
+b1 :scope > .x: false nada
+h :scope > .x: false nada
+e2 :scope > .x: false nada nada
+doc :scope > .x: nada
+s :root .x: nada
+d1 :root .x: nada
+b1 :root .x: false nada
+h :root .x: false nada
+e2 :root .x: false nada nada
+doc :root .x: luz
+s :is(:host) .x: d1 b1 u1 p1
+d1 :is(:host) .x: b1 u1
+b1 :is(:host) .x: true b1
+h :is(:host) .x: false nada
+e2 :is(:host) .x: true e2 e2
+doc :is(:host) .x: nada
+s :host, .x: d1 b1 u1 p1
+d1 :host, .x: b1 u1
+b1 :host, .x: true b1
+h :host, .x: false nada
+e2 :host, .x: true e2 e2
+doc :host, .x: luz
+s :not(:host) > .x: b1 u1
+d1 :not(:host) > .x: b1 u1
+b1 :not(:host) > .x: true b1
+h :not(:host) > .x: false nada
+e2 :not(:host) > .x: false nada nada
+doc :not(:host) > .x: luz
+s ::slotted(i): nada
+d1 ::slotted(i): nada
+b1 ::slotted(i): false nada
+h ::slotted(i): false nada
+e2 ::slotted(i): false nada nada
+doc ::slotted(i): nada
+s :host > *: d1 p1
+d1 :host > *: nada
+b1 :host > *: false d1
+h :host > *: false nada
+e2 :host > *: true e2 e2
+doc :host > *: nada

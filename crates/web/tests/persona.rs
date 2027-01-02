@@ -162,7 +162,7 @@ fn copiar_cortar_y_pegar() {
             click_at(page, Point::new(790.0, 590.0), 1, NONE);
             page.edit(Edit::SelectAll, None);
             let all = page.edit(Edit::Copy, None).unwrap_or_default();
-            assert_eq!(all.trim(), "Un párrafo corto\ny otro");
+            assert_eq!(all, "línea 1\nlínea 2\nUn párrafo corto\n\ny otro");
         },
     );
 }

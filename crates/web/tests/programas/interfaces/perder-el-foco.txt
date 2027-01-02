@@ -1,0 +1,66 @@
+— moverlo o quitarlo
+append al mismo: INPUT.i → BODY false false | luego BODY false | blur focusout
+prepend al mismo: INPUT.i → BODY false false | luego BODY false | blur focusout
+a otro: INPUT.i → BODY false false | luego BODY false | blur focusout
+quitar: INPUT.i → BODY false false | luego BODY false | blur focusout
+quitar y poner: INPUT.i → BODY false false | luego BODY false | blur focusout
+insertBefore de él mismo: INPUT.i → BODY false false | luego BODY false | blur focusout
+insertBefore en su sitio: INPUT.i → BODY false false | luego BODY false | blur focusout
+replaceChildren con él: INPUT.i → BODY false false | luego BODY false | blur focusout
+moveBefore: INPUT.i → INPUT.i true true | luego INPUT.i true | 
+mover al padre: INPUT.i → BODY false false | luego BODY false | blur focusout
+innerHTML: INPUT.i → BODY false false | luego BODY false | blur focusout
+fragmento: INPUT.i → BODY false false | luego BODY false | blur focusout
+hermano: INPUT.i → INPUT.i true true | luego INPUT.i true | 
+un botón: BUTTON.bo → BODY false false | luego BODY false | blur focusout
+envolver: INPUT.i → BODY false false | luego BODY false | blur focusout
+replaceWith él: INPUT.i → BODY false false | luego BODY false | blur focusout
+editor: DIV.ed → BODY false false | luego BODY false | blur focusout
+— entrar en un editor
+editor "edita <b>x</b>": Caret #edita  0 true | Caret P.p 0 true | Caret P.p 0 true | Caret #edita  0 true | Range DIV.ed 0 false
+editor "<p>uno</p><p>dos</p>": Caret #uno 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret #uno 0 true | Range DIV.ed 0 false
+editor "<p><br></p>": Caret P 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret P 0 true | Range DIV.ed 0 false
+editor "": Caret DIV.ed 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret DIV.ed 0 true | Caret DIV.ed 0 true
+editor "\n  <p>\n    texto</p>": Caret #
+    texto 5 true | Caret P.p 0 true | Caret P.p 0 true | Caret #
+    texto 5 true | Range DIV.ed 0 false
+editor "<img width=5 height=5>x": Caret DIV.ed 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret DIV.ed 0 true | Range DIV.ed 0 false
+editor "<p><b>n</b></p>": Caret #n 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret #n 0 true | Range DIV.ed 0 false
+editor "<ul><li>a</li></ul>": Caret #a 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret #a 0 true | Range DIV.ed 0 false
+editor "<input id=z>x": Caret DIV.ed 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret DIV.ed 0 true | Range DIV.ed 0 false
+editor "<span contenteditable=false>fija</span>tras": Caret DIV.ed 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret DIV.ed 0 true | Range DIV.ed 0 false
+editor "<p></p><p>b</p>": Caret #b 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret #b 0 true | Range DIV.ed 0 false
+editor "<table><tr><td>c</td></tr></table>": Caret DIV.ed 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret DIV.ed 0 true | Range DIV.ed 0 false
+editor "<!-- c -->y": Caret #y 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret #y 0 true | Range DIV.ed 0 false
+editor "<br>": Caret DIV.ed 0 true | Caret P.p 0 true | Caret P.p 0 true | Caret DIV.ed 0 true | Range DIV.ed 0 false
+ya dentro: #enlace,2
+ya con el foco, sin nada: None
+sin nada: Caret,#uno ,0
+a medias: Range,P.p,0,#enlace,2
+sin editar: Range,P.p
+— esconderlo o desactivarlo
+display none: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+display none en el padre: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+hidden: INPUT.i →  BODY BODY false |  | blur focusout
+visibility: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+visibility en el padre: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+disabled: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+fieldset: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+botón disabled: BUTTON.b → BUTTON.b BUTTON.b BODY BODY false |  | blur focusout
+inert: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+inert en el padre: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+content-visibility: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+sin tabindex: DIV.d →  BODY BODY false |  | blur focusout
+sin contenteditable: DIV.d →  BODY BODY false |  | blur focusout
+sin href: A.e → A.e A.e BODY BODY false |  | blur focusout
+a hidden: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+details: INPUT.i → INPUT.i INPUT.i BODY BODY false |  | blur focusout
+va y vuelve: INPUT.i → INPUT.i INPUT.i INPUT.i INPUT.i true |  | 
+va, se mide y vuelve: INPUT.i → INPUT.i INPUT.i INPUT.i INPUT.i true |  | 
+dialog: BODY → BODY BODY BODY BODY false |  | 
+tamaño cero: INPUT.i → INPUT.i INPUT.i INPUT.i INPUT.i true |  | 
+opacity: INPUT.i → INPUT.i INPUT.i INPUT.i INPUT.i true |  | 
+display contents: DIV.d → DIV.d DIV.d BODY BODY false |  | blur focusout
+dialog modal: INPUT.i,BUTTON.ab
+dialog quitado: BODY
+después: BODY

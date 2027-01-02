@@ -1,0 +1,10 @@
+— qué se queda con el foco
+p nadie -1 true
+b nadie -1 true
+no nadie -1 false
+i i -1 true
+en nadie 0 true
+s1 s1 0 false
+s2 nadie -1 false
+s3 nadie -1 false
+ed ed -1 true

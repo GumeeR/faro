@@ -12,11 +12,16 @@ use crate::tree::BoxId;
 /// Cuánto se ha desplazado cada caja con barra.
 ///
 /// Va por nodo y no por caja para sobrevivir a la siguiente maquetación. El de la ventana va con el nodo del documento.
+///
+/// La página se desplaza de píxel en píxel de la pantalla, como en Chromium, y así lo ven los guiones. Un panel táctil avanza menos que eso por vez: lo que
+/// lleve de más, o de menos, se guarda aparte hasta que llega al siguiente.
 #[derive(Clone, Debug, Default)]
 pub struct ScrollOffsets {
     offsets: NodeMap<Point<Lu>>,
     /// Cuántos hay que no son cero.
     count: usize,
+    /// Lo que le falta a lo que mueve la persona para estar justo por donde ella lo lleva. Nunca son más que unos pocos.
+    crumbs: Vec<(NodeId, Point<Lu>)>,
     stuck: StuckCache,
 }
 
@@ -26,8 +31,29 @@ impl ScrollOffsets {
         self.offsets.get(node).copied().unwrap_or_default()
     }
 
+    /// Por dónde lo lleva la persona, sin redondear.
+    pub fn exact(&self, node: NodeId) -> Point<Lu> {
+        let crumb = self.crumbs.iter().find(|(other, _)| *other == node);
+        crumb.map_or(Point::default(), |(_, crumb)| *crumb) + self.get(node)
+    }
+
+    /// La persona lo lleva hasta ahí, en una pantalla con `scale` píxeles por cada uno de la página. Devuelve si con eso cambia de píxel.
+    pub fn lead(&mut self, node: NodeId, to: Point<Lu>, scale: f32) -> bool {
+        let whole = on_pixel(to, scale);
+        let is_moved = whole != self.get(node);
+        if is_moved {
+            self.set(node, whole);
+        }
+        self.crumbs.retain(|(other, _)| *other != node);
+        if to != whole {
+            self.crumbs.push((node, to - whole));
+        }
+        is_moved
+    }
+
     /// Guarda el desplazamiento de un nodo.
     pub fn set(&mut self, node: NodeId, offset: Point<Lu>) {
+        self.crumbs.retain(|(other, _)| *other != node);
         self.stuck = StuckCache::default();
         let had =
             if offset == Point::default() { self.offsets.remove(node) } else { self.offsets.insert(node, offset) };
@@ -39,14 +65,20 @@ impl ScrollOffsets {
         self.count == 0
     }
 
+    /// Olvida los nodos que ya no existen.
+    pub fn forget_freed(&mut self, is_alive: impl Fn(NodeId) -> bool) {
+        let gone: Vec<NodeId> = self.nodes().filter(|node| !is_alive(*node)).collect();
+        gone.into_iter().for_each(|node| self.set(node, Point::default()));
+        self.crumbs.retain(|(node, _)| is_alive(*node));
+    }
+
     /// Los nodos en los que hay algo desplazado.
     pub fn nodes(&self) -> impl Iterator<Item = NodeId> + '_ {
         self.offsets.iter().map(|(node, _)| node)
     }
 
     /// Los mismos, cada uno en el píxel entero más cercano de una pantalla con `scale` por cada píxel de la página: así se dibujan. Lo que se mueve se ve
-    /// igual de nítido en todas partes, y lo que ya estaba dibujado se puede aprovechar. La posición exacta la sigue guardando este, que un trackpad
-    /// avanza menos de un píxel por vez.
+    /// igual de nítido en todas partes, y lo que ya estaba dibujado se puede aprovechar.
     pub fn on_pixels(&self, scale: f32) -> Cow<'_, ScrollOffsets> {
         let place = |at: &Point<Lu>| on_pixel(*at, scale);
         if self.offsets.iter().all(|(_, at)| place(at) == *at) {

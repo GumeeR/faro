@@ -398,10 +398,10 @@ faro.setCookie = (text) => {
 
 const { text: words, flag: mark } = faro.reflect;
 Object.defineProperty(Text.prototype, 'assignedSlot', Object.getOwnPropertyDescriptor(Element.prototype, 'assignedSlot'));
-faro.properties(Element.prototype, { part: { get() { return faro.tokens(this, 'part'); }, set(v) { this.setAttribute('part', v); } }, currentCSSZoom: { get() { return 1; } } });
+faro.properties(Element.prototype, { part: { get() { return faro.tokens(this, 'part'); }, set(v) { this.setAttribute('part', v); } }, currentCSSZoom: { get() { return faro.zoomOf(this); } } });
 faro.properties(HTMLInputElement.prototype, { align: words('align'), useMap: words('usemap'), webkitdirectory: mark('webkitdirectory'), incremental: mark('incremental'), webkitEntries: { get() { return []; } } });
 for (const n of ['popoverTargetElement', 'popoverTargetAction']) Object.defineProperty(HTMLInputElement.prototype, n, Object.getOwnPropertyDescriptor(HTMLButtonElement.prototype, n));
-for (const [n, i] of [['width', 2], ['height', 3]]) faro.properties(HTMLInputElement.prototype, { [n]: { get() { return this.type === 'image' ? Math.round(faro.rect(this)[i]) : 0; }, set(v) { this.setAttribute(n, Math.trunc(v) || 0); } } });
+for (const [n, i] of [['width', 2], ['height', 3]]) faro.properties(HTMLInputElement.prototype, { [n]: { get() { return this.type === 'image' ? Math.round(faro.rect(this)[i] / faro.zoomOf(this)) : 0; }, set(v) { this.setAttribute(n, Math.trunc(v) || 0); } } });
 class QuotaExceededError extends DOMException { #quota; #requested; constructor(message = '', { quota, requested } = {}) { super(message, 'QuotaExceededError'); this.#quota = quota ?? null; this.#requested = requested ?? null; } get quota() { return this.#quota; } get requested() { return this.#requested; } }
 expose(QuotaExceededError);
 /** Cuándo se vio algo por primera vez. */

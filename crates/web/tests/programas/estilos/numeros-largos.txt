@@ -1,0 +1,52 @@
+— style.width
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— setProperty
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— cssText
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— setAttribute
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— otra propiedad detrás
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— otra propiedad después de leerlo
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— copiar lo que se lee
+139.46875 395.765625 1234.5625 12345.6875 123457 1234570 7654320 33.328125
+— volver a poner el atributo que se lee
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— quitar otra
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— una variable
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— calc()
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— una copia
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— una copia de lo de fuera
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— otra copia, cambiada
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— suelto y vuelto a poner
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— traído de otro documento
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— importado de otro documento
+139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+— dónde cae
+top 139.484375 395.78125 1234.5625 12345.65625 123456.75 1234567 7654321.5 33.328125
+transform 139.484375 395.78125 1234.5677490234375 12345.669921875 123456.75 1234567 7654321.5 33.33333206176758
+— lo que se lee
+139.484px 395.781px 1234.57px 12345.7px 123457px 1.23457e+06px 7.65432e+06px 33.3333px
+position: absolute; height: 5px; width: 139.484px; position: absolute; height: 5px; width: 395.781px; position: absolute; height: 5px; width: 1234.57px; position: absolute; height: 5px; width: 12345.7px; position: absolute; height: 5px; width: 123457px; position: absolute; height: 5px; width: 1.23457e+06px; position: absolute; height: 5px; width: 7.65432e+06px; position: absolute; height: 5px; width: 33.3333px;
+position: absolute; height: 5px; width: 139.484px; position: absolute; height: 5px; width: 395.781px; position: absolute; height: 5px; width: 1234.57px; position: absolute; height: 5px; width: 12345.7px; position: absolute; height: 5px; width: 123457px; position: absolute; height: 5px; width: 1.23457e+06px; position: absolute; height: 5px; width: 7.65432e+06px; position: absolute; height: 5px; width: 33.3333px;
+<div style="position: absolute; height: 5px; width: 139.484px;"></div> <div style="position: absolute; height: 5px; width: 395.781px;"></div> <div style="position: absolute; height: 5px; width: 1234.57px;"></div> <div style="position: absolute; height: 5px; width: 12345.7px;"></div> <div style="position: absolute; height: 5px; width: 123457px;"></div> <div style="position: absolute; height: 5px; width: 1.23457e+06px;"></div> <div style="position: absolute; height: 5px; width: 7.65432e+06px;"></div> <div style="position: absolute; height: 5px; width: 33.3333px;"></div>
+139.484px 395.781px 1234.56px 12345.7px 123457px 1.23457e+06px 7.65432e+06px 33.3281px
+true false false false false false false false
+— el atributo manda
+139.484375
+20px 20
+width: 20px; height: 3px;
+0   null
+width: 7px; 7
+9px 9
+ false

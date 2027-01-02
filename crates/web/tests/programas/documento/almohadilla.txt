@@ -1,0 +1,21 @@
+— la almohadilla de la dirección
+inicio almohadilla.html [] 0 false 
+uno almohadilla.html#uno [#uno] 1 true pop,hash almohadilla.html>almohadilla.html#uno
+vacía almohadilla.html# [] 2 false pop,hash almohadilla.html#uno>almohadilla.html#
+vacía otra vez almohadilla.html# [] 2 false 
+almohadilla almohadilla.html# [] 2 false 
+dos almohadilla.html#dos [#dos] 3 true pop,hash almohadilla.html#>almohadilla.html#dos
+dos igual almohadilla.html#dos [#dos] 3 true 
+almohadilla 2 almohadilla.html# [] 4 false pop,hash almohadilla.html#dos>almohadilla.html#
+href almohadilla.html#uno [#uno] 5 true pop,hash almohadilla.html#>almohadilla.html#uno
+href vacía almohadilla.html# [] 6 false pop,hash almohadilla.html#uno>almohadilla.html#
+replace almohadilla.html#dos [#dos] 6 true pop,hash almohadilla.html#>almohadilla.html#dos
+assign vacía almohadilla.html# [] 7 false pop,hash almohadilla.html#dos>almohadilla.html#
+pushState almohadilla.html# [] 8 false 
+sin nada almohadilla.html [] 8 false 
+vacía sin nada almohadilla.html [] 8 false 
+atrás almohadilla.html# [] 8 false pop,hash almohadilla.html>almohadilla.html#
+delante almohadilla.html [] 8 false pop,hash almohadilla.html#>almohadilla.html
+enlace vacío almohadilla.html# [] 9 false pop,hash almohadilla.html>almohadilla.html#
+enlace almohadilla.html#uno [#uno] 10 true pop,hash almohadilla.html#>almohadilla.html#uno
+enlace vacío 2 almohadilla.html# [] 11 false pop,hash almohadilla.html#uno>almohadilla.html#

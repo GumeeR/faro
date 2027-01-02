@@ -79,7 +79,7 @@ impl Painter<'_> {
     fn bar(&mut self, id: BoxId, place: &Place, inner: &Place) -> Bar {
         let tree = self.tree;
         let b = &tree[id];
-        let (offset, (min, max)) = (tree.scroll_offset(id, self.scene.scroll), b.scroll_range());
+        let (offset, (min, max)) = (tree.scroll_offset(id, self.scene.scroll), tree.scroll_range(id));
         let is_window = id == tree.root();
         let node = tree.node_of(id);
         let is_for_person = b.overflow.map(|how| matches!(how, Overflow::Auto | Overflow::Scroll));

@@ -43,6 +43,35 @@ impl LayoutTree {
         out
     }
 
+    /// Lo que se lee de una parte de un nodo de texto: con los espacios juntos, sin los que sobran y con las letras que pone `text-transform`. `range`
+    /// son bytes suyos. De un campo de formulario, lo que enseña.
+    pub fn shown_text(&self, node: NodeId, range: Range<u32>) -> String {
+        let mut out = String::new();
+        for id in self.texts_of(node) {
+            let BoxKind::Text(data) = &self[id].kind else { continue };
+            let shown = data.offsets.to_shown(range.start)..data.offsets.to_shown(range.end);
+            out.push_str(data.text.get(shown.start as usize..shown.end as usize).unwrap_or_default());
+        }
+        out
+    }
+
+    /// Lo mismo con las letras del documento, aunque `text-transform` enseñe otras. `text` es todo lo que pone en el nodo.
+    pub fn written_text(&self, node: NodeId, text: &str, range: Range<u32>) -> String {
+        let mut out = String::new();
+        let wanted = range.start as usize..range.end as usize;
+        for id in self.texts_of(node) {
+            let BoxKind::Text(data) = &self[id].kind else { continue };
+            for (shown, source) in data.offsets.seen() {
+                let (start, end) = (source.start.max(wanted.start), source.end.min(wanted.end));
+                let piece = if start < end { text.get(start..end).unwrap_or_default() } else { "" };
+                // Un salto de línea o un tabulador que se ven como un espacio.
+                let is_flat = data.text.get(shown).is_some_and(|shown| !shown.contains(['\n', '\t']));
+                out.extend(piece.chars().map(|c| if is_flat && matches!(c, '\n' | '\t' | '\r') { ' ' } else { c }));
+            }
+        }
+        out
+    }
+
     /// Las cajas de texto de un nodo de texto, o las que enseñan lo escrito en un campo.
     fn texts_of(&self, node: NodeId) -> Vec<BoxId> {
         let mut out = Vec::new();

@@ -1,0 +1,122 @@
+— parrafos
+"uno\n\ndos\n\ntres"
+— divs
+"uno\ndos"
+— br
+"Calle 1\nPiso 2\n\nCiudad"
+— pBr
+"uno\ndos\n\ntres"
+— titulos
+"Uno\ndos\n\nTres\ncuatro"
+— sinMargen
+"uno\n\ndos"
+— pocoMargen
+"uno\n\ndos"
+— justoMargen
+"uno\n\ndos"
+— divMargen
+"uno\ndos"
+— lista
+"uno\ndos tres\ncuatro\n\nfin"
+— tabla
+"a\tb\nc\td e\ntras"
+— tablaVacia
+"b\t\nc"
+— tablaEnLinea
+"antes \na\tb\n después"
+— espacios
+"hola qué tal\ny tú"
+— pre
+"uno\n  dos\n\ttres\nfin"
+— preLinea
+"uno dos\ntres\ncuatro"
+— mayusculas
+"HOLA STRASSE"
+— oculto
+"acef"
+— enLinea
+"abc\nd\ne"
+— flex
+"uno\ndos\ntres\ncuatro"
+— flota
+"holaflotamundosueltofin"
+— noElegir
+"unotres\n\ncinco"
+— boton
+"apulsabcde"
+— imagen
+"unodos\ntres"
+— vacios
+"uno\n\ndos"
+— anidados
+"uno\n\ndos"
+— nbsp
+"a b  c   d"
+— wbr
+"largocorto­guion​cero"
+— recortado
+"a\nb\nalgo\nc"
+— contenido
+"unodos"
+— detalles
+"resumen\nresumen\ndentro"
+— ruby
+"漢kanx"
+— antes
+"cita"
+— svg
+"a\ndibujo\nb"
+— parrafoEnLinea
+"suelto\np\n\nsuelto"
+— saltoFinal
+"uno\ndos"
+— citas
+"uno\ndos\n\ntres"
+— dl
+"a\nb\nc"
+— palabra y espacio
+"uno "
+— espacio y palabra
+" dos"
+— hasta el siguiente
+"uno dos\n\n"
+— hasta el bloque siguiente
+"uno dos\n\n"
+— desde el final
+"\ntres"
+— desde el final del bloque
+"\ntres"
+— entre bloques
+"tres cuatro\n\n"
+— entre bloques 2
+"uno dos\n\ntres cuatro\n\n"
+— al revés
+"dos\n\ntres"
+— todo el medio
+"\ntres cuatro\n\n"
+— solo el hueco
+"\n"
+— br 1
+"uno\n"
+— br 2
+"\ndo"
+— br 3
+"\ndos"
+— br 4
+"\n"
+— br 5
+"uno"
+— celdas 1
+"b"
+— celdas 2
+"b\nc"
+— celdas 3
+"\tb\nc\t"
+— espacios sueltos
+" b"
+— espacios sueltos 2
+"b"
+— en un campo
+"no d"
+— sin nada
+""

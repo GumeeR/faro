@@ -4,16 +4,16 @@ mod documents;
 mod texts;
 
 use faro_css::SelectorList;
-use faro_dom::{Document, DocumentKind, DomError, Namespace, NodeId, NodeKind, QualName, names};
-use faro_html::Options as HtmlOptions;
-use faro_js::{Args, ClassBuilder, Context, JsResult, NativeFn, Object, Value};
+use faro_dom::{Attr, Document, DocumentKind, DomError, Element, Name, Namespace, NodeId, NodeKind, QualName, names};
+use faro_html::{Options as HtmlOptions, Serializer};
+use faro_js::{Args, ClassBuilder, Context, JsResult, JsString, NativeFn, Object, Value};
 
 use super::adoption::{bring, import};
 use super::list::{Source, collection, fixed_list, node_list};
 use super::mutation::{follow, settle, upgrade_new};
 use super::target::Target;
 use super::world::{World, world};
-use super::{as_node, exception, newcomer_arg, node_arg, require, text_or_null, this_node, throw};
+use super::{as_node, as_text, exception, newcomer_arg, node_arg, require, text_or_null, this_node, throw};
 use documents::*;
 use texts::*;
 
@@ -66,6 +66,64 @@ fn change(ctx: &mut Context, what: &str, work: impl FnOnce(&mut Document) -> Res
     result.map_err(|error| throw(ctx, &error, what))?;
     settle(ctx);
     Ok(())
+}
+
+/// `nodeName` y `tagName`.
+fn node_name(ctx: &mut Context, this: &Value, _: &[Value]) -> JsResult {
+    let node = this_node(ctx, this)?;
+    let world = world(ctx);
+    Ok(world.read(|d| {
+        let Some(element) = d.element(node).filter(|e| e.name().prefix.is_none()) else {
+            return Value::from(d.node_name(node));
+        };
+        let owner = d.owner_document(node).unwrap_or(d.root());
+        let is_upper = *element.namespace() == Namespace::Html && d.document_info(owner).kind == DocumentKind::Html;
+        let name = element.local_name().as_str();
+        if is_upper { world.words.upper(name) } else { world.words.get(name) }.into()
+    }))
+}
+
+/// El espacio de nombres de un elemento, o `null`.
+fn namespace_url(world: &World, element: &Element) -> Value {
+    element.namespace().url().map_or(Value::Null, |url| world.words.get(url).into())
+}
+
+/// A qué espacio de nombres se refiere un prefijo desde un nodo (DOM §4.4, «locate a namespace»).
+fn lookup_namespace(ctx: &mut Context, this: &Value, prefix: Option<&str>) -> JsResult {
+    let node = this_node(ctx, this)?;
+    let world = world(ctx);
+    Ok(world.read(|d| {
+        let from = match d.kind(node) {
+            Some(NodeKind::Element(_)) => Some(node),
+            Some(NodeKind::Document(_)) => d.first_element_child(node),
+            _ => d.parent_element(node),
+        };
+        // Estos dos no los declara nadie.
+        match prefix.filter(|_| from.is_some()) {
+            Some("xml") => return Value::from(Namespace::Xml.url().unwrap_or_default()),
+            Some("xmlns") => return Value::from(Namespace::Xmlns.url().unwrap_or_default()),
+            _ => {}
+        }
+        let mut around = std::iter::successors(from, |at| d.parent_element(*at));
+        let is_default = |attr: &&Attr| attr.prefix().is_none() && attr.local_name().as_str() == "xmlns";
+        let found = around.find_map(|at| {
+            let element = d.element(at)?;
+            if element.name().prefix.as_ref().map(Name::as_str) == prefix && *element.namespace() != Namespace::None {
+                return Some(namespace_url(&world, element));
+            }
+            let declared = match prefix {
+                Some(prefix) => element.attr_ns(&Namespace::Xmlns, prefix),
+                None => element.attrs().iter().find(is_default).map(Attr::value),
+            };
+            declared.map(|url| if url.is_empty() { Value::Null } else { Value::from(url) })
+        });
+        found.unwrap_or(Value::Null)
+    }))
+}
+
+/// Un argumento que es un texto o nada: el vacío tampoco es nada.
+fn optional_text(ctx: &mut Context, value: &Value) -> JsResult<Option<String>> {
+    Ok(if value.is_nullish() { None } else { Some(value.to_std_string(ctx)?).filter(|text| !text.is_empty()) })
 }
 
 /// Un argumento que tiene que ser un hijo de este nodo. Uno de otro documento es un nodo, pero no puede serlo.
@@ -236,10 +294,7 @@ fn define_node(ctx: &mut Context) {
                     let node = this_node(ctx, this)?;
                     Ok(Value::from(world(ctx).read(|d| d.get(node).map_or(0, |n| u32::from(n.node_type())))))
                 })
-                .getter("nodeName", |ctx, this, _| {
-                    let node = this_node(ctx, this)?;
-                    Ok(Value::from(world(ctx).read(|d| d.node_name(node))))
-                })
+                .getter("nodeName", node_name)
                 .getter("baseURI", |ctx, this, _| {
                     this_node(ctx, this)?;
                     Ok(Value::from(world(ctx).core.borrow().base().href()))
@@ -299,6 +354,17 @@ fn define_node(ctx: &mut Context) {
                 .method("isSameNode", 1, |ctx, this, args| {
                     let node = this_node(ctx, this)?;
                     Ok((as_node(ctx, args.arg(0)) == Some(node)).into())
+                })
+                .method("lookupNamespaceURI", 1, |ctx, this, args| {
+                    require(ctx, args, 1, "'lookupNamespaceURI' on 'Node'")?;
+                    let prefix = optional_text(ctx, args.arg(0))?;
+                    lookup_namespace(ctx, this, prefix.as_deref())
+                })
+                .method("isDefaultNamespace", 1, |ctx, this, args| {
+                    require(ctx, args, 1, "'isDefaultNamespace' on 'Node'")?;
+                    let asked = optional_text(ctx, args.arg(0))?;
+                    let found = lookup_namespace(ctx, this, None)?;
+                    Ok((found.as_string().map(|url| url.to_std_string()) == asked).into())
                 })
                 .method("compareDocumentPosition", 1, |ctx, this, args| {
                     let node = this_node(ctx, this)?;
@@ -413,14 +479,14 @@ fn parent_node(class: ClassBuilder<'_>) -> ClassBuilder<'_> {
         })
         .method("querySelector", 1, |ctx, this, args| {
             let node = this_node(ctx, this)?;
-            let list = selectors(ctx, args, "'querySelector'")?;
+            let list = selectors(ctx, node, args, "querySelector")?;
             let world = world(ctx);
             let found = world.core.borrow().select(node, &list, true).first().copied();
             Ok(world.object_or_null(ctx, found))
         })
         .method("querySelectorAll", 1, |ctx, this, args| {
             let node = this_node(ctx, this)?;
-            let list = selectors(ctx, args, "'querySelectorAll'")?;
+            let list = selectors(ctx, node, args, "querySelectorAll")?;
             let found = world(ctx).core.borrow().select(node, &list, false);
             Ok(fixed_list(ctx, found))
         })
@@ -478,14 +544,47 @@ fn child_node(class: ClassBuilder<'_>) -> ClassBuilder<'_> {
         })
 }
 
-/// Lee un selector, o lanza el `SyntaxError` de los navegadores.
-pub(super) fn selectors(ctx: &mut Context, args: &[Value], method: &str) -> JsResult<SelectorList> {
-    require(ctx, args, 1, &format!("{method} on 'Element'"))?;
-    let text = args.arg(0).to_std_string(ctx)?;
-    SelectorList::parse(&text).map_err(|_| {
-        let message = format!("Failed to execute {method} on 'Element': '{text}' is not a valid selector.");
-        exception(ctx, "SyntaxError", &message)
-    })
+/// Los selectores que se recuerdan ya leídos, y lo más largo que puede ser uno para recordarlo. Una web repite unas decenas.
+const MAX_SELECTORS: usize = 256;
+const MAX_SELECTOR_LENGTH: usize = 1024;
+
+/// Lee un selector, o lanza el `SyntaxError` de los navegadores. Lo que significa un texto no depende de nada más, así que se recuerda.
+fn selectors(ctx: &mut Context, node: NodeId, args: &[Value], method: &str) -> JsResult<SelectorList> {
+    let what = |ctx: &Context| {
+        let class = world(ctx).read(|d| match d.kind(node) {
+            Some(NodeKind::Element(_)) => "Element",
+            Some(NodeKind::Document(_)) => "Document",
+            _ => "DocumentFragment",
+        });
+        format!("'{method}' on '{class}'")
+    };
+    if args.is_empty() {
+        let what = what(ctx);
+        require(ctx, args, 1, &what)?;
+    }
+    let written = args.arg(0).to_js_string(ctx)?;
+    let world = world(ctx);
+    if let Some(list) = world.selectors.borrow().get(&written) {
+        return Ok(list.clone());
+    }
+    let text = written.to_std_string();
+    let Ok(list) = SelectorList::parse(&text) else {
+        let what = what(ctx);
+        let message = match &*text {
+            "" => format!("Failed to execute {what}: The provided selector is empty."),
+            _ => format!("Failed to execute {what}: '{text}' is not a valid selector."),
+        };
+        return Err(exception(ctx, "SyntaxError", &message));
+    };
+    if text.len() <= MAX_SELECTOR_LENGTH {
+        let mut known = world.selectors.borrow_mut();
+        if known.len() >= MAX_SELECTORS {
+            known.clear();
+        }
+        // Una copia: lo escrito puede ser un trozo de un texto mucho más largo.
+        known.insert(JsString::new(&text), list.clone());
+    }
+    Ok(list)
 }
 
 // ---------------------------------------------------------------------- textos
@@ -494,8 +593,9 @@ pub(super) fn selectors(ctx: &mut Context, args: &[Value], method: &str) -> JsRe
 
 fn attribute_value(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let node = this_node(ctx, this)?;
-    let name = args.arg(0).to_js_string(ctx)?.to_std_string();
-    Ok(text_or_null(world(ctx).read(|d| d.get_attribute(node, &name).map(str::to_owned))))
+    let name = args.arg(0).to_js_string(ctx)?;
+    let name = as_text(&name);
+    Ok(world(ctx).read(|d| text_or_null(d.get_attribute(node, &name))))
 }
 
 fn set_attribute(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
@@ -514,7 +614,7 @@ macro_rules! reflected {
             $property,
             |ctx, this, _| {
                 let node = this_node(ctx, this)?;
-                Ok(Value::from(world(ctx).read(|d| d.attr(node, &$attribute).unwrap_or("").to_owned())))
+                Ok(world(ctx).read(|d| Value::from(d.attr(node, &$attribute).unwrap_or(""))))
             },
             |ctx, this, args| {
                 let node = this_node(ctx, this)?;
@@ -549,27 +649,19 @@ fn define_element(ctx: &mut Context) {
             );
             class
                 .getter("namespaceURI", |ctx, this, _| {
-                    let node = this_node(ctx, this)?;
-                    Ok(text_or_null(world(ctx).read(|d| {
-                        d.element(node).and_then(|e| e.namespace().url()).map(str::to_owned)
-                    })))
+                    let (node, world) = (this_node(ctx, this)?, world(ctx));
+                    Ok(world.read(|d| d.element(node).map_or(Value::Null, |e| namespace_url(&world, e))))
                 })
                 .getter("prefix", |ctx, this, _| {
-                    let node = this_node(ctx, this)?;
-                    Ok(text_or_null(world(ctx).read(|d| {
-                        d.element(node).and_then(|e| e.name().prefix.as_ref()).map(|p| p.as_str().to_owned())
-                    })))
+                    let (node, world) = (this_node(ctx, this)?, world(ctx));
+                    let prefix = |d: &Document| Some(world.words.get(d.element(node)?.name().prefix.as_ref()?).into());
+                    Ok(world.read(prefix).unwrap_or(Value::Null))
                 })
                 .getter("localName", |ctx, this, _| {
-                    let node = this_node(ctx, this)?;
-                    Ok(Value::from(world(ctx).read(|d| {
-                        d.element(node).map_or(String::new(), |e| e.local_name().as_str().to_owned())
-                    })))
+                    let (node, world) = (this_node(ctx, this)?, world(ctx));
+                    Ok(world.read(|d| world.words.get(d.element(node).map_or("", |e| e.local_name()))).into())
                 })
-                .getter("tagName", |ctx, this, _| {
-                    let node = this_node(ctx, this)?;
-                    Ok(Value::from(world(ctx).read(|d| d.node_name(node))))
-                })
+                .getter("tagName", node_name)
                 .getter("previousElementSibling", |ctx, this, _| relative(ctx, this, Document::previous_element_sibling))
                 .getter("nextElementSibling", |ctx, this, _| relative(ctx, this, Document::next_element_sibling))
                 .getter("assignedSlot", |ctx, this, _| relative(ctx, this, Document::assigned_slot))
@@ -582,7 +674,7 @@ fn define_element(ctx: &mut Context) {
                     "innerHTML",
                     |ctx, this, _| {
                         let node = this_node(ctx, this)?;
-                        Ok(Value::from(world(ctx).read(|d| faro_html::serialize(d, node))))
+                        Ok(writer(&world(ctx), node, |d, writer| writer.inner(d, node)))
                     },
                     set_inner_html,
                 )
@@ -590,7 +682,7 @@ fn define_element(ctx: &mut Context) {
                     "outerHTML",
                     |ctx, this, _| {
                         let node = this_node(ctx, this)?;
-                        Ok(Value::from(world(ctx).read(|d| faro_html::serialize_outer(d, node))))
+                        Ok(writer(&world(ctx), node, |d, writer| writer.outer(d, node)))
                     },
                     |ctx, this, args| {
                         let node = this_node(ctx, this)?;
@@ -598,7 +690,7 @@ fn define_element(ctx: &mut Context) {
                         let world = world(ctx);
                         let Some(parent) = world.read(|d| d.parent(node)) else { return Ok(Value::Undefined) };
                         let context = if world.read(|d| d.element(parent).is_some()) { parent } else { node };
-                        let fragment = parse_into(&world, context, &html);
+                        let fragment = parse_into(&world, context, &html, false);
                         let new = world.read(|d| d.children(fragment).collect::<Vec<_>>());
                         change(ctx, "'outerHTML' on 'Element'", |d| d.replace_child(parent, fragment, node))?;
                         upgrade_new(ctx, &new);
@@ -609,7 +701,8 @@ fn define_element(ctx: &mut Context) {
                 .method("setAttribute", 2, set_attribute)
                 .method("hasAttribute", 1, |ctx, this, args| {
                     let node = this_node(ctx, this)?;
-                    let name = args.arg(0).to_std_string(ctx)?;
+                    let name = args.arg(0).to_js_string(ctx)?;
+                    let name = as_text(&name);
                     Ok(world(ctx).read(|d| d.get_attribute(node, &name).is_some()).into())
                 })
                 .method("removeAttribute", 1, |ctx, this, args| {
@@ -674,16 +767,13 @@ fn define_element(ctx: &mut Context) {
                     settle(ctx);
                     Ok(Value::Undefined)
                 })
-                .method("matches", 1, matches)
-                .method("webkitMatchesSelector", 1, matches)
+                .method("matches", 1, |ctx, this, args| matches(ctx, this, args, "matches"))
+                .method("webkitMatchesSelector", 1, |ctx, this, args| matches(ctx, this, args, "webkitMatchesSelector"))
                 .method("closest", 1, |ctx, this, args| {
                     let node = this_node(ctx, this)?;
-                    let list = selectors(ctx, args, "'closest'")?;
+                    let list = selectors(ctx, node, args, "closest")?;
                     let world = world(ctx);
-                    let found = {
-                        let core = world.core.borrow();
-                        core.document.inclusive_ancestors(node).find(|n| core.matches(*n, &list, node))
-                    };
+                    let found = world.core.borrow().closest(node, &list);
                     Ok(world.object_or_null(ctx, found))
                 })
                 .method("getElementsByTagName", 1, by_tag)
@@ -709,12 +799,14 @@ fn define_element(ctx: &mut Context) {
                     let is_outside = matches!(place.to_ascii_lowercase().as_str(), "beforebegin" | "afterend");
                     let parent = world.read(|d| d.parent_element(node));
                     let context = if is_outside { parent.unwrap_or(node) } else { node };
-                    let fragment = parse_into(&world, context, &html);
+                    let fragment = parse_into(&world, context, &html, false);
                     let new = world.read(|d| d.children(fragment).collect::<Vec<_>>());
                     insert_adjacent(ctx, this, &place, fragment, "'insertAdjacentHTML' on 'Element'")?;
                     upgrade_new(ctx, &new);
                     Ok(Value::Undefined)
                 })
+                .method("getHTML", 0, get_html)
+                .method("setHTMLUnsafe", 1, set_html_unsafe)
                 .method("attachShadow", 1, |ctx, this, args| {
                     let node = this_node(ctx, this)?;
                     let what = "'attachShadow' on 'Element'";
@@ -751,10 +843,10 @@ fn define_element(ctx: &mut Context) {
     publish(ctx, "SVGElement", |class| class.extends(&element), None);
 }
 
-fn matches(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
+fn matches(ctx: &mut Context, this: &Value, args: &[Value], method: &str) -> JsResult {
     let node = this_node(ctx, this)?;
-    let list = selectors(ctx, args, "'matches'")?;
-    Ok(world(ctx).core.borrow().matches(node, &list, node).into())
+    let list = selectors(ctx, node, args, method)?;
+    Ok(world(ctx).core.borrow().matches(node, &list).into())
 }
 
 fn insert_adjacent(ctx: &mut Context, this: &Value, place: &str, new: NodeId, what: &str) -> JsResult<bool> {
@@ -778,15 +870,54 @@ fn insert_adjacent(ctx: &mut Context, this: &Value, place: &str, new: NodeId, wh
     Ok(true)
 }
 
-/// Analiza HTML como si estuviera dentro de un elemento. Devuelve un fragmento.
-pub(super) fn parse_into(world: &World, context: NodeId, html: &str) -> NodeId {
-    let options = HtmlOptions { scripting: true, ..HtmlOptions::default() };
+/// Analiza HTML como si estuviera dentro de un elemento. Devuelve un fragmento. Las sombras que haya escritas solo valen si se pide.
+pub(super) fn parse_into(world: &World, context: NodeId, html: &str, with_shadows: bool) -> NodeId {
+    let options = HtmlOptions { scripting: true, declarative_shadow_roots: with_shadows, ..HtmlOptions::default() };
     world.write(|d| faro_html::parse_fragment(d, context, html, options))
 }
 
-pub(super) fn set_inner_html(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
+/// Escribe lo que hay en un nodo. En la página, lo que lleva un `<noscript>` es texto, y va tal cual.
+pub(super) fn writer(world: &World, node: NodeId, write: impl FnOnce(&Document, Serializer) -> String) -> Value {
+    world.read(|d| {
+        let scripting = world.place.is_scripting && d.owner_document(node) == Some(d.root());
+        write(d, Serializer { scripting, ..Serializer::default() }).into()
+    })
+}
+
+/// `getHTML({ serializableShadowRoots, shadowRoots })`.
+pub(super) fn get_html(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let node = this_node(ctx, this)?;
+    let (mut serializable_shadow_roots, mut shadow_roots) = (false, Vec::new());
+    if let Some(options) = args.arg(0).as_object().cloned() {
+        serializable_shadow_roots = options.get(ctx, "serializableShadowRoots")?.to_boolean();
+        let list = options.get(ctx, "shadowRoots")?;
+        if !matches!(list, Value::Undefined) {
+            ctx.iterate(&list, |ctx, root| {
+                shadow_roots.extend(as_node(ctx, &root));
+                Ok(())
+            })?;
+        }
+    }
+    let how = |writer| Serializer { serializable_shadow_roots, shadow_roots, ..writer };
+    Ok(writer(&world(ctx), node, |d, writer| how(writer).inner(d, node)))
+}
+
+pub(super) fn set_inner_html(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     let html = if matches!(args.arg(0), Value::Null) { String::new() } else { args.arg(0).to_std_string(ctx)? };
+    set_html(ctx, this, &html, false)
+}
+
+/// Lo mismo, y las sombras que haya escritas en el HTML también valen.
+pub(super) fn set_html_unsafe(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
+    let node = this_node(ctx, this)?;
+    let is_shadow = world(ctx).read(|d| d.host(node).is_some());
+    require(ctx, args, 1, if is_shadow { "'setHTMLUnsafe' on 'ShadowRoot'" } else { "'setHTMLUnsafe' on 'Element'" })?;
+    let html = args.arg(0).to_std_string(ctx)?;
+    set_html(ctx, this, &html, true)
+}
+
+fn set_html(ctx: &mut Context, this: &Value, html: &str, with_shadows: bool) -> JsResult {
+    let node = this_node(ctx, this)?;
     let world = world(ctx);
     // El de una raíz de sombra se lee como si fuera el de su anfitrión, y el de una plantilla va a su contenido.
     let (context, into) = world.read(|d| match d.kind(node) {
@@ -794,7 +925,7 @@ pub(super) fn set_inner_html(ctx: &mut Context, this: &Value, args: &[Value]) ->
         Some(NodeKind::Element(e)) => (node, e.template_contents().unwrap_or(node)),
         _ => (node, node),
     });
-    let fragment = parse_into(&world, context, &html);
+    let fragment = parse_into(&world, context, html, with_shadows);
     let new = world.read(|d| d.children(fragment).collect::<Vec<_>>());
     change(ctx, "'innerHTML' on 'Element'", |d| d.replace_children(into, Some(fragment)))?;
     upgrade_new(ctx, &new);

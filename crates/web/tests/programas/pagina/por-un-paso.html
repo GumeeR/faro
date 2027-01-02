@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lo que cabe, o no, por un paso de 1/64 de píxel</title>
+<script src="../registro.js"></script>
+<style>
+body { margin: 0; font: 16px/20px sans-serif }
+.c { width: 600px; position: relative; overflow: hidden }
+.f { float: right; height: 90px }
+.l { float: left }
+p { margin: 0 }
+</style>
+<body>
+<script>
+// A cada sitio le faltan o le sobran unos pasos para lo que tiene que entrar. Dentro de una línea Chromium perdona uno; fuera, ninguno.
+const PASO = 1 / 64, PASOS = [-3, -2, -1, 0, 1, 2];
+const TEXTOS = ['número ancho color y separación varía según cada faro', 'iiii llll iiii llll tttt ffff', 'WWW MMM WWW'];
+const mide = (t) => { const e = document.createElement('span'); e.style.cssText = 'white-space: nowrap; position: absolute'; e.textContent = t; document.body.append(e); const w = e.getBoundingClientRect().width; e.remove(); return w; };
+const con = (html, que, css = '') => { const d = document.createElement('div'); d.className = 'c'; d.style.cssText = css; d.innerHTML = html; document.body.append(d); const r = que(d, d.getBoundingClientRect().y); d.remove(); return r; };
+// A qué altura empieza cada línea de un párrafo, y a cuál una caja.
+const lineas = (d, y) => { const r = document.createRange(); r.selectNodeContents(d.querySelector('p')); return [...new Set([...r.getClientRects()].map((q) => Math.floor((q.y - y) / 10) * 10))].join(','); };
+const alto = (d, y) => Math.round(d.querySelector('.b').getBoundingClientRect().y - y);
+const CASOS = {
+  'texto junto a un flotante': (t, w, k) => con(`<div class="f" style="width: ${600 - w - k}px"></div><p>${t} ${t}</p>`, lineas),
+  'la segunda línea': (t, w, k) => con(`<div class="f" style="width: ${600 - w - k}px"></div><p>x<br>${t} ${t}</p>`, lineas),
+  'una sola palabra': (t, w, k) => { const s = t.replaceAll(' ', ''); return con(`<div class="f" style="width: ${600 - mide(s) - k}px"></div><p>${s}</p>`, lineas); },
+  'sin poder partirse': (t, w, k) => con(`<div class="f" style="width: ${600 - w - k}px"></div><p style="white-space: nowrap">${t}</p>`, lineas),
+  'equilibrado': (t, w, k) => con(`<div class="f" style="width: ${600 - w - k}px"></div><p style="text-wrap: balance">${t} ${t}</p>`, lineas),
+  'un flotante detrás del texto': (t, w, k) => con(`<p>${t}<span class="f b" style="height: 10px; width: ${600 - w - k}px"></span></p>`, alto),
+  'y a la izquierda': (t, w, k) => con(`<p>${t}<span class="f l b" style="height: 10px; width: ${600 - w - k}px"></span></p>`, alto),
+  'un bloque que no se mezcla con flotantes': (t, w, k) => con(`<div class="f" style="width: ${600 - w - k}px"></div><div class="b" style="overflow: hidden; width: ${w}px; height: 20px"></div>`, alto),
+  'dos flotantes': (t, w, k) => con(`<div class="f" style="width: ${600 - w - k}px"></div><div class="f l b" style="width: ${w}px; height: 20px"></div>`, alto),
+  'en una caja flexible': (t, w, k) => con(`<div style="flex: none; height: 9px; width: ${600 - w - k}px"></div><div class="b" style="flex: none; width: ${w}px; height: 20px"></div>`, alto, 'display: flex; flex-wrap: wrap'),
+};
+for (const [nombre, caso] of Object.entries(CASOS)) prueba(nombre, () => {
+  for (const t of TEXTOS) { const w = mide(t); log(PASOS.map((k) => caso(t, w, k * PASO)).join(' | ')); }
+});
+</script>

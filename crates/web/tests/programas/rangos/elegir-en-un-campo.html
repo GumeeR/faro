@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8>
+<!-- Lo elegido en un campo también es la selección de la página: por fuera, el sitio del campo; su texto, el que se ve en él. -->
+<script src="../registro.js"></script>
+<body><p id=p>hola mundo</p><div id=z>x<textarea id=t>uno dos</textarea><input id=i value="tres cuatro"><input id=c type=checkbox></div><div id=h></div><div id=ed contenteditable>edita <input id=de value=dentro></div><select id=s><option>a</select>
+<script>
+const q = (n) => (n === null ? 'null' : n === document ? 'doc' : n === window ? 'win' : n.nodeType === 3 ? '#' + n.data : n.nodeName + (n.id ? '.' + n.id : '')), t0 = (ms = 40) => new Promise((ok) => setTimeout(ok, ms));
+let E = []; for (const n of ['selectionchange', 'select', 'selectstart']) addEventListener(n, (e) => E.push(n + '@' + q(e.target) + (e.bubbles ? '+' : '') + (e.cancelable ? '!' : '')), true);
+const ver = async (n, f) => { E = []; try { f(); } catch (e) { E.push(e.name); } const s = getSelection(), antes = [s.type, q(s.anchorNode), s.anchorOffset, JSON.stringify(s.toString())].join(' '); const dura = E.join(','); E = []; await t0(); log(n + ': ' + antes + ' | ' + dura + ' | ' + E.sort().join(',')); };
+prueba('avisos', async () => {
+  await t0(200); const sh = h.attachShadow({ mode: 'open' }); sh.innerHTML = '<b>s</b><input id=si value="en sombra">'; const si = sh.getElementById('si');
+  await ver('párrafo', () => getSelection().selectAllChildren(p));
+  await ver('foco', () => t.focus()); await ver('foco otra vez', () => t.focus()); await ver('rango', () => t.setSelectionRange(1, 5)); await ver('el mismo rango', () => t.setSelectionRange(1, 5)); await ver('inicio', () => { t.selectionStart = 2; }); await ver('select', () => t.select()); await ver('select otra vez', () => t.select());
+  await ver('valor', () => { t.value = 'otra cosa'; }); await ver('valor igual', () => { t.value = 'otra cosa'; }); await ver('setRangeText', () => t.setRangeText('XX', 0, 4, 'select')); await ver('blur', () => t.blur());
+  await ver('rango sin foco', () => t.setSelectionRange(0, 2)); await ver('inicio sin foco', () => { i.selectionStart = 2; }); await ver('select sin foco', () => i.select()); await ver('foco en la casilla', () => c.focus()); await ver('foco en la lista', () => s.focus());
+  await ver('sombra', () => si.focus()); await ver('sombra rango', () => si.setSelectionRange(3, 9)); log('en la sombra: ' + [sh.getSelection?.()?.type, q(sh.getSelection?.()?.anchorNode ?? null), sh.getSelection?.()?.anchorOffset, sh.getSelection?.()?.toString()].join(' '));
+  await ver('editor', () => ed.focus()); await ver('campo en el editor', () => de.focus()); await ver('rango en el campo del editor', () => de.setSelectionRange(1, 3)); await ver('vuelve al editor', () => ed.focus());
+  await ver('al párrafo con el foco en i', () => { i.focus(); getSelection().collapse(p.firstChild, 2); }); await ver('rango con el foco en i', () => i.setSelectionRange(1, 3)); await ver('se oculta', () => { i.hidden = true; }); await t0(100); await ver('tras ocultarlo', () => {});
+});
+const est = (n) => { const s = getSelection(); let r; try { const g = s.getRangeAt(0); r = q(g.startContainer) + g.startOffset + '-' + q(g.endContainer) + g.endOffset; } catch (e) { r = e.name; } log(n + ':', s.rangeCount, s.type, s.isCollapsed, s.direction, q(s.anchorNode), s.anchorOffset, q(s.focusNode), s.focusOffset, r, JSON.stringify(s.toString()), q(document.activeElement)); };
+const pon = (html) => { z.innerHTML = html; return z.firstChild; };
+prueba('qué dice la selección', () => {
+  const t = pon('<textarea id=t2>uno dos</textarea><input id=i2 value="tres cuatro"><input id=c2 type=password value=clave><input id=n2 type=number value=123><input id=k2 type=checkbox><button id=b2>b</button>'), [, i, c, n, k, b] = z.children;
+  getSelection().removeAllRanges(); est('nada'); getSelection().selectAllChildren(p); est('párrafo'); t.focus(); est('enfocar'); t.setSelectionRange(1, 5); est('elegir'); t.setSelectionRange(3, 3); est('cursor'); i.focus(); est('otro campo'); i.select(); est('entero'); i.blur(); est('sin el foco');
+  getSelection().selectAllChildren(p); est('párrafo otra vez'); i.setSelectionRange(1, 3); est('elegir sin el foco'); c.focus(); c.select(); est('clave'); n.focus(); n.select(); est('número'); k.focus(); est('casilla'); b.focus(); est('botón'); t.focus(); t.select(); getSelection().removeAllRanges(); est('quitada'); t.select(); getSelection().collapse(p.firstChild, 2); est('al párrafo');
+});
+prueba('el campo se mueve, se quita o cambia', async () => {
+  const e = pon('<input value="abc def">'); e.focus(); e.setSelectionRange(1, 3); est('antes'); z.prepend(document.createElement('hr')); est('algo delante'); z.prepend(e); est('se mueve'); e.focus(); est('vuelve el foco'); e.type = 'checkbox'; est('a casilla'); e.type = 'text'; est('a texto'); log(e.selectionStart, e.selectionEnd);
+  e.select(); getSelection().extend(p, 1); est('extender'); e.select(); log(getSelection().containsNode(e), getSelection().containsNode(z, true)); getSelection().deleteFromDocument(); log(e.value); getSelection().collapseToStart(); est('al principio'); e.remove();
+});
+prueba('lo que se ve', () => { const e = pon('<textarea>\n\nuno\n\ndos\n</textarea>'); e.focus(); e.select(); est('líneas'); e.setSelectionRange(1, 6); est('unas'); const i = pon('<input placeholder=pista style="text-transform: uppercase">'); i.focus(); i.select(); est('pista'); i.value = 'a  b'; i.select(); est('mayúsculas'); i.style.display = 'none'; est('escondido'); });
+</script>

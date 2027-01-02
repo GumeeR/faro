@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Atributos que son estilo, con valores raros</title>
+<script src="../registro.js"></script>
+<body>
+<script>
+// Chromium reconoce unas pocas palabras tal cual y lo demás se lo da al lector de CSS: por eso valen también con espacios o con cualquier valor de CSS.
+const ALIGN = ['left', 'right', 'center', 'middle', 'justify', 'top', 'bottom', 'baseline', 'absmiddle', 'abscenter', 'absbottom', 'texttop', 'CENTER', ' center', 'center ', 'middle ', 'right\n', 'start', 'end', '-webkit-center', 'match-parent', 'inherit', 'char', 'none', 'center;', 'center !important', 'left right', ''];
+const VALIGN = ['top', 'middle', 'bottom', 'baseline', 'TOP', 'top ', ' middle', 'bottom\n', 'center', 'super', 'sub', 'text-top', '10px', '50%', '10', 'inherit', 'top;', 'top !important', ''];
+const CLEAR = ['left', 'right', 'all', 'both', 'none', 'ALL', 'all ', ' left', 'inline-start', 'inherit', 'x', ''];
+const caja = document.createElement('div'); caja.style.cssText = 'position: relative; width: 400px; text-align: right; vertical-align: sub'; document.body.append(caja);
+const mira = (html, sel, attr, valores, props) => { for (const v of valores) {
+  caja.innerHTML = html; const e = caja.querySelector(sel); e.setAttribute(attr, v); const c = getComputedStyle(e);
+  log(JSON.stringify(v), props.map((p) => c[p]).join(' | ')); } };
+const tabla = '<table><caption>t</caption><colgroup><col></colgroup><thead><tr><th>h</th></tr></thead><tbody><tr><td>d</td></tr></tbody></table>';
+for (const s of ['td', 'th', 'tr', 'tbody', 'thead', 'col', 'colgroup']) prueba(`${s} valign`, () => mira(tabla, s, 'valign', VALIGN, ['verticalAlign']));
+for (const s of ['td', 'th', 'tr', 'tbody', 'col']) prueba(`${s} align`, () => mira(tabla, s, 'align', ALIGN, ['textAlign']));
+prueba('table align', () => mira(tabla, 'table', 'align', ALIGN, ['float', 'marginLeft', 'marginRight', 'textAlign']));
+prueba('caption align', () => mira(tabla, 'caption', 'align', ALIGN, ['captionSide', 'textAlign']));
+for (const s of ['p', 'div', 'h1', 'center']) prueba(`${s} align`, () => mira(`<${s}>x</${s}>`, s, 'align', ALIGN, ['textAlign']));
+// En los demás vale igual que en un título.
+const OTROS = 'span section article form ul ol li dl dd a b font label button fieldset blockquote pre address figure figcaption details summary marquee select textarea video audio canvas nav main header unknown x-propio tfoot'.split(' ');
+prueba('align en los demás', () => { for (const s of OTROS) { const r = []; for (const v of ['left', 'center', 'middle', 'end', 'center ', 'x']) {
+  const e = document.createElement(s); e.setAttribute('align', v); caja.replaceChildren(e); const c = getComputedStyle(e); r.push([c.textAlign, c.float, c.verticalAlign].join(' ')); } log(s, r.join(' | ')); } });
+prueba('align en body y en html', () => { for (const e of [document.body, document.documentElement]) { e.setAttribute('align', 'center'); log(e.localName, getComputedStyle(e).textAlign); e.removeAttribute('align'); } });
+prueba('align en SVG', () => { caja.innerHTML = '<svg><text align="center">x</text></svg>'; log(getComputedStyle(caja.querySelector('text')).textAlign); });
+prueba('hr align', () => mira('<hr width="100">', 'hr', 'align', ALIGN, ['marginLeft', 'marginRight', 'textAlign']));
+prueba('legend align', () => mira('<fieldset><legend>x</legend></fieldset>', 'legend', 'align', ALIGN, ['textAlign', 'marginLeft', 'marginRight']));
+for (const s of ['img', 'iframe', 'object', 'embed', 'input type=image', 'input']) prueba(`${s} align`, () => mira(`<${s} width="20" height="20">`, s.split(' ')[0], 'align', ALIGN, ['float', 'verticalAlign']));
+prueba('br clear', () => mira('a<br>b', 'br', 'clear', CLEAR, ['clear']));
+</script>

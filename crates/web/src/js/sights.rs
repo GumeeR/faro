@@ -114,20 +114,23 @@ impl Root {
 
 /// El hueco de la raíz, en la ventana de su documento, y si se puede contar cuál es. Sin raíz es la ventana de la pestaña, que solo conocen los de su mismo
 /// origen.
-fn port_of(ctx: &mut Context, root: &Value) -> (Rect, bool) {
+fn port_of(ctx: &mut Context, root: &Value) -> (Rect, Option<f64>) {
     let find = |ctx: &mut Context| {
         let world = world(ctx);
         let tree = world.place.tree.clone();
         tree.fit(&world.place.frame);
         match Root::of(ctx, &world, root) {
-            Some(Root::Element(root)) => (world.core.borrow_mut().sight_port(root), true),
-            Some(Root::Window) | None => (world.core.borrow().window(), true),
+            Some(Root::Element(root)) => {
+                let mut core = world.core.borrow_mut();
+                (core.sight_port(root), Some(core.css_zoom(root).into()))
+            }
+            Some(Root::Window) | None => (world.core.borrow().window(), Some(1.0)),
             Some(Root::Tab) => {
                 let top = tree.top().living.borrow().clone();
                 let known = |top: Rc<crate::frames::Living>| {
-                    (top.world.core.borrow().window(), top.world.place.origin == world.place.origin)
+                    (top.world.core.borrow().window(), (top.world.place.origin == world.place.origin).then_some(1.0))
                 };
-                top.map_or((Rect::default(), false), known)
+                top.map_or((Rect::default(), None), known)
             }
         }
     };
@@ -285,13 +288,13 @@ pub(super) const SIGHTS: &[(&str, NativeFn)] = &[
         // (lo que mira, raíz): `null` si no ha cambiado nada. Si no, el hueco de la raíz, o `null` si no se puede saber, y por cada cosa que ha cambiado: el
         // elemento, dónde está o `null` si no está en la raíz, lo que se ve o `null`, qué parte es, y cuántos umbrales pasa, más uno.
         let (Some(sights), root) = (sights_arg(args), args.arg(1)) else { return Ok(Value::Null) };
-        let (port, is_known) = port_of(ctx, root);
+        let (port, zoom) = port_of(ctx, root);
         let [x, y, width, height] = [port.x, port.y, port.width, port.height].map(f64::from);
-        let side = |i: usize| match sights.margin[i] {
+        let side = |i: usize| match (zoom, sights.margin[i]) {
             // De una ventana de otro origen no se cuenta nada, ni cuánto se ha agrandado.
-            _ if !is_known => 0.0,
-            (share, true) => share / 100.0 * if i % 2 == 1 { width } else { height },
-            (length, false) => length,
+            (None, _) => 0.0,
+            (_, (share, true)) => share / 100.0 * if i % 2 == 1 { width } else { height },
+            (Some(zoom), (length, false)) => length * zoom,
         };
         let [top, right, bottom, left] = [0, 1, 2, 3].map(side);
         let edge = [x - left, y - top, width + left + right, height + top + bottom];
@@ -301,7 +304,7 @@ pub(super) const SIGHTS: &[(&str, NativeFn)] = &[
             return Ok(Value::Null);
         }
         let mut out = Vec::with_capacity(1 + news.len() * 5);
-        out.push(if is_known { numbers(ctx, edge) } else { Value::Null });
+        out.push(if zoom.is_some() { numbers(ctx, edge) } else { Value::Null });
         for News { target, own, sight, ratio, level } in news {
             let sides = |r: &Rect| [r.x, r.y, r.width, r.height].map(f64::from);
             let place = if sight == Sight::Outside { Value::Null } else { numbers(ctx, sides(&own)) };

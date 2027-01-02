@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><script src="../registro.js"></script>
+<style>body { margin: 8px; font: 16px/20px Arial } .caja { width: 100px; height: 60px; overflow: auto } .dentro { width: 300px; height: 400px }</style>
+<body><div class=caja id=c><div class=dentro><p id=p style="margin:150px 0 0">hola <b id=b>que</b> tal</p></div></div><div class=caja id=d style="overflow-anchor:none"><div class=dentro><p style="margin:150px 0 0">hola</p></div></div><div style="height:3000px" id=alto><p style="margin:900px 0 0">mucho</p></div>
+<script>
+const di = (n, ...v) => log(n, ...v);
+// Lo que se mira no se mueve al cambiar el `zoom`, ni se corrige dos veces; y lo desplazado queda en puntos enteros de la pantalla.
+prueba('lo desplazado, al cambiar el zoom', () => {
+  c.scrollTop = d.scrollTop = 140; di('1', c.scrollTop, d.scrollTop); c.style.zoom = d.style.zoom = 2; di('2', c.scrollTop, d.scrollTop); c.style.zoom = d.style.zoom = ''; di('3', c.scrollTop, d.scrollTop); document.body.style.zoom = 2; di('4', c.scrollTop, d.scrollTop); document.body.style.zoom = ''; di('5', c.scrollTop, d.scrollTop); c.firstChild.style.zoom = d.firstChild.style.zoom = 2; di('6', c.scrollTop, d.scrollTop); c.firstChild.style.zoom = d.firstChild.style.zoom = ''; di('7', c.scrollTop, d.scrollTop);
+  p.style.zoom = 2; di('8', c.scrollTop); p.style.zoom = ''; di('9', c.scrollTop);
+  scrollTo(0, 1000); di('p1', scrollY); document.body.style.zoom = 2; di('p2', scrollY); document.body.style.zoom = ''; di('p3', scrollY); alto.style.zoom = 2; di('p4', scrollY); alto.style.zoom = ''; di('p5', scrollY); document.documentElement.style.zoom = 2; di('p6', scrollY, document.documentElement.scrollTop); document.documentElement.style.zoom = ''; di('p7', scrollY); scrollTo(0, 500.4); di('p8', scrollY); c.scrollTop = 99.5; di('s1', c.scrollTop); c.scrollTop = 99.49; di('s2', c.scrollTop); c.scrollLeft = -5; di('s3', c.scrollLeft); c.scrollBy(0.6, 0.2); di('s4', c.scrollLeft, c.scrollTop); c.scrollTo({ top: 50.7 }); di('s5', c.scrollTop);
+});
+</script>

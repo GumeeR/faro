@@ -69,8 +69,8 @@ pub use log::{Mutation, Recording};
 pub use name::Name;
 pub use namespace::{Namespace, QualName};
 pub use node::{
-    Attr, Doctype, DocumentInfo, DocumentKind, Element, Node, NodeId, NodeKind, ProcessingInstruction, QuirksMode,
-    ShadowInit, ShadowRoot,
+    Attr, Doctype, DocumentInfo, DocumentKind, Element, Meaning, Node, NodeId, NodeKind, ProcessingInstruction,
+    QuirksMode, ShadowInit, ShadowRoot,
 };
 pub use node_map::NodeMap;
 pub use traverse::{Children, Descendants, Position};

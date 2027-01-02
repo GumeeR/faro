@@ -1,0 +1,71 @@
+— cambiar una hoja por cada camino
+al empezar rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+insertRule rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 9px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 9px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 9px
+deleteRule rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+style rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 7px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 7px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+selectorText rgb(0, 0, 0) rgb(4, 4, 4) rgb(3, 3, 3) 7px | rgb(0, 0, 0) rgb(4, 4, 4) rgb(3, 3, 3) 7px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+disabled rgb(0, 0, 0) rgb(1, 1, 1) rgb(3, 3, 3) 7px | rgb(0, 0, 0) rgb(1, 1, 1) rgb(3, 3, 3) 7px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+otra vez rgb(0, 0, 0) rgb(4, 4, 4) rgb(3, 3, 3) 7px | rgb(0, 0, 0) rgb(4, 4, 4) rgb(3, 3, 3) 7px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+media rgb(0, 0, 0) rgb(1, 1, 1) rgb(3, 3, 3) 7px | rgb(0, 0, 0) rgb(1, 1, 1) rgb(3, 3, 3) 7px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+sin media rgb(0, 0, 0) rgb(4, 4, 4) rgb(3, 3, 3) 7px | rgb(0, 0, 0) rgb(4, 4, 4) rgb(3, 3, 3) 7px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+replaceSync a lo de antes rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+replaceSync a otra cosa rgb(0, 0, 0) rgb(4, 4, 4) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(4, 4, 4) rgb(0, 0, 0) 0px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+vacía rgb(0, 0, 0) rgb(4, 4, 4) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(4, 4, 4) rgb(0, 0, 0) 0px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+— una la deja y la otra no, y en otro orden
+al empezar rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+al revés rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+solo una rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+ninguna rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+cambia la que ya no usa rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+vuelve, y la última cuenta rgb(2, 2, 2) rgb(9, 9, 9) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px
+pop rgb(2, 2, 2) rgb(9, 9, 9) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(9, 9, 9) rgb(3, 3, 3) 1px
+con índice rgb(2, 2, 2) rgb(9, 9, 9) rgb(3, 3, 3) 1px | rgb(0, 0, 0) rgb(4, 4, 4) rgb(0, 0, 0) 0px
+— anfitriones distintos con lo mismo dentro
+al empezar rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(5, 5, 5) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px 3px 0px 0px
+se cambian la clase rgb(5, 5, 5) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px 3px 0px 0px
+atributo rgb(5, 5, 5) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 4px 3px 0px 0px
+lo de la ranura rgb(5, 5, 5) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(6, 6, 6) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 4px 3px 0px 0px
+alrededor rgb(5, 5, 5) rgb(4, 4, 4) rgb(3, 3, 3) 5px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(6, 6, 6) 5px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 5px 3px 0px 0px
+y se quita rgb(5, 5, 5) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(6, 6, 6) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 4px 3px 0px 0px
+cambia de puesto rgb(5, 5, 5) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(6, 6, 6) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 4px 0px 3px 0px
+style rgb(5, 5, 5) rgb(4, 4, 4) rgb(3, 3, 3) 1px | rgb(200, 0, 0) rgb(4, 4, 4) rgb(6, 6, 6) 1px | rgb(2, 2, 2) rgb(4, 4, 4) rgb(3, 3, 3) 4px 0px 3px 0px
+— cada una con su <style> igual
+al empezar rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+false false 3
+cambia una regla de una rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+p { color: rgb(50, 0, 0); padding-left: 1px; } p { color: rgb(1, 1, 1); padding-left: 1px; }
+insertRule en otra rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+3 4 3
+una más rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+disabled rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px
+sigue apagada rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px
+encendida rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+el mismo texto otra vez rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+media rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+otro media rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px
+más texto rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(2, 2, 2) rgb(60, 0, 0) rgb(3, 3, 3) 1px
+otro tipo rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px
+y vuelve rgb(2, 2, 2) rgb(50, 0, 0) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(2, 2, 2) rgb(60, 0, 0) rgb(3, 3, 3) 1px
+se muda delante rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(2, 2, 2) rgb(60, 0, 0) rgb(3, 3, 3) 1px
+detrás rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 1px | rgb(2, 2, 2) rgb(60, 0, 0) rgb(3, 3, 3) 1px
+se va rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 0px | rgb(2, 2, 2) rgb(1, 1, 1) rgb(3, 3, 3) 30px | rgb(2, 2, 2) rgb(60, 0, 0) rgb(3, 3, 3) 1px
+null 1 0
+— <style> y adoptadas
+mandan las adoptadas rgb(0, 0, 0) rgb(70, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(71, 0, 0) rgb(0, 0, 0) 0px
+aunque entre otra rgb(0, 0, 0) rgb(70, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(71, 0, 0) rgb(0, 0, 0) 0px
+sin ellas rgb(0, 0, 0) rgb(72, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(71, 0, 0) rgb(0, 0, 0) 0px
+— ámbitos sin raíz dicha
+al empezar 8px rgb(80, 0, 0) 0px rgb(0, 0, 0) | 8px rgb(80, 0, 0) 0px rgb(0, 0, 0) | 0px rgb(0, 0, 0) 8px rgb(80, 0, 0) 0px rgb(0, 0, 0)
+se muda a la otra 8px rgb(80, 0, 0) 0px rgb(0, 0, 0) | 0px rgb(0, 0, 0) 8px rgb(80, 0, 0) | 0px rgb(0, 0, 0) 8px rgb(80, 0, 0) 0px rgb(0, 0, 0)
+adoptada 8px rgb(80, 0, 0) 0px rgb(81, 0, 0) | 0px rgb(81, 0, 0) 8px rgb(80, 0, 0) | 0px rgb(81, 0, 0) 8px rgb(80, 0, 0) 0px rgb(81, 0, 0)
+3px 3px 3px
+— capas
+rgb(0, 0, 0) rgb(92, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(90, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(91, 0, 0) rgb(0, 0, 0) 0px
+rgb(0, 0, 0) rgb(92, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(90, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(91, 0, 0) rgb(0, 0, 0) 0px
+rgb(0, 0, 0) rgb(93, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(90, 0, 0) rgb(0, 0, 0) 0px | rgb(0, 0, 0) rgb(90, 0, 0) rgb(0, 0, 0) 0px
+— según lo ancho de la ventana
+400 rgb(1, 0, 0) 0px 0px | rgb(1, 0, 0) 0px 0px | rgb(1, 0, 0) 0px 6px
+280 rgb(2, 0, 0) 0px 0px | rgb(2, 0, 0) 0px 0px | rgb(2, 0, 0) 0px 6px
+220 rgb(2, 0, 0) 0px 0px | rgb(2, 0, 0) 0px 0px | rgb(2, 0, 0) 0px 0px
+150 rgb(2, 0, 0) 5px 0px | rgb(2, 0, 0) 0px 0px | rgb(2, 0, 0) 5px 0px
+400 rgb(1, 0, 0) 0px 0px | rgb(1, 0, 0) 0px 0px | rgb(1, 0, 0) 0px 6px

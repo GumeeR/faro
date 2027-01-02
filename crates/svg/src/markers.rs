@@ -12,6 +12,15 @@ use crate::drawing::{Group, Item};
 use crate::units::{Axis, length, percent_base};
 use crate::view::{Fit, view_box};
 
+/// Un marcador concreto: dónde va y en qué figura.
+pub(crate) struct Spot {
+    vertex: Vertex,
+    is_start: bool,
+    stroke_width: f32,
+    /// Los colores de la figura.
+    inks: Arc<Inks>,
+}
+
 /// Un sitio donde va un marcador.
 #[derive(Clone, Copy, PartialEq, Debug)]
 struct Vertex {
@@ -35,12 +44,11 @@ impl Builder<'_> {
         if !matches!(kind, "path" | "line" | "polyline" | "polygon") {
             return Vec::new();
         }
-        let of = |url: &NoneOr<Url>| match url {
-            NoneOr::Value(url) => url.local_fragment().map(str::to_owned),
+        let urls = [style.marker_start(), style.marker_mid(), style.marker_end()].map(|url| match url {
+            NoneOr::Value(url) => Some(url),
             NoneOr::None => None,
-        };
-        let names = [of(style.marker_start()), of(style.marker_mid()), of(style.marker_end())];
-        if names.iter().all(Option::is_none) {
+        });
+        if urls.iter().all(Option::is_none) {
             return Vec::new();
         }
         let vertices = vertices(path, ends);
@@ -58,24 +66,23 @@ impl Builder<'_> {
                 which.push(2);
             }
             for which in which {
-                let Some(marker) = self.target(names[which].as_deref()) else { continue };
-                let context = inks.clone();
-                let item = self.enter(marker, |b| b.marker(marker, *vertex, which == 0, width, scope, context));
-                out.extend(item.map(Item::Group));
+                let Some(url) = urls[which] else { continue };
+                let spot = Spot { vertex: *vertex, is_start: which == 0, stroke_width: width, inks: inks.clone() };
+                let lent = self.in_page(url, |page, b| page.page_marker(b, url, &spot, scope));
+                out.extend(lent.unwrap_or_else(|| self.marker(url, &spot, scope)).map(Item::Group));
             }
         }
         out
     }
 
-    fn marker(
-        &mut self,
-        node: NodeId,
-        vertex: Vertex,
-        is_start: bool,
-        stroke_width: f32,
-        scope: &Scope,
-        inks: Arc<Inks>,
-    ) -> Option<Group> {
+    /// El marcador de esa dirección, puesto en su sitio.
+    pub fn marker(&mut self, url: &Url, spot: &Spot, scope: &Scope) -> Option<Group> {
+        let node = self.target(url.local_fragment())?;
+        self.enter(node, |b| b.marker_element(node, spot, scope))
+    }
+
+    fn marker_element(&mut self, node: NodeId, spot: &Spot, scope: &Scope) -> Option<Group> {
+        let Spot { vertex, is_start, stroke_width, ref inks } = *spot;
         let element = self.document.element(node).filter(|e| e.is_svg(&Name::from("marker")))?;
         let style = self.source.style(node)?;
         let view = view_box(element.attr(&names::VIEW_BOX));
@@ -109,7 +116,7 @@ impl Builder<'_> {
             viewport: view.map_or(area.size(), |v| v.size()),
             copied_from: None,
             is_clip: false,
-            context: Some(inks),
+            context: Some(inks.clone()),
         };
         Some(Group { transform, window, items: self.children(node, &inner), ..Group::default() })
     }

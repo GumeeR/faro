@@ -108,7 +108,7 @@ impl Core {
 
     /// Da un paso al reloj de las animaciones. `now` va en milisegundos.
     pub fn step(&mut self, now: f64) -> Step {
-        if self.animations.is_empty() && !self.styles.is_dirty() && self.document.mutations().is_empty() {
+        if self.animations.is_empty() && !self.awaits_styles() && self.document.mutations().is_empty() {
             self.animations.now = self.animations.now.max(now);
             return Step::default();
         }
@@ -150,7 +150,7 @@ impl Core {
         let Some(id) = id else { return false };
         // Lo que se desplaza con la ventana se apunta en el documento.
         let node = if id == view.tree.root() { self.document.root() } else { node };
-        let (min, max) = view.tree[id].scroll_range();
+        let (min, max) = view.tree.scroll_range(id);
         let clamp = |v: f32, min: Lu, max: Lu| Lu::from_f32(v).max(min).min(max).to_f32();
         let to = Point::new(clamp(to.x, min.x, max.x), clamp(to.y, min.y, max.y));
         let from = self.scroll.get(node).to_f32();
@@ -210,7 +210,7 @@ impl Core {
         let mut moved = Vec::new();
         for ride in &mut rides {
             let by = ride.ramp.step(now, every);
-            if self.nudge(ride.node, by) {
+            if self.nudge(ride.node, by) == Some(true) {
                 moved.push(ride.node);
             }
         }

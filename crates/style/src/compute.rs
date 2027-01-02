@@ -10,7 +10,7 @@ use faro_css::properties::Change;
 use faro_css::values::{ContainerNames, ContainerType, Display};
 use faro_css::{
     AncestorFilter, ComputedStyle, Container, DeclarationBlock, Dependencies, Element, ElementState, Kin, Lineage,
-    PseudoElement, Relation, StyleRequest, Stylist, Tree,
+    PseudoElement, Relation, Sharing, StyleRequest, Stylist, Tree,
 };
 use faro_dom::{Document, NodeId, NodeKind, names};
 
@@ -91,7 +91,7 @@ impl Look {
 #[derive(Default)]
 pub(crate) struct Blocks {
     /// El atributo `style`.
-    pub inline: Option<DeclarationBlock>,
+    pub inline: Option<Arc<DeclarationBlock>>,
     /// Los que son estilo por su cuenta.
     hints: Option<DeclarationBlock>,
 }
@@ -105,8 +105,10 @@ pub(crate) struct Inherited {
     /// El del antepasado más cercano que genera una caja.
     container_box: Arc<ComputedStyle>,
     pub filter: AncestorFilter,
-    /// Lo mismo, para reconocer a los que se parecen. `None` si está en un árbol de sombra o en uno de sus huecos.
-    pub lineage: Option<Lineage>,
+    /// Lo mismo, para reconocer a los que se parecen. `None` si no se lleva la cuenta en su árbol.
+    lineage: Option<Lineage>,
+    /// En un árbol de sombra, lo que recibe lo que entra por sus huecos.
+    beyond: Option<Rc<Beyond>>,
     query: Option<Rc<Query>>,
 }
 
@@ -119,7 +121,15 @@ impl Inherited {
     /// Lo que recibe quien solo tiene un padre con ese estilo.
     pub fn nothing(style: Arc<ComputedStyle>) -> Inherited {
         let filter = AncestorFilter::EMPTY;
-        Inherited { plain: style.clone(), container_box: style.clone(), style, filter, lineage: None, query: None }
+        Inherited {
+            plain: style.clone(),
+            container_box: style.clone(),
+            style,
+            filter,
+            lineage: None,
+            beyond: None,
+            query: None,
+        }
     }
 
     /// Verdadero si a un hijo le da lo mismo que el padre se esté moviendo. `child` es su estilo tomando lo que se ve de él.
@@ -127,6 +137,12 @@ impl Inherited {
         Arc::ptr_eq(&self.style, &self.plain)
             || (self.style.inherits_the_same(&self.plain) && !child.dependencies().intersects(Dependencies::PARENT))
     }
+}
+
+/// Lo que un anfitrión da a sus hijos, que se enseñan dentro de su árbol de sombra pero no son de él.
+struct Beyond {
+    lineage: Option<Lineage>,
+    outer: Option<Rc<Beyond>>,
 }
 
 /// Contenedores de consultas, del más cercano al más lejano.
@@ -233,10 +249,20 @@ impl StyleTree {
         let container_box = if *style.display() == Display::Contents { &up.container_box } else { style };
         let element = ElementRef::new(pass.document, pass.host, node);
         let filter = element.as_ref().map_or(up.filter, |element| up.filter.with(element));
-        // Los que se enseñan dentro de un anfitrión son los de su árbol de sombra, y ahí se empieza de nuevo.
-        let lineage = up.lineage.filter(|_| pass.document.shadow_root(node).is_none());
-        let lineage =
-            lineage.zip(element.as_ref()).map(|(above, element)| self.sharing.below(above, element, &self.matcher));
+        let shared = up.lineage.zip(element.as_ref()).zip(self.sharing_around(pass, node));
+        let lineage = shared.map(|((above, element), sharing)| sharing.below(above, element, &self.matcher));
+        let (lineage, beyond) = if let Some(shadow) = pass.document.shadow_root(node) {
+            // Los que se enseñan dentro de un anfitrión son los de su árbol de sombra, y ahí se empieza de nuevo.
+            let top = self.scopes.sharing(shadow, &self.stylist).map(|_| Lineage::TOP);
+            (top, Some(Rc::new(Beyond { lineage, outer: up.beyond.clone() })))
+        } else if let Some(beyond) = &up.beyond
+            && pass.document.is_html(node, &names::SLOT)
+            && !pass.document.assigned_nodes(node).is_empty()
+        {
+            (beyond.lineage, beyond.outer.clone())
+        } else {
+            (lineage, up.beyond.clone())
+        };
         // Todos los elementos contestan a las consultas de estilo, pero casi ninguno tiene nombre ni medidas que consultar.
         let is_named = *style.container_name() != ContainerNames::none();
         let is_container = *style.container_type() != ContainerType::default() || is_named || up.query.is_none();
@@ -246,12 +272,21 @@ impl StyleTree {
             container_box: container_box.clone(),
             filter,
             lineage,
+            beyond,
             query: if is_container {
                 let size = pass.host.container_size(node);
                 Some(Rc::new(Query { style: style.clone(), size, outer: up.query.clone() }))
             } else {
                 up.query.clone()
             },
+        }
+    }
+
+    /// Lo que comparten los elementos del árbol de este.
+    fn sharing_around(&self, pass: &Pass<'_>, node: NodeId) -> Option<&Sharing> {
+        match pass.shadow_around(node) {
+            None => Some(&self.sharing),
+            Some(shadow) => self.scopes.sharing(shadow, &self.stylist),
         }
     }
 
@@ -262,7 +297,10 @@ impl StyleTree {
         // Una celda sin atributos también toma algunos de su tabla, como `cellpadding`.
         let is_cell = document.is_html(node, &names::TD) || document.is_html(node, &names::TH);
         let Some(element) = document.element(node).filter(|e| is_cell || !e.attrs().is_empty()) else { return };
-        let inline = element.attr(&names::STYLE).map(|text| DeclarationBlock::parse(text, &self.context));
+        // Un guion lo deja ya entendido, y con los números sin redondear.
+        let known = element.style().and_then(|known| known.clone().downcast().ok());
+        let read = || Some(Arc::new(DeclarationBlock::parse(element.attr(&names::STYLE)?, &self.context)));
+        let inline = known.or_else(read);
         let hints = hints::presentation(document, node, &self.context);
         self.blocks.insert(node, Blocks { inline, hints });
     }
@@ -447,10 +485,10 @@ impl StyleTree {
         request.root = pass.root.as_deref();
         request.body = pass.body.as_deref();
         request.filter = &up.filter;
-        request.inline = blocks.and_then(|b| b.inline.as_ref());
+        request.inline = blocks.and_then(|b| b.inline.as_deref());
         request.hints = blocks.and_then(|b| b.hints.as_ref());
         request.query_containers = &containers;
-        request.sharing = up.lineage.map(|lineage| (&self.sharing, lineage));
+        request.sharing = up.lineage.and_then(|lineage| Some((self.sharing_around(pass, node)?, lineage)));
         Some(ask(&self.stylist, &request))
     }
 
@@ -469,23 +507,23 @@ impl StyleTree {
         while let Some(host) = above {
             let outer = document.containing_shadow_root(host).unwrap_or(document.root());
             above = host_of(outer);
-            if let Some(rules) = self.scopes.get(&outer) {
+            if let Some(rules) = self.scopes.get(outer) {
                 out.push(Tree { rules, relation: Relation::Encloses, host: above.map(NodeId::index) });
             }
         }
         out.reverse();
-        if let Some(rules) = self.scopes.get(&scope) {
+        if let Some(rules) = self.scopes.get(scope) {
             out.push(Tree { rules, relation: Relation::Contains, host: host.map(NodeId::index) });
         }
         let shadow = document.shadow_root(node);
-        if let Some(rules) = shadow.and_then(|root| self.scopes.get(&root)) {
+        if let Some(rules) = shadow.and_then(|root| self.scopes.get(root)) {
             out.push(Tree { rules, relation: Relation::Hosted, host: Some(node.index()) });
         }
         // Un hijo del anfitrión puede pasar por varios huecos, uno dentro de otro.
         let mut slot = document.assigned_slot(node);
         while let Some(id) = slot {
             if let Some(root) = document.containing_shadow_root(id)
-                && let Some(rules) = self.scopes.get(&root)
+                && let Some(rules) = self.scopes.get(root)
             {
                 out.push(Tree { rules, relation: Relation::Slots, host: host_of(root).map(NodeId::index) });
             }

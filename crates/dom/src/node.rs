@@ -1,7 +1,9 @@
 //! Los nodos y lo que guarda cada clase.
 
+use std::any::Any;
 use std::fmt;
 use std::num::NonZeroU32;
+use std::sync::Arc;
 
 use crate::name::Name;
 use crate::names;
@@ -298,6 +300,9 @@ impl Attr {
     }
 }
 
+/// Lo que quiere decir un atributo, ya entendido por quien lo ha escrito. El documento no sabe qué es: solo lo guarda mientras el texto no cambie.
+pub type Meaning = Arc<dyn Any + Send + Sync>;
+
 /// Datos de un elemento.
 #[derive(Debug, Clone)]
 pub struct Element {
@@ -305,6 +310,7 @@ pub struct Element {
     pub(crate) attrs: Vec<Attr>,
     /// Trozos del valor de `class`. Partirlo aquí una vez evita hacerlo en cada comparación de cada selector.
     pub(crate) classes: Box<[(u32, u32)]>,
+    pub(crate) style: Option<Meaning>,
     pub(crate) contents: Option<NodeId>,
     pub(crate) shadow_root: Option<NodeId>,
     pub(crate) already_started: bool,
@@ -317,6 +323,7 @@ impl Element {
             name,
             attrs,
             classes: Box::default(),
+            style: None,
             contents: None,
             shadow_root: None,
             already_started: false,
@@ -385,6 +392,11 @@ impl Element {
     /// Si tiene esa clase, distinguiendo mayúsculas.
     pub fn has_class(&self, class: &str) -> bool {
         self.classes().any(|c| c == class)
+    }
+
+    /// Lo que quiere decir su atributo `style`, si lo puso [`Document::set_style`](crate::Document::set_style) y nadie lo ha cambiado después.
+    pub fn style(&self) -> Option<&Meaning> {
+        self.style.as_ref()
     }
 
     /// Contenido, si es una `<template>` de HTML.

@@ -9,7 +9,7 @@ use crate::log::Mutation;
 use crate::name::Name;
 use crate::names;
 use crate::namespace::{Namespace, QualName};
-use crate::node::{Attr, DocumentKind, Element, NodeId};
+use crate::node::{Attr, DocumentKind, Element, Meaning, NodeId};
 use crate::validate;
 
 /// Atributos. Hay dos juegos: `attr` y `set_attr` son para el código de Rust y buscan por nombre local; `get_attribute` y los demás
@@ -25,6 +25,15 @@ impl Document {
         let name = name.into();
         let at = self.position(id, |attr| attr.is_plain(&name));
         self.write(id, at, QualName::plain(name), value.into());
+    }
+
+    /// Pone el atributo `style` y guarda con él lo que quiere decir, para quien lo entienda. Hace falta porque su texto lleva los números redondeados,
+    /// igual que en Chromium, y leyéndolo saldrían otras medidas. Se olvida en cuanto cambia el texto, y las copias del elemento también lo llevan.
+    pub fn set_style(&mut self, id: NodeId, text: impl Into<String>, meaning: Meaning) {
+        self.set_attr(id, names::STYLE, text);
+        if let Some(element) = self.element_mut(id) {
+            element.style = Some(meaning);
+        }
     }
 
     /// Quita un atributo sin espacio de nombres y devuelve lo que valía.
@@ -147,6 +156,9 @@ impl Document {
         let old = change(&mut element.attrs);
         if is_plain && name.local == names::CLASS {
             element.split_classes();
+        } else if is_plain && name.local == names::STYLE {
+            // Volver a escribir lo que ya ponía no cambia nada.
+            element.style = element.style.take().filter(|_| old.as_deref() == element.attr(&names::STYLE));
         } else if is_plain && name.local == names::ASYNC && (old.is_some() || element.attr(&names::ASYNC).is_some()) {
             element.force_async = false;
         }

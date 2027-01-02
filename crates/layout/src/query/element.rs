@@ -6,6 +6,7 @@ use faro_dom::{Document, NodeId, names};
 
 use super::Until;
 use crate::scroll::ScrollOffsets;
+use crate::stacking::creates_stacking_context;
 use crate::tree::{BoxId, BoxKind, LayoutTree};
 
 impl LayoutTree {
@@ -20,17 +21,33 @@ impl LayoutTree {
         }
         let is_static = !self[id].is_positioned();
         let is_fixed = self[id].position() == PositionScheme::Fixed;
+        let zoom = self[id].style.effective_zoom();
         // Se sube por el documento y no por las cajas: un bloque que parte una caja en línea ya no está dentro de ella.
         std::iter::successors(document.flat_parent(node), |n| document.flat_parent(*n)).find(|owner| {
             let Some(b) = self.box_of(*owner).map(|b| &self[b]) else { return false };
             let is_table = [names::TABLE, names::TD, names::TH].iter().any(|name| document.is_html(*owner, name));
             let contains = if is_fixed { b.contains_fixed() } else { b.contains_absolute() };
-            contains || document.is_html(*owner, &names::BODY) || (is_static && is_table)
+            // Donde cambia `zoom` se para también.
+            contains
+                || document.is_html(*owner, &names::BODY)
+                || (is_static && is_table)
+                || b.style.effective_zoom() != zoom
         })
     }
 
-    /// `offsetLeft`, `offsetTop`, `offsetWidth` y `offsetHeight`. No cuentan las transformaciones ni los desplazamientos.
+    /// Cuánto agranda `zoom` a la caja de un elemento: 1 si no tiene.
+    pub fn zoom_of(&self, node: NodeId) -> f32 {
+        self.box_of(node).map_or(1.0, |id| self[id].style.effective_zoom())
+    }
+
+    /// `offsetLeft`, `offsetTop`, `offsetWidth` y `offsetHeight`, al tamaño natural del elemento. No cuentan las transformaciones ni los
+    /// desplazamientos.
     pub fn offset_rect(&self, document: &Document, node: NodeId, scroll: &ScrollOffsets) -> Rect<i32> {
+        natural(self.zoomed_offset_rect(document, node, scroll), self.zoom_of(node))
+    }
+
+    /// Lo mismo, con lo que agranda `zoom`: de aquí salen `x` e `y` de una imagen.
+    pub fn zoomed_offset_rect(&self, document: &Document, node: NodeId, scroll: &ScrollOffsets) -> Rect {
         let Some(own) =
             self.box_of(node).filter(|id| !matches!(self[*id].kind, BoxKind::LineBreak | BoxKind::WordBreak))
         else {
@@ -79,8 +96,7 @@ impl LayoutTree {
             };
             at = at - edge;
         }
-        let size = all.unwrap_or_default().size();
-        Rect::new(round(at.x), round(at.y), round(size.width), round(size.height))
+        Rect::from_parts(at, all.unwrap_or_default().size())
     }
 
     /// `clientLeft`, `clientTop`, `clientWidth` y `clientHeight`: la caja de relleno. En el elemento que hace de página, la ventana.
@@ -102,18 +118,21 @@ impl LayoutTree {
         }
         // La leyenda de un `<fieldset>` no cuenta como borde.
         let excess = b.legend_excess;
-        Rect::new(left.round(), (b.border.top - excess).round(), width.round(), (size.height + excess).round())
+        let all = Rect::new(left, b.border.top - excess, width, size.height + excess);
+        natural(all.to_f32(), b.style.effective_zoom())
     }
 
     /// `scrollWidth` y `scrollHeight`.
     pub fn scroll_size(&self, document: &Document, node: NodeId) -> Size<i32> {
         let Some(id) = self.box_of(node).filter(|id| !self[*id].is_fragmented()) else { return Size::default() };
-        let id = if is_page(document, node) { self.root() } else { id };
+        // El que hace de página da lo que se puede recorrer en la ventana, sin dividir.
+        let (id, zoom) =
+            if is_page(document, node) { (self.root(), 1.0) } else { (id, self[id].style.effective_zoom()) };
         let b = &self[id];
         if document.is_html(node, &names::SELECT) && !b.is_scroll_container() {
             // Lo elegido va en una caja que no deja salir nada.
             let own = b.padding_box();
-            return Size::new(own.width.round(), own.height.round());
+            return natural_size(own.size(), zoom);
         }
         let mut size = b.scrollable.size();
         size.height += self.stretch(id);
@@ -121,7 +140,31 @@ impl LayoutTree {
             // Tampoco aquí cuenta el relleno, y a lo alto un campo no se desplaza.
             size = Size::new(size.width - b.padding.horizontal(), b.padding_box().height);
         }
-        Size::new(size.width.round(), size.height.round())
+        natural_size(size, zoom)
+    }
+
+    /// Desde dónde cuentan en la ventana `offsetX` y `layerX` de un suceso sobre un elemento: el borde de relleno de su caja, y la esquina de la de
+    /// fuera de la primera, él o de las que lo contienen, que está colocada o tiene capa propia. `None` si no hay ninguna.
+    /// `own` es la esquina de lo que ocupa el elemento.
+    pub fn event_origins(
+        &self,
+        document: &Document,
+        node: NodeId,
+        own: Point,
+        scroll: &ScrollOffsets,
+    ) -> (Point, Option<Point>) {
+        let mut inner = own;
+        if let Some(id) = self.box_of(node).filter(|_| !is_page(document, node)) {
+            let b = &self[id];
+            inner.x += b.border.left.to_f32();
+            inner.y += (b.border.top - b.legend_excess).to_f32();
+        }
+        let layer = std::iter::successors(Some(node), |n| document.flat_parent(*n)).find(|owner| {
+            let has_layer =
+                |id| self[id].is_positioned() || !self[id].is_topmost() && creates_stacking_context(self, id);
+            self.box_of(*owner).is_some_and(has_layer)
+        });
+        (inner, layer.map(|owner| self.bounding_rect(owner, scroll).origin()))
     }
 
     /// La caja que se desplaza cuando a un elemento se le cambia `scrollTop`: la suya, o la ventana si es el que hace de página.
@@ -141,6 +184,16 @@ fn is_page(document: &Document, node: NodeId) -> bool {
     } else {
         document.document_element(root) == Some(node)
     }
+}
+
+/// Medidas que llevan puesto `zoom`, al tamaño natural de quien las pregunta y en píxeles enteros.
+fn natural(r: Rect, zoom: f32) -> Rect<i32> {
+    Rect::new(round(r.x / zoom), round(r.y / zoom), round(r.width / zoom), round(r.height / zoom))
+}
+
+fn natural_size(size: Size<Lu>, zoom: f32) -> Size<i32> {
+    let size = size.to_f32();
+    Size::new(round(size.width / zoom), round(size.height / zoom))
 }
 
 /// Como lo hace Chromium: la mitad, hacia arriba.

@@ -13,12 +13,13 @@ use std::sync::Arc;
 use faro_css::ComputedStyle;
 use faro_css::values::{
     AutoOr, Direction, Hyphens, LineBreak as CssLineBreak, OverflowWrap, TextOverflow, TextWrapMode, UnicodeBidi,
-    WhiteSpaceCollapse, WordBreak as CssWordBreak,
+    VerticalAlign, VerticalAlignKeyword, WhiteSpaceCollapse, WordBreak as CssWordBreak,
 };
 use faro_font::FontContext;
 use faro_unicode::{BaseDirection, LineBreak, LineBreakOptions, Strictness, WordBreak, bidi_levels, line_breaks};
 
 use super::shape::Shaped;
+use super::style_has_edge;
 use crate::fonts::TextStyle;
 use crate::tree::{BoxId, BoxKind, LayoutTree, Pseudo, Source};
 
@@ -357,13 +358,7 @@ impl Composed {
                 out.push(item);
             }
         }
-        for item in &mut out {
-            if matches!(item.kind, ItemKind::Text(_)) {
-                let rtl = item.level % 2 == 1;
-                item.kind =
-                    ItemKind::Text(Shaped::new(fonts, &styles[item.style].text, &text, item.range.clone(), rtl));
-            }
-        }
+        shape(fonts, &styles, &text, &mut out);
         let breaks = opportunities(&text, &out, &styles, &allowed);
         Composed { marks, allowed, is_field, text, items: out, styles, breaks, is_bidi, bases }
     }
@@ -519,6 +514,50 @@ impl<'a> Collector<'a> {
         }
         self.items[first..].iter_mut().for_each(|item| item.base = base);
     }
+}
+
+/// Compone las letras. Las de elementos seguidos van juntas si llevan la misma fuente y nada las separa (CSS Text 3 §7.3): el punto que sigue a un enlace
+/// se le acerca igual que a cualquier otra palabra.
+fn shape(fonts: &FontContext, styles: &[InlineStyle], text: &str, items: &mut [Item]) {
+    let is_text = |item: &Item| matches!(item.kind, ItemKind::Text(_));
+    let mut first = 0;
+    while let Some(next) = items[first..].iter().position(is_text) {
+        first += next;
+        let (style, level) = (&styles[items[first].style], items[first].level);
+        let mut last = first;
+        for (i, item) in items.iter().enumerate().skip(first + 1) {
+            let own = &styles[item.style];
+            match item.kind {
+                ItemKind::Text(_)
+                    if item.level == level
+                        && (item.style == items[first].style || own.text.shapes_like(&style.text)) =>
+                {
+                    last = i;
+                }
+                ItemKind::Open | ItemKind::Close if !parts(&own.computed, item) => {}
+                _ => break,
+            }
+        }
+        let rtl = level % 2 == 1;
+        let range = items[first].range.start..items[last].range.end;
+        let whole = Shaped::new(fonts, &style.text, text, range, rtl);
+        if last == first {
+            items[first].kind = ItemKind::Text(whole);
+        } else {
+            for item in items[first..=last].iter_mut().filter(|item| is_text(item)) {
+                let own = whole.slice(item.range.clone(), 0);
+                item.kind = ItemKind::Text(Shaped::from_runs(own, item.range.clone(), rtl));
+            }
+        }
+        first = last + 1;
+    }
+}
+
+/// El principio o el final de una caja en línea separa las letras de los dos lados: ocupa algo, cambia el sentido o no está en la línea base.
+fn parts(style: &ComputedStyle, item: &Item) -> bool {
+    !item.range.is_empty()
+        || *style.vertical_align() != VerticalAlign::Keyword(VerticalAlignKeyword::Baseline)
+        || style_has_edge(style, matches!(item.kind, ItemKind::Open))
 }
 
 /// Caracteres de control que equivalen a `unicode-bidi`, delante y detrás del contenido (CSS Writing Modes 4 §2.4.2).

@@ -41,7 +41,7 @@ const MANY_STYLES: usize = 1 << 11;
 pub struct Lineage(u32);
 
 impl Lineage {
-    /// El del elemento raíz.
+    /// El del elemento raíz, y el de los que están arriba de un árbol de sombra: a los selectores de dentro no los contiene nadie.
     pub const TOP: Lineage = Lineage(0);
 }
 
@@ -59,8 +59,8 @@ pub(super) struct Signature {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub(super) struct Hit {
     pub priority: Priority,
-    /// Cuál de los conjuntos de reglas: el del navegador, el de la persona o el de la página.
-    pub source: u8,
+    /// El número del conjunto de reglas en el que está.
+    pub rules: u64,
     pub rule: u32,
 }
 
@@ -165,8 +165,8 @@ struct Inner {
     lineages: HashMap<(Lineage, Option<u32>), Lineage>,
     /// Por linaje, si acaba en alguien de quien ninguna regla mira nada.
     gaps: Vec<bool>,
-    /// Lo que casa con cada huella: del elemento y de sus pseudoelementos.
-    found: HashMap<(Lineage, u32), Vec<(Option<PseudoElement>, u32)>>,
+    /// Lo que casa con cada huella: del elemento y de sus pseudoelementos. Lo último es cuántos árboles hay por fuera del suyo, que cuenta en la prioridad.
+    found: HashMap<(Lineage, u32, usize), Vec<(Option<PseudoElement>, u32)>>,
     lists: HashMap<Rc<[Hit]>, u32>,
     hits: Vec<Rc<[Hit]>>,
     /// La raíz y `<body>` con los que se calcularon los estilos.
@@ -182,7 +182,7 @@ struct Inner {
     scratch: [Vec<u32>; 2],
 }
 
-/// La memoria de un documento.
+/// La memoria de un árbol: la del documento, o la que comparten todos los árboles de sombra que tienen las mismas reglas.
 #[derive(Default)]
 pub struct Sharing(RefCell<Inner>);
 
@@ -194,8 +194,7 @@ impl std::fmt::Debug for Sharing {
 }
 
 impl Sharing {
-    /// Hay que llamarlo antes de cada recorrido, con todas las reglas que le tocan a un elemento del documento que no está en ningún árbol de
-    /// sombra. Si han cambiado, lo de antes no vale, ni los linajes, y devuelve verdadero.
+    /// Hay que llamarlo antes de cada recorrido, con las reglas del navegador, las de la persona y las del propio árbol. Si han cambiado, lo de antes no vale, ni los linajes, y devuelve verdadero.
     pub(super) fn begin(&self, rules: &[&RuleSet], ignores_case: bool) -> bool {
         let mut inner = self.0.borrow_mut();
         inner.last = None;
@@ -271,14 +270,14 @@ impl Sharing {
     }
 
     /// Lo que casa con una huella, si ya se ha buscado.
-    pub(super) fn found(&self, lineage: Lineage, own: u32, pseudo: Option<&PseudoElement>) -> Option<u32> {
+    pub(super) fn found(&self, key: (Lineage, u32, usize), pseudo: Option<&PseudoElement>) -> Option<u32> {
         let inner = self.0.borrow();
-        let known = inner.found.get(&(lineage, own))?;
+        let known = inner.found.get(&key)?;
         known.iter().find(|(which, _)| which.as_ref() == pseudo).map(|(_, hits)| *hits)
     }
 
-    pub(super) fn learn(&self, lineage: Lineage, own: u32, pseudo: Option<&PseudoElement>, hits: u32) {
-        self.0.borrow_mut().found.entry((lineage, own)).or_default().push((pseudo.cloned(), hits));
+    pub(super) fn learn(&self, key: (Lineage, u32, usize), pseudo: Option<&PseudoElement>, hits: u32) {
+        self.0.borrow_mut().found.entry(key).or_default().push((pseudo.cloned(), hits));
     }
 
     /// El número de una lista de reglas. Si son las mismas es el mismo, se hayan encontrado como se hayan encontrado.

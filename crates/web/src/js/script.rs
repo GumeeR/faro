@@ -669,6 +669,10 @@ fn advance_ending(ctx: &mut Context, world: &Rc<World>) -> bool {
     if has_loading_frames || is_waiting {
         return false;
     }
+    // De lo último que ha llegado puede que no se haya avisado todavía. Va antes, y quien lo oye puede pedir más.
+    if super::mutation::finish_loads(ctx) {
+        return true;
+    }
     set_state(ctx, world, ReadyState::Complete);
     world.loader.borrow_mut().has_loaded = true;
     let global = ctx.global();

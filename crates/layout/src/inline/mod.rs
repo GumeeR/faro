@@ -18,13 +18,13 @@ mod spacing;
 use faro_base::{Lu, Point};
 use faro_css::ComputedStyle;
 use faro_css::values::{
-    Clear, Direction, Display, HorizontalSide, NoneOr, Overflow, TextOverflow, TextWrapMode, TextWrapStyle,
-    VerticalAlign, VerticalAlignKeyword,
+    Clear, Direction, Display, HorizontalSide, Overflow, TextOverflow, TextWrapMode, TextWrapStyle, VerticalAlign,
+    VerticalAlignKeyword,
 };
 use faro_dom::QuirksMode;
 use faro_font::FontContext;
 
-use self::breaker::{Breaker, Cursor, Ending, ItemSize, Row};
+use self::breaker::{Breaker, Cursor, Ending, ItemSize, Row, limit};
 use self::line::{Atom, Draft, Extent, OpenBoxes, Place, Setting};
 use self::paragraph::{Item, ItemKind};
 use self::shape::Shaped;
@@ -134,10 +134,11 @@ pub(crate) fn is_empty(tree: &LayoutTree, id: BoxId) -> bool {
 /// hay línea.
 fn has_edge(b: &LayoutBox, start: bool) -> bool {
     let (from_before, goes_on) = b.continues;
-    if if start { from_before } else { goes_on } {
-        return false;
-    }
-    let s = &*b.style;
+    !(if start { from_before } else { goes_on }) && style_has_edge(&b.style, start)
+}
+
+/// Una caja en línea con este estilo tiene algún borde, margen o relleno por donde empieza, o por donde acaba.
+fn style_has_edge(s: &ComputedStyle, start: bool) -> bool {
     let is_left = start == (*s.direction() == Direction::Ltr);
     let border = sizing::style_border(s);
     let (margin, padding, border) = if is_left {
@@ -351,7 +352,7 @@ pub(crate) fn layout(engine: &mut Engine<'_>, frame: &Frame, flow: &mut Flow, at
             };
             // Los que lleva la propia línea bajan con ella: solo hay que esquivar los de antes. Si no, no acabaría nunca de bajar.
             let others = saved.as_ref().unwrap_or(&flow.floats);
-            if row.width > band.width()
+            if row.width > limit(band.width())
                 && wraps
                 && (row.has_content || row.pieces.iter().any(|piece| piece.width != Lu::ZERO) && !has_own_float())
                 && others.band(y, height, within).width() < within.width()
@@ -365,7 +366,7 @@ pub(crate) fn layout(engine: &mut Engine<'_>, frame: &Frame, flow: &mut Flow, at
             draft.is_visible |= is_first && has_marker;
             let own = draft.extent().height();
             let real = flow.floats.band(y, own, within);
-            if row.width > real.width() && real != band && own > height {
+            if row.width > limit(real.width()) && real != band && own > height {
                 height = own;
                 continue;
             }
@@ -511,7 +512,7 @@ fn balance(breaker: &Breaker<'_>, indent: &Indent, width: Lu) -> Option<Lu> {
                 return Some(n);
             }
             let row = breaker.next_row(cursor, indent.of(n == 0, after_break), width, |_, _| None);
-            if n == MAX_LINES || row.width > width {
+            if n == MAX_LINES || row.width > limit(width) {
                 return None;
             }
             after_break = row.ending == Ending::Forced;
@@ -569,7 +570,7 @@ impl FloatPlacer<'_> {
     fn fits(&self, engine: &mut Engine<'_>, flow: &Flow, id: BoxId, y: Lu, room: Lu) -> bool {
         let width = engine.measure(id, self.space()).size.width + engine.tree[id].margin.horizontal();
         let (left, right) = engine.tree[id].clears();
-        width.non_negative() <= room
+        width.non_negative() <= limit(room)
             && flow.floats.top().is_none_or(|top| top <= y)
             && flow.floats.clear(left, right).is_none_or(|edge| edge <= y)
     }
@@ -670,11 +671,9 @@ pub(crate) struct Clamp {
 
 impl Clamp {
     pub fn of(b: &LayoutBox, frame: &Frame) -> Option<Clamp> {
-        use faro_css::values::BoxOrient;
-        let NoneOr::Value(lines) = b.style.line_clamp() else { return None };
-        let applies = *b.style.box_orient() == BoxOrient::Vertical;
-        applies.then(|| Clamp {
-            left: u32::try_from(*lines).unwrap_or(1).max(1),
+        let lines = b.style.clamped_lines()?;
+        Some(Clamp {
+            left: u32::try_from(lines).unwrap_or(1).max(1),
             end: None,
             exceeded: false,
             trims: Trim::of(b, frame).end,
@@ -707,6 +706,3 @@ impl Flow {
         clamp.left == 0 && goes_on
     }
 }
-
-#[cfg(test)]
-mod tests;

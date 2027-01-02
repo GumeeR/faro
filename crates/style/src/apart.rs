@@ -10,7 +10,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use faro_base::hash::HashMap;
-use faro_css::{ComputedStyle, Dependencies, PseudoElement};
+use faro_css::{AncestorFilter, ComputedStyle, Dependencies, PseudoElement};
 use faro_dom::{Document, NodeId, names};
 
 use crate::Host;
@@ -25,6 +25,8 @@ const MOST: usize = 1 << 14;
 pub(crate) struct Apart {
     /// Lo que recibe la raíz del documento.
     top: Option<Rc<Inherited>>,
+    /// Lo que recibe quien no cuelga de nadie al dibujarse, como lo que un componente no enseña en ningún hueco. Los selectores sí ven lo que lo contiene.
+    loose: Option<Rc<Inherited>>,
     known: HashMap<NodeId, Known>,
 }
 
@@ -43,7 +45,7 @@ impl Apart {
     }
 
     pub fn clear(&mut self) {
-        self.top = None;
+        (self.top, self.loose) = (None, None);
         self.known.clear();
     }
 
@@ -55,6 +57,15 @@ impl Apart {
     fn top(&mut self) -> Rc<Inherited> {
         let top = || Rc::new(Inherited::top(Arc::new(ComputedStyle::initial().clone())));
         self.top.get_or_insert_with(top).clone()
+    }
+
+    fn loose(&mut self) -> Rc<Inherited> {
+        let loose = || {
+            let mut loose = Inherited::nothing(Arc::new(ComputedStyle::initial().clone()));
+            loose.filter = AncestorFilter::FULL;
+            Rc::new(loose)
+        };
+        self.loose.get_or_insert_with(loose).clone()
     }
 }
 
@@ -90,7 +101,7 @@ impl StyleTree {
         #[cfg(debug_assertions)]
         self.begin(document);
         if pseudo.is_none()
-            && let Some(style) = self.recall(&chain)
+            && let Some(style) = self.recall(document, &chain)
         {
             #[cfg(debug_assertions)]
             {
@@ -108,8 +119,8 @@ impl StyleTree {
     }
 
     /// El estilo del último, si se sabe y todavía vale.
-    fn recall(&self, chain: &[NodeId]) -> Option<Arc<ComputedStyle>> {
-        let mut up = self.apart.top.as_ref()?;
+    fn recall(&self, document: &Document, chain: &[NodeId]) -> Option<Arc<ComputedStyle>> {
+        let mut up = if is_whole(document, chain) { self.apart.top.as_ref() } else { self.apart.loose.as_ref() }?;
         let (last, above) = chain.split_last()?;
         for id in above {
             up = self.still_known(*id, up)?.down.as_ref()?;
@@ -134,7 +145,7 @@ impl StyleTree {
     ) -> Option<Arc<ComputedStyle>> {
         self.begin(document);
         let mut pass = Pass::new(document, host);
-        let mut up = self.apart.top();
+        let mut up = if is_whole(document, chain) { self.apart.top() } else { self.apart.loose() };
         let mut last = None;
         for id in chain.iter().copied() {
             if self.still_known(id, &up).is_none() {
@@ -172,4 +183,9 @@ impl StyleTree {
             })
         })
     }
+}
+
+/// Empieza en la raíz del documento.
+fn is_whole(document: &Document, chain: &[NodeId]) -> bool {
+    document.document_element(document.root()).as_ref() == chain.first()
 }

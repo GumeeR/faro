@@ -27,8 +27,8 @@ pub(crate) struct Stop {
 /// Lo que ha pasado con un empujón.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum Push {
-    /// Se ha movido esa caja.
-    Moved(NodeId),
+    /// Se mueve esa caja, y si ya se ha notado: lo que va poco a poco aún no ha empezado, y un panel táctil avanza menos de un píxel por vez.
+    Moved(NodeId, bool),
     /// Nada: quien ha oído a la persona la acaba de mandar a otro sitio, y va allí.
     Led,
     /// Nada, y lo de fuera tampoco se puede mover.
@@ -45,8 +45,12 @@ impl Core {
         let tree = &view.tree;
         // En el borde de una caja manda la de fuera: lo que se desplaza empieza más adentro.
         let is_inside = |id: BoxId| {
-            let local = tree.from_viewport(id, at, &self.scroll);
-            local.is_none_or(|local| tree[id].padding_box().to_f32().contains(local))
+            let Some(local) = tree.from_viewport(id, at, &self.scroll) else { return true };
+            // Por píxeles enteros de la pantalla, que es como se dibuja.
+            let (area, shift) = (tree[id].padding_box().to_f32(), at - local);
+            let snap = |side: f32, shift: f32| ((side + shift) * self.scale).round() / self.scale - shift;
+            (snap(area.x, shift.x)..snap(area.right(), shift.x)).contains(&local.x)
+                && (snap(area.y, shift.y)..snap(area.bottom(), shift.y)).contains(&local.y)
         };
         let start = touched.and_then(|id| {
             let is_on_edge = !tree[id].is_fragmented() && tree[id].is_scroll_container() && !is_inside(id);
@@ -152,11 +156,11 @@ impl Core {
     pub fn push(&mut self, stops: &[Stop], by: Point, urge: Option<Urge>) -> Push {
         for stop in stops {
             let Some(view) = &self.view else { break };
-            let mut now = view.tree.scroll_offset(stop.id, &self.scroll);
+            let mut now = view.tree.exact_offset(stop.id, &self.scroll);
             if urge.is_some() {
                 now = now + self.left_to_ride(stop.node);
             }
-            let (min, max) = view.tree[stop.id].scroll_range();
+            let (min, max) = view.tree.scroll_range(stop.id);
             let to = |now: Lu, by: f32, min: Lu, max: Lu, can: bool| {
                 if can { (now + Lu::from_f32(by)).max(min).min(max) } else { now }
             };
@@ -167,14 +171,17 @@ impl Core {
                     return Push::Led;
                 }
                 self.stop_glide(stop.node);
-                match urge {
-                    Some(urge) => self.ride(stop.node, to - now, urge),
+                let is_moved = match urge {
+                    Some(urge) => {
+                        self.ride(stop.node, to - now, urge);
+                        false
+                    }
                     None => {
                         self.stop_ride(stop.node);
-                        self.put(stop.node, to);
+                        self.lead(stop.node, to)
                     }
-                }
-                return Push::Moved(stop.node);
+                };
+                return Push::Moved(stop.node, is_moved);
             }
             if by.x != 0.0 && stop.keeps_rest[0] || by.y != 0.0 && stop.keeps_rest[1] {
                 return Push::Held;
@@ -183,46 +190,60 @@ impl Core {
         Push::Nothing
     }
 
-    /// La persona mueve justo eso la caja con barra de un nodo, y lo que se estuviera moviendo solo se para. Devuelve si se ha movido. Con `is_start` es el
+    /// La persona mueve justo eso la caja con barra de un nodo, y lo que se estuviera moviendo solo se para. Devuelve si se ha notado. Con `is_start` es el
     /// principio de algo que llegará poco a poco, y se suma a lo que ya hubiera pedido ella.
     pub fn shift(&mut self, node: NodeId, by: Point<Lu>, is_start: bool) -> bool {
-        let has_moved = self.nudge(node, by);
-        if has_moved || is_start {
+        let nudged = self.nudge(node, by);
+        if nudged.is_some() || is_start {
             self.stop_glide(node);
         }
-        if has_moved && !is_start {
+        if nudged.is_some() && !is_start {
             self.stop_ride(node);
         }
-        has_moved
+        nudged == Some(true)
     }
 
     /// Lo mismo con un paso de los que da la ventana después de una muesca, salvo que la página la esté llevando ya a otro sitio.
     pub fn follow(&mut self, node: NodeId, by: Point<Lu>) -> bool {
-        !self.is_gliding(node) && self.nudge(node, by)
+        !self.is_gliding(node) && self.nudge(node, by) == Some(true)
     }
 
-    /// Mueve una caja con barra, sin salirse de lo que hay. Devuelve si se ha movido.
-    pub(super) fn nudge(&mut self, node: NodeId, by: Point<Lu>) -> bool {
+    /// La persona mueve una caja con barra, sin salirse de lo que hay. `None` si hacia ahí ya no queda nada; si no, si se ha notado.
+    pub(super) fn nudge(&mut self, node: NodeId, by: Point<Lu>) -> Option<bool> {
         self.update_layout();
-        let Some(tree) = self.view.as_ref().map(|view| &view.tree) else { return false };
+        let tree = &self.view.as_ref()?.tree;
         let is_root = node == self.document.root();
-        let id = if is_root { Some(tree.root()) } else { tree.box_of(node).filter(|id| tree[*id].can_scroll()) };
-        let Some(id) = id else { return false };
-        let (now, (min, max)) = (tree.scroll_offset(id, &self.scroll), tree[id].scroll_range());
+        let id = if is_root { tree.root() } else { tree.box_of(node).filter(|id| tree[*id].can_scroll())? };
+        let (now, (min, max)) = (tree.exact_offset(id, &self.scroll), tree.scroll_range(id));
         let to = Point::new((now.x + by.x).max(min.x).min(max.x), (now.y + by.y).max(min.y).min(max.y));
-        to != now && self.put(node, to)
+        (to != now).then(|| self.lead(node, to))
     }
 
-    /// Apunta por dónde va una caja con barra. Devuelve si no iba ya por ahí.
-    pub(super) fn put(&mut self, node: NodeId, to: Point<Lu>) -> bool {
-        if self.scroll.get(node) == to {
-            return false;
+    /// La persona lleva una caja con barra hasta ahí. Devuelve si se nota.
+    fn lead(&mut self, node: NodeId, to: Point<Lu>) -> bool {
+        let is_moved = self.scroll.lead(node, to, self.scale);
+        if is_moved {
+            self.note_scrolled(node);
         }
-        self.scroll.set(node, to);
+        is_moved
+    }
+
+    /// Apunta por dónde va una caja con barra, que es un píxel entero. Devuelve si no iba ya por ahí.
+    pub(crate) fn put(&mut self, node: NodeId, to: Point<Lu>) -> bool {
+        let is_moved = self.scroll.get(node) != to;
+        if is_moved || self.scroll.exact(node) != to {
+            self.scroll.set(node, to);
+        }
+        if is_moved {
+            self.note_scrolled(node);
+        }
+        is_moved
+    }
+
+    fn note_scrolled(&mut self, node: NodeId) {
         self.forget_anchors(node);
         self.forget_look();
         self.note_shift(node);
-        true
     }
 
     /// La caja con barra más interior con la que se mueve lo que hay en la caja de un nodo. Ninguna si al desplazar la página se queda donde está, o se
@@ -232,7 +253,7 @@ impl Core {
         let mut at = tree.box_of(node)?;
         loop {
             let b = &tree[at];
-            let (min, max) = b.scroll_range();
+            let (min, max) = tree.scroll_range(at);
             if at == tree.root() || !b.is_fragmented() && b.is_scroll_container() && min != max {
                 return Some(tree.node_of(at));
             }
@@ -255,7 +276,7 @@ fn is_for_wheel(name: &Name) -> bool {
 impl Stop {
     /// Se puede mover o corta el paso.
     fn is_felt(&self, tree: &LayoutTree) -> bool {
-        let (min, max) = tree[self.id].scroll_range();
+        let (min, max) = tree.scroll_range(self.id);
         let [across, down] = self.is_for_person;
         across && min.x != max.x || down && min.y != max.y || self.keeps_rest != [false; 2]
     }

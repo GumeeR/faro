@@ -98,9 +98,7 @@ impl World {
     /// Los nodos que están a medias: aún tienen algo que contar, o algo que no es de JavaScript cuenta con ellos.
     fn busy(&self, core: &Core) -> HashSet<NodeId> {
         let mut busy = self.loader.borrow().retained();
-        busy.extend(
-            [self.focused.get(), self.hovered.get(), self.active.get(), self.asking.get()].into_iter().flatten(),
-        );
+        busy.extend([self.focused.get(), self.asking.get()].into_iter().flatten());
         busy.extend(self.images.borrow().iter().copied());
         busy.extend(self.apart.borrow().iter().flat_map(|(_, parser)| parser.retained()));
         busy.extend(self.scrolls.borrow().nodes());

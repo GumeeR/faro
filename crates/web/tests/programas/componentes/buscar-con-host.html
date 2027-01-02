@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body><div id=h class=a><i class=x id=luz></i></div>
+<script>
+prueba('a quién señala :host al buscar', () => {
+  const di = (n, v) => log(n + ': ' + v), s = h.attachShadow({ mode: 'open' }); s.innerHTML = '<div class=x id=d1><b class=x id=b1></b><div id=n><u class=x id=u1></u></div></div><p class=x id=p1></p>'; const n = s.getElementById('n'), s2 = n.attachShadow({ mode: 'open' }); s2.innerHTML = '<em class=x id=e2></em>';
+  const ids = (r, q) => { try { return [...r.querySelectorAll(q)].map((e) => e.id).join(' ') || 'nada'; } catch (e) { return e.name; } }, si = (e, q) => { try { return e.matches(q); } catch (x) { return x.name; } }, cerca = (e, q) => { try { return e.closest(q)?.id ?? 'nada'; } catch (x) { return x.name; } };
+  const b1 = s.getElementById('b1'), e2 = s2.getElementById('e2');
+  for (const q of [':host', ':host .x', ':host > .x', ':host > div', ':host(.a) .x', ':host(.z) .x', ':host-context(body) .x', ':host + .x', '.a .x', 'body .x', ':scope', ':scope .x', ':scope > .x', ':root .x', ':is(:host) .x', ':host, .x', ':not(:host) > .x', '::slotted(i)', ':host > *']) { di('s ' + q, ids(s, q)); di('d1 ' + q, ids(s.getElementById('d1'), q)); di('b1 ' + q, si(b1, q) + ' ' + cerca(b1, q)); di('h ' + q, si(h, q) + ' ' + cerca(h, q)); di('e2 ' + q, si(e2, q) + ' ' + cerca(e2, q) + ' ' + ids(s2, q)); di('doc ' + q, ids(document, q)); }
+});
+</script>

@@ -1,6 +1,18 @@
 //! `Document`, `DocumentFragment` y `ShadowRoot`.
 
+use faro_dom::ShadowInit;
+
 use super::*;
+
+/// Con qué se pidió una sombra.
+fn init(ctx: &mut Context, this: &Value, say: impl FnOnce(&ShadowInit) -> Value) -> JsResult {
+    let node = this_node(ctx, this)?;
+    let init = world(ctx).read(|d| match d.kind(node) {
+        Some(NodeKind::ShadowRoot(shadow)) => Some(shadow.init),
+        _ => None,
+    });
+    init.map(|init| say(&init)).ok_or_else(|| ctx.type_error("Illegal invocation".to_owned()))
+}
 
 pub(super) fn define_documents(ctx: &mut Context) {
     let node = parent_class(ctx, "Node");
@@ -26,17 +38,20 @@ pub(super) fn define_documents(ctx: &mut Context) {
                         _ => None,
                     })
                 })
-                .getter("mode", |ctx, this, _| {
-                    let node = this_node(ctx, this)?;
-                    let is_open =
-                        world(ctx).read(|d| matches!(d.kind(node), Some(NodeKind::ShadowRoot(s)) if s.init.open));
-                    Ok(Value::from(if is_open { "open" } else { "closed" }))
+                .getter("mode", |ctx, this, _| init(ctx, this, |init| if init.open { "open" } else { "closed" }.into()))
+                .getter("slotAssignment", |ctx, this, _| {
+                    init(ctx, this, |init| if init.manual_slots { "manual" } else { "named" }.into())
                 })
+                .getter("delegatesFocus", |ctx, this, _| init(ctx, this, |init| init.delegates_focus.into()))
+                .getter("clonable", |ctx, this, _| init(ctx, this, |init| init.clonable.into()))
+                .getter("serializable", |ctx, this, _| init(ctx, this, |init| init.serializable.into()))
+                .method("getHTML", 0, get_html)
+                .method("setHTMLUnsafe", 1, set_html_unsafe)
                 .accessor(
                     "innerHTML",
                     |ctx, this, _| {
                         let node = this_node(ctx, this)?;
-                        Ok(Value::from(world(ctx).read(|d| faro_html::serialize(d, node))))
+                        Ok(writer(&world(ctx), node, |d, writer| writer.inner(d, node)))
                     },
                     set_inner_html,
                 )

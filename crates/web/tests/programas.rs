@@ -7,6 +7,8 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::time::Duration;
 
 use faro_base::Size;
@@ -25,9 +27,11 @@ fn programs(dir: &Path, out: &mut Vec<PathBuf>) {
     }
 }
 
-/// Adelanta el reloj como lo haría una ventana que mueve ella lo que se anima solo: escribe otro rollo cada vez que hace falta.
-fn show_until(page: &mut Page, now: &mut Duration, end: Duration) {
-    while let Some(next) = page.next_wakeup().filter(|next| *next <= end) {
+/// Adelanta el reloj como lo haría una ventana que mueve ella lo que se anima solo: escribe otro rollo cada vez que hace falta, y si llega algo no espera.
+fn show_until(page: &mut Page, has_news: &AtomicBool, now: &mut Duration, end: Duration) {
+    loop {
+        let next = if has_news.swap(false, Relaxed) { Some(*now) } else { page.next_wakeup() };
+        let Some(next) = next.filter(|next| *next <= end) else { break };
         *now = next.max(*now + Duration::from_micros(50));
         page.advance(*now);
         if page.needs_roll() {
@@ -58,10 +62,13 @@ fn run(path: PathBuf, way: Way) -> String {
         let url = Url::from_file_path(&path.to_string_lossy()).expect("es una ruta");
         let answer = read_local(&url).expect("se lee");
         let size = Size::new(800.0, 600.0);
-        let options = Options { moves_alone: way == Way::Shown, full_screen: true, ..Options::new(size) };
+        let has_news = Arc::new(AtomicBool::new(false));
+        let bell = has_news.clone();
+        let wake = Arc::new(move || bell.store(true, Relaxed));
+        let options = Options { moves_alone: way == Way::Shown, full_screen: true, wake, ..Options::new(size) };
         let (mut page, mut now) = (Page::open(&answer, Rc::new(Offline), options), Duration::from_millis(50));
         let mut wait = |page: &mut Page, until| {
-            if way == Way::Shown { show_until(page, &mut now, until) } else { page.run_until(until) }
+            if way == Way::Shown { show_until(page, &has_news, &mut now, until) } else { page.run_until(until) }
         };
         page.run_until(Duration::from_millis(50));
         page.evaluate("registro.terminado().then((text) => { registro.final = text; }); 0").expect("carga el registro");

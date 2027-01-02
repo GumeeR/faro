@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<div id=a style="height:20px">uno</div><div id=b style="height:20px">dos</div>
+<script>
+const espera = () => new Promise((f) => requestAnimationFrame(() => setTimeout(f, 30)));
+prueba('lo que ya se mira no vuelve a contarse', async () => {
+  for (const C of [IntersectionObserver, ResizeObserver]) {
+    const visto = [], o = new C((l) => { for (const e of l) visto.push(e.target.id); });
+    o.observe(a); o.observe(a); o.observe(b); o.observe(a); await espera(); log(C.name, visto.join());
+    o.observe(a); o.observe(b); await espera(); log(visto.join());
+    o.unobserve(a); o.observe(a); await espera(); log(visto.join());
+    o.disconnect(); o.observe(b); o.observe(b); await espera(); log(visto.join()); o.disconnect();
+  }
+});
+prueba('con otra caja sí', async () => { const visto = [], o = new ResizeObserver((l) => { for (const e of l) visto.push(e.target.id); }); o.observe(a); await espera(); o.observe(a, { box: 'border-box' }); await espera(); o.observe(a, { box: 'border-box' }); await espera(); log(visto.join()); o.disconnect(); });
+prueba('dos que miran lo mismo', async () => { const visto = [], hace = (n) => new IntersectionObserver((l) => visto.push(n + l.length)), x = hace('x'), y = hace('y'); x.observe(a); y.observe(a); x.observe(a); await espera(); x.unobserve(a); y.observe(a); b.before(a); a.style.marginTop = '5000px'; await espera(); log(visto.sort().join()); y.disconnect(); });
+</script>

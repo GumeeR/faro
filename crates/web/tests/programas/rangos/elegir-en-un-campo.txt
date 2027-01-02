@@ -1,0 +1,64 @@
+— avisos
+párrafo: Range P.p 0 "hola mundo" |  | selectionchange@doc
+foco: Caret DIV.z 1 "" |  | selectionchange@TEXTAREA.t+
+foco otra vez: Caret DIV.z 1 "" |  | 
+rango: Range DIV.z 1 "no d" |  | select@TEXTAREA.t+,selectionchange@TEXTAREA.t+
+el mismo rango: Range DIV.z 1 "no d" |  | 
+inicio: Range DIV.z 1 "o d" |  | select@TEXTAREA.t+,selectionchange@TEXTAREA.t+
+select: Range DIV.z 1 "uno dos" |  | select@TEXTAREA.t+,selectionchange@TEXTAREA.t+
+select otra vez: Range DIV.z 1 "uno dos" |  | 
+valor: Caret DIV.z 1 "" |  | selectionchange@TEXTAREA.t+
+valor igual: Caret DIV.z 1 "" |  | 
+setRangeText: Range DIV.z 1 "XX" |  | select@TEXTAREA.t+,selectionchange@TEXTAREA.t+
+blur: Range DIV.z 1 "XX" |  | 
+rango sin foco: Range DIV.z 1 "XX" |  | 
+inicio sin foco: Range DIV.z 1 "XX" |  | select@INPUT.i+,selectionchange@INPUT.i+
+select sin foco: Range DIV.z 2 "tres cuatro" |  | select@INPUT.i+,selectionchange@INPUT.i+
+foco en la casilla: Range DIV.z 2 "tres cuatro" |  | 
+foco en la lista: Range DIV.z 2 "tres cuatro" |  | 
+sombra: Caret BODY 2 "" |  | selectionchange@doc
+sombra rango: Range BODY 2 "sombra" |  | selectionchange@doc
+en la sombra: Range #document-fragment 1 sombra
+editor: Caret #edita  0 "" |  | selectionchange@doc
+campo en el editor: Caret DIV.ed 1 "" |  | selectionchange@INPUT.de+
+rango en el campo del editor: Range DIV.ed 1 "en" |  | select@INPUT.de+,selectionchange@INPUT.de+
+vuelve al editor: Caret #edita  0 "" |  | selectionchange@doc
+al párrafo con el foco en i: Caret #hola mundo 2 "" |  | selectionchange@INPUT.i+,selectionchange@doc
+rango con el foco en i: Range DIV.z 2 "re" |  | select@INPUT.i+,selectionchange@INPUT.i+
+se oculta: Range DIV.z 2 "" |  | 
+tras ocultarlo: Range DIV.z 2 "" |  | 
+— qué dice la selección
+nada: 0 None true none null 0 null 0 IndexSizeError "" BODY
+párrafo: 1 Range false forward P.p 0 P.p 1 P.p0-P.p1 "hola mundo" BODY
+enfocar: 1 Caret true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "" TEXTAREA.t2
+elegir: 1 Range true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "no d" TEXTAREA.t2
+cursor: 1 Caret true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "" TEXTAREA.t2
+otro campo: 1 Caret true none DIV.z 1 DIV.z 1 DIV.z1-DIV.z1 "" INPUT.i2
+entero: 1 Range true none DIV.z 1 DIV.z 1 DIV.z1-DIV.z1 "tres cuatro" INPUT.i2
+sin el foco: 1 Range true none DIV.z 1 DIV.z 1 DIV.z1-DIV.z1 "tres cuatro" BODY
+párrafo otra vez: 1 Range false forward P.p 0 P.p 1 P.p0-P.p1 "hola mundo" BODY
+elegir sin el foco: 1 Range false forward P.p 0 P.p 1 P.p0-P.p1 "hola mundo" BODY
+clave: 1 Range true none DIV.z 2 DIV.z 2 DIV.z2-DIV.z2 "•••••" INPUT.c2
+número: 1 Range true none DIV.z 3 DIV.z 3 DIV.z3-DIV.z3 "123" INPUT.n2
+casilla: 1 Range true none DIV.z 3 DIV.z 3 DIV.z3-DIV.z3 "123" INPUT.k2
+botón: 1 Range true none DIV.z 3 DIV.z 3 DIV.z3-DIV.z3 "123" BUTTON.b2
+quitada: 0 None true none null 0 null 0 IndexSizeError "" TEXTAREA.t2
+al párrafo: 1 Caret true none #hola mundo 2 #hola mundo 2 #hola mundo2-#hola mundo2 "" TEXTAREA.t2
+— el campo se mueve, se quita o cambia
+antes: 1 Range true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "bc" INPUT
+algo delante: 1 Range true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "bc" INPUT
+se mueve: 1 Caret true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "" BODY
+vuelve el foco: 1 Range true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "bc" INPUT
+a casilla: 1 Caret true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "" INPUT
+a texto: 1 Caret true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "" INPUT
+0 0
+extender: 1 Caret true none P.p 1 P.p 1 P.p1-P.p1 "" INPUT
+false false
+abc def
+al principio: 1 Caret true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "" INPUT
+— lo que se ve
+líneas: 1 Range true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "\nuno\n\ndos\n" TEXTAREA
+unas: 1 Range true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "uno\n\n" TEXTAREA
+pista: 1 Caret true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "" INPUT
+mayúsculas: 1 Range true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "A  B" INPUT
+escondido: 1 Range true none DIV.z 0 DIV.z 0 DIV.z0-DIV.z0 "" INPUT

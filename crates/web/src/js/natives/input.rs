@@ -3,6 +3,7 @@
 use faro_url::Origin;
 
 use super::*;
+use crate::core::excerpt::Reading;
 use crate::js::storage::storage_object;
 
 pub(super) const INPUT: &[(&str, NativeFn)] = &[
@@ -14,6 +15,18 @@ pub(super) const INPUT: &[(&str, NativeFn)] = &[
         let Some((node, offset)) = found else { return Ok(Value::Null) };
         let list = vec![world.object(ctx, node).into(), (offset as f64).into()];
         Ok(ctx.new_array(list).into())
+    }),
+    ("readText", |ctx, _, args| {
+        // (nodo, posición, nodo, posición, si es para copiarlo)
+        let from = (node(ctx, args, 0), args.arg(1).to_uint32(ctx)?);
+        let to = (node(ctx, args, 2), args.arg(3).to_uint32(ctx)?);
+        let reading = if args.arg(4).to_boolean() { Reading::Clipboard } else { Reading::Selection };
+        let text = world(ctx).core.borrow_mut().read(from, to, reading);
+        Ok(Value::from(text.as_str()))
+    }),
+    ("readField", |ctx, _, args| {
+        let text = world(ctx).core.borrow_mut().read_field(node(ctx, args, 0));
+        Ok(Value::from(text.as_str()))
     }),
     ("isOverText", |ctx, _, args| {
         let point = Point::new(number(ctx, args, 0)? as f32, number(ctx, args, 1)? as f32);

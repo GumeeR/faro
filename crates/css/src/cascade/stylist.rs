@@ -105,7 +105,7 @@ pub struct StyleRequest<'a, E> {
     /// Contenedores de consultas en los que está, del más cercano al más lejano. Para un pseudoelemento, el primero puede ser el
     /// propio elemento.
     pub query_containers: &'a [Container<'a>],
-    /// Lo que se recuerda de otros elementos, si se quiere aprovechar. Solo para los del propio documento, y no los de un árbol de sombra.
+    /// Lo que se recuerda de otros elementos, si se quiere aprovechar. Tiene que ser la memoria de su árbol.
     pub sharing: Option<(&'a Sharing, Lineage)>,
     /// Incluye las reglas de `@starting-style`: se pide para saber de dónde parte la transición de un elemento que acaba de aparecer.
     pub starting: bool,
@@ -235,9 +235,15 @@ impl Stylist {
     }
 
     /// Fija las variables registradas, que son las de los `@property` del documento ([`RuleSet::registered_properties`]) y las de
-    /// `CSS.registerProperty()`. Entre dos con el mismo nombre vale la última.
-    pub fn set_registered_properties<'p>(&mut self, properties: impl IntoIterator<Item = &'p RegisteredProperty>) {
-        self.registry = properties.into_iter().map(|property| (property.name.clone(), property.clone())).collect();
+    /// `CSS.registerProperty()`. Entre dos con el mismo nombre vale la última. Devuelve si no son las mismas que había.
+    pub fn set_registered_properties<'p>(
+        &mut self,
+        properties: impl IntoIterator<Item = &'p RegisteredProperty>,
+    ) -> bool {
+        let registry = properties.into_iter().map(|property| (property.name.clone(), property.clone())).collect();
+        let has_changed = self.registry != registry;
+        self.registry = registry;
+        has_changed
     }
 
     /// La variable registrada con ese nombre.
@@ -477,41 +483,36 @@ impl Stylist {
         pseudo: Option<&PseudoElement>,
     ) -> Option<(u32, bool)> {
         let (sharing, lineage) = request.sharing?;
-        let author = match request.trees {
-            [] => None,
-            [tree] if tree.relation == Relation::Contains && tree.host.is_none() => Some(tree.rules),
-            _ => return None,
-        };
         if request.starting {
             return None;
         }
-        let sources =
-            [(Some(&self.user_agent), Origin::UserAgent), (self.user.as_ref(), Origin::User), (author, Origin::Author)];
         let in_containers = Cell::new(false);
         let containers = |rule: &RuleData| {
             in_containers.set(true);
             self.container_rules_hold(request, rule)
         };
         let search = self.search(request, pseudo, &containers);
-        let look = |drawer: Drawer, out: &mut Vec<Hit>| {
-            for (i, (rules, origin)) in (0..).zip(sources) {
-                let Some(rules) = rules else { continue };
-                let source = Source { rules, origin, tree: 0, reach: Reach::Inside, host: None };
-                search.collect(&source, &[drawer], |rule, matched| {
-                    out.push(Hit { priority: matched.priority, source: i, rule });
-                });
-            }
+        let look = |source: &Source<'_>, drawer: Drawer, out: &mut Vec<Hit>| {
+            search.collect(source, &[drawer], |rule, matched| {
+                out.push(Hit { priority: matched.priority, rules: source.rules.id, rule });
+            });
         };
-        let own = sharing.signature(request.element, request.matcher).own;
-        let plain = sharing.found(lineage, own, pseudo).unwrap_or_else(|| {
+        let own_tree = own_tree(request.trees);
+        let key = (lineage, sharing.signature(request.element, request.matcher).own, own_tree);
+        let plain = sharing.found(key, pseudo).unwrap_or_else(|| {
             let mut hits = Vec::new();
-            look(Drawer::Plain, &mut hits);
+            // Las de otros árboles van todas en el otro grupo.
+            self.each_source(request, |source| {
+                if source.reach == Reach::Inside {
+                    look(source, Drawer::Plain, &mut hits);
+                }
+            });
             let number = sharing.number(hits);
-            sharing.learn(lineage, own, pseudo, number);
+            sharing.learn(key, pseudo, number);
             number
         });
         let mut special = Vec::new();
-        look(Drawer::Special, &mut special);
+        self.each_source(request, |source| look(source, Drawer::Special, &mut special));
         let number = if special.is_empty() {
             plain
         } else {
@@ -530,14 +531,13 @@ impl Stylist {
         number: u32,
         in_containers: bool,
     ) -> Matching<'r> {
-        let author = request.trees.first().map(|tree| tree.rules);
         let block = |hit: &Hit| {
-            let rules = [Some(&self.user_agent), self.user.as_ref(), author][usize::from(hit.source)];
+            let rules = self.all_rules(request.trees.iter().map(|tree| tree.rules)).find(|rules| rules.id == hit.rules);
             let rule = &rules.expect("la regla salió de ahí").rules[hit.rule as usize];
             Matched { declarations: &rule.declarations, contents: rule.contents, priority: hit.priority }
         };
         let mut blocks: Vec<Matched<'r>> = sharing.hits(number).iter().map(block).collect();
-        blocks.extend(attached(request, pseudo, 0));
+        blocks.extend(attached(request, pseudo, own_tree(request.trees)));
         Matching { blocks, in_containers }
     }
 
@@ -569,10 +569,10 @@ impl Stylist {
         let search = self.search(request, pseudo, &containers);
         let drawers: &[Drawer] = if request.starting { &Drawer::ALL } else { &Drawer::USUAL };
         let mut matched = Vec::with_capacity(32);
-        let own_tree = self.each_source(request, |source| {
+        self.each_source(request, |source| {
             search.collect(source, drawers, |_, block| matched.push(block));
         });
-        matched.extend(attached(request, pseudo, own_tree));
+        matched.extend(attached(request, pseudo, own_tree(request.trees)));
         Matching { blocks: matched, in_containers: in_containers.get() }
     }
 
@@ -594,14 +594,13 @@ impl Stylist {
         found
     }
 
-    /// Da todos los conjuntos de reglas que le pueden tocar al elemento, cada uno con su sitio en la cascada. Devuelve cuál es el árbol en el que está él.
-    fn each_source<'r, E>(&'r self, request: &StyleRequest<'r, E>, mut collect: impl FnMut(&Source<'r>)) -> usize {
+    /// Da todos los conjuntos de reglas que le pueden tocar al elemento, cada uno con su sitio en la cascada.
+    fn each_source<'r, E>(&'r self, request: &StyleRequest<'r, E>, mut collect: impl FnMut(&Source<'r>)) {
         for (rules, origin) in [(Some(&self.user_agent), Origin::UserAgent), (self.user.as_ref(), Origin::User)] {
             if let Some(rules) = rules {
                 collect(&Source { rules, origin, tree: 0, reach: Reach::Inside, host: None });
             }
         }
-        let mut own_tree = 0;
         for (i, tree) in request.trees.iter().enumerate() {
             let reach = match tree.relation {
                 Relation::Contains => Reach::Inside,
@@ -609,9 +608,6 @@ impl Stylist {
                 Relation::Slots => Reach::Slotted,
                 Relation::Encloses => Reach::Part,
             };
-            if tree.relation == Relation::Contains {
-                own_tree = i;
-            }
             let source = Source { rules: tree.rules, origin: Origin::Author, tree: i, reach, host: tree.host };
             collect(&source);
             // Un componente también puede llamar a sus propias piezas: `:host::part(titulo)`.
@@ -619,7 +615,6 @@ impl Stylist {
                 collect(&Source { reach: Reach::Part, ..source });
             }
         }
-        own_tree
     }
 
     fn finish<E: Element>(
@@ -766,7 +761,11 @@ impl Stylist {
     }
 }
 
-/// Medidas del contenedor más cercano en cada eje, o las de la ventana.
+/// El árbol en el que está el elemento. Si no tiene reglas no sale, y da igual cuál se diga.
+fn own_tree(trees: &[Tree<'_>]) -> usize {
+    trees.iter().position(|tree| tree.relation == Relation::Contains).unwrap_or(0)
+}
+
 /// Los bloques del propio elemento, que no son de sus pseudoelementos.
 fn attached<'r, E>(
     request: &StyleRequest<'r, E>,
@@ -778,6 +777,7 @@ fn attached<'r, E>(
     hints.into_iter().chain(inline).filter(move |_| pseudo.is_none())
 }
 
+/// Medidas del contenedor más cercano en cada eje, o las de la ventana.
 fn container_size(containers: &[Container<'_>], viewport: Size) -> Size {
     let offered =
         |container: &Container<'_>| container.style.container_type().physical(container.style.axes().vertical);

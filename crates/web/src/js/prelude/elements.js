@@ -118,11 +118,10 @@ faro.mixin(Element.prototype, {
     return !((o.checkVisibilityCSS || o.visibilityProperty) && s.visibility !== 'visible') && !((o.checkOpacity || o.opacityProperty) && s.opacity === '0');
   },
   setPointerCapture(id) { faro.captured = this; }, releasePointerCapture(id) { if (faro.captured === this) faro.captured = null; }, hasPointerCapture(id) { return faro.captured === this; },
-  getHTML() { return this.innerHTML; }, setHTMLUnsafe(html) { this.innerHTML = html; },
   computedStyleMap() { const s = getComputedStyle(this); return { get: (n) => s.getPropertyValue(n) }; },
 });
 faro.mixin(ShadowRoot.prototype, {
-  get activeElement() { return faro.activeIn(this); }, get delegatesFocus() { return false; }, getHTML() { return this.innerHTML; },
+  get activeElement() { return faro.activeIn(this); },
   elementFromPoint(x, y) { return this.elementsFromPoint(x, y)[0] ?? null; },
   elementsFromPoint(x, y) { return faro.hit(x, y).filter((e) => e.getRootNode() === this); },
   get styleSheets() { return faro.sheetList(this); }, get adoptedStyleSheets() { return faro.adoptedSheets(this); }, set adoptedStyleSheets(v) { faro.adoptedSheets(this, v); },
@@ -154,30 +153,68 @@ const inline = { get() { if (!styles.has(this)) styles.set(this, faro.inlineStyl
 
 // ---------------------------------------------------------------------- foco
 
-const FOCUSABLE = ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'IFRAME', 'SUMMARY'];
+const FOCUSABLE = ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'IFRAME'];
+/** El `<summary>` que abre y cierra un `<details>`. */
+faro.isSummary = (e) => e?.tagName === 'SUMMARY' && e.parentElement?.tagName === 'DETAILS' && [...e.parentElement.children].find((c) => c.tagName === 'SUMMARY') === e;
 const isDisabled = (e) => ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'FIELDSET'].includes(e.tagName) && e.matches(':disabled');
-faro.isFocusable = (e) => faro.isElement(e) && e.isConnected && !isDisabled(e) && !e.closest('[inert]') && faro.isRendered(e)
-  && (e.hasAttribute('tabindex') || (FOCUSABLE.includes(e.tagName) && e.type !== 'hidden') || ((e.tagName === 'A' || e.tagName === 'AREA') && e.hasAttribute('href')) || e.isContentEditable);
+faro.isFocusable = (e) => faro.isElement(e) && e.isConnected && !isDisabled(e) && !e.closest('[inert]') && faro.isShown(e)
+  && (e.hasAttribute('tabindex') || (FOCUSABLE.includes(e.tagName) && e.type !== 'hidden') || ((e.tagName === 'A' || e.tagName === 'AREA') && e.hasAttribute('href') && !e.isContentEditable) || faro.isSummary(e) || (e.isContentEditable && !e.parentElement?.isContentEditable));
+/**
+ * Quién se queda con el foco que se le da a `e`, o `null`. Un componente con `delegatesFocus` no lo coge él: es para lo que ya lo tenga dentro, o para lo primero que lo admita.
+ */
+faro.focusTarget = (e) => {
+  const root = faro.shadowRoot(e);
+  if (!root?.delegatesFocus) return faro.isFocusable(e) ? e : null;
+  for (let at = faro.focused(); at; at = faro.isShadow(at.getRootNode()) ? at.getRootNode().host : null) if (e.contains(at)) return faro.focused();
+  return faro.firstTarget(root);
+};
+/** El primero que puede recibir el foco en un componente o en un diálogo. Va antes quien lo pide con `autofocus`. */
+faro.firstTarget = (root) => {
+  for (const list of [root.querySelectorAll('[autofocus]'), root.querySelectorAll('*')]) for (const e of list) { const to = faro.focusTarget(e); if (to) return to; }
+  return null;
+};
+let left = null;
+/** De dónde sale el tabulador si nadie tiene el foco: de lo último que lo tuvo, de donde se ha pulsado o de donde ha llevado un enlace a la propia página. */
+faro.setTabStart = (e) => { left = new WeakRef(e); };
+faro.tabStart = () => { const e = faro.focused() ?? left?.deref(); return e?.isConnected ? e : null; };
+let isByMouse = false;
+/** La persona ha tocado el ratón o el teclado. De eso depende que se vea el borde del foco cuando lo mueve un programa; si no ha tocado nada, se ve. */
+faro.setHand = (isMouse) => {
+  if (isMouse === isByMouse) return;
+  isByMouse = isMouse;
+  const e = faro.focused();
+  if (e && !isMouse) faro.setState(e, 'focus-visible', true);
+};
+/** Da el foco a `e`, o se lo quita a quien lo tenga. Mientras se entera el de antes no lo tiene nadie, y si él se lo da a otro, ahí se queda. */
 faro.focus = (e, byKeyboard = false) => {
-  const old = faro.focused();
+  const old = faro.focused(), { FocusEvent } = faro.Events;
   if (e === old) return;
-  const { FocusEvent } = faro.Events;
-  const before = old && valueWhenFocused.get(old);
-  // Lo que se estuviera componiendo se queda como está antes de irse.
-  faro.settle?.(old);
-  faro.setFocused(e, byKeyboard);
-  faro.controls?.focused(e, old, byKeyboard === 'back' ? 'last' : 'first');
   if (old) {
-    if (before !== undefined && before !== old.value) faro.fire(old, 'change', Event, { bubbles: true });
+    // Lo que se estuviera componiendo se queda como está antes de irse.
+    faro.settle?.(old);
+    faro.setFocused(null, false, e);
+    faro.controls?.focused(null, old);
+    faro.leaving?.(old);
+    if (valueWhenFocused.has(old) && valueWhenFocused.get(old) !== old.value) faro.fire(old, 'change', Event, { bubbles: true });
     faro.fire(old, 'blur', FocusEvent, { relatedTarget: e, composed: true });
+    if (e && faro.focused()) { faro.missFocus(e); e = null; }
     faro.fire(old, 'focusout', FocusEvent, { relatedTarget: e, bubbles: true, composed: true });
   }
-  if (e && faro.focused() === e) {
-    if (faro.isTextField(e)) valueWhenFocused.set(e, e.value);
-    faro.fire(e, 'focus', FocusEvent, { relatedTarget: old, composed: true });
-    faro.fire(e, 'focusin', FocusEvent, { relatedTarget: old, bubbles: true, composed: true });
-  }
+  if (!e) return;
+  if (old && (faro.focused() || !faro.isFocusable(e))) { faro.missFocus(e); return; }
+  faro.setTabStart(e);
+  faro.setFocused(e, byKeyboard || !isByMouse || e.isContentEditable);
+  faro.controls?.focused(e, null, byKeyboard === 'back' ? 'last' : 'first');
+  if (faro.isTextField(e)) valueWhenFocused.set(e, e.value);
+  // Quien escucha ya encuentra el cursor en su sitio.
+  faro.entering?.(e);
+  faro.fire(e, 'focus', FocusEvent, { relatedTarget: old, composed: true });
+  if (faro.focused() === e) faro.fire(e, 'focusin', FocusEvent, { relatedTarget: old, bubbles: true, composed: true });
 };
+/** Se va de la página quien lo tenía. Chromium lo cuenta como si lo soltara; Safari y Firefox no dicen nada. */
+faro.hook('focusLost', () => faro.focus(null));
+/** Puede que lo hayan escondido o desactivado: entonces deja de tenerlo, y el teclado vuelve a la página. */
+faro.hook('focusDoubted', () => { if (!faro.isFocusable(faro.focused())) faro.focus(null); });
 const valueWhenFocused = new WeakMap();
 /** Ya se ha contado que un campo ha cambiado: al irse de él no hay que repetirlo. */
 faro.noteValue = (e) => { if (valueWhenFocused.has(e)) valueWhenFocused.set(e, e.value); };
@@ -187,8 +224,8 @@ faro.activeIn = (root) => {
   return e;
 };
 const focusing = {
-  focus(o) { let e = this; const root = faro.shadowRoot(this); if (!faro.isFocusable(e) && root) e = [...root.querySelectorAll('*')].find(faro.isFocusable) ?? e; if (faro.focused() === e || !faro.isFocusable(e)) return; faro.focus(e); if (!o?.preventScroll) faro.reveal(e, 'needed', 'needed'); },
-  blur() { if (faro.focused() === this) faro.focus(null); },
+  focus(o) { const e = faro.focusTarget(this); if (!e || e === faro.focused()) return; faro.focus(e); if (!o?.preventScroll) faro.reveal(e, 'needed', 'needed'); },
+  blur() { if (faro.activeIn(this.getRootNode()) === this) faro.focus(null); },
 };
 
 // ---------------------------------------------------------------------- HTMLElement
@@ -227,7 +264,7 @@ faro.properties(HTMLElement.prototype, {
   spellcheck: { get() { return this.getAttribute('spellcheck') !== 'false'; }, set(v) { this.setAttribute('spellcheck', !!v); } },
   draggable: { get() { return this.getAttribute('draggable') === 'true' || (!this.hasAttribute('draggable') && (this.tagName === 'IMG' || (this.tagName === 'A' && this.hasAttribute('href')))); }, set(v) { this.setAttribute('draggable', !!v); } },
   contentEditable: choice('contenteditable', EDITABLE, 'inherit'), enterKeyHint: text('enterkeyhint'), inputMode: text('inputmode'), autocapitalize: text('autocapitalize'),
-  tabIndex: { get() { const n = parseInt(this.getAttribute('tabindex'), 10); return Number.isFinite(n) ? n : FOCUSABLE.includes(this.tagName) || (['A', 'AREA'].includes(this.tagName) && this.hasAttribute('href')) ? 0 : -1; }, set(v) { this.setAttribute('tabindex', Math.trunc(v) || 0); } },
+  tabIndex: { get() { const n = parseInt(this.getAttribute('tabindex'), 10); return Number.isFinite(n) ? n : FOCUSABLE.includes(this.tagName) || faro.isSummary(this) || (['A', 'AREA'].includes(this.tagName) && this.hasAttribute('href')) ? 0 : -1; }, set(v) { this.setAttribute('tabindex', Math.trunc(v) || 0); } },
   popover: { get() { const v = this.getAttribute('popover'); return v === null ? null : v === '' || v.toLowerCase() === 'auto' ? 'auto' : v.toLowerCase() === 'hint' ? 'hint' : 'manual'; }, set(v) { v === null ? this.removeAttribute('popover') : this.setAttribute('popover', v); } },
 });
 faro.mixin(SVGElement.prototype, { ...focusing, get dataset() { return dataset(this); }, get ownerSVGElement() { return this.parentElement?.closest('svg') ?? null; }, get viewportElement() { return this.ownerSVGElement; } });
@@ -338,7 +375,7 @@ html('HTMLAnchorElement', { ...anchor, text: { get() { return this.textContent; 
 html('HTMLAreaElement', { ...anchor, alt: text('alt'), coords: text('coords'), shape: text('shape') }, HTMLElement, { toString() { return this.href; } });
 for (const c of [HTMLAnchorElement, HTMLAreaElement]) faro.urlParts(c.prototype, (e) => e.href, (e, v) => { e.href = v; });
 
-const size = (name, at) => ({ get() { return faro.isRendered(this) ? Math.round(faro.rect(this)[at]) : parseInt(this.getAttribute(name), 10) || Math.round(faro.image(this)[at - 1]); }, set(v) { this.setAttribute(name, Math.trunc(v) || 0); } });
+const size = (name, at) => ({ get() { return faro.isRendered(this) ? Math.round(faro.rect(this)[at] / faro.zoomOf(this)) : parseInt(this.getAttribute(name), 10) || Math.round(faro.image(this)[at - 1]); }, set(v) { this.setAttribute(name, Math.trunc(v) || 0); } });
 html('HTMLImageElement', {
   src: link('src'), srcset: text('srcset'), sizes: text('sizes'), alt: text('alt'), name: text('name'), useMap: text('usemap'), isMap: flag('ismap'),
   crossOrigin: { get() { const v = this.getAttribute('crossorigin'); return v === null ? null : v.toLowerCase() === 'use-credentials' ? 'use-credentials' : 'anonymous'; }, set(v) { v === null ? this.removeAttribute('crossorigin') : this.setAttribute('crossorigin', v); } },
@@ -347,7 +384,7 @@ html('HTMLImageElement', {
 }, HTMLElement, {
   get naturalWidth() { return Math.round(faro.image(this)[1]); }, get naturalHeight() { return Math.round(faro.image(this)[2]); },
   get complete() { return !(this.hasAttribute('src') || this.hasAttribute('srcset')) || faro.image(this)[3]; }, get currentSrc() { return faro.image(this)[0]; },
-  get x() { return faro.offset(this)[0]; }, get y() { return faro.offset(this)[1]; },
+  get x() { return faro.offsetOnScreen(this)[0]; }, get y() { return faro.offsetOnScreen(this)[1]; },
   decode() {
     return new Promise((ok, no) => {
       const end = () => (faro.image(this)[4] ? no(new DOMException('The source image cannot be decoded.', 'EncodingError')) : ok());
@@ -444,7 +481,7 @@ html('HTMLDialogElement', { open: flag('open'), closedBy: text('closedby') }, HT
   requestClose(value) { if (faro.fire(this, 'cancel', Event, { cancelable: true })) this.close(value); },
 });
 const previous = new WeakMap();
-const focusFirst = (e) => { const to = e.querySelector('[autofocus]') ?? [...e.querySelectorAll('*')].find(faro.isFocusable); if (to) to.focus(); else faro.focus(null); };
+const focusFirst = (e) => { const to = faro.firstTarget(e); if (to) to.focus(); else faro.focus(null); };
 faro.modal = () => top.findLast((e) => e.tagName === 'DIALOG') ?? null;
 /** `source` es lo que lo ha abierto, si se sabe: a eso se ancla. */
 faro.togglePopover = (e, open, source = null) => {

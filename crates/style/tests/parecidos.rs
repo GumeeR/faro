@@ -3,10 +3,12 @@
 //! En las pruebas, cada vez que `faro-css` da un estilo aprovechado calcula también el de verdad y exige que sean iguales. Aquí se le ponen
 //! delante páginas y reglas al azar, escogidas para que casi todo se parezca a algo y casi nada sea lo mismo.
 
+use std::ops::RangeInclusive;
+use std::rc::Rc;
 use std::sync::Arc;
 
 use faro_base::Size;
-use faro_css::{Device, ElementState, ParseContext, PseudoElement, SheetSource, Stylesheet};
+use faro_css::{Device, ElementState, ParseContext, PseudoElement, RuleSet, SheetSource, Stylesheet};
 use faro_dom::{Document, NodeId, Recording, ShadowInit};
 use faro_style::{Host, StyleTree, document_state};
 
@@ -160,6 +162,9 @@ fn stylesheet(dice: &mut Dice) -> String {
         if dice.roll(6) == 0 {
             selector = format!("{}{selector}", dice.pick(&[":scope ", ":scope > ", "> ", ":host > ", ":host, "]));
         }
+        if dice.roll(6) == 0 {
+            selector = dice.pick(ACROSS).to_owned();
+        }
         let (pseudo, first, second) = (dice.pick(PSEUDOS), dice.pick(DECLARATIONS), dice.pick(DECLARATIONS));
         let rule = format!("{selector}{pseudo} {{ {first}; {second} }}");
         css += &match dice.roll(14) {
@@ -171,6 +176,22 @@ fn stylesheet(dice: &mut Dice) -> String {
     }
     css
 }
+
+/// Los que pasan de un árbol a otro.
+const ACROSS: &[&str] = &[
+    ":host",
+    ":host(.a)",
+    ":host(:hover)",
+    ":host(.b) p",
+    ":host(:first-child) .a",
+    ":host-context(.a) p",
+    "::slotted(*)",
+    "::slotted(.b)",
+    "slot.a::slotted(p)",
+    "::part(x)",
+    ".b::part(x)",
+    "p::part(y):hover",
+];
 
 struct Mouse(Option<NodeId>);
 
@@ -190,19 +211,21 @@ fn dress(document: &mut Document, node: NodeId, dice: &mut Dice) {
         4 => document.set_attr(node, "style", dice.pick(&["color: blue", "", "display: none", "--v: 9px"])),
         5 => document.set_attr(node, "href", "/"),
         6 => document.set_attr(node, "type", dice.pick(&["checkbox", "submit", "date"])),
+        7 if dice.roll(2) == 0 => document.set_attr(node, "part", dice.pick(&["x", "y", "x y"])),
+        7 if dice.roll(2) == 0 => document.set_attr(node, "exportparts", dice.pick(&["x", "y: x"])),
         7 => document.set_attr(node, "width", "50"),
         _ => document.set_attr(node, "lang", dice.pick(&["es", "en", "es-CO", ""])),
     }
 }
 
-fn grow(document: &mut Document, parents: &mut Vec<NodeId>, dice: &mut Dice) {
+fn grow(document: &mut Document, parents: &mut Vec<NodeId>, shadows: usize, dice: &mut Dice) {
     let parent = parents[dice.roll(parents.len())];
     let node = document.create_element(dice.pick(TAGS));
     for _ in 0..dice.roll(3) {
         dress(document, node, dice);
     }
     document.append_child(parent, node).unwrap();
-    if dice.roll(14) == 0
+    if dice.roll(shadows) == 0
         && let Ok(shadow) = document.attach_shadow(node, ShadowInit::default())
     {
         for tag in ["p", "slot"] {
@@ -222,11 +245,45 @@ fn sheets(styles: &mut StyleTree, document: &Document, css: &str) {
     styles.set_sheets(document.root(), &[SheetSource { sheet: &sheet, media: None, owner: None }]);
 }
 
-/// La misma hoja, dentro de los árboles de sombra de esos elementos.
-fn shadow_sheets(styles: &mut StyleTree, document: &Document, css: &str, nodes: &[NodeId]) {
-    let sheet = Stylesheet::parse(css, &ParseContext::default());
-    for shadow in nodes.iter().filter_map(|node| document.shadow_root(*node)) {
-        styles.set_sheets(shadow, &[SheetSource { sheet: &sheet, media: None, owner: None }]);
+/// Unas pocas listas de hojas que se reparten entre los árboles de sombra.
+struct Shadows {
+    lists: Vec<String>,
+    /// Cuál le ha tocado a cada uno. La que no existe es no tener ninguna.
+    of: Vec<(NodeId, usize)>,
+}
+
+impl Shadows {
+    /// Reparte entre los que aún no tienen.
+    fn deal(&mut self, document: &Document, nodes: &[NodeId], dice: &mut Dice) {
+        for shadow in nodes.iter().filter_map(|node| document.shadow_root(*node)) {
+            if !self.of.iter().any(|(known, _)| *known == shadow) {
+                self.of.push((shadow, dice.roll(self.lists.len() + 1)));
+            }
+        }
+    }
+
+    /// Las pone como lo hace la página: cada lista se prepara una vez, y solo se recalcula lo que puede cambiar.
+    fn share(&self, styles: &mut StyleTree, document: &Document, prepared: &mut [Option<Rc<RuleSet>>]) {
+        for (shadow, list) in &self.of {
+            let rules = self.lists.get(*list).map(|css| {
+                let fresh = || {
+                    let sheet = Stylesheet::parse(css, &ParseContext::default());
+                    Rc::new(styles.prepare(&[SheetSource { sheet: &sheet, media: None, owner: None }]))
+                };
+                prepared[*list].get_or_insert_with(fresh).clone()
+            });
+            styles.set_rules(document, *shadow, rules);
+        }
+    }
+
+    /// Las pone una por una, y se recalcula todo.
+    fn set(&self, styles: &mut StyleTree) {
+        for (shadow, list) in &self.of {
+            if let Some(css) = self.lists.get(*list) {
+                let sheet = Stylesheet::parse(css, &ParseContext::default());
+                styles.set_sheets(*shadow, &[SheetSource { sheet: &sheet, media: None, owner: None }]);
+            }
+        }
     }
 }
 
@@ -257,7 +314,17 @@ fn look(styles: &mut StyleTree, document: &Document, mouse: &Mouse, nodes: &[Nod
 
 #[test]
 fn lo_que_se_comparte_es_lo_que_habria_salido() {
-    for seed in 1..=800_u64 {
+    check(1..=800, 30, 14);
+}
+
+#[test]
+fn y_tambien_entre_componentes() {
+    check(1..=500, 45, 4);
+}
+
+/// Páginas de `size` elementos, de los que uno de cada `shadows` tiene un árbol de sombra.
+fn check(seeds: RangeInclusive<u64>, size: usize, shadows: usize) {
+    for seed in seeds {
         let mut dice = Dice(seed.wrapping_mul(0x9e37_79b9_7f4a_7c15));
         let mut css = stylesheet(&mut dice);
         let mut document = Document::new();
@@ -265,15 +332,17 @@ fn lo_que_se_comparte_es_lo_que_habria_salido() {
         document.append_child(document.root(), html).unwrap();
         document.append_child(html, body).unwrap();
         let mut nodes = vec![body];
-        for _ in 0..30 {
-            grow(&mut document, &mut nodes, &mut dice);
+        for _ in 0..size {
+            grow(&mut document, &mut nodes, shadows, &mut dice);
         }
         document.set_recording(Recording::Changes);
         let device = || Device::new(Size::new(800.0, 600.0));
         let mut styles = StyleTree::new(device(), false, None);
         sheets(&mut styles, &document, &css);
-        let inner = stylesheet(&mut dice);
-        shadow_sheets(&mut styles, &document, &inner, &nodes);
+        let mut inner = Shadows { lists: (0..2).map(|_| stylesheet(&mut dice)).collect(), of: Vec::new() };
+        let mut prepared = vec![None; inner.lists.len()];
+        inner.deal(&document, &nodes, &mut dice);
+        inner.share(&mut styles, &document, &mut prepared);
         let mut mouse = Mouse(None);
         for step in 0..6 {
             let mutations = document.take_mutations();
@@ -281,11 +350,12 @@ fn lo_que_se_comparte_es_lo_que_habria_salido() {
             styles.update(&document, &mouse);
             let mut fresh = StyleTree::new(device(), false, None);
             sheets(&mut fresh, &document, &css);
-            shadow_sheets(&mut fresh, &document, &inner, &nodes);
+            inner.set(&mut fresh);
             fresh.update(&document, &mouse);
             let (ours, theirs) =
                 (look(&mut styles, &document, &mouse, &nodes), look(&mut fresh, &document, &mouse, &nodes));
             for (ours, theirs) in ours.iter().zip(&theirs) {
+                let inner = inner.lists.join("\n-- o\n");
                 assert_eq!(ours, theirs, "semilla {seed}, paso {step}\n{css}\n-- en la sombra\n{inner}");
             }
             // Casi siempre cambian varias cosas a la vez, también fuera del documento.
@@ -294,7 +364,7 @@ fn lo_que_se_comparte_es_lo_que_habria_salido() {
                 dress(&mut document, node, &mut dice);
             }
             let node = nodes[dice.roll(nodes.len())];
-            let action = dice.roll(7);
+            let action = dice.roll(9);
             if matches!(action, 0 | 4)
                 && let Some(over) = mouse.0.take_if(|over| document.inclusive_ancestors(*over).any(|id| id == node))
             {
@@ -316,11 +386,24 @@ fn lo_que_se_comparte_es_lo_que_habria_salido() {
                     sheets(&mut styles, &document, &css);
                 }
                 3 => {
-                    (0..3).for_each(|_| grow(&mut document, &mut nodes, &mut dice));
-                    shadow_sheets(&mut styles, &document, &inner, &nodes);
+                    (0..3).for_each(|_| grow(&mut document, &mut nodes, shadows, &mut dice));
+                    inner.deal(&document, &nodes, &mut dice);
+                    inner.share(&mut styles, &document, &mut prepared);
                 }
                 // A otro sitio. Si cae dentro de sí mismo se queda donde estaba.
                 4 if node != body => _ = document.append_child(nodes[dice.roll(nodes.len())], node),
+                // Una raíz pasa a tener otra lista, o ninguna.
+                5 if !inner.of.is_empty() => {
+                    let (at, list) = (dice.roll(inner.of.len()), dice.roll(inner.lists.len() + 1));
+                    inner.of[at].1 = list;
+                    inner.share(&mut styles, &document, &mut prepared);
+                }
+                // Cambia una hoja, y con ella todas las que la usan.
+                6 => {
+                    let list = dice.roll(inner.lists.len());
+                    (inner.lists[list], prepared[list]) = (stylesheet(&mut dice), None);
+                    inner.share(&mut styles, &document, &mut prepared);
+                }
                 _ => dress(&mut document, node, &mut dice),
             }
         }

@@ -176,6 +176,12 @@ pub(crate) struct TextStyle {
 }
 
 impl TextStyle {
+    /// Con este y con otro, las letras salen iguales.
+    pub fn shapes_like(&self, other: &TextStyle) -> bool {
+        let spacing = |style: &TextStyle| (style.letter_spacing, style.word_spacing);
+        spacing(self) == spacing(other) && self.request == other.request
+    }
+
     pub fn new(fonts: &FontContext, style: &ComputedStyle) -> TextStyle {
         let request = font_request(style);
         let font = fonts.primary(&request);

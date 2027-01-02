@@ -118,7 +118,7 @@ impl Core {
 
     /// Acaba un fotograma. Lo que hayan cambiado sus guiones es de este, no del siguiente.
     pub fn end_frame(&mut self) {
-        if self.animations.is_carrying() && self.styles.is_dirty() {
+        if self.animations.is_carrying() && self.awaits_styles() {
             self.update_styles();
         }
         self.shared.clock.set_framing(false);
@@ -126,7 +126,7 @@ impl Core {
 
     /// Lo que mueve otro se va a recalcular si alguien pregunta por los estilos, o si cambian: lo que empiece ahora sale de donde se ve.
     pub(super) fn catch_up_if_asked(&mut self) {
-        let is_dirty = self.styles.is_dirty();
+        let is_dirty = self.awaits_styles();
         if self.animations.is_carrying() && (is_dirty || self.shared.clock.is_running()) {
             self.look_at_clock();
             self.catch_up(is_dirty);
@@ -137,7 +137,7 @@ impl Core {
     pub(super) fn catch_up_now(&mut self) {
         if self.animations.is_carrying() {
             self.look_at_clock();
-            self.catch_up(self.styles.is_dirty());
+            self.catch_up(self.awaits_styles());
         }
     }
 
@@ -155,7 +155,7 @@ impl Core {
             if let Some(hour) = self.shared.clock.last() {
                 self.animations.set_hour(hour);
             }
-            self.catch_up(self.styles.is_dirty());
+            self.catch_up(self.awaits_styles());
         }
     }
 

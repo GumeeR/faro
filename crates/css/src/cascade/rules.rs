@@ -299,6 +299,8 @@ pub struct RuleSet {
     pub(super) id: u64,
     /// Alguna está en un `@starting-style`.
     starts: bool,
+    /// Alguna está en un `@scope` que no dice cuál es su raíz.
+    is_placed: bool,
     /// De qué pseudoelementos habla alguna.
     pseudos: Vec<PseudoElement>,
     /// Los selectores que van en [`Drawer::Plain`].
@@ -322,6 +324,7 @@ impl RuleSet {
                 triggers: Triggers::default(),
                 id: NEXT.fetch_add(1, Ordering::Relaxed),
                 starts: false,
+                is_placed: false,
                 pseudos: Vec::new(),
                 plain: Vec::new(),
             },
@@ -347,6 +350,26 @@ impl RuleSet {
             }
         }
         builder.finish()
+    }
+
+    /// Un número distinto en cada conjunto que se hace.
+    pub fn id(&self) -> u64 {
+        self.id
+    }
+
+    /// Cuántas reglas son.
+    pub fn len(&self) -> usize {
+        self.rules.len()
+    }
+
+    /// Verdadero si no hay ninguna.
+    pub fn is_empty(&self) -> bool {
+        self.rules.is_empty()
+    }
+
+    /// Verdadero si lo que dicen depende de dónde esté el `<style>` de sus hojas ([`SheetSource::owner`]): no les valen a otras iguales de otro sitio.
+    pub fn depends_on_owner(&self) -> bool {
+        self.is_placed
     }
 
     /// Verdadero si las consultas de medios de sus hojas siguen dando lo mismo con este dispositivo.
@@ -506,6 +529,7 @@ impl Builder<'_> {
                 for list in rule.start.iter().chain(&rule.end) {
                     list.selectors().iter().for_each(|selector| self.out.triggers.add_edge(selector));
                 }
+                self.out.is_placed |= rule.start.is_none();
                 let scope = Some(self.scope_chain(rule, place));
                 self.rules(sheet, children, &Place { selectors: None, scope, ..place.clone() });
             }

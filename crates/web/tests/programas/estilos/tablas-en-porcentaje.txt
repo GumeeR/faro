@@ -1,0 +1,154 @@
+— suelta
+tres que suman cien 500 150 200 150
+una sola 500 159 200 141
+una sola pequeña 700 90 610
+suman cien y sobra otra 700 330 330 40
+pasan de cien 150 120 30
+— rejilla
+tres que suman cien 700 210 280 210
+una sola 700 222 280 198
+una sola pequeña 700 90 610
+suman cien y sobra otra 700 330 330 40
+pasan de cien 700 560 140
+— dentro de una rejilla
+tres que suman cien 500 150 200 150
+una sola 500 159 200 141
+una sola pequeña 700 90 610
+suman cien y sobra otra 700 330 330 40
+pasan de cien 150 120 30
+— rejilla sin estirar
+tres que suman cien 370 90 200 80
+una sola 370 90 200 80
+una sola pequeña 130 90 40
+suman cien y sobra otra 90 20 30 40
+pasan de cien 50 20 30
+— flexible
+tres que suman cien 370 90 200 80
+una sola 370 90 200 80
+una sola pequeña 130 90 40
+suman cien y sobra otra 90 20 30 40
+pasan de cien 50 20 30
+— dentro de una flexible
+tres que suman cien 500 150 200 150
+una sola 500 159 200 141
+una sola pequeña 700 90 610
+suman cien y sobra otra 700 330 330 40
+pasan de cien 150 120 30
+— dentro de una flexible sin estirar
+tres que suman cien 370 90 200 80
+una sola 370 90 200 80
+una sola pequeña 130 90 40
+suman cien y sobra otra 90 20 30 40
+pasan de cien 50 20 30
+— flexible en columna
+tres que suman cien 500 150 200 150
+una sola 500 159 200 141
+una sola pequeña 700 90 610
+suman cien y sobra otra 700 330 330 40
+pasan de cien 150 120 30
+— flotante
+tres que suman cien 500 150 200 150
+una sola 500 159 200 141
+una sola pequeña 700 90 610
+suman cien y sobra otra 700 330 330 40
+pasan de cien 150 120 30
+— flotante en rejilla
+tres que suman cien 370 90 200 80
+una sola 370 90 200 80
+una sola pequeña 130 90 40
+suman cien y sobra otra 90 20 30 40
+pasan de cien 50 20 30
+— en una celda
+tres que suman cien 370 90 200 80
+una sola 370 90 200 80
+una sola pequeña 130 90 40
+suman cien y sobra otra 90 20 30 40
+pasan de cien 50 20 30
+— en una celda ancha
+tres que suman cien 500 150 200 150
+una sola 500 159 200 141
+una sola pequeña 650 90 560
+suman cien y sobra otra 650 305 305 40
+pasan de cien 150 120 30
+— estrecha
+tres que suman cien 370 90 200 80
+una sola 370 90 200 80
+una sola pequeña 300 90 210
+suman cien y sobra otra 300 129 131 40
+pasan de cien 150 120 30
+— absoluta
+tres que suman cien 500 150 200 150
+una sola 500 159 200 141
+una sola pequeña 800 90 710
+suman cien y sobra otra 800 380 380 40
+pasan de cien 150 120 30
+— width: max-content
+suelta tres que suman cien 370 90 200 80
+suelta suman cien y sobra otra 90 20 30 40
+dentro de una rejilla tres que suman cien 370 90 200 80
+dentro de una rejilla suman cien y sobra otra 90 20 30 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— width: min-content
+suelta tres que suman cien 370 90 200 80
+suelta suman cien y sobra otra 90 20 30 40
+dentro de una rejilla tres que suman cien 370 90 200 80
+dentro de una rejilla suman cien y sobra otra 90 20 30 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— width: fit-content
+suelta tres que suman cien 500 150 200 150
+suelta suman cien y sobra otra 700 330 330 40
+dentro de una rejilla tres que suman cien 500 150 200 150
+dentro de una rejilla suman cien y sobra otra 700 330 330 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— max-width: 400px
+suelta tres que suman cien 400 103 200 97
+suelta suman cien y sobra otra 400 179 181 40
+dentro de una rejilla tres que suman cien 400 103 200 97
+dentro de una rejilla suman cien y sobra otra 400 179 181 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— width: 50%
+suelta tres que suman cien 370 90 200 80
+suelta suman cien y sobra otra 350 154 156 40
+dentro de una rejilla tres que suman cien 370 90 200 80
+dentro de una rejilla suman cien y sobra otra 350 154 156 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— margin: 0 auto
+suelta tres que suman cien 500 150 200 150
+suelta suman cien y sobra otra 700 330 330 40
+dentro de una rejilla tres que suman cien 500 150 200 150
+dentro de una rejilla suman cien y sobra otra 700 330 330 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— table-layout: fixed
+suelta tres que suman cien 500 150 200 150
+suelta suman cien y sobra otra 700 330 330 40
+dentro de una rejilla tres que suman cien 500 150 200 150
+dentro de una rejilla suman cien y sobra otra 700 330 330 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— float: right
+suelta tres que suman cien 500 150 200 150
+suelta suman cien y sobra otra 700 330 330 40
+dentro de una rejilla tres que suman cien 500 150 200 150
+dentro de una rejilla suman cien y sobra otra 700 330 330 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— display: inline-table
+suelta tres que suman cien 500 150 200 150
+suelta suman cien y sobra otra 700 330 330 40
+dentro de una rejilla tres que suman cien 500 150 200 150
+dentro de una rejilla suman cien y sobra otra 700 330 330 40
+en una celda tres que suman cien 370 90 200 80
+en una celda suman cien y sobra otra 90 20 30 40
+— border-collapse: separate; border-spacing: 3px
+suelta tres que suman cien 512 150 200 150
+suelta suman cien y sobra otra 700 324 324 40
+dentro de una rejilla tres que suman cien 512 150 200 150
+dentro de una rejilla suman cien y sobra otra 700 324 324 40
+en una celda tres que suman cien 382 90 200 80
+en una celda suman cien y sobra otra 102 20 30 40

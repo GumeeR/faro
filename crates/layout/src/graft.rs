@@ -53,7 +53,7 @@ impl LayoutTree {
         let old = &self[id];
         let (before, parent, letter) = (old.traits, old.parent, self.letters[id.index()]);
         let (seen, extent) = (old.seen, old.extent);
-        self.has_contents |= fresh.has_contents;
+        self.contents.extend(&fresh.contents);
         self.splice(self.branch(id), parent, fresh.boxes);
         self.letters[id.index()] = letter;
         // Lo que asomaba se queda hasta que se vuelva a medir: si no, al quedarse vacía no se notaría que ha cambiado.
@@ -65,7 +65,7 @@ impl LayoutTree {
 
     /// Mete una rama nueva entre las hijas de una caja, en el puesto `place`.
     pub(crate) fn insert(&mut self, container: BoxId, place: usize, fresh: LayoutTree) -> BoxId {
-        self.has_contents |= fresh.has_contents;
+        self.contents.extend(&fresh.contents);
         let at = self[container].children.get(place).map_or_else(|| self.branch(container).end, |next| next.index());
         self.splice(at..at, Some(container), fresh.boxes);
         let id = self.id_at(at);

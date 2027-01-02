@@ -143,11 +143,14 @@ impl Target {
         self.listeners.borrow().iter().any(|listener| &*listener.kind == kind && self.is_set(listener))
     }
 
-    /// Pone o quita la función de una propiedad `on…`. La primera vez ocupa su sitio entre las demás, y ya no lo cambia; tampoco si es `passive`.
+    /// Pone o quita la función de una propiedad `on…`. Ocupa su sitio entre las demás mientras haya alguna, aunque se cambie por otra, y lo pierde al quitarla.
     pub fn set_handler(&self, kind: &str, handler: Handler, passive: bool) {
         let kind: Rc<str> = kind.into();
-        let is_known = self.handlers.borrow().contains_key(&kind);
-        if !is_known && !matches!(handler, Handler::None) {
+        let is_none = matches!(handler, Handler::None);
+        let place = self.listeners.borrow().iter().position(|own| own.callback.is_none() && own.kind == kind);
+        if let Some(place) = place.filter(|_| is_none) {
+            self.listeners.borrow_mut().remove(place).is_removed.set(true);
+        } else if place.is_none() && !is_none {
             self.listeners.borrow_mut().push(Rc::new(Listener {
                 kind: kind.clone(),
                 callback: None,
@@ -157,7 +160,7 @@ impl Target {
                 is_removed: Cell::new(false),
             }));
         }
-        if is_known || !matches!(handler, Handler::None) {
+        if !is_none || self.handlers.borrow().contains_key(&kind) {
             let old = self.handlers.borrow_mut().insert(kind, handler);
             drop(old);
         }
@@ -337,6 +340,10 @@ fn add(ctx: &mut Context, this: &Value, args: &[Value]) -> JsResult {
     };
     if target.listeners.borrow().iter().any(is_same) {
         return Ok(Value::Undefined);
+    }
+    if !options.capture {
+        // La de un atributo estaba antes que esta, aunque nadie la haya mirado todavía.
+        event::load_attribute(&world(ctx), &target, &kind);
     }
     let passive = options.passive;
     let listener = Listener {

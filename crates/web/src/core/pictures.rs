@@ -88,6 +88,7 @@ impl Core {
     /// Suelta los píxeles que sobran y, si desde la última vez ha llegado bastante, las imágenes que ya no nombra nadie. Con los estilos al día.
     pub fn forget_images(&mut self) {
         self.images.trim();
+        self.sprites.sweep();
         if !self.images.is_sweep_due() {
             return;
         }

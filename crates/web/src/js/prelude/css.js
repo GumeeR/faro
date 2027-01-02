@@ -257,7 +257,7 @@ const look = (o, e, kin) => {
 };
 const leave = (o, e) => { watchers.get(e)?.delete(o); };
 const box = (r) => faro.record(DOMRectReadOnly.prototype, 'DOMRectReadOnly', r[0], r[1], r[2], r[3]), needsNew = (args, count, what) => { if (args.length < count) throw new TypeError(`Failed to ${what}: ${count} argument required, but only ${args.length} present.`); };
-/** Lo que comparten: lo de dentro es `{ callback, targets, … }`, y `kin` son todos los de su clase que miran algo. */
+/** Lo que comparten: lo de dentro es `{ callback, targets, … }`, y `kin` son todos los de su clase que miran algo. `add` dice si es algo nuevo. */
 const observer = (name, members) => {
   const inside = (o) => faro.need(o, name), fail = (what, why) => { throw new TypeError(`Failed to ${what}: parameter 1 is not of type '${why}'.`); };
   const c = { [name]: class {
@@ -270,8 +270,8 @@ const observer = (name, members) => {
       const own = inside(this), what = `execute 'observe' on '${name}'`;
       needsNew(arguments, 1, what);
       if (!faro.isElement(e)) fail(what, 'Element');
-      members.add(own, e, o, what);
-      look(this, e, members.kin);
+      // Mirar otra vez lo que ya se mira no es nada, y hay webs que lo hacen miles de veces.
+      if (members.add(own, e, o, what)) look(this, e, members.kin);
     }
     unobserve(e) {
       const own = inside(this), what = `execute 'unobserve' on '${name}'`;
@@ -314,12 +314,13 @@ observer('ResizeObserver', {
   add(own, e, o, what) {
     if (o != null && typeof o !== 'object' && typeof o !== 'function') throw new TypeError(`Failed to ${what}: The provided value is not of type 'ResizeObserverOptions'.`);
     const box = o?.box === undefined ? BOXES[0] : faro.oneOf(o.box, BOXES, 'ResizeObserverBoxOptions', `Failed to ${what}: Failed to read the 'box' property from 'ResizeObserverOptions': `);
-    if (own.targets.get(e)?.box === box) return;
+    if (own.targets.get(e)?.box === box) return false;
     // Con otra caja es como dejar de mirarlo y volver.
     own.targets.delete(e);
     own.targets.set(e, { box, last: null });
     // Lo de un dibujo y lo de otro documento pueden cambiar de tamaño sin que aquí se recoloque nada. Y los puntos de la pantalla dependen también de dónde cae.
     own.isRestless ||= isForeign(e) || faro.isDrawing(e) || box === BOXES[2];
+    return true;
   },
 });
 /**
@@ -382,7 +383,7 @@ const IntersectionObserver = observer('IntersectionObserver', {
     const root = o.root ?? null, margin = marginOf(o.rootMargin), thresholds = thresholdsOf(o.threshold);
     return { root, margin, thresholds, queue: [], sights: faro.newSights(null, margin, thresholds) };
   },
-  add: ({ targets, sights }, e) => { if (!targets.has(e)) targets.set(e, faro.addSight(sights, e)); },
+  add({ targets, sights }, e) { if (targets.has(e)) return false; targets.set(e, faro.addSight(sights, e)); return true; },
   drop: ({ targets, sights }, e) => { const number = targets.get(e); if (number) faro.removeSight(sights, number); },
   clear: ({ sights }) => faro.clearSights(sights),
 });

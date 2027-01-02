@@ -36,6 +36,7 @@ mod style;
 mod target;
 mod tokens;
 mod wheel;
+mod words;
 mod workers;
 mod world;
 
@@ -43,7 +44,7 @@ pub(crate) use animation::get_ready;
 pub(crate) use frames::{find_frames, unload};
 pub(crate) use live::tell_news;
 pub(crate) use media::{Media, tell_media};
-pub(crate) use mutation::{finish_images, finish_sheets};
+pub(crate) use mutation::{finish_images, finish_sheets, finish_uses};
 pub(crate) use natives::fonts::finish_fonts;
 pub(crate) use parcel::Parcel;
 pub(crate) use ports::Hub;
@@ -57,7 +58,8 @@ pub(crate) use world::{FRAME, Grid};
 pub(crate) use world::{Setup, WebHost, World, world};
 
 use faro_dom::{DomError, NodeId};
-use faro_js::{Args, Context, JsResult, NativeData, Trace, Tracer, Value};
+use faro_js::{Args, Context, JsResult, JsString, NativeData, StrView, Trace, Tracer, Value};
+use std::borrow::Cow;
 
 use self::target::Target;
 
@@ -146,6 +148,14 @@ fn require(ctx: &mut Context, args: &[Value], count: usize, what: &str) -> JsRes
     let message =
         format!("Failed to execute {what}: {count} argument{plural} required, but only {} present.", args.len());
     Err(ctx.type_error(message))
+}
+
+/// El contenido de una cadena, sin copiarlo si es ASCII, como casi todos los nombres.
+fn as_text(text: &JsString) -> Cow<'_, str> {
+    match text.view() {
+        StrView::Latin1(bytes) if bytes.is_ascii() => String::from_utf8_lossy(bytes),
+        _ => Cow::Owned(text.to_std_string()),
+    }
 }
 
 /// Un texto, o `null`.

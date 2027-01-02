@@ -1,0 +1,46 @@
+— lo elegido, visto desde cada sombra
+nada doc null 0 null 0 true 0 None "" true
+nada s null 0 null 0 true 0 None "" false
+nada s2 null 0 null 0 true 0 None "" false
+nada cer null 0 null 0 true 0 None "" false
+fuera doc #fuera  1 #fuera  4 false 1 Range "uer" true
+fuera s null 0 null 0 true 0 None "uer" false
+fuera s2 null 0 null 0 true 0 None "uer" false
+fuera cer null 0 null 0 true 0 None "uer" false
+uno doc #dentro uno 1 #dentro uno 5 false 1 Range "entr" true
+uno s #dentro uno 1 #dentro uno 5 false 1 Range "entr" false
+uno s2 null 0 null 0 true 0 None "entr" false
+uno cer null 0 null 0 true 0 None "entr" false
+hondo doc #muy dentro 1 #muy dentro 5 false 1 Range "uy d" true
+hondo s #document-fragment 1 #document-fragment 1 true 1 Range "uy d" false
+hondo s2 #muy dentro 1 #muy dentro 5 false 1 Range "uy d" false
+hondo cer null 0 null 0 true 0 None "uy d" false
+desde s doc BODY 1 BODY 1 true 1 Range "entr" true
+desde s s #dentro dos 1 #dentro dos 5 false 1 Range "entr" false
+desde s s2 null 0 null 0 true 0 None "entr" false
+desde s cer null 0 null 0 true 0 None "entr" false
+cerrada doc #cerrado 1 #cerrado 5 false 1 Range "erra" true
+cerrada s null 0 null 0 true 0 None "erra" false
+cerrada s2 null 0 null 0 true 0 None "erra" false
+cerrada cer #cerrado 1 #cerrado 5 false 1 Range "erra" false
+caret doc #dentro uno 3 #dentro uno 3 true 1 Caret "" true
+caret s #dentro uno 3 #dentro uno 3 true 1 Caret "" false
+caret s2 null 0 null 0 true 0 None "" false
+caret cer null 0 null 0 true 0 None "" false
+todo doc BODY 0 BODY 6 false 1 Range "fuera negrita\n\ntras" true
+todo s null 0 null 0 true 0 None "fuera negrita\n\ntras" false
+todo s2 null 0 null 0 true 0 None "fuera negrita\n\ntras" false
+todo cer null 0 null 0 true 0 None "fuera negrita\n\ntras" false
+vacia doc null 0 null 0 true 0 None "" true
+vacia s null 0 null 0 true 0 None "" false
+vacia s2 null 0 null 0 true 0 None "" false
+vacia cer null 0 null 0 true 0 None "" false
+rango doc #dentro uno 0 #dentro uno 6 false 1 Range "dentro" true
+rango s #dentro uno 0 #dentro uno 6 false 1 Range "dentro" false
+rango s2 null 0 null 0 true 0 None "dentro" false
+rango cer null 0 null 0 true 0 None "dentro" false
+mismo true false true
+iguales true false
+compuestos function none
+compuesto #dentro uno 0 #dentro uno 6
+compuesto 2 BODY 1 BODY 2

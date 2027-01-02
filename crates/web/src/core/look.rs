@@ -80,7 +80,7 @@ impl Core {
     /// Queda algo sin colocar, que al ponerse al día puede mover cosas.
     pub(crate) fn is_unsettled(&self) -> bool {
         !self.document.mutations().is_empty()
-            || self.styles.is_dirty()
+            || self.awaits_styles()
             || self.view.is_none()
             || self.stale > Change::Paint
     }

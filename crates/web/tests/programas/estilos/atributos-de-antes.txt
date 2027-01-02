@@ -1,0 +1,744 @@
+— td valign
+"top" top
+"middle" middle
+"bottom" bottom
+"baseline" baseline
+"TOP" top
+"top " top
+" middle" middle
+"bottom\n" bottom
+"center" middle
+"super" super
+"sub" sub
+"text-top" text-top
+"10px" 10px
+"50%" 50%
+"10" middle
+"inherit" middle
+"top;" middle
+"top !important" middle
+"" middle
+— th valign
+"top" top
+"middle" middle
+"bottom" bottom
+"baseline" baseline
+"TOP" top
+"top " top
+" middle" middle
+"bottom\n" bottom
+"center" middle
+"super" super
+"sub" sub
+"text-top" text-top
+"10px" 10px
+"50%" 50%
+"10" middle
+"inherit" middle
+"top;" middle
+"top !important" middle
+"" middle
+— tr valign
+"top" top
+"middle" middle
+"bottom" bottom
+"baseline" baseline
+"TOP" top
+"top " top
+" middle" middle
+"bottom\n" bottom
+"center" middle
+"super" super
+"sub" sub
+"text-top" text-top
+"10px" 10px
+"50%" 50%
+"10" middle
+"inherit" middle
+"top;" middle
+"top !important" middle
+"" middle
+— tbody valign
+"top" top
+"middle" middle
+"bottom" bottom
+"baseline" baseline
+"TOP" top
+"top " top
+" middle" middle
+"bottom\n" bottom
+"center" middle
+"super" super
+"sub" sub
+"text-top" text-top
+"10px" 10px
+"50%" 50%
+"10" middle
+"inherit" baseline
+"top;" middle
+"top !important" middle
+"" middle
+— thead valign
+"top" top
+"middle" middle
+"bottom" bottom
+"baseline" baseline
+"TOP" top
+"top " top
+" middle" middle
+"bottom\n" bottom
+"center" middle
+"super" super
+"sub" sub
+"text-top" text-top
+"10px" 10px
+"50%" 50%
+"10" middle
+"inherit" baseline
+"top;" middle
+"top !important" middle
+"" middle
+— col valign
+"top" top
+"middle" middle
+"bottom" bottom
+"baseline" baseline
+"TOP" top
+"top " top
+" middle" middle
+"bottom\n" bottom
+"center" baseline
+"super" super
+"sub" sub
+"text-top" text-top
+"10px" 10px
+"50%" 50%
+"10" baseline
+"inherit" baseline
+"top;" baseline
+"top !important" baseline
+"" baseline
+— colgroup valign
+"top" top
+"middle" middle
+"bottom" bottom
+"baseline" baseline
+"TOP" top
+"top " top
+" middle" middle
+"bottom\n" bottom
+"center" baseline
+"super" super
+"sub" sub
+"text-top" text-top
+"10px" 10px
+"50%" 50%
+"10" baseline
+"inherit" baseline
+"top;" baseline
+"top !important" baseline
+"" baseline
+— td align
+"left" -webkit-left
+"right" -webkit-right
+"center" -webkit-center
+"middle" -webkit-center
+"justify" justify
+"top" right
+"bottom" right
+"baseline" right
+"absmiddle" center
+"abscenter" right
+"absbottom" right
+"texttop" right
+"CENTER" -webkit-center
+" center" center
+"center " center
+"middle " right
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" right
+"inherit" right
+"char" right
+"none" right
+"center;" right
+"center !important" right
+"left right" right
+"" right
+— th align
+"left" -webkit-left
+"right" -webkit-right
+"center" -webkit-center
+"middle" -webkit-center
+"justify" justify
+"top" right
+"bottom" right
+"baseline" right
+"absmiddle" center
+"abscenter" right
+"absbottom" right
+"texttop" right
+"CENTER" -webkit-center
+" center" center
+"center " center
+"middle " right
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" right
+"inherit" right
+"char" right
+"none" right
+"center;" right
+"center !important" right
+"left right" right
+"" right
+— tr align
+"left" -webkit-left
+"right" -webkit-right
+"center" -webkit-center
+"middle" -webkit-center
+"justify" justify
+"top" right
+"bottom" right
+"baseline" right
+"absmiddle" center
+"abscenter" right
+"absbottom" right
+"texttop" right
+"CENTER" -webkit-center
+" center" center
+"center " center
+"middle " right
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" right
+"inherit" right
+"char" right
+"none" right
+"center;" right
+"center !important" right
+"left right" right
+"" right
+— tbody align
+"left" -webkit-left
+"right" -webkit-right
+"center" -webkit-center
+"middle" -webkit-center
+"justify" justify
+"top" right
+"bottom" right
+"baseline" right
+"absmiddle" center
+"abscenter" right
+"absbottom" right
+"texttop" right
+"CENTER" -webkit-center
+" center" center
+"center " center
+"middle " right
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" right
+"inherit" right
+"char" right
+"none" right
+"center;" right
+"center !important" right
+"left right" right
+"" right
+— col align
+"left" -webkit-left
+"right" -webkit-right
+"center" -webkit-center
+"middle" -webkit-center
+"justify" justify
+"top" right
+"bottom" right
+"baseline" right
+"absmiddle" center
+"abscenter" right
+"absbottom" right
+"texttop" right
+"CENTER" -webkit-center
+" center" center
+"center " center
+"middle " right
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" right
+"inherit" right
+"char" right
+"none" right
+"center;" right
+"center !important" right
+"left right" right
+"" right
+— table align
+"left" left | 0px | 0px | right
+"right" right | 0px | 0px | right
+"center" none | 192.547px | 192.547px | right
+"middle" none | 0px | 0px | right
+"justify" none | 0px | 0px | right
+"top" none | 0px | 0px | right
+"bottom" none | 0px | 0px | right
+"baseline" none | 0px | 0px | right
+"absmiddle" none | 0px | 0px | right
+"abscenter" none | 0px | 0px | right
+"absbottom" none | 0px | 0px | right
+"texttop" none | 0px | 0px | right
+"CENTER" none | 192.547px | 192.547px | right
+" center" none | 0px | 0px | right
+"center " none | 0px | 0px | right
+"middle " none | 0px | 0px | right
+"right\n" right | 0px | 0px | right
+"start" none | 0px | 0px | right
+"end" none | 0px | 0px | right
+"-webkit-center" none | 0px | 0px | right
+"match-parent" none | 0px | 0px | right
+"inherit" none | 0px | 0px | right
+"char" none | 0px | 0px | right
+"none" none | 0px | 0px | right
+"center;" none | 0px | 0px | right
+"center !important" none | 0px | 0px | right
+"left right" none | 0px | 0px | right
+"" none | 0px | 0px | right
+— caption align
+"left" top | -webkit-center
+"right" top | -webkit-center
+"center" top | -webkit-center
+"middle" top | -webkit-center
+"justify" top | -webkit-center
+"top" top | -webkit-center
+"bottom" bottom | -webkit-center
+"baseline" top | -webkit-center
+"absmiddle" top | -webkit-center
+"abscenter" top | -webkit-center
+"absbottom" top | -webkit-center
+"texttop" top | -webkit-center
+"CENTER" top | -webkit-center
+" center" top | -webkit-center
+"center " top | -webkit-center
+"middle " top | -webkit-center
+"right\n" top | -webkit-center
+"start" top | -webkit-center
+"end" top | -webkit-center
+"-webkit-center" top | -webkit-center
+"match-parent" top | -webkit-center
+"inherit" top | -webkit-center
+"char" top | -webkit-center
+"none" top | -webkit-center
+"center;" top | -webkit-center
+"center !important" top | -webkit-center
+"left right" top | -webkit-center
+"" top | -webkit-center
+— p align
+"left" -webkit-left
+"right" -webkit-right
+"center" -webkit-center
+"middle" -webkit-center
+"justify" justify
+"top" right
+"bottom" right
+"baseline" right
+"absmiddle" right
+"abscenter" right
+"absbottom" right
+"texttop" right
+"CENTER" -webkit-center
+" center" center
+"center " center
+"middle " right
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" right
+"inherit" right
+"char" right
+"none" right
+"center;" right
+"center !important" right
+"left right" right
+"" right
+— div align
+"left" -webkit-left
+"right" -webkit-right
+"center" -webkit-center
+"middle" -webkit-center
+"justify" justify
+"top" right
+"bottom" right
+"baseline" right
+"absmiddle" right
+"abscenter" right
+"absbottom" right
+"texttop" right
+"CENTER" -webkit-center
+" center" center
+"center " center
+"middle " right
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" right
+"inherit" right
+"char" right
+"none" right
+"center;" right
+"center !important" right
+"left right" right
+"" right
+— h1 align
+"left" left
+"right" right
+"center" center
+"middle" center
+"justify" justify
+"top" right
+"bottom" right
+"baseline" right
+"absmiddle" right
+"abscenter" right
+"absbottom" right
+"texttop" right
+"CENTER" center
+" center" center
+"center " center
+"middle " right
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" right
+"inherit" right
+"char" right
+"none" right
+"center;" right
+"center !important" right
+"left right" right
+"" right
+— center align
+"left" left
+"right" right
+"center" center
+"middle" center
+"justify" justify
+"top" -webkit-center
+"bottom" -webkit-center
+"baseline" -webkit-center
+"absmiddle" -webkit-center
+"abscenter" -webkit-center
+"absbottom" -webkit-center
+"texttop" -webkit-center
+"CENTER" center
+" center" center
+"center " center
+"middle " -webkit-center
+"right\n" right
+"start" start
+"end" end
+"-webkit-center" -webkit-center
+"match-parent" -webkit-center
+"inherit" right
+"char" -webkit-center
+"none" -webkit-center
+"center;" -webkit-center
+"center !important" -webkit-center
+"left right" -webkit-center
+"" -webkit-center
+— align en los demás
+span left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+section left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+article left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+form left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+ul left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+ol left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+li left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+dl left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+dd left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+a left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+b left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+font left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+label left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+button center none baseline | center none baseline | center none baseline | center none baseline | center none baseline | center none baseline
+fieldset left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+blockquote left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+pre left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+address left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+figure left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+figcaption left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+details left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+summary left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+marquee start none baseline | start none baseline | start none baseline | start none baseline | start none baseline | start none baseline
+select start none baseline | start none baseline | start none baseline | start none baseline | start none baseline | start none baseline
+textarea start none baseline | start none baseline | start none baseline | start none baseline | start none baseline | start none baseline
+video left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+audio left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+canvas left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+nav left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+main left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+header left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+unknown left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+x-propio left none baseline | center none baseline | center none baseline | end none baseline | center none baseline | right none baseline
+tfoot -webkit-left none middle | -webkit-center none middle | -webkit-center none middle | end none middle | center none middle | right none middle
+— align en body y en html
+body center
+html center
+— align en SVG
+right
+— hr align
+"left" 0px | 298px | right
+"right" 298px | 0px | right
+"center" 149px | 149px | right
+"middle" 149px | 149px | right
+"justify" 149px | 149px | right
+"top" 149px | 149px | right
+"bottom" 149px | 149px | right
+"baseline" 149px | 149px | right
+"absmiddle" 149px | 149px | right
+"abscenter" 149px | 149px | right
+"absbottom" 149px | 149px | right
+"texttop" 149px | 149px | right
+"CENTER" 149px | 149px | right
+" center" 149px | 149px | right
+"center " 149px | 149px | right
+"middle " 149px | 149px | right
+"right\n" 149px | 149px | right
+"start" 149px | 149px | right
+"end" 149px | 149px | right
+"-webkit-center" 149px | 149px | right
+"match-parent" 149px | 149px | right
+"inherit" 149px | 149px | right
+"char" 149px | 149px | right
+"none" 149px | 149px | right
+"center;" 149px | 149px | right
+"center !important" 149px | 149px | right
+"left right" 149px | 149px | right
+"" 149px | 149px | right
+— legend align
+"left" left | 0px | 0px
+"right" right | 0px | 0px
+"center" center | 0px | 0px
+"middle" center | 0px | 0px
+"justify" justify | 0px | 0px
+"top" right | 0px | 0px
+"bottom" right | 0px | 0px
+"baseline" right | 0px | 0px
+"absmiddle" right | 0px | 0px
+"abscenter" right | 0px | 0px
+"absbottom" right | 0px | 0px
+"texttop" right | 0px | 0px
+"CENTER" center | 0px | 0px
+" center" center | 0px | 0px
+"center " center | 0px | 0px
+"middle " right | 0px | 0px
+"right\n" right | 0px | 0px
+"start" start | 0px | 0px
+"end" end | 0px | 0px
+"-webkit-center" -webkit-center | 0px | 0px
+"match-parent" right | 0px | 0px
+"inherit" right | 0px | 0px
+"char" right | 0px | 0px
+"none" right | 0px | 0px
+"center;" right | 0px | 0px
+"center !important" right | 0px | 0px
+"left right" right | 0px | 0px
+"" right | 0px | 0px
+— img align
+"left" left | top
+"right" right | top
+"center" none | -webkit-baseline-middle
+"middle" none | -webkit-baseline-middle
+"justify" none | baseline
+"top" none | top
+"bottom" none | baseline
+"baseline" none | baseline
+"absmiddle" none | middle
+"abscenter" none | middle
+"absbottom" none | bottom
+"texttop" none | text-top
+"CENTER" none | -webkit-baseline-middle
+" center" none | baseline
+"center " none | baseline
+"middle " none | baseline
+"right\n" none | baseline
+"start" none | baseline
+"end" none | baseline
+"-webkit-center" none | baseline
+"match-parent" none | baseline
+"inherit" none | baseline
+"char" none | baseline
+"none" none | baseline
+"center;" none | baseline
+"center !important" none | baseline
+"left right" none | baseline
+"" none | baseline
+— iframe align
+"left" left | top
+"right" right | top
+"center" none | -webkit-baseline-middle
+"middle" none | -webkit-baseline-middle
+"justify" none | baseline
+"top" none | top
+"bottom" none | baseline
+"baseline" none | baseline
+"absmiddle" none | middle
+"abscenter" none | middle
+"absbottom" none | bottom
+"texttop" none | text-top
+"CENTER" none | -webkit-baseline-middle
+" center" none | baseline
+"center " none | baseline
+"middle " none | baseline
+"right\n" none | baseline
+"start" none | baseline
+"end" none | baseline
+"-webkit-center" none | baseline
+"match-parent" none | baseline
+"inherit" none | baseline
+"char" none | baseline
+"none" none | baseline
+"center;" none | baseline
+"center !important" none | baseline
+"left right" none | baseline
+"" none | baseline
+— object align
+"left" left | top
+"right" right | top
+"center" none | -webkit-baseline-middle
+"middle" none | -webkit-baseline-middle
+"justify" none | baseline
+"top" none | top
+"bottom" none | baseline
+"baseline" none | baseline
+"absmiddle" none | middle
+"abscenter" none | middle
+"absbottom" none | bottom
+"texttop" none | text-top
+"CENTER" none | -webkit-baseline-middle
+" center" none | baseline
+"center " none | baseline
+"middle " none | baseline
+"right\n" none | baseline
+"start" none | baseline
+"end" none | baseline
+"-webkit-center" none | baseline
+"match-parent" none | baseline
+"inherit" none | baseline
+"char" none | baseline
+"none" none | baseline
+"center;" none | baseline
+"center !important" none | baseline
+"left right" none | baseline
+"" none | baseline
+— embed align
+"left" left | top
+"right" right | top
+"center" none | -webkit-baseline-middle
+"middle" none | -webkit-baseline-middle
+"justify" none | baseline
+"top" none | top
+"bottom" none | baseline
+"baseline" none | baseline
+"absmiddle" none | middle
+"abscenter" none | middle
+"absbottom" none | bottom
+"texttop" none | text-top
+"CENTER" none | -webkit-baseline-middle
+" center" none | baseline
+"center " none | baseline
+"middle " none | baseline
+"right\n" none | baseline
+"start" none | baseline
+"end" none | baseline
+"-webkit-center" none | baseline
+"match-parent" none | baseline
+"inherit" none | baseline
+"char" none | baseline
+"none" none | baseline
+"center;" none | baseline
+"center !important" none | baseline
+"left right" none | baseline
+"" none | baseline
+— input type=image align
+"left" left | top
+"right" right | top
+"center" none | -webkit-baseline-middle
+"middle" none | -webkit-baseline-middle
+"justify" none | baseline
+"top" none | top
+"bottom" none | baseline
+"baseline" none | baseline
+"absmiddle" none | middle
+"abscenter" none | middle
+"absbottom" none | bottom
+"texttop" none | text-top
+"CENTER" none | -webkit-baseline-middle
+" center" none | baseline
+"center " none | baseline
+"middle " none | baseline
+"right\n" none | baseline
+"start" none | baseline
+"end" none | baseline
+"-webkit-center" none | baseline
+"match-parent" none | baseline
+"inherit" none | baseline
+"char" none | baseline
+"none" none | baseline
+"center;" none | baseline
+"center !important" none | baseline
+"left right" none | baseline
+"" none | baseline
+— input align
+"left" none | baseline
+"right" none | baseline
+"center" none | baseline
+"middle" none | baseline
+"justify" none | baseline
+"top" none | baseline
+"bottom" none | baseline
+"baseline" none | baseline
+"absmiddle" none | baseline
+"abscenter" none | baseline
+"absbottom" none | baseline
+"texttop" none | baseline
+"CENTER" none | baseline
+" center" none | baseline
+"center " none | baseline
+"middle " none | baseline
+"right\n" none | baseline
+"start" none | baseline
+"end" none | baseline
+"-webkit-center" none | baseline
+"match-parent" none | baseline
+"inherit" none | baseline
+"char" none | baseline
+"none" none | baseline
+"center;" none | baseline
+"center !important" none | baseline
+"left right" none | baseline
+"" none | baseline
+— br clear
+"left" left
+"right" right
+"all" both
+"both" both
+"none" none
+"ALL" both
+"all " none
+" left" left
+"inline-start" inline-start
+"inherit" none
+"x" none
+"" none

@@ -427,11 +427,12 @@ impl Core {
         if !self.document.is_html(field, &names::INPUT) {
             return;
         }
-        if !is_typing && self.scroll_offset(field) != Point::default() {
-            self.scroll_node(field, Point::default());
+        // Sin poner al día nada: puede que lo estén quitando de la página.
+        if !is_typing {
+            self.put(field, Point::default());
         }
         let clips = |style: &faro_css::ComputedStyle| *style.text_overflow() == faro_css::values::TextOverflow::Clip;
-        if self.style_of(field).is_some_and(|style| !clips(&style)) {
+        if self.styles.style(field).is_some_and(|style| !clips(style)) {
             self.relayout_contents(field);
         }
     }

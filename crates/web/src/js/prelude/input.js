@@ -144,8 +144,12 @@ const { controls } = faro, { slide } = controls;
 
 const down = (e, x, y, m) => {
   // Lo que hace pulsar si nadie lo impide: dar el foco, poner el cursor y empezar a seleccionar.
-  const label = e.closest('label'), to = chain(e).find(faro.isFocusable);
-  if (to || !label) focus(to ?? null);
+  const label = e.closest('label');
+  let to = null;
+  faro.setHand(true);
+  for (const n of chain(e)) if ((to = faro.focusTarget(n))) break;
+  if (to || !label) focus(to);
+  if (!to) faro.setTabStart(e);
   if (!to?.closest?.('[popover]')) for (const p of faro.popovers()) if (!p.contains(e) && !e.closest('[popovertarget]')) faro.togglePopover(p, false);
   if (faro.mediaMouse('down', e, x, y)) return;
   const list = e.closest('select');
@@ -161,7 +165,7 @@ const down = (e, x, y, m) => {
   }
   if (e.tagName === 'SELECT' && !e.matches(':disabled')) { faro.openSelect(e); return; }
   if (e.closest('button, input, select, summary')) return;
-  const spot = faro.textAt(x, y), selection = G.getSelection();
+  const spot = faro.textAt(x, y), selection = faro.wholeSelection;
   if (!spot || getComputedStyle(e).userSelect === 'none') { if (!(m & SHIFT)) selection.removeAllRanges(); return; }
   const [node, offset] = spot;
   if (m & SHIFT && selection.anchorNode) selection.extend(node, offset);
@@ -184,7 +188,7 @@ faro.hook('mouse', (kind, x, y, button, m, count) => {
   if (kind === 'move') {
     faro.mediaMouse('move', e, x, y);
     mouse(target, 'pointermove', { button: -1 }, init); mouse(target, 'mousemove', { button: 0 }, init);
-    if (drag?.kind === 'field' && drag.e.isConnected) { faro.dragged = true; place(drag.e, faro.fieldAt(drag.e, x, y), true); } else if (drag?.kind === 'list' && drag.e.isConnected) listDrag(drag, e, y); else if (drag?.kind === 'range') drag.changed = slide(drag.e, x, y) || drag.changed; else if (drag?.kind === 'text') { const spot = faro.textAt(x, y), s = G.getSelection(); if (spot && s.anchorNode && s.anchorNode.getRootNode() === spot[0].getRootNode()) s.extend(...spot); }
+    if (drag?.kind === 'field' && drag.e.isConnected) { faro.dragged = true; place(drag.e, faro.fieldAt(drag.e, x, y), true); } else if (drag?.kind === 'list' && drag.e.isConnected) listDrag(drag, e, y); else if (drag?.kind === 'range') drag.changed = slide(drag.e, x, y) || drag.changed; else if (drag?.kind === 'text') { const spot = faro.textAt(x, y), s = faro.wholeSelection; if (spot && s.anchorNode && s.anchorNode.getRootNode() === spot[0].getRootNode()) s.extend(...spot); }
     return false;
   }
   if (kind === 'down') {
@@ -238,13 +242,13 @@ faro.hook('picture', () => { const over = overNow(); return over?.isConnected &&
 // ---------------------------------------------------------------------- campos de texto
 
 const textOf = (e) => (e.type === 'number' ? faro.typed(e) : e.value);
-const ends = new WeakMap(), history = new WeakMap(), columns = new WeakMap();
+const { span } = faro, history = new WeakMap(), columns = new WeakMap();
 /** Lo que se está haciendo lo ha mandado `execCommand`, que como en Chromium no avisa con `beforeinput`. */
 let isOrdered = false;
-/** De dónde a dónde va lo seleccionado, con su sentido: [donde empezó, donde está el cursor]. */
-const span = (e) => { const [from, to] = faro.selection(e), own = ends.get(e); return own && Math.min(...own) === from && Math.max(...own) === to ? own : [from, to]; };
-const select = (e, anchor, caret) => { ends.set(e, [anchor, caret]); faro.setSelection(e, Math.min(anchor, caret), Math.max(anchor, caret)); faro.showCaret(e, caret); faro.queueTask(() => fire(document, 'selectionchange')); };
-const place = (e, offset, extends_ = false) => { select(e, extends_ ? span(e)[0] : offset, offset); };
+/** Lo que elige la persona. El suceso `select` sale solo si queda algo elegido. */
+const select = (e, anchor, caret, way) => { const isNew = faro.choose(e, anchor, caret, way); faro.showCaret(e, caret); if (isNew && anchor !== caret) fire(e, 'select', Event, { bubbles: true }); };
+/** Lleva el cursor a un sitio, estirando lo elegido o sin nada elegido. Con el teclado se sabe hacia dónde. */
+const place = (e, offset, extends_ = false, isAimed = false) => { const from = extends_ ? span(e)[0] : offset; select(e, from, offset, extends_ && isAimed ? (offset < from ? 'backward' : 'forward') : 'none'); };
 const change = (e, inputType, text, from, to, data = text) => {
   if (!isOrdered && !fire(e, 'beforeinput', InputEvent, { bubbles: true, cancelable: true, composed: true, inputType, data })) return;
   const v = textOf(e), limit = e.maxLength;
@@ -318,7 +322,7 @@ const fieldKey = (e, key, m) => {
   }
   if (MOVES.includes(key)) {
     // Sin ⇧, moverse con algo seleccionado lleva a uno de sus extremos.
-    if (anchor !== caret && !(m & SHIFT) && !(m & (ALT | META)) && (key === 'ArrowLeft' || key === 'ArrowRight')) place(e, key === 'ArrowLeft' ? Math.min(anchor, caret) : Math.max(anchor, caret)); else place(e, move(e, caret, key, m), !!(m & SHIFT));
+    if (anchor !== caret && !(m & SHIFT) && !(m & (ALT | META)) && (key === 'ArrowLeft' || key === 'ArrowRight')) place(e, key === 'ArrowLeft' ? Math.min(anchor, caret) : Math.max(anchor, caret)); else place(e, move(e, caret, key, m), !!(m & SHIFT), true);
     return true;
   }
   if (!canWrite(e)) return false;
@@ -343,11 +347,25 @@ const beforeEdit = (host, about, range) => {
   if (range) faro.targetRanges(event, [range]);
   return faro.dispatch(host, event);
 };
+const SOLID = ['BR', 'HR', 'IMG', 'TABLE', 'INPUT', 'BUTTON', 'SELECT', 'TEXTAREA', 'VIDEO', 'AUDIO', 'CANVAS', 'IFRAME', 'OBJECT', 'EMBED', 'svg', 'math'];
 const rich = {
-  range() { const s = G.getSelection(); return s.rangeCount && isEditable(s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement) ? s.getRangeAt(0) : null; },
+  /** Pone el cursor delante de lo primero que se ve, salvo que ya esté en algún sitio de dentro. */
+  enter(host) {
+    const s = faro.wholeSelection, r = s.rangeCount && !faro.isInField() ? s.getRangeAt(0) : null;
+    if (r && (host.contains(r.startContainer) || host.contains(r.endContainer))) return;
+    const w = document.createTreeWalker(host, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const up = n.parentNode;
+      if (n.nodeType === 1) { if (SOLID.includes(n.tagName) || n.getAttribute('contenteditable') === 'false') return s.collapse(up, [...up.childNodes].indexOf(n)); continue; }
+      const at = getComputedStyle(up).whiteSpace.startsWith('pre') ? 0 : n.data.length - n.data.trimStart().length;
+      if (at < n.data.length) return s.collapse(n, at);
+    }
+    s.collapse(host, 0);
+  },
+  range() { const s = faro.wholeSelection; return s.rangeCount && isEditable(s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement) ? s.getRangeAt(0) : null; },
   edit(host, inputType, data, work, range = this.range()) { if (beforeEdit(host, { bubbles: true, cancelable: true, composed: true, inputType, data }, range && stretchOf(range))) { work(); fire(host, 'input', InputEvent, { bubbles: true, composed: true, inputType, data }); } },
   insert(host, text) {
-    let r = this.range(); const s = G.getSelection();
+    let r = this.range(); const s = faro.wholeSelection;
     if (!r) { s.selectAllChildren(host); s.collapseToEnd(); r = s.getRangeAt(0); }
     this.edit(host, 'insertText', text, () => {
       if (!r.collapsed) r.deleteContents();
@@ -357,7 +375,7 @@ const rich = {
     });
   },
   key(host, key, m) {
-    const r = this.range(), s = G.getSelection();
+    const r = this.range(), s = faro.wholeSelection;
     if (!r) return false;
     const n = s.focusNode, o = s.focusOffset;
     if (key === 'Enter') { this.edit(host, 'insertLineBreak', null, () => { if (!r.collapsed) r.deleteContents(); const b = document.createElement('br'); r.insertNode(b); const isLast = !b.nextSibling || (b.nextSibling.nodeType === 3 && !b.nextSibling.data && !b.nextSibling.nextSibling); if (isLast) b.after(document.createElement('br')); s.collapse(b.parentNode, [...b.parentNode.childNodes].indexOf(b) + 1); }); return true; }
@@ -383,7 +401,7 @@ let composition = null;
 const composed = (name, data) => fire(composition.e, name, faro.Events.CompositionEvent, { bubbles: true, cancelable: true, composed: true, view: faro.view(), data });
 /** Dónde se compone en un texto con formato: un nodo de texto, con lo que hubiera seleccionado ya quitado. */
 const richPlace = (host) => {
-  const s = G.getSelection();
+  const s = faro.wholeSelection;
   let r = rich.range();
   if (!r) { s.selectAllChildren(host); s.collapseToEnd(); r = s.getRangeAt(0); }
   if (!r.collapsed) r.deleteContents();
@@ -401,7 +419,7 @@ const begin = (e) => {
     composed('compositionstart', value.slice(from, to));
   } else if (isEditable(e)) {
     composition = { e, node: undefined, from: 0, length: 0, text: '' };
-    composed('compositionstart', faro.selectedText());
+    composed('compositionstart', faro.pickedText(true));
   }
   return !!composition;
 };
@@ -411,7 +429,7 @@ const compose = (text, isFinal) => {
   let c = composition;
   if (!c) return true;
   if (c.node === undefined) Object.assign(c, richPlace(c.e));
-  const mark = () => { if (c.node) G.getSelection().setBaseAndExtent(c.node, c.from, c.node, c.from + c.length); else { ends.set(c.e, [c.from, c.from + c.length]); faro.setSelection(c.e, c.from, c.from + c.length); } };
+  const mark = () => { if (c.node) faro.wholeSelection.setBaseAndExtent(c.node, c.from, c.node, c.from + c.length); else faro.setSelection(c.e, c.from, c.from + c.length); };
   if (c.length) mark();
   composed('compositionupdate', text);
   if (composition !== c) return true;
@@ -423,7 +441,7 @@ const compose = (text, isFinal) => {
   if (c.node) {
     const from = Math.min(c.from, c.node.length);
     c.node.replaceData(from, c.length, text); c.from = from; c.length = text.length;
-    G.getSelection().collapse(c.node, from + text.length);
+    faro.wholeSelection.collapse(c.node, from + text.length);
   } else {
     const v = textOf(c.e), limit = c.e.maxLength, from = Math.min(c.from, v.length);
     let own = text;
@@ -454,16 +472,39 @@ const CODES = { Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18
 const codeOf = (key, code) => CODES[key] ?? (key.length === 1 ? (code.startsWith('Key') ? code.charCodeAt(3) : code.startsWith('Digit') ? code.charCodeAt(5) : key.toUpperCase().charCodeAt(0)) : key[0] === 'F' ? 111 + parseInt(key.slice(1), 10) : 0);
 let isSwallowed = false;
 const target = () => { const e = faro.focused(); return e?.isConnected ? e : faro.modal() ?? document.body ?? document.documentElement; };
+/**
+ * Por dónde pasa el tabulador, en orden. Lo de dentro de un componente y lo que enseña un hueco van juntos, donde están su anfitrión y el hueco, y sus `tabindex` solo se comparan
+ * entre ellos. `from` es de donde se sale: aunque ahí no se pare, está en la lista, al lado del que le toca.
+ */
+const stops = (tops, from, isBack) => {
+  const groups = [];
+  let skipped = null, loose = null;
+  for (const e of tops.flatMap((top) => [...(faro.isElement(top) ? [top] : []), ...top.querySelectorAll('*')])) {
+    if (skipped?.contains(e)) continue;
+    const root = faro.shadowRoot(e), shown = !root && e.tagName === 'SLOT' ? faro.assigned(e).filter(faro.isElement) : [], index = parseInt(e.getAttribute('tabindex'), 10) || 0;
+    skipped = root || shown.length ? e : null;
+    const isStop = index >= 0 && faro.isFocusable(e) && !root?.delegatesFocus && !(e.type === 'radio' && !e.checked && faro.radioGroup(e).some((o) => o.checked && o !== e));
+    const isIn = root ? index >= 0 : isStop || shown.length;
+    const list = [...(isStop || e === from ? [e] : []), ...(root ? stops([root], from, isBack) : shown.length ? stops(shown, from, isBack) : [])];
+    if (!list.length || !isIn && !list.includes(from)) continue;
+    const group = { index: Math.max(index, 0), list, before: groups.at(-1) };
+    if (loose && !loose.after) loose.after = group;
+    if (!isIn) loose = group;
+    groups.push(group);
+  }
+  const sorted = groups.filter((g) => g !== loose), first = sorted.filter((g) => g.index > 0).sort((a, b) => a.index - b.index), all = [...first, ...sorted.filter((g) => !g.index)];
+  if (loose) { const near = isBack ? loose.before : loose.after; all.splice(near ? all.indexOf(near) + isBack : isBack ? 0 : all.length, 0, loose); }
+  return all.flatMap((g) => g.list);
+};
 /** Pasa al siguiente. Al llegar desde otro marco se empieza por el principio, aunque aquí hubiera algo enfocado de antes. */
 const tab = (isBack, isArriving) => {
   if (!isArriving && controls.tab(faro.focused(), isBack)) return true;
-  const all = [], modal = faro.modal(), visit = (root) => { for (const e of root.querySelectorAll('*')) { if (e.tabIndex >= 0 && faro.isFocusable(e) && !(e.type === 'radio' && !e.checked && faro.radioGroup(e).some((o) => o.checked && o !== e))) all.push(e); const s = faro.shadowRoot(e); if (s) visit(s); } };
-  visit(modal ?? document);
-  const list = [...all.filter((e) => e.tabIndex > 0).sort((a, b) => a.tabIndex - b.tabIndex), ...all.filter((e) => e.tabIndex <= 0)], i = isArriving ? -1 : list.indexOf(faro.focused()), next = i < 0 ? (isBack ? list.length - 1 : 0) : i + (isBack ? -1 : 1);
-  if (!list[next]) { focus(null); return false; }
-  focus(list[next], isBack ? 'back' : true);
-  if (isField(list[next])) select(list[next], 0, list[next].value.length);
-  faro.reveal(list[next], 'needed', 'needed');
+  const from = isArriving ? null : faro.tabStart(), list = stops([faro.modal() ?? document], from, isBack), i = list.indexOf(from);
+  const to = list[i < 0 ? (isBack ? list.length - 1 : 0) : i + (isBack ? -1 : 1)];
+  if (!to) { focus(null); return false; }
+  focus(to, isBack ? 'back' : true);
+  if (isField(to)) select(to, 0, to.value.length);
+  faro.reveal(to, 'needed', 'needed');
   return true;
 };
 faro.hook('tab', tab);
@@ -502,7 +543,7 @@ const act = (e, key, m) => {
 };
 faro.hook('key', (kind, key, code, m, repeat) => {
   if (!document.documentElement) return false;
-  if (kind === 'keydown') { faro.gesture(); if (!(m & ~SHIFT) && controls.offerKey(key)) { isSwallowed = true; return true; } }
+  if (kind === 'keydown') { faro.gesture(); if (!(m & ~SHIFT)) faro.setHand(false); if (!(m & ~SHIFT) && controls.offerKey(key)) { isSwallowed = true; return true; } }
   // Mientras se compone una letra, las teclas son del método de entrada: la página las ve pasar, pero aquí no hacen nada.
   const isInputMethod = !!composition || key === 'Dead';
   const e = target(), location = code.endsWith('Left') && key.length > 1 && !key.startsWith('Arrow') ? 1 : code.endsWith('Right') && !key.startsWith('Arrow') ? 2 : code.startsWith('Numpad') ? 3 : 0;
@@ -537,10 +578,10 @@ faro.hook('text', (text) => {
 
 // ---------------------------------------------------------------------- portapapeles y órdenes
 
-const copied = () => { const e = faro.focused(); if (isField(e)) { if (e.type === 'password') return ''; const [a, b] = span(e); return e.value.slice(Math.min(a, b), Math.max(a, b)); } return faro.selectedText(); };
+const copied = () => { const e = faro.focused(); if (isField(e)) { if (e.type === 'password') return ''; const [a, b] = span(e); return e.value.slice(Math.min(a, b), Math.max(a, b)); } return faro.pickedText(true); };
 /** A quién se le dice que se copia, se corta o se pega: como en Chromium, a donde empieza lo elegido, salvo en un campo. */
 const clipTarget = () => {
-  const e = faro.focused(), s = G.getSelection();
+  const e = faro.focused(), s = faro.wholeSelection;
   if (isField(e) || !s.rangeCount) return target();
   const start = s.getRangeAt(0).startContainer;
   return start.nodeType === 1 ? start : start.parentElement ?? target();
@@ -569,7 +610,7 @@ faro.hook('edit', (command, text) => {
       return out || null;
     }
     case 'paste': if (clip('paste', text)[0]) { if (canWrite(e)) insert(e, text, 'insertFromPaste'); else if (isEditable(e)) rich.insert(e, text); } return null;
-    case 'selectAll': if (isList(e)) listAll(e); else if (isField(e)) select(e, 0, e.value.length); else G.getSelection().selectAllChildren(isEditable(e) ? e : document.body); return null;
+    case 'selectAll': if (isList(e)) listAll(e); else if (isField(e)) select(e, 0, e.value.length); else faro.wholeSelection.selectAllChildren(isEditable(e) ? e : document.body); return null;
     case 'undo': case 'redo': if (canWrite(e)) revert(e, command === 'redo'); return null;
     default: return null;
   }
@@ -578,23 +619,9 @@ faro.hook('edit', (command, text) => {
 faro.hook('choose', (e, index) => { const o = e.options[index]; if (o && !o.disabled && o !== faro.selected(e)) { faro.select(e, o); faro.changed(e); } });
 /** Los archivos que han elegido. */
 faro.hook('files', (e, list) => { e.files = faro.fileList(list.map(([name, bytes, type, lastModified]) => new File([faro.toArray(bytes)], name, { type, lastModified }))); faro.chosen(e); });
-/** Lo seleccionado en la página, con un salto entre bloques. */
-faro.selectedText = () => {
-  const s = G.getSelection();
-  if (!s.rangeCount || s.isCollapsed) return '';
-  const block = (n) => { let b = n.parentElement; while (b && getComputedStyle(b).display.startsWith('inline')) b = b.parentElement; return b; };
-  let out = '', last = null;
-  for (const [n, from, to] of faro.textsIn(s.getRangeAt(0))) {
-    if (!faro.isRendered(n.parentElement)) continue;
-    const b = block(n), keeps = getComputedStyle(n.parentElement).whiteSpaceCollapse.startsWith('preserve');
-    let t = n.data.slice(from, to); if (!keeps) { const words = t.split('\n').join(' ').split('\t').join(' ').split(' '); t = words.filter((w, i) => w || i === 0 || i === words.length - 1).join(' '); }
-    if (last && b !== last) { if (!t.trim()) continue; out = out.trimEnd() + '\n'; t = keeps ? t : t.trimStart(); }
-    if (t) { out += t; last = b; }
-  }
-  return out;
-};
-document.addEventListener('focusin', (event) => { const e = event.composedPath()[0]; if (isField(e)) { valueNotes.set(e, e.value); faro.turnField(e, true); faro.showCaret(e, span(e)[1]); } });
-document.addEventListener('focusout', (event) => { const e = event.composedPath()[0]; if (isField(e)) faro.turnField(e, false); });
+/** El foco llega a un sitio donde se escribe, o se va de él. */
+faro.entering = (e) => { if (isField(e)) { valueNotes.set(e, e.value); faro.turnField(e, true); faro.takeChoice(e); faro.showCaret(e, span(e)[1]); } else if (isEditable(e)) rich.enter(e); };
+faro.leaving = (e) => { if (isField(e)) faro.turnField(e, false); };
 
 // ---------------------------------------------------------------------- `execCommand`
 
@@ -627,8 +654,8 @@ const toClipboard = (name, on) => {
 };
 /** Cada orden: si ahora se puede, y lo que hace. */
 const COMMANDS = {
-  selectall: [() => true, ({ field, host }) => { if (field) select(field, 0, field.value.length); else G.getSelection().selectAllChildren(host ?? document.body ?? document.documentElement); }],
-  unselect: [({ field }) => !!field || G.getSelection().rangeCount > 0, ({ field }) => { if (field) place(field, span(field)[1]); else G.getSelection().removeAllRanges(); }],
+  selectall: [() => true, ({ field, host }) => { if (field) select(field, 0, field.value.length); else faro.wholeSelection.selectAllChildren(host ?? document.body ?? document.documentElement); }],
+  unselect: [({ field }) => !!field || faro.wholeSelection.rangeCount > 0, ({ field }) => { if (field) place(field, span(field)[1]); else faro.wholeSelection.removeAllRanges(); }],
   inserttext: [canType, put],
   // En un campo de una línea contesta que sí y no hace nada.
   insertlinebreak: [canType, (on) => { if (!on.field) rich.key(on.host, 'Enter', 0); else if (on.field.tagName === 'TEXTAREA') insert(on.field, '\n', 'insertLineBreak'); }],
@@ -643,7 +670,7 @@ const commandOf = (name) => COMMANDS[String(name).toLowerCase()];
 
 /** Los padres de los textos elegidos; con el cursor solo, el del suyo. */
 const chosenTexts = () => {
-  const s = G.getSelection();
+  const s = faro.wholeSelection;
   if (!s.rangeCount || isField(faro.focused())) return [];
   const r = s.getRangeAt(0), out = [];
   if (!r.collapsed) for (const [node, from, to] of faro.textsIn(r)) if (node.data.slice(from, to).trim()) out.push(node.parentElement);
@@ -719,7 +746,7 @@ const occurrences = (wanted, as) => {
 };
 /** Elige una de las encontradas y la pone a la vista. */
 const showFound = ([a, from, b, to]) => {
-  G.getSelection().setBaseAndExtent(a, from, b, to);
+  faro.wholeSelection.setBaseAndExtent(a, from, b, to);
   const r = document.createRange(); r.setStart(a, from); r.setEnd(b, to);
   const [, height] = faro.viewport();
   a.parentElement.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -738,7 +765,7 @@ faro.mixin(G, {
   find(query = '', isExact = false, isBack = false, wraps = false) {
     const wanted = cased(isExact)(arguments.length ? String(query) : '')[0];
     if (!wanted) return false;
-    const found = occurrences(wanted, cased(isExact)), s = G.getSelection();
+    const found = occurrences(wanted, cased(isExact)), s = faro.wholeSelection;
     let next = isBack ? found[found.length - 1] : found[0];
     if (s.rangeCount) {
       const edge = s.getRangeAt(0), r = document.createRange();
@@ -758,7 +785,7 @@ faro.mixin(G, {
 
 let lastFound = null;
 faro.hook('find', (query, isBack) => {
-  const s = G.getSelection();
+  const s = faro.wholeSelection;
   if (!query) { lastFound = null; return 0; }
   const [wanted] = plain(query), found = occurrences(wanted, plain);
   if (!found.length) { s.removeAllRanges(); lastFound = null; return 0; }

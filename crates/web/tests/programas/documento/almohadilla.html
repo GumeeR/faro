@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body><p id=uno style="margin-top:3000px">uno</p><p id=dos>dos</p>
+<script>
+// Cambiar lo que va detrás de la almohadilla no es irse a otra página, tampoco si se deja en nada.
+const fin = () => location.href.split('/').pop(), t = (ms = 40) => new Promise((ok) => setTimeout(ok, ms)), antes = history.length;
+const avisos = []; addEventListener('hashchange', (e) => avisos.push('hash ' + e.oldURL.split('/').pop() + '>' + e.newURL.split('/').pop())); addEventListener('popstate', () => avisos.push('pop')); addEventListener('beforeunload', () => avisos.push('SE VA'));
+const ver = async (n) => { await t(); log(n, fin(), '[' + location.hash + ']', history.length - antes, scrollY > 1000, avisos.splice(0).join(',')); };
+prueba('la almohadilla de la dirección', async () => {
+  await ver('inicio');
+  location.hash = 'uno'; await ver('uno'); location.hash = ''; await ver('vacía'); location.hash = ''; await ver('vacía otra vez'); location.hash = '#'; await ver('almohadilla'); location.hash = 'dos'; await ver('dos'); location.hash = '#dos'; await ver('dos igual');
+  location.hash = '#'; await ver('almohadilla 2'); location.href = '#uno'; await ver('href'); location.href = '#'; await ver('href vacía'); location.replace('#dos'); await ver('replace'); location.assign('#'); await ver('assign vacía'); history.pushState(null, '', '#'); await ver('pushState'); history.replaceState(null, '', location.pathname); await ver('sin nada'); location.hash = ''; await ver('vacía sin nada'); history.back(); await ver('atrás'); history.forward(); await ver('delante');
+  const a = document.createElement('a'); a.href = '#'; document.body.append(a); a.click(); await ver('enlace vacío'); a.href = '#uno'; a.click(); await ver('enlace'); a.href = '#'; a.click(); await ver('enlace vacío 2');
+});
+</script>

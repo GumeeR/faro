@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Columnas en tanto por ciento según dónde esté la tabla</title>
+<script src="../registro.js"></script>
+<style>
+body { margin: 0; font: 10px/1 sans-serif; width: 700px }
+table { border-collapse: collapse }
+td { padding: 0 }
+td i { display: inline-block; height: 9px }
+</style>
+<div id="raiz"></div>
+<script>
+// Al preguntar cuánto pide la tabla, sus porcentajes no cuentan dentro de una celda, de una caja flexible o de una rejilla. Al colocarla, sí, salvo con `max-content`.
+const raiz = document.getElementById('raiz');
+const tabla = (anchos, css = '') => `<table class="t" style="${css}"><tr>${anchos.map(([w, px]) => `<td ${w ? `width="${w}"` : ''}><i style="width: ${px}px"></i></td>`).join('')}</tr></table>`;
+const TABLAS = {
+  'tres que suman cien': [['30%', 90], ['40%', 200], ['30%', 80]],
+  'una sola': [['', 90], ['40%', 200], ['', 80]],
+  'una sola pequeña': [['10%', 90], ['', 40]],
+  'suman cien y sobra otra': [['50%', 20], ['50%', 30], ['', 40]],
+  'pasan de cien': [['80%', 20], ['70%', 30]],
+};
+const SITIOS = {
+  'suelta': (t) => t, 'rejilla': (t) => `<div style="display: grid">${t}</div>`, 'dentro de una rejilla': (t) => `<div style="display: grid"><div>${t}</div></div>`,
+  'rejilla sin estirar': (t) => `<div style="display: grid; justify-items: start"><div>${t}</div></div>`, 'flexible': (t) => `<div style="display: flex">${t}</div>`,
+  'dentro de una flexible': (t) => `<div style="display: flex"><div style="flex: 1">${t}</div></div>`, 'dentro de una flexible sin estirar': (t) => `<div style="display: flex"><div>${t}</div></div>`,
+  'flexible en columna': (t) => `<div style="display: flex; flex-direction: column"><div>${t}</div></div>`, 'flotante': (t) => `<div style="float: left">${t}</div>`,
+  'flotante en rejilla': (t) => `<div style="display: grid"><div><div style="float: left">${t}</div></div></div>`, 'en una celda': (t) => `<table><tr><td>${t}</td></tr></table>`,
+  'en una celda ancha': (t) => `<table style="width: 650px"><tr><td>${t}</td></tr></table>`, 'estrecha': (t) => `<div style="display: grid; width: 300px"><div>${t}</div></div>`, 'absoluta': (t) => `<div style="position: absolute">${t}</div>`,
+};
+const mide = (html) => { raiz.innerHTML = html; const t = raiz.querySelector('.t'); const r = [t, ...t.querySelectorAll('td')].map((e) => Math.round(e.getBoundingClientRect().width)).join(' '); raiz.textContent = ''; return r; };
+for (const [donde, pon] of Object.entries(SITIOS)) prueba(donde, () => { for (const [que, anchos] of Object.entries(TABLAS)) log(que, mide(pon(tabla(anchos)))); });
+for (const css of ['width: max-content', 'width: min-content', 'width: fit-content', 'max-width: 400px', 'width: 50%', 'margin: 0 auto', 'table-layout: fixed', 'float: right', 'display: inline-table', 'border-collapse: separate; border-spacing: 3px'])
+  prueba(css, () => { for (const donde of ['suelta', 'dentro de una rejilla', 'en una celda']) for (const que of ['tres que suman cien', 'suman cien y sobra otra']) log(donde, que, mide(SITIOS[donde](tabla(TABLAS[que], css)))); });
+</script>

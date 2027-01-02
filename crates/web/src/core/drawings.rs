@@ -1,9 +1,10 @@
 //! Los `<svg>` de la página: se resuelven cuando hacen falta, y contestan qué hay en un punto y dónde está cada una de sus partes.
 
+use std::cell::Cell;
 use std::sync::Arc;
 
 use faro_base::{Affine, Point, Rect, Size};
-use faro_dom::{Namespace, NodeId};
+use faro_dom::{Namespace, NodeId, names};
 use faro_layout::NaturalSize;
 use faro_svg::Figure;
 
@@ -54,6 +55,27 @@ impl Core {
             })
         };
         find().unwrap_or_default()
+    }
+
+    /// Lo que [`sizes`](Self::sizes), sin contar `zoom`: lo que se cuenta a la página.
+    pub fn natural_sizes(&mut self, node: NodeId, as_laid: bool) -> Sizes {
+        let all = self.sizes(node, as_laid);
+        let tree = self.view.as_ref().map(|view| &view.tree);
+        let zoom = tree.map_or(1.0, |tree| tree.zoom_of(node));
+        if zoom == 1.0 || self.is_part(node) {
+            return all;
+        }
+        let shrunk = |size: Size| Size::new(size.width / zoom, size.height / zoom);
+        let origin = Point::new(all.content.x / zoom, all.content.y / zoom);
+        Sizes { content: Rect::from_parts(origin, shrunk(all.content.size())), border: shrunk(all.border), ..all }
+    }
+
+    /// `currentCSSZoom`: cuánto está agrandado, contando a los de fuera. Lo de dentro de un `<svg>`, lo que el de fuera del todo.
+    pub fn css_zoom(&mut self, node: NodeId) -> f32 {
+        let is_drawing = |n: &NodeId| self.document.element(*n).is_some_and(|e| e.is_svg(&names::SVG));
+        let outer = self.document.inclusive_ancestors(node).filter(is_drawing).last().unwrap_or(node);
+        let is_there = self.document.is_connected(node);
+        self.with_view(|_, view| view.tree.zoom_of(outer)).filter(|_| is_there).unwrap_or(1.0)
     }
 
     /// Los puntos de la pantalla que ocupa la caja de contenido de un elemento: los que tiene que tener un `<canvas>` para verse nítido.
@@ -118,10 +140,13 @@ impl Core {
         let (own, to_drawing) = vector.drawing.bounds(node, *size)?;
         let view = self.view.as_ref()?;
         let id = view.tree.box_of(outer)?;
+        // Sus coordenadas, sin `zoom`: solo lo cuentan las de la ventana.
+        let shrink = view.tree[id].style.effective_zoom().recip();
         let seen = *view.tree.to_viewport(id, view.tree[id].content_box(), &self.scroll).first()?;
         let ratio = |seen: f32, own: f32| if own > 0.0 { seen / own } else { 1.0 };
         let scale = Affine::scale(ratio(seen.width, size.width), ratio(seen.height, size.height));
         let to_view = Affine::translate(seen.x, seen.y).then_inner(&scale).then_inner(&to_drawing);
+        let to_drawing = Affine::scale(shrink, shrink).then_inner(&to_drawing);
         Some(Place { own, to_drawing, to_view })
     }
 
@@ -149,7 +174,7 @@ impl Core {
             if let faro_layout::Source::Element(node) = b.source {
                 let size = b.content_box().size().to_f32();
                 if self.vectors.get(&node).is_none_or(|(known, _)| *known != size) {
-                    wanted.push((node, size));
+                    wanted.push((node, size, b.style.effective_zoom()));
                 }
             }
         }
@@ -168,26 +193,37 @@ impl Core {
             states: Some(&self.states),
         };
         let find = |href: &str| self.images.still(&base.join(href).ok()?.href());
+        // El dibujo que se está haciendo, si no es un efecto.
+        let drawn = Cell::new(None);
+        let elsewhere =
+            |user, href: &str| self.sprites.pointed((&self.url, &base), &self.fonts, (user, href), drawn.get());
         let mut source = VectorSource {
             document: &self.document,
             styles: &mut self.styles,
             host: &host,
             fonts: &self.fonts,
             find: &find,
+            elsewhere: &elsewhere,
         };
         if !wanted.is_empty() {
             self.look = None;
         }
-        for (node, size) in wanted {
-            if let Some(drawing) = faro_svg::compile(&self.document, node, size, &mut source) {
+        for (node, size, zoom) in wanted {
+            drawn.set(Some(node));
+            // Con `zoom` se resuelve a su tamaño natural y se estira, que sin `viewBox` no lo haría.
+            let natural = Size::new(size.width / zoom, size.height / zoom);
+            if let Some(drawing) = faro_svg::compile(&self.document, node, natural, &mut source) {
+                let drawing = if zoom == 1.0 { drawing } else { drawing.stretching() };
                 let vector = Vector { drawing: Arc::new(drawing), natural: NaturalSize::default() };
                 self.vectors.insert(node, (size, vector));
             }
         }
+        drawn.set(None);
         for id in borrowers {
             let resolved = faro_paint::resolve_effects(&self.document, &view.tree, *id, viewport, &mut source);
             effects.extend(resolved.map(|(node, found)| (node, Arc::new(found))));
         }
         self.effects = Some(effects);
+        self.request_sprites();
     }
 }

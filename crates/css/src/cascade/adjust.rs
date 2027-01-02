@@ -227,7 +227,10 @@ fn adjust_box(style: &mut ComputedStyle, container: &ComputedStyle, wearer: &Wea
         display = display.blockified();
     }
     let native = |display| if is_native { control_display(display) } else { display };
-    display = native(own_display(display, style, container, wearer));
+    display = own_display(display, style, container, wearer);
+    let clamping = clamping_box(display, style);
+    style.clamps = clamping.is_some();
+    display = native(clamping.unwrap_or(display));
     style.original_display = whole_display(display, wearer);
     display = native(fit_display(display, style, container, wearer.subject, fitting));
     style.display = whole_display(display, wearer);
@@ -270,23 +273,23 @@ fn adjust_table_part(style: &mut ComputedStyle, container: &ComputedStyle) {
 
 /// Qué caja es de verdad, esté donde esté.
 fn own_display(display: Display, style: &ComputedStyle, container: &ComputedStyle, wearer: &Wearer<'_>) -> Display {
-    let display = match (wearer.subject, display) {
+    match (wearer.subject, display) {
         (_, Display::Contents) if wearer.on_top || wearer.subject == Subject::Root => Display::BLOCK,
         (Subject::Root, _) => display.blockified(),
         (Subject::Html(name), _) => adjust_element(display, name),
         // Fuera de la línea es una caja aparte.
         (Subject::Marker, _) if is_marker_outside(style, container) => Display::INLINE_BLOCK,
         _ => display,
-    };
-    // Así se recorta un texto a unas pocas líneas desde hace quince años; lo demás de esa caja antigua sobra.
-    if display.inside() == Some(DisplayInside::WebkitBox)
-        && *style.box_orient() == BoxOrient::Vertical
-        && *style.line_clamp() != NoneOr::None
-        && let Some(outside) = display.outside()
-    {
-        return Display::Box { outside, inside: DisplayInside::FlowRoot, list_item: false };
     }
-    display
+}
+
+/// Así se recorta un texto a unas pocas líneas desde hace quince años: con una caja antigua en vertical. Lo demás que hacía sobra, y queda un bloque corriente.
+fn clamping_box(display: Display, style: &ComputedStyle) -> Option<Display> {
+    let clamps = display.inside() == Some(DisplayInside::WebkitBox)
+        && *style.box_orient() == BoxOrient::Vertical
+        && *style.line_clamp() != NoneOr::None;
+    let outside = display.outside().filter(|_| clamps)?;
+    Some(Display::Box { outside, inside: DisplayInside::FlowRoot, list_item: false })
 }
 
 /// Qué caja puede ser en el sitio donde está.

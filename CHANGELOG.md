@@ -32,9 +32,18 @@
 - **Bajar por una web ya no vuelve a medir todo lo que vigila.** Muchas piden que se les avise de lo que entra en pantalla: YouTube vigila 660 cosas, y se medían todas en cada imagen. Mientras solo se
   desplaza, basta con saber cuánto se ha movido la caja que las lleva. Bajar por YouTube gasta un 48 % menos de instrucciones; por GitHub, un 34 %, y por Airbnb, un 63 %.
 - **Definir un elemento propio ya no recorre la página entera.** Las webs hechas con ellos definen cientos mientras se abren.
+- **Mil componentes con las mismas hojas de estilo cuestan casi como uno.** Se preparaban las reglas de cada uno por separado, y cada uno nuevo obligaba a calcular y a recolocar la página entera. Poner mil
+  de golpe pasa de 450 a 63 ms; añadir otro, de 27 a 0,2; y la memoria, de 854 a 103 MB. La portada de Reddit, que tiene otros mil, ocupa unos 530 MB donde ocupaba 1.100.
+- **Meter hojas de estilo y mirar lo que llevan ya no prepara las reglas cada vez.** Doscientas de una en una, en una página con 6.000 reglas, de 180 a 2 ms.
 - **Escribir en un objeto con una clave calculada** (`lista[nombre] = valor`) **cuesta menos de la mitad.** Con las dos cosas, abrir YouTube gasta un 15 % menos de instrucciones, Airbnb, un 16, y GitHub, un 14.
 - **Una web quieta con algo que se mueve gasta menos.** Girar un trozo de un dibujo obligaba a repasar todas las cajas de la página, y un borde con degradado se calculaba entero en cada imagen. La portada de Steam, sin
   tocarla, pasa de ocupar casi un núcleo del procesador a la cuarta parte de uno.
+- **Buscar en la página cuesta entre dos y seis veces menos.** `querySelector`, `matches` y `closest` volvían a entender el mismo selector cada vez, y comparaban cada elemento con todo él; ahora los
+  últimos se recuerdan y se mira antes lo que más distingue. Abrir GitHub gasta cerca de un 3 % menos de instrucciones, YouTube un 2 %, y Wikipedia un 1 %.
+- **Leer o cambiar `element.style` cuesta la mitad.** Cada vez había que volver a entender todo lo que dice el atributo `style`; ahora se recuerdan los últimos. Y lo
+  que escribe un guion ya no se lee otra vez para aplicarlo: mover mil cosas en cada imagen gasta cerca de un tercio menos.
+- Preguntar cómo se llama un elemento o de qué espacio de nombres es ya no hace un texto nuevo cada vez: hay webs que lo preguntan cientos de miles de veces mientras se abren.
+- Volver a pedir a un `IntersectionObserver` o a un `ResizeObserver` que mire lo que ya mira no cuesta casi nada. Airbnb lo hace veinte mil veces al abrirse, y gasta un 2 % menos.
 - **Cambiar un estilo ya no cuesta más cuanto más hondo está el elemento.** Para saber si se podía escribir en él se subía hasta el principio de la página, una vez por cada uno de los que lo contienen.
 - **Cambiar algo y preguntar cuánto mide cuesta la mitad.** Cada vez que cambiaba el estilo de una caja se repasaban todos sus textos anteriores.
 - **De las imágenes que no se ven se conserva el archivo, y no los píxeles.** Después de recorrer una página con doscientas fotos, de 1.463 a 437 MB. Se vuelven a leer en otro hilo antes de que hagan falta.
@@ -92,6 +101,33 @@
 - **El puntero se esconde en los vídeos sin tener que mover el ratón.** Antes la web lo pedía y no se hacía caso hasta el movimiento siguiente.
 
 ### Correcciones
+- **El texto que va junto a una imagen ya no desaparece.** Si una línea llenaba justo el hueco, se cortaba a medias y debajo quedaba en blanco lo que faltaba del párrafo: pasaba en artículos de Wikipedia. Y un texto
+  que cabe entero ya no acaba en «…».
+- **Las letras se acercan también de un enlace a lo que lo sigue.** El ajuste entre letras se perdía donde empezaba o acababa un enlace o una negrita, las líneas salían hasta dos píxeles más anchas y a veces hacía falta
+  una más. Los artículos de Wikipedia quedan ya casi todos al píxel como en Chromium.
+- **Lo que una web coloca con un guion cae donde ella dice.** Las medidas con muchas cifras (`style.width = '1234567px'`) se redondeaban a seis.
+- **Las tablas con columnas en tanto por ciento miden lo mismo que en Chromium** también dentro de una rejilla, de una caja flexible o de otra tabla, y los atributos antiguos de colocar (`align`, `valign` y `clear`) valen en
+  los mismos elementos y con las mismas palabras.
+- **Vaciar lo que va detrás de la almohadilla de una dirección ya no vuelve a cargar la página.** Muchas webs hacen `location.hash = ''` al cerrar una ventana suya, y se perdía lo que hubiera en ella.
+- **Se llega al final de las listas.** Lo desplazado va en puntos enteros de la pantalla, como en Chromium. Antes, en casi la mitad de los tamaños con decimales faltaba menos de un píxel, y una web que
+  carga más al llegar abajo podía quedarse esperando. Lo que una web mueve al compás del desplazamiento ya no baila un píxel, y al deslizar despacio no se la avisa hasta que cambia de punto.
+- **Al copiar se respetan las líneas.** Las separadas con `<br>` salían pegadas, las celdas de una tabla iban cada una en una línea y los párrafos, seguidos. Ahora se copia lo mismo que en Chromium: también lo de
+  dentro de los componentes, lo escrito en los campos y lo que dice el `alt` de las imágenes, que es como ponen muchas webs los emojis; y no lo que no se deja elegir. `Selection.toString()` sigue las mismas reglas.
+- **El tabulador y el foco recorren los componentes web como en los demás navegadores:** cada uno y cada hueco, en su orden, con `delegatesFocus` y con `tabindex`. Después de pulsar en un sitio, o de ir a él con
+  un enlace, se sigue desde ahí. El borde del foco sale al usar el teclado y no el ratón (`:focus-visible`).
+- **El teclado suelta lo que ya no se ve.** Si una web esconde, quita, mueve o desactiva lo que tiene el foco, el teclado vuelve a la página; antes se quedaba en ello. Mientras el foco pasa de un sitio a otro,
+  cada aviso encuentra lo mismo que en Chromium, y si entonces se le da a un tercero, ahí se queda.
+- **Lo que se elige en un campo es lo elegido en la página,** como en los demás navegadores: lo dice `getSelection()`, avisan `select` y `selectionchange`, y `setSelectionRange`, `setRangeText` y `selectionStart`
+  siguen la norma en cada tipo de campo. Al entrar en un texto que se puede editar (`contenteditable`), el cursor se pone al principio.
+- **Cambiar de hueco (`slot`) lo que enseña un componente lo recoloca.** Se quedaba donde estaba y con los estilos de antes.
+- Las sombras escritas en el HTML se leen y se escriben desde JavaScript (`setHTMLUnsafe`, `getHTML`, `Document.parseHTMLUnsafe`), `:host` vale en `querySelector` y compañía, y cada sombra dice lo que hay elegido en
+  ella (`ShadowRoot.getSelection`).
+- Escribir solo espacios en una propiedad de `style` ya no la quita, `removeProperty` quita una abreviada aunque solo esté una parte de ella, `style` se puede recorrer con `for…of`, y los errores de
+  `querySelector` y compañía dicen lo mismo que en Chromium.
+- **Con `zoom`, los guiones miden lo mismo que en los demás navegadores.** `offsetWidth`, `clientHeight`, `scrollTop`, `ResizeObserver` y compañía dan el tamaño natural, `currentCSSZoom` dice lo ampliado, los `<svg>`
+  sin `viewBox` y el interior de los `<iframe>` se amplían, `layerX` cuenta desde su capa, y lo desplazado sigue en su sitio al cambiarlo. La ilustración de la portada de Notion salía mal por esto.
+- **Se ven los iconos que una web guarda en otro archivo** (`<use href="iconos.svg#lupa">`). Quedaban en blanco, como muchos de Notion y de El Tiempo. El archivo se pide
+  una vez, aunque lo usen cien, y al llegar se rehacen solo los dibujos en los que faltaba.
 - **Cada interfaz está donde la tienen los demás navegadores.** Las propiedades de `navigator`, `screen`, `history`, `XMLHttpRequest` y muchas más estaban puestas en el objeto y no en su clase. Hay webs que lo miran
   antes de funcionar: así abren enteras Notion y Bing. `FileList`, `CSSRuleList`, `DOMRectList` y las demás listas que solo se pueden leer ya no son arrays corrientes.
 - **Se llega por su nombre a los campos de un formulario, a las imágenes y a los marcos** (`formulario.campo`, `document.nombre`), y tapan lo mismo que en los demás navegadores. `formulario.action = …` cambia el
@@ -164,6 +200,10 @@
 - Una caja fija dentro de otra que se queda pegada (`position: sticky`) se movía a veces con ella. Y lo que se pegaba dentro de la fija, donde no era.
 - Al girar o mover algo con `transform` no cambiaba hasta dónde se podía desplazar la página.
 - Poner fondo o borde a un trozo de línea no volvía a colocar la línea.
+- Lo que una web escribe en `onclick="…"` se ejecuta antes que lo que apunta después con `addEventListener`; iba detrás. Y `onclick = null` lo quita aunque nadie lo hubiera mirado antes.
+- El aviso de que la página ha cargado espera al de la última imagen y al de la última hoja de estilos, y su destino es el documento, como en los demás navegadores.
+- `-webkit-line-clamp` recortaba el texto de cualquier bloque. Solo tiene que hacerlo en los de `display: -webkit-box` en vertical: un titular de ESPN salía en una línea, con la segunda a
+  medias. Y en esas cajas antiguas, puestas en horizontal, cada hijo mide como mucho lo que ellas.
 - Tras un cambio de color, el texto suelto podía quedarse con un estilo aproximado.
 - Al reutilizar una medida, los márgenes en porcentaje eran los de otra anterior.
 - El reloj de los fotogramas sumaba los retrasos y nunca llegaba a 60 por segundo.

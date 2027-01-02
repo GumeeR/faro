@@ -13,6 +13,7 @@ use faro_font::{FontContext, FontRequest};
 use faro_gfx::{BlendMode, Layer, Stroke};
 
 use crate::drawing::{Catches, Clip, Drawing, Group, Ink, Item, Mask, Picture, Shape, layer};
+use crate::file::{Elsewhere, File, Lender};
 use crate::glyphs::ColorGlyphs;
 use crate::shapes::{Outline, outline, rect, size as size_of};
 use crate::units::{Axis, fraction, length, percent_base};
@@ -40,6 +41,16 @@ pub trait Source {
 
     /// La imagen de una dirección tal como está escrita, si ha llegado.
     fn image(&mut self, href: &str) -> Option<Picture>;
+
+    /// Lo que señala un `<use>` cuyo `href` no empieza por `#`. `None` si no hay nada que copiar, o si aún no ha llegado.
+    fn elsewhere(&mut self, _user: NodeId, _href: &str) -> Option<Elsewhere> {
+        None
+    }
+
+    /// El elemento que se copia cuando un `<use>` señala a este: el mismo, salvo que haya otro preparado para hacer sus veces.
+    fn stand_in(&self, target: NodeId) -> NodeId {
+        target
+    }
 }
 
 /// Resuelve un `<svg>` que ocupa `size` píxeles de CSS. `None` si el elemento no es un `<svg>`.
@@ -77,6 +88,9 @@ pub(crate) struct Scope {
     pub context: Option<Arc<Inks>>,
 }
 
+/// El ancho y el alto que pide un elemento, si los pide.
+type Asked = (Option<f32>, Option<f32>);
+
 /// El relleno y el trazo de una figura.
 pub(crate) type Inks = (Option<Ink>, Option<Ink>);
 
@@ -94,14 +108,16 @@ pub(crate) struct Builder<'a> {
     pub left: u32,
     /// Lo que se está copiando: si aparece otra vez dentro de sí mismo, no se dibuja.
     open: Vec<NodeId>,
-    depth: usize,
+    pub depth: usize,
     /// Los `feImage` en los que se está: cada uno dibuja en su propia superficie.
     pub pictures: u32,
+    /// Si se está copiando algo de otro archivo, quien lo copia.
+    pub lender: Option<Lender<'a>>,
 }
 
 impl<'a> Builder<'a> {
     pub fn new(document: &'a Document, source: &'a mut dyn Source) -> Builder<'a> {
-        Builder { document, source, left: MAX_ELEMENTS, open: Vec::new(), depth: 0, pictures: 0 }
+        Builder { document, source, left: MAX_ELEMENTS, open: Vec::new(), depth: 0, pictures: 0, lender: None }
     }
 
     pub fn style(&mut self, node: NodeId, scope: &Scope) -> Option<Arc<ComputedStyle>> {
@@ -177,14 +193,33 @@ impl<'a> Builder<'a> {
                 self.wrap(node, &style, scope, items, Affine::IDENTITY)
             }
             "svg" => {
-                let place = self.window_place(node, &style, scope, None);
+                let place = self.window_place(node, &style, scope, (None, None));
                 let window = self.window(element, node, &style, place, scope);
                 self.wrap(node, &style, scope, vec![Item::Group(window)], Affine::IDENTITY)
             }
             "use" => {
-                let target = self.target(href(element)?.strip_prefix('#'))?;
+                let copied = href(element).and_then(|href| match href.strip_prefix('#') {
+                    Some(id) => Some(Elsewhere::Here(id.to_owned())),
+                    None => self.source.elsewhere(node, href),
+                });
                 let at = rect(&style, scope.viewport);
-                let items = self.enter(target, |b| b.copy(target, node, &style, scope))?;
+                let asked = self.asked_size(node, &style, scope);
+                let items = match copied {
+                    Some(Elsewhere::Here(id)) => self.target(Some(&id)).and_then(|target| {
+                        let target = self.source.stand_in(target);
+                        self.enter(target, |b| b.copy(target, asked, &style, scope))
+                    }),
+                    Some(Elsewhere::File(file, target)) => self.copy_from(&*file, target, asked, &style, scope),
+                    None => None,
+                };
+                let items = items.unwrap_or_default();
+                if items.is_empty() && !scope.is_clip {
+                    // Aunque no copie nada, está en algún sitio.
+                    let to_place = transform_of(&style, Rect::default(), scope.viewport)
+                        .then_inner(&Affine::translate(at.x, at.y));
+                    let empty = Group { node: Some(node), is_copy: true, transform: to_place, ..Group::default() };
+                    return Some(Item::Group(empty));
+                }
                 let mut item = self.wrap(node, &style, scope, items, Affine::translate(at.x, at.y));
                 if let Some(Item::Group(group)) = &mut item {
                     group.is_copy = true;
@@ -222,8 +257,8 @@ impl<'a> Builder<'a> {
         }
     }
 
-    /// Lo que copia un `<use>`.
-    fn copy(&mut self, target: NodeId, user: NodeId, using: &Arc<ComputedStyle>, scope: &Scope) -> Option<Vec<Item>> {
+    /// Lo que copia un `<use>` que pide ese tamaño y tiene el estilo `using`.
+    fn copy(&mut self, target: NodeId, asked: Asked, using: &Arc<ComputedStyle>, scope: &Scope) -> Option<Vec<Item>> {
         let inner = Scope { copied_from: Some(using.clone()), ..scope.clone() };
         let element = self.document.element(target)?;
         let is_symbol = element.local_name().as_str() == "symbol";
@@ -235,32 +270,56 @@ impl<'a> Builder<'a> {
         }
         self.left = self.left.checked_sub(1)?;
         let style = self.style(target, &inner)?;
-        if *style.display() == Display::None && !is_symbol {
+        if *style.display() == Display::None {
             return None;
         }
         // El tamaño lo puede poner quien copia.
-        let place = self.window_place(target, &style, scope, Some(user));
+        let place = self.window_place(target, &style, scope, asked);
         let window = self.window(element, target, &style, place, &inner);
         Some(self.wrap(target, &style, &inner, vec![Item::Group(window)], Affine::IDENTITY).into_iter().collect())
     }
 
-    /// Dónde va un `<svg>` o un `<symbol>` dentro de otro.
+    /// Lo mismo, cuando lo que copia está en otro archivo. De ahí no sale ningún `NodeId`: lo que se devuelve va dentro del `<use>`, que responde por todo.
+    fn copy_from(
+        &mut self,
+        file: &dyn File,
+        target: NodeId,
+        asked: Asked,
+        using: &Arc<ComputedStyle>,
+        scope: &Scope,
+    ) -> Option<Vec<Item>> {
+        let mut found = None;
+        file.open(&mut |document, source| {
+            let mut inner = Builder::new(document, source);
+            inner.take_over(self);
+            inner.lender = Some(Lender::new(&mut *self, using.clone()));
+            found = inner.enter(target, |b| b.copy(target, asked, using, scope));
+            self.left = inner.left;
+        });
+        // En un grupo, para que nadie tome una figura de allí por una de aquí: sus números pueden coincidir.
+        found.map(|items| vec![Item::Group(Group { items, ..Group::default() })])
+    }
+
+    /// Lo que dicen `width` y `height`, si dicen algo.
+    fn asked_size(&self, node: NodeId, style: &ComputedStyle, scope: &Scope) -> Asked {
+        let get = |name: &Name, axis: Axis| {
+            length(self.document.attr(node, name), percent_base(axis, scope.viewport), style).map(|v| v.max(0.0))
+        };
+        (get(&names::WIDTH, Axis::X), get(&names::HEIGHT, Axis::Y))
+    }
+
+    /// Dónde va un `<svg>` o un `<symbol>` dentro de otro. Lo que pida quien lo copia va antes que lo suyo.
     ///
     /// Su tamaño es el de los atributos aunque una hoja de estilos diga otro: `svg { width: 100% }` solo va con los de fuera. Es lo que hacen los
     /// navegadores.
-    fn window_place(&self, node: NodeId, style: &ComputedStyle, scope: &Scope, user: Option<NodeId>) -> Rect {
-        let get = |node: NodeId, name: &Name, axis: Axis| {
-            length(self.document.attr(node, name), percent_base(axis, scope.viewport), style).map(|v| v.max(0.0))
-        };
-        let size = |node: NodeId| (get(node, &names::WIDTH, Axis::X), get(node, &names::HEIGHT, Axis::Y));
-        let own = size(node);
-        let outer = user.map_or((None, None), size);
+    fn window_place(&self, node: NodeId, style: &ComputedStyle, scope: &Scope, asked: Asked) -> Rect {
+        let own = self.asked_size(node, style, scope);
         let at = rect(style, scope.viewport);
         Rect::new(
             at.x,
             at.y,
-            outer.0.or(own.0).unwrap_or(scope.viewport.width),
-            outer.1.or(own.1).unwrap_or(scope.viewport.height),
+            asked.0.or(own.0).unwrap_or(scope.viewport.width),
+            asked.1.or(own.1).unwrap_or(scope.viewport.height),
         )
     }
 

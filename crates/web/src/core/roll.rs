@@ -158,9 +158,9 @@ impl Core {
         let place = self.view.as_ref().and_then(|view| {
             let tree = &view.tree;
             let id = if node == self.document.root() { tree.root() } else { tree.box_of(node)? };
-            Some(tree.scroll_offset(id, &self.scroll))
+            Some(tree.exact_offset(id, &self.scroll))
         });
-        place.unwrap_or_else(|| self.scroll.get(node))
+        place.unwrap_or_else(|| self.scroll.exact(node))
     }
 
     /// La ventana haría con estas cajas lo mismo que la página: están todas en el último rollo, y de cada una dice lo mismo.

@@ -1,0 +1,13 @@
+— lo que ya se mira no vuelve a contarse
+IntersectionObserver a,b
+a,b
+a,b,a
+a,b,a,b
+ResizeObserver a,b
+a,b
+a,b,a
+a,b,a,b
+— con otra caja sí
+a,a
+— dos que miran lo mismo
+x1,y1,y1

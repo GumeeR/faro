@@ -1,0 +1,15 @@
+el atributo va antes, aunque nadie lo haya mirado: antes de bajar,atributo,oyente
+al cambiarlo conserva el sitio: antes de bajar,cambiado,oyente
+quitado: antes de bajar,oyente
+al volver a ponerlo va el último: antes de bajar,oyente,otra vez
+con un atributo nuevo: antes de bajar,oyente,antes de bajar,oyente,atributo nuevo,otro
+null true
+a null sin haberlo mirado: puesto
+puesto con innerHTML: i,de i,de d,atributo de d
+copia: atributo nuevo,de la copia
+cambiado mientras se avisa: antes de bajar,oyente,uno,otro,antes de bajar,oyente,otro,dos
+true 2
+load false false false true 2 1
+load true true true true 2 1
+pageshow true true true true 2 1
+ventana: oyente,atributo de body,oyente de después

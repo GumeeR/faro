@@ -58,16 +58,57 @@ faro.mixin(HTMLObjectElement.prototype, {
 
 const TEXT = ['text', 'search', 'tel', 'url', 'email', 'password', 'number', 'date', 'month', 'week', 'time', 'datetime-local', 'range', 'color'];
 const TYPES = [...TEXT, 'hidden', 'checkbox', 'radio', 'file', 'submit', 'image', 'reset', 'button'];
+// Lo elegido en un campo: [donde empezó, donde está el cursor, hacia dónde se dice que va]. Con el ratón, en un Mac, no va hacia ningún lado.
+const CHOOSES = ['text', 'search', 'tel', 'url', 'password'], WAYS = ['none', 'forward', 'backward'], MAX = 0xffffffff, ends = new WeakMap(), telling = new WeakSet();
+faro.span = (e) => { const [from, to] = faro.selection(e), own = ends.get(e); return own && Math.min(own[0], own[1]) === from && Math.max(own[0], own[1]) === to ? own : [from, to, 'none']; };
+/** Avisa, al acabar lo que se está haciendo, de que ha cambiado lo elegido en un campo. Si es de un componente, lo dice el documento. */
+const tellChoice = (e) => { if (faro.isShadow(e.getRootNode())) faro.tellSelection(); else if (!telling.has(e)) { telling.add(e); faro.queueTask(() => { telling.delete(e); faro.fire(e, 'selectionchange', Event, { bubbles: true }); }); } };
+/** Si es el que tiene el foco, lo elegido de la página pasa a ser lo suyo. */
+faro.takeChoice = (e) => { const isNew = faro.focused() === e && faro.enterField(e); if (isNew) tellChoice(e); return isNew; };
+/** Elige en un campo desde un sitio hasta otro, que es donde queda el cursor. Devuelve si no era lo que ya había en él. */
+faro.choose = (e, anchor, caret, way = 'none') => {
+  const was = faro.span(e), from = Math.min(anchor, caret), to = Math.max(anchor, caret), isSame = Math.min(was[0], was[1]) === from && Math.max(was[0], was[1]) === to && was[2] === way;
+  ends.set(e, [anchor, caret, way]); faro.setSelection(e, from, to);
+  faro.takeChoice(e);
+  if (!isSame) tellChoice(e);
+  return !isSame;
+};
+/** Pone otro valor. El cursor se va al final, salvo que sea el mismo. */
+const putValue = (e, v) => { const was = faro.selection(e); faro.setValue(e, v); const now = faro.selection(e); if (was[0] !== now[0] || was[1] !== now[1]) { faro.takeChoice(e); tellChoice(e); } };
+const kindOf = (e) => (e.localName === 'textarea' ? 'HTMLTextAreaElement' : 'HTMLInputElement');
+const isChooser = (e) => e.localName === 'textarea' || CHOOSES.includes(e.type);
+const needsChooser = (e, what) => { if (!isChooser(e)) faro.fail('InvalidStateError', `Failed to ${what} '${kindOf(e)}': The input element's type ('${e.type}') does not support selection.`); };
+const needsArgs = (e, args, count, name) => { if (args.length < count) throw new TypeError(`Failed to execute '${name}' on '${kindOf(e)}': ${count} argument${count > 1 ? 's' : ''} required, but only ${args.length} present.`); };
+/** Lo que pide la página: entre los límites del texto y sin darle la vuelta. */
+const chooseIn = (e, from, to, way) => {
+  to = Math.min(to >>> 0, textLength(e)); from = Math.min(from >>> 0, to); way = WAYS.includes(way) ? way : 'none';
+  if (way === 'backward' ? faro.choose(e, to, from, way) : faro.choose(e, from, to, way)) faro.queueTask(() => faro.fire(e, 'select', Event, { bubbles: true }));
+};
+const textLength = (e) => (e.type === 'number' ? faro.typed(e) : faro.value(e)).length;
 const selecting = {
-  get selectionStart() { return faro.selection(this)[0]; }, set selectionStart(v) { this.setSelectionRange(v, Math.max(v, this.selectionEnd)); },
-  get selectionEnd() { return faro.selection(this)[1]; }, set selectionEnd(v) { this.setSelectionRange(this.selectionStart, v); },
-  get selectionDirection() { return 'none'; }, set selectionDirection(v) {},
-  setSelectionRange(from, to) { const n = this.value.length; faro.setSelection(this, Math.min(from ?? 0, n), Math.min(to ?? 0, n)); },
-  select() { faro.setSelection(this, 0, this.value.length); if (faro.isFocusable(this)) this.focus(); faro.fire(this, 'select', Event, { bubbles: true }); },
-  setRangeText(s, from = this.selectionStart, to = this.selectionEnd, how = 'preserve') {
-    const v = this.value; this.value = v.slice(0, from) + s + v.slice(to);
-    const end = from + String(s).length;
-    how === 'select' ? this.setSelectionRange(from, end) : this.setSelectionRange(how === 'start' ? from : end, how === 'start' ? from : end);
+  get selectionStart() { return isChooser(this) ? faro.selection(this)[0] : null; },
+  set selectionStart(v) { needsChooser(this, "set the 'selectionStart' property on"); v >>>= 0; const [, to] = faro.selection(this); chooseIn(this, v, Math.max(v, to), faro.span(this)[2]); },
+  get selectionEnd() { return isChooser(this) ? faro.selection(this)[1] : null; },
+  set selectionEnd(v) { needsChooser(this, "set the 'selectionEnd' property on"); v >>>= 0; const [from] = faro.selection(this); chooseIn(this, Math.min(from, v), v, faro.span(this)[2]); },
+  get selectionDirection() { return isChooser(this) ? faro.span(this)[2] : null; },
+  set selectionDirection(v) { needsChooser(this, "set the 'selectionDirection' property on"); chooseIn(this, ...faro.selection(this), String(v)); },
+  setSelectionRange(from, to, way) { needsArgs(this, arguments, 2, 'setSelectionRange'); needsChooser(this, "execute 'setSelectionRange' on"); chooseIn(this, from, to, String(way)); },
+  select() { if (faro.isTextField(this)) chooseIn(this, 0, MAX); if (faro.isFocusable(this)) this.focus(); },
+  setRangeText(s, from, to, how = 'preserve') {
+    needsArgs(this, arguments, 1, 'setRangeText');
+    const what = `execute 'setRangeText' on '${kindOf(this)}'`;
+    if (arguments.length === 2) throw new TypeError(`Failed to ${what}: Overload resolution failed.`);
+    s = String(s); how = faro.oneOf(how, ['select', 'start', 'end', 'preserve'], 'SelectionMode', `Failed to ${what}: `);
+    needsChooser(this, "execute 'setRangeText' on");
+    const v = this.value, was = faro.selection(this);
+    let [a, b] = was;
+    if (arguments.length === 1) [from, to] = was; else { from >>>= 0; to >>>= 0; }
+    if (from > to) faro.fail('IndexSizeError', `Failed to ${what}: The provided start value (${from}) is larger than the provided end value (${to}).`);
+    from = Math.min(from, v.length); to = Math.min(to, v.length);
+    const end = from + s.length, more = end - to;
+    faro.setValue(this, v.slice(0, from) + s + v.slice(to)); faro.setSelection(this, ...was);
+    if (how === 'preserve') { a = a > to ? a + more : Math.min(a, from); b = b > to ? b + more : b > from ? end : b; } else [a, b] = [how === 'end' ? end : from, how === 'start' ? from : end];
+    chooseIn(this, a, b);
   },
 };
 const common = { name: text('name'), disabled: flag('disabled') };
@@ -87,7 +128,7 @@ html('HTMLInputElement', {
   set value(v) {
     v = v === null ? '' : String(v);
     if (this.type === 'file') { if (v) faro.fail('InvalidStateError', "Failed to set the 'value' property on 'HTMLInputElement': This input element accepts a filename, which may only be programmatically set to the empty string."); files.delete(this); return; }
-    TEXT.includes(this.type) ? faro.setValue(this, v) : this.setAttribute('value', v);
+    TEXT.includes(this.type) ? putValue(this, v) : this.setAttribute('value', v);
   },
   get checked() { return faro.checked(this); }, set checked(v) { faro.setChecked(this, !!v); },
   get indeterminate() { return faro.indeterminate(this); }, set indeterminate(v) { faro.setIndeterminate(this, !!v); },
@@ -100,7 +141,7 @@ html('HTMLInputElement', {
 });
 html('HTMLTextAreaElement', { ...field, placeholder: text('placeholder'), readOnly: flag('readonly'), rows: int('rows', 2, 1), cols: int('cols', 20, 1), minLength: int('minlength', -1, 0), maxLength: int('maxlength', -1, 0), wrap: text('wrap'), dirName: text('dirname') }, HTMLElement, validates, selecting, {
    get type() { return 'textarea'; }, get textLength() { return this.value.length; },
-  get value() { return faro.value(this); }, set value(v) { faro.setValue(this, v === null ? '' : String(v)); },
+  get value() { return faro.value(this); }, set value(v) { putValue(this, v === null ? '' : String(v)); },
   get defaultValue() { return this.textContent; }, set defaultValue(v) { this.textContent = v; },
 });
 /** Los que se eligen con JavaScript, que pueden no tener nombre. */
@@ -341,10 +382,10 @@ faro.hook('afterClick', (event, e, old, isCanceled) => {
     const to = e.control, from = event.target;
     if (!to || isRelayed || to.contains(from) || (from !== e && from.closest('a[href],button,input,select,textarea') && e.contains(from.closest('a[href],button,input,select,textarea')))) return;
     isRelayed = true;
-    try { if (event.isTrusted && faro.isFocusable(to)) faro.focus(to); to.click(); } finally { isRelayed = false; }
+    try { const own = event.isTrusted && faro.focusTarget(to); if (own) faro.focus(own); to.click(); } finally { isRelayed = false; }
     return;
   }
-  if (e.tagName === 'SUMMARY') { const d = e.parentElement; if (d?.tagName === 'DETAILS' && [...d.children].find((c) => c.tagName === 'SUMMARY') === e) toggle(d); return; }
+  if (e.tagName === 'SUMMARY') { if (faro.isSummary(e)) toggle(e.parentElement); return; }
   // Sin `<summary>` propio, el que se ve lo pone el navegador: es la primera línea.
   if (e.tagName === 'DETAILS' && event.target === e && ![...e.children].some((c) => c.tagName === 'SUMMARY')) { if (event.clientY - e.getBoundingClientRect().top < 1.3 * parseFloat(getComputedStyle(e).fontSize)) toggle(e); return; }
   if (e.tagName === 'A' || e.tagName === 'AREA' || e.tagName === 'a') { faro.follow(e, event); return; }

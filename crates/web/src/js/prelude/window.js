@@ -86,14 +86,20 @@ const reach = () => {
   const old = marked?.deref();
   if (old) faro.setState(old, 'target', false);
   marked = e && new WeakRef(e);
-  if (e) { faro.setState(e, 'target', true); e.scrollIntoView(); } else if (!id || id.toLowerCase() === 'top') G.scrollTo(0, 0);
+  // Ahí se queda el foco, o lo pierde quien lo tuviera, y de ahí sale el tabulador: así sirve un «saltar al contenido».
+  if (e) { faro.setState(e, 'target', true); e.scrollIntoView(); faro.focus(faro.focusTarget(e)); faro.setTabStart(e); } else if (!id || id.toLowerCase() === 'top') G.scrollTo(0, 0);
+};
+/** `location.hash = …`. Vaciarla deja la almohadilla puesta: sin ella sería otra dirección, y habría que volver a cargar la página. Si ya dice eso, nada. */
+const point = (v) => {
+  const now = faro.pageUrl(), to = faro.changeUrl(now, 'hash', String(v))[0], whole = to.includes('#') ? to : to + '#';
+  if (faro.url(whole)[10] !== faro.url(now)[10]) go(whole);
 };
 class Location {}
 faro.stringList = faro.listing('DOMStringList', { contains(s) { s = String(s); for (let i = 0; i < this.length; i++) if (this[i] === s) return true; return false; } });
 const location = new Location();
 for (const [i, name] of ['href', 'origin', 'protocol', 'username', 'password', 'host', 'hostname', 'port', 'pathname', 'search', 'hash'].entries()) {
   if (name === 'username' || name === 'password') continue;
-  Object.defineProperty(location, name, { enumerable: true, get: () => faro.url(faro.pageUrl())[i], set: name === 'origin' ? undefined : (v) => go(name === 'href' ? v : faro.changeUrl(faro.pageUrl(), name, String(v))[0]) });
+  Object.defineProperty(location, name, { enumerable: true, get: () => faro.url(faro.pageUrl())[i], set: name === 'origin' ? undefined : name === 'hash' ? point : (v) => go(name === 'href' ? v : faro.changeUrl(faro.pageUrl(), name, String(v))[0]) });
 }
 faro.mixin(location, { assign(v) { go(v); }, replace(v) { go(v, true); }, reload() { faro.navigate(faro.pageUrl(), null, null, '', null, true); }, toString() { return this.href; } });
 for (const n of ['assign', 'replace', 'reload', 'toString']) Object.defineProperty(location, n, { enumerable: false });

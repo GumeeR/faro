@@ -339,3 +339,21 @@ fn lo_que_cuelga_de_una_caja_partida_se_muda_con_ella() {
     page.check(&fonts, &|| "en el sitio nuevo".to_owned());
     assert_eq!(page.parts, 1, "se ha hecho la página entera");
 }
+
+#[test]
+fn que_haya_uno_sin_caja_no_obliga_a_hacerlo_todo() {
+    let fonts = Fonts::for_tests();
+    let html = "<!DOCTYPE html><style>i{display:contents}</style><p><i>uno</i></p><section></section><p>detrás</p>";
+    let mut page = Changing::open(html, &fonts);
+    let place = page.first(&names::SECTION);
+    for n in 1..=3 {
+        // Como un componente que llega con su hueco.
+        let (outer, open) = (page.document.create_element("div"), page.document.create_element("i"));
+        let text = page.document.create_text("dos");
+        page.document.append_child(open, text).expect("cabe");
+        page.document.append_child(outer, open).expect("cabe");
+        page.document.append_child(place, outer).expect("cabe");
+        page.check(&fonts, &|| format!("con {n} más"));
+        assert_eq!(page.parts, n, "se ha hecho la página entera");
+    }
+}

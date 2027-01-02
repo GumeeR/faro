@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script><style>b { color: rgb(1, 2, 3); --x: 1 }</style>
+<div id=h><b id=loose>x<em id=inner>x</em></b><b id=placed slot=a>y</b></div><p hidden><b id=hidden>z</b></p>
+<script>
+const root = h.attachShadow({ mode: 'open' }), at = (id) => root.getElementById(id);
+root.innerHTML = '<slot name=a><i id=spare>z</i></slot><slot name=b><i id=used style="color: blue">z</i></slot><div style="display: none"><u id=folded>n</u></div>';
+const see = (name, e) => { const s = getComputedStyle(e); log(name + ':', JSON.stringify([s.color, s.display, s.width, s.marginTop, s.zIndex, s.getPropertyValue('--x')])); };
+see('sin hueco', loose); see('dentro de él', inner); see('en su hueco', placed); see('de reserva, tapado', at('spare')); see('de reserva, a la vista', at('used')); see('en algo escondido', at('folded')); see('escondido fuera', hidden);
+placed.slot = 'otro'; see('se ha ido de su hueco', placed); see('y lo de reserva se ve', at('spare')); loose.slot = 'a'; see('ha encontrado uno', loose); see('dentro de él', inner); see('y lo tapa', at('spare'));
+log(JSON.stringify(getComputedStyle(at('spare'), '::before').content), getComputedStyle(document.createElement('b')).color === '');
+</script>

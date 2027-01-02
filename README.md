@@ -4,7 +4,7 @@
 
 Un navegador con ventana, pestañas, historial y marcadores, **sin una sola dependencia externa**. Todo lo que hay entre una dirección y los
 píxeles está en este repositorio: TLS, HTTP/2, HTML, CSS, un motor de JavaScript, fuentes, imágenes, maquetación y dibujo. Son 28 crates y
-unas 355.000 líneas de Rust, contando pruebas y tablas de datos.
+unas 360.000 líneas de Rust, contando pruebas y tablas de datos.
 
 ![Una de las páginas de ejemplo, dibujada por Faro](docs/panel.png)
 
@@ -88,7 +88,7 @@ JavaScript, y `openssl`, `zlib` y las herramientas de macOS para el resto. Las r
 esos programas ni conexión.
 
 ```sh
-cargo test --workspace             # 2.058 pruebas y 210 ejemplos de la documentación
+cargo test --workspace             # 2.089 pruebas y 211 ejemplos de la documentación
 herramientas/comprobar.sh          # además, formato, clippy y documentación
 herramientas/comprobar.sh css      # solo una crate
 ```

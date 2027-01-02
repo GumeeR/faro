@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<div id=a class="x y"><p class=x>uno<b id=b data-n=1>dos</b></p><p class="x z" title="Hola">tres</p><svg><linearGradient id=g></linearGradient></svg></div>
+<script>
+const ver = (list) => [...list].map((e) => e.id || e.className || e.localName).join(',');
+prueba('los mismos muchas veces', () => { for (let i = 0; i < 3; i++) { log(ver(document.querySelectorAll('.x')), a.querySelector('b').id, b.matches('.x b'), b.closest('.y').id, b.closest('.nada')); b.parentNode.classList.toggle('x'); } b.parentNode.className = 'x'; });
+prueba('según desde dónde', () => { for (const s of [':scope > .x', ':scope', '#a :scope', ':scope b', '.y > .x']) log(s, ver(document.querySelectorAll(s)), ver(a.querySelectorAll(s)), a.matches(s), b.closest(s)?.id); });
+prueba('los que no valen', () => {
+  for (const s of ['', ' ', 'a >', '..x', '[', ':nada', 'a,', '::before', '1a', 'p::nada', ':not(', 'a|b', 'x\ud800', '#1']) for (const f of ['querySelector', 'querySelectorAll', 'matches', 'closest', 'webkitMatchesSelector']) for (let i = 0; i < 2; i++) { try { const r = a[f](s); log(f, JSON.stringify(s), r?.length ?? r?.id ?? r); } catch (e) { log(f, e.name, e.code, e.message); } }
+  for (const o of [document, document.createDocumentFragment()]) for (const f of ['querySelector', 'querySelectorAll']) { try { o[f]('..'); } catch (e) { log(e.message); } try { o[f](); } catch (e) { log(e.message); } }
+});
+prueba('lo que no es un texto', () => { let n = 0; const o = { toString() { n++; return 'b'; } }; log(a.querySelector(o).id, b.matches(o), a.querySelector(['b', 'i']).id, n, a.querySelector(null), a.querySelector(undefined)); try { a.matches({ toString() { throw new Error('mío'); } }); } catch (e) { log(e.message); } try { a.matches(Symbol()); } catch (e) { log(e.name); } });
+prueba('mayúsculas', () => { for (const s of ['P', 'LINEARGRADIENT', 'linearGradient', 'lineargradient', '.X', '#A', '[TITLE]', '[title=hola]', '[title=hola i]', '[DATA-N="1"]', 'p.x.z', 'p[title].z', '*', 'svg *']) log(s, ver(document.querySelectorAll(s))); });
+prueba('muchos distintos', () => { let n = 0; for (let v = 0; v < 2; v++) for (let i = 0; i < 700; i++) n += a.querySelectorAll('.c' + i + ', b').length + b.matches('#b:not(.d' + i + ')'); log(n); const largo = '.x,'.repeat(900) + 'b'; log(a.querySelectorAll(largo).length, a.querySelectorAll(largo).length); });
+prueba('los de una sombra', () => { const r = document.createElement('div').attachShadow({ mode: 'open' }); r.innerHTML = '<p class=x><b>1</b></p><slot></slot>'; log(ver(r.querySelectorAll('.x b')), ver(r.querySelectorAll(':host')), ver(r.querySelectorAll('div b'))); });
+</script>

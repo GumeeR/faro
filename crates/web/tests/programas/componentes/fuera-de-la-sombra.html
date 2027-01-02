@@ -1,0 +1,40 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<style>x-caja::part(titulo){letter-spacing:1px} x-caja::part(dentro){letter-spacing:2px} .suelto{color:var(--tinta,rgb(0,0,1))}</style>
+<body><div id=zona></div>
+<script>
+// Lo que las hojas de una raíz de sombra alcanzan más allá de lo que hay dentro, y las raíces que se van y vuelven.
+const cs = (e, k, p) => getComputedStyle(e, p).getPropertyValue(k), hoja = (css) => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
+const sombra = (e, html, hojas = []) => { const r = e.attachShadow({ mode: 'open' }); r.innerHTML = html; r.adoptedStyleSheets = hojas; return e; }, nuevo = (t = 'div') => document.createElement(t), q = (e, s) => e.shadowRoot.querySelector(s);
+
+prueba('se va, se guarda y vuelve', () => {
+  const a = hoja('p{color:rgb(1,1,1)} :host{padding-left:1px}'), es = [0, 1, 2].map(() => sombra(nuevo(), '<style>p{text-indent:2px}</style><p>p</p>', [a])), di = (que) => log(que, es.map((e) => e.isConnected ? [cs(q(e, 'p'), 'color'), cs(q(e, 'p'), 'text-indent'), cs(e, 'padding-left')].join(' ') : 'fuera').join(' | '));
+  di('sin poner'); zona.append(...es); di('puestas'); es[0].remove(); di('sale una'); a.insertRule('p{color:rgb(2,2,2)}', 1); di('cambia la hoja'); zona.append(es[0]); di('vuelve');
+  es[1].remove(); q(es[1], 'style').textContent = 'p{text-indent:9px}'; es[1].shadowRoot.adoptedStyleSheets = []; zona.prepend(es[1]); di('vuelve con otras');
+  es[2].remove(); void es[0].offsetWidth; q(es[2], 'style').remove(); zona.append(es[2]); di('sin su <style>'); const f = new DocumentFragment(); f.append(...es); di('todas fuera'); zona.append(f); di('todas dentro');
+  const s = nuevo('section'); zona.append(s); s.append(es[0]); s.remove(); zona.append(s); di('de un sitio a otro'); const g = nuevo(); g.append(s); di('fuera con quien la contiene'); zona.append(es[0]); di('y suelta');
+  const c = nuevo(); sombra(c, '<div id=h></div>'); q(c, '#h').append(es[1]); zona.append(c); di('dentro de otra, sin ranura'); sombra(q(c, '#h'), '<slot></slot><style>::slotted(*){padding-left:20px!important}</style>'); di('con ranura'); zona.textContent = '';
+});
+
+prueba('uno dentro de otro, con piezas y variables', () => {
+  const fuera = hoja(':host{--tinta:rgb(10,0,0)} x-dentro::part(pieza){color:rgb(11,0,0)} x-dentro{--otra:4px} x-dentro:hover::part(pieza){color:red}'), dentro = hoja('p{color:var(--tinta);padding-left:var(--otra,0px)} b{color:rgb(12,0,0)}');
+  const caja = () => { const e = nuevo('x-caja'); sombra(e, '<h1 part=titulo>t</h1><x-dentro exportparts="pieza: dentro"></x-dentro><slot></slot>', [fuera]); sombra(q(e, 'x-dentro'), '<p>p</p><b part=pieza>b</b>', [dentro]); e.innerHTML = '<span class=suelto>s</span>'; return e; };
+  const es = [caja(), caja(), caja()]; zona.append(...es);
+  const di = (que) => log(que, es.map((e) => { const i = q(e, 'x-dentro'), b = q(i, 'b'); return [cs(q(i, 'p'), 'color'), cs(q(i, 'p'), 'padding-left'), cs(b, 'color'), cs(b, 'letter-spacing'), cs(q(e, 'h1'), 'letter-spacing'), cs(e.firstChild, 'color')].join(' '); }).join(' | '));
+  di('al empezar'); es[0].shadowRoot.adoptedStyleSheets = []; di('una sin hojas'); es[0].shadowRoot.adoptedStyleSheets = [fuera]; di('otra vez'); fuera.insertRule('x-dentro::part(pieza){color:rgb(13,0,0)!important}', 0); di('la de fuera cambia');
+  dentro.cssRules[0].style.color = 'inherit'; di('la de dentro'); q(es[1], 'x-dentro').setAttribute('exportparts', 'pieza'); di('no ofrece la pieza con ese nombre'); q(q(es[2], 'x-dentro'), 'b').part = 'nada'; di('ya no es la pieza'); es[2].style.setProperty('--tinta', 'rgb(14,0,0)'); di('variable del anfitrión');
+  document.head.append(Object.assign(nuevo('style'), { id: 'mas', textContent: 'x-caja::part(dentro){letter-spacing:5px;color:rgb(15,0,0)!important} x-caja{--otra:8px}' })); di('el documento'); mas.remove(); di('sin eso'); zona.textContent = '';
+});
+
+prueba('nombres de toda la página', () => {
+  const con = hoja('@property --medida{syntax:"<length>";inherits:false;initial-value:3px} @keyframes va{from{margin-left:20px}to{margin-left:20px}} @keyframes sola{from{margin-left:30px}to{margin-left:30px}} p{animation:va 9s;padding-left:var(--medida,1px)} :host{animation:sola 9s}'), sin = hoja('p{animation:va 9s;padding-left:var(--medida,1px)} :host{animation:sola 9s}');
+  const x = sombra(nuevo(), '<p>p</p>', [sin]), y = sombra(nuevo(), '<p>p</p>', [sin]), z = nuevo('p'); z.style.cssText = 'padding-left:var(--medida,2px);animation:sola 9s'; zona.append(x, y, z); const di = (que) => log(que, [q(x, 'p'), x, q(y, 'p'), y, z].map((e) => cs(e, 'padding-left') + ' ' + cs(e, 'margin-left')).join(' | '));
+  di('al empezar'); y.shadowRoot.adoptedStyleSheets = [con]; di('una los define'); x.shadowRoot.adoptedStyleSheets = [con]; di('las dos'); y.shadowRoot.adoptedStyleSheets = [sin]; di('una los deja'); x.remove(); di('y la otra se va'); zona.textContent = '';
+});
+
+prueba('lo que se pregunta a los de dentro', () => {
+  const a = hoja(':host(.marca) p{color:rgb(20,0,0)} div:has(> .marca){padding-left:2px} p:has(+ i){text-indent:1px} ul:empty{margin-left:9px} li:nth-child(2){color:rgb(21,0,0)}'), es = [0, 1, 2].map(() => sombra(nuevo(), '<p>p</p><div><b>b</b></div><ul></ul>', [a])); zona.append(...es);
+  const di = (que) => log(que, es.map((e) => [cs(q(e, 'p'), 'color'), cs(q(e, 'div'), 'padding-left'), cs(q(e, 'p'), 'text-indent'), cs(q(e, 'ul'), 'margin-left'), ...[...e.shadowRoot.querySelectorAll('li')].map((l) => cs(l, 'color'))].join(' ')).join(' | '));
+  di('al empezar'); q(es[1], 'b').className = 'marca'; di('marca dentro'); es[2].className = 'marca'; di('marca en el anfitrión'); q(es[0], 'p').after(nuevo('i')); di('un hermano'); q(es[0], 'ul').append(nuevo('li'), nuevo('li')); di('una lista'); q(es[0], 'ul').prepend(nuevo('li')); di('otro delante');
+  es.forEach((e) => { e.shadowRoot.adoptedStyleSheets = []; }); di('sin hojas'); q(es[2], 'div').className = 'marca'; es[2].shadowRoot.adoptedStyleSheets = [a]; di('una con ellas'); zona.textContent = '';
+});
+</script>

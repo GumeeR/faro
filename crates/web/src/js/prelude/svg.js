@@ -33,7 +33,7 @@ const whole = (e, axis) => {
   // El de fuera del todo no tiene respecto a qué medirse, y se queda con el número.
   const outer = e?.ownerSVGElement; if (!outer) return e ? 100 : 0;
   let [, , w, h] = faro.svgNumbers(outer.getAttribute('viewBox') ?? '');
-  if (!(w > 0 && h > 0)) [, , w, h] = faro.rect(outer);
+  if (!(w > 0 && h > 0)) { const r = faro.rect(outer), zoom = faro.zoomOf(outer); w = r[2] / zoom; h = r[3] / zoom; }
   return axis === 'x' ? w : axis === 'y' ? h : Math.sqrt((w * w + h * h) / 2);
 };
 const factor = (s, type) => {

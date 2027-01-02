@@ -92,7 +92,7 @@ impl<'a> Moment<'a> {
         let document = self.pass.document;
         let places =
             [document.containing_shadow_root(self.node), document.shadow_root(self.node), Some(document.root())];
-        places.into_iter().flatten().find_map(|scope| self.tree.scopes.get(&scope)?.keyframes(name))
+        places.into_iter().flatten().find_map(|scope| self.tree.scopes.get(scope)?.keyframes(name))
     }
 
     /// Calcula por dónde pasan unos fotogramas en este elemento. `easing` es el ritmo de los que no dicen el suyo.

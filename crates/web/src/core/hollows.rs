@@ -544,6 +544,9 @@ const PLACES: [&str; 13] = [
     "sponsor",
 ];
 
+/// Delante de una de ellas dicen que el anuncio es otro: `with-ad` lo lleva lo que tiene uno al lado, y `no-ads`, lo que no tiene ninguno.
+const BESIDE: [&str; 7] = ["con", "has", "no", "non", "sin", "with", "without"];
+
 /// Lo que dice el rótulo de un anuncio y no es ninguna de las otras.
 const SPONSORS: [&str; 7] =
     ["gesponsert", "patrocinado", "patrocinados", "publicitaire", "publicitario", "sponsored", "sponsorisé"];
@@ -635,19 +638,31 @@ impl Hints {
 
     /// Mira las palabras de un nombre, enteras: `header`, `loading` y `shadow` llevan «ad» dentro y no dicen nada.
     fn read(&mut self, text: &str) {
-        for chunk in text.split(|c: char| !c.is_alphanumeric()).filter(|chunk| !chunk.is_empty()) {
-            self.has_size |= is_size(chunk);
-            let word = chunk.trim_end_matches(|c: char| c.is_ascii_digit());
-            self.note(word);
+        for name in text.split_whitespace() {
+            let chunks: Vec<&str> = name.split(|c: char| !c.is_alphanumeric()).filter(|c| !c.is_empty()).collect();
+            self.has_size |= chunks.iter().any(|chunk| is_size(chunk));
+            let words = chunks.iter().map(|chunk| chunk.trim_end_matches(|c: char| c.is_ascii_digit()));
+            self.note_row(words.clone());
             // `topAdSlot`. Si algún trozo es muy corto, no son palabras: es uno de esos nombres al azar que ponen algunas herramientas.
-            let is_mixed = word.chars().skip(1).any(char::is_uppercase) && word.chars().any(char::is_lowercase);
-            if is_mixed {
-                let parts = humps(word);
+            for word in words {
+                let is_mixed = word.chars().skip(1).any(char::is_uppercase) && word.chars().any(char::is_lowercase);
                 let is_short = |part: &&str| part.len() < 3 && !part.eq_ignore_ascii_case("ad");
+                let parts = if is_mixed { humps(word) } else { Vec::new() };
                 if !parts.iter().any(is_short) {
-                    parts.into_iter().for_each(|part| self.note(part));
+                    self.note_row(parts);
                 }
             }
+        }
+    }
+
+    /// Unas palabras seguidas de un mismo nombre.
+    fn note_row<'w>(&mut self, words: impl IntoIterator<Item = &'w str>) {
+        let mut is_beside = false;
+        for word in words {
+            if !is_beside {
+                self.note(word);
+            }
+            is_beside = BESIDE.iter().any(|beside| word.eq_ignore_ascii_case(beside));
         }
     }
 
@@ -722,6 +737,8 @@ mod tests {
             "c-add c-add-1200x250-desktop",
             "mega970X250 slot",
             "DE-ROBAPAGINA_1",
+            "with ad-slot",
+            "with-ad ad",
         ] {
             assert!(is_ad(&[name]), "{name}");
         }
@@ -750,6 +767,11 @@ mod tests {
             "fxAdKq",
             "sc-ad4f2",
             "gpt-list",
+            "wrapper__link with-ad",
+            "has-ads",
+            "hasAds",
+            "no-ads",
+            "without_ads",
             "x",
             "",
         ] {

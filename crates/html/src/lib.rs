@@ -57,4 +57,4 @@ mod xml;
 
 pub use parser::{Options, Parser, Step, parse_document, parse_fragment};
 pub use serialize::{Serializer, serialize, serialize_outer, serialize_xml};
-pub use xml::{XmlError, parse_xml};
+pub use xml::{XmlError, parse_xml, read_xml};

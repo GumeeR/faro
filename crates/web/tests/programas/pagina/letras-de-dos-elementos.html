@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>El ajuste entre letras de elementos distintos</title>
+<script src="../registro.js"></script>
+<style>
+body { margin: 0; font: 40px/50px sans-serif }
+b { font-weight: 400 }
+i { font-style: normal }
+.color { color: red }
+.relleno { padding-right: 1px }
+.margen { margin-left: 1px }
+.relativo { position: relative }
+.grande { font-size: 41px }
+.alto { vertical-align: super }
+.nada { letter-spacing: 0 }
+.letras { letter-spacing: 1px }
+.subrayado { text-decoration: underline; border-bottom: 1px solid }
+.fuera { position: absolute }
+.flota { float: right }
+.caja { display: inline-block }
+.sin { font-kerning: none }
+</style>
+<body>
+<script>
+// Las letras de dos elementos seguidos se acercan como las de una misma palabra si llevan la misma fuente y nada las separa. En pasos de 1/64 de píxel.
+const ancho = (html) => { const e = document.createElement('span'); e.style.cssText = 'position: absolute; white-space: nowrap'; e.innerHTML = html; document.body.append(e); const w = Math.round(e.getBoundingClientRect().width * 64); e.remove(); return w; };
+const CASOS = {
+  'sin nada': (a, b) => a + b, 'la primera': (a, b) => `<b>${a}</b>${b}`, 'la segunda': (a, b) => `${a}<b>${b}</b>`, 'las dos': (a, b) => `<b>${a}</b><i>${b}</i>`, 'una dentro de otra': (a, b) => `<b><i>${a}</i></b><i><b>${b}</b></i>`,
+  'otro color': (a, b) => `<b class="color">${a}</b>${b}`, 'relleno en medio': (a, b) => `<b class="relleno">${a}</b>${b}`, 'relleno al otro lado': (a, b) => `${a}<b class="relleno">${b}</b>`, 'margen en medio': (a, b) => `${a}<b class="margen">${b}</b>`,
+  'relativo': (a, b) => `<b class="relativo">${a}</b>${b}`, 'otro tamaño': (a, b) => `<b class="grande">${a}</b>${b}`, 'más alta': (a, b) => `<b class="alto">${a}</b>${b}`, 'letter-spacing: 0': (a, b) => `<b class="nada">${a}</b>${b}`,
+  'más separadas': (a, b) => `<b class="letras">${a}</b>${b}`, 'igual de separadas': (a, b) => `<b class="letras">${a}</b><i class="letras">${b}</i>`, 'subrayada': (a, b) => `<b class="subrayado">${a}</b>${b}`, 'sin ajuste': (a, b) => `<b class="sin">${a}</b>${b}`,
+  'una vacía en medio': (a, b) => `${a}<b></b>${b}`, 'una vacía con relleno': (a, b) => `${a}<b class="relleno"></b>${b}`, 'un comentario': (a, b) => `${a}<!-- -->${b}`, 'un corte': (a, b) => `${a}<wbr>${b}`,
+  'una caja fuera del flujo': (a, b) => `${a}<b class="fuera"></b>${b}`, 'un flotante': (a, b) => `${a}<b class="flota"></b>${b}`, 'una caja en línea': (a, b) => `${a}<b class="caja"></b>${b}`,
+  'dir': (a, b) => `<b dir="ltr">${a}</b>${b}`, '<bdi>': (a, b) => `<bdi>${a}</bdi>${b}`, 'otro idioma': (a, b) => `<b lang="en">${a}</b>${b}`,
+};
+for (const [nombre, caso] of Object.entries(CASOS)) prueba(nombre, () => log(['AAT :', 'T o', 'A V', 'r .', 'P ,', 'Y a', 'L ’', 'ל א', 'o .'].map((p) => ancho(caso(...p.split(' ')))).join(' ')));
+prueba('dónde queda cada una', () => {
+  const e = document.createElement('p'); e.style.cssText = 'margin: 0; width: 300px'; e.innerHTML = 'Ya <a>AAT</a>: <a>To</a>. <a>AV</a>, <b class="color">V</b>. <a>Yo</a>'; document.body.append(e);
+  for (const x of e.querySelectorAll('a, b')) { const r = x.getBoundingClientRect(); log(x.textContent, Math.round(r.x * 64), Math.round(r.width * 64), r.y); } e.remove();
+});
+</script>

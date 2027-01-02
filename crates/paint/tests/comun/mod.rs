@@ -134,7 +134,7 @@ impl Loaded {
     pub fn movable(&self) -> Vec<(NodeId, Point<Lu>, Point<Lu>)> {
         let tree = &self.page.tree;
         let boxes = tree.ids().filter(|id| tree[*id].can_scroll());
-        let ranges = boxes.map(|id| (tree.node_of(id), tree[id].scroll_range()));
+        let ranges = boxes.map(|id| (tree.node_of(id), tree.scroll_range(id)));
         ranges.filter(|(_, (min, max))| min != max).map(|(node, (min, max))| (node, min, max)).collect()
     }
 

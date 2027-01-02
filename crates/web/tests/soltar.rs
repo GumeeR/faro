@@ -144,6 +144,35 @@ fn lo_que_se_sujeta_en_circulo() {
     ]);
 }
 
+/// La hoja, y todo lo que se recuerda de los que se parecen, es de todos los que la usan, y ninguno sujeta a los demás.
+#[test]
+fn lo_que_comparten_los_componentes() {
+    const FIVE: &str = "const cinco = Array.from({ length: 5 }, () => { const e = nuevo(); e.attachShadow({ mode: 'open' }).innerHTML = '<style>.x { color: red }</style><p class=x>a</p><slot></slot>'; return e; });";
+    const SHEET: &str = "const hoja = window.hoja ??= new CSSStyleSheet(); hoja.cssRules.length || hoja.insertRule('p { color: blue }');";
+    let share = |more: &str| {
+        let text = format!(
+            "{FIVE} {SHEET} cinco.forEach((e) => {{ e.shadowRoot.adoptedStyleSheets = [hoja]; sitio.append(e); }}); void sitio.offsetHeight; {more} cinco.forEach((e) => e.remove()); void sitio.offsetHeight;"
+        );
+        &*text.leak()
+    };
+    let cases = vec![
+        ("la misma hoja", share("")),
+        ("la misma hoja, que cambia", share("hoja.replaceSync('p { color: green }'); void sitio.offsetHeight;")),
+        ("una la deja", share("cinco[0].shadowRoot.adoptedStyleSheets = []; void sitio.offsetHeight;")),
+        (
+            "una hoja de ellos",
+            share(
+                "const otra = new CSSStyleSheet(); otra.replaceSync('b { color: red }'); cinco.forEach((e) => { e.shadowRoot.adoptedStyleSheets.push(otra); }); void sitio.offsetHeight;",
+            ),
+        ),
+        (
+            "se toca la escrita en una",
+            share("cinco[1].shadowRoot.styleSheets[0].insertRule('p { margin: 1px }'); void sitio.offsetHeight;"),
+        ),
+    ];
+    check(cases.leak());
+}
+
 #[test]
 fn lo_que_se_miraba() {
     check(&[

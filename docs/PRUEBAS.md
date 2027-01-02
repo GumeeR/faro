@@ -181,6 +181,22 @@ su objeto global, y comprueban que tienen lo mismo, en el mismo orden y con los 
 De las imágenes que no se ven se guarda el archivo y no los píxeles. `crates/web/tests/imagenes.rs` comprueba que no se nota, y `crates/image/tests/anticipar.rs`, que lo que se dice de
 una imagen sin leerla se cumple después, también con archivos cortados y dañados.
 
+## Iconos de otro archivo
+
+`crates/web/tests/iconos.rs` comprueba qué se pide, que al llegar el archivo salga lo mismo que si ya hubiera estado, y que mil iconos suyos salgan igual que copiados de la propia página. Lo que
+contesta Chromium está en `crates/web/tests/programas/svg/otro-archivo.html` (sucesos y medidas) y en `crates/web/tests/capturas/iconos.html` (qué estilos les llegan).
+
+## La persona
+
+`crates/web/tests/foco.rs` recorre con el tabulador una página con componentes unos dentro de otros, y mira a quién le llega el foco al pulsar, al seguir un enlace y al llamar a `focus()`, y cuándo se ve su borde.
+`crates/web/tests/copiar.rs` elige trozos de página y comprueba qué texto se copia. Lo que contesta Chromium a lo segundo se sabe sin tocar el portapapeles: al arrastrar lo elegido, lleva consigo el mismo texto.
+Lo que dice la selección está en `crates/web/tests/programas/rangos/texto-elegido.html`, y cómo se ve desde dentro de un componente, en `programas/componentes/seleccion-en-sombra.html`.
+Lo que se elige en un campo está en `programas/interfaces/elegir-en-un-campo.html` y en `programas/rangos/elegir-en-un-campo.html`; cuándo se pierde el foco, en `programas/interfaces/perder-el-foco.html`; y qué
+encuentra cada aviso mientras pasa de un sitio a otro, en `programas/interfaces/pasar-el-foco.html`.
+
+Las líneas que llenan justo su hueco, junto a una imagen o con «…», se prueban de 1/64 en 1/64 de píxel en `crates/layout/tests/justas.rs` y en `programas/pagina/por-un-paso.html`, y el ajuste entre letras de
+elementos distintos, en `programas/pagina/letras-de-dos-elementos.html`. Un fallo ahí no se ve en una página corriente: hace falta que una línea caiga en el paso exacto.
+
 ## Dibujar a trozos
 
 `crates/web/tests/a_trozos.rs` coge las páginas del pintado, les cambia cosas al azar (siempre las mismas) y comprueba que redibujar solo lo que ha

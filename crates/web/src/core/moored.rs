@@ -120,7 +120,7 @@ impl Core {
             let drift = if is_carried { tree.anchor_drift(id, &self.scroll) } else { Point::default() };
             let at = rect.origin() + drift;
             // También puede alargar lo que se recorre de la caja con barra en la que está.
-            let range = tree.containing_block(id).map(|container| tree[container].scroll_range()).unwrap_or_default();
+            let range = tree.containing_block(id).map(|container| tree.scroll_range(container)).unwrap_or_default();
             (id, at, rect.size(), tree.is_withheld(id), range)
         };
         tree.anchored().iter().map(look).collect()

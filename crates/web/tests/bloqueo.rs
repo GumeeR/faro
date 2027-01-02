@@ -313,6 +313,21 @@ fn una_web_de_segunda_mano() {
     });
 }
 
+/// Lo que dice que tiene un anuncio al lado, o que no lo tiene, no es uno: no cuenta para saber si los anuncios son lo que se viene a ver.
+#[test]
+fn lo_que_tiene_un_anuncio_al_lado() {
+    spacious(|| {
+        let web = Rc::new(Web::default());
+        let html = format!(
+            "{AD}<div id=arriba class=top-ads-container><top-ad style='display: block; height: 250px'></top-ad></div>
+            <a class='wiki with-ad'>Uno</a><a class='wiki with-ad'>Dos</a><a class='wiki no-ads'>Tres</a><p id=fin>fin</p>"
+        );
+        let mut page = open(&web, &html);
+        run(&mut page, 600);
+        check(&mut page, &[(GONE, "arriba")]);
+    });
+}
+
 /// Mientras no ha llegado nada no hay huecos, hay una página en blanco.
 #[test]
 fn una_pagina_en_blanco() {

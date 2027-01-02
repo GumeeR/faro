@@ -9,7 +9,7 @@ use super::{Draft, Extent, LeafKind, Node, Place, Setting, Text};
 use crate::absolute;
 use crate::engine::{Edge, Engine, StaticPosition};
 use crate::fonts::TextStyle;
-use crate::inline::breaker::Row;
+use crate::inline::breaker::{Row, limit};
 use crate::inline::paragraph::Paragraph;
 use crate::inline::shape::Shaped;
 use crate::inline::spacing::space_out;
@@ -41,7 +41,7 @@ impl Draft {
         let left = place.band.left + shift + if place.rtl { -row.hang } else { place.indent };
 
         let mut spread = Spread::new(engine, &self, left, p.is_bidi.then_some(u8::from(place.rtl)));
-        if place.is_clamped || (place.ellipsis && row.width > place.band.width()) {
+        if place.is_clamped || (place.ellipsis && row.width > limit(place.band.width())) {
             self.truncate(engine, p, &mut spread, place);
         }
         // En una caja que se desplaza, una sangría negativa alarga la línea por el final en vez de moverla: así lo cuenta Chromium.

@@ -84,7 +84,11 @@ impl Document {
             NodeKind::Element(element) => {
                 let (name, attrs) = (element.name.clone(), element.attrs.clone());
                 let (already_started, force_async) = (element.already_started, element.force_async || from.is_none());
+                let style = element.style.clone();
                 let copy = self.create_element_in(owner, name, attrs);
+                if let Some(element) = self.element_mut(copy) {
+                    element.style = style;
+                }
                 self.set_already_started(copy, already_started);
                 self.set_force_async(copy, force_async);
                 return copy;

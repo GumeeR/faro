@@ -44,6 +44,7 @@ impl Web {
             Some("css") => "text/css",
             Some("txt") => "text/plain",
             Some("xml") => "text/xml",
+            Some("svg") => "image/svg+xml",
             _ => "text/html",
         };
         let mut answer = Answer::local(url.clone(), Some(mime), body.as_bytes().to_vec());

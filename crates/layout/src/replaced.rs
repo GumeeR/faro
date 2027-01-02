@@ -12,6 +12,12 @@ use crate::tree::{BoxId, BoxKind, LayoutBox, MarkerShape, ReplacedKind};
 /// Tamaño que se da a lo que no tiene ninguno, si es de los que siempre ocupan sitio.
 const DEFAULT: Size<Lu> = Size::new(Lu::px(300), Lu::px(150));
 
+/// [`DEFAULT`], que no sale del estilo y crece con `zoom`.
+fn default_size(style: &ComputedStyle) -> Size<Lu> {
+    let zoom = style.effective_zoom();
+    Size::new(Lu::from_f32(DEFAULT.width.to_f32() * zoom), Lu::from_f32(DEFAULT.height.to_f32() * zoom))
+}
+
 /// Lados de la caja de contenido, cuando los hay.
 #[derive(Clone, Copy)]
 struct Natural {
@@ -71,7 +77,7 @@ fn content_size(engine: &mut Engine<'_>, id: BoxId, space: &Space, edges: &Edges
     let style = engine.tree[id].style.clone();
     let natural = Natural::new(natural, &style, edges.insets());
     // Una imagen que todavía no ha llegado no ocupa nada; un lienzo o un marco vacíos, sí.
-    let default = if kind == ReplacedKind::Image { Size::default() } else { DEFAULT };
+    let default = if kind == ReplacedKind::Image { Size::default() } else { default_size(&style) };
 
     let sizer = Sizer { id, space, edges, ratio: None };
     let insets = edges.insets();
@@ -167,7 +173,8 @@ pub(crate) fn intrinsic(engine: &mut Engine<'_>, id: BoxId, height: Option<Lu>) 
         BoxKind::Marker(shape) => marker_size(engine, id, *shape).width,
         BoxKind::Replaced(replaced) => {
             let natural = Natural::new(replaced.natural, &engine.tree[id].style, insets);
-            let default = if replaced.kind == ReplacedKind::Image { Lu::ZERO } else { DEFAULT.width };
+            let is_image = replaced.kind == ReplacedKind::Image;
+            let default = if is_image { Lu::ZERO } else { default_size(&engine.tree[id].style).width };
             let from_height = height.and_then(|h| natural.width_for(h));
             from_height
                 .or(natural.width)
@@ -208,7 +215,10 @@ pub(crate) fn baselines(engine: &Engine<'_>, id: BoxId, height: Lu, edges: &Edge
             }
             ReplacedKind::Checkbox | ReplacedKind::Radio | ReplacedKind::Range => height,
             // La muestra de color deja cuatro píxeles por arriba y por abajo.
-            ReplacedKind::ColorWell => (height - edges.insets().bottom - Lu::px(4)).non_negative(),
+            ReplacedKind::ColorWell => {
+                let around = Lu::from_f32(4.0 * engine.tree[id].style.effective_zoom());
+                (height - edges.insets().bottom - around).non_negative()
+            }
             _ => return Baselines::default(),
         },
         _ => return Baselines::default(),

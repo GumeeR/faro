@@ -67,7 +67,7 @@ impl Painter<'_> {
     pub(super) fn canvas_background(&mut self, style: &ComputedStyle, origin: &Frame, window: &Place) {
         let tree = self.tree;
         let content = self.inside(tree.root(), window);
-        let ((min, max), view) = (tree[tree.root()].scroll_range(), tree[tree.root()].border_box());
+        let ((min, max), view) = (tree.scroll_range(tree.root()), tree[tree.root()].border_box());
         let all = Rect::from_edges(min.x, min.y, max.x + view.right(), max.y + view.bottom()).translate(content.at);
         let backdrop = Backdrop { origin: *origin, area: Some(all.to_f32()) };
         self.background_on(style, origin, &content, &backdrop, Some(window));

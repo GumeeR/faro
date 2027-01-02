@@ -1,0 +1,90 @@
+— antes y después de llegar
+load false false Event
+3 4 20 20 / 3 4 20 20 use svg
+— un grupo
+load false false Event
+5 2 15 10 / 5 2 15 10 use svg use
+— los nombres de dentro no salen
+load false false Event
+null null undefined
+— un id que no está
+load false false Event
+0 0 0 0 / 3 4 0 0 svg
+— el archivo entero
+load false false Event
+0 0 40 40 / 0 0 40 40 use svg
+— ids con escapes
+load false false Event
+ñ b 9
+load false false Event
+%C3%B1%20b 9
+load false false Event
+%2541 5
+load false false Event
+%41 0
+— tipos
+load false false Event
+text/xml 40
+load false false Event
+application/xml 40
+load false false Event
+application/xhtml+xml 40
+error false false Event
+application/atom+xml 0
+error false false Event
+text/plain 0
+error false false Event
+text/html 0
+error false false Event
+image/png 0
+error false false Event
+ 0
+— mal escrito
+load false false Event
+0 0 6 6 / 0 0 6 6
+— data:
+error false false Event
+0 0 0 0 / 0 0 0 0
+— liberada en la misma función
+load false false Event
+0 0 40 40 / 0 0 40 40
+— liberada antes
+error false false Event
+— el mismo otra vez
+load false false Event
+— de un archivo a la página y vuelta
+load false false Event
+0 0 7 7 / 0 0 7 7
+load false false Event
+0 0 40 40 / 0 0 40 40
+— la dirección de la página
+0 0 7 7 / 0 0 7 7
+— quitar el href antes de llegar
+0 0 0 0 / 0 0 0 0
+— cambiarlo antes de llegar
+load false false Event
+2 2 15 10 / 2 2 15 10
+— xlink:href
+0 0 7 7 / 0 0 7 7
+load false false Event
+0 0 40 40 / 0 0 40 40
+— sin estar en la página
+entra
+0 0 40 40 / 0 0 40 40
+— quitado antes de llegar
+vuelve
+0 0 40 40 / 0 0 40 40
+— copiado
+load false false Event
+la copia
+0 0 40 40 / 0 0 40 40
+— innerHTML suelto
+0 0 40 40 / 0 0 40 40
+— un atributo onload
+load use
+— un símbolo de la página que usa un archivo
+0 0 0 0 / 0 0 0 0
+0 0 12 12 / 0 0 12 12 use
+— con una base puesta después
+load false false Event
+0 0 40 40 / 0 0 40 40 0 0 7 7 / 0 0 7 7

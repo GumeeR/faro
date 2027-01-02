@@ -371,6 +371,7 @@ faro.mediaMembers = () => {
     requestMediaKeySystemAccess() { return Promise.reject(new DOMException('Unsupported keySystem or supportedConfigurations.', 'NotSupportedError')); },
   });
   faro.mixin(Document.prototype, { get pictureInPictureEnabled() { return false; }, get pictureInPictureElement() { return null; }, exitPictureInPicture() { return Promise.reject(new DOMException('There is no Picture-in-Picture element in this document.', 'InvalidStateError')); } });
+  faro.mixin(ShadowRoot.prototype, { get pictureInPictureElement() { return null; } });
 };
 
 // ---------------------------------------------------------------------- los controles

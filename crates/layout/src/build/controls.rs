@@ -295,9 +295,11 @@ impl Builder<'_> {
         let width = Lu::px(widths.max().unwrap_or(Lu::ZERO).ceil());
         // Con su aspecto propio lleva la flecha, y un píxel por encima y por debajo de las letras sin contar `line-height`.
         let is_native = *style.appearance() != Appearance::None;
-        proto.b.auto_size.width = Some(if is_native { width + Lu::px(16) } else { width });
+        // El sitio de la flecha y lo que rodea a las letras no salen del estilo, y crecen con `zoom`.
+        let own = |px: f32| Lu::from_f32(px * style.effective_zoom());
+        proto.b.auto_size.width = Some(if is_native { width + own(16.0) } else { width });
         proto.b.auto_size.height = Some(if is_native {
-            Lu::px(inline::font_metrics(self.fonts, style).height().round() + 2)
+            Lu::px(inline::font_metrics(self.fonts, style).height().round()) + own(2.0)
         } else {
             inline::line_height(self.fonts, style)
         });
@@ -310,7 +312,7 @@ impl Builder<'_> {
             _ => Edge::Center,
         };
         proto.b.shrinks = true;
-        proto.b.content_indent = if is_native { Lu::px(4) } else { Lu::ZERO };
+        proto.b.content_indent = if is_native { own(4.0) } else { Lu::ZERO };
         let text = chosen.map(|o| self.option_label(o)).unwrap_or_default();
         self.arrange(proto, vec![Proto::text(Source::Generated(node), &text, style.clone())]);
     }

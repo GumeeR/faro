@@ -4,6 +4,7 @@ use std::ops::{Index, IndexMut, Range};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use faro_base::hash::HashSet;
 use faro_base::{Lu, Point, Rect, Sides, Size};
 use faro_css::values::{
     BorderStyle, Color, Contain, Display, HorizontalSide, Image, Matrix4, NoneOr, Overflow, PositionScheme,
@@ -20,7 +21,7 @@ use crate::grid::{Lent, TrackList};
 use crate::input::{NaturalSize, StyleSource};
 use crate::offsets::TextOffsets;
 use crate::places::Places;
-use crate::scroll::ScrollOffsets;
+use crate::scroll::{ScrollOffsets, on_pixel};
 use crate::trim::Trim;
 use crate::{overflow, stacking};
 
@@ -64,10 +65,12 @@ pub struct LayoutTree {
     pub(crate) is_numbered: bool,
     /// Algún elemento sin caja ha cambiado uno.
     pub(crate) has_loose_counts: bool,
-    /// Hay o ha habido algún elemento con `display: contents`: las cajas de lo que lleva dentro están donde estaría la suya.
-    pub(crate) has_contents: bool,
+    /// Los elementos que tienen o han tenido `display: contents`: las cajas de lo que llevan dentro están donde estaría la suya.
+    pub(crate) contents: HashSet<NodeId>,
     /// A alguna caja se le ha pedido que recorte sus líneas.
     pub(crate) has_trims: bool,
+    /// Los puntos de la pantalla que hay en cada píxel.
+    scale: f32,
     /// Las cajas fuera del flujo, en orden, cada una con su bloque contenedor.
     pub(crate) adrift: Vec<(BoxId, BoxId)>,
     /// Las cajas `sticky`, en orden.
@@ -790,17 +793,6 @@ impl LayoutBox {
     pub fn decorated_box(&self) -> Rect<Lu> {
         if let BoxKind::Table(table) = &self.kind { table.grid } else { self.border_box() }
     }
-
-    /// Valores que puede tomar su desplazamiento: el menor y el mayor de cada eje. Con texto de derecha a izquierda los hay negativos.
-    pub fn scroll_range(&self) -> (Point<Lu>, Point<Lu>) {
-        let (view, all) = (self.padding_box().size(), self.scrollable);
-        let axis = |start: Lu, end: Lu, size: Lu, scrolls: bool| {
-            if scrolls { (start.min(Lu::ZERO), (end - size).max(Lu::ZERO)) } else { (Lu::ZERO, Lu::ZERO) }
-        };
-        let (x0, x1) = axis(all.x, all.right(), view.width, self.overflow[0].is_scrollable() || self.field.is_some());
-        let (y0, y1) = axis(all.y, all.bottom(), view.height, self.overflow[1].is_scrollable());
-        (Point::new(x0, y0), Point::new(x1, y1))
-    }
 }
 
 impl LayoutTree {
@@ -828,8 +820,9 @@ impl LayoutTree {
             memos: Vec::new(),
             is_numbered: false,
             has_loose_counts: false,
-            has_contents: false,
+            contents: HashSet::default(),
             has_trims: false,
+            scale: 1.0,
             adrift: Vec::new(),
             pegged: Vec::new(),
             has_query_boxes: false,
@@ -849,8 +842,9 @@ impl LayoutTree {
             memos: Vec::new(),
             is_numbered: false,
             has_loose_counts: false,
-            has_contents: false,
+            contents: HashSet::default(),
             has_trims: false,
+            scale: 1.0,
             adrift: Vec::new(),
             pegged: Vec::new(),
             has_query_boxes: false,
@@ -891,6 +885,11 @@ impl LayoutTree {
         (0..self.boxes.len() as u32).map(BoxId)
     }
 
+    /// Olvida los elementos que ya no existen.
+    pub fn forget_freed(&mut self, is_alive: impl Fn(&NodeId) -> bool) {
+        self.contents.retain(is_alive);
+    }
+
     /// Cambia los estilos de las cajas de `changed` por los de ahora, sin mover nada. Solo vale si lo que ha cambiado no influye en las medidas: un
     /// color, un `z-index`. Tienen que estar todos los elementos a los que les ha cambiado, ellos o alguno de sus pseudoelementos.
     pub fn refresh_styles(&mut self, document: &Document, styles: &dyn StyleSource, changed: &[NodeId]) -> Restyled {
@@ -905,7 +904,7 @@ impl LayoutTree {
         let is_contents = |style: &Arc<ComputedStyle>| *style.display() == Display::Contents;
         let is_apart = |node: NodeId| {
             has_backdrops && styles.pseudo(node, Pseudo::Backdrop).is_some()
-                || self.has_contents && styles.style(node).is_some_and(is_contents)
+                || !self.contents.is_empty() && styles.style(node).is_some_and(is_contents)
         };
         if changed.len() > self.boxes.len() / 8 || changed.iter().any(|node| is_apart(*node)) {
             for id in self.ids() {
@@ -1130,13 +1129,41 @@ impl LayoutTree {
         self[id].rect.translate(-self[id].offset)
     }
 
+    /// Cuántos puntos de la pantalla hay en cada píxel de la página. De eso depende hasta dónde se puede desplazar cada caja.
+    pub fn set_scale(&mut self, scale: f32) {
+        self.scale = scale;
+    }
+
+    /// Valores que puede tomar el desplazamiento de una caja: el menor y el mayor de cada eje. Con texto de derecha a izquierda los hay negativos.
+    ///
+    /// Lo que hay y lo que se ve se cuentan en puntos enteros de la pantalla, como en Chromium. Así, al llegar al final, `scrollTop` más
+    /// `clientHeight` dan `scrollHeight`, que es en lo que se fijan las páginas que cargan más al acabarse una lista.
+    pub fn scroll_range(&self, id: BoxId) -> (Point<Lu>, Point<Lu>) {
+        let b = &self[id];
+        let on_pixel = |x: Lu, y: Lu| on_pixel(Point::new(x, y), self.scale);
+        let view = on_pixel(b.padding_box().width, b.padding_box().height);
+        let (start, end) =
+            (on_pixel(b.scrollable.x, b.scrollable.y), on_pixel(b.scrollable.right(), b.scrollable.bottom()));
+        let axis = |start: Lu, end: Lu, size: Lu, scrolls: bool| {
+            if scrolls { (start.min(Lu::ZERO), (end - size).max(Lu::ZERO)) } else { (Lu::ZERO, Lu::ZERO) }
+        };
+        let (x0, x1) = axis(start.x, end.x, view.x, b.overflow[0].is_scrollable() || b.field.is_some());
+        let (y0, y1) = axis(start.y, end.y, view.y, b.overflow[1].is_scrollable());
+        (Point::new(x0, y0), Point::new(x1, y1))
+    }
+
     /// Desplazamiento de una caja con barra, ajustado a lo que hoy es posible.
     pub fn scroll_offset(&self, id: BoxId, scroll: &ScrollOffsets) -> Point<Lu> {
-        let b = &self[id];
-        if !b.can_scroll() {
-            return Point::default();
-        }
-        let (wanted, (min, max)) = (scroll.get(self.node_of(id)), b.scroll_range());
+        if self[id].can_scroll() { self.possible(id, scroll.get(self.node_of(id))) } else { Point::default() }
+    }
+
+    /// Lo mismo, sin redondear: por dónde la lleva la persona.
+    pub fn exact_offset(&self, id: BoxId, scroll: &ScrollOffsets) -> Point<Lu> {
+        if self[id].can_scroll() { self.possible(id, scroll.exact(self.node_of(id))) } else { Point::default() }
+    }
+
+    fn possible(&self, id: BoxId, wanted: Point<Lu>) -> Point<Lu> {
+        let (min, max) = self.scroll_range(id);
         Point::new(wanted.x.clamp(min.x, max.x), wanted.y.clamp(min.y, max.y))
     }
 

@@ -141,6 +141,8 @@ macro_rules! define_computed {
             pub(crate) authored_margins: Sides<bool>,
             /// Es un trozo de línea de un ruby, y tampoco lo de dentro la puede partir.
             pub(crate) in_ruby: bool,
+            /// Es la caja antigua que enseña solo unas líneas de su texto, aunque ya se haya convertido en un bloque.
+            pub(crate) clamps: bool,
             /// Lo que le hacen las animaciones por estar en marcha, aparte de los valores que le ponen.
             pub(crate) stirring: Stirring,
             /// `None` si está a su tamaño natural.
@@ -158,6 +160,7 @@ macro_rules! define_computed {
                     restyled: false,
                     authored_margins: Sides::default(),
                     in_ruby: false,
+                    clamps: false,
                     stirring: Stirring::NONE,
                     magnified: None,
                     variables: CustomProperties::default(),
@@ -175,6 +178,7 @@ macro_rules! define_computed {
                     restyled: false,
                     authored_margins: Sides::default(),
                     in_ruby: false,
+                    clamps: false,
                     stirring: Stirring::NONE,
                     magnified: parent.inherited_magnification(),
                     variables: CustomProperties::inheriting(&parent.variables),
@@ -217,6 +221,7 @@ macro_rules! define_computed {
                     && self.restyled == other.restyled
                     && self.authored_margins == other.authored_margins
                     && self.in_ruby == other.in_ruby
+                    && self.clamps == other.clamps
                     && self.stirring == other.stirring
                     && self.effective_zoom() == other.effective_zoom()
                     && self.dependencies == other.dependencies
@@ -335,6 +340,12 @@ impl ComputedStyle {
         &self.original_display
     }
 
+    /// Cuántas líneas enseña de su texto. `-webkit-line-clamp` solo cuenta en una caja que la página haya puesto en vertical con `display: -webkit-box`: en las demás no hace
+    /// nada, aunque `getComputedStyle` siga diciendo lo que pone.
+    pub fn clamped_lines(&self) -> Option<i32> {
+        if let NoneOr::Value(lines) = self.line_clamp() { self.clamps.then_some(*lines) } else { None }
+    }
+
     /// Verdadero si es un control de formulario (`appearance` no es `none`) y la página le ha puesto su propio borde o su propio fondo,
     /// aunque sean iguales que los que tenía. A un botón, un campo de texto, una lista, una barra de progreso o un medidor le quita el
     /// aspecto que le daría el navegador, como `appearance: none`; una lista desplegable conserva la flecha. A las casillas, a los
@@ -365,6 +376,7 @@ impl ComputedStyle {
             // Dónde queda lo que se sale del flujo, y cuánto mide y cómo se dibuja un control.
             self.original_display != to.original_display
                 || self.restyled != to.restyled
+                || self.clamps != to.clamps
                 || self.authored_margins != to.authored_margins
                 || self.effective_zoom() != to.effective_zoom()
                 // Transformar, filtrar y esconder es cosa del dibujo, salvo la primera vez: los descendientes fijos dejan de medirse con la

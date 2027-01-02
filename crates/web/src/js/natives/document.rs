@@ -102,7 +102,9 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
         let world = world(ctx);
         let node = world.write(|d| {
             let root = d.create_document(DocumentKind::Html);
-            let mut parser = faro_html::Parser::new(root, faro_html::Options::default());
+            let declarative_shadow_roots = args.arg(1).to_boolean();
+            let options = faro_html::Options { declarative_shadow_roots, ..faro_html::Options::default() };
+            let mut parser = faro_html::Parser::new(root, options);
             parser.feed(html);
             parser.close();
             while parser.step(d) != faro_html::Step::Finished {}
@@ -370,9 +372,13 @@ pub(super) const DOCUMENT: &[(&str, NativeFn)] = &[
         Ok(world.object_or_null(ctx, focused))
     }),
     ("setFocused", |ctx, _, args| {
-        // (elemento o null, se llegó con el teclado)
-        let new = as_node(ctx, args.arg(0));
-        world(ctx).set_focused(new, args.arg(1).to_boolean());
+        // (elemento o null, se llegó con el teclado, para quién va si aún no lo tiene)
+        let (new, next) = (as_node(ctx, args.arg(0)), as_node(ctx, args.arg(2)));
+        world(ctx).set_focused(new, args.arg(1).to_boolean(), next);
+        Ok(Value::Undefined)
+    }),
+    ("missFocus", |ctx, _, args| {
+        world(ctx).miss_focus(node(ctx, args, 0));
         Ok(Value::Undefined)
     }),
     ("image", |ctx, _, args| {

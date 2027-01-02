@@ -367,7 +367,7 @@ impl LayoutTree {
             // Si no cabe, se enseña el principio.
             if from < now || to - from > size { from } else { now.max(to - size) }
         };
-        let (min, max) = b.scroll_range();
+        let (min, max) = self.scroll_range(scroller);
         let x = axis(target.x - view.x, target.right() - view.x, now.x, view.width);
         let y = axis(target.y - view.y, target.bottom() - view.y, now.y, view.height);
         Point::new(x.clamp(min.x, max.x), y.clamp(min.y, max.y))

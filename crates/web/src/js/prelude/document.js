@@ -76,21 +76,22 @@ class DOMParser {
 }
 class XMLSerializer { serializeToString(n) { return faro.serializeXml(n); } }
 expose(DOMParser, XMLSerializer);
+faro.mixin(Document, { parseHTMLUnsafe(html) { return faro.parseHtml(String(html), true); } });
 faro.mixin(Node.prototype, {
-  lookupNamespaceURI(prefix) { for (let e = this.nodeType === 1 ? this : this.nodeType === 9 ? this.documentElement : this.parentElement; e; e = e.parentElement) { if ((e.prefix ?? null) === (prefix || null)) return e.namespaceURI; const own = e.getAttribute(prefix ? 'xmlns:' + prefix : 'xmlns'); if (own !== null) return own || null; } return null; },
-  isDefaultNamespace(ns) { return (this.lookupNamespaceURI(null) ?? null) === (ns || null); }, lookupPrefix(ns) { for (let e = this.nodeType === 1 ? this : this.parentElement; e; e = e.parentElement) if (e.namespaceURI === ns && e.prefix) return e.prefix; return null; },
+  lookupPrefix(ns) { for (let e = this.nodeType === 1 ? this : this.parentElement; e; e = e.parentElement) if (e.namespaceURI === ns && e.prefix) return e.prefix; return null; },
 });
 
 // ---------------------------------------------------------------------- lo que sigue al documento
 
 // Los rangos con algún límite puesto y los recorridos, mientras alguien los tenga. Sin ninguno, de los cambios no llega ni el aviso.
 const ranges = new faro.LooseMap(), iterators = new faro.LooseMap();
-let isFollowing = false, eachBoundary, removedUnder, chosen, reshow, touched;
+let isFollowing = false, eachBoundary, removedUnder, leaveField, chosen, reshow, touched;
 const follow = (map, one) => { map.set(one, true); if (!isFollowing) faro.followTree((isFollowing = true)); };
 const isEmpty = (map) => { for (const _ of map) return false; return true; };
 // Varios cambios de un mismo guion se avisan una sola vez.
 let isAnnounced = false;
 const announce = () => { if (!isAnnounced) { isAnnounced = true; faro.queueTask(() => { isAnnounced = false; faro.fire(document, 'selectionchange'); }); } };
+faro.tellSelection = announce;
 
 // Los cambios llegan juntos cuando ya están todos hechos, así que lo de en medio se saca deshaciendo los de detrás.
 faro.hook('treeChanged', (list) => {
@@ -124,7 +125,7 @@ faro.hook('treeChanged', (list) => {
       if (o > i) o += added;
       if (o !== offset) return [node, o];
     });
-    if (removed.length) removedUnder(change, gone, up);
+    if (removed.length) { removedUnder(change, gone, up); leaveField(gone, up); }
   });
   reshow();
   if (isEmpty(ranges) && isEmpty(iterators)) faro.followTree((isFollowing = false));
@@ -342,43 +343,80 @@ faro.textsIn = (range) => {
 };
 const parent = (n) => n.parentNode ?? faro.fail('InvalidNodeTypeError', "Failed to execute on 'Range': the given Node has no parent.");
 faro.constants(Range, { START_TO_START: 0, START_TO_END: 1, END_TO_END: 2, END_TO_START: 3 });
+// Lo elegido es una sola cosa, se mire desde donde se mire. El sentido: hacia delante, hacia atrás o ninguno, que es lo que queda al darle un rango hecho o al
+// cambiarlo a mano. `placed` es lo que se enseña, y con `isCited` lo ha dado la página por el documento, que se lo devuelve tal cual. Si está dentro de un campo,
+// `inField`, por fuera es el sitio del campo, esté donde esté, y lo que pone lo dice él. Si la página ya tiene ese rango, `isHeld`, se queda donde esté el rango.
+let picked = null, way = 0, placed = [], isCited = false, inField = null, isHeld = false;
+/** Vuelve a enseñar lo elegido si se ha movido. */
+reshow = () => {
+  const now = picked ? [picked.startContainer, picked.startOffset, picked.endContainer, picked.endOffset] : [];
+  if (now.length === placed.length && now.every((v, i) => v === placed[i])) return false;
+  placed = now; faro.showSelection(...now); return true;
+};
+chosen = () => picked;
+/** Si se ha quitado el campo en el que está lo elegido, queda un punto donde estaba. */
+leaveField = (gone, up) => { for (let n = inField; n; n = up(n)) if (gone.has(n)) { inField = null; return; } };
+touched = (r) => { if (r === picked && reshow()) { way = 0; inField = null; announce(); } };
+/** Un límite visto desde una raíz: lo de una sombra de más adentro queda donde su anfitrión. Nada si desde ahí no se llega. */
+const seenFrom = (root, n, o) => {
+  for (let at = n; ;) {
+    const own = at.getRootNode();
+    if (own === root) return at === n ? [n, o] : [at.parentNode, index(at)];
+    if (!faro.isShadow(own)) return null;
+    at = own.host;
+  }
+};
 class Selection {
-  // El sentido: hacia delante, hacia atrás o ninguno, que es lo que queda al darle un rango hecho o al cambiarlo a mano. `#shown` es lo que se enseña.
-  #r = null; #way = 0; #shown = [];
-  #set(r, way = 1) { this.#r = r; this.#way = way; this.#shown = []; if (!this.#show()) faro.showSelection(); announce(); }
-  /** Vuelve a enseñar lo elegido si se ha movido. */
-  #show() {
-    const r = this.#r, now = r ? [r.startContainer, r.startOffset, r.endContainer, r.endOffset] : [];
-    if (now.length === this.#shown.length && now.every((v, i) => v === this.#shown[i])) return false;
-    this.#shown = now; faro.showSelection(...now); return true;
+  // Desde dónde se mira: el documento, la raíz de una sombra o, si no se dice, Faro, que lo ve todo.
+  #from;
+  constructor(key, from) { if (key !== ranges) throw new TypeError("Failed to construct 'Selection': Illegal constructor"); this.#from = from; }
+  #set(r, to = 1) { picked = r; way = to; inField = null; isCited = this.#from === document; placed = []; if (!reshow()) faro.showSelection(); announce(); }
+  get #r() {
+    const from = this.#from;
+    if (inField?.parentNode && !isHeld && (picked.startContainer !== inField.parentNode || picked.startOffset !== index(inField))) picked = pointAt(inField);
+    if (!picked || !from || (from === document && isCited)) return picked;
+    const a = seenFrom(from, picked.startContainer, picked.startOffset), b = seenFrom(from, picked.endContainer, picked.endOffset);
+    if (!a || !b) return null;
+    if (a[0] === picked.startContainer && b[0] === picked.endContainer) return picked;
+    const r = new Range(); r.setStart(...a); r.setEnd(...b); return r;
   }
-  static {
-    chosen = () => selection.#r;
-    reshow = () => selection.#show();
-    touched = (r) => { if (r === selection.#r && selection.#show()) { selection.#way = 0; announce(); } };
-  }
-  get rangeCount() { return this.#r ? 1 : 0; } get isCollapsed() { return !this.#r || this.#r.collapsed; } get type() { return !this.#r ? 'None' : this.#r.collapsed ? 'Caret' : 'Range'; } get direction() { return this.isCollapsed || !this.#way ? 'none' : this.#way < 0 ? 'backward' : 'forward'; }
-  get anchorNode() { return (this.#way < 0 ? this.#r?.endContainer : this.#r?.startContainer) ?? null; } get anchorOffset() { return (this.#way < 0 ? this.#r?.endOffset : this.#r?.startOffset) ?? 0; } get focusNode() { return (this.#way < 0 ? this.#r?.startContainer : this.#r?.endContainer) ?? null; } get focusOffset() { return (this.#way < 0 ? this.#r?.startOffset : this.#r?.endOffset) ?? 0; }
+  #need(what, why) { return this.#r ?? faro.fail('InvalidStateError', `Failed to execute '${what}' on 'Selection': ${why}`); }
+  get rangeCount() { return this.#r ? 1 : 0; } get isCollapsed() { return this.#r?.collapsed ?? true; } get type() { return !this.#r ? 'None' : (inField ? !choiceOf(inField) : picked.collapsed) ? 'Caret' : 'Range'; } get direction() { return this.isCollapsed || !way ? 'none' : way < 0 ? 'backward' : 'forward'; }
+  get anchorNode() { const r = this.#r; return (way < 0 ? r?.endContainer : r?.startContainer) ?? null; } get anchorOffset() { const r = this.#r; return (way < 0 ? r?.endOffset : r?.startOffset) ?? 0; } get focusNode() { const r = this.#r; return (way < 0 ? r?.startContainer : r?.endContainer) ?? null; } get focusOffset() { const r = this.#r; return (way < 0 ? r?.startOffset : r?.endOffset) ?? 0; }
   // Los nombres de antes de WebKit.
   get baseNode() { return this.anchorNode; } get baseOffset() { return this.anchorOffset; } get extentNode() { return this.focusNode; } get extentOffset() { return this.focusOffset; }
   /** Lo elegido sin entrar en las sombras que no se den: el límite que esté en una sale a los lados de su anfitrión. */
   getComposedRanges(first) {
-    const r = this.#r;
-    if (!r) return [];
-    const roots = [...(first?.shadowRoots ?? [])];
+    if (!picked) return [];
+    const r = picked, roots = [...(first?.shadowRoots ?? [])];
     const isGiven = (root) => roots.some((given) => { for (let s = given; s; s = s.host.getRootNode()) { if (s === root) return true; if (!faro.isShadow(s.host.getRootNode())) return false; } return false; });
     const out = (n, o, after) => { for (let root = n.getRootNode(); faro.isShadow(root) && !isGiven(root); root = n.getRootNode()) { const { host } = root; n = host.parentNode; o = index(host) + after; } return [n, o]; };
     const [startContainer, startOffset] = out(r.startContainer, r.startOffset, 0), [endContainer, endOffset] = out(r.endContainer, r.endOffset, 1);
     return [new StaticRange({ startContainer, startOffset, endContainer, endOffset })];
   }
-  getRangeAt(i) { return i || !this.#r ? faro.fail('IndexSizeError', `Failed to execute 'getRangeAt' on 'Selection': ${i} is not a valid index.`) : this.#r; }
-  addRange(r) { if (!this.#r) { follow(ranges, r); this.#set(r, 0); } } removeRange(r) { if (r === this.#r) this.#set(null); } removeAllRanges() { if (this.#r) this.#set(null); } empty() { this.removeAllRanges(); }
-  collapse(n, o = 0) { if (!n) return this.removeAllRanges(); const r = new Range(); r.setStart(n, o); r.collapse(true); this.#set(r); } setPosition(n, o) { this.collapse(n, o); } collapseToStart() { this.collapse(this.#r.startContainer, this.#r.startOffset); } collapseToEnd() { this.collapse(this.#r.endContainer, this.#r.endOffset); }
-  extend(n, o = 0) { this.setBaseAndExtent(this.anchorNode, this.anchorOffset, n, o); } setBaseAndExtent(a, ao, b, bo) { const r = new Range(), back = order(a, ao, b, bo) > 0; if (back) { r.setStart(b, bo); r.setEnd(a, ao); } else { r.setStart(a, ao); r.setEnd(b, bo); } this.#set(r, back ? -1 : 1); }
-  selectAllChildren(n) { const r = new Range(); r.selectNodeContents(n); this.#set(r); } containsNode(n, some = false) { return !!this.#r && (some ? this.#r.intersectsNode(n) : order(n.parentNode, index(n), this.#r.startContainer, this.#r.startOffset) >= 0 && order(n.parentNode, index(n) + 1, this.#r.endContainer, this.#r.endOffset) <= 0); }
-  deleteFromDocument() { this.#r?.deleteContents(); } toString() { return this.#r?.toString() ?? ''; } modify() {}
+  getRangeAt(i) { const r = i ? null : this.#r; isHeld ||= r === picked; return r ?? faro.fail('IndexSizeError', `Failed to execute 'getRangeAt' on 'Selection': ${i} is not a valid index.`); }
+  addRange(r) { if (!picked) { follow(ranges, r); this.#set(r, 0); } } removeRange(r) { if (r === picked) this.#set(null); } removeAllRanges() { if (picked) this.#set(null); } empty() { this.removeAllRanges(); }
+  collapse(n, o = 0) { if (!n) return this.removeAllRanges(); const r = new Range(); r.setStart(n, o); r.collapse(true); this.#set(r); } setPosition(n, o) { this.collapse(n, o); } collapseToStart() { const r = this.#need('collapseToStart', 'there is no selection.'); this.collapse(r.startContainer, r.startOffset); } collapseToEnd() { const r = this.#need('collapseToEnd', 'there is no selection.'); this.collapse(r.endContainer, r.endOffset); }
+  extend(n, o = 0) { this.#need('extend', "This Selection object doesn't have any Ranges."); if (inField) return this.collapse(n, o); this.setBaseAndExtent(...(way < 0 ? [picked.endContainer, picked.endOffset] : [picked.startContainer, picked.startOffset]), n, o); } setBaseAndExtent(a, ao, b, bo) { const r = new Range(), back = order(a, ao, b, bo) > 0; if (back) { r.setStart(b, bo); r.setEnd(a, ao); } else { r.setStart(a, ao); r.setEnd(b, bo); } this.#set(r, back ? -1 : 1); }
+  selectAllChildren(n) { const r = new Range(); r.selectNodeContents(n); this.#set(r); } containsNode(n, some = false) { return !!picked && !inField && (some ? picked.intersectsNode(n) : order(n.parentNode, index(n), picked.startContainer, picked.startOffset) >= 0 && order(n.parentNode, index(n) + 1, picked.endContainer, picked.endOffset) <= 0); }
+  deleteFromDocument() { picked?.deleteContents(); } toString() { return faro.pickedText(false); } modify() {}
 }
-const selection = new Selection();
+/** De dónde a dónde va lo elegido en un campo, si hay algo y sigue en la página. */
+const choiceOf = (e) => { const all = e.isConnected && faro.isTextField(e) && faro.selection(e); return all && all[0] !== all[1] ? all : null; };
+const pointAt = (e) => { const r = new Range(); r.setStart(e.parentNode, index(e)); r.collapse(true); return r; };
+/** Lo elegido pasa a estar dentro de un campo. Devuelve si estaba en otra parte. */
+faro.enterField = (e) => {
+  if (inField === e || !e.parentNode) return false;
+  picked = pointAt(e); way = 0; isCited = isHeld = false; inField = e; placed = [];
+  reshow(); return true;
+};
+/** Lo elegido está dentro de un campo. */
+faro.isInField = () => !!inField;
+/** El texto elegido: el del documento, o el que se lleva al copiar. */
+faro.pickedText = (isCopied) => (inField ? (isCopied && inField.type === 'password' ? '' : faro.readField(inField).slice(...choiceOf(inField) ?? [0, 0])) : picked && !picked.collapsed ? faro.readText(picked.startContainer, picked.startOffset, picked.endContainer, picked.endOffset, isCopied) : '');
+faro.wholeSelection = new Selection(ranges);
+const selection = new Selection(ranges, document), inShadow = new WeakMap();
+faro.mixin(ShadowRoot.prototype, { get pointerLockElement() { return null; }, getSelection() { let own = inShadow.get(this); if (!own) inShadow.set(this, (own = new Selection(ranges, this))); return own; } });
 
 G.getSelection = function getSelection() { return selection; };
 expose(AbstractRange, NodeRange, StaticRange, Range, Selection);

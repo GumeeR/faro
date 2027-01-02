@@ -265,7 +265,7 @@ impl Core {
                 self.anchors.held.remove(&scroller);
                 continue;
             }
-            let (now, (min, max)) = (tree.scroll_offset(id, &self.scroll), tree[id].scroll_range());
+            let (now, (min, max)) = (tree.scroll_offset(id, &self.scroll), tree.scroll_range(id));
             self.carry(scroller, Point::new(now.x, (now.y + by).max(min.y).min(max.y)));
         }
         self.view = Some(view);
@@ -396,7 +396,7 @@ fn shake(old: &ComputedStyle, new: &ComputedStyle) -> Option<Shake> {
         L::TransformBox,
     ];
     let has = |list: &[L]| list.iter().any(|id| !old.same(new, *id));
-    if old.position() != new.position() || has(&SIZES) {
+    if old.position() != new.position() || old.effective_zoom() != new.effective_zoom() || has(&SIZES) {
         return Some(Shake::Full);
     }
     let (is_moved, is_transformed) = (has(&INSETS), has(&TRANSFORMS));

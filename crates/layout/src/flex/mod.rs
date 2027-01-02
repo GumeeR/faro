@@ -323,6 +323,7 @@ fn measure_item(
     let ratio = if is_replaced { replaced::ratio(&engine.tree[id], insets) } else { Ratio::of(&style) };
     let sizer = Sizer { id, space: &space, edges: &edges, ratio };
     let main_insets = axes.main_sum(&insets);
+    let old = is_old_box(&engine.tree[container]);
 
     // Medida de contenido en el otro eje, si ya se sabe: con proporción, el tamaño principal sale de ella.
     let cross_limits = if axes.is_row {
@@ -348,7 +349,12 @@ fn measure_item(
                 return (space.width - edges.margin.horizontal() - insets.horizontal()).non_negative();
             }
             let widths = engine.intrinsic(id, cross);
-            let width = if wants_min { widths.min } else { widths.max };
+            let width = match (wants_min, old) {
+                (true, _) => widths.min,
+                (false, false) => widths.max,
+                // En las cajas antiguas nadie pide más sitio que el que hay, aunque ya esté cogido.
+                (false, true) => widths.max.min((space.width - edges.margin.horizontal()).max(widths.min)),
+            };
             return (width - sizing::edges(&engine.tree[id], None).insets().horizontal()).non_negative();
         }
         // En una columna de varias líneas todavía no se sabe cuánto va a medir la suya.
@@ -403,7 +409,6 @@ fn measure_item(
     // Diga lo que diga, una tabla nunca mide menos que lo que contiene.
     let is_table = matches!(engine.tree[id].kind, BoxKind::Table(_));
     let min = if is_table { min.max(content(engine, true)) } else { min };
-    let old = is_old_box(&engine.tree[container]);
     let grow = if old { style.box_flex().max(0.0) } else { *style.flex_grow() };
     let shrink = if old { style.box_flex().max(0.0) } else { *style.flex_shrink() };
     let flexible = Flexible {

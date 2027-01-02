@@ -496,14 +496,15 @@ fn lo_que_se_mueve_fuera_se_cuenta_pero_no_se_puede_parar() {
             by: Point::new(Lu::from_f32(x), Lu::from_f32(y)),
         };
         page.glide(&glide(0.0, 70.5));
-        assert_eq!(page.scroll_position(), Point::new(0.0, 70.5));
+        // La página va de píxel en píxel, y lo que sobra se suma a lo siguiente.
+        assert_eq!(page.scroll_position(), Point::new(0.0, 71.0));
         assert_eq!(news(&mut page), "wheel false false 3 70.5 100 100 true");
         run(&mut page, 40);
-        assert_eq!(news(&mut page), "scroll 70.5");
+        assert_eq!(news(&mut page), "scroll 71");
         // Se mueve lo que se diga y no lo que haya girado la rueda, sin salirse de la página.
         page.glide(&glide(0.0, 200.0));
         run(&mut page, 40);
-        assert_eq!(news(&mut page), "wheel false false 3 70.5 100 100 true scroll 270.5 se ve false");
+        assert_eq!(news(&mut page), "wheel false false 3 70.5 100 100 true scroll 271 se ve false");
         page.glide(&glide(0.0, 1e9));
         assert_eq!(page.scroll_position().y, 2800.0);
         page.glide(&glide(0.0, -1e9));
@@ -524,6 +525,55 @@ fn lo_que_se_mueve_fuera_se_cuenta_pero_no_se_puede_parar() {
         page.glide(&Glide { node, ..glide(0.0, 40.0) });
         assert_eq!(page.scroll_position().y, 0.0);
         quiet(&page);
+    });
+}
+
+#[test]
+fn con_unos_dedos_la_pagina_va_de_pixel_en_pixel_de_la_pantalla() {
+    // Cada paso de los dedos, cuántas veces, y los `scroll` que oye Chromium con una pantalla normal y con una del doble.
+    let steps = [
+        (10.3, 3, "10 21 31", "10.5 20.5 31"),
+        (0.3, 12, "32 33 34", "31.5 32 32.5 33 33.5 34 34.5"),
+        (-5.45, 2, "29 24", "29 23.5"),
+    ];
+    spacious(move || {
+        let web = Rc::new(Web::default());
+        let html = tall(
+            "<div id=a></div><script>let all = []; addEventListener('scroll', () => all.push(scrollY)); const heard = () => all.splice(0).join(' ');
+            const isWhole = () => a.getBoundingClientRect().top === -scrollY;</script>",
+        );
+        for (is_asking, scale) in [(true, 1.0), (true, 2.0), (false, 1.0), (false, 2.0)] {
+            let mut page = open(&web, &html);
+            page.resize(Size::new(800.0, 600.0), scale);
+            page.roll(1000.0);
+            let (root, mut sum) = (page.read(|d| d.root()), Lu::ZERO);
+            for (step, count, normal, double) in steps {
+                for _ in 0..count {
+                    let wheel = Wheel::fine(Point::new(400.0, 300.0), Point::new(0.0, step), NONE);
+                    if is_asking {
+                        assert_eq!(page.wheel(&wheel), Wheeled::Moved(Some(root)), "aunque aún no se note");
+                    } else {
+                        let by = Point::new(Lu::ZERO, Lu::from_f32(step));
+                        page.glide(&Glide { wheel: Some(wheel), node: root, by });
+                    }
+                    sum += Lu::from_f32(step);
+                    run(&mut page, 20);
+                    assert_eq!(js(&mut page, "isWhole()"), "true");
+                }
+                let expected = if scale == 1.0 { normal } else { double };
+                assert_eq!(
+                    js(&mut page, "heard()"),
+                    expected,
+                    "de {step} en {step} a {scale}, preguntando: {is_asking}"
+                );
+                // A la ventana se le dice sin redondear, para que siga desde ahí.
+                assert_eq!(page.offsets(), [Point::new(Lu::ZERO, sum)]);
+            }
+            // Un guion manda a un sitio, y de lo que llevaran los dedos no queda nada.
+            js(&mut page, "scrollTo(0, 100)");
+            assert_eq!(page.offsets(), [Point::new(Lu::ZERO, Lu::px(100))]);
+            quiet(&page);
+        }
     });
 }
 

@@ -135,7 +135,7 @@ impl LayoutTree {
                 return None;
             }
             let Some(up) = self.step(at).filter(|_| !self.is_fixed_to_viewport(at)) else { return Some(Ride::Pinned) };
-            let (min, max) = self[up].scroll_range();
+            let (min, max) = self.scroll_range(up);
             if up == self.root() || self[up].can_scroll() && min != max {
                 let mut around = std::iter::successors(Some(up), |at| self.step(*at));
                 let is_plain = |at: BoxId| {

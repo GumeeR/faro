@@ -124,7 +124,18 @@ impl Matcher {
     /// Verdadero si alguno de los selectores de la lista casa con el elemento, como `element.matches()`. `scope` es a lo que
     /// equivale `:scope`: el elemento desde el que se busca, o la raíz del documento si no se dice.
     pub fn matches<E: Element>(&self, list: &SelectorList, element: &E, scope: Option<&E>) -> bool {
-        self.specificity(list, element, &Subject::new(scope.map(Element::key), None)).is_some()
+        self.matches_from(list, element, scope, None)
+    }
+
+    /// Lo mismo, preguntado desde una sombra: `:host` es su anfitrión.
+    pub fn matches_from<E: Element>(
+        &self,
+        list: &SelectorList,
+        element: &E,
+        scope: Option<&E>,
+        host: Option<&E>,
+    ) -> bool {
+        self.specificity(list, element, &Subject::new(scope.map(Element::key), host.map(Element::key))).is_some()
     }
 
     /// La mayor especificidad de los selectores de la lista que casan con el elemento, sin contar los de pseudoelementos.
@@ -521,8 +532,59 @@ fn same_text(a: &str, b: &str, ignore_case: bool) -> bool {
     a == b || (ignore_case && a.eq_ignore_ascii_case(b))
 }
 
+/// Una lista de selectores con la que se va a preguntar por muchos elementos seguidos, como hace `querySelectorAll`.
+///
+/// Casi ninguno casa, y a casi todos se les nota por una sola cosa: no tienen esa clase, o no son de esa etiqueta. Se mira lo primero, y lo demás solo en los
+/// que quedan.
+#[derive(Debug)]
+pub struct Finder<'a> {
+    matcher: Matcher,
+    /// Cada selector, lo que más distingue a los suyos, si es algo que se ve en el propio elemento, y si no pide nada más.
+    selectors: Vec<(&'a Selector, Option<&'a Simple>, bool)>,
+    cx: Subject,
+}
+
+impl<'a> Finder<'a> {
+    /// `quirks`, `scope` y `host` son los de [`Matcher::new`] y [`Matcher::matches_from`].
+    pub fn new<E: Element>(list: &'a SelectorList, quirks: bool, scope: Option<&E>, host: Option<&E>) -> Finder<'a> {
+        // De más a menos raro entre los elementos de una página.
+        let rank = |simple: &&Simple| match simple {
+            Simple::Id(_) => Some(0),
+            Simple::Class(_) => Some(1),
+            Simple::Attribute(_) => Some(2),
+            Simple::Type(_) => Some(3),
+            _ => None,
+        };
+        let telling = |selector: &'a Selector| {
+            let simples = &selector.subject().simples;
+            let found = simples.iter().filter(|simple| rank(simple).is_some()).min_by_key(rank);
+            (selector, found, found.is_some() && simples.len() == 1 && selector.compounds().len() == 1)
+        };
+        // Los de pseudoelementos no describen a ningún elemento.
+        let plain = list.selectors().iter().filter(|selector| selector.pseudo_element().is_none());
+        Finder {
+            matcher: Matcher::new(quirks),
+            selectors: plain.map(telling).collect(),
+            cx: Subject::new(scope.map(Element::key), host.map(Element::key)),
+        }
+    }
+
+    /// Alguno de los selectores casa con el elemento: lo mismo que dice [`Matcher::matches_from`].
+    pub fn finds<E: Element>(&self, element: &E) -> bool {
+        self.selectors.iter().any(|(selector, telling, is_all)| {
+            telling.is_none_or(|simple| self.matcher.simple(simple, element, &self.cx))
+                && (*is_all || self.matcher.selector(selector, element, &self.cx))
+        })
+    }
+}
+
 fn matches_type<E: Element>(selector: &TypeSelector, element: &E) -> bool {
-    selector.name.as_deref().is_none_or(|name| same_text(element.local_name(), name, element.in_html_document()))
+    // Casi siempre están los dos en minúsculas: en qué clase de documento está se pregunta solo si hace falta.
+    let is_named = |name: &str| {
+        let own = element.local_name();
+        own == name || (own.eq_ignore_ascii_case(name) && element.in_html_document())
+    };
+    selector.name.as_deref().is_none_or(is_named)
         && selector.namespace.as_deref().is_none_or(|namespace| element.namespace() == namespace)
 }
 

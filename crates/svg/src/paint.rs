@@ -10,6 +10,7 @@ use faro_gfx::{Gradient, Interpolation, Spread, Stop};
 
 use crate::build::{Builder, Scope, href, region, to_box};
 use crate::drawing::{Group, Ink, Tile};
+use crate::file::Fill;
 use crate::units::{Axis, fraction, length, percent_base, transform};
 use crate::view::{Fit, view_box};
 
@@ -35,6 +36,10 @@ impl<'a> Builder<'a> {
             Paint::ContextFill => scope.context.as_ref()?.0.clone(),
             Paint::ContextStroke => scope.context.as_ref()?.1.clone(),
             Paint::Server(url, fallback) => {
+                let fill = Fill { paint, opacity, style, bounds };
+                if let Some(lent) = self.in_page(url, |page, b| page.page_ink(b, &fill, scope)) {
+                    return lent;
+                }
                 let server = self.target(url.local_fragment());
                 let kind = server.and_then(|n| self.document.element(n)).map(|e| e.local_name().as_str());
                 match (kind, server) {

@@ -254,15 +254,16 @@ impl Painter<'_> {
     /// La punta de flecha de una lista desplegable.
     pub(super) fn select_arrow(&mut self, rect: Rect, style: &ComputedStyle, place: &Place) {
         let is_rtl = style.direction().as_str() == "rtl";
-        let x = if is_rtl { rect.x + 3.0 } else { rect.right() - 11.0 };
-        let y = rect.y + rect.height / 2.0 - 2.5;
+        let zoom = style.effective_zoom();
+        let x = if is_rtl { rect.x + 3.0 * zoom } else { rect.right() - 11.0 * zoom };
+        let y = rect.y + rect.height / 2.0 - 2.5 * zoom;
         let mut path = Path::new();
         path.move_to(Point::new(x, y));
-        path.line_to(Point::new(x + 4.0, y + 4.0));
-        path.line_to(Point::new(x + 8.0, y));
+        path.line_to(Point::new(x + 4.0 * zoom, y + 4.0 * zoom));
+        path.line_to(Point::new(x + 8.0 * zoom, y));
         let clip = self.cut_clip(place);
         let color = style.color().to_srgb();
-        self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), line_of(2.0), Paint::Color(color)));
+        self.out.add(place.space, clip, Draw::Stroke(Arc::new(path), line_of(2.0 * zoom), Paint::Color(color)));
     }
 
     /// Las dos rayas de la esquina de la que se tira para cambiar el tamaño de una caja.

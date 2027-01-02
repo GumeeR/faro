@@ -181,6 +181,10 @@ impl Fields {
         (field.typed, field.pieces) = (None, None);
         field.typing.go(None);
         field.value = field.value.take().map(|value| sanitize(document, node, value));
+        // Los que no dicen qué hay elegido en ellos lo olvidan.
+        if !matches!(input_type(document, node).as_str(), "text" | "search" | "tel" | "url" | "password") {
+            field.selection = None;
+        }
     }
 
     /// Ha cambiado un atributo. Devuelve lo que hay que rehacer si es de los que cambian un control sin cambiar su estilo.
@@ -228,9 +232,10 @@ impl Fields {
         } else {
             value.replace("\r\n", "\n").replace('\r', "\n")
         };
-        let end = value.encode_utf16().count();
+        let has_changed = self.value(document, node) != value;
         let field = self.entry(node);
-        if field.value.as_ref() != Some(&value) {
+        if has_changed {
+            let end = value.encode_utf16().count();
             field.selection = Some((end, end));
         }
         field.value = Some(value);
@@ -356,7 +361,14 @@ impl Fields {
     /// Vuelve a lo que dice el documento.
     pub fn reset(&mut self, document: &Document, node: NodeId) {
         self.chosen.get_mut().1.clear();
-        self.known.remove(&node);
+        let before = self.known.remove(&node).filter(|_| is_text(document, node));
+        if let Some(before) = before {
+            // El cursor se queda donde estaba, salvo que cambie lo que pone.
+            let now = self.value(document, node);
+            let has_changed = before.value.is_some_and(|value| value != now);
+            let end = now.encode_utf16().count();
+            self.entry(node).selection = if has_changed { Some((end, end)) } else { before.selection };
+        }
         if document.is_html(node, &names::SELECT) {
             for option in options(document, node) {
                 self.known.remove(&option);

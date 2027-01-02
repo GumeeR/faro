@@ -13,8 +13,9 @@ use faro_css::{
 use faro_dom::{Document, Mutation, Name, Namespace, NodeId, NodeMap, QuirksMode, names};
 
 use crate::apart::Apart;
-use crate::compute::{Blocks, Entry, Inherited, Pass, difference};
+use crate::compute::{Blocks, Entry, Inherited, Look, Pass, difference};
 use crate::motion::{Cause, Mover, Still};
+use crate::scopes::Scopes;
 use crate::{ElementRef, Host, hints};
 
 /// Los estilos de un documento.
@@ -22,11 +23,11 @@ pub struct StyleTree {
     pub(crate) stylist: Stylist,
     /// Compara selectores y recuerda resultados que valen mientras el documento no cambie.
     pub(crate) matcher: Matcher,
-    /// Lo que se sabe de los elementos que se parecen, para no repetirlo.
+    /// Lo que se sabe de los elementos del documento que se parecen, para no repetirlo. Lo de los que están en la sombra va con sus reglas.
     pub(crate) sharing: Sharing,
     pub(crate) context: ParseContext,
     /// Las reglas del documento y las de cada raíz de sombra.
-    pub(crate) scopes: HashMap<NodeId, RuleSet>,
+    pub(crate) scopes: Scopes,
     /// Alguna de esas reglas está en un `@starting-style`.
     pub(crate) has_starting: bool,
     pub(crate) styles: NodeMap<Entry>,
@@ -77,6 +78,19 @@ struct Dirty {
     families: HashMap<NodeId, Level>,
     /// Lo que ha cambiado, y todo lo que lo contiene: ahí puede haber un `:has()` que ahora diga otra cosa.
     near: HashSet<NodeId>,
+    /// Los anfitriones a los que les ha cambiado algo de sus huecos.
+    slots: HashMap<NodeId, Slots>,
+}
+
+/// Lo que ha cambiado de los huecos de un anfitrión. Lo que se queda fuera de todos deja de tener estilo.
+#[derive(Default)]
+struct Slots {
+    /// Hijos suyos que han entrado, que han salido o que ahora piden otro.
+    children: Vec<NodeId>,
+    /// Cómo se llaman los que han entrado, los que han salido y los que han cambiado de nombre.
+    names: Vec<String>,
+    /// Puede haber cambiado cualquiera.
+    is_whole: bool,
 }
 
 /// Cuánto hay que recalcular a partir de un elemento.
@@ -114,7 +128,7 @@ impl StyleTree {
             matcher: Matcher::new(quirks),
             sharing: Sharing::default(),
             context,
-            scopes: HashMap::default(),
+            scopes: Scopes::default(),
             has_starting: false,
             styles: NodeMap::new(),
             blocks: NodeMap::new(),
@@ -125,17 +139,39 @@ impl StyleTree {
 
     /// Pone las hojas del documento, o las de una raíz de sombra, en el orden en el que aparecen. Hay que recalcularlo todo.
     pub fn set_sheets(&mut self, scope: NodeId, sheets: &[SheetSource<'_>]) {
-        let rules = RuleSet::new(sheets, self.stylist.device());
-        self.scopes.insert(scope, rules);
-        self.update_registry();
+        let rules = Rc::new(self.prepare(sheets));
+        self.scopes.put(scope, Some(rules));
+        self.update_registry(scope);
         self.start_over();
     }
 
-    /// Olvida las hojas de una raíz de sombra que ya no existe.
-    pub fn remove_scope(&mut self, scope: NodeId) {
-        self.scopes.remove(&scope);
-        self.update_registry();
-        self.start_over();
+    /// Prepara las reglas de unas hojas para este dispositivo. Sirven para cualquier raíz que las use, salvo que dependan de
+    /// [dónde están](RuleSet::depends_on_owner).
+    pub fn prepare(&self, sheets: &[SheetSource<'_>]) -> RuleSet {
+        RuleSet::new(sheets, self.stylist.device())
+    }
+
+    /// Pone las reglas del documento, o las de una raíz de sombra, o se las quita. De lo que hay en la página solo se recalcula lo que puede cambiar.
+    /// Devuelve si no eran esas las que tenía.
+    pub fn set_rules(&mut self, document: &Document, scope: NodeId, rules: Option<Rc<RuleSet>>) -> bool {
+        let Some(swap) = self.scopes.put(scope, rules) else { return false };
+        self.update_registry(scope);
+        // Una fuente la puede pedir cualquiera.
+        let is_wider = self.scopes.changes_fonts(&swap);
+        match document.host(scope).filter(|_| !is_wider) {
+            // Las reglas de un árbol de sombra hablan de su anfitrión, de lo que hay en él, de lo que entra por sus huecos y de las piezas de los componentes
+            // que lleve dentro, y todo eso cuelga del anfitrión al dibujarse.
+            Some(host) => self.mark(document, host, Level::Subtree),
+            // Una raíz que ya no existe no enseña nada.
+            None if !is_wider && scope != document.root() => {}
+            None => self.start_over(),
+        }
+        true
+    }
+
+    fn forget_shared(&self) {
+        self.sharing.forget();
+        self.scopes.forget_shared();
     }
 
     /// Nada de lo que se sabía vale.
@@ -146,15 +182,22 @@ impl StyleTree {
 
     /// Prepara lo que se comparte para un recorrido.
     pub(crate) fn begin(&mut self, document: &Document) {
-        if self.stylist.begin(&self.sharing, self.scopes.get(&document.root())) {
+        let is_lost = self.stylist.begin(&self.sharing, self.scopes.get(document.root()));
+        if self.scopes.begin(&self.stylist) || is_lost {
             self.apart.clear();
         }
     }
 
-    fn update_registry(&mut self) {
-        self.stylist.set_registered_properties(self.scopes.values().flat_map(RuleSet::registered_properties));
-        self.has_starting = self.scopes.values().any(RuleSet::has_starting_styles);
-        self.sharing.forget();
+    /// Mira lo que las reglas de un ámbito dicen de toda la página.
+    fn update_registry(&mut self, scope: NodeId) {
+        self.has_starting = self.scopes.all().any(RuleSet::has_starting_styles);
+        // Los `@property` solo cuentan en el documento, que es siempre el primer nodo.
+        if scope.index() == 0 {
+            let registered = self.scopes.get(scope).map(RuleSet::registered_properties);
+            if self.stylist.set_registered_properties(registered.unwrap_or_default()) {
+                self.forget_shared();
+            }
+        }
     }
 
     /// Se pone en el modo de compatibilidad si es el del documento. Quien prepara los estilos lo hace antes de que llegue la primera letra
@@ -173,12 +216,12 @@ impl StyleTree {
 
     /// Las reglas de un documento o de una raíz de sombra.
     pub fn rules(&self, scope: NodeId) -> Option<&RuleSet> {
-        self.scopes.get(&scope)
+        self.scopes.get(scope)
     }
 
-    /// Todas las reglas de la página.
+    /// Todas las reglas de la página. Las que comparten varias raíces salen una vez.
     pub fn all_rules(&self) -> impl Iterator<Item = &RuleSet> {
-        self.scopes.values()
+        self.scopes.all()
     }
 
     /// Dónde se enseña el documento.
@@ -187,15 +230,15 @@ impl StyleTree {
     }
 
     /// Cambia el tamaño de la ventana, el esquema de color… Devuelve si alguna consulta de medios da ahora otra cosa: entonces las reglas
-    /// que había ya no valen, y hay que volver a llamar a [`set_sheets`](Self::set_sheets) con las mismas hojas.
+    /// que había ya no valen, y hay que volver a [prepararlas](Self::prepare) y a ponerlas.
     #[must_use]
     pub fn set_device(&mut self, device: Device) -> bool {
         if *self.stylist.device() == device {
             return false;
         }
-        let is_stale = self.scopes.values().any(|rules| !rules.is_current(&device));
+        let is_stale = self.scopes.all().any(|rules| !rules.is_current(&device));
         self.stylist.set_device(device);
-        self.sharing.forget();
+        self.forget_shared();
         self.start_over();
         is_stale
     }
@@ -210,7 +253,7 @@ impl StyleTree {
 
     /// Obliga a recalcularlo todo. Hace falta si cambia algo que el documento no sabe, como una fuente que termina de llegar.
     pub fn invalidate(&mut self) {
-        self.sharing.forget();
+        self.forget_shared();
         self.start_over();
     }
 
@@ -262,7 +305,7 @@ impl StyleTree {
     /// El atributo `style` de un elemento, ya analizado.
     pub fn inline_block(&mut self, document: &Document, node: NodeId) -> Option<&DeclarationBlock> {
         self.load_blocks(document, node);
-        self.blocks.get(node)?.inline.as_ref()
+        self.blocks.get(node)?.inline.as_deref()
     }
 
     /// Lee el registro de cambios del documento y apunta a quién pueden afectar.
@@ -288,6 +331,7 @@ impl StyleTree {
                     for node in added {
                         self.mark(document, *node, Level::Subtree);
                     }
+                    self.note_slots(document, *parent, added.iter().chain(removed).copied());
                     self.note_contents(document, *parent);
                     self.note_neighbours(document, *parent, *next, Place::After);
                     self.note_neighbours(document, *parent, *previous, Place::Before);
@@ -304,8 +348,81 @@ impl StyleTree {
                 }
                 Mutation::Shadow { host } => {
                     self.dirty.floor = Change::Rebuild;
+                    self.dirty.slots.entry(*host).or_default().is_whole = true;
                     self.mark(document, *host, Level::Subtree);
                 }
+            }
+        }
+    }
+
+    /// Han entrado en `parent`, o han salido, esos nodos. Si es un anfitrión son los que van en sus huecos; y si está en la sombra de otro, puede haber
+    /// huecos entre ellos.
+    fn note_slots(&mut self, document: &Document, parent: NodeId, moved: impl Iterator<Item = NodeId> + Clone) {
+        if document.shadow_root(parent).is_some() {
+            self.dirty.slots.entry(parent).or_default().children.extend(moved.clone());
+        }
+        if !document.is_in_shadow(parent) {
+            return;
+        }
+        let slots = moved.flat_map(|top| document.inclusive_descendants(top)).filter(|node| is_slot(document, *node));
+        let mut names = slots.map(|slot| slot_name(document, slot).to_owned()).peekable();
+        if names.peek().is_some()
+            && let Some(host) = document.host(document.tree_root(parent))
+        {
+            self.dirty.slots.entry(host).or_default().names.extend(names);
+        }
+    }
+
+    /// Ha cambiado el hueco que pide un elemento, o el nombre de un hueco.
+    fn note_slotting(&mut self, document: &Document, node: NodeId, name: &Name, old: &str) {
+        if *name == names::SLOT {
+            let Some(host) = document.parent(node).filter(|host| document.shadow_root(*host).is_some()) else { return };
+            self.dirty.slots.entry(host).or_default().children.push(node);
+        } else {
+            let root = Some(node)
+                .filter(|node| is_slot(document, *node))
+                .and_then(|slot| document.containing_shadow_root(slot));
+            let Some(host) = root.and_then(|root| document.host(root)) else { return };
+            let names = [old.to_owned(), slot_name(document, node).to_owned()];
+            self.dirty.slots.entry(host).or_default().names.extend(names);
+        }
+        self.dirty.floor = Change::Rebuild;
+    }
+
+    /// Apunta a quienes enseñan ahora los huecos que han cambiado, y olvida a quienes ya no.
+    fn settle_slots(&mut self, document: &Document) {
+        for (host, what) in std::mem::take(&mut self.dirty.slots) {
+            let Some(shadow) = document.shadow_root(host) else { continue };
+            let is_touched = |name: &str| what.is_whole || what.names.iter().any(|known| known == name);
+            let is_out =
+                |child: &NodeId| document.parent(*child) == Some(host) && document.assigned_slot(*child).is_none();
+            what.children.iter().copied().filter(is_out).for_each(|child| self.forget(document, child));
+            let mut shown: HashSet<NodeId> = HashSet::default();
+            for slot in document.descendants(shadow).filter(|node| is_slot(document, *node)) {
+                let is_touched = is_touched(slot_name(document, slot));
+                let spare = || element_children(document, slot);
+                if !is_touched && spare().next().is_none() {
+                    continue;
+                }
+                let assigned = document.assigned_nodes(slot);
+                // Lo de reserva solo se ve si no ha entrado nadie.
+                for child in spare() {
+                    match (assigned.is_empty(), self.styles.get(child).is_some()) {
+                        (true, false) => self.mark(document, child, Level::Subtree),
+                        (false, true) => self.forget(document, child),
+                        _ => {}
+                    }
+                }
+                if is_touched {
+                    self.mark(document, slot, Level::Subtree);
+                    shown.extend(assigned);
+                }
+            }
+            if what.is_whole || !what.names.is_empty() {
+                let wanted = |child: NodeId| document.attr(child, &names::SLOT).unwrap_or_default();
+                element_children(document, host)
+                    .filter(|child| is_touched(wanted(*child)) && !shown.contains(child))
+                    .for_each(|child| self.forget(document, child));
             }
         }
     }
@@ -314,14 +431,14 @@ impl StyleTree {
     fn note_contents(&mut self, document: &Document, parent: NodeId) {
         let mut effect = self.effect_of(DocumentChange::Children);
         if let Some(names) = names_of(document, parent) {
-            effect |= self.stylist.effect_on(Place::Parent, &names, self.scopes.values());
+            effect |= self.stylist.effect_on(Place::Parent, &names, self.scopes.all());
         }
         self.apply(document, parent, effect);
     }
 
     /// Ha entrado o salido un hijo de `parent` junto a `from`: afecta a los que miran su puesto entre los hermanos, desde ese hacia un lado.
     fn note_neighbours(&mut self, document: &Document, parent: NodeId, from: Option<NodeId>, place: Place) {
-        let Some(from) = from.filter(|_| self.stylist.looks_at(place, self.scopes.values())) else { return };
+        let Some(from) = from.filter(|_| self.stylist.looks_at(place, self.scopes.all())) else { return };
         let is_after = place == Place::After;
         let step = |node| if is_after { document.next_sibling(node) } else { document.previous_sibling(node) };
         // Si aquel hermano ya no está ahí, no se sabe por dónde empezar: se miran todos.
@@ -338,7 +455,7 @@ impl StyleTree {
                 break;
             }
             if let Some(names) = names_of(document, node) {
-                let effect = self.stylist.effect_on(place, &names, self.scopes.values());
+                let effect = self.stylist.effect_on(place, &names, self.scopes.all());
                 self.apply(document, node, effect);
             }
             next = step(node);
@@ -386,6 +503,9 @@ impl StyleTree {
                 effect.own = true;
             }
             _ => {
+                if matches!(*name, names::SLOT | names::NAME) {
+                    self.note_slotting(document, node, name, old);
+                }
                 // Con `bgcolor`, `width`, `lang`… lo raro es que no cambie nada.
                 self.blocks.remove(node);
                 effect.own = true;
@@ -406,7 +526,7 @@ impl StyleTree {
     }
 
     fn effect_of(&self, change: DocumentChange<'_>) -> Effect {
-        self.stylist.effect_of(change, self.scopes.values())
+        self.stylist.effect_of(change, self.scopes.all())
     }
 
     /// Apunta que ha cambiado algo dentro de un nodo.
@@ -430,13 +550,17 @@ impl StyleTree {
             return;
         }
         let element = |key| ElementRef::new(document, host, document.node_at(key)?);
-        let Some(flipped) = self.matcher.flipped(|e: &ElementRef<'_>| near.contains(&e.id()), element) else {
+        // Los de arriba de un árbol de sombra no tienen un padre por el que enterarse de que han cambiado sus hermanos.
+        let is_below =
+            |node| document.parent(node).is_some_and(|up| document.element(up).is_none() && near.contains(&up));
+        let is_near = |e: &ElementRef<'_>| near.contains(&e.id()) || is_below(e.id());
+        let Some(flipped) = self.matcher.flipped(is_near, element) else {
             self.start_over();
             return self.matcher.forget_watched();
         };
         let flipped: Vec<(NodeId, Effect)> = flipped
             .iter()
-            .map(|(list, element)| (element.id(), self.stylist.effect_of_answer(list, self.scopes.values())))
+            .map(|(list, element)| (element.id(), self.stylist.effect_of_answer(list, self.scopes.all())))
             .collect();
         for (node, effect) in flipped {
             self.apply(document, node, effect);
@@ -511,6 +635,7 @@ impl StyleTree {
         // Lo recordado de los selectores es de antes de los cambios.
         self.matcher.clear();
         self.follow_quirks(document);
+        self.settle_slots(document);
         self.ask_again(document, host);
         let mut dirty = std::mem::take(&mut self.dirty);
         let mut below: HashMap<NodeId, Vec<NodeId>> = HashMap::default();
@@ -565,6 +690,9 @@ impl StyleTree {
                             damage.add(node, change);
                             changed = change > Change::None || !old.look.rests_the_same(&new.look);
                             force |= !old.look.passes_down_the_same(&new.look);
+                            // Lo de dentro de uno sin caja, como un hueco, está en la caja del que lo contiene.
+                            let is_open = |look: &Look| *look.own.display() == Display::Contents;
+                            force |= visit.force && is_open(&new.look) || is_open(&old.look) != is_open(&new.look);
                             // Si es igual se conserva el de antes: así quien lo tenga apuntado sabe que no ha cambiado.
                             if change == Change::None {
                                 new.keep(&old);
@@ -638,6 +766,13 @@ impl StyleTree {
         self.compute_element(&pass, node, &up, imposed.as_deref())
     }
 
+    /// Un elemento ya no se enseña, ni lo que lleva dentro.
+    fn forget(&mut self, document: &Document, node: NodeId) {
+        if self.styles.remove(node).is_some() {
+            self.forget_descendants(document, node);
+        }
+    }
+
     fn forget_descendants(&mut self, document: &Document, node: NodeId) {
         let mut pending = flat_elements(document, node);
         while let Some(id) = pending.pop() {
@@ -668,6 +803,19 @@ fn pending_children(document: &Document, node: NodeId, pending: Vec<NodeId>) -> 
 /// Los elementos hijos en el árbol plano.
 fn flat_elements(document: &Document, node: NodeId) -> Vec<NodeId> {
     document.flat_children(node).into_iter().filter(|child| document.element(*child).is_some()).collect()
+}
+
+fn element_children(document: &Document, node: NodeId) -> impl Iterator<Item = NodeId> + '_ {
+    std::iter::successors(document.first_element_child(node), |child| document.next_element_sibling(*child))
+}
+
+/// Un hueco de los de un árbol de sombra.
+fn is_slot(document: &Document, node: NodeId) -> bool {
+    document.is_html(node, &names::SLOT)
+}
+
+fn slot_name(document: &Document, slot: NodeId) -> &str {
+    document.attr(slot, &names::NAME).unwrap_or_default()
 }
 
 /// Estados que se deducen de un atributo.

@@ -25,6 +25,12 @@ pub(super) enum ItemSize {
     Atomic(Lu),
 }
 
+/// Hasta dónde puede llegar una línea que tiene `available`. Se perdona el paso más pequeño, que casi siempre sale de haber redondeado. Tiene que
+/// decirlo igual quien la reparte y quien la coloca: si no, una línea justa no cabe en ninguna parte.
+pub(super) fn limit(available: Lu) -> Lu {
+    available + Lu::from_raw(1)
+}
+
 /// Por dónde va el reparto.
 #[derive(Clone, Debug, Default)]
 pub(super) struct Cursor {
@@ -601,9 +607,8 @@ impl Breaker<'_> {
 }
 
 impl Filling {
-    /// Hasta dónde puede llegar. Se perdona el paso más pequeño, que casi siempre sale de haber redondeado.
     fn limit(&self) -> Lu {
-        self.available + Lu::from_raw(1)
+        limit(self.available)
     }
 
     /// Añade algo que no es un espacio del final.

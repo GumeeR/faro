@@ -155,6 +155,8 @@ pub(crate) struct Frame {
     /// Lo que mide por dentro, y si ya se ha medido alguna vez.
     size: Cell<Size>,
     is_fitted: Cell<bool>,
+    /// Lo que su `<iframe>` y los de fuera agrandan con `zoom` lo de dentro: crece la escala, no lo que mide.
+    zoom: Cell<f32>,
     visits: RefCell<Vec<Visit>>,
     visit: Cell<usize>,
     /// Lo dibujado, mientras valga.
@@ -375,6 +377,7 @@ impl Tree {
             device.scripting = living.world.place.is_scripting;
             if frame.parent.is_some() {
                 device.viewport = frame.size.get();
+                device.device_pixel_ratio *= frame.zoom.get();
             }
             living.world.core.borrow_mut().set_device(device);
             living.world.queue(move |ctx| js::world(ctx).hook(ctx, news, &[]).map(drop));
@@ -428,6 +431,7 @@ impl Tree {
             // Lo que mide un `<iframe>` del que no se dice nada, hasta que se sepa.
             size: Cell::new(Size::new(300.0, 150.0)),
             is_fitted: Cell::new(false),
+            zoom: Cell::new(1.0),
             visits: RefCell::new(vec![Visit::Blank]),
             visit: Cell::new(0),
             picture: RefCell::default(),
@@ -650,6 +654,7 @@ impl Tree {
             world.run_timers(ctx, now, MAX_TIMERS);
             js::finish_sheets(ctx);
             js::finish_images(ctx);
+            js::finish_uses(ctx);
             js::finish_fonts(ctx);
             if !self.shift.is_cut() {
                 js::pump(ctx);
@@ -671,10 +676,13 @@ impl Tree {
             }
             // Al colocar las cajas se descubre qué más hace falta: imágenes de fondo, fuentes…
             world.core.borrow_mut().update_layout();
+            world.mend_focus(ctx);
             self.close_hollows(frame, world, now);
             if is_frame {
                 js::get_ready(ctx);
             }
+            // Y cómo ha acabado lo que ya había llegado.
+            js::finish_uses(ctx);
             if !self.shift.is_cut() {
                 js::pump(ctx);
             }

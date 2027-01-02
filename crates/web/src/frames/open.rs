@@ -67,6 +67,7 @@ pub(crate) fn open(
         options.fonts.clone()
     } else {
         device.viewport = frame.size.get();
+        device.device_pixel_ratio *= frame.zoom.get();
         // Las que traiga la página se añaden a las suyas: con las de otra, cada una vería las fuentes de las demás.
         Rc::new(FontContext::system())
     };

@@ -6,8 +6,8 @@ pierde, no para presumir: son **una sola medida** de cada cosa, en un MacBook Ai
 ## Dónde está
 
 **Procesador al abrir una web**, sumando todos los núcleos durante los primeros 16 segundos. No es lo que se espera delante de la pantalla. Está medido con la
-versión 0.1.0. Después ha bajado: con las mismas webs grabadas y contando instrucciones, un 10 % en Twitch, un 14 % en
-Wikipedia, un 27 % en GitHub y un 35 % en YouTube.
+versión 0.1.0. Después ha bajado: con las mismas webs grabadas y contando instrucciones, un 10 % en Twitch, un 15 % en
+Wikipedia, un 32 % en GitHub y un 38 % en YouTube.
 
 | Web | Faro | Brave | Memoria de Faro | Memoria de Brave |
 |---|---|---|---|---|
@@ -57,14 +57,15 @@ parón más largo y la energía que gasta el procesador. «Antes» es cuando des
 | De prueba, con algo que no para de moverse | 60 · 18 ms · 249 mW | 60 · 19 ms · 42 mW | 60 · 38 mW |
 | De prueba, ocupada a ratos | 37 · 134 ms · 1.686 mW | **60 · 18 ms** · 1.454 mW | 60 · **1.327 mW** |
 | De prueba, parada tres segundos | 24 · 3.015 ms · 2.887 mW | **60 · 19 ms** · 2.898 mW | 60 · 3.047 mW |
-| Wikipedia | 60 · 26 ms · 377 mW | 60 · 20 ms · 136 mW | 55 · **32 mW** |
-| GitHub, hasta el final de la página | 30 ms · 332 mW | 19 ms · 63 mW | **32 mW** |
-| YouTube | 54 · 87 ms · 4.871 mW | **60 · 18 ms** · 2.528 mW | 59 · **612 mW** |
+| Wikipedia (*) | 60 · 26 ms · 377 mW | 60 · 19 ms · 113 mW | 55 · **37 mW** |
+| GitHub, hasta el final de la página (*) | 30 ms · 332 mW | 20 ms · 72 mW | **12-37 mW** |
+| YouTube (*) | 54 · 87 ms · 4.871 mW | **60 · 19 ms** · 1.718 mW | 59 · **672 mW** |
 | Twitch, mientras carga | 3 · 946 ms · 5.009 mW | 47 · 456 ms · 3.880 mW | **57** · **725 mW** |
 
-Brave dibuja con la tarjeta gráfica, que no está en esa cuenta, y Faro con el procesador. Midiendo el equipo entero con una versión anterior, que gastaba 231 mW donde ahora 136, al
-desplazar Wikipedia eran 6,3-6,7 W con Faro y 6,6 W con Brave; parado, 5,8. En YouTube la diferencia sí era grande, 11,4 W y 7,4 W: es el JavaScript de la página, que en Faro necesita el
-triple de instrucciones.
+(*) Medidas otra vez el 1 de enero de 2027, dos o tres veces cada una; la de Brave en Wikipedia, una.
+
+Brave dibuja con la tarjeta gráfica, que no está en esa cuenta, y Faro con el procesador. Contando el equipo entero, bajar por YouTube gasta lo mismo con los dos: 9,0 W, donde Faro gastaba 11,2 el día de
+antes. Por Wikipedia son 7,5 W con Faro y 7,2 con Brave, y por GitHub, 7,4 con Faro y entre 7,3 y 8,0 con Brave. En YouTube, el JavaScript de la página necesita en Faro algo más del doble de instrucciones.
 
 **Con la página ocupada.** Una rueda que gira mientras la página trabaja, y una lista a la que le crece lo de arriba mientras se lee. Imágenes por segundo y el parón más largo.
 
@@ -89,7 +90,7 @@ Lo que se ve responde a la rueda entre 1 y 12 milésimas de segundo después, se
 | Abrir en 100 pasos un apartado encima de 4.000 | 5.540 | 145 | **74** |
 | Cambiar 400 veces un texto encima de 4.000 apartados | 1.574 | 163 | **72** |
 
-**JavaScript:** los programas de `herramientas/velocidad` tardan de media 110 ms, frente a 23 ms en Node, que lleva el mismo motor que Chrome.
+**JavaScript:** los programas de `herramientas/velocidad` tardan de media 64 ms, frente a 15 ms en Node, que lleva el mismo motor que Chrome.
 
 ### Lo que hay que saber antes de citar estos números
 
@@ -134,6 +135,8 @@ Lo que se ve responde a la rueda entre 1 y 12 milésimas de segundo después, se
 | No recorrer la página en cada `customElements.define`, y recordar dónde se escribe con una clave calculada | Abrir YouTube, de 28,8 a 24,4 miles de millones de instrucciones; Airbnb, de 33,0 a 27,6; GitHub, de 10,1 a 8,7 |
 | Medir solo lo vigilado que puede haber cambiado | Bajar por YouTube, un 48 % menos de instrucciones; por GitHub, un 34; por Airbnb, un 63 |
 | No repasar todas las cajas por un trozo de dibujo que gira, y calcular un degradado solo donde se ve | La portada de Steam, quieta, de 922 a 243 ms de procesador por segundo |
+| Un solo juego de reglas para todos los componentes que llevan las mismas hojas | Mil componentes, de 855 a 112 MB y de 31,9 a 2,3 miles de millones de instrucciones |
+| Recordar qué significan los últimos selectores y estilos que escriben los guiones, y no dar rodeos para llegar a la página | `querySelector`, `matches` y `closest`, entre tres y cinco veces menos. Con el anterior, abrir GitHub, un 7 % menos de instrucciones; Airbnb, un 5; YouTube, un 4 |
 
 El porqué de cada uno está en [DISENO.md](DISENO.md#decisiones-que-afectan-a-todos). Las ideas de compartir estilos, de recolocar por partes y de trasladar lo que
 se ha movido son propias, pero se apoyan en trabajos anteriores:

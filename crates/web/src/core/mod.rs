@@ -3,8 +3,10 @@
 mod anchor;
 mod contents;
 mod drawings;
+pub(crate) mod excerpt;
 mod freed;
 mod hollows;
+mod inline;
 mod line;
 mod lists;
 mod look;
@@ -17,6 +19,7 @@ mod roll;
 mod shared;
 pub mod sight;
 mod slope;
+mod sprites;
 
 use faro_base::hash::{HashMap, HashSet};
 use std::cell::{OnceCell, RefCell};
@@ -28,15 +31,15 @@ use faro_base::{Lu, Point, Rect, Size};
 use faro_css::properties::Change;
 use faro_css::values::{AutoOr, ContainerType, Display, Image as CssImage, LengthOrPercentage, Url as CssUrl};
 use faro_css::{
-    ComputedStyle, DeclarationBlock, Device, ElementState, FontMetrics, Matcher, ParseContext, PseudoElement, RuleId,
-    SelectorList, UsedValues,
+    ComputedStyle, DeclarationBlock, Device, ElementState, Finder, FontMetrics, Matcher, ParseContext, PseudoElement,
+    RuleId, SelectorList, UsedValues,
 };
 use faro_dom::{Document, Mutation, NodeId, QuirksMode, Recording, names};
 use faro_font::FontContext;
 use faro_http::Canceller;
 use faro_layout::{
     BoxId, BoxKind, Changes, ContentSource, LayoutBox, LayoutTree, NaturalSize, ReplacedKind, Restyled, ScrollOffsets,
-    StackingTree, TextMemory, layout_again, layout_anchored, layout_changes, unit_metrics,
+    StackingTree, TextMemory, layout_again, layout_anchored, layout_changes, on_pixel, unit_metrics,
 };
 use faro_paint::{Control, DisplayList, Overview, PaintSource, Picture, Scene, paint};
 use faro_style::{ElementRef, Host, StyleTree, document_state};
@@ -49,13 +52,14 @@ use crate::images::Images;
 use crate::input::Selected;
 use crate::js::Media;
 use crate::network::{Arrival, Network, Order, Purpose, Reply};
-use crate::sheets::{Sheets, context, resolver};
+use crate::sheets::{Sheets, media_of, resolver};
 use crate::srcset::{self, Choice};
 use crate::vector::Vector;
 use crate::webfonts::{FaceState, WebFonts};
 use anchor::Anchors;
 use contents::*;
 use hollows::Hollows;
+use inline::Inlines;
 pub(crate) use line::Blob;
 pub(crate) use line::Line;
 use look::Look;
@@ -65,6 +69,7 @@ pub(crate) use roll::{Asked, Reach};
 use roll::{Rolled, is_illustrated};
 use shared::Shared;
 pub(crate) use slope::{Push, Stop};
+use sprites::Sprites;
 
 /// Cuántas veces se vuelve a maquetar porque un contenedor de consultas ha cambiado de tamaño.
 const MAX_CONTAINER_PASSES: usize = 4;
@@ -201,10 +206,14 @@ pub(crate) struct Core {
     base_href: RefCell<Option<Option<String>>>,
     /// La imagen elegida para cada `<img>`, mientras nada cambie.
     choices: RefCell<HashMap<NodeId, Option<Choice>>>,
+    /// Los últimos atributos `style` que ha leído o escrito un guion.
+    inlines: RefCell<Inlines>,
     /// Lo que medía por dentro cada contenedor de consultas en la última maquetación.
     containers: HashMap<NodeId, Size>,
     /// Los `<svg>` de la página ya resueltos, con el tamaño para el que se hicieron.
     vectors: HashMap<NodeId, (Size, Vector)>,
+    /// Los archivos de los que copian.
+    sprites: Sprites,
     /// Los recortes, máscaras y filtros que cada elemento toma de un SVG del documento. `None` si hay que volver a mirarlos.
     effects: Option<HashMap<NodeId, Arc<faro_svg::Effects>>>,
     line: Line,
@@ -346,8 +355,10 @@ impl Core {
             is_font_due: true,
             base_href: RefCell::default(),
             choices: RefCell::default(),
+            inlines: RefCell::default(),
             containers: HashMap::default(),
             vectors: HashMap::default(),
+            sprites: Sprites::default(),
             effects: None,
             line,
             canvases: Canvases::default(),
@@ -431,7 +442,7 @@ impl Core {
     /// Lo mismo, sin contar lo que solo se ha desplazado ni lo que ha cambiado dentro de un lienzo o de un vídeo.
     fn has_changed(&self) -> bool {
         self.stale > Change::None
-            || self.styles.is_dirty()
+            || self.awaits_styles()
             || self.animations.has_touched()
             || !self.document.mutations().is_empty()
     }
@@ -468,6 +479,10 @@ impl Core {
                     self.image_arrived(&url);
                     self.forget_drawings();
                 }
+                continue;
+            }
+            if self.sprites.expects(id) {
+                self.sprite_arrived(id, outcome);
                 continue;
             }
             unclaimed.push((id, Arrival::Whole(outcome)));
@@ -587,8 +602,19 @@ impl Core {
 
     /// Lleva los cambios del documento a quien depende de ellos.
     fn note_changes(&mut self) {
+        self.look_for_sheets();
+        self.give_sheets();
+    }
+
+    /// Lo justo para saber qué hojas hay. Las reglas no se preparan hasta que alguien pide un estilo: hay guiones que meten cientos de `<style>` y miran
+    /// cada uno nada más ponerlo.
+    fn look_for_sheets(&mut self) {
         self.absorb();
         self.sync_sheets();
+    }
+
+    /// Da las reglas que hayan cambiado a quien calcula los estilos.
+    fn give_sheets(&mut self) {
         if self.sheets.apply(&self.document, &mut self.styles) {
             self.web_fonts.sync(&self.styles, &self.fonts);
             self.is_font_due = true;
@@ -755,14 +781,13 @@ impl Core {
     /// Hace una hoja que no está en el documento, o cambia todo lo que dice.
     pub fn construct_sheet(&mut self, owner: NodeId, css: &str) {
         let (base, quirks) = (self.base(), self.is_quirky());
-        let media =
-            self.document.attr(owner, &names::MEDIA).filter(|m| !m.trim().is_empty()).map(faro_css::MediaList::parse);
-        self.sheets.construct(owner, css, media, &context(&base, quirks));
+        let media = media_of(&self.document, owner);
+        self.sheets.construct(owner, css, media, &base, quirks);
     }
 
     /// El número de la hoja que da un elemento, o 0 si no da ninguna.
     pub fn sheet_serial(&mut self, owner: NodeId) -> u32 {
-        self.note_changes();
+        self.look_for_sheets();
         if self.document.is_in_page(owner) || !self.document.is_connected(owner) {
             return self.sheets.serial(owner);
         }
@@ -772,7 +797,7 @@ impl Core {
 
     /// Los elementos que dan hojas a un documento o a una raíz de sombra, por orden.
     pub fn sheet_owners(&mut self, root: NodeId) -> Vec<NodeId> {
-        self.note_changes();
+        self.look_for_sheets();
         if self.document.is_in_page(root) || !self.document.is_connected(root) {
             return self.sheets.owners(root).collect();
         }
@@ -820,13 +845,12 @@ impl Core {
     /// Los elementos de dentro de un nodo que cumplen un selector, o solo el primero.
     pub fn select(&self, top: NodeId, list: &SelectorList, only_first: bool) -> Vec<NodeId> {
         let host = self.style_host();
-        let matcher = Matcher::new(self.is_quirky());
-        let scope = ElementRef::new(&self.document, &host, top);
+        let element = |node| ElementRef::new(&self.document, &host, node);
+        let around = self.host_around(top, list).and_then(element);
+        let finder = Finder::new(list, self.is_quirky(), element(top).as_ref(), around.as_ref());
         let mut out = Vec::new();
         for node in self.document.descendants(top) {
-            if let Some(element) = ElementRef::new(&self.document, &host, node)
-                && matcher.matches(list, &element, scope.as_ref())
-            {
+            if element(node).is_some_and(|element| finder.finds(&element)) {
                 out.push(node);
                 if only_first {
                     break;
@@ -837,16 +861,30 @@ impl Core {
     }
 
     /// Si un elemento cumple un selector.
-    pub fn matches(&self, node: NodeId, list: &SelectorList, scope: NodeId) -> bool {
+    pub fn matches(&self, node: NodeId, list: &SelectorList) -> bool {
         let host = self.style_host();
-        let scope = ElementRef::new(&self.document, &host, scope);
+        let around = self.host_around(node, list).and_then(|node| ElementRef::new(&self.document, &host, node));
+        let matcher = Matcher::new(self.is_quirky());
         ElementRef::new(&self.document, &host, node)
-            .is_some_and(|element| Matcher::new(self.is_quirky()).matches(list, &element, scope.as_ref()))
+            .is_some_and(|element| matcher.matches_from(list, &element, Some(&element), around.as_ref()))
     }
 
-    /// Con qué reglas se lee el CSS que escribe un guion.
-    pub fn style_context(&self) -> ParseContext {
-        crate::sheets::context(&self.url, self.is_quirky())
+    /// A quién señala `:host` en lo que se pregunta desde un nodo: al anfitrión de la sombra en la que está, o de la que es la raíz.
+    fn host_around(&self, node: NodeId, list: &SelectorList) -> Option<NodeId> {
+        if !list.has_host() {
+            return None;
+        }
+        self.document.host(node).or_else(|| self.document.host(self.document.containing_shadow_root(node)?))
+    }
+
+    /// El más cercano de los que contienen a un elemento, contándolo a él, que cumple un selector.
+    pub fn closest(&self, node: NodeId, list: &SelectorList) -> Option<NodeId> {
+        let host = self.style_host();
+        let element = |node| ElementRef::new(&self.document, &host, node);
+        let around = self.host_around(node, list).and_then(element);
+        let finder = Finder::new(list, self.is_quirky(), element(node).as_ref(), around.as_ref());
+        let fits = |node| element(node).is_some_and(|element| finder.finds(&element));
+        self.document.inclusive_ancestors(node).find(|node| fits(*node))
     }
 
     /// Lo que dice `getComputedStyle` de una propiedad.
@@ -886,6 +924,11 @@ impl Core {
             fields: Some(&self.fields),
             states: Some(&self.states),
         };
+        // Lo que un componente no enseña en ningún hueco no cuelga de nadie, y no tiene estilo.
+        let mut line = std::iter::successors(Some(node), |node| self.document.flat_parent(*node));
+        if self.styles.style(node).is_none() && line.all(|node| node != self.document.root()) {
+            return String::new();
+        }
         let style = self.styles.compute_for(&self.document, &host, node, pseudo);
         let value = style.map_or(String::new(), |style| style.resolved_value(name, used.as_ref()));
         let is_generated = matches!(pseudo, Some(PseudoElement::Before | PseudoElement::After));
@@ -1026,17 +1069,50 @@ impl Core {
         if id == view.tree.root() {
             return self.scroll_to(to);
         }
-        let (min, max) = view.tree[id].scroll_range();
+        let (min, max) = view.tree.scroll_range(id);
         let clamp = |v: f32, min: Lu, max: Lu| Lu::from_f32(v).max(min).min(max);
         let to = Point::new(clamp(to.x, min.x, max.x), clamp(to.y, min.y, max.y));
-        self.put(node, to)
+        self.put(node, on_pixel(to, self.scale))
+    }
+
+    /// Hay estilos sin poner al día, o reglas que aún no se han dado.
+    fn awaits_styles(&self) -> bool {
+        self.styles.is_dirty() || self.sheets.is_due()
     }
 
     fn update_styles(&mut self) {
+        self.give_sheets();
         self.pass_on_motion();
         if !self.styles.is_dirty() {
             return;
         }
+        let zooms = self.scrolled_zooms();
+        self.restyle_all();
+        self.keep_scrolls(zooms);
+    }
+
+    /// Lo que está desplazado y cuánto lo agranda `zoom`.
+    fn scrolled_zooms(&self) -> Vec<(NodeId, f32)> {
+        if self.scroll.is_empty() {
+            return Vec::new();
+        }
+        let zoom = |node| self.styles.style(node).map_or(1.0, |style| style.effective_zoom());
+        self.scroll.nodes().map(|node| (node, zoom(node))).collect()
+    }
+
+    /// Lo desplazado sigue en el mismo sitio de lo suyo aunque cambie `zoom`.
+    fn keep_scrolls(&mut self, zooms: Vec<(NodeId, f32)>) {
+        for (node, before) in zooms {
+            let now = self.styles.style(node).map_or(before, |style| style.effective_zoom());
+            if now != before {
+                let at = self.scroll.get(node).to_f32();
+                let grown = |side: f32| Lu::from_f32(side * now / before);
+                self.scroll.set(node, on_pixel(Point::new(grown(at.x), grown(at.y)), self.scale));
+            }
+        }
+    }
+
+    fn restyle_all(&mut self) {
         loop {
             let damage = self.restyle();
             self.stale = self.stale.max(self.weigh(&damage));
@@ -1071,7 +1147,8 @@ impl Core {
         let viewport = Size::new(Lu::from_f32(size.width), Lu::from_f32(size.height));
         let mut memory = std::mem::take(&mut self.text_memory);
         let contents = self.contents();
-        let tree = layout_again(&self.document, &self.styles, &contents, &self.fonts, viewport, &mut memory);
+        let mut tree = layout_again(&self.document, &self.styles, &contents, &self.fonts, viewport, &mut memory);
+        tree.set_scale(self.scale);
         self.text_memory = memory;
         self.view = Some(View::new(tree));
         self.repaint.clear();
@@ -1229,10 +1306,10 @@ impl Core {
     pub fn scroll_to(&mut self, to: Point) -> bool {
         self.update_layout();
         let Some(view) = &self.view else { return false };
-        let (min, max) = view.tree[view.tree.root()].scroll_range();
+        let (min, max) = view.tree.scroll_range(view.tree.root());
         let clamp = |v: f32, min: Lu, max: Lu| Lu::from_f32(v).max(min).min(max);
         let to = Point::new(clamp(to.x, min.x, max.x), clamp(to.y, min.y, max.y));
-        self.put(self.document.root(), to)
+        self.put(self.document.root(), on_pixel(to, self.scale))
     }
 
     /// Dónde está la ventana dentro de la página.

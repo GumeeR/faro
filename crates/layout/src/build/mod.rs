@@ -24,11 +24,12 @@ pub use controls::list_rows;
 
 use std::sync::Arc;
 
+use faro_base::hash::HashSet;
 use faro_base::{Lu, Size};
 use faro_css::ComputedStyle;
 use faro_css::values::{
-    BoxOrient, Content, ContentItem, ContentQuote, ContentVisibility, Direction, Display, DisplayInside,
-    DisplayInternal, DisplayOutside, Float, HorizontalSide, Image, ListStylePosition, ListStyleType, NoneOr, Overflow,
+    Content, ContentItem, ContentQuote, ContentVisibility, Direction, Display, DisplayInside, DisplayInternal,
+    DisplayOutside, Float, HorizontalSide, Image, ListStylePosition, ListStyleType, NoneOr, Overflow,
     WhiteSpaceCollapse,
 };
 use faro_dom::{Document, NodeId, NodeKind, names};
@@ -69,8 +70,8 @@ pub(crate) struct Builder<'a> {
     depth: usize,
     /// Un elemento sin caja propia ha cambiado algún contador.
     has_loose_counts: bool,
-    /// Hay algún elemento sin caja propia que deja las de lo que lleva dentro.
-    has_contents: bool,
+    /// Los elementos sin caja propia que dejan las de lo que llevan dentro.
+    contents: HashSet<NodeId>,
     /// Al rehacer una sola caja, su elemento.
     top: Option<NodeId>,
     /// La viñeta que ya tenía, que puede llevar un número que solo se sabe contando desde el principio.
@@ -162,7 +163,7 @@ pub(crate) fn build(
     }
     tree.is_numbered = builder.counters.was_read.get();
     tree.has_loose_counts = builder.has_loose_counts;
-    tree.has_contents = builder.has_contents;
+    tree.contents = builder.contents;
     tree
 }
 
@@ -216,7 +217,7 @@ pub(crate) fn rebuild(
     for child in proto.children {
         emit(&mut fresh, top, child);
     }
-    fresh.has_contents = builder.has_contents;
+    fresh.contents = builder.contents;
     Some(fresh)
 }
 
@@ -262,7 +263,7 @@ pub(crate) fn raise(
     for child in proto.children {
         emit(&mut fresh, top, child);
     }
-    fresh.has_contents = builder.has_contents;
+    fresh.contents = builder.contents;
     Some(Some(fresh))
 }
 
@@ -327,7 +328,7 @@ impl<'a> Builder<'a> {
             quotes: 0,
             depth: 0,
             has_loose_counts: false,
-            has_contents: false,
+            contents: HashSet::default(),
             top: None,
             marker: None,
         }
@@ -363,7 +364,7 @@ impl Builder<'_> {
         }
         if *style.display() == Display::Contents {
             self.has_loose_counts |= counts;
-            self.has_contents = true;
+            self.contents.insert(node);
             self.contents(node, &style, out);
         } else {
             let mut proto = self.element_box(node, &style);
@@ -830,10 +831,6 @@ fn kind_for(style: &ComputedStyle) -> (BoxKind, bool) {
         DisplayInside::Flow | DisplayInside::Ruby if inline => BoxKind::Inline,
         DisplayInside::Flow | DisplayInside::FlowRoot | DisplayInside::Ruby => BoxKind::Block,
         DisplayInside::Table => BoxKind::Table(Box::default()),
-        // `-webkit-line-clamp` solo funciona en una caja vertical de las antiguas, que entonces es un bloque corriente con líneas.
-        DisplayInside::WebkitBox if !style.line_clamp().is_keyword() && *style.box_orient() == BoxOrient::Vertical => {
-            BoxKind::Block
-        }
         DisplayInside::Flex | DisplayInside::WebkitBox => BoxKind::Flex,
         DisplayInside::Grid => BoxKind::Grid,
     };

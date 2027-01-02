@@ -35,6 +35,9 @@ pub(super) const WINDOW_EVENTS: [&str; 19] = [
     "storage",
 ];
 
+/// Los que se mandan a la ventana y dicen que son del documento (HTML §8.1.7.3, «legacy target override»).
+const DOCUMENT_EVENTS: [&str; 5] = ["beforeunload", "load", "pagehide", "pageshow", "unload"];
+
 /// Un sitio por el que pasa un suceso.
 #[derive(Clone)]
 struct Step {
@@ -168,7 +171,10 @@ fn dispatch_here(ctx: &mut Context, target: &Object, event: &Object) -> bool {
     let related = event_related(ctx, event);
     let steps = match receiver.kind.get() {
         Kind::Node(node) => world.read(|d| node_path(d, node, related, data.composed.get(), &kind)),
-        Kind::Window => vec![Step { kind: Kind::Window, object: None, target: None, related: None }],
+        Kind::Window => {
+            let is_of_document = data.is_trusted.get() && DOCUMENT_EVENTS.contains(&&*kind);
+            vec![Step { kind: Kind::Window, object: None, target: is_of_document.then(|| world.root()), related: None }]
+        }
         Kind::Other => {
             let up = |object: &Object| object.data::<Target>().and_then(|own| own.parent());
             let line = std::iter::successors(Some(target.clone()), up);
@@ -441,7 +447,7 @@ pub(super) fn load_handler(ctx: &Context, object: &Object, kind: &str) {
 }
 
 /// Apunta la función de un atributo `on…` que nadie había mirado todavía.
-fn load_attribute(world: &World, target: &Target, kind: &str) {
+pub(super) fn load_attribute(world: &World, target: &Target, kind: &str) {
     if target.handlers.borrow().contains_key(kind) {
         return;
     }

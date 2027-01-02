@@ -107,7 +107,7 @@ pub use declarations::{DeclarationBlock, supports_declaration};
 pub use properties::ComputedStyle;
 pub use resolved::UsedValues;
 pub use selectors::{
-    AncestorFilter, Change as DocumentChange, Effect, Element, ElementState, InvalidSelector, Matcher, Names,
+    AncestorFilter, Change as DocumentChange, Effect, Element, ElementState, Finder, InvalidSelector, Matcher, Names,
     Namespaces, Place, PseudoElement, SelectorList, Specificity, editing,
 };
 pub use stylesheet::{

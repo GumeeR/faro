@@ -1,0 +1,183 @@
+— los mismos muchas veces
+a,x,x z b true a null
+a,x z b true a null
+a,x,x z b true a null
+— según desde dónde
+:scope > .x  x,x z false undefined
+:scope html  true b
+#a :scope   false b
+:scope b b b false undefined
+.y > .x x,x z x,x z false 
+— los que no valen
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': The provided selector is empty.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': The provided selector is empty.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': The provided selector is empty.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': The provided selector is empty.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': The provided selector is empty.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': The provided selector is empty.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': The provided selector is empty.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': The provided selector is empty.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': The provided selector is empty.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': The provided selector is empty.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': ' ' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': ' ' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': ' ' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': ' ' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': ' ' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': ' ' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': ' ' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': ' ' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': ' ' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': ' ' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': 'a >' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': 'a >' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': 'a >' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': 'a >' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': 'a >' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': 'a >' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': 'a >' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': 'a >' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': 'a >' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': 'a >' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': '..x' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': '..x' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': '..x' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': '..x' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': '..x' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': '..x' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': '..x' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': '..x' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': '..x' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': '..x' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': '[' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': '[' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': '[' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': '[' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': '[' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': '[' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': '[' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': '[' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': '[' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': '[' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': ':nada' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': ':nada' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': ':nada' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': ':nada' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': ':nada' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': ':nada' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': ':nada' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': ':nada' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': ':nada' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': ':nada' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': 'a,' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': 'a,' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': 'a,' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': 'a,' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': 'a,' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': 'a,' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': 'a,' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': 'a,' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': 'a,' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': 'a,' is not a valid selector.
+querySelector "::before" null
+querySelector "::before" null
+querySelectorAll "::before" 0
+querySelectorAll "::before" 0
+matches "::before" false
+matches "::before" false
+closest "::before" null
+closest "::before" null
+webkitMatchesSelector "::before" false
+webkitMatchesSelector "::before" false
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': '1a' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': '1a' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': '1a' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': '1a' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': '1a' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': '1a' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': '1a' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': '1a' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': '1a' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': '1a' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': 'p::nada' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': 'p::nada' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': 'p::nada' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': 'p::nada' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': 'p::nada' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': 'p::nada' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': 'p::nada' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': 'p::nada' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': 'p::nada' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': 'p::nada' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': ':not(' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': ':not(' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': ':not(' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': ':not(' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': ':not(' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': ':not(' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': ':not(' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': ':not(' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': ':not(' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': ':not(' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': 'a|b' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': 'a|b' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': 'a|b' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': 'a|b' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': 'a|b' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': 'a|b' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': 'a|b' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': 'a|b' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': 'a|b' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': 'a|b' is not a valid selector.
+querySelector "x\ud800" null
+querySelector "x\ud800" null
+querySelectorAll "x\ud800" 0
+querySelectorAll "x\ud800" 0
+matches "x\ud800" false
+matches "x\ud800" false
+closest "x\ud800" null
+closest "x\ud800" null
+webkitMatchesSelector "x\ud800" false
+webkitMatchesSelector "x\ud800" false
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': '#1' is not a valid selector.
+querySelector SyntaxError 12 Failed to execute 'querySelector' on 'Element': '#1' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': '#1' is not a valid selector.
+querySelectorAll SyntaxError 12 Failed to execute 'querySelectorAll' on 'Element': '#1' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': '#1' is not a valid selector.
+matches SyntaxError 12 Failed to execute 'matches' on 'Element': '#1' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': '#1' is not a valid selector.
+closest SyntaxError 12 Failed to execute 'closest' on 'Element': '#1' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': '#1' is not a valid selector.
+webkitMatchesSelector SyntaxError 12 Failed to execute 'webkitMatchesSelector' on 'Element': '#1' is not a valid selector.
+Failed to execute 'querySelector' on 'Document': '..' is not a valid selector.
+Failed to execute 'querySelector' on 'Document': 1 argument required, but only 0 present.
+Failed to execute 'querySelectorAll' on 'Document': '..' is not a valid selector.
+Failed to execute 'querySelectorAll' on 'Document': 1 argument required, but only 0 present.
+Failed to execute 'querySelector' on 'DocumentFragment': '..' is not a valid selector.
+Failed to execute 'querySelector' on 'DocumentFragment': 1 argument required, but only 0 present.
+Failed to execute 'querySelectorAll' on 'DocumentFragment': '..' is not a valid selector.
+Failed to execute 'querySelectorAll' on 'DocumentFragment': 1 argument required, but only 0 present.
+— lo que no es un texto
+b true b 2 null null
+mío
+TypeError
+— mayúsculas
+P x,x z
+LINEARGRADIENT g
+linearGradient g
+lineargradient g
+.X 
+#A 
+[TITLE] x z
+[title=hola] 
+[title=hola i] x z
+[DATA-N="1"] b
+p.x.z x z
+p[title].z x z
+* html,head,meta,script,body,a,x,b,x z,[object SVGAnimatedString],g,script
+svg * g
+— muchos distintos
+2800
+3 3
+— los de una sombra
+b  

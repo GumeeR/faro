@@ -119,7 +119,7 @@ impl Core {
                     (port.y + hidden.top.to_f32(), port.bottom() - hidden.bottom.to_f32()),
                 );
                 let now = tree.scroll_offset(scroller, &core.scroll).to_f32();
-                let (min, max) = tree[scroller].scroll_range();
+                let (min, max) = tree.scroll_range(scroller);
                 let (min, max) = (min.to_f32(), max.to_f32());
                 let to = Point::new((now.x + x).clamp(min.x, max.x), (now.y + y).clamp(min.y, max.y));
                 rect = Rect::new(rect.x + now.x - to.x, rect.y + now.y - to.y, rect.width, rect.height);

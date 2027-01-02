@@ -1,0 +1,40 @@
+<!DOCTYPE html><meta charset=utf-8>
+<!-- Quién tiene el foco mientras pasa de uno a otro, qué ve cada aviso, y qué pasa si alguien se mete por medio. -->
+<script src="../registro.js"></script>
+<style>.menu ul { display: none } .menu:focus-within ul { display: block }</style>
+<body><p id=p>hola mundo</p><div id=caja><input id=a value=uno><span><input id=b value=dos></span></div><input id=c value=tres><div id=z></div>
+<script>
+const q = (n) => (n === null ? 'null' : n === document ? 'doc' : n.nodeType === 3 ? '#' + n.data : n.nodeName + (n.id ? '.' + n.id : '')), pausa = (ms = 40) => new Promise((ok) => setTimeout(ok, ms));
+const dentro = () => ['caja', 'a', 'b', 'c'].filter((id) => document.getElementById(id)?.matches(':focus-within')).join('+'), foco = () => [...document.querySelectorAll(':focus')].map(q).join('+');
+const TODOS = ['change', 'blur', 'focusout', 'focus', 'focusin'];
+// A Chromium se le queda puesto `:focus-within` en la caja si desactivan a quien iba a recibir el foco: ahí no se mira.
+const sigue = async (nombre, hacer, oir = {}) => {
+  const apunta = (e) => log(' ', e.type, q(e.target), '→', q(e.relatedTarget ?? null), '| activo', q(document.activeElement), '| :focus', foco(), '| dentro', e.type === 'change' ? '·' : dentro(), '| elegido', getSelection().type, q(getSelection().anchorNode));
+  const todo = (e) => { apunta(e); oir[e.type + ' ' + e.target.id]?.(e); };
+  log(nombre); for (const n of TODOS) document.addEventListener(n, todo, true);
+  hacer(); log('  al acabar', q(document.activeElement), foco(), nombre.startsWith('desactivan') ? '·' : dentro()); await pausa();
+  for (const n of TODOS) document.removeEventListener(n, todo, true);
+  document.activeElement.blur(); getSelection().removeAllRanges(); await pausa();
+};
+prueba('de uno a otro', async () => {
+  await sigue('a', () => a.focus()); await sigue('de a a b', () => { a.focus(); b.focus(); }); await sigue('de a a c', () => { a.focus(); c.focus(); }); await sigue('a y fuera', () => { a.focus(); a.blur(); });
+  await sigue('cambiado', () => { a.focus(); document.execCommand('insertText', false, 'x'); c.focus(); });
+});
+prueba('alguien se mete por medio', async () => {
+  await sigue('al soltarlo se lo da a otro', () => { a.focus(); b.focus(); }, { 'blur a': () => c.focus() }); await sigue('lo mismo en focusout', () => { a.focus(); b.focus(); }, { 'focusout a': () => c.focus() });
+  await sigue('al recibirlo se lo da a otro', () => a.focus(), { 'focus a': () => c.focus() }); await sigue('al recibirlo lo suelta', () => a.focus(), { 'focus a': () => a.blur() });
+  await sigue('desactivan al siguiente', () => { a.focus(); b.focus(); }, { 'blur a': () => { b.disabled = true; } }); b.disabled = false;
+  await sigue('quitan al siguiente', () => { a.focus(); b.focus(); }, { 'blur a': () => b.remove() }); caja.lastElementChild.append(b);
+  await sigue('vuelve al mismo', () => { a.focus(); b.focus(); }, { 'blur a': () => a.focus() });
+});
+prueba('un menú que se abre al tener el foco dentro', async () => {
+  z.innerHTML = '<div class=menu><button id=boton>menú</button><ul><li><a id=uno href=#>uno</a><li><a id=dos href=#>dos</a></ul></div>'; const ve = () => getComputedStyle(z.querySelector('ul')).display;
+  const mira = () => log('  se ve', ve()); z.addEventListener('focusout', mira); boton.focus(); log(q(document.activeElement), ve()); uno.focus(); log(q(document.activeElement), ve()); dos.focus(); log(q(document.activeElement), ve()); a.focus(); log(q(document.activeElement), ve()); uno.focus(); log(q(document.activeElement), ve()); z.removeEventListener('focusout', mira);
+});
+prueba('un componente cerrado', async () => {
+  const casa = document.createElement('div'); casa.id = 'casa'; z.replaceChildren(casa); const s = casa.attachShadow({ mode: 'closed' }); s.innerHTML = '<input value="en cerrada"><input value=dos><div contenteditable>editable</div>'; const [x, y, e] = s.children;
+  const est = (n) => log(n, getSelection().type, q(getSelection().anchorNode), getSelection().anchorOffset, JSON.stringify(String(getSelection())), q(document.activeElement), casa.matches(':focus'), casa.matches(':focus-within'));
+  x.addEventListener('focus', () => est('  focus x')); x.addEventListener('blur', () => est('  blur x')); y.addEventListener('blur', () => est('  blur y')); getSelection().selectAllChildren(p);
+  x.focus(); est('x'); x.select(); est('x entero'); y.focus(); est('y'); e.focus(); est('editor'); log(q(s.getSelection().anchorNode)); c.focus(); est('fuera');
+});
+</script>

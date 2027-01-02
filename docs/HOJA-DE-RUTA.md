@@ -4,7 +4,7 @@ Lo que falta, ordenado por lo que más se notaría al usarlo. No hay fechas.
 
 | # | Qué | Para qué | Dificultad |
 |---|---|---|---|
-| 1 | Abrir antes las webs | Pide sus programas de uno en uno y no empieza a leerlas hasta tenerlas enteras. Las que llevan muchos tardan varios segundos más que en Chrome | Media |
+| 1 | Abrir antes las webs | Pide sus programas de uno en uno, no empieza a leerlas hasta tenerlas enteras y descarga también las imágenes que quedan lejos (`loading="lazy"`). Las que llevan muchos programas tardan varios segundos más que en Chrome | Media |
 | 2 | Que un directo no dependa de la página | Ya se ven seguidos, pero sus datos pasan por ella: si se ocupa tres segundos, el vídeo puede pararse un instante | Media |
 | 3 | Un proceso por web, encerrado por el sistema | Que una web maliciosa no pueda tocar las demás | Muy alta |
 | 4 | Menos memoria por web despierta | Con doce webs abiertas ocupa un 30 % más que un Brave. Cada objeto de JavaScript pesa varias veces más que en Chrome | Alta |

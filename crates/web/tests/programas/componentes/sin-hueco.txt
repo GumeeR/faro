@@ -1,0 +1,13 @@
+sin hueco: ["","","","","",""]
+dentro de él: ["","","","","",""]
+en su hueco: ["rgb(1, 2, 3)","inline","auto","0px","auto","1"]
+de reserva, tapado: ["","","","","",""]
+de reserva, a la vista: ["rgb(0, 0, 255)","inline","auto","0px","auto",""]
+en algo escondido: ["rgb(0, 0, 0)","inline","auto","0px","auto",""]
+escondido fuera: ["rgb(1, 2, 3)","inline","auto","0px","auto","1"]
+se ha ido de su hueco: ["","","","","",""]
+y lo de reserva se ve: ["rgb(0, 0, 0)","inline","auto","0px","auto",""]
+ha encontrado uno: ["rgb(1, 2, 3)","inline","auto","0px","auto","1"]
+dentro de él: ["rgb(1, 2, 3)","inline","auto","0px","auto","1"]
+y lo tapa: ["","","","","",""]
+"" true

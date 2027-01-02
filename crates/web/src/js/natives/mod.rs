@@ -17,7 +17,8 @@ use std::rc::Rc;
 use std::sync::LazyLock;
 use std::time::Duration;
 
-use faro_base::{Image, Point, Rect, Size};
+use faro_base::{Image, Lu, Point, Rect, Size};
+use faro_css::values::Visibility;
 use faro_css::{ElementState, MediaList, PseudoElement, Rule, RuleId, supports_condition, supports_declaration};
 use faro_dom::{Doctype, DocumentKind, Name, Namespace, NodeId, NodeKind, QualName, names};
 use faro_html::encoding::Encoding;
@@ -415,6 +416,10 @@ fn handler_of(ctx: &mut Context, object: &Object, kind: &str) -> Value {
 fn set_handler_of(ctx: &mut Context, object: &Object, kind: &str, value: &Value) {
     let new = value.as_object().map_or(Handler::None, |f| Handler::Function(f.clone()));
     let object = behind(object);
+    if matches!(new, Handler::None) {
+        // Si hay un atributo que nadie ha mirado, también se quita.
+        event::load_handler(ctx, &object, kind);
+    }
     if let Some(target) = object.data::<Target>() {
         target.set_handler(kind, new, is_passive_by_default(&world(ctx), target.kind.get(), kind));
         wheel::note(ctx, &object, kind);
@@ -498,8 +503,9 @@ const LAYOUT: &[(&str, NativeFn)] = &[
     }),
     ("sizes", |ctx, _, args| {
         // Lo que mide, aunque lo giren o lo estiren: la caja de contenido, la de borde y si sus líneas van de arriba abajo. Con `true`, sin recolocar nada.
+        // Sin contar `zoom`.
         let node = node(ctx, args, 0);
-        let s = world(ctx).core.borrow_mut().sizes(node, args.arg(1).to_boolean());
+        let s = world(ctx).core.borrow_mut().natural_sizes(node, args.arg(1).to_boolean());
         let all = [s.content.x, s.content.y, s.content.width, s.content.height, s.border.width, s.border.height];
         let list = all.into_iter().map(|n| f64::from(n).into()).chain([s.is_vertical.into()]).collect();
         Ok(ctx.new_array(list).into())
@@ -574,6 +580,30 @@ const LAYOUT: &[(&str, NativeFn)] = &[
         let r = r.unwrap_or_default();
         Ok(numbers(ctx, [r.x, r.y, r.width, r.height].map(f64::from)))
     }),
+    ("offsetOnScreen", |ctx, _, args| {
+        // Dónde está según `offset`, con lo que agranda `zoom`.
+        let node = node(ctx, args, 0);
+        let r = world(ctx).core.borrow_mut().with_view(|c, v| v.tree.zoomed_offset_rect(&c.document, node, &c.scroll));
+        let r = r.unwrap_or_default();
+        Ok(numbers(ctx, [r.x, r.y].map(|side| f64::from(Lu::from_f32(side).round()))))
+    }),
+    ("zoomOf", |ctx, _, args| {
+        let node = node(ctx, args, 0);
+        Ok(f64::from(world(ctx).core.borrow_mut().css_zoom(node)).into())
+    }),
+    ("eventOrigins", |ctx, _, args| {
+        // Desde dónde cuentan `offsetX` y `offsetY`, y desde dónde `layerX` y `layerY`, en la ventana.
+        let node = node(ctx, args, 0);
+        let world = world(ctx);
+        let mut core = world.core.borrow_mut();
+        let own = core.bounding_rect(node).origin();
+        let found = core.with_view(|c, v| v.tree.event_origins(&c.document, node, own, &c.scroll));
+        let (inner, layer) = found.unwrap_or_default();
+        let scrolled = core.scroll_position();
+        let layer = layer.unwrap_or(Point::new(-scrolled.x, -scrolled.y));
+        drop(core);
+        Ok(numbers(ctx, [inner.x, inner.y, layer.x, layer.y].map(f64::from)))
+    }),
     ("offsetParent", |ctx, _, args| {
         let node = node(ctx, args, 0);
         let world = world(ctx);
@@ -595,14 +625,18 @@ const LAYOUT: &[(&str, NativeFn)] = &[
     ("scrollOf", |ctx, _, args| {
         let node = node(ctx, args, 0);
         let world = world(ctx);
-        let at = world.core.borrow_mut().scroll_offset(node);
-        Ok(numbers(ctx, [f64::from(at.x), f64::from(at.y)]))
+        let mut core = world.core.borrow_mut();
+        let (at, zoom) = (core.scroll_offset(node), core.css_zoom(node));
+        drop(core);
+        Ok(numbers(ctx, [at.x, at.y].map(|side| f64::from(side / zoom))))
     }),
     ("scrollTo", |ctx, _, args| {
         let node = node(ctx, args, 0);
         let to = Point::new(number(ctx, args, 1)? as f32, number(ctx, args, 2)? as f32);
+        let world = world(ctx);
+        let zoom = world.core.borrow_mut().css_zoom(node);
         // Con el cuarto argumento, poco a poco.
-        Ok(scroll(&world(ctx), node, to, args.arg(3).to_boolean()).into())
+        Ok(scroll(&world, node, Point::new(to.x * zoom, to.y * zoom), args.arg(3).to_boolean()).into())
     }),
     ("reveal", |ctx, _, args| {
         // (elemento, dónde a lo ancho, dónde a lo alto, poco a poco o lo que diga cada caja, solo la caja más cercana)
@@ -687,16 +721,15 @@ const LAYOUT: &[(&str, NativeFn)] = &[
             let stops = core.stops_from(element, is_locked);
             core.push(&stops, by, is_smooth.then_some(Urge::Key))
         };
-        let moved = match pushed {
-            Push::Moved(moved) => moved,
+        let (node, is_moved) = match pushed {
+            Push::Moved(node, is_moved) => (node, is_moved),
             Push::Led => return Ok(true.into()),
             Push::Held | Push::Nothing => return Ok(false.into()),
         };
         // Hasta que suelte la tecla.
         world.grip(Hand::Key, None);
-        // Si va poco a poco, se apunta con cada paso.
-        if !is_smooth {
-            world.carried(moved);
+        if is_moved {
+            world.carried(node);
         }
         Ok(true.into())
     }),
@@ -704,6 +737,14 @@ const LAYOUT: &[(&str, NativeFn)] = &[
         let node = node(ctx, args, 0);
         let is_rendered = world(ctx).core.borrow_mut().with_view(|_, v| v.tree.box_of(node).is_some());
         Ok(is_rendered.unwrap_or(false).into())
+    }),
+    ("isShown", |ctx, _, args| {
+        // Además de tener caja, no la esconde `visibility`.
+        let node = node(ctx, args, 0);
+        let is_shown = world(ctx).core.borrow_mut().with_view(|_, v| {
+            v.tree.box_of(node).is_some_and(|id| *v.tree[id].style.visibility() == Visibility::Visible)
+        });
+        Ok(is_shown.unwrap_or(false).into())
     }),
 ];
 
@@ -742,17 +783,20 @@ fn fetch_policy([mode, credentials, redirect, cache]: [&str; 4]) -> Policy {
     }
 }
 
+/// Las que preguntan por algo de un documento, y las que dan lo mismo en todos.
+const AT_HOME: [&[(&str, NativeFn)]; 21] = [
+    TIME, EVENTS, LAYOUT, INPUT, STYLES, NETWORK, DOCUMENT, FORMS, PICKERS, ANIMATION, FRAMES, PORTS, LIVE, MEDIA,
+    WORKERS, CODEC, CRYPTO, DATABASE, FONTS, FULLSCREEN, SIGHTS,
+];
+const ANYWHERE: [&[(&str, NativeFn)]; 4] = [SECRETS, LISTINGS, MEMBERS, crate::js::canvas::CHECKS];
+
 pub(super) fn install(ctx: &mut Context) -> JsResult<()> {
     // La ventana es el propio objeto global.
     let (global, realm) = (ctx.global(), ctx.realm());
     global.set_data(Target::new(Kind::Window));
     global.set_home(&realm);
     let faro = ctx.new_object();
-    let all = [
-        TIME, EVENTS, LAYOUT, INPUT, STYLES, NETWORK, DOCUMENT, FORMS, PICKERS, ANIMATION, FRAMES, PORTS, LIVE, MEDIA,
-        WORKERS, CODEC, CRYPTO, DATABASE, FONTS, FULLSCREEN, SIGHTS,
-    ];
-    for (name, function) in all.into_iter().flatten() {
+    for (name, function) in AT_HOME.into_iter().flatten() {
         let call = *function;
         // Si se pregunta por un nodo de otro documento del mismo origen, contesta su documento.
         let function = ctx.new_closure(name, 0, move |ctx, this, args| match args.first() {
@@ -776,7 +820,7 @@ pub(super) fn install(ctx: &mut Context) -> JsResult<()> {
     });
     faro.set(ctx, "hook", hook)?;
     faro.set(ctx, "register", register)?;
-    for (name, function) in SECRETS.iter().chain(LISTINGS).chain(MEMBERS).chain(crate::js::canvas::CHECKS) {
+    for (name, function) in ANYWHERE.into_iter().flatten() {
         let function = ctx.new_function(name, 0, *function);
         faro.set(ctx, *name, function)?;
     }
@@ -809,4 +853,30 @@ pub(super) fn install(ctx: &mut Context) -> JsResult<()> {
         prepare_window(ctx);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use faro_base::hash::HashMap;
+
+    use super::*;
+
+    /// Una función de `faro` que se llame como otra la sustituye sin avisar, y lo que usaba la primera falla en otra parte.
+    #[test]
+    fn ningun_nombre_tapa_a_otro() {
+        // Estas envuelven a propósito la que había.
+        const WRAPPERS: [&str; 3] = ["blobUrl", "forgetBlob", "setCookie"];
+        let native = AT_HOME.into_iter().chain(ANYWHERE).flatten().map(|(name, _)| (*name, "Rust"));
+        let written = PRELUDE.iter().flat_map(|(file, source)| {
+            let names = source.lines().filter_map(|line| Some(line.strip_prefix("faro.")?.split_once(" = ")?.0));
+            names.filter(|name| name.chars().all(char::is_alphanumeric)).map(|name| (name, *file))
+        });
+        let mut known: HashMap<&str, &str> = HashMap::default();
+        for (name, place) in native.chain(written) {
+            if let Some(before) = known.insert(name, place) {
+                assert!(WRAPPERS.contains(&name), "`faro.{name}` está en {before} y también en {place}");
+            }
+        }
+        assert!(known.len() > 400, "{} nombres", known.len());
+    }
 }

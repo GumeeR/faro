@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<body><p id=fuera>fuera <b>negrita</b></p><div id=h></div><p id=tras>tras</p><div id=k></div>
+<script>
+const q = (n) => (n === null ? 'null' : n.nodeType === 3 ? '#' + n.data : n.nodeName + (n.id ? '.' + n.id : '')), di = (n, ...v) => log(n, ...v);
+prueba('lo elegido, visto desde cada sombra', () => {
+  const s = h.attachShadow({ mode: 'open' }); s.innerHTML = '<p id=uno>dentro uno</p><div id=an></div><p id=dos>dentro dos</p>'; const s2 = s.querySelector('#an').attachShadow({ mode: 'open' }); s2.innerHTML = '<i id=hondo>muy dentro</i>'; const cerrada = k.attachShadow({ mode: 'closed' }); cerrada.innerHTML = '<u id=ce>cerrado</u>';
+  const ver = (n) => { for (const [de, sel] of [['doc', document.getSelection()], ['s', s.getSelection?.()], ['s2', s2.getSelection?.()], ['cer', cerrada.getSelection?.()]]) { if (!sel) { di(n + ' ' + de, 'no hay'); continue; } di(n + ' ' + de, q(sel.anchorNode), sel.anchorOffset, q(sel.focusNode), sel.focusOffset, sel.isCollapsed, sel.rangeCount, sel.type, JSON.stringify(sel.toString()), sel === document.getSelection()); } };
+  ver('nada');
+  const g = getSelection(), t = (e) => e.firstChild;
+  g.setBaseAndExtent(t(fuera), 1, t(fuera), 4); ver('fuera');
+  g.setBaseAndExtent(t(s.querySelector('#uno')), 1, t(s.querySelector('#uno')), 5); ver('uno');
+  g.setBaseAndExtent(t(s2.querySelector('#hondo')), 1, t(s2.querySelector('#hondo')), 5); ver('hondo');
+  try { s.getSelection().setBaseAndExtent(t(s.querySelector('#dos')), 1, t(s.querySelector('#dos')), 5); ver('desde s'); } catch (e) { di('desde s', e.name); }
+  g.setBaseAndExtent(t(cerrada.querySelector('#ce')), 1, t(cerrada.querySelector('#ce')), 5); ver('cerrada');
+  g.collapse(t(s.querySelector('#uno')), 3); ver('caret');
+  g.selectAllChildren(document.body); ver('todo');
+  g.removeAllRanges(); ver('vacia');
+  const r = document.createRange(); r.setStart(t(s.querySelector('#uno')), 0); r.setEnd(t(s.querySelector('#uno')), 6); g.addRange(r); ver('rango'); di('mismo', g.rangeCount && g.getRangeAt(0) === r, g.containsNode(h, true), g.containsNode(s.querySelector('#uno'), true));
+  di('iguales', s.getSelection?.() === s.getSelection?.(), s.getSelection?.() === g); di('compuestos', typeof g.getComposedRanges, g.direction); try { const c = g.getComposedRanges({ shadowRoots: [s] })[0]; di('compuesto', q(c.startContainer), c.startOffset, q(c.endContainer), c.endOffset); const d = g.getComposedRanges()[0]; di('compuesto 2', q(d.startContainer), d.startOffset, q(d.endContainer), d.endOffset); } catch (e) { di('compuesto', e.name); }
+});
+</script>

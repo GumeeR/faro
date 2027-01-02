@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Medidas con más cifras de las que se escriben</title>
+<script src="../registro.js"></script>
+<style>
+body { margin: 0 }
+#r { position: relative }
+</style>
+<div id="r"></div>
+<script>
+// Al leer un estilo los números salen con seis cifras, pero lo que se ha puesto desde un guion vale con todas.
+const raiz = document.getElementById('r'), NUMEROS = [139.484375, 395.78125, 1234.5678, 12345.67, 123456.75, 1234567, 7654321.5, 33.333333];
+const caja = (css = 'position: absolute; height: 5px') => { const e = document.createElement('div'); e.style.cssText = css; raiz.append(e); return e; };
+const ancho = (pon) => log(NUMEROS.map((n) => { const e = caja(); const f = pon(e, n) ?? e; const w = f.getBoundingClientRect().width; e.remove(); f.remove(); return w; }).join(' '));
+const PONER = {
+  'style.width': (e, n) => { e.style.width = n + 'px'; },
+  'setProperty': (e, n) => { e.style.setProperty('width', n + 'px'); },
+  'cssText': (e, n) => { e.style.cssText = `position: absolute; width: ${n}px`; },
+  'setAttribute': (e, n) => { e.setAttribute('style', `position: absolute; width: ${n}px`); },
+  'otra propiedad detrás': (e, n) => { e.style.width = n + 'px'; e.style.height = '6px'; },
+  'otra propiedad después de leerlo': (e, n) => { e.style.width = n + 'px'; e.getAttribute('style'); e.style.height = '6px'; },
+  'copiar lo que se lee': (e, n) => { e.style.width = n + 'px'; e.style.width = e.style.width; },
+  'volver a poner el atributo que se lee': (e, n) => { e.style.width = n + 'px'; e.setAttribute('style', e.getAttribute('style')); },
+  'quitar otra': (e, n) => { e.style.width = n + 'px'; e.style.removeProperty('height'); },
+  'una variable': (e, n) => { e.style.setProperty('--w', n + 'px'); e.style.width = 'var(--w)'; },
+  'calc()': (e, n) => { e.style.width = `calc(${n}px + 1px - 1px)`; },
+  'una copia': (e, n) => { e.style.width = n + 'px'; const c = e.cloneNode(); raiz.append(c); return c; },
+  'una copia de lo de fuera': (e, n) => { e.style.width = n + 'px'; const f = document.createElement('div'); raiz.append(f); f.append(e); const c = f.cloneNode(true).firstChild; raiz.append(c); f.replaceWith(e); return c; },
+  'otra copia, cambiada': (e, n) => { const c = e.cloneNode(); e.style.width = '1px'; c.style.width = n + 'px'; raiz.append(c); return c; },
+  'suelto y vuelto a poner': (e, n) => { e.remove(); e.style.width = n + 'px'; raiz.append(e); },
+  'traído de otro documento': (e, n) => { const d = document.implementation.createHTMLDocument(''), f = d.createElement('div'); f.style.cssText = 'position: absolute'; f.style.width = n + 'px'; raiz.append(f); return f; },
+  'importado de otro documento': (e, n) => { const d = document.implementation.createHTMLDocument(''), f = d.createElement('div'); f.style.cssText = 'position: absolute'; f.style.width = n + 'px'; const g = document.importNode(f); raiz.append(g); return g; },
+};
+for (const [nombre, pon] of Object.entries(PONER)) prueba(nombre, () => ancho(pon));
+prueba('dónde cae', () => {
+  const y = (pon) => NUMEROS.map((n) => { const e = caja('position: absolute; width: 5px; height: 5px'); pon(e, n); const v = e.getBoundingClientRect().top; e.remove(); return v; }).join(' ');
+  log('top', y((e, n) => { e.style.top = n + 'px'; })); log('transform', y((e, n) => { e.style.transform = `translate3d(0, ${n}px, 0)`; }));
+});
+prueba('lo que se lee', () => {
+  const lee = (que) => NUMEROS.map((n) => { const e = caja(); e.style.width = n + 'px'; const v = que(e); e.remove(); return v; }).join(' ');
+  log(lee((e) => e.style.width)); log(lee((e) => e.style.cssText)); log(lee((e) => e.getAttribute('style'))); log(lee((e) => e.outerHTML)); log(lee((e) => getComputedStyle(e).width)); log(lee((e) => String(e.matches('[style*="139.484px"]'))));
+});
+prueba('el atributo manda', () => {
+  const e = caja(); e.style.width = '139.484375px'; log(e.getBoundingClientRect().width);
+  e.setAttribute('style', 'width: 20px'); log(e.style.width, e.getBoundingClientRect().width); e.style.height = '3px'; log(e.getAttribute('style'));
+  e.removeAttribute('style'); log(e.style.length, e.style.cssText, e.style.width, e.getAttribute('style')); e.style.width = '7.0000001px'; log(e.getAttribute('style'), e.getBoundingClientRect().width);
+  e.getAttributeNode('style').value = 'width: 9px'; log(e.style.width, e.getBoundingClientRect().width); e.style.width = '12.345678px'; e.attributes.removeNamedItem('style'); log(e.style.width, e.hasAttribute('style')); e.remove();
+});
+</script>

@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<style>body { margin: 0 } .c { overflow: auto; width: 101.3px } .c > div { width: 1px }</style><body>
+<script>
+// Las páginas que cargan más al acabarse una lista miran si `scrollTop + clientHeight >= scrollHeight`: en el final tiene que cumplirse siempre, aunque lo que
+// hay mida medios píxeles.
+prueba('se llega al final', () => {
+  const R = []; let malas = 0, n = 0;
+  const mide = (alto, caja, arriba, ancho = 1, borde = 0) => { const a = document.createElement('div'), c = document.createElement('div'), d = document.createElement('div'); a.style.height = arriba + 'px'; c.className = 'c'; c.style.height = caja + 'px'; c.style.border = borde + 'px solid'; d.style.height = alto + 'px'; d.style.width = ancho + 'px'; c.append(d); document.body.append(a, c); c.scrollTop = c.scrollLeft = 1e6; const t = [c.scrollTop, c.scrollHeight, c.clientHeight, c.scrollLeft, c.scrollWidth, c.clientWidth]; n++; const fin = c.scrollTop + c.clientHeight >= c.scrollHeight; if (!fin) malas++; a.remove(); c.remove(); return t.map((v) => Math.round(v * 1000) / 1000).join(' ') + ' ' + fin; };
+  for (const alto of [233, 233.2, 233.5, 233.7]) for (const caja of [100, 100.3, 100.5, 100.8]) for (const arriba of [0, 0.4, 0.5]) R.push([alto, caja, arriba].join('-') + ': ' + mide(alto, caja, arriba));
+  for (const borde of [1, 1.5]) for (const ancho of [300, 300.4, 300.6]) R.push(['ancho', ancho, borde].join('-') + ': ' + mide(233.5, 100.5, 0.3, ancho, borde));
+  document.body.insertAdjacentHTML('beforeend', '<div style="height:3000.6px"></div>'); scrollTo(0, 1e6); R.push('ventana: ' + [scrollY, innerHeight, document.documentElement.scrollHeight, scrollY + innerHeight >= document.documentElement.scrollHeight].join(' ')); R.push('no llegan: ' + malas + ' de ' + n);
+  R.forEach((l) => log(l));
+});
+</script>

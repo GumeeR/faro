@@ -16,6 +16,8 @@ pub enum Purpose {
     Style,
     /// Una imagen.
     Image,
+    /// Un archivo del que se copian dibujos con `<use>`.
+    Sprite,
     /// Una fuente de `@font-face`.
     Font,
     /// Un guion.

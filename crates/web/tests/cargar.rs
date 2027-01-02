@@ -73,3 +73,29 @@ fn la_pagina_que_dice_que_se_va_sola() {
         );
     });
 }
+
+/// El `load` de la ventana va detrás del de lo último que llega, y de lo que se pida al oírlo.
+#[test]
+fn la_ventana_avisa_la_ultima() {
+    spacious(|| {
+        let more = "const i = new Image(); i.onload = () => said.push(2); i.src = `otra.png`";
+        for (last, expected) in [
+            ("<img src=a.png onload='said.push(1)'>".to_owned(), "1,ventana"),
+            ("<img src=nada.png onerror='said.push(1)'>".to_owned(), "1,ventana"),
+            ("<link rel=stylesheet href=h.css onload='said.push(1)'>".to_owned(), "1,ventana"),
+            (format!("<img src=a.png onload='said.push(1); {more}'>"), "1,2,ventana"),
+        ] {
+            let web = Rc::new(Web::default());
+            for name in ["a", "otra"] {
+                web.put_bytes(&format!("https://a.test/dir/{name}.png"), include_bytes!("capturas/blob.png").to_vec());
+            }
+            web.put("https://a.test/dir/h.css", "", "p { color: red }");
+            web.is_slow.set(true);
+            let html = format!("<script>said = []; onload = () => said.push('ventana')</script>{last}");
+            let mut page = open(&web, &html);
+            web.catch_up();
+            run(&mut page, 50);
+            check(&mut page, &[("said.join()", expected)]);
+        }
+    });
+}

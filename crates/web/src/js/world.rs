@@ -7,12 +7,12 @@ use std::rc::{Rc, Weak};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use faro_css::ElementState;
+use faro_css::{ElementState, SelectorList};
 use faro_dom::{Document, NodeId, NodeKind, names};
 use faro_html::Parser;
 use faro_js::{
-    ConsoleLevel, Context, ErrorLocation, Host, JsResult, ModuleRequest, Object, Reservation, Script, Trace, Tracer,
-    Value, WeakObject,
+    ConsoleLevel, Context, ErrorLocation, Host, JsResult, JsString, ModuleRequest, Object, Reservation, Script, Trace,
+    Tracer, Value, WeakObject,
 };
 
 use faro_url::Url;
@@ -23,6 +23,7 @@ use super::natives::OwnDesk;
 use super::script::Loader;
 use super::scrolls::{Hand, Scrolls};
 use super::target::{Kind, Target};
+use super::words::Words;
 use crate::core::Core;
 use crate::embedder::Embedder;
 use crate::frames::{Place, Pulse, Shift};
@@ -166,6 +167,9 @@ pub(crate) struct World {
     pub(super) shown_names: RefCell<HashSet<Box<str>>>,
     /// Las listas de los elementos que comparten nombre, desde la ventana y desde el documento.
     pub(super) named_lists: RefCell<HashMap<String, WeakObject>>,
+    pub(super) words: Words,
+    /// Los últimos selectores que ha usado la página, ya leídos.
+    pub(super) selectors: RefCell<HashMap<JsString, SelectorList>>,
     /// Las listas de nodos que no cambian.
     pub(super) lists: RefCell<Lists>,
     /// Cómo están repartidos los nodos sueltos, durante una recolección a fondo.
@@ -190,8 +194,6 @@ pub(crate) struct World {
     pub focused: Cell<Option<NodeId>>,
     /// El que ha abierto algo por encima de la página y espera a que la persona elija. Un campo de archivos no suele estar en el documento.
     pub asking: Cell<Option<NodeId>>,
-    pub hovered: Cell<Option<NodeId>>,
-    pub active: Cell<Option<NodeId>>,
     pub(super) is_observing: Cell<bool>,
     /// La página ha definido algún elemento.
     pub(super) has_customs: Cell<bool>,
@@ -226,6 +228,8 @@ pub(crate) struct World {
     pub(super) seen_moves: Cell<Option<u64>>,
     /// Y qué recolocación. Ninguna si acaban de empezar a mirar algo.
     pub(super) seen_layouts: Cell<Option<u64>>,
+    /// Cómo estaba la página la última vez que se miró si lo que tiene el foco aún puede tenerlo.
+    seen_focus: Cell<(u64, u64)>,
     /// Los temporizadores anulados mientras se llama a los que tocan.
     pub(super) cleared: RefCell<HashSet<u32>>,
     /// Lo que se desplaza, para contarlo en el próximo fotograma.
@@ -300,6 +304,8 @@ impl World {
             apart: RefCell::default(),
             shown_names: RefCell::default(),
             named_lists: RefCell::default(),
+            words: Words::default(),
+            selectors: RefCell::default(),
             lists: RefCell::default(),
             grove: RefCell::default(),
             hoard: Cell::default(),
@@ -316,8 +322,6 @@ impl World {
             now: Cell::new(Duration::ZERO),
             focused: Cell::new(None),
             asking: Cell::new(None),
-            hovered: Cell::new(None),
-            active: Cell::new(None),
             is_observing: Cell::new(false),
             has_customs: Cell::new(false),
             moving: Cell::new(false),
@@ -334,6 +338,7 @@ impl World {
             refresh: RefCell::default(),
             seen_moves: Cell::new(None),
             seen_layouts: Cell::new(None),
+            seen_focus: Cell::new((0, 0)),
             cleared: RefCell::default(),
             scrolls: RefCell::default(),
             images: RefCell::default(),
@@ -433,21 +438,52 @@ impl World {
         targets.push(Rc::downgrade(target));
     }
 
-    /// Cambia el elemento que tiene el foco, sin avisar a nadie.
-    pub fn set_focused(&self, new: Option<NodeId>, by_keyboard: bool) {
+    /// Cambia el elemento que tiene el foco, sin avisar a nadie. Si va camino de `next`, lo que contiene a los dos lo sigue teniendo dentro: puede ser lo que
+    /// hace que `next` se vea.
+    pub fn set_focused(&self, new: Option<NodeId>, by_keyboard: bool, next: Option<NodeId>) {
         use ElementState as S;
         let old = self.focused.replace(new);
         self.move_keyboard(old, new);
         let mut core = self.core.borrow_mut();
         core.focused = new;
+        let kept = next.map_or_else(Vec::new, |next| around(&core.document, next));
         for (node, on) in old.map(|n| (n, false)).into_iter().chain(new.map(|n| (n, true))) {
             let shows = by_keyboard || crate::fields::is_typed(&core.document, node);
             core.set_state(node, S::FOCUS, on);
             core.set_state(node, S::FOCUS_VISIBLE, on && shows);
-            let around: Vec<NodeId> = std::iter::successors(Some(node), |n| core.document.flat_parent(*n)).collect();
-            for outer in around {
+            // Los componentes en los que está también lo tienen.
+            let host =
+                |node: NodeId| core.document.containing_shadow_root(node).and_then(|root| core.document.host(root));
+            let hosts: Vec<NodeId> = std::iter::successors(host(node), |outer| host(*outer)).collect();
+            for host in hosts {
+                core.set_state(host, S::FOCUS, on);
+            }
+            for outer in around(&core.document, node).into_iter().filter(|outer| on || !kept.contains(outer)) {
                 core.set_state(outer, S::FOCUS_WITHIN, on);
             }
+        }
+    }
+
+    /// El foco iba para este y no ha llegado: lo que lo contiene deja de tenerlo dentro, salvo que contenga a quien lo tiene ahora.
+    pub fn miss_focus(&self, next: NodeId) {
+        let mut core = self.core.borrow_mut();
+        let held = self.focused.get().map_or_else(Vec::new, |node| around(&core.document, node));
+        for outer in around(&core.document, next).into_iter().filter(|outer| !held.contains(outer)) {
+            core.set_state(outer, ElementState::FOCUS | ElementState::FOCUS_WITHIN, false);
+        }
+    }
+
+    /// Si lo que tiene el foco se ha escondido o se ha desactivado, lo pierde. Se mira antes de dibujar, así que no importa lo que haya cambiado por el camino.
+    pub fn mend_focus(&self, ctx: &mut Context) {
+        if self.focused.get().is_none() {
+            return;
+        }
+        let now = {
+            let core = self.core.borrow();
+            (core.document.version(), core.stirs())
+        };
+        if self.seen_focus.replace(now) != now {
+            self.run(ctx, |ctx| self.hook(ctx, "focusDoubted", &[]));
         }
     }
 
@@ -1079,6 +1115,11 @@ impl Host for WebHost {
             }
         }
     }
+}
+
+/// Un nodo y todo lo que lo contiene en lo que se ve.
+fn around(document: &Document, node: NodeId) -> Vec<NodeId> {
+    std::iter::successors(Some(node), |node| document.flat_parent(*node)).collect()
 }
 
 /// La interfaz de un nodo.

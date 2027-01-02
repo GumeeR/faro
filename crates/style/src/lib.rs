@@ -39,6 +39,7 @@ mod element;
 pub mod hints;
 mod motion;
 mod placement;
+mod scopes;
 mod tree;
 
 use faro_base::Size;

@@ -42,7 +42,7 @@ faro.mixin(MouseEvent.prototype, {
   get x() { return this.clientX; }, get y() { return this.clientY; },
   get pageX() { return this.clientX + G.scrollX; }, get pageY() { return this.clientY + G.scrollY; },
   get offsetX() { return offset(this)[0]; }, get offsetY() { return offset(this)[1]; },
-  get layerX() { return this.offsetX; }, get layerY() { return this.offsetY; },
+  get layerX() { return Math.floor(offset(this)[2]); }, get layerY() { return Math.floor(offset(this)[3]); },
   get which() { return this.buttons || this.type !== 'mousemove' ? this.button + 1 : 0; },
   // Los de Internet Explorer: de dónde viene y a dónde va.
   get fromElement() { return elementOf(leaves(this) ? this.target : this.relatedTarget); }, get toElement() { return elementOf(leaves(this) ? this.relatedTarget : this.target); },
@@ -72,10 +72,11 @@ faro.mixin(MouseEvent.prototype, {
     faro.change(this, 'MouseEvent', at + 10, relatedTarget);
   },
 });
+/** Los `offsetX`, `offsetY`, `layerX` y `layerY` de un suceso. */
 const offset = (e) => {
-  if (!faro.isElement(e.target)) return [e.clientX, e.clientY];
-  const [x, y] = faro.rect(e.target), [left, top] = faro.client(e.target);
-  return [e.clientX - x - left, e.clientY - y - top];
+  if (!faro.isElement(e.target)) return [e.clientX, e.clientY, e.pageX, e.pageY];
+  const [x, y, left, top] = faro.eventOrigins(e.target);
+  return [e.clientX - x, e.clientY - y, e.clientX - left, e.clientY - top];
 };
 const PointerEvent = event('PointerEvent', MouseEvent, {
   pointerId: 0, width: 1, height: 1, pressure: 0, tangentialPressure: 0, tiltX: 0, tiltY: 0, twist: 0, pointerType: '', isPrimary: false,

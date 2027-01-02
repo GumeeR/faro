@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<button id=b onclick="say('atributo')">x</button><button id=q onclick="say('no debe salir')">x</button><div id=d></div>
+<script>
+const all = [], say = (x) => { all.push(x); }, tell = (name) => { log(name + ':', all.splice(0).join()); }, hear = (e, name, o) => e.addEventListener('click', () => say(name), o);
+hear(b, 'oyente'); hear(b, 'antes de bajar', true); b.click(); tell('el atributo va antes, aunque nadie lo haya mirado');
+b.onclick = () => say('cambiado'); b.click(); tell('al cambiarlo conserva el sitio');
+b.onclick = null; b.click(); tell('quitado'); b.onclick = () => say('otra vez'); b.click(); tell('al volver a ponerlo va el último');
+b.removeAttribute('onclick'); b.click(); b.setAttribute('onclick', "say('atributo nuevo')"); hear(b, 'otro'); b.click(); tell('con un atributo nuevo');
+q.onclick = null; q.click(); log(q.onclick, q.getAttribute('onclick') !== null); q.setAttribute('onclick', "say('puesto')"); q.click(); tell('a null sin haberlo mirado');
+d.innerHTML = '<i onclick="say(\'i\')"></i>'; hear(d.firstChild, 'de i'); hear(d, 'de d'); d.setAttribute('onclick', "say('atributo de d')"); d.firstChild.click(); tell('puesto con innerHTML');
+const copy = b.cloneNode(true); hear(copy, 'de la copia'); copy.click(); tell('copia');
+b.onclick = () => { say('uno'); b.onclick = null; b.onclick = () => say('dos'); }; b.click(); b.click(); tell('cambiado mientras se avisa');
+const pass = new Event('x'); addEventListener('x', (e) => log(e.target === window, e.eventPhase)); dispatchEvent(pass);
+// Los que son de la ventana y dicen que son del documento.
+const done = registro.espera();
+for (const type of ['load', 'pageshow']) addEventListener(type, (e) => { log(type, e.isTrusted, e.target === document, e.srcElement === document, e.currentTarget === window, e.eventPhase, e.composedPath().length); });
+dispatchEvent(new Event('load')); document.addEventListener('load', () => say('nunca llega a document'));
+addEventListener('load', () => say('oyente')); addEventListener('pageshow', (e) => { if (!e.isTrusted) return; tell('ventana'); done(); });
+</script><body onload="say('atributo de body')">
+<script>addEventListener('load', () => say('oyente de después'));</script>

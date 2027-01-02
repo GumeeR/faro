@@ -167,7 +167,7 @@ fn request(order: Order) -> Request {
     let from = initiator(&order);
     let destination = match order.purpose {
         Purpose::Style => Destination::Style,
-        Purpose::Image => Destination::Image,
+        Purpose::Image | Purpose::Sprite => Destination::Image,
         Purpose::Font => Destination::Font,
         Purpose::Script => Destination::Script,
         Purpose::Fetch | Purpose::Stream => Destination::Empty,
@@ -190,7 +190,7 @@ fn request(order: Order) -> Request {
     } else {
         Request::subresource(order.url, destination, &from)
     };
-    if order.purpose == Purpose::Worker {
+    if matches!(order.purpose, Purpose::Worker | Purpose::Sprite) {
         (request.mode, request.credentials) = (Mode::SameOrigin, Credentials::SameOrigin);
     }
     if order.purpose == Purpose::Font {

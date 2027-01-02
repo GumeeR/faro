@@ -1,0 +1,94 @@
+— cada camino
+top: 1px; | top: 1px; | 1 | top | 1px | 
+top:2px;color:blue | top: 2px; color: blue; | 2 | top,color | 2px | blue
+top: 2px; color: red; | top: 2px; color: red; | 2 | top,color | 2px | red
+ |  | 0 |  |  | 
+top: 4px | top: 4px; | 1 | top | 4px | 
+top: 4px; left: 1px; | top: 4px; left: 1px; | 2 | top,left | 4px | 
+color: green; | color: green; | 1 | color |  | green
+ |  | 0 |  |  | 
+top: 5px !important; | top: 5px !important; | 1 | top | 5px | 
+top: 6px; | top: 6px; | 1 | top | 6px | 
+top: 7px; | top: 7px; | 1 | top | 7px | 
+top:8px | top: 8px; | 1 | top | 8px | 
+— dos iguales
+1px 1px 1px
+top: 2px; | top: 2px; | 1 | top | 2px |  top:1px | top: 1px; | 1 | top | 1px |  top:1px | top: 1px; | 1 | top | 1px | 
+top: 2px; | top: 2px; | 1 | top | 2px |  top: 2px; color: red; | top: 2px; color: red; | 2 | top,color | 2px | red
+— innerHTML
+<p style="top: 9px;"></p>
+top:1px | top: 1px; | 1 | top | 1px |  top: 9px; | top: 9px; | 1 | top | 9px | 
+— otro documento
+true 1px
+top: 2px; | top: 2px; | 1 | top | 2px | 
+top: 2px; color: red; | top: 2px; color: red; | 2 | top,color | 2px | red
+— el orden
+margin:1px;color:red | margin: 1px; color: red; | 5 | margin-top,margin-right,margin-bottom,margin-left,color |  | red
+margin: 1px; color: red; opacity: 0.5; | margin: 1px; color: red; opacity: 0.5; | 6 | margin-top,margin-right,margin-bottom,margin-left,color,opacity |  | red
+margin: 1px; color: red; | margin: 1px; color: red; | 5 | margin-top,margin-right,margin-bottom,margin-left,color |  | red
+margin: 3px 1px 1px; color: red; | margin: 3px 1px 1px; color: red; | 5 | margin-top,margin-right,margin-bottom,margin-left,color |  | red
+color: red; | color: red; | 1 | color |  | red 
+top:1px;top:2px | top: 2px; | 1 | top | 2px | 
+top: 2px; opacity: 0.5; | top: 2px; opacity: 0.5; | 2 | top,opacity | 2px | 
+top: 2px; | top: 2px; | 1 | top | 2px | 
+top: 2px; margin-top: 3px; | top: 2px; margin-top: 3px; | 2 | top,margin-top | 2px | 
+top: 2px; | top: 2px; | 1 | top | 2px |  
+--a: x y ;--B:2;top:1px | --a: x y; --B: 2; top: 1px; | 3 | --a,--B,top | 1px | 
+--a: x y; --B: 2; top: 1px; opacity: 0.5; | --a: x y; --B: 2; top: 1px; opacity: 0.5; | 4 | --a,--B,top,opacity | 1px | 
+--a: x y; --B: 2; top: 1px; | --a: x y; --B: 2; top: 1px; | 3 | --a,--B,top | 1px | 
+--a: x y; --B: 2; top: 1px; margin-top: 3px; | --a: x y; --B: 2; top: 1px; margin-top: 3px; | 4 | --a,--B,top,margin-top | 1px | 
+--a: x y; --B: 2; top: 1px; | --a: x y; --B: 2; top: 1px; | 3 | --a,--B,top | 1px |  
+border:1px solid | border: 1px solid; | 17 | border-top-width,border-right-width,border-bottom-width,border-left-width,border-top-style,border-right-style,border-bottom-style,border-left-style,border-top-color,border-right-color,border-bottom-color,border-left-color,border-image-source,border-image-slice,border-image-width,border-image-outset,border-image-repeat |  | 
+border: 1px solid; opacity: 0.5; | border: 1px solid; opacity: 0.5; | 18 | border-top-width,border-right-width,border-bottom-width,border-left-width,border-top-style,border-right-style,border-bottom-style,border-left-style,border-top-color,border-right-color,border-bottom-color,border-left-color,border-image-source,border-image-slice,border-image-width,border-image-outset,border-image-repeat,opacity |  | 
+border: 1px solid; | border: 1px solid; | 17 | border-top-width,border-right-width,border-bottom-width,border-left-width,border-top-style,border-right-style,border-bottom-style,border-left-style,border-top-color,border-right-color,border-bottom-color,border-left-color,border-image-source,border-image-slice,border-image-width,border-image-outset,border-image-repeat |  | 
+border: 1px solid; margin-top: 3px; | border: 1px solid; margin-top: 3px; | 18 | border-top-width,border-right-width,border-bottom-width,border-left-width,border-top-style,border-right-style,border-bottom-style,border-left-style,border-top-color,border-right-color,border-bottom-color,border-left-color,border-image-source,border-image-slice,border-image-width,border-image-outset,border-image-repeat,margin-top |  | 
+border: 1px solid; | border: 1px solid; | 17 | border-top-width,border-right-width,border-bottom-width,border-left-width,border-top-style,border-right-style,border-bottom-style,border-left-style,border-top-color,border-right-color,border-bottom-color,border-left-color,border-image-source,border-image-slice,border-image-width,border-image-outset,border-image-repeat |  |  
+padding:var(--a);color:red | padding: var(--a); color: red; | 5 | padding-top,padding-right,padding-bottom,padding-left,color |  | red
+padding: var(--a); color: red; opacity: 0.5; | padding: var(--a); color: red; opacity: 0.5; | 6 | padding-top,padding-right,padding-bottom,padding-left,color,opacity |  | red
+padding: var(--a); color: red; | padding: var(--a); color: red; | 5 | padding-top,padding-right,padding-bottom,padding-left,color |  | red
+padding: var(--a); color: red; margin-top: 3px; | padding: var(--a); color: red; margin-top: 3px; | 6 | padding-top,padding-right,padding-bottom,padding-left,color,margin-top |  | red
+padding: var(--a); color: red; | padding: var(--a); color: red; | 5 | padding-top,padding-right,padding-bottom,padding-left,color |  | red 
+— lo que no cambia nada
+TOP:1px;  nada:2 | top: 1px; | 1 | top | 1px | 
+TOP:1px;  nada:2 | top: 1px; | 1 | top | 1px | 
+TOP:1px;  nada:2 | top: 1px; | 1 | top | 1px | 
+TOP:1px;  nada:2 | top: 1px; | 1 | top | 1px | 
+TOP:1px;  nada:2 | top: 1px; | 1 | top | 1px | 
+TOP:1px;  nada:2 | top: 1px; | 1 | top | 1px | 
+ |  | 0 |  |  | 
+ |  | 0 |  |  | 
+""  |  | 0 |  |  | 
+--x: ; | --x: ; | 1 | --x |  | 
+ |  | 0 |  |  | 
+ |  | 0 |  |  | 
+— los números
+0 width: 0px; top: 0px; transform: translate(0px, 0px) rotate(0deg); z-index: 0;
+1 width: 1px; top: 1px; transform: translate(1px, 0px) rotate(1deg); z-index: 1;
+-1 width: 1px; top: -1px; transform: translate(-1px, 0px) rotate(-1deg); z-index: -1;
+100 width: 100px; top: 100px; transform: translate(100px, 0px) rotate(100deg); z-index: 100;
+999999 width: 999999px; top: 999999px; transform: translate(999999px, 0px) rotate(999999deg); z-index: 999999;
+1000000 width: 1e+06px; top: 1e+06px; transform: translate(1e+06px, 0px) rotate(1e+06deg); z-index: 1000000;
+1234567 width: 1.23457e+06px; top: 1.23457e+06px; transform: translate(1.23457e+06px, 0px) rotate(1.23457e+06deg); z-index: 1234567;
+0.5 width: 0.5px; top: 0.5px; transform: translate(0.5px, 0px) rotate(0.5deg); z-index: 1234567;
+-0.25 width: 0.5px; top: -0.25px; transform: translate(-0.25px, 0px) rotate(-0.25deg); z-index: 1234567;
+33.333333333 width: 33.3333px; top: 33.3333px; transform: translate(33.3333px, 0px) rotate(33.3333deg); z-index: 1234567;
+1e-7 width: 1e-07px; top: 1e-07px; transform: translate(1e-07px, 0px) rotate(1e-07deg); z-index: 1234567;
+16777217 width: 1.67772e+07px; top: 1.67772e+07px; transform: translate(1.67772e+07px, 0px) rotate(1.67772e+07deg); z-index: 16777217;
+99999.95 width: 99999.9px; top: 99999.9px; transform: translate(99999.9px, 0px) rotate(99999.9deg); z-index: 16777217;
+12345.678 width: 12345.7px; top: 12345.7px; transform: translate(12345.7px, 0px) rotate(12345.7deg); z-index: 16777217;
+— los avisos
+style:top:1px
+ninguno
+ninguno
+ninguno
+style:top: 2px;, style:top: 3px;
+style:top: 3px; left: 1px;
+ninguno
+style:top: 3px; left: 1px;
+ninguno
+ninguno
+— attributeChangedCallback
+null→top: 1px;|1px ; top: 1px;→top: 2px;|2px ; top: 2px;→top: 3px;|3px ; top: 3px;→top: 3px; left: 1px;|3px
+— las direcciones
+background-image: url("a.png"); | background-image: url("a.png"); | 1 | background-image |  |  url("a.png")
+background-image: url("a.png"); top: 1px; | background-image: url("a.png"); top: 1px; | 2 | background-image,top | 1px | 

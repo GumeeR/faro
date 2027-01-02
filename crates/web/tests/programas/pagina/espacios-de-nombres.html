@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><script src="../registro.js"></script>
+<div id=a xmlns="urn:nada" xmlns:p="urn:p"><p id=b>uno<!--dos--></p><svg id=c><g id=d></g><foreignObject><i id=e></i></foreignObject></svg></div>
+<script>
+const SVG = 'http://www.w3.org/2000/svg', XMLNS = 'http://www.w3.org/2000/xmlns/', HTML = 'http://www.w3.org/1999/xhtml';
+const todo = (n) => [null, undefined, '', 'p', 'q', 'x', 'xml', 'xmlns', 'xlink'].map((p) => n.lookupNamespaceURI(p)).join(' | ');
+prueba('lo analizado', () => { for (const n of [a, b, b.firstChild, b.lastChild, c, d, e, document, document.doctype, document.createDocumentFragment()]) log(n.nodeName, todo(n)); });
+prueba('lo escrito con espacio', () => {
+  const r = document.createElementNS('urn:r', 'x:r'), h = document.createElementNS(null, 'h'), t = document.createTextNode('t');
+  r.append(h); h.append(t);
+  log(todo(r)); log(todo(h)); log(todo(t));
+  h.setAttributeNS(XMLNS, 'xmlns', 'urn:h'); h.setAttributeNS(XMLNS, 'xmlns:q', 'urn:q'); log(todo(h)); log(todo(t));
+  h.setAttributeNS(XMLNS, 'xmlns', ''); h.setAttributeNS(XMLNS, 'xmlns:q', ''); log(todo(h)); log(todo(t));
+  log(h.namespaceURI, r.namespaceURI, h.prefix, r.prefix, r.tagName, r.nodeName, r.localName, h.tagName);
+});
+prueba('lo escrito sin espacio', () => { const r = document.createElementNS(null, 'r'); r.setAttribute('xmlns', 'urn:1'); r.setAttribute('xmlns:q', 'urn:2'); log(todo(r)); });
+prueba('el de siempre', () => { for (const n of [a, c, e, document, b.firstChild]) log(n.isDefaultNamespace(HTML), n.isDefaultNamespace(SVG), n.isDefaultNamespace(''), n.isDefaultNamespace(null)); log(document.createDocumentFragment().isDefaultNamespace(null), document.doctype.isDefaultNamespace('')); });
+prueba('sin argumentos', () => { for (const f of ['lookupNamespaceURI', 'isDefaultNamespace']) { try { log(a[f]()); } catch (e) { log(e.name, e.message); } log(a[f].length, a[f].name, Object.hasOwn(Node.prototype, f)); } });
+prueba('los nombres', () => {
+  const otro = new DOMParser().parseFromString('<raiz xmlns="http://www.w3.org/1999/xhtml"><Div/><div/></raiz>', 'text/xml').documentElement;
+  for (const n of [document.createElement('DIV'), document.createElement('x-É'), document.createElementNS(HTML, 'Div'), document.createElementNS(HTML, 'p:Div'), document.createElementNS(SVG, 'linearGradient'), otro.firstChild, otro.lastChild, document.createElementNS(null, 'div')]) log(n.tagName, n.nodeName, n.localName, n.prefix, n.namespaceURI);
+  const d = document.createElement('div'); log(d.tagName === 'DIV', d.localName === 'div', d.tagName + d.localName);
+  // El mismo elemento, con otro nombre según de qué documento sea.
+  const f = otro.lastChild; document.body.append(f); log(f.tagName, f.localName); otro.append(f); log(f.tagName, f.localName);
+});
+</script>

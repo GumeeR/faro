@@ -4,6 +4,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
+use faro_css::ElementState;
 use faro_dom::{Document, Mutation, Name, NodeId, Recording, names};
 use faro_js::{Args, Context, JsResult, NativeData, Object, Trace, Tracer, Value};
 
@@ -94,6 +95,9 @@ pub(super) fn settle_parsed(ctx: &mut Context) {
 fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsing: bool) {
     // Lo que cambie la página desde los avisos de aquí dentro ya no es parte del traslado.
     let is_moving = world.moving.take();
+    if !is_moving {
+        leave_top(ctx, world, mutations);
+    }
     named::note_forms(world, mutations);
     // Antes que nadie: lo que venga después ya tiene que encontrar los rangos en su sitio.
     if world.core.borrow().is_followed {
@@ -118,13 +122,7 @@ fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsi
                     super::frames::removed(world, removed);
                     super::frames::say_goodbye(ctx, world);
                     super::media::removed(ctx, world, removed);
-                    lose_focus(world);
-                    // El de toda la página no está entre los que van por encima.
-                    if world.place.frame.filled.get() > 0 {
-                        call_each(ctx, world, "screenLost", removed);
-                    }
-                    let gone = on_top_in(&world.core.borrow(), removed);
-                    call_each(ctx, world, "topRemoved", &gone);
+                    lose_focus(ctx, world, *parent, removed);
                     if has_customs {
                         // También los que solo cambian de sitio: salen y vuelven a entrar.
                         let gone = world.read(|d| customs_in(d, removed));
@@ -164,6 +162,9 @@ fn attend(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation], is_parsi
                 }
                 if matches!(name.as_str(), "src" | "srcset") && world.read(|d| d.is_html(*element, &names::IMG)) {
                     watch_image(world, *element);
+                }
+                if name.as_str() == "href" && world.read(|d| is_use(d, *element)) {
+                    world.core.borrow_mut().note_use(*element);
                 }
                 if world.read(|d| d.is_html(*element, &names::IFRAME)) {
                     super::frames::attribute_changed(ctx, world, *element, name.as_str());
@@ -259,15 +260,25 @@ fn note_slots(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation]) {
     }
 }
 
-/// Apunta las imágenes que hay en unos árboles, para contar cómo acaban, y va pidiéndolas aunque no se vayan a ver.
+/// Apunta las imágenes que hay en unos árboles y los `<use>` que copian de otro archivo, para contar cómo acaban, y va pidiendo lo suyo aunque no se vaya
+/// a ver.
 fn watch_images(world: &World, tops: &[NodeId]) {
-    let found = world.read(|d| {
-        let all = tops.iter().flat_map(|top| d.inclusive_descendants(*top));
-        all.filter(|n| d.is_html(*n, &names::IMG)).collect::<Vec<_>>()
+    let (mut images, mut uses) = (Vec::new(), Vec::new());
+    world.read(|d| {
+        for node in tops.iter().flat_map(|top| d.inclusive_descendants(*top)) {
+            if d.is_html(node, &names::IMG) {
+                images.push(node);
+            } else if is_use(d, node) {
+                uses.push(node);
+            }
+        }
     });
-    for node in found {
-        watch_image(world, node);
-    }
+    images.into_iter().for_each(|node| watch_image(world, node));
+    uses.into_iter().for_each(|node| world.core.borrow_mut().note_use(node));
+}
+
+fn is_use(document: &Document, node: NodeId) -> bool {
+    document.element(node).is_some_and(|element| element.is_svg(&names::USE))
 }
 
 fn watch_image(world: &World, node: NodeId) {
@@ -321,21 +332,24 @@ fn note_meta(ctx: &mut Context, world: &Rc<World>, node: NodeId) {
 }
 
 /// Avisa a los `<link>` y a los `<style>` de que lo suyo ya está, o de que no ha podido ser.
-pub(crate) fn finish_sheets(ctx: &mut Context) {
+pub(crate) fn finish_sheets(ctx: &mut Context) -> bool {
     let world = world(ctx);
     let news = world.core.borrow_mut().sheets.take_news();
+    let has_any = !news.is_empty();
     for (node, is_ok) in news {
         if world.read(|d| d.is_alive(node)) {
             let object = world.object(ctx, node);
             event::dispatch_simple(ctx, &object, if is_ok { "load" } else { "error" }, false, false);
         }
     }
+    has_any
 }
 
 /// Avisa con `load` o con `error` de las imágenes que han terminado.
-pub(crate) fn finish_images(ctx: &mut Context) {
+pub(crate) fn finish_images(ctx: &mut Context) -> bool {
     let world = world(ctx);
     let waiting = world.images.take();
+    let mut has_any = false;
     for node in waiting {
         if !world.read(|d| d.is_alive(node)) {
             continue;
@@ -347,7 +361,30 @@ pub(crate) fn finish_images(ctx: &mut Context) {
         }
         let object = world.object(ctx, node);
         event::dispatch_simple(ctx, &object, if is_broken { "error" } else { "load" }, false, false);
+        has_any = true;
     }
+    has_any
+}
+
+/// Lo mismo con los `<use>` que copian de otro archivo.
+pub(crate) fn finish_uses(ctx: &mut Context) -> bool {
+    let world = world(ctx);
+    let done = world.core.borrow_mut().take_finished_uses();
+    let has_any = !done.is_empty();
+    for (node, is_ok) in done {
+        if world.read(|d| d.is_alive(node)) {
+            let object = world.object(ctx, node);
+            event::dispatch_simple(ctx, &object, if is_ok { "load" } else { "error" }, false, false);
+        }
+    }
+    has_any
+}
+
+/// Avisa de todo lo que ha llegado. Devuelve si había algo.
+pub(super) fn finish_loads(ctx: &mut Context) -> bool {
+    let has_sheets = finish_sheets(ctx);
+    let has_images = finish_images(ctx);
+    has_sheets | has_images | finish_uses(ctx)
 }
 
 fn call_each(ctx: &mut Context, world: &Rc<World>, hook: &str, nodes: &[NodeId]) {
@@ -399,6 +436,23 @@ pub(super) fn customs(document: &Document, top: NodeId, tag: Option<&str>, is: O
     deep(document, top).filter(|node| document.html_name(*node) == Some(&tag) && says(*node)).collect()
 }
 
+/// Lo que se quita deja de estar por encima de la página antes de que ella se entere de nada: si entonces mide algo, ya no lo encuentra ahí.
+fn leave_top(ctx: &mut Context, world: &Rc<World>, mutations: &[Mutation]) {
+    let is_filled = world.place.frame.filled.get() > 0;
+    if !is_filled && world.core.borrow().top_layer.is_empty() {
+        return;
+    }
+    for mutation in mutations {
+        let Mutation::Children { removed, .. } = mutation else { continue };
+        // El de toda la página no está entre los que van por encima.
+        if is_filled {
+            call_each(ctx, world, "screenLost", removed);
+        }
+        let gone = on_top_in(&world.core.borrow(), removed);
+        call_each(ctx, world, "topRemoved", &gone);
+    }
+}
+
 /// Lo que está por encima de la página y va dentro de unos árboles.
 fn on_top_in(core: &Core, tops: &[NodeId]) -> Vec<NodeId> {
     let d = &core.document;
@@ -415,13 +469,21 @@ fn scripts_in(document: &Document, tops: &[NodeId]) -> Vec<NodeId> {
         .collect()
 }
 
-/// Lo que tenía el foco o estaba bajo el ratón ya no está en el documento.
-fn lose_focus(world: &World) {
-    for slot in [&world.focused, &world.hovered, &world.active] {
-        if slot.get().is_some_and(|n| world.read(|d| !d.is_connected(n))) {
-            slot.set(None);
-        }
+/// Si entre lo que se va de `parent` está lo que tiene el foco, lo pierde, aunque vuelva a entrar en otro sitio.
+fn lose_focus(ctx: &mut Context, world: &World, parent: NodeId, removed: &[NodeId]) {
+    let Some(focused) = world.focused.get() else { return };
+    let chain = |from: NodeId| {
+        let up = |document: &Document, node: NodeId| document.parent(node).or_else(|| document.host(node));
+        world.read(|d| std::iter::successors(Some(from), |node| up(d, *node)).collect::<Vec<_>>())
+    };
+    if !chain(focused).iter().any(|node| removed.contains(node)) {
+        return;
     }
+    let around = chain(parent);
+    for outer in around {
+        world.core.borrow_mut().set_state(outer, ElementState::FOCUS_WITHIN, false);
+    }
+    world.run(ctx, |ctx| world.hook(ctx, "focusLost", &[]));
 }
 
 /// Un atributo `on…` ha cambiado y ya había una función en su lugar.
